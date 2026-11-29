@@ -2385,3 +2385,128 @@ Ten live-verified independent businesses across Newry, Mourne and Down (Crossgar
   - Subject: Minimalist clinical studio close-up of a precision 3D-printed bespoke ergonomic orthotic insole beside a matte dark pressure-plate gait mat
   - Usage: Footscan gait analysis & Phits 3D orthotics section plate
   - Limits: Indicative clinical orthotics visualisation; disclosed in visible `<figcaption>` and `ConceptLayout` bannerNote.
+
+
+## NMDDC Wave 7 — 29 November 2026
+
+Ten live-verified independent businesses across Newry, Mourne and Down (Ballynahinch, Downpatrick, Kilkeel, Newry, Warrenpoint, Crossmaglen, Camlough, and Saintfield). Each pair of 16:9 editorial visualisations was generated on 29 November 2026 with the built-in `image-generator`, converted into `.jpg`, `-1265.webp`, and `-640.webp`, and carries a visible disclosure in both `<figcaption>` / hero credit and the `ConceptLayout` `bannerNote`.
+
+### Montalto Estate (Ballynahinch)
+- `public/media/concepts/montalto-estate/montalto-gardens-dusk.jpg`
+  - Mode: AI-generated editorial visualisation; built-in `image-generator`; generated 29 November 2026
+  - Subject: Golden-hour view across a historic County Down country estate walled garden, reflection lake, and copper beech parkland
+  - Usage: Hero on `/concepts/montalto-estate/` & `/for/montalto-estate-m7e2/`
+  - Limits: Indicative estate gardens visualisation; disclosed in visible caption and `ConceptLayout` bannerNote.
+- `public/media/concepts/montalto-estate/montalto-cafe-terrace.jpg`
+  - Mode: AI-generated editorial visualisation; built-in `image-generator`; generated 29 November 2026
+  - Subject: Sunlit Georgian carriage-house café table with seasonal afternoon tea, scones, and bone china teapot overlooking green estate lawns
+  - Usage: The Café & afternoon tea section plate
+  - Limits: Indicative café & afternoon tea visualisation; disclosed in visible `<figcaption>` and `ConceptLayout` bannerNote.
+
+### Finnebrogue Woods (Downpatrick)
+- `public/media/concepts/finnebrogue-woods/finnebrogue-tipi-dusk.jpg`
+  - Mode: AI-generated editorial visualisation; built-in `image-generator`; generated 29 November 2026
+  - Subject: Twilight view of illuminated Nordic canvas tipis glowing beside a still woodland lake surrounded by tall County Down pines
+  - Usage: Hero on `/concepts/finnebrogue-woods/` & `/for/finnebrogue-woods-f7w4/`
+  - Limits: Indicative lakeside tipi venue visualisation; disclosed in visible caption and `ConceptLayout` bannerNote.
+- `public/media/concepts/finnebrogue-woods/finnebrogue-wild-fire.jpg`
+  - Mode: AI-generated editorial visualisation; built-in `image-generator`; generated 29 November 2026
+  - Subject: Woodland bushcraft and wild-cooking table under dappled oak canopy with cast-iron skillet over hardwood embers and timber benches
+  - Usage: Bushcraft, wild cooking & Fodder in the Woods section plate
+  - Limits: Indicative wild-cooking visualisation; disclosed in visible `<figcaption>` and `ConceptLayout` bannerNote.
+
+### The Primrose (Ballynahinch)
+- `public/media/concepts/the-primrose-ballynahinch/primrose-dining-room.jpg`
+  - Mode: AI-generated editorial visualisation; built-in `image-generator`; generated 29 November 2026
+  - Subject: Sunlit heritage Irish bistro dining room with sage panelling, oak tables, linen napkins, and Main Street daylight
+  - Usage: Hero on `/concepts/the-primrose-ballynahinch/` & `/for/the-primrose-p7b6/`
+  - Limits: Indicative dining room visualisation; disclosed in visible caption and `ConceptLayout` bannerNote.
+- `public/media/concepts/the-primrose-ballynahinch/primrose-steak-supper.jpg`
+  - Mode: AI-generated editorial visualisation; built-in `image-generator`; generated 29 November 2026
+  - Subject: Seared prime County Down steak with herb butter, seasonal greens, and creamy Irish seafood chowder on oak
+  - Usage: Kitchen menus & Sunday dining section plate
+  - Limits: Indicative restaurant dishes visualisation; disclosed in visible `<figcaption>` and `ConceptLayout` bannerNote.
+
+### Kilkeel Golf Club (Kilkeel)
+- `public/media/concepts/kilkeel-golf-club/kilkeel-parkland-mournes.jpg`
+  - Mode: AI-generated editorial visualisation; built-in `image-generator`; generated 29 November 2026
+  - Subject: Early-morning parkland golf fairway and manicured green rising directly beneath the Mourne Mountains
+  - Usage: Hero on `/concepts/kilkeel-golf-club/` & `/for/kilkeel-golf-k7g3/`
+  - Limits: Indicative Mourne Parkland course visualisation; disclosed in visible caption and `ConceptLayout` bannerNote.
+- `public/media/concepts/kilkeel-golf-club/kilkeel-clubhouse-green.jpg`
+  - Mode: AI-generated editorial visualisation; built-in `image-generator`; generated 29 November 2026
+  - Subject: Sunlit parkland 18th green, bunker, and stone clubhouse veranda framed by mature oaks and Mourne foothills
+  - Usage: Societies, Play & Stay & clubhouse section plate
+  - Limits: Indicative clubhouse & green visualisation; disclosed in visible `<figcaption>` and `ConceptLayout` bannerNote.
+
+### Tullymurry Equestrian Centre (Downpatrick)
+- `public/media/concepts/tullymurry-equestrian/tullymurry-paddock-morning.jpg`
+  - Mode: AI-generated editorial visualisation; built-in `image-generator`; generated 29 November 2026
+  - Subject: Rider on a bay Irish sport horse trotting across a morning sand arena framed by timber fencing and County Down drumlins
+  - Usage: Hero on `/concepts/tullymurry-equestrian/` & `/for/tullymurry-equestrian-t7e5/`
+  - Limits: Indicative riding arena visualisation; disclosed in visible caption and `ConceptLayout` bannerNote.
+- `public/media/concepts/tullymurry-equestrian/tullymurry-stables-yard.jpg`
+  - Mode: AI-generated editorial visualisation; built-in `image-generator`; generated 29 November 2026
+  - Subject: Traditional dark-green wooden stable doors in an Irish country equestrian yard with leather tack and a chestnut horse looking out
+  - Usage: Livery, holiday camps & riding school section plate
+  - Limits: Indicative stable yard visualisation; disclosed in visible `<figcaption>` and `ConceptLayout` bannerNote.
+
+### Duality Healthcare (Newry)
+- `public/media/concepts/duality-healthcare/duality-clinic-reception.jpg`
+  - Mode: AI-generated editorial visualisation; built-in `image-generator`; generated 29 November 2026
+  - Subject: Sunlit architectural private medical clinic lounge with pale limestone walls, oak consultation doors, and calm greenery
+  - Usage: Hero on `/concepts/duality-healthcare/` & `/for/duality-healthcare-d7h8/`
+  - Limits: Indicative Newry clinic reception visualisation; disclosed in visible caption and `ConceptLayout` bannerNote.
+- `public/media/concepts/duality-healthcare/duality-consultation-suite.jpg`
+  - Mode: AI-generated editorial visualisation; built-in `image-generator`; generated 29 November 2026
+  - Subject: Bright private medical consultation suite with oak desk, stethoscope, examination couch, and tall frosted windows
+  - Usage: Private GP & diagnostics clinics section plate
+  - Limits: Indicative consultation room visualisation; disclosed in visible `<figcaption>` and `ConceptLayout` bannerNote.
+
+### Luke Curran & Co. Solicitors (Newry)
+- `public/media/concepts/luke-curran-solicitors/luke-curran-bank-buildings.jpg`
+  - Mode: AI-generated editorial visualisation; built-in `image-generator`; generated 29 November 2026
+  - Subject: Overcast architectural elevation of a restored Georgian cut-granite corner townhouse and bank building on a quiet Irish market street
+  - Usage: Hero on `/concepts/luke-curran-solicitors/` & `/for/luke-curran-l7s9/`
+  - Limits: Indicative Hill Street granite architecture visualisation; disclosed in visible caption and `ConceptLayout` bannerNote.
+- `public/media/concepts/luke-curran-solicitors/luke-curran-boardroom.jpg`
+  - Mode: AI-generated editorial visualisation; built-in `image-generator`; generated 29 November 2026
+  - Subject: Quiet private legal consultation room with tall Georgian windows, walnut table, bound volumes, and brass lamp
+  - Usage: Legal services & consultation section plate
+  - Limits: Indicative consultation room visualisation; disclosed in visible `<figcaption>` and `ConceptLayout` bannerNote.
+
+### Lee Opticians (Warrenpoint, Crossmaglen & Camlough)
+- `public/media/concepts/lee-opticians/lee-opticians-gallery.jpg`
+  - Mode: AI-generated editorial visualisation; built-in `image-generator`; generated 29 November 2026
+  - Subject: Sunlit independent optical showroom with brushed oak shelving holding tortoiseshell and titanium eyewear against pale plaster
+  - Usage: Hero on `/concepts/lee-opticians/` & `/for/lee-opticians-l7o4/`
+  - Limits: Indicative optical practice showroom visualisation; disclosed in visible caption and `ConceptLayout` bannerNote.
+- `public/media/concepts/lee-opticians/lee-opticians-dispensing.jpg`
+  - Mode: AI-generated editorial visualisation; built-in `image-generator`; generated 29 November 2026
+  - Subject: Handcrafted acetate and titanium eyeglasses laid cleanly on a pale travertine dispensing tray beside precision optical lenses
+  - Usage: Eyewear & clinical eye care section plate
+  - Limits: Indicative dispensing study visualisation; disclosed in visible `<figcaption>` and `ConceptLayout` bannerNote.
+
+### Ashwood Veterinary Clinic (Saintfield)
+- `public/media/concepts/ashwood-vets-saintfield/ashwood-vets-clinic.jpg`
+  - Mode: AI-generated editorial visualisation; built-in `image-generator`; generated 29 November 2026
+  - Subject: Sunlit modern veterinary clinic waiting space with warm pale oak floor, greenery, and a calm golden retriever on the right
+  - Usage: Hero on `/concepts/ashwood-vets-saintfield/` & `/for/ashwood-vets-a7v2/`
+  - Limits: Indicative Saintfield clinic waiting area visualisation; disclosed in visible caption and `ConceptLayout` bannerNote.
+- `public/media/concepts/ashwood-vets-saintfield/ashwood-vets-care.jpg`
+  - Mode: AI-generated editorial visualisation; built-in `image-generator`; generated 29 November 2026
+  - Subject: Gentle close-up of a calm terrier dog on a clean veterinary examination table beside a stethoscope in soft window light
+  - Usage: Preventive care & surgery section plate
+  - Limits: Indicative veterinary care visualisation; disclosed in visible `<figcaption>` and `ConceptLayout` bannerNote.
+
+### The Corn Dolly Bakery & Café (Newry & Warrenpoint)
+- `public/media/concepts/corn-dolly-bakery/corn-dolly-bakehouse.jpg`
+  - Mode: AI-generated editorial visualisation; built-in `image-generator`; generated 29 November 2026
+  - Subject: Warm morning craft bakery counter with crusty wheaten loaves, glazed scones, and tiered fresh-cream sponge cakes on dark timber
+  - Usage: Hero on `/concepts/corn-dolly-bakery/` & `/for/corn-dolly-c7b5/`
+  - Limits: Indicative artisan bakehouse visualisation; disclosed in visible caption and `ConceptLayout` bannerNote.
+- `public/media/concepts/corn-dolly-bakery/corn-dolly-cakes-cafe.jpg`
+  - Mode: AI-generated editorial visualisation; built-in `image-generator`; generated 29 November 2026
+  - Subject: Sunlit bakery café table with sliced Irish soda bread, homemade lemon meringue tart, and fresh coffee on warm timber
+  - Usage: Bakery café & celebration cakes section plate
+  - Limits: Indicative bakery café visualisation; disclosed in visible `<figcaption>` and `ConceptLayout` bannerNote.

@@ -17,6 +17,17 @@ export function transformationOgImage(slug: string): string {
     before-and-after transformation cards. Explicit string literals allow
     tools/check/check-public-assets.mjs to verify every asset. */
 export const conceptOgCards: Record<string, string> = {
+  // Wave 7 NMDDC concepts (10)
+  "montalto-estate": "/media/og/montalto-estate.jpg",
+  "finnebrogue-woods": "/media/og/finnebrogue-woods.jpg",
+  "the-primrose-ballynahinch": "/media/og/the-primrose-ballynahinch.jpg",
+  "kilkeel-golf-club": "/media/og/kilkeel-golf-club.jpg",
+  "tullymurry-equestrian": "/media/og/tullymurry-equestrian.jpg",
+  "duality-healthcare": "/media/og/duality-healthcare.jpg",
+  "luke-curran-solicitors": "/media/og/luke-curran-solicitors.jpg",
+  "lee-opticians": "/media/og/lee-opticians.jpg",
+  "ashwood-vets-saintfield": "/media/og/ashwood-vets-saintfield.jpg",
+  "corn-dolly-bakery": "/media/og/corn-dolly-bakery.jpg",
   // Wave 6 NMDDC concepts (10)
   "rademon-estate-distillery": "/media/og/rademon-estate-distillery.jpg",
   "ardglass-golf-club": "/media/og/ardglass-golf-club.jpg",

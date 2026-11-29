@@ -1,0 +1,221 @@
+---
+/* Montalto Estate: Interactive 4-tab estate visit planner synced with header Visit dropdown. */
+const ticketsHref = "https://montaltoestate.ticketsolve.com/ticketbooth/shows";
+
+const visitModes = [
+  {
+    id: "trails-gardens",
+    label: "Trails & Gardens",
+    optionValue: "Trails & Gardens",
+    title: "Walk 400 acres of walled gardens, woodland trails and lakeside paths.",
+    summary:
+      "Follow winding gravel paths through formal herbaceous borders, mature County Down woodland and quiet water around the historic estate grounds.",
+    details: [
+      {
+        label: "Estate grounds",
+        value: "400 acres of landscaped parkland, restored walled gardens, lakeside loops and sheltered woodland trails.",
+      },
+      {
+        label: "Seasonal planting",
+        value: "Ever-changing garden rooms, spring bulbs, summer borders and rich autumn colour across the estate.",
+      },
+      {
+        label: "Admission tickets",
+        value: "Reserve day passes and seasonal event tickets directly through the Montalto Estate online box office.",
+      },
+    ],
+    ctaLabel: "Book trails and gardens tickets",
+    ctaHref: ticketsHref,
+    external: true,
+  },
+  {
+    id: "cafe-tea",
+    label: "The Café & Afternoon Tea",
+    optionValue: "The Café & Afternoon Tea",
+    title: "Pause for seasonal plates, coffee and estate Afternoon Tea.",
+    summary:
+      "Set beside the gardens and courtyard, The Café at Montalto pairs County Down produce with freshly baked cakes and relaxed seasonal Afternoon Tea.",
+    details: [
+      {
+        label: "Daytime dining",
+        value: "Fresh morning pastries, hot lunches, seasonal soups and estate bakes served in bright courtyard surroundings.",
+      },
+      {
+        label: "Afternoon Tea",
+        value: "Reserved sittings featuring delicate savouries, warm scones and handmade patisserie overlooking the grounds.",
+      },
+      {
+        label: "Reservations",
+        value: "Book Afternoon Tea sittings and seasonal dining events online via the Montalto Estate box office.",
+      },
+    ],
+    ctaLabel: "Book Afternoon Tea and tickets",
+    ctaHref: ticketsHref,
+    external: true,
+  },
+  {
+    id: "weddings-house",
+    label: "Weddings & Montalto House",
+    optionValue: "Weddings & Montalto House",
+    title: "Exclusive-use weddings and private celebrations in Montalto House.",
+    summary:
+      "Host an unhurried celebration across Montalto House, The Carriage Rooms and the private walled gardens, reserved solely for you and your guests.",
+    details: [
+      {
+        label: "Montalto House",
+        value: "Historic Georgian country house set amid private lawns and lake views for intimate receptions and stays.",
+      },
+      {
+        label: "The Carriage Rooms",
+        value: "Restored stone courtyard venue with vaulted timber ceilings, private gardens and dedicated estate hospitality.",
+      },
+      {
+        label: "Private viewings",
+        value: "Speak with our estate events team to arrange a private tour of the house, gardens and dining spaces.",
+      },
+    ],
+    ctaLabel: "Enquire about Montalto House",
+    ctaHref: "#enquire",
+    external: false,
+  },
+  {
+    id: "groups-schools",
+    label: "Groups & Schools",
+    optionValue: "Groups & Schools",
+    title: "Tailored heritage tours, outdoor learning and group days out.",
+    summary:
+      "Welcome garden societies, coach groups and school parties for guided estate visits, woodland discovery and pre-arranged hospitality in The Café.",
+    details: [
+      {
+        label: "Group visits",
+        value: "Planned itineraries combining garden walks, estate history and reserved group dining in Ballynahinch.",
+      },
+      {
+        label: "School programmes",
+        value: "Engaging outdoor sessions across woodland trails, wildlife habitats and the historic walled garden.",
+      },
+      {
+        label: "Planning support",
+        value: "Send your preferred date and party size below and our team will coordinate admission and refreshments.",
+      },
+    ],
+    ctaLabel: "Plan a group or school visit",
+    ctaHref: "#enquire",
+    external: false,
+  },
+];
+---
+
+<section class="me-section me-planner" id="visit" aria-labelledby="me-planner-title">
+  <div class="me-wrap" data-me-planner>
+    <div class="me-planner-head">
+      <h2 id="me-planner-title">Plan your visit across Montalto Estate.</h2>
+      <div class="me-tabs" role="tablist" aria-label="Montalto Estate experiences">
+        {visitModes.map((mode, idx) => (
+          <button
+            type="button"
+            role="tab"
+            id={`me-tab-${mode.id}`}
+            aria-controls={`me-panel-${mode.id}`}
+            aria-selected={idx === 0 ? "true" : "false"}
+            class:list={["me-tab", idx === 0 && "is-active"]}
+            data-me-tab={mode.id}
+          >
+            {mode.label}
+          </button>
+        ))}
+      </div>
+    </div>
+
+    <div class="me-planner-panels">
+      {visitModes.map((mode, idx) => (
+        <div
+          class="me-panel"
+          role="tabpanel"
+          id={`me-panel-${mode.id}`}
+          aria-labelledby={`me-tab-${mode.id}`}
+          data-me-panel={mode.id}
+          hidden={idx !== 0}
+        >
+          <div class="me-panel-lead">
+            <h3>{mode.title}</h3>
+            <p class="me-body">{mode.summary}</p>
+            <div class="me-panel-action">
+              {mode.external ? (
+                <a
+                  class="me-btn-moss"
+                  href={mode.ctaHref}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  {mode.ctaLabel}
+                </a>
+              ) : (
+                <a
+                  class="me-btn-moss"
+                  href={mode.ctaHref}
+                  data-me-prefill={mode.optionValue}
+                >
+                  {mode.ctaLabel}
+                </a>
+              )}
+            </div>
+          </div>
+
+          <dl class="me-light-ledger">
+            {mode.details.map((row) => (
+              <div class="me-light-ledger-row">
+                <dt>{row.label}</dt>
+                <dd>{row.value}</dd>
+              </div>
+            ))}
+          </dl>
+        </div>
+      ))}
+    </div>
+  </div>
+</section>
+
+<script is:inline>
+  (() => {
+    const root = document.querySelector("[data-me-planner]");
+    if (!root) return;
+    const tabs = [...root.querySelectorAll("[data-me-tab]")];
+    const panels = [...root.querySelectorAll("[data-me-panel]")];
+
+    const activate = (id) => {
+      if (!id) return;
+      const match = tabs.find((t) => t.getAttribute("data-me-tab") === id);
+      if (!match) return;
+      tabs.forEach((t) => {
+        const active = t === match;
+        t.classList.toggle("is-active", active);
+        t.setAttribute("aria-selected", active ? "true" : "false");
+      });
+      panels.forEach((p) => {
+        p.hidden = p.getAttribute("data-me-panel") !== id;
+      });
+    };
+
+    tabs.forEach((btn) => {
+      btn.addEventListener("click", () => activate(btn.getAttribute("data-me-tab")));
+    });
+
+    window.addEventListener("me:select-tab", (e) => {
+      if (e && e.detail && e.detail.id) {
+        activate(e.detail.id);
+      }
+    });
+
+    root.querySelectorAll("[data-me-prefill]").forEach((el) => {
+      el.addEventListener("click", () => {
+        const val = el.getAttribute("data-me-prefill");
+        const select = document.querySelector("[data-me-topic-select]");
+        if (select && val) {
+          select.value = val;
+          select.dispatchEvent(new Event("change", { bubbles: true }));
+        }
+      });
+    });
+  })();
+</script>

@@ -1,0 +1,862 @@
+/* Duality Healthcare: Sunlit Clinical White, Calm Sky-Slate & Cerulean Sanctuary */
+body.concept-duality {
+  --dh-bg: #ffffff;
+  --dh-surface: #f1f6fa;
+  --dh-ink: #0d233a;
+  --dh-muted: #425a70;
+  --dh-line: rgba(13, 35, 58, 0.13);
+  --dh-line-dark: rgba(241, 246, 250, 0.18);
+  --dh-accent: #135d8a;
+  --dh-accent-hover: #0e476b;
+  --dh-ice: #d9edf9;
+  --dh-ice-text: #c2d9ea;
+  --dh-display: "Bricolage Grotesque", sans-serif;
+  --dh-sans: "Inter", sans-serif;
+  --dh-max: 1240px;
+  --dh-gutter: clamp(20px, 4.5vw, 64px);
+  --dh-header-h: 74px;
+  --dh-text-heading: clamp(1.8rem, 3.1vw, 2.45rem);
+  --dh-text-body: 1.0625rem;
+  --dh-text-sm: 0.875rem;
+  --concept-accent: #135d8a;
+  --concept-focus: #135d8a;
+  background: var(--dh-bg);
+  color: var(--dh-ink);
+  font-family: var(--dh-sans);
+  font-size: var(--dh-text-body);
+  line-height: 1.62;
+  margin: 0;
+  -webkit-font-smoothing: antialiased;
+}
+
+body.concept-duality .mm-map-kicker {
+  display: none;
+}
+
+.dh-wrap {
+  width: min(var(--dh-max), calc(100% - (var(--dh-gutter) * 2)));
+  margin: 0 auto;
+}
+
+/* Light translucent clinical header gaining crisp surface separation on scroll */
+.dh-header {
+  display: block;
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  height: var(--dh-header-h);
+  background: transparent;
+  border-bottom: 1px solid transparent;
+  transition: background-color 200ms cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 200ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.dh-header.is-scrolled {
+  background: rgba(255, 255, 255, 0.96);
+  backdrop-filter: blur(12px);
+  border-bottom-color: var(--dh-line);
+}
+
+.dh-header-inner {
+  width: min(var(--dh-max), calc(100% - (var(--dh-gutter) * 2)));
+  margin: 0 auto;
+  height: 100%;
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+  gap: 22px;
+}
+
+.dh-brand {
+  justify-self: start;
+  text-decoration: none;
+  color: var(--dh-ink);
+  font-family: var(--dh-display);
+  font-size: 1.38rem;
+  font-weight: 700;
+  letter-spacing: -0.028em;
+  line-height: 1;
+  white-space: nowrap;
+}
+
+.dh-nav {
+  justify-self: center;
+  display: flex;
+  align-items: center;
+  gap: 26px;
+}
+
+.dh-nav-link {
+  background: none;
+  border: 0;
+  padding: 6px 0;
+  text-decoration: none;
+  color: var(--dh-ink);
+  font-family: var(--dh-sans);
+  font-size: var(--dh-text-sm);
+  font-weight: 500;
+  white-space: nowrap;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  transition: color 160ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.dh-nav-link:hover {
+  color: var(--dh-accent);
+}
+
+/* Selective Clinics visual preview dropdown */
+.dh-dd-wrap {
+  position: relative;
+}
+
+.dh-dd-trigger svg {
+  transition: transform 180ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.dh-dd-wrap.is-open .dh-dd-trigger svg {
+  transform: rotate(180deg);
+}
+
+.dh-dd-panel {
+  position: absolute;
+  top: calc(100% + 14px);
+  left: 50%;
+  transform: translateX(-50%);
+  width: min(580px, 90vw);
+  display: grid;
+  grid-template-columns: minmax(0, 1.18fr) minmax(0, 0.82fr);
+  gap: 14px;
+  padding: 14px;
+  background: var(--dh-bg);
+  color: var(--dh-ink);
+  border: 1px solid var(--dh-line);
+  border-radius: 6px;
+  box-shadow: 0 22px 48px rgba(13, 35, 58, 0.16);
+}
+
+.dh-dd-panel[hidden] {
+  display: none;
+}
+
+.dh-dd-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 4px;
+}
+
+.dh-dd-item {
+  display: grid;
+  gap: 3px;
+  padding: 10px 12px;
+  border-radius: 4px;
+  text-decoration: none;
+  transition: background-color 150ms ease-out;
+}
+
+.dh-dd-item strong {
+  font-size: var(--dh-text-sm);
+  font-weight: 600;
+  color: var(--dh-ink);
+}
+
+.dh-dd-item span {
+  font-size: var(--dh-text-sm);
+  line-height: 1.4;
+  color: var(--dh-muted);
+}
+
+.dh-dd-item:hover,
+.dh-dd-item.is-active {
+  background: var(--dh-surface);
+}
+
+.dh-dd-preview {
+  display: grid;
+  gap: 8px;
+  align-content: start;
+}
+
+.dh-dd-photo {
+  border-radius: 4px;
+  overflow: hidden;
+  background: var(--dh-surface);
+}
+
+.dh-dd-photo img {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 16 / 10;
+  object-fit: cover;
+  display: block;
+}
+
+.dh-dd-note {
+  margin: 0;
+  font-size: var(--dh-text-sm);
+  color: var(--dh-muted);
+  line-height: 1.35;
+}
+
+.dh-header-actions {
+  justify-self: end;
+  display: inline-flex;
+  align-items: center;
+  gap: 18px;
+}
+
+.dh-header-tel {
+  text-decoration: none;
+  color: var(--dh-ink);
+  font-size: var(--dh-text-sm);
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+  transition: color 160ms ease-out;
+}
+
+.dh-header-tel:hover {
+  color: var(--dh-accent);
+}
+
+.dh-header-cta {
+  text-decoration: none;
+  background: var(--dh-accent);
+  color: #ffffff;
+  padding: 10px 18px;
+  border-radius: 4px;
+  font-size: var(--dh-text-sm);
+  font-weight: 600;
+  white-space: nowrap;
+  transition: background-color 160ms ease-out;
+}
+
+.dh-header-cta:hover {
+  background: var(--dh-accent-hover);
+}
+
+/* Sunlit Full-Bleed Clinical Sanctuary Hero */
+.dh-hero {
+  position: relative;
+  margin-top: calc(var(--dh-header-h) * -1);
+  min-height: min(100dvh, 860px);
+  display: flex;
+  align-items: center;
+  overflow: hidden;
+  background: var(--dh-surface);
+}
+
+.dh-sentinel {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 1px;
+  height: 1px;
+  pointer-events: none;
+}
+
+.dh-hero-media {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+}
+
+.dh-hero-media picture {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.dh-hero-media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 62% center;
+  display: block;
+}
+
+/* Soft daylight wash across the left plaster wall while keeping the oak doors bright */
+.dh-hero-wash {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  background:
+    linear-gradient(180deg, rgba(255, 255, 255, 0.72) 0%, rgba(255, 255, 255, 0) 20%),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.92) 0%, rgba(255, 255, 255, 0.8) 38%, rgba(255, 255, 255, 0.14) 56%, rgba(255, 255, 255, 0) 74%);
+  pointer-events: none;
+}
+
+.dh-hero-content {
+  position: relative;
+  z-index: 2;
+  padding-top: calc(var(--dh-header-h) + clamp(48px, 7vh, 86px));
+  padding-bottom: clamp(48px, 7vh, 86px);
+}
+
+.dh-hero-copy {
+  max-width: 600px;
+}
+
+.dh-hero-copy h1 {
+  margin: 0 0 20px;
+  font-family: var(--dh-display);
+  font-weight: 700;
+  font-size: clamp(2.35rem, 4.6vw, 4.1rem);
+  line-height: 1.12;
+  letter-spacing: -0.03em;
+  color: var(--dh-ink);
+}
+
+.dh-hero-copy h1 mark {
+  display: inline;
+  background: var(--dh-ice);
+  color: var(--dh-ink);
+  padding: 0.04em 0.24em;
+  border-radius: 4px;
+  box-decoration-break: clone;
+  -webkit-box-decoration-break: clone;
+}
+
+.dh-hero-sub {
+  margin: 0 0 26px;
+  font-size: var(--dh-text-body);
+  line-height: 1.6;
+  color: var(--dh-ink);
+  max-width: 44ch;
+}
+
+.dh-hero-foot {
+  display: grid;
+  gap: 14px;
+  justify-items: start;
+}
+
+.dh-hero-caption {
+  margin: 0;
+  font-size: var(--dh-text-sm);
+  color: var(--dh-muted);
+}
+
+.dh-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-block-size: 46px;
+  padding: 12px 24px;
+  border: 0;
+  border-radius: 4px;
+  background: var(--dh-accent);
+  color: #ffffff;
+  font-family: var(--dh-sans);
+  font-size: var(--dh-text-sm);
+  font-weight: 600;
+  text-decoration: none;
+  cursor: pointer;
+  width: fit-content;
+  transition: background-color 180ms cubic-bezier(0.22, 1, 0.36, 1),
+    color 180ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.dh-btn:hover {
+  background: var(--dh-accent-hover);
+}
+
+.dh-btn--light {
+  background: #ffffff;
+  color: var(--dh-ink);
+}
+
+.dh-btn--light:hover {
+  background: var(--dh-ice);
+}
+
+/* Clinics & Diagnostics Section */
+.dh-section {
+  padding: clamp(64px, 8vw, 104px) 0;
+}
+
+.dh-clinics {
+  background: var(--dh-bg);
+}
+
+.dh-section-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  flex-wrap: wrap;
+  gap: 24px;
+  margin-bottom: 30px;
+}
+
+.dh-section-intro {
+  min-width: 0;
+}
+
+.dh-section-intro h2,
+.dh-clinical-intro h2,
+.dh-split h2 {
+  margin: 0 0 14px;
+  font-family: var(--dh-display);
+  font-size: var(--dh-text-heading);
+  font-weight: 700;
+  letter-spacing: -0.025em;
+  line-height: 1.1;
+  color: var(--dh-ink);
+}
+
+.dh-body {
+  margin: 0;
+  font-size: var(--dh-text-body);
+  line-height: 1.62;
+  color: var(--dh-muted);
+  max-width: 54ch;
+}
+
+.dh-sheet-slot {
+  flex-shrink: 0;
+}
+
+.dh-sheet-trigger {
+  font-family: var(--dh-sans);
+  font-size: var(--dh-text-sm);
+  font-weight: 600;
+}
+
+.dh-tabs {
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  padding: 4px;
+  background: var(--dh-surface);
+  border: 1px solid var(--dh-line);
+  border-radius: 6px;
+  margin-bottom: clamp(28px, 4vw, 44px);
+  max-width: 100%;
+}
+
+.dh-tab {
+  padding: 9px 16px;
+  border: 0;
+  border-radius: 4px;
+  background: transparent;
+  color: var(--dh-muted);
+  font-family: var(--dh-sans);
+  font-size: var(--dh-text-sm);
+  font-weight: 500;
+  cursor: pointer;
+  transition: background-color 160ms ease-out, color 160ms ease-out;
+}
+
+.dh-tab:hover {
+  color: var(--dh-ink);
+}
+
+.dh-tab.is-active {
+  background: var(--dh-bg);
+  color: var(--dh-ink);
+  font-weight: 600;
+  box-shadow: 0 1px 3px rgba(13, 35, 58, 0.1);
+}
+
+.dh-care-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.06fr) minmax(0, 0.94fr);
+  gap: clamp(32px, 5vw, 68px);
+  align-items: start;
+}
+
+.dh-care-stage,
+.dh-plate-col {
+  min-width: 0;
+}
+
+.dh-panel[hidden] {
+  display: none;
+}
+
+.dh-panel h3 {
+  margin: 0 0 14px;
+  font-family: var(--dh-display);
+  font-size: var(--dh-text-body);
+  font-weight: 700;
+  line-height: 1.45;
+  color: var(--dh-ink);
+}
+
+.dh-panel-summary {
+  margin: 0 0 24px;
+  font-size: var(--dh-text-body);
+  line-height: 1.62;
+  color: var(--dh-muted);
+  max-width: 54ch;
+}
+
+.dh-detail-ledger {
+  margin: 0 0 26px;
+  border-top: 1px solid var(--dh-line);
+}
+
+.dh-detail-row {
+  display: grid;
+  grid-template-columns: minmax(0, 165px) minmax(0, 1fr);
+  gap: 16px;
+  padding: 15px 0;
+  border-bottom: 1px solid var(--dh-line);
+}
+
+.dh-detail-row dt {
+  font-size: var(--dh-text-sm);
+  font-weight: 600;
+  color: var(--dh-accent);
+}
+
+.dh-detail-row dd {
+  margin: 0;
+  font-size: var(--dh-text-body);
+  line-height: 1.56;
+  color: var(--dh-muted);
+}
+
+.dh-plate {
+  margin: 0 0 24px;
+  min-width: 0;
+}
+
+.dh-plate img {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 16 / 10;
+  object-fit: cover;
+  display: block;
+  border-radius: 5px;
+}
+
+.dh-plate figcaption {
+  margin-top: 10px;
+  font-size: var(--dh-text-sm);
+  color: var(--dh-muted);
+}
+
+.dh-quick-links {
+  margin: 0;
+  border-top: 2px solid var(--dh-accent);
+  background: var(--dh-surface);
+  padding: 6px 20px;
+}
+
+.dh-quick-links > div {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 16px;
+  flex-wrap: wrap;
+  padding: 13px 0;
+  border-bottom: 1px solid var(--dh-line);
+}
+
+.dh-quick-links > div:last-child {
+  border-bottom: 0;
+}
+
+.dh-quick-links dt {
+  font-size: var(--dh-text-sm);
+  color: var(--dh-muted);
+  font-weight: 500;
+}
+
+.dh-quick-links dd {
+  margin: 0;
+  font-size: var(--dh-text-sm);
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  overflow-wrap: anywhere;
+}
+
+.dh-quick-links a {
+  color: var(--dh-accent);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+/* Deep Slate Navy Clinical Access Contrast Band */
+.dh-clinical {
+  background: var(--dh-ink);
+  color: #f1f6fa;
+}
+
+.dh-clinical-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 0.88fr) minmax(0, 1.12fr);
+  gap: clamp(32px, 5.5vw, 72px);
+  align-items: start;
+}
+
+.dh-clinical-intro {
+  min-width: 0;
+}
+
+.dh-clinical-intro h2 {
+  color: #ffffff;
+}
+
+.dh-clinical-lead {
+  margin: 0 0 28px;
+  font-size: var(--dh-text-body);
+  line-height: 1.62;
+  color: var(--dh-ice-text);
+  max-width: 46ch;
+}
+
+.dh-clinical-ledger {
+  margin: 0;
+  border-top: 1px solid var(--dh-line-dark);
+  min-width: 0;
+}
+
+.dh-clinical-row {
+  display: grid;
+  grid-template-columns: minmax(0, 210px) minmax(0, 1fr);
+  gap: 20px;
+  padding: 20px 0;
+  border-bottom: 1px solid var(--dh-line-dark);
+}
+
+.dh-clinical-row dt {
+  font-family: var(--dh-display);
+  font-size: var(--dh-text-body);
+  font-weight: 600;
+  color: #ffffff;
+}
+
+.dh-clinical-row dd {
+  margin: 0;
+  font-size: var(--dh-text-body);
+  line-height: 1.6;
+  color: var(--dh-ice-text);
+}
+
+/* Direct Clinic Enquiry Band */
+.dh-enquire {
+  background: var(--dh-surface);
+  border-bottom: 1px solid var(--dh-line);
+}
+
+.dh-split {
+  display: grid;
+  grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+  gap: clamp(32px, 5.5vw, 72px);
+  align-items: start;
+}
+
+.dh-col {
+  min-width: 0;
+}
+
+.dh-ledger {
+  margin: 28px 0 0;
+  border-top: 1px solid var(--dh-line);
+}
+
+.dh-ledger > div {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+  padding: 14px 0;
+  border-bottom: 1px solid var(--dh-line);
+}
+
+.dh-ledger dt {
+  font-size: var(--dh-text-sm);
+  color: var(--dh-muted);
+  font-weight: 500;
+}
+
+.dh-ledger dd {
+  margin: 0;
+  font-size: var(--dh-text-sm);
+  font-weight: 600;
+  color: var(--dh-ink);
+  font-variant-numeric: tabular-nums;
+  overflow-wrap: anywhere;
+  text-align: right;
+}
+
+.dh-ledger a {
+  color: var(--dh-accent);
+  text-decoration: none;
+  transition: color 150ms ease-out;
+}
+
+.dh-ledger a:hover {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.dh-form {
+  background: var(--dh-bg);
+  padding: clamp(24px, 3.2vw, 36px);
+  border-radius: 5px;
+  border: 1px solid var(--dh-line);
+  display: grid;
+  gap: 16px;
+  min-width: 0;
+}
+
+.dh-row {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+}
+
+.dh-form label {
+  display: grid;
+  gap: 7px;
+  font-size: var(--dh-text-sm);
+  font-weight: 600;
+  color: var(--dh-ink);
+  min-width: 0;
+}
+
+.dh-form input,
+.dh-form select,
+.dh-form textarea {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 11px 13px;
+  border: 1px solid rgba(13, 35, 58, 0.2);
+  border-radius: 4px;
+  font-family: inherit;
+  font-size: var(--dh-text-body);
+  background: var(--dh-bg);
+  color: var(--dh-ink);
+  transition: border-color 160ms ease-out;
+}
+
+.dh-form input:focus,
+.dh-form select:focus,
+.dh-form textarea:focus {
+  outline: none;
+  border-color: var(--dh-accent);
+}
+
+/* Map Band */
+.dh-map-band {
+  background: var(--dh-bg);
+}
+
+/* Footer */
+.dh-footer {
+  background: #091a2c;
+  color: #edf3f8;
+  padding: 44px 0;
+}
+
+.dh-footer-inner {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  flex-wrap: wrap;
+  gap: 24px;
+}
+
+.dh-footer strong {
+  font-family: var(--dh-display);
+  font-size: var(--dh-text-body);
+  font-weight: 700;
+  display: block;
+  margin-bottom: 6px;
+  color: #ffffff;
+}
+
+.dh-footer p {
+  margin: 0;
+  font-size: var(--dh-text-sm);
+  color: var(--dh-ice-text);
+}
+
+.dh-footer-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 20px;
+}
+
+.dh-footer-links a {
+  color: var(--dh-ice-text);
+  text-decoration: none;
+  font-size: var(--dh-text-sm);
+  font-variant-numeric: tabular-nums;
+  overflow-wrap: anywhere;
+  transition: color 150ms ease-out;
+}
+
+.dh-footer-links a:hover {
+  color: #ffffff;
+}
+
+@media (max-width: 960px) {
+  .dh-header-inner {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+  }
+
+  .dh-nav,
+  .dh-header-tel {
+    display: none;
+  }
+
+  .dh-hero {
+    min-height: 84dvh;
+    align-items: flex-end;
+  }
+
+  .dh-hero-wash {
+    background:
+      linear-gradient(180deg, rgba(255, 255, 255, 0.84) 0%, rgba(255, 255, 255, 0.14) 24%, rgba(255, 255, 255, 0.88) 60%, rgba(255, 255, 255, 0.96) 100%);
+  }
+
+  .dh-care-grid,
+  .dh-clinical-grid,
+  .dh-split,
+  .dh-row {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .dh-detail-row,
+  .dh-clinical-row {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 6px;
+  }
+
+  .dh-ledger dd {
+    text-align: left;
+  }
+
+  .dh-tab {
+    padding: 8px 12px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .dh-header,
+  .dh-nav-link,
+  .dh-dd-trigger svg,
+  .dh-dd-item,
+  .dh-header-tel,
+  .dh-header-cta,
+  .dh-btn,
+  .dh-tab,
+  .dh-ledger a,
+  .dh-form input,
+  .dh-form select,
+  .dh-form textarea,
+  .dh-footer-links a {
+    transition: none;
+  }
+}

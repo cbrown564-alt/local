@@ -1,0 +1,198 @@
+---
+/* Tullymurry Equestrian Centre — Interactive Riding, Schooling & Livery Matcher.
+   Guides riders and families across lessons, cross-country schooling, holiday camps
+   and livery at 145 Ballydugan Road, Downpatrick, BT30 8HH. */
+interface Props {
+  phone: string;
+  phoneHref: string;
+}
+
+const { phone, phoneHref } = Astro.props;
+
+const ridingTabs = [
+  {
+    id: "lessons",
+    label: "Children and adult lessons",
+    optionValue: "Children & Adult Lessons",
+    heading: "Structured group and private riding tuition at a BHS-Approved Riding Centre.",
+    summary:
+      "Whether a young rider is stepping into stirrups for the first time or an adult rider is building flatwork and jumping confidence, our instructors match horse, pace and group carefully.",
+    rows: [
+      {
+        term: "Tuition format",
+        detail: "Children's and adult group lessons alongside one-to-one private sessions",
+      },
+      {
+        term: "Accreditation",
+        detail: "BHS-Approved Riding Centre welcoming beginners, returning and experienced riders",
+      },
+      {
+        term: "Scheduling",
+        detail: "Booked Monday to Saturday by appointment directly through our Ballydugan Road yard",
+      },
+    ],
+    ctaLabel: "Enquire about riding lessons",
+  },
+  {
+    id: "xc",
+    label: "Cross-country schooling",
+    optionValue: "Cross-Country Schooling",
+    heading: "Cross-country schooling across County Down terrain and seasonal event fixtures.",
+    summary:
+      "Bring your own horse for cross-country schooling ahead of the season or prepare alongside our yard calendar, including Autumn Two Phase fixtures and RDS Qualifier events.",
+    rows: [
+      {
+        term: "Schooling sessions",
+        detail: "Individual and group cross-country schooling slots arranged by appointment",
+      },
+      {
+        term: "Event calendar",
+        detail: "Home to Autumn Two Phase competitions and RDS Qualifier events in County Down",
+      },
+      {
+        term: "Rider preparation",
+        detail: "Ideal for combinations stepping up levels or schooling quietly over varied lines",
+      },
+    ],
+    ctaLabel: "Book cross-country schooling",
+  },
+  {
+    id: "camps",
+    label: "Holiday riding camps",
+    optionValue: "School-Holiday Riding Camps",
+    heading: "School-holiday riding camps combining saddle time with practical horse care.",
+    summary:
+      "During school breaks, young riders spend active days at Tullymurry building riding skills, learning stable management and making friends in a supervised BHS-approved environment.",
+    rows: [
+      {
+        term: "Daily routine",
+        detail: "Structured riding sessions paired with grooming, tacking up and horse care",
+      },
+      {
+        term: "Age and ability",
+        detail: "Grouped thoughtfully by riding experience so every child progresses safely",
+      },
+      {
+        term: "Upcoming dates",
+        detail: "Register interest early ahead of Easter, summer and mid-term holiday camp places",
+      },
+    ],
+    ctaLabel: "Ask about holiday camps",
+  },
+  {
+    id: "livery",
+    label: "Livery and arena hire",
+    optionValue: "Livery & Arena Hire",
+    heading: "Attentive County Down livery options and private arena hire.",
+    summary:
+      "Set in quiet countryside just outside Downpatrick, our yard offers well-kept stabling, calm daily routines and arena access for local owners and visiting riders.",
+    rows: [
+      {
+        term: "Livery options",
+        detail: "Speak directly with the yard office to discuss current stable availability and care packages",
+      },
+      {
+        term: "Arena hire",
+        detail: "Private surface sessions booked in advance for flatwork, pole work or jumping practice",
+      },
+      {
+        term: "Yard desk",
+        detail: phone,
+        href: phoneHref,
+      },
+    ],
+    ctaLabel: "Enquire about livery or hire",
+  },
+];
+---
+
+<section class="te-section te-stage" id="riding" aria-labelledby="te-riding-title">
+  <div class="te-wrap te-stage-grid">
+    <div class="te-col">
+      <h2 id="te-riding-title">Lessons, cross-country schooling, holiday camps and livery.</h2>
+
+      <div class="te-tabs" role="tablist" aria-label="Riding lessons, schooling, camps and livery" data-te-tabs>
+        {ridingTabs.map((tab, idx) => (
+          <button
+            type="button"
+            role="tab"
+            id={`te-tab-${tab.id}`}
+            aria-selected={idx === 0 ? "true" : "false"}
+            aria-controls={`te-panel-${tab.id}`}
+            tabindex={idx === 0 ? 0 : -1}
+            class:list={["te-tab", idx === 0 && "is-active"]}
+            data-te-tab={tab.id}
+          >
+            {tab.label}
+          </button>
+        ))}
+      </div>
+
+      {ridingTabs.map((tab, idx) => (
+        <article
+          id={`te-panel-${tab.id}`}
+          role="tabpanel"
+          aria-labelledby={`te-tab-${tab.id}`}
+          hidden={idx !== 0}
+          class="te-panel"
+          data-te-panel={tab.id}
+        >
+          <h3>{tab.heading}</h3>
+          <p class="te-panel-copy">{tab.summary}</p>
+          <dl class="te-stage-ledger">
+            {tab.rows.map((row) => (
+              <div class="te-stage-row">
+                <dt>{row.term}</dt>
+                <dd>
+                  {row.href ? <a href={row.href}>{row.detail}</a> : row.detail}
+                </dd>
+              </div>
+            ))}
+          </dl>
+          <a
+            class="te-btn te-btn--light"
+            href="#enquire"
+            data-te-prefill={tab.optionValue}
+          >
+            {tab.ctaLabel}
+          </a>
+        </article>
+      ))}
+    </div>
+
+    <div class="te-col" id="yard">
+      <figure class="te-plate">
+        <picture>
+          <source
+            srcset="/media/concepts/tullymurry-equestrian/tullymurry-stables-yard-640.webp 640w, /media/concepts/tullymurry-equestrian/tullymurry-stables-yard-1265.webp 1265w"
+            sizes="(max-width: 960px) 100vw, 46vw"
+            type="image/webp"
+          />
+          <img
+            src="/media/concepts/tullymurry-equestrian/tullymurry-stables-yard.jpg"
+            alt="Chestnut horse looking over a dark green timber stable door in a stone courtyard beside a hanging leather bridle and wooden grooming box"
+            width="1376"
+            height="768"
+            loading="lazy"
+          />
+        </picture>
+        <figcaption>Indicative County Down stone stable yard and livery visualisation.</figcaption>
+      </figure>
+
+      <dl class="te-yard-notes">
+        <div>
+          <dt>Approval</dt>
+          <dd>BHS-Approved Riding Centre</dd>
+        </div>
+        <div>
+          <dt>Fixtures</dt>
+          <dd>Autumn Two Phase and RDS Qualifier events</dd>
+        </div>
+        <div>
+          <dt>Hours</dt>
+          <dd>Monday to Saturday, by appointment</dd>
+        </div>
+      </dl>
+    </div>
+  </div>
+</section>

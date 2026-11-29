@@ -1,0 +1,213 @@
+---
+/* Finnebrogue Woods: Interactive 4-tab woodland experiences switcher on warm daylight linen band. */
+const woodlandModes = [
+  {
+    id: "weddings",
+    label: "Weddings in the Woods",
+    optionValue: "Weddings in the Woods",
+    title: "Celebrate beside a private lake under giant Nordic tipis.",
+    summary:
+      "Exchange vows beneath the canopy and gather friends around open fires and long timber tables in your own secluded stretch of County Down woodland.",
+    details: [
+      {
+        label: "Lakeside tipis",
+        value: "Interlinked canvas tipis set at the water's edge, glowing with warm lighting from afternoon into night.",
+      },
+      {
+        label: "Relaxed celebrations",
+        value: "Space for woodland ceremonies, lakeside drinks, fire-pit evenings and unhurried feasts with your guests.",
+      },
+      {
+        label: "Site visits",
+        value: "Arrange a walk through the woods at 26 Killyleagh Road to picture your wedding season and layout.",
+      },
+    ],
+    ctaLabel: "Enquire about woodland weddings",
+  },
+  {
+    id: "bushcraft",
+    label: "Bushcraft & Wild Cooking",
+    optionValue: "Bushcraft & Wild Cooking",
+    title: "Learn traditional firecraft and cook outdoors over hardwood embers.",
+    summary:
+      "Step off the grid for practical woodland skills, flint-and-steel fire lighting, shelter craft and shared outdoor meals cooked directly over open wood fires.",
+    details: [
+      {
+        label: "Bushcraft skills",
+        value: "Guided sessions covering fire lighting, natural shelter building, carving and outdoor woodcraft.",
+      },
+      {
+        label: "Wild cooking",
+        value: "Prepare seasonal County Down ingredients over glowing hardwood coals with cast-iron skillets and Dutch ovens.",
+      },
+      {
+        label: "Forest School",
+        value: "Hands-on children's woodland sessions encouraging confidence, curiosity and outdoor play under the trees.",
+      },
+    ],
+    ctaLabel: "Enquire about bushcraft sessions",
+  },
+  {
+    id: "fodder",
+    label: "Fodder in the Woods",
+    optionValue: "Fodder in the Woods",
+    title: "Coffee, honest woodland cooking and seasonal outdoor feasts.",
+    summary:
+      "Set right in the clearing, Fodder in the Woods serves fresh coffee, outdoor bakes and fire-cooked gatherings surrounded by pine trees and birdsong.",
+    details: [
+      {
+        label: "Outdoor café",
+        value: "Freshly brewed coffee, hearty seasonal food and open-air seating tucked inside the Downpatrick woods.",
+      },
+      {
+        label: "Woodland feasts",
+        value: "Occasional long-table gatherings celebrating local produce, wood smoke and unhurried company.",
+      },
+      {
+        label: "Group hospitality",
+        value: "Ask our team about catering alongside private woodland walks, bushcraft mornings or family get-togethers.",
+      },
+    ],
+    ctaLabel: "Ask about Fodder in the Woods",
+  },
+  {
+    id: "private-hire",
+    label: "Private Feasts & Hire",
+    optionValue: "Private Feasts & Hire",
+    title: "Bespoke woodland days for teams, celebrations and private groups.",
+    summary:
+      "Bring colleagues, families or clubs together away from hotel meeting rooms for guided bushcraft, fire-cooked lunches and private lakeside hire.",
+    details: [
+      {
+        label: "Corporate woodland days",
+        value: "Practical outdoor team challenges, fire-lighting sessions and relaxed conversation around the embers.",
+      },
+      {
+        label: "Private celebrations",
+        value: "Milestone birthdays, family feasts and seasonal gatherings tailored to your group size and pace.",
+      },
+      {
+        label: "Bespoke planning",
+        value: "Tell us your preferred dates and group numbers below and we will shape a woodland itinerary with you.",
+      },
+    ],
+    ctaLabel: "Plan private hire or a feast",
+  },
+];
+---
+
+<section class="fw-section fw-daylight" id="experiences" aria-labelledby="fw-exp-title">
+  <div class="fw-wrap" data-fw-tabs>
+    <div class="fw-exp-head">
+      <h2 id="fw-exp-title">Four ways to gather in the woods.</h2>
+      <div class="fw-tabs" role="tablist" aria-label="Finnebrogue Woods experiences">
+        {woodlandModes.map((mode, idx) => (
+          <button
+            type="button"
+            role="tab"
+            id={`fw-tab-${mode.id}`}
+            aria-controls={`fw-panel-${mode.id}`}
+            aria-selected={idx === 0 ? "true" : "false"}
+            class:list={["fw-tab", idx === 0 && "is-active"]}
+            data-fw-tab={mode.id}
+          >
+            {mode.label}
+          </button>
+        ))}
+      </div>
+    </div>
+
+    <div class="fw-exp-grid">
+      <div class="fw-exp-stage">
+        {woodlandModes.map((mode, idx) => (
+          <div
+            class="fw-panel"
+            role="tabpanel"
+            id={`fw-panel-${mode.id}`}
+            aria-labelledby={`fw-tab-${mode.id}`}
+            data-fw-panel={mode.id}
+            hidden={idx !== 0}
+          >
+            <h3>{mode.title}</h3>
+            <p class="fw-daylight-body">{mode.summary}</p>
+            <dl class="fw-daylight-ledger">
+              {mode.details.map((row) => (
+                <div class="fw-daylight-ledger-row">
+                  <dt>{row.label}</dt>
+                  <dd>{row.value}</dd>
+                </div>
+              ))}
+            </dl>
+            <div class="fw-panel-action">
+              <a class="fw-btn-pine" href="#enquire" data-fw-prefill={mode.optionValue}>
+                {mode.ctaLabel}
+              </a>
+            </div>
+          </div>
+        ))}
+      </div>
+
+      <figure class="fw-plate">
+        <picture>
+          <source
+            srcset="/media/concepts/finnebrogue-woods/finnebrogue-wild-fire-640.webp 640w, /media/concepts/finnebrogue-woods/finnebrogue-wild-fire-1265.webp 1265w"
+            sizes="(max-width: 960px) 100vw, 45vw"
+            type="image/webp"
+          />
+          <img
+            src="/media/concepts/finnebrogue-woods/finnebrogue-wild-fire.jpg"
+            alt="Cast-iron skillet cooking over glowing hardwood embers in a sheltered County Down woodland clearing"
+            width="1376"
+            height="768"
+            loading="lazy"
+          />
+        </picture>
+        <figcaption>Indicative Finnebrogue Woods hardwood campfire cooking and bushcraft clearing visualisation.</figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<script is:inline>
+  (() => {
+    const root = document.querySelector("[data-fw-tabs]");
+    if (!root) return;
+    const tabs = [...root.querySelectorAll("[data-fw-tab]")];
+    const panels = [...root.querySelectorAll("[data-fw-panel]")];
+
+    const activate = (id) => {
+      if (!id) return;
+      const match = tabs.find((t) => t.getAttribute("data-fw-tab") === id);
+      if (!match) return;
+      tabs.forEach((t) => {
+        const active = t === match;
+        t.classList.toggle("is-active", active);
+        t.setAttribute("aria-selected", active ? "true" : "false");
+      });
+      panels.forEach((p) => {
+        p.hidden = p.getAttribute("data-fw-panel") !== id;
+      });
+    };
+
+    tabs.forEach((btn) => {
+      btn.addEventListener("click", () => activate(btn.getAttribute("data-fw-tab")));
+    });
+
+    window.addEventListener("fw:select-tab", (e) => {
+      if (e && e.detail && e.detail.id) {
+        activate(e.detail.id);
+      }
+    });
+
+    root.querySelectorAll("[data-fw-prefill]").forEach((el) => {
+      el.addEventListener("click", () => {
+        const val = el.getAttribute("data-fw-prefill");
+        const select = document.querySelector("[data-fw-topic-select]");
+        if (select && val) {
+          select.value = val;
+          select.dispatchEvent(new Event("change", { bubbles: true }));
+        }
+      });
+    });
+  })();
+</script>

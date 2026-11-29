@@ -1,0 +1,215 @@
+---
+/* Kilkeel Golf Club — Interactive Visitor & Society Hub.
+   Guides visiting golfers, societies, Play & Stay guests, and Pro Shop enquiries
+   at Mourne Park, 228 Newry Road, Kilkeel, BT34 4LB. */
+interface Props {
+  bookingHref: string;
+  proShopHref: string;
+  phone: string;
+  phoneHref: string;
+}
+
+const { bookingHref, proShopHref, phone, phoneHref } = Astro.props;
+
+const visitorTabs = [
+  {
+    id: "visitor",
+    label: "Visitor tee times",
+    heading: "Eighteen championship parkland holes beneath the Mourne Mountains.",
+    summary:
+      "Laid out across historic Mourne Park on the edge of Kilkeel, our tree-lined parkland course welcomes visitors year-round with live online tee time booking and full clubhouse hospitality.",
+    rows: [
+      {
+        term: "The course",
+        detail: "18-hole championship parkland set within mature Mourne Park woodland and mountain views",
+      },
+      {
+        term: "Online booking",
+        detail: "Reserve visitor tee times directly through the club booking sheet",
+      },
+      {
+        term: "Clubhouse dining",
+        detail: "Warm welcome before and after your round with dining overlooking the parkland",
+      },
+    ],
+    ctaLabel: "Book a visitor tee time ↗",
+    ctaHref: bookingHref,
+    ctaExternal: true,
+    prefill: "",
+  },
+  {
+    id: "societies",
+    label: "Societies and opens",
+    heading: "Visiting golf societies, charity days and open club fixtures.",
+    summary:
+      "From visiting societies travelling across County Down and beyond to seasonal open competitions, our Kilkeel team coordinates tee allocations, nearest-the-pin markers and clubhouse dining.",
+    rows: [
+      {
+        term: "Visiting societies",
+        detail: "Tailored group tee blocks with breakfast, lunch or evening clubhouse dining arranged together",
+      },
+      {
+        term: "Open competitions",
+        detail: "Regular open fixtures across the season welcoming visitors with official handicaps",
+      },
+      {
+        term: "Group desk",
+        detail: "Share your preferred date and party size to hold tee times with our club office",
+      },
+    ],
+    ctaLabel: "Enquire for a society or open",
+    ctaHref: "#enquire",
+    ctaExternal: false,
+    prefill: "Visiting Golf Society or Open Fixture",
+  },
+  {
+    id: "play-stay",
+    label: "Play and stay",
+    heading: "Parkland golf breaks paired with the Mourne coast.",
+    summary:
+      "Combine rounds inside Mourne Park with overnight stays across Kilkeel, Rostrevor and the Mourne coastline. Tell us your preferred dates and group numbers and our office will build your itinerary.",
+    rows: [
+      {
+        term: "Package planning",
+        detail: "Bespoke Play and Stay golf breaks for touring groups, couples and weekend fourballs",
+      },
+      {
+        term: "Mourne setting",
+        detail: "Positioned between Kilkeel harbour, Cranfield shore and Rostrevor on the A2 Newry Road",
+      },
+      {
+        term: "Direct coordination",
+        detail: "Arranged straight through Kilkeel Golf Club with tee times and clubhouse hospitality included",
+      },
+    ],
+    ctaLabel: "Plan a Play and Stay break",
+    ctaHref: "#enquire",
+    ctaExternal: false,
+    prefill: "Play & Stay Package Enquiry",
+  },
+  {
+    id: "pro-shop",
+    label: "Pro shop and coaching",
+    heading: "PGA professional tuition, custom fitting and course-ready essentials.",
+    summary:
+      "Call into the Kilkeel Golf Club Pro Shop before teeing off for equipment, club apparel, trolley and buggy advice, or book individual and group coaching with our PGA professional team.",
+    rows: [
+      {
+        term: "PGA coaching",
+        detail: "Individual swing tuition, short-game sessions and playing lessons on the parkland course",
+      },
+      {
+        term: "Pro shop stock",
+        detail: "Equipment, balls, weather gear and crested club essentials stocked on site",
+      },
+      {
+        term: "Before you play",
+        detail: "Check in with the Pro Shop team on arrival at Mourne Park for course updates and scorecards",
+      },
+    ],
+    ctaLabel: "Visit the PGA Pro Shop ↗",
+    ctaHref: proShopHref,
+    ctaExternal: true,
+    prefill: "",
+  },
+];
+---
+
+<section class="kgc-section kgc-hub" id="visitors" aria-labelledby="kgc-hub-title">
+  <div class="kgc-wrap kgc-hub-grid">
+    <div class="kgc-col">
+      <h2 id="kgc-hub-title">Visitor tee times, societies, Play and Stay and PGA coaching.</h2>
+
+      <div class="kgc-tabs" role="tablist" aria-label="Kilkeel Golf Club visitor guide" data-kgc-tabs>
+        {visitorTabs.map((tab, idx) => (
+          <button
+            type="button"
+            role="tab"
+            id={`kgc-tab-${tab.id}`}
+            aria-selected={idx === 0 ? "true" : "false"}
+            aria-controls={`kgc-panel-${tab.id}`}
+            tabindex={idx === 0 ? 0 : -1}
+            class:list={["kgc-tab", idx === 0 && "is-active"]}
+            data-kgc-tab={tab.id}
+          >
+            {tab.label}
+          </button>
+        ))}
+      </div>
+
+      {visitorTabs.map((tab, idx) => (
+        <article
+          id={`kgc-panel-${tab.id}`}
+          role="tabpanel"
+          aria-labelledby={`kgc-tab-${tab.id}`}
+          hidden={idx !== 0}
+          class="kgc-panel"
+          data-kgc-panel={tab.id}
+        >
+          <h3>{tab.heading}</h3>
+          <p class="kgc-panel-copy">{tab.summary}</p>
+          <dl class="kgc-ledger">
+            {tab.rows.map((row) => (
+              <div class="kgc-ledger-row">
+                <dt>{row.term}</dt>
+                <dd>{row.detail}</dd>
+              </div>
+            ))}
+          </dl>
+          <a
+            class="kgc-btn kgc-btn--emerald"
+            href={tab.ctaHref}
+            target={tab.ctaExternal ? "_blank" : undefined}
+            rel={tab.ctaExternal ? "noopener noreferrer" : undefined}
+            data-kgc-prefill={tab.prefill || undefined}
+          >
+            {tab.ctaLabel}
+          </a>
+        </article>
+      ))}
+    </div>
+
+    <div class="kgc-col" id="clubhouse">
+      <figure class="kgc-plate">
+        <picture>
+          <source
+            srcset="/media/concepts/kilkeel-golf-club/kilkeel-clubhouse-green-640.webp 640w, /media/concepts/kilkeel-golf-club/kilkeel-clubhouse-green-1265.webp 1265w"
+            sizes="(max-width: 960px) 100vw, 46vw"
+            type="image/webp"
+          />
+          <img
+            src="/media/concepts/kilkeel-golf-club/kilkeel-clubhouse-green.jpg"
+            alt="Stone clubhouse veranda overlooking a manicured parkland 18th green, bunker and mature trees with the Mourne Mountains rising behind"
+            width="1376"
+            height="768"
+            loading="lazy"
+          />
+        </picture>
+        <figcaption>Indicative clubhouse terrace and 18th green visualisation.</figcaption>
+      </figure>
+
+      <dl class="kgc-quick-ledger">
+        <div>
+          <dt>Visitor tee times</dt>
+          <dd>
+            <a href={bookingHref} target="_blank" rel="noopener noreferrer">
+              kilkeelgolfclub.com/book ↗
+            </a>
+          </dd>
+        </div>
+        <div>
+          <dt>PGA Pro Shop</dt>
+          <dd>
+            <a href={proShopHref} target="_blank" rel="noopener noreferrer">
+              Pro Shop &amp; coaching ↗
+            </a>
+          </dd>
+        </div>
+        <div>
+          <dt>Club office</dt>
+          <dd><a href={phoneHref}>{phone}</a></dd>
+        </div>
+      </dl>
+    </div>
+  </div>
+</section>

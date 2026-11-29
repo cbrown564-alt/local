@@ -1,0 +1,819 @@
+---
+import ConceptLayout from "../_shell/ConceptLayout.astro";
+import LocalAreaMap from "../_shell/LocalAreaMap.astro";
+import SpecimenSheet from "../_shell/SpecimenSheet.astro";
+import "./styles.css";
+
+/* Duality Healthcare
+   7 Savages Terrace, Newry, County Down, BT35 6AT.
+   Phone: 0330 094 6522 · Email: info@dualityhealthcare.com.
+   Book a visit: https://portal.dualityhealthcare.com/book-visit
+   Online GP: https://dualityhealthcare.com/online-gp/ */
+const phone = "0330 094 6522";
+const phoneHref = "tel:+443300946522";
+const email = "info@dualityhealthcare.com";
+const bookingHref = "https://portal.dualityhealthcare.com/book-visit";
+const onlineGpHref = "https://dualityhealthcare.com/online-gp/";
+const mapsHref =
+  "https://www.google.com/maps/search/?api=1&query=Duality+Healthcare+7+Savages+Terrace+Newry+BT35+6AT";
+
+const clinicDropdown = [
+  {
+    id: "private-gp",
+    title: "Private GP",
+    desc: "Same-day in-clinic, online and urgent private GP consultations in Newry.",
+    img: "/media/concepts/duality-healthcare/duality-consultation-suite-640.webp",
+    note: "7 Savages Terrace, Newry",
+  },
+  {
+    id: "diagnostics",
+    title: "Scans and diagnostics",
+    desc: "Ultrasound, heart scans, Fibroscan and blood, allergy, heart and lung checks.",
+    img: "/media/concepts/duality-healthcare/duality-clinic-reception-640.webp",
+    note: "In-clinic diagnostic testing",
+  },
+  {
+    id: "specialist",
+    title: "Specialist clinics",
+    desc: "Women's, men's, fertility, skin, mental health and ADHD assessments.",
+    img: "/media/concepts/duality-healthcare/duality-consultation-suite-640.webp",
+    note: "Dedicated clinical pathways",
+  },
+  {
+    id: "procedures",
+    title: "Minor surgery",
+    desc: "Minor surgical procedures, clinical injections and contraception appointments.",
+    img: "/media/concepts/duality-healthcare/duality-clinic-reception-640.webp",
+    note: "Calm, unhurried clinical suites",
+  },
+];
+
+const clinicTabs = [
+  {
+    id: "private-gp",
+    label: "Private GP",
+    optionValue: "Private GP Appointment (In-Clinic or Online)",
+    heading: "Same-day in-clinic, online and urgent private GP appointments.",
+    summary:
+      "See a private GP at 7 Savages Terrace in Newry or consult online with unhurried appointment times, direct prescriptions, referrals and follow-up care.",
+    rows: [
+      {
+        term: "In-clinic GP",
+        detail: "Face-to-face same-day and routine consultations in our Newry clinic suites",
+      },
+      {
+        term: "Online GP",
+        detail: "Remote private GP consultations booked directly without travelling to clinic",
+      },
+      {
+        term: "Urgent appointments",
+        detail: "Rapid access when you need clinical assessment, treatment or onward referral quickly",
+      },
+    ],
+    ctaLabel: "Book a GP visit online ↗",
+    ctaHref: bookingHref,
+    ctaExternal: true,
+  },
+  {
+    id: "specialist",
+    label: "Specialist clinics",
+    optionValue: "Specialist Clinic Consultation",
+    heading: "Women's, men's, fertility, skin, mental health and ADHD care.",
+    summary:
+      "Targeted private clinics addressing specific stages of health with clear diagnostic pathways, dedicated consultation time and confidential follow-up.",
+    rows: [
+      {
+        term: "Women's and men's health",
+        detail: "Dedicated consultations covering hormone health, preventive screening and fertility support",
+      },
+      {
+        term: "Skin clinics",
+        detail: "Clinical dermatology assessments, mole checks and skin treatment pathways",
+      },
+      {
+        term: "Mental health and ADHD",
+        detail: "Structured mental health consultations and private ADHD assessments",
+      },
+    ],
+    ctaLabel: "Book a specialist visit ↗",
+    ctaHref: bookingHref,
+    ctaExternal: true,
+  },
+  {
+    id: "diagnostics",
+    label: "Tests and scans",
+    optionValue: "Tests, Health Checks & Diagnostic Scans",
+    heading: "Ultrasound, heart scans, Fibroscan and comprehensive health checks.",
+    summary:
+      "Access prompt diagnostic imaging and laboratory screening in Newry with clinician-explained results and straightforward next steps.",
+    rows: [
+      {
+        term: "Diagnostic imaging",
+        detail: "Private ultrasound scans, heart scans and non-invasive Fibroscan liver assessments",
+      },
+      {
+        term: "Blood and allergy tests",
+        detail: "Targeted blood panels, biomarker profiles and clinical allergy testing",
+      },
+      {
+        term: "Heart and lung checks",
+        detail: "Structured cardiovascular and respiratory health assessments in clinic",
+      },
+    ],
+    ctaLabel: "Schedule a scan or test ↗",
+    ctaHref: bookingHref,
+    ctaExternal: true,
+  },
+  {
+    id: "procedures",
+    label: "Minor procedures",
+    optionValue: "Minor Surgery, Injections & Contraception",
+    heading: "Minor surgery, clinical injections and contraception services.",
+    summary:
+      "Safe, clinician-led outpatient procedures performed in calm, modern Newry treatment rooms with clear pre-procedure guidance and aftercare.",
+    rows: [
+      {
+        term: "Minor surgery",
+        detail: "Outpatient removal of benign skin lesions, cysts and lipomas under local anaesthetic",
+      },
+      {
+        term: "Clinical injections",
+        detail: "Targeted therapeutic and joint injections delivered by experienced clinicians",
+      },
+      {
+        term: "Contraception care",
+        detail: "Private contraception consultations, fitting and ongoing clinical advice",
+      },
+    ],
+    ctaLabel: "Enquire about a procedure",
+    ctaHref: "#enquire",
+    ctaExternal: false,
+  },
+];
+
+const sheetGroups = [
+  {
+    id: "private-gp",
+    label: "Private GP",
+    items: [
+      {
+        name: "Same-Day In-Clinic GP",
+        note: "Unhurried face-to-face private GP consultations at 7 Savages Terrace, Newry.",
+        meta: "Book online ↗",
+      },
+      {
+        name: "Online GP Consultations",
+        note: "Remote GP appointments, clinical advice, prescriptions and referrals from home.",
+        meta: "Online GP",
+      },
+      {
+        name: "Urgent GP Appointments",
+        note: "Prompt clinical assessment when symptoms cannot wait for a routine appointment.",
+        meta: "Same-day access",
+      },
+    ],
+  },
+  {
+    id: "specialist",
+    label: "Specialist Clinics",
+    items: [
+      {
+        name: "Women's & Men's Health Clinics",
+        note: "Focused consultations for preventive screening, hormone care and ongoing wellbeing.",
+        meta: "Newry clinic",
+      },
+      {
+        name: "Fertility & Skin Clinics",
+        note: "Private fertility investigations alongside dedicated clinical skin assessments.",
+        meta: "Specialist care",
+      },
+      {
+        name: "Mental Health & ADHD Assessments",
+        note: "Confidential mental health consultations and structured private ADHD pathways.",
+        meta: "By appointment",
+      },
+    ],
+  },
+  {
+    id: "diagnostics",
+    label: "Tests & Scans",
+    items: [
+      {
+        name: "Ultrasound, Heart Scans & Fibroscan",
+        note: "Prompt diagnostic imaging with clear clinician reporting.",
+        meta: "Diagnostics",
+      },
+      {
+        name: "Blood & Allergy Testing",
+        note: "Comprehensive private blood profiles and targeted allergy investigations.",
+        meta: "Lab panels",
+      },
+      {
+        name: "Heart & Lung Health Checks",
+        note: "Cardiovascular and respiratory screening appointments in clinic.",
+        meta: "Health checks",
+      },
+    ],
+  },
+  {
+    id: "procedures",
+    label: "Minor Procedures",
+    items: [
+      {
+        name: "Minor Surgery",
+        note: "Outpatient minor surgical procedures in calm Newry treatment rooms.",
+        meta: "Local anaesthetic",
+      },
+      {
+        name: "Clinical Injections",
+        note: "Therapeutic and targeted injections administered by our clinical team.",
+        meta: "In clinic",
+      },
+      {
+        name: "Contraception Services",
+        note: "Private contraception consultations, fitting and follow-up support.",
+        meta: "Confidential",
+      },
+    ],
+  },
+];
+
+const carePathways = [
+  {
+    term: "Same-day and urgent GP",
+    detail:
+      "Book directly through our live patient portal for face-to-face Newry consultations or remote Online GP sessions.",
+  },
+  {
+    term: "Diagnostics under one roof",
+    detail:
+      "Ultrasound, heart scans, Fibroscan and blood, allergy, heart and lung checks coordinated without hospital delays.",
+  },
+  {
+    term: "Specialist clinics",
+    detail:
+      "Dedicated women's, men's, fertility and skin clinics alongside private mental health and ADHD assessments.",
+  },
+  {
+    term: "Minor surgery and procedures",
+    detail:
+      "Outpatient minor surgery, therapeutic injections and contraception appointments at 7 Savages Terrace.",
+  },
+];
+---
+
+<ConceptLayout
+  title="Duality Healthcare: Private GP, Scans and Specialist Clinics, Newry"
+  slug="duality-healthcare"
+  bodyClass="concept-page concept-duality"
+  businessName="Duality Healthcare"
+  town="Newry"
+  bannerNote="Imagery comprises indicative Newry clinic reception and private consultation suite visualisations."
+>
+  <header class="dh-header" data-dh-header>
+    <div class="dh-header-inner">
+      <a class="dh-brand" href="#top">Duality Healthcare</a>
+
+      <nav class="dh-nav" aria-label="Primary">
+        <div class="dh-dd-wrap" data-dh-dd>
+          <button
+            type="button"
+            class="dh-nav-link dh-dd-trigger"
+            aria-expanded="false"
+            aria-controls="dh-clinics-menu"
+            data-dh-dd-trigger
+          >
+            <span>Clinics</span>
+            <svg width="11" height="11" viewBox="0 0 12 12" fill="none" aria-hidden="true">
+              <path
+                d="M2.5 4.5L6 8l3.5-3.5"
+                stroke="currentColor"
+                stroke-width="1.5"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              />
+            </svg>
+          </button>
+          <div class="dh-dd-panel" id="dh-clinics-menu" hidden data-dh-dd-panel>
+            <ul class="dh-dd-list">
+              {clinicDropdown.map((item, idx) => (
+                <li>
+                  <a
+                    href="#clinics"
+                    class:list={["dh-dd-item", idx === 0 && "is-active"]}
+                    data-dh-dd-item
+                    data-tab-target={item.id}
+                    data-img={item.img}
+                    data-note={item.note}
+                  >
+                    <strong>{item.title}</strong>
+                    <span>{item.desc}</span>
+                  </a>
+                </li>
+              ))}
+            </ul>
+            <div class="dh-dd-preview" aria-hidden="true">
+              <div class="dh-dd-photo">
+                <img
+                  src={clinicDropdown[0].img}
+                  alt=""
+                  width="640"
+                  height="357"
+                  data-dh-dd-img
+                />
+              </div>
+              <p class="dh-dd-note" data-dh-dd-note>{clinicDropdown[0].note}</p>
+            </div>
+          </div>
+        </div>
+        <a class="dh-nav-link" href={onlineGpHref} target="_blank" rel="noopener noreferrer">
+          Online GP
+        </a>
+        <a class="dh-nav-link" href="#enquire">Enquire</a>
+        <a class="dh-nav-link" href="#location">Newry</a>
+      </nav>
+
+      <div class="dh-header-actions">
+        <a class="dh-header-tel" href={phoneHref}>{phone}</a>
+        <a class="dh-header-cta" href={bookingHref} target="_blank" rel="noopener noreferrer">
+          Book a visit
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="dh-hero" aria-labelledby="dh-hero-title">
+      <div class="dh-sentinel" data-dh-sentinel aria-hidden="true"></div>
+
+      <div class="dh-hero-media">
+        <picture>
+          <source
+            srcset="/media/concepts/duality-healthcare/duality-clinic-reception-640.webp 640w, /media/concepts/duality-healthcare/duality-clinic-reception-1265.webp 1265w"
+            sizes="100vw"
+            type="image/webp"
+          />
+          <img
+            src="/media/concepts/duality-healthcare/duality-clinic-reception.jpg"
+            alt="Sunlit modern private medical clinic corridor with smooth porcelain plaster wall, warm oak consultation doors, olive tree and calm waiting bench"
+            width="1376"
+            height="768"
+            loading="eager"
+          />
+        </picture>
+      </div>
+
+      <div class="dh-hero-wash" aria-hidden="true"></div>
+
+      <div class="dh-wrap dh-hero-content">
+        <div class="dh-hero-copy">
+          <h1 id="dh-hero-title">
+            Private GP care<br /><mark>without the wait.</mark>
+          </h1>
+          <p class="dh-hero-sub">
+            Same-day private GP appointments, ultrasound and heart scans, specialist clinics and
+            minor surgery at 7 Savages Terrace in Newry and online.
+          </p>
+          <div class="dh-hero-foot">
+            <a class="dh-btn" href={bookingHref} target="_blank" rel="noopener noreferrer">
+              Book a visit online
+            </a>
+            <p class="dh-hero-caption">Indicative Newry clinic reception visualisation.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="dh-section dh-clinics" id="clinics" aria-labelledby="dh-clinics-title">
+      <div class="dh-wrap">
+        <div class="dh-section-head">
+          <div class="dh-section-intro">
+            <h2 id="dh-clinics-title">Private GP, scans, specialist clinics and minor surgery.</h2>
+            <p class="dh-body">
+              Choose the appointment pathway you need in Newry or online, or browse the complete
+              guide to our clinics, scans and outpatient procedures.
+            </p>
+          </div>
+          <div class="dh-sheet-slot">
+            <SpecimenSheet
+              id="dh-clinics-sheet"
+              triggerLabel="Browse all clinics & tests"
+              kicker="Duality Healthcare, 7 Savages Terrace, Newry"
+              title="Private GP, Specialist Clinics and Diagnostics"
+              subtitle="Book in-clinic or online appointments directly through our patient portal or call 0330 094 6522."
+              groups={sheetGroups}
+              ctaLabel="Book a visit online ↗"
+              ctaHref={bookingHref}
+              ctaExternal={true}
+              secondaryLabel={`Call clinic: ${phone}`}
+              secondaryHref={phoneHref}
+              buttonClass="dh-sheet-trigger"
+            />
+          </div>
+        </div>
+
+        <div class="dh-tabs" role="tablist" aria-label="Duality Healthcare clinics and tests">
+          {clinicTabs.map((tab, idx) => (
+            <button
+              type="button"
+              role="tab"
+              id={`dh-tab-${tab.id}`}
+              aria-selected={idx === 0 ? "true" : "false"}
+              aria-controls={`dh-panel-${tab.id}`}
+              tabindex={idx === 0 ? 0 : -1}
+              class:list={["dh-tab", idx === 0 && "is-active"]}
+              data-dh-tab={tab.id}
+            >
+              {tab.label}
+            </button>
+          ))}
+        </div>
+
+        <div class="dh-care-grid">
+          <div class="dh-care-stage">
+            {clinicTabs.map((tab, idx) => (
+              <article
+                id={`dh-panel-${tab.id}`}
+                role="tabpanel"
+                aria-labelledby={`dh-tab-${tab.id}`}
+                class="dh-panel"
+                data-dh-panel={tab.id}
+                hidden={idx !== 0}
+              >
+                <h3>{tab.heading}</h3>
+                <p class="dh-panel-summary">{tab.summary}</p>
+                <dl class="dh-detail-ledger">
+                  {tab.rows.map((row) => (
+                    <div class="dh-detail-row">
+                      <dt>{row.term}</dt>
+                      <dd>{row.detail}</dd>
+                    </div>
+                  ))}
+                </dl>
+                <a
+                  class="dh-btn"
+                  href={tab.ctaHref}
+                  target={tab.ctaExternal ? "_blank" : undefined}
+                  rel={tab.ctaExternal ? "noopener noreferrer" : undefined}
+                  data-dh-prefill={!tab.ctaExternal ? tab.optionValue : undefined}
+                >
+                  {tab.ctaLabel}
+                </a>
+              </article>
+            ))}
+          </div>
+
+          <div class="dh-plate-col">
+            <figure class="dh-plate">
+              <picture>
+                <source
+                  srcset="/media/concepts/duality-healthcare/duality-consultation-suite-640.webp 640w, /media/concepts/duality-healthcare/duality-consultation-suite-1265.webp 1265w"
+                  sizes="(max-width: 960px) 100vw, 45vw"
+                  type="image/webp"
+                />
+                <img
+                  src="/media/concepts/duality-healthcare/duality-consultation-suite.jpg"
+                  alt="Bright private clinical consultation suite with frosted daylight glazing, oak desk, examination couch and stethoscope"
+                  width="1376"
+                  height="768"
+                  loading="lazy"
+                />
+              </picture>
+              <figcaption>Indicative private consultation suite visualisation.</figcaption>
+            </figure>
+
+            <dl class="dh-quick-links">
+              <div>
+                <dt>Live patient portal</dt>
+                <dd>
+                  <a href={bookingHref} target="_blank" rel="noopener noreferrer">
+                    Book a visit online ↗
+                  </a>
+                </dd>
+              </div>
+              <div>
+                <dt>Remote appointments</dt>
+                <dd>
+                  <a href={onlineGpHref} target="_blank" rel="noopener noreferrer">
+                    Online GP consultations ↗
+                  </a>
+                </dd>
+              </div>
+              <div>
+                <dt>Patient reception</dt>
+                <dd><a href={phoneHref}>{phone}</a></dd>
+              </div>
+            </dl>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="dh-section dh-clinical" id="access" aria-labelledby="dh-access-title">
+      <div class="dh-wrap dh-clinical-grid">
+        <div class="dh-clinical-intro">
+          <h2 id="dh-access-title">Direct clinical care in Newry and online, built around clarity.</h2>
+          <p class="dh-clinical-lead">
+            Whether you need an urgent same-day GP appointment, a diagnostic ultrasound or heart
+            scan, or a specialist consultation, our team guides every step calmly.
+          </p>
+          <a
+            class="dh-btn dh-btn--light"
+            href={onlineGpHref}
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            Explore Online GP ↗
+          </a>
+        </div>
+
+        <dl class="dh-clinical-ledger">
+          {carePathways.map((item) => (
+            <div class="dh-clinical-row">
+              <dt>{item.term}</dt>
+              <dd>{item.detail}</dd>
+            </div>
+          ))}
+        </dl>
+      </div>
+    </section>
+
+    <section class="dh-section dh-enquire" id="enquire" aria-labelledby="dh-enquire-title">
+      <div class="dh-wrap dh-split">
+        <div class="dh-col">
+          <h2 id="dh-enquire-title">Send a clinic enquiry to our Newry reception team.</h2>
+          <p class="dh-body">
+            Ready to book straight away? Use our online patient portal. If you have a question
+            about specialist clinics, scans, minor surgery or ADHD assessments, send a message
+            below and our team will respond directly.
+          </p>
+
+          <dl class="dh-ledger">
+            <div>
+              <dt>Telephone</dt>
+              <dd><a href={phoneHref}>{phone}</a></dd>
+            </div>
+            <div>
+              <dt>Clinic email</dt>
+              <dd><a href={`mailto:${email}`}>{email}</a></dd>
+            </div>
+            <div>
+              <dt>Newry clinic</dt>
+              <dd>7 Savages Terrace, Newry, BT35 6AT</dd>
+            </div>
+            <div>
+              <dt>Direct booking</dt>
+              <dd>
+                <a href={bookingHref} target="_blank" rel="noopener noreferrer">
+                  portal.dualityhealthcare.com ↗
+                </a>
+              </dd>
+            </div>
+          </dl>
+        </div>
+
+        <div class="dh-col">
+          <form class="dh-form" data-dh-form>
+            <div class="dh-row">
+              <label>
+                <span>Your name</span>
+                <input name="name" type="text" required autocomplete="name" placeholder="Full name" />
+              </label>
+              <label>
+                <span>Telephone</span>
+                <input name="phone" type="tel" required autocomplete="tel" placeholder="028, 0330 or 07..." />
+              </label>
+            </div>
+            <div class="dh-row">
+              <label>
+                <span>Clinic or service</span>
+                <select name="service" data-dh-service-select>
+                  <option value="Private GP Appointment (In-Clinic or Online)">
+                    Private GP appointment
+                  </option>
+                  <option value="Specialist Clinic Consultation">
+                    Women's, men's, fertility or skin clinic
+                  </option>
+                  <option value="Tests, Health Checks & Diagnostic Scans">
+                    Ultrasound, heart scan, Fibroscan or blood check
+                  </option>
+                  <option value="Minor Surgery, Injections & Contraception">
+                    Minor surgery, injections or contraception
+                  </option>
+                  <option value="Mental Health & ADHD Assessment">
+                    Mental health or ADHD assessment
+                  </option>
+                </select>
+              </label>
+              <label>
+                <span>Consultation format</span>
+                <select name="format">
+                  <option value="In-clinic at 7 Savages Terrace, Newry">In-clinic (Newry)</option>
+                  <option value="Online GP appointment">Online consultation</option>
+                  <option value="Either in-clinic or online">Either in-clinic or online</option>
+                </select>
+              </label>
+            </div>
+            <label>
+              <span>How can our team help?</span>
+              <textarea
+                name="notes"
+                rows="3"
+                placeholder="Preferred appointment timing, scan or clinic question, or call-back preference."
+              ></textarea>
+            </label>
+            <button class="dh-btn" type="submit">Send clinic enquiry</button>
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <section class="dh-section dh-map-band" id="location" aria-label="Duality Healthcare Newry clinic map">
+      <div class="dh-wrap">
+        <LocalAreaMap
+          id="dh-map"
+          kicker=""
+          businessName="Duality Healthcare"
+          address="7 Savages Terrace, Newry, BT35 6AT"
+          lat={54.1783}
+          lon={-6.3419}
+          tone="light"
+          spanKm={16}
+          mapHref={mapsHref}
+          markers={[
+            { name: "Newry City", lat: 54.175, lon: -6.34, note: "Central Newry", side: "r" },
+            { name: "Bessbrook", lat: 54.195, lon: -6.395, note: "8 mins north-west", side: "l" },
+            { name: "Warrenpoint", lat: 54.099, lon: -6.249, note: "13 mins south-east", side: "r" },
+            { name: "Camlough", lat: 54.175, lon: -6.41, note: "10 mins west", side: "l" },
+          ]}
+        />
+      </div>
+    </section>
+  </main>
+
+  <footer class="dh-footer">
+    <div class="dh-wrap dh-footer-inner">
+      <div>
+        <strong>Duality Healthcare</strong>
+        <p>7 Savages Terrace, Newry, County Down, BT35 6AT</p>
+      </div>
+      <div class="dh-footer-links">
+        <a href={phoneHref}>{phone}</a>
+        <a href={`mailto:${email}`}>{email}</a>
+        <a href={bookingHref} target="_blank" rel="noopener noreferrer">Book a visit ↗</a>
+        <a href={onlineGpHref} target="_blank" rel="noopener noreferrer">Online GP ↗</a>
+        <a href={mapsHref} target="_blank" rel="noopener noreferrer">Directions ↗</a>
+      </div>
+    </div>
+  </footer>
+
+  <script is:inline>
+    (() => {
+      const header = document.querySelector("[data-dh-header]");
+      const sentinel = document.querySelector("[data-dh-sentinel]");
+      if (header && sentinel && "IntersectionObserver" in window) {
+        const io = new IntersectionObserver(
+          (entries) => {
+            header.classList.toggle("is-scrolled", !entries[0].isIntersecting);
+          },
+          { threshold: 0 },
+        );
+        io.observe(sentinel);
+      }
+
+      const tabs = [...document.querySelectorAll("[data-dh-tab]")];
+      const panels = [...document.querySelectorAll("[data-dh-panel]")];
+      const ddWrap = document.querySelector("[data-dh-dd]");
+      const trigger = ddWrap?.querySelector("[data-dh-dd-trigger]");
+      const ddPanel = ddWrap?.querySelector("[data-dh-dd-panel]");
+      const previewImg = ddWrap?.querySelector("[data-dh-dd-img]");
+      const previewNote = ddWrap?.querySelector("[data-dh-dd-note]");
+      const ddItems = ddWrap ? [...ddWrap.querySelectorAll("[data-dh-dd-item]")] : [];
+
+      const syncDropdown = (id) => {
+        const match = ddItems.find((item) => item.dataset.tabTarget === id);
+        if (!match) return;
+        ddItems.forEach((item) => item.classList.toggle("is-active", item === match));
+        if (previewImg && match.dataset.img) previewImg.src = match.dataset.img;
+        if (previewNote && match.dataset.note) previewNote.textContent = match.dataset.note;
+      };
+
+      const syncSheetFilter = (id) => {
+        const sheet = document.getElementById("dh-clinics-sheet");
+        if (!sheet) return;
+        const pills = [...sheet.querySelectorAll("[data-spec-filter]")];
+        const groups = [...sheet.querySelectorAll("[data-spec-group]")];
+        const target = pills.find((p) => p.getAttribute("data-spec-filter") === id);
+        if (!target) return;
+        pills.forEach((p) => p.classList.toggle("is-active", p === target));
+        groups.forEach((g) => {
+          g.hidden = g.getAttribute("data-spec-group") !== id;
+        });
+      };
+
+      const activateTab = (id, moveFocus = false) => {
+        const target = tabs.find((btn) => btn.getAttribute("data-dh-tab") === id);
+        if (!target) return;
+        tabs.forEach((btn) => {
+          const active = btn === target;
+          btn.classList.toggle("is-active", active);
+          btn.setAttribute("aria-selected", active ? "true" : "false");
+          btn.tabIndex = active ? 0 : -1;
+          if (active && moveFocus) btn.focus();
+        });
+        panels.forEach((panel) => {
+          panel.hidden = panel.getAttribute("data-dh-panel") !== id;
+        });
+        syncDropdown(id);
+        syncSheetFilter(id);
+      };
+
+      tabs.forEach((btn, idx) => {
+        btn.addEventListener("click", () => {
+          const id = btn.getAttribute("data-dh-tab");
+          if (id) activateTab(id);
+        });
+        btn.addEventListener("keydown", (e) => {
+          if (e.key !== "ArrowRight" && e.key !== "ArrowLeft" && e.key !== "Home" && e.key !== "End") return;
+          e.preventDefault();
+          let next = idx;
+          if (e.key === "ArrowRight") next = (idx + 1) % tabs.length;
+          if (e.key === "ArrowLeft") next = (idx - 1 + tabs.length) % tabs.length;
+          if (e.key === "Home") next = 0;
+          if (e.key === "End") next = tabs.length - 1;
+          const nextId = tabs[next]?.getAttribute("data-dh-tab");
+          if (nextId) activateTab(nextId, true);
+        });
+      });
+
+      if (ddWrap && trigger && ddPanel) {
+        const setOpen = (open) => {
+          ddPanel.hidden = !open;
+          trigger.setAttribute("aria-expanded", open ? "true" : "false");
+          ddWrap.classList.toggle("is-open", open);
+        };
+        trigger.addEventListener("click", (e) => {
+          e.stopPropagation();
+          setOpen(ddPanel.hidden);
+        });
+        document.addEventListener("click", (e) => {
+          if (!ddWrap.contains(e.target)) setOpen(false);
+        });
+        document.addEventListener("keydown", (e) => {
+          if (e.key === "Escape") setOpen(false);
+        });
+        ddItems.forEach((item) => {
+          const preview = () => {
+            ddItems.forEach((i) => i.classList.toggle("is-active", i === item));
+            if (previewImg && item.dataset.img) previewImg.src = item.dataset.img;
+            if (previewNote && item.dataset.note) previewNote.textContent = item.dataset.note;
+          };
+          item.addEventListener("mouseenter", preview);
+          item.addEventListener("focus", preview);
+          item.addEventListener("click", () => {
+            if (item.dataset.tabTarget) activateTab(item.dataset.tabTarget);
+            setOpen(false);
+          });
+        });
+      }
+
+      document.querySelectorAll("[data-dh-prefill]").forEach((link) => {
+        link.addEventListener("click", () => {
+          const value = link.getAttribute("data-dh-prefill");
+          const select = document.querySelector("[data-dh-service-select]");
+          if (select && value) {
+            select.value = value;
+            select.dispatchEvent(new Event("change", { bubbles: true }));
+          }
+        });
+      });
+
+      const form = document.querySelector("[data-dh-form]");
+      if (!form) return;
+      form.addEventListener("submit", (e) => {
+        e.preventDefault();
+        if (!form.reportValidity()) return;
+        const fd = new FormData(form);
+        const subject = `Duality Healthcare Enquiry: ${fd.get("service")} (${fd.get("name")})`;
+        const body = [
+          `Name: ${fd.get("name")}`,
+          `Phone: ${fd.get("phone")}`,
+          `Service: ${fd.get("service")}`,
+          `Format: ${fd.get("format")}`,
+          `Notes: ${fd.get("notes") || "None"}`,
+        ].join("\n");
+        const ev = new CustomEvent("mm:enquiry", {
+          cancelable: true,
+          detail: {
+            to: "info@dualityhealthcare.com",
+            subject,
+            body,
+          },
+        });
+        if (window.dispatchEvent(ev)) {
+          window.location.href = `mailto:info@dualityhealthcare.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+        }
+      });
+    })();
+  </script>
+</ConceptLayout>
