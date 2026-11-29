@@ -1,7 +1,11 @@
 ---
 import ConceptLayout from "../_shell/ConceptLayout.astro";
 import LocalAreaMap from "../_shell/LocalAreaMap.astro";
-import WiSpecMatcher from "./WiSpecMatcher.astro";
+import WiPatch from "./WiPatch.astro";
+import WiRangeSheet from "./WiRangeSheet.astro";
+import WiRoomPlanner from "./WiRoomPlanner.astro";
+import WiSwitch from "./WiSwitch.astro";
+import { ranges } from "./ranges";
 import "./styles.css";
 
 /* Wood Innovations — Springhill Road, Carnbane Industrial Estate, Newry, BT35 6EF
@@ -9,7 +13,13 @@ import "./styles.css";
    Contacts: 028 4177 3366, sales@woodinnovations.com, info@woodinnovations.com.
    Primary flooring distributor serving Northern Ireland, ROI and GB trade and retail stockists:
    Lignum signature range, Engineered & Solid Hardwood, Herringbone & Chevron oak, Laminate,
-   Waterproof Vinyl, Aquaply wall panels, subfloor accessories, and technical installation guidance. */
+   Waterproof Vinyl, Aquaply wall panels, subfloor accessories, and technical installation guidance.
+
+   The page takes its form from the product. One switch in the header chooses the laying
+   pattern (plank, herringbone, chevron) and everything re-lays: the ground of the first
+   screen, the eight range boards, any range opened full-bleed, and the room plan. Tone is
+   the second, quieter axis. Boards and floors are drawn in code (floor-engine.ts); tones
+   are visual tones only and no drawing states a board size, thickness or price. */
 
 const phone = "028 4177 3366";
 const phoneHref = "tel:+442841773366";
@@ -18,58 +28,33 @@ const infoEmail = "info@woodinnovations.com";
 const mapsHref =
   "https://www.google.com/maps/search/?api=1&query=Wood+Innovations+Springhill+Road+Carnbane+Industrial+Estate+Newry+BT35+6EF";
 
-const collectionsDropdown = [
+const supply = [
   {
-    id: "lignum",
-    title: "Lignum Engineered Oak",
-    desc: "Signature multi-layer oak planks suited to underfloor heating and busy rooms.",
-    img: "/media/concepts/wood-innovations/wood-innovations-showroom-640.webp",
-    note: "Carnbane Showroom, Newry",
+    heading: "One dispatch",
+    detail:
+      "Engineered timber, solid hardwood, laminate, waterproof vinyl, Aquaply wall panels, adhesives and underlays on a single Carnbane dispatch.",
   },
   {
-    id: "herringbone",
-    title: "Herringbone & Solid",
-    desc: "Precision parquet blocks, chevron patterns and solid hardwood boards.",
-    img: "/media/concepts/wood-innovations/wood-innovations-oak-detail-640.webp",
-    note: "Hand-finished timber grades",
+    heading: "Technical guidance",
+    detail:
+      "Specification support covering moisture testing, underfloor heating commissioning, expansion tolerances and commercial wear ratings.",
   },
   {
-    id: "aquaply",
-    title: "Aquaply & Vinyl",
-    desc: "Waterproof vinyl flooring, hard-wearing laminate and Aquaply wall panels.",
-    img: "/media/concepts/wood-innovations/wood-innovations-showroom-640.webp",
-    note: "Wet-area and commercial ready",
+    heading: "Trade and stockists",
+    detail:
+      "Trade price lists, hand-sample panels and showroom display stands for independent retailers, contractors and builders.",
   },
   {
-    id: "trade",
-    title: "Trade Accessories",
-    desc: "Underlays, adhesives, trims, damp-proof membranes and technical support.",
-    img: "/media/concepts/wood-innovations/wood-innovations-oak-detail-640.webp",
-    note: "NI, ROI and GB distribution",
+    heading: "Newry and Warrenpoint",
+    detail:
+      "Springhill Road, Carnbane Industrial Estate, Newry, BT35 6EF, building on our heritage at 52A Newry Road, Warrenpoint, BT34 3LD.",
   },
 ];
 
-const tradeCapabilities = [
-  {
-    heading: "Lignum signature collection",
-    detail:
-      "Engineered oak, herringbone and chevron collections curated for independent flooring retailers, architects and residential developments across Northern Ireland, ROI and GB.",
-  },
-  {
-    heading: "Complete subfloor to wall supply",
-    detail:
-      "Consolidate engineered timber, solid hardwood, laminate, waterproof vinyl, Aquaply wall panels, adhesives and underlays on a single Carnbane dispatch.",
-  },
-  {
-    heading: "Technical installation guidance",
-    detail:
-      "Practical specification support covering moisture testing, underfloor heating commissioning, expansion tolerances and commercial wear ratings.",
-  },
-  {
-    heading: "Newry distribution and Warrenpoint roots",
-    detail:
-      "Operating from Springhill Road in Carnbane Industrial Estate, Newry (BT35 6EF), building on long-standing local heritage at 52A Newry Road, Warrenpoint (BT34 3LD).",
-  },
+const enquiryOptions = [
+  ...ranges.map((range) => ({ value: range.value, label: range.title })),
+  { value: "Hand samples", label: "Hand samples" },
+  { value: "Trade account or stockist display", label: "Trade account or stockist display" },
 ];
 ---
 
@@ -79,100 +64,61 @@ const tradeCapabilities = [
   bodyClass="concept-page concept-woodinnovations"
   businessName="Wood Innovations"
   town="Newry"
-  bannerNote="The Carnbane showroom elevation and oak sample plate are indicative flooring visualisations. Trade enquiries route directly to sales@woodinnovations.com or 028 4177 3366."
+  bannerNote="Boards, floors and the room plan are drawn in code and tones are indicative; the Carnbane showroom and oak sample plates are indicative flooring visualisations. Trade enquiries route directly to sales@woodinnovations.com or 028 4177 3366."
 >
   <header class="wi-header" data-wi-header>
     <div class="wi-header-inner">
       <a class="wi-brand" href="#top">Wood Innovations</a>
-
-      <nav class="wi-nav" aria-label="Primary">
-        <div class="wi-dd-wrap" data-wi-dd>
-          <button
-            type="button"
-            class="wi-nav-link wi-dd-trigger"
-            aria-expanded="false"
-            aria-controls="wi-collections-menu"
-            data-wi-dd-trigger
-          >
-            <span>Collections</span>
-            <svg width="11" height="11" viewBox="0 0 12 12" fill="none" aria-hidden="true">
-              <path
-                d="M2.5 4.5L6 8l3.5-3.5"
-                stroke="currentColor"
-                stroke-width="1.5"
-                stroke-linecap="round"
-                stroke-linejoin="round"
-              />
-            </svg>
-          </button>
-          <div class="wi-dd-panel" id="wi-collections-menu" hidden data-wi-dd-panel>
-            <ul class="wi-dd-list">
-              {collectionsDropdown.map((item, idx) => (
-                <li>
-                  <a
-                    href="#specification"
-                    class:list={["wi-dd-item", idx === 0 && "is-active"]}
-                    data-wi-dd-item
-                    data-tab-target={item.id}
-                    data-img={item.img}
-                    data-note={item.note}
-                  >
-                    <strong>{item.title}</strong>
-                    <span>{item.desc}</span>
-                  </a>
-                </li>
-              ))}
-            </ul>
-            <div class="wi-dd-preview" aria-hidden="true">
-              <div class="wi-dd-photo">
-                <img
-                  src={collectionsDropdown[0].img}
-                  alt=""
-                  width="640"
-                  height="357"
-                  data-wi-dd-img
-                />
-              </div>
-              <p class="wi-dd-note" data-wi-dd-note>{collectionsDropdown[0].note}</p>
-            </div>
-          </div>
-        </div>
-        <a class="wi-nav-link" href="#specification">Specification</a>
-        <a class="wi-nav-link" href="#distribution">Distribution</a>
-        <a class="wi-nav-link" href="#trade-enquiry">Trade desk</a>
-        <a class="wi-nav-link" href="#location">Newry</a>
-      </nav>
-
-      <div class="wi-header-actions">
-        <a class="wi-header-tel" href={phoneHref}>{phone}</a>
-        <a class="wi-header-cta" href="#trade-enquiry">Request samples</a>
-      </div>
+      <WiSwitch id="head" tones />
     </div>
   </header>
 
   <main id="top">
-    <section class="wi-hero" aria-labelledby="wi-hero-title">
+    <section class="wi-hero" data-wi-hero aria-labelledby="wi-hero-title">
       <div class="wi-sentinel" data-wi-sentinel aria-hidden="true"></div>
+      <div class="wi-ground" data-wi-ground aria-hidden="true"><canvas></canvas></div>
 
-      <div class="wi-wrap">
-        <div class="wi-hero-lockup">
-          <h1 id="wi-hero-title" class="wi-reveal wi-reveal-1">
-            Architectural timber floors, stocked for trade.
-          </h1>
-          <div class="wi-hero-lead wi-reveal wi-reveal-2">
-            <p>
-              Lignum engineered oak, herringbone, solid hardwood, waterproof vinyl and Aquaply
-              panels distributed from Newry across NI, ROI and GB.
-            </p>
-            <a class="wi-btn" href="#trade-enquiry">Request trade pricing or samples</a>
+      <div class="wi-wrap wi-hero-inner">
+        <div class="wi-hero-head">
+          <div>
+            <p class="wi-kicker">Flooring distribution · Carnbane, Newry</p>
+            <h1 id="wi-hero-title">Timber floors,<br />stocked for trade.</h1>
           </div>
+          <a class="wi-pill wi-pill--solid" href="#enquire">Request samples</a>
         </div>
 
-        <div class="wi-hero-media wi-reveal wi-reveal-3">
+        <WiPatch />
+      </div>
+    </section>
+
+    <WiRoomPlanner />
+
+    <section class="wi-section wi-supply" id="supply" aria-labelledby="wi-supply-title">
+      <div class="wi-wrap wi-supply-grid">
+        <div class="wi-supply-intro">
+          <h2 id="wi-supply-title">From Newry to stockists across NI, ROI and GB.</h2>
+          <p class="wi-body">
+            We supply retail showrooms, flooring contractors and specifiers who need consistent
+            grading, technical clarity and dependable stock.
+          </p>
+        </div>
+
+        <dl class="wi-supply-ledger">
+          {supply.map((item) => (
+            <div>
+              <dt>{item.heading}</dt>
+              <dd>{item.detail}</dd>
+            </div>
+          ))}
+        </dl>
+      </div>
+
+      <div class="wi-wrap wi-plates">
+        <figure class="wi-plate">
           <picture>
             <source
               srcset="/media/concepts/wood-innovations/wood-innovations-showroom-640.webp 640w, /media/concepts/wood-innovations/wood-innovations-showroom-1265.webp 1265w"
-              sizes="(max-width: 1280px) 92vw, 1240px"
+              sizes="(max-width: 760px) 92vw, 720px"
               type="image/webp"
             />
             <img
@@ -180,47 +126,38 @@ const tradeCapabilities = [
               alt="Sunlit architectural timber flooring showroom with herringbone European oak floor, black steel-framed windows and mounted hardwood specimen panels"
               width="1376"
               height="768"
-              loading="eager"
+              loading="lazy"
             />
           </picture>
-        </div>
-
-        <div class="wi-hero-foot">
-          <p class="wi-hero-caption">Indicative Carnbane flooring showroom visualisation.</p>
-        </div>
+          <figcaption>Indicative Carnbane flooring showroom visualisation.</figcaption>
+        </figure>
+        <figure class="wi-plate">
+          <picture>
+            <source
+              srcset="/media/concepts/wood-innovations/wood-innovations-oak-detail-640.webp 640w, /media/concepts/wood-innovations/wood-innovations-oak-detail-1265.webp 1265w"
+              sizes="(max-width: 760px) 92vw, 480px"
+              type="image/webp"
+            />
+            <img
+              src="/media/concepts/wood-innovations/wood-innovations-oak-detail.jpg"
+              alt="Close-up of natural brushed European oak flooring planks and precision herringbone blocks showing timber grain and matte oiled finish"
+              width="1376"
+              height="768"
+              loading="lazy"
+            />
+          </picture>
+          <figcaption>Indicative oak plank and herringbone sample visualisation.</figcaption>
+        </figure>
       </div>
     </section>
 
-    <WiSpecMatcher />
-
-    <section class="wi-section wi-distribution" id="distribution" aria-labelledby="wi-dist-title">
-      <div class="wi-wrap wi-dist-grid">
-        <div class="wi-dist-intro">
-          <h2 id="wi-dist-title">Reliable supply from Newry to stockists across Britain and Ireland.</h2>
-          <p class="wi-body">
-            Wood Innovations partners with retail showrooms, flooring contractors and specifiers who
-            need consistent grading, technical clarity and dependable stock availability.
-          </p>
-        </div>
-
-        <dl class="wi-capability-ledger">
-          {tradeCapabilities.map((item) => (
-            <div class="wi-capability-row">
-              <dt>{item.heading}</dt>
-              <dd>{item.detail}</dd>
-            </div>
-          ))}
-        </dl>
-      </div>
-    </section>
-
-    <section class="wi-section wi-enquiry" id="trade-enquiry" aria-labelledby="wi-enq-title">
+    <section class="wi-section wi-enquiry" id="enquire" aria-labelledby="wi-enq-title">
       <div class="wi-wrap wi-split">
         <div class="wi-col">
           <h2 id="wi-enq-title">Order hand samples or open a trade account.</h2>
           <p class="wi-body">
-            Tell our Carnbane sales desk which flooring or wall panel ranges you are specifying. We
-            can send sample panels, technical fitting sheets or stockist trade terms.
+            Tell our Carnbane sales desk which ranges you are specifying. We can send sample
+            panels, technical fitting sheets or stockist trade terms.
           </p>
 
           <dl class="wi-ledger">
@@ -249,6 +186,13 @@ const tradeCapabilities = [
 
         <div class="wi-col">
           <form class="wi-form" data-wi-form>
+            <div class="wi-ticket" data-wi-ticket hidden>
+              <p>
+                <strong data-wi-ticket-text>Quote for</strong>
+                <span data-wi-ticket-detail></span>
+              </p>
+              <button type="button" data-wi-ticket-clear aria-label="Remove this floor from the enquiry">Remove</button>
+            </div>
             <div class="wi-row">
               <label>
                 <span>Your name</span>
@@ -265,12 +209,11 @@ const tradeCapabilities = [
                 <input name="phone" type="tel" required autocomplete="tel" placeholder="028 or 07..." />
               </label>
               <label>
-                <span>Product collection</span>
+                <span>Range</span>
                 <select name="range" data-wi-range-select>
-                  <option value="Lignum Engineered Oak">Lignum Engineered Oak</option>
-                  <option value="Herringbone, Chevron & Solid Hardwood">Herringbone, Chevron and Solid Hardwood</option>
-                  <option value="Aquaply Wall Panels, Waterproof Vinyl & Laminate">Aquaply Wall Panels, Vinyl and Laminate</option>
-                  <option value="Trade Account, Stockist Display & Accessories">Trade Account and Subfloor Accessories</option>
+                  {enquiryOptions.map((option) => (
+                    <option value={option.value}>{option.label}</option>
+                  ))}
                 </select>
               </label>
             </div>
@@ -279,10 +222,10 @@ const tradeCapabilities = [
               <textarea
                 name="notes"
                 rows="3"
-                placeholder="Approximate square metres, underfloor heating details, sample finishes or delivery postcode..."
+                placeholder="Underfloor heating details, sample finishes or delivery postcode..."
               ></textarea>
             </label>
-            <button class="wi-btn" type="submit">Send sample or trade request</button>
+            <button class="wi-pill wi-pill--solid" type="submit">Send sample or trade request</button>
           </form>
         </div>
       </div>
@@ -326,99 +269,15 @@ const tradeCapabilities = [
     </div>
   </footer>
 
-  <script is:inline>
-    (() => {
-      const header = document.querySelector("[data-wi-header]");
-      const sentinel = document.querySelector("[data-wi-sentinel]");
-      if (header && sentinel && "IntersectionObserver" in window) {
-        const io = new IntersectionObserver(
-          (entries) => {
-            header.classList.toggle("is-scrolled", !entries[0].isIntersecting);
-          },
-          { rootMargin: "-74px 0px 0px 0px", threshold: 0 },
-        );
-        io.observe(sentinel);
-      }
+  <WiRangeSheet />
 
-      const ddWrap = document.querySelector("[data-wi-dd]");
-      const trigger = ddWrap?.querySelector("[data-wi-dd-trigger]");
-      const panel = ddWrap?.querySelector("[data-wi-dd-panel]");
-      const previewImg = ddWrap?.querySelector("[data-wi-dd-img]");
-      const previewNote = ddWrap?.querySelector("[data-wi-dd-note]");
-      const items = ddWrap ? [...ddWrap.querySelectorAll("[data-wi-dd-item]")] : [];
+  <script>
+    import { initWoodInnovations } from "./floor-app";
 
-      const activateSpecTab = (tabId) => {
-        if (!tabId) return;
-        window.dispatchEvent(new CustomEvent("wi:select-tab", { detail: { id: tabId } }));
-      };
-
-      const syncDropdown = (tabId) => {
-        const match = items.find((i) => i.dataset.tabTarget === tabId);
-        if (!match) return;
-        items.forEach((i) => i.classList.toggle("is-active", i === match));
-        if (previewImg && match.dataset.img) previewImg.src = match.dataset.img;
-        if (previewNote && match.dataset.note) previewNote.textContent = match.dataset.note;
-      };
-
-      if (ddWrap && trigger && panel) {
-        const setOpen = (open) => {
-          panel.hidden = !open;
-          trigger.setAttribute("aria-expanded", open ? "true" : "false");
-          ddWrap.classList.toggle("is-open", open);
-        };
-        trigger.addEventListener("click", (e) => {
-          e.stopPropagation();
-          setOpen(panel.hidden);
-        });
-        document.addEventListener("click", (e) => {
-          if (!ddWrap.contains(e.target)) setOpen(false);
-        });
-        document.addEventListener("keydown", (e) => {
-          if (e.key === "Escape") setOpen(false);
-        });
-        items.forEach((item) => {
-          const preview = () => {
-            items.forEach((i) => i.classList.toggle("is-active", i === item));
-            if (previewImg && item.dataset.img) previewImg.src = item.dataset.img;
-            if (previewNote && item.dataset.note) previewNote.textContent = item.dataset.note;
-          };
-          item.addEventListener("mouseenter", preview);
-          item.addEventListener("focus", preview);
-          item.addEventListener("click", () => {
-            activateSpecTab(item.dataset.tabTarget);
-            setOpen(false);
-          });
-        });
-      }
-
-      window.addEventListener("wi:tab-changed", (e) => {
-        if (e && e.detail && e.detail.id) {
-          syncDropdown(e.detail.id);
-        }
-      });
-
-      const form = document.querySelector("[data-wi-form]");
-      if (!form) return;
-      form.addEventListener("submit", (e) => {
-        e.preventDefault();
-        if (!form.reportValidity()) return;
-        const fd = new FormData(form);
-        const subject = `Trade and Sample Enquiry: ${fd.get("range")}`;
-        const body = [
-          `Name: ${fd.get("name")}`,
-          `Company: ${fd.get("company") || "Not specified"}`,
-          `Phone: ${fd.get("phone")}`,
-          `Collection: ${fd.get("range")}`,
-          `Details: ${fd.get("notes") || "None"}`,
-        ].join("\n");
-        const ev = new CustomEvent("mm:enquiry", {
-          cancelable: true,
-          detail: { to: "sales@woodinnovations.com", subject, body },
-        });
-        if (window.dispatchEvent(ev)) {
-          window.location.href = `mailto:sales@woodinnovations.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
-        }
-      });
-    })();
+    if (document.readyState === "loading") {
+      document.addEventListener("DOMContentLoaded", initWoodInnovations);
+    } else {
+      initWoodInnovations();
+    }
   </script>
 </ConceptLayout>

@@ -1,0 +1,35 @@
+---
+/* Wood Innovations — a range opened full-bleed in its own material, with the
+   floor laid beside three short lines. One dialog, eight panels. */
+import WiSwitch from "./WiSwitch.astro";
+import { ranges } from "./ranges";
+---
+
+<dialog class="wi-sheet" data-wi-sheet aria-labelledby="wi-sheet-heading">
+  <div class="wi-sheet-floor" data-wi-sheet-floor aria-hidden="true"><canvas></canvas></div>
+
+  <div class="wi-sheet-bar">
+    <button type="button" class="wi-pill" data-wi-sheet-close>
+      <span aria-hidden="true">←</span> All ranges
+    </button>
+    <WiSwitch id="sheet" />
+  </div>
+
+  <div class="wi-sheet-body" data-wi-sheet-copy>
+    <h2 class="wi-sr" id="wi-sheet-heading" data-wi-sheet-heading>Range</h2>
+    {ranges.map((range) => (
+      <article class="wi-sheet-panel" data-wi-sheet-panel={range.id} data-drawn={range.drawn} hidden>
+        <p class="wi-sheet-no" aria-hidden="true">{range.no}</p>
+        <h3>{range.title}</h3>
+        <ul>
+          {range.lines.map((line) => (
+            <li>{line}</li>
+          ))}
+        </ul>
+        <a class="wi-pill wi-pill--solid" href="#enquire" data-wi-prefill={range.value} data-wi-sheet-close>
+          Ask about this range
+        </a>
+      </article>
+    ))}
+  </div>
+</dialog>

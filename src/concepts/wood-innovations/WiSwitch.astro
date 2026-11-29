@@ -1,0 +1,80 @@
+---
+/* Wood Innovations — the laying-pattern switch, and the quieter tone dots.
+   More than one copy can sit on the page; floor-app.ts keeps them in step.
+   Tones are visual tones only, never product names. */
+interface Props {
+  id: string;
+  tones?: boolean;
+}
+
+const { id, tones = false } = Astro.props;
+
+const patternOptions = [
+  { value: "plank", label: "Plank" },
+  { value: "herringbone", label: "Herringbone" },
+  { value: "chevron", label: "Chevron" },
+];
+
+const toneOptions = [
+  { value: "pale", label: "Pale" },
+  { value: "natural", label: "Natural" },
+  { value: "smoked", label: "Smoked" },
+  { value: "dark", label: "Dark" },
+];
+---
+
+<div class="wi-switch-set">
+  <fieldset class="wi-switch">
+    <legend class="wi-sr">Laying pattern</legend>
+    <span class="wi-switch-name" aria-hidden="true" data-wi-pattern-name>Herringbone</span>
+    <span class="wi-switch-track" data-wi-pattern-scope data-pattern="herringbone">
+      <span class="wi-switch-thumb" aria-hidden="true"></span>
+      {patternOptions.map((option) => (
+        <label class="wi-switch-opt" title={option.label}>
+          <input
+            type="radio"
+            name={`${id}-pattern`}
+            value={option.value}
+            checked={option.value === "herringbone"}
+            data-wi-pattern-input
+          />
+          {option.value === "plank" && (
+            <svg viewBox="0 0 24 16" width="24" height="16" fill="none" aria-hidden="true">
+              <path d="M1 1h22v14H1zM1 5.700h22M1 10.300h22M14 1v4.700M8 5.700v4.600M17 10.300V15" stroke="currentColor" stroke-width="1.3" />
+            </svg>
+          )}
+          {option.value === "herringbone" && (
+            <svg viewBox="0 0 24 16" width="24" height="16" fill="none" aria-hidden="true">
+              <path d="M2 9l6-6 2.500 2.500-6 6zM10.500 5.500l6 6-2.500 2.500-6-6zM14 9l6-6 2.500 2.500-6 6z" stroke="currentColor" stroke-width="1.3" stroke-linejoin="round" />
+            </svg>
+          )}
+          {option.value === "chevron" && (
+            <svg viewBox="0 0 24 16" width="24" height="16" fill="none" aria-hidden="true">
+              <path d="M1 2l5.500 5.500L12 2l5.500 5.500L23 2v5.500L17.500 13 12 7.500 6.500 13 1 7.500zM6.500 7.500V13M12 2v5.500M17.500 7.500V13" stroke="currentColor" stroke-width="1.3" stroke-linejoin="round" />
+            </svg>
+          )}
+          <span class="wi-sr">{option.label}</span>
+        </label>
+      ))}
+    </span>
+  </fieldset>
+
+  {tones && (
+    <fieldset class="wi-dots">
+      <legend class="wi-sr">Tone</legend>
+      {toneOptions.map((option) => (
+        <label class="wi-dot" data-tone={option.value} title={option.label}>
+          <input
+            type="radio"
+            name={`${id}-tone`}
+            value={option.value}
+            checked={option.value === "natural"}
+            data-wi-tone-input
+          />
+          <span class="wi-dot-face" aria-hidden="true"></span>
+          <span class="wi-sr">{option.label}</span>
+        </label>
+      ))}
+    </fieldset>
+  )}
+</div>

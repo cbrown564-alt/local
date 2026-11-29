@@ -1,0 +1,168 @@
+---
+/* Wood Innovations — eight boards, one per range family, laid as a patch of
+   floor. The header switch re-lays them: each board keeps its identity and
+   swings into plank, herringbone or chevron. Positions are worked out here at
+   build time, in container-width units, for a wide and a narrow patch. */
+import { ranges } from "./ranges";
+
+const C = Math.SQRT1_2;
+
+interface Pos {
+  x: number;
+  y: number;
+  r: number;
+  len: number;
+}
+
+interface Spec {
+  /** Board face width, in container-width units */
+  w: number;
+  len: number;
+  /** Chevron boards are longer before the mitre is cut */
+  chevLen: number;
+  gap: number;
+  plankCols: number;
+  plankOffsets: number[];
+  herringPairs: number;
+  chevCols: number;
+}
+
+const wide: Spec = {
+  w: 7,
+  len: 28,
+  chevLen: 36,
+  gap: 0.36,
+  plankCols: 2,
+  plankOffsets: [0, 9.4, 18.8, 28.2],
+  herringPairs: 2,
+  chevCols: 4,
+};
+
+const narrow: Spec = {
+  w: 13,
+  len: 52,
+  chevLen: 72,
+  gap: 0.8,
+  plankCols: 1,
+  plankOffsets: [0, 22, 8, 30, 14, 26, 4, 18],
+  herringPairs: 1,
+  chevCols: 2,
+};
+
+const COUNT = ranges.length;
+
+const plank = (s: Spec): Pos[] =>
+  Array.from({ length: COUNT }, (_, i) => {
+    const row = Math.floor(i / s.plankCols);
+    const col = i % s.plankCols;
+    return {
+      x: s.plankOffsets[row] + s.len / 2 + col * (s.len + s.gap),
+      y: s.w / 2 + row * (s.w + s.gap),
+      r: 0,
+      len: s.len,
+    };
+  });
+
+const herringbone = (s: Spec): Pos[] => {
+  const n = s.len / s.w;
+  const spread = s.w * (1 + (s.gap / s.w) * 0.9);
+  const perCourse = s.herringPairs * 2;
+  return Array.from({ length: COUNT }, (_, i) => {
+    const course = Math.floor(i / perCourse);
+    const within = i % perCourse;
+    const pair = Math.floor(within / 2);
+    const flat = within % 2 === 0;
+    const p = (flat ? n / 2 : n + 0.5) + n * pair + course;
+    const q = (flat ? 0.5 : 1 - n / 2) - n * pair + course;
+    return { x: (p - q) * C * spread, y: (p + q) * C * spread, r: flat ? 45 : -45, len: s.len };
+  });
+};
+
+const chevron = (s: Spec): Pos[] => {
+  const span = (s.chevLen - s.w) * C;
+  const pitch = span + s.gap * 1.4;
+  const coursePitch = s.w / C + s.gap * 1.4;
+  return Array.from({ length: COUNT }, (_, i) => {
+    const course = Math.floor(i / s.chevCols);
+    const col = i % s.chevCols;
+    return { x: (col + 0.5) * pitch, y: course * coursePitch, r: col % 2 === 0 ? 45 : -45, len: s.chevLen };
+  });
+};
+
+const bounds = (pts: Pos[], w: number) => {
+  let minX = Infinity;
+  let maxX = -Infinity;
+  let minY = Infinity;
+  let maxY = -Infinity;
+  for (const p of pts) {
+    const rad = (p.r * Math.PI) / 180;
+    const ex = (Math.abs(Math.cos(rad)) * p.len + Math.abs(Math.sin(rad)) * w) / 2;
+    const ey = (Math.abs(Math.sin(rad)) * p.len + Math.abs(Math.cos(rad)) * w) / 2;
+    minX = Math.min(minX, p.x - ex);
+    maxX = Math.max(maxX, p.x + ex);
+    minY = Math.min(minY, p.y - ey);
+    maxY = Math.max(maxY, p.y + ey);
+  }
+  return { minX, maxX, minY, maxY };
+};
+
+const settle = (s: Spec) => {
+  const raw = { p: plank(s), h: herringbone(s), c: chevron(s) };
+  const boxes = { p: bounds(raw.p, s.w), h: bounds(raw.h, s.w), c: bounds(raw.c, s.w) };
+  const height = Math.max(...Object.values(boxes).map((b) => b.maxY - b.minY)) + 1.2;
+  const place = (pts: Pos[], b: ReturnType<typeof bounds>) => {
+    const dx = (100 - (b.maxX - b.minX)) / 2 - b.minX;
+    const dy = (height - (b.maxY - b.minY)) / 2 - b.minY;
+    return pts.map((p) => ({ ...p, x: p.x + dx, y: p.y + dy }));
+  };
+  return { height, p: place(raw.p, boxes.p), h: place(raw.h, boxes.h), c: place(raw.c, boxes.c) };
+};
+
+const d = settle(wide);
+const m = settle(narrow);
+const f = (n: number) => +n.toFixed(2);
+
+const vars = (i: number) =>
+  (
+    [
+      ["dp", d.p[i]],
+      ["dh", d.h[i]],
+      ["dc", d.c[i]],
+      ["mp", m.p[i]],
+      ["mh", m.h[i]],
+      ["mc", m.c[i]],
+    ] as const
+  )
+    .map(([k, p]) => `--${k}x:${f(p.x)};--${k}y:${f(p.y)};--${k}r:${p.r};--${k}l:${f(p.len)}`)
+    .join(";");
+---
+
+<div class="wi-patch-frame">
+  <ul
+    class="wi-patch"
+    role="list"
+    aria-label="Our ranges"
+    data-wi-patch
+    data-wi-pattern-scope
+    data-pattern="herringbone"
+    style={`--dw:${wide.w};--mw:${narrow.w};--dH:${f(d.height)};--mH:${f(m.height)}`}
+  >
+    {ranges.map((range, i) => (
+      <li class="wi-piece" data-range={range.id} style={`--i:${i};--mat:var(--wi-m${i + 1});${vars(i)}`}>
+        <button type="button" class="wi-piece-face" aria-haspopup="dialog" data-wi-open={range.id}>
+          <span class="wi-piece-no" aria-hidden="true">{range.no}</span>
+          <span class="wi-sr">{range.title}</span>
+        </button>
+      </li>
+    ))}
+  </ul>
+
+  <ol class="wi-legend" aria-hidden="true">
+    {ranges.map((range) => (
+      <li data-wi-legend={range.id}>
+        <span>{range.no}</span>
+        {range.short}
+      </li>
+    ))}
+  </ol>
+</div>
