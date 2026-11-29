@@ -1,0 +1,218 @@
+---
+/* Lee Opticians — the duochrome, and "one, or two?"
+   The hero is the panel itself: red half, green half, one lens standing in
+   each. A tap chooses; the chosen colour floods the panel, the lenses flip and
+   the next pair stands in. Two or three answers converge on one of the five
+   verified services, and "About the same" (the answer a duochrome test is
+   looking for) settles it at once on an eye examination.
+
+   When it settles the panel reads clear and the room lights come up: the page
+   has two complete states, lights down for the test and lights up after it.
+
+   It sorts appointments; it does not measure sight. The two lens controls are
+   the same DOM buttons throughout, so focus stays put while they flip. Step
+   one is server-rendered, and the "see all five / book directly" line under
+   the panel is always there. */
+import { services, practices } from "./services";
+
+const steps = {
+  start: {
+    opts: [
+      { title: "A check", sub: "I'd like my eyes looked at.", next: "check" },
+      { title: "A change", sub: "I'd like something new to wear.", next: "wear" },
+    ],
+    same: "exam",
+  },
+  check: {
+    opts: [
+      { title: "My sight", sub: "It's due a test, or it has changed.", service: "exam" },
+      { title: "My comfort", sub: "Gritty, watery or tired eyes.", service: "dry" },
+    ],
+    same: "exam",
+  },
+  wear: {
+    opts: [
+      { title: "Frames", sub: "Styled and fitted to me.", service: "dispense" },
+      { title: "No frames", sub: "Lenses instead of glasses.", next: "lenses" },
+    ],
+    same: "dispense",
+  },
+  lenses: {
+    opts: [
+      { title: "By day", sub: "Lenses I wear while I'm awake.", service: "contact" },
+      { title: "By night", sub: "Lenses I wear only while I sleep.", service: "night" },
+    ],
+    same: "contact",
+  },
+};
+
+const first = steps.start;
+const halves = [
+  { num: "1", say: "One.", tone: "red" },
+  { num: "2", say: "Two.", tone: "green" },
+];
+const serviceMap = Object.fromEntries(
+  services.map((s) => [s.id, { no: s.no, name: s.name, short: s.short, value: s.value, line: s.lines.join(" ") }]),
+);
+---
+
+<div class="lo-duo" data-lo-duo role="group" aria-labelledby="lo-hero-title">
+  <div class="lo-duo-halves" data-lo-halves>
+    {halves.map((half, idx) => (
+      <button type="button" class={`lo-half lo-half--${half.tone}`} data-lo-opt={idx} aria-keyshortcuts={half.num}>
+        <span class="lo-half-lens">
+          <span class="lo-half-tab" aria-hidden="true">{half.num}</span>
+          <span class="mm-visually-hidden">{half.say}</span>
+          <strong data-lo-title>{first.opts[idx].title}</strong>
+        </span>
+        <span class="lo-half-sub" data-lo-sub>{first.opts[idx].sub}</span>
+      </button>
+    ))}
+  </div>
+
+  <button type="button" class="lo-same" data-lo-same aria-keyshortcuts="0">About the same</button>
+
+  <div class="lo-clear" data-lo-clear hidden>
+    <span class="lo-clear-acuity" aria-hidden="true">6/6</span>
+    <div class="lo-clear-body">
+      <p class="lo-clear-kicker">Clear</p>
+      <h2 class="lo-clear-name" tabindex="-1" data-lo-out="name"></h2>
+      <p class="lo-clear-line" data-lo-out="line"></p>
+      <div class="lo-clear-book">
+        <span class="lo-clear-label">Book it in</span>
+        <div class="lo-pills">
+          {practices.map((p) => (
+            <a class="lo-pill lo-pill--ink" href="#enquire" data-lo-book-branch={p.value}>{p.label}</a>
+          ))}
+        </div>
+      </div>
+      <button type="button" class="lo-pill" data-lo-restart>One, or two? again</button>
+    </div>
+  </div>
+
+  <p class="mm-visually-hidden" aria-live="polite" data-lo-live></p>
+</div>
+
+<script is:inline define:vars={{ steps, serviceMap }}>
+  (() => {
+    const root = document.querySelector("[data-lo-duo]");
+    if (!root) return;
+
+    const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const halves = [...root.querySelectorAll("[data-lo-opt]")];
+    const sameBtn = root.querySelector("[data-lo-same]");
+    const clear = root.querySelector("[data-lo-clear]");
+    const live = root.querySelector("[data-lo-live]");
+    const out = (key) => root.querySelector(`[data-lo-out="${key}"]`);
+    const spoken = ["One", "Two"];
+
+    let stepId = "start";
+    let settled = null;
+    let busy = false;
+
+    const setLights = (state) => {
+      window.dispatchEvent(new CustomEvent("lo:lights", { detail: { state } }));
+    };
+
+    const paint = () => {
+      const step = steps[stepId];
+      halves.forEach((btn, idx) => {
+        btn.querySelector("[data-lo-title]").textContent = step.opts[idx].title;
+        btn.querySelector("[data-lo-sub]").textContent = step.opts[idx].sub;
+      });
+      live.textContent = `${step.opts
+        .map((opt, idx) => `${spoken[idx]}: ${opt.title}. ${opt.sub}`)
+        .join(" ")} Or: about the same.`;
+    };
+
+    const settle = (serviceId) => {
+      const service = serviceMap[serviceId];
+      settled = service;
+      out("name").textContent = service.name;
+      out("line").textContent = service.line;
+      root.classList.add("is-clear");
+      halves.forEach((btn) => (btn.tabIndex = -1));
+      sameBtn.hidden = true;
+      clear.hidden = false;
+      live.textContent = `Clear. ${service.name}. ${service.line}`;
+      out("name").focus({ preventScroll: true });
+      setLights("up");
+    };
+
+    const apply = (choice) => {
+      if (choice.next) {
+        stepId = choice.next;
+        paint();
+      } else {
+        settle(choice.service);
+      }
+    };
+
+    /* The chosen colour floods the panel, the pair flips, the split returns.
+       Reduced motion gets each settled frame directly. */
+    const choose = (idx) => {
+      if (busy || settled) return;
+      const step = steps[stepId];
+      const choice = idx === "same" ? { service: step.same } : step.opts[idx];
+      if (idx !== "same") document.documentElement.dataset.loLast = idx === 0 ? "red" : "green";
+      if (reduce) {
+        apply(choice);
+        return;
+      }
+      busy = true;
+      root.classList.add(idx === "same" ? "is-flood-same" : `is-flood-${idx}`);
+      window.setTimeout(() => {
+        apply(choice);
+        root.classList.remove("is-flood-0", "is-flood-1", "is-flood-same");
+        if (!settled) {
+          root.classList.add("is-in");
+          window.setTimeout(() => root.classList.remove("is-in"), 520);
+        }
+        busy = false;
+      }, 430);
+    };
+
+    halves.forEach((btn, idx) => btn.addEventListener("click", () => choose(idx)));
+    sameBtn.addEventListener("click", () => choose("same"));
+
+    root.querySelector("[data-lo-restart]").addEventListener("click", () => {
+      settled = null;
+      stepId = "start";
+      clear.hidden = true;
+      sameBtn.hidden = false;
+      halves.forEach((btn) => btn.removeAttribute("tabindex"));
+      root.classList.remove("is-clear");
+      delete document.documentElement.dataset.loLast;
+      paint();
+      setLights("down");
+      halves[0].focus({ preventScroll: true });
+    });
+
+    root.querySelectorAll("[data-lo-book-branch]").forEach((link) => {
+      link.addEventListener("click", () => {
+        if (!settled) return;
+        window.dispatchEvent(
+          new CustomEvent("lo:rx", {
+            detail: { service: settled.value, branch: link.getAttribute("data-lo-book-branch") },
+          }),
+        );
+        window.dispatchEvent(new CustomEvent("lo:slip-focus"));
+      });
+    });
+
+    /* 1 and 2 answer for the lenses; 0 says "about the same". */
+    root.addEventListener("keydown", (e) => {
+      if (e.altKey || e.ctrlKey || e.metaKey || settled) return;
+      if (e.key === "1" || e.key === "2") {
+        e.preventDefault();
+        const idx = Number(e.key) - 1;
+        halves[idx].focus({ preventScroll: true });
+        choose(idx);
+      } else if (e.key === "0") {
+        e.preventDefault();
+        sameBtn.focus({ preventScroll: true });
+        choose("same");
+      }
+    });
+  })();
+</script>

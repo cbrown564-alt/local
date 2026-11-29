@@ -1,33 +1,112 @@
-/* Lee Opticians — Crisp Optical Gallery White, Warm Travertine & Tortoiseshell Amber */
-body.concept-leeopticians {
-  --lo-bg: #ffffff;
-  --lo-surface: #f6f4f0;
-  --lo-dark: #141416;
-  --lo-dark-soft: #1f1f22;
-  --lo-ink: #141416;
-  --lo-muted: #525150;
-  --lo-line: rgba(20, 20, 22, 0.14);
-  --lo-line-dark: rgba(255, 255, 255, 0.16);
-  --lo-accent: #8c5425;
-  --lo-accent-hover: #6e401a;
-  --lo-sand: #e3c29f;
-  --lo-display: "Space Grotesk", sans-serif;
-  --lo-sans: "DM Sans", sans-serif;
+/* Lee Opticians — the consulting room, lights down and lights up.
+   One gesture carries the page: "one, or two?" asked on the duochrome panel in
+   the first viewport. Each answer floods the panel; when it settles the room
+   lights come up and the whole page changes state. Everything below the panel
+   is quiet: five objects in a trial case, three columns, a slip, a map.
+   Colour is the room, the duochrome pair, and five lens tints. */
+
+html:has(body.concept-leeopticians) {
+  scroll-padding-top: 76px;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  html:has(body.concept-leeopticians) {
+    scroll-behavior: smooth;
+  }
+}
+
+/* Lights down (the default): a dim, warm room */
+html body.concept-page.concept-leeopticians {
+  --lo-bg: #14110d;
+  --lo-fg: #f1ebdd;
+  --lo-mute: #b9b0a0;
+  --lo-rule: rgba(241, 235, 221, 0.2);
+  --lo-raise: #1e1a15;
+  --lo-paper: #f3eee1;
+  --lo-paper-edge: transparent;
+  --lo-paper-shadow: 0 36px 90px rgba(0, 0, 0, 0.5);
+  --lo-duo-glow: -70px 0 150px -50px rgba(239, 59, 59, 0.5), 70px 0 150px -50px rgba(39, 180, 92, 0.45);
+  --lo-map-bg: #1b1712;
+  --lo-map-land: #241f18;
+  --lo-map-water: #0f0c0a;
+  --lo-map-coast: #d9c79a;
+  --lo-map-chip: #f1e2b8;
+  --lo-map-chip-ink: #121110;
+  --concept-focus: #ffd98a;
+
+  --lo-light: #fdfcf6;
+  --lo-ink: #121110;
+  --lo-ink-soft: #4d463b;
+  --lo-red: #ef3b3b;
+  --lo-green: #27b45c;
+  --lo-display: "Rokkitt", "Rockwell", "Roboto Slab", Georgia, serif;
+  --lo-sans: "Lexend", "Segoe UI", system-ui, sans-serif;
+  --lo-mono: "DM Mono", ui-monospace, "SFMono-Regular", Menlo, monospace;
   --lo-max: 1240px;
   --lo-gutter: clamp(20px, 4.5vw, 64px);
-  --lo-header-h: 74px;
-  --lo-text-heading: clamp(1.75rem, 3vw, 2.35rem);
-  --lo-text-body: 1.0625rem;
-  --lo-text-sm: 0.875rem;
-  --concept-accent: #8c5425;
-  --concept-focus: #8c5425;
+  --lo-header-h: 60px;
+  --lo-duo-h: clamp(380px, calc(100svh - 452px), 540px);
+
+  /* Shared picker, sheet and drawer tokens: always paper and ink */
+  --cp-surface: #fdfcf6;
+  --cp-panel: #f3eee1;
+  --cp-border: rgba(18, 17, 16, 0.3);
+  --cp-border-hover: rgba(18, 17, 16, 0.6);
+  --cp-panel-border: rgba(18, 17, 16, 0.2);
+  --cp-ink: #121110;
+  --cp-muted: #4d463b;
+  --cp-accent: #121110;
+  --cp-accent-ink: #fdfcf6;
+  --cp-radius: 3px;
+  --cp-font: "Lexend", "Segoe UI", system-ui, sans-serif;
+  --cp-display: "Rokkitt", "Rockwell", Georgia, serif;
+  --concept-accent: #f1ebdd;
+
   background: var(--lo-bg);
-  color: var(--lo-ink);
+  color: var(--lo-fg);
   font-family: var(--lo-sans);
-  font-size: var(--lo-text-body);
+  font-size: 1.0625rem;
+  font-weight: 400;
   line-height: 1.6;
   margin: 0;
   -webkit-font-smoothing: antialiased;
+  transition: background-color 700ms ease, color 700ms ease;
+}
+
+/* The last answer stays in the room: the panel throws that colour */
+html[data-lo-last="red"] body.concept-page.concept-leeopticians {
+  --lo-duo-glow: -70px 0 150px -50px rgba(239, 59, 59, 0.55), 70px 0 150px -50px rgba(239, 59, 59, 0.5);
+}
+
+html[data-lo-last="green"] body.concept-page.concept-leeopticians {
+  --lo-duo-glow: -70px 0 150px -50px rgba(39, 180, 92, 0.5), 70px 0 150px -50px rgba(39, 180, 92, 0.5);
+}
+
+/* Lights up: the same room in daylight */
+html[data-lo-room="up"] body.concept-page.concept-leeopticians,
+html[data-lo-room="up"][data-lo-last] body.concept-page.concept-leeopticians {
+  --lo-bg: #f6f1e4;
+  --lo-fg: #121110;
+  --lo-mute: #4d463b;
+  --lo-rule: rgba(18, 17, 16, 0.22);
+  --lo-raise: #ebe4d2;
+  --lo-paper: #fdfcf6;
+  --lo-paper-edge: #121110;
+  --lo-paper-shadow: 0 18px 44px rgba(18, 17, 16, 0.1);
+  --lo-duo-glow: 0 18px 44px rgba(18, 17, 16, 0.14);
+  --lo-map-bg: #fdfcf6;
+  --lo-map-land: #f3eee1;
+  --lo-map-water: #dfe6e4;
+  --lo-map-coast: #4d463b;
+  --lo-map-chip: #121110;
+  --lo-map-chip-ink: #fdfcf6;
+  --concept-focus: #121110;
+  --concept-accent: #121110;
+}
+
+.concept-leeopticians ::selection {
+  background: var(--lo-green);
+  color: #06140b;
 }
 
 .lo-wrap {
@@ -35,22 +114,80 @@ body.concept-leeopticians {
   margin: 0 auto;
 }
 
-/* Compact borderless gallery header */
+.concept-leeopticians h2,
+.concept-leeopticians h3 {
+  margin: 0;
+  font-family: var(--lo-display);
+  font-weight: 700;
+  letter-spacing: -0.012em;
+  text-wrap: balance;
+}
+
+.concept-leeopticians h2 {
+  font-size: clamp(1.9rem, 3.4vw, 2.9rem);
+  line-height: 1;
+}
+
+.lo-body {
+  margin: 0;
+  color: var(--lo-mute);
+  max-width: 52ch;
+}
+
+.lo-section {
+  padding-block: clamp(64px, 8vw, 116px);
+}
+
+/* ---------- Pills ---------- */
+
+.lo-pill {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 0 18px;
+  box-sizing: border-box;
+  border: 1.5px solid currentColor;
+  border-radius: 999px;
+  background: transparent;
+  color: inherit;
+  font-family: var(--lo-sans);
+  font-size: 0.92rem;
+  font-weight: 500;
+  line-height: 1.2;
+  text-decoration: none;
+  cursor: pointer;
+  transition: background-color 160ms ease-out, color 160ms ease-out, transform 160ms ease-out;
+}
+
+.lo-pill:hover {
+  transform: translateY(-1px);
+}
+
+.lo-pill--ink {
+  border-color: var(--lo-ink);
+  background: var(--lo-ink);
+  color: var(--lo-light);
+}
+
+.lo-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+/* ---------- Header: wordmark, four words, a light switch ---------- */
+
 .lo-header {
   display: block;
   position: sticky;
   top: 0;
   z-index: 50;
   height: var(--lo-header-h);
-  background: rgba(255, 255, 255, 0.92);
-  backdrop-filter: blur(12px);
-  border-bottom: 1px solid transparent;
-  transition: background-color 180ms ease-out, border-color 180ms ease-out;
-}
-
-.lo-header.is-scrolled {
-  background: rgba(255, 255, 255, 0.98);
-  border-bottom-color: var(--lo-line);
+  background: color-mix(in srgb, var(--lo-bg) 94%, transparent);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  color: var(--lo-fg);
+  transition: background-color 700ms ease, color 700ms ease;
 }
 
 .lo-header-inner {
@@ -66,13 +203,14 @@ body.concept-leeopticians {
 
 .lo-brand {
   justify-self: start;
-  text-decoration: none;
-  color: var(--lo-ink);
+  color: inherit;
   font-family: var(--lo-display);
-  font-size: 1.34rem;
-  font-weight: 700;
-  letter-spacing: -0.03em;
+  font-size: 1.18rem;
+  font-weight: 800;
+  letter-spacing: 0.14em;
   line-height: 1;
+  text-decoration: none;
+  text-transform: uppercase;
   white-space: nowrap;
 }
 
@@ -80,701 +218,1402 @@ body.concept-leeopticians {
   justify-self: center;
   display: flex;
   align-items: center;
-  gap: 26px;
+  gap: clamp(16px, 2.2vw, 32px);
 }
 
 .lo-nav-link {
-  background: none;
-  border: 0;
   padding: 6px 0;
-  color: var(--lo-muted);
-  font-family: var(--lo-sans);
-  font-size: var(--lo-text-sm);
-  font-weight: 500;
+  color: var(--lo-mute);
+  font-size: 0.84rem;
   text-decoration: none;
-  cursor: pointer;
-  display: inline-flex;
-  align-items: center;
-  gap: 5px;
   white-space: nowrap;
   transition: color 150ms ease-out;
 }
 
 .lo-nav-link:hover {
-  color: var(--lo-ink);
-}
-
-/* Selective Practices visual preview dropdown */
-.lo-dd-wrap {
-  position: relative;
-}
-
-.lo-dd-trigger svg {
-  transition: transform 180ms cubic-bezier(0.22, 1, 0.36, 1);
-}
-
-.lo-dd-wrap.is-open .lo-dd-trigger svg {
-  transform: rotate(180deg);
-}
-
-.lo-dd-panel {
-  position: absolute;
-  top: calc(100% + 14px);
-  left: 50%;
-  transform: translateX(-50%);
-  width: min(580px, 88vw);
-  display: grid;
-  grid-template-columns: minmax(0, 1.12fr) minmax(0, 0.88fr);
-  gap: 14px;
-  padding: 14px;
-  background: var(--lo-bg);
-  border: 1px solid var(--lo-line);
-  border-radius: 2px;
-  box-shadow: 0 24px 52px rgba(20, 20, 22, 0.14);
-}
-
-.lo-dd-panel[hidden] {
-  display: none;
-}
-
-.lo-dd-list {
-  list-style: none;
-  margin: 0;
-  padding: 0;
-  display: grid;
-  gap: 4px;
-}
-
-.lo-dd-item {
-  display: grid;
-  gap: 3px;
-  padding: 9px 12px;
-  border-radius: 2px;
-  text-decoration: none;
-  transition: background-color 150ms ease-out;
-}
-
-.lo-dd-item strong {
-  font-size: var(--lo-text-sm);
-  font-weight: 600;
-  color: var(--lo-ink);
-}
-
-.lo-dd-item span {
-  font-size: var(--lo-text-sm);
-  line-height: 1.4;
-  color: var(--lo-muted);
-}
-
-.lo-dd-item:hover,
-.lo-dd-item.is-active {
-  background: var(--lo-surface);
-}
-
-.lo-dd-preview {
-  display: grid;
-  gap: 8px;
-  align-content: start;
-}
-
-.lo-dd-photo {
-  border-radius: 2px;
-  overflow: hidden;
-  background: var(--lo-surface);
-}
-
-.lo-dd-photo img {
-  width: 100%;
-  height: auto;
-  aspect-ratio: 16 / 10;
-  object-fit: cover;
-  display: block;
-}
-
-.lo-dd-note {
-  margin: 0;
-  font-size: var(--lo-text-sm);
-  color: var(--lo-muted);
-  line-height: 1.35;
-  font-variant-numeric: tabular-nums;
+  color: var(--lo-fg);
 }
 
 .lo-header-actions {
   justify-self: end;
-  display: inline-flex;
+  display: flex;
   align-items: center;
-  gap: 18px;
+  gap: 22px;
 }
 
 .lo-header-tel {
+  color: inherit;
+  font-family: var(--lo-mono);
+  font-size: 0.84rem;
   text-decoration: none;
-  color: var(--lo-muted);
-  font-size: var(--lo-text-sm);
-  font-weight: 500;
-  font-variant-numeric: tabular-nums;
   white-space: nowrap;
-  transition: color 150ms ease-out;
 }
 
 .lo-header-tel:hover {
-  color: var(--lo-ink);
+  text-decoration: underline;
+  text-underline-offset: 4px;
 }
 
-.lo-header-cta {
-  text-decoration: none;
-  background: var(--lo-accent);
-  color: #ffffff;
-  padding: 10px 18px;
-  border-radius: 2px;
-  font-size: var(--lo-text-sm);
-  font-weight: 600;
-  white-space: nowrap;
-  transition: background-color 160ms ease-out;
-}
-
-.lo-header-cta:hover {
-  background: var(--lo-accent-hover);
-}
-
-/* Daylight Optical Gallery Elevation Hero */
-.lo-hero {
-  position: relative;
-  padding-top: clamp(24px, 3.2vw, 42px);
-  padding-bottom: clamp(44px, 5.5vw, 72px);
-  background: var(--lo-bg);
-}
-
-.lo-sentinel {
-  position: absolute;
-  top: 0;
-  left: 0;
-  width: 1px;
-  height: 1px;
-  pointer-events: none;
-}
-
-.lo-hero-lockup {
-  display: grid;
-  grid-template-columns: minmax(0, 1.3fr) minmax(0, 0.9fr);
-  gap: clamp(20px, 3.6vw, 52px);
-  align-items: end;
-  margin-bottom: clamp(22px, 3vw, 34px);
-}
-
-.lo-hero-lockup h1 {
-  margin: 0;
-  font-family: var(--lo-display);
-  font-weight: 700;
-  font-size: clamp(2.5rem, 4.9vw, 4.35rem);
-  line-height: 0.98;
-  letter-spacing: -0.035em;
-  color: var(--lo-ink);
-  max-width: 15ch;
-}
-
-.lo-hero-lead {
-  display: grid;
-  gap: 18px;
-  justify-items: start;
-  min-width: 0;
-}
-
-.lo-hero-lead p {
-  margin: 0;
-  font-size: var(--lo-text-body);
-  line-height: 1.55;
-  color: var(--lo-muted);
-  max-width: 42ch;
-}
-
-.lo-btn {
+/* The switch: a small rocker on a plate. Down is lights down. */
+.lo-switch {
   display: inline-flex;
   align-items: center;
-  justify-content: center;
-  padding: 13px 24px;
+  gap: 10px;
+  min-height: 40px;
+  padding: 0;
   border: 0;
-  border-radius: 2px;
-  background: var(--lo-accent);
-  color: #ffffff;
+  background: none;
+  color: var(--lo-mute);
   font-family: var(--lo-sans);
-  font-size: var(--lo-text-sm);
-  font-weight: 600;
-  text-decoration: none;
+  font-size: 0.8rem;
   cursor: pointer;
-  width: fit-content;
-  transition: background-color 160ms ease-out;
 }
 
-.lo-btn:hover {
-  background: var(--lo-accent-hover);
+.lo-switch:hover {
+  color: var(--lo-fg);
 }
 
-.lo-hero-media {
-  overflow: hidden;
-  border-radius: 2px;
-  background: var(--lo-surface);
-}
-
-.lo-hero-media img {
-  width: 100%;
-  height: auto;
-  aspect-ratio: 21 / 9;
-  max-height: 465px;
-  object-fit: cover;
-  object-position: center 55%;
+.lo-switch-plate {
+  position: relative;
   display: block;
+  width: 26px;
+  height: 36px;
+  border-radius: 5px;
+  background: var(--lo-raise);
+  box-shadow: inset 0 0 0 1.5px var(--lo-mute);
+}
+
+.lo-switch-rocker {
+  position: absolute;
+  left: 7px;
+  top: 16px;
+  width: 12px;
+  height: 14px;
+  border-radius: 2px;
+  background: var(--lo-mute);
+  box-shadow: 0 2px 0 rgba(0, 0, 0, 0.5);
+  transition: top 200ms cubic-bezier(0.3, 1.4, 0.5, 1), background-color 200ms ease-out;
+}
+
+.lo-switch[aria-checked="true"] .lo-switch-rocker {
+  top: 6px;
+  background: var(--lo-ink);
+  box-shadow: 0 -2px 0 rgba(18, 17, 16, 0.25);
+}
+
+/* ---------- Hero: the duochrome ---------- */
+
+.lo-hero {
+  padding-block: clamp(18px, 2.6vw, 34px) clamp(56px, 7vw, 96px);
+  text-align: center;
+}
+
+.lo-tagline {
+  margin: 0;
+  color: var(--lo-mute);
+  font-size: 0.86rem;
+  letter-spacing: 0.01em;
+  text-wrap: balance;
+}
+
+h1.lo-hero-title {
+  margin: 12px 0 clamp(22px, 2.6vw, 32px);
+  color: var(--lo-fg);
+  font-family: var(--lo-display);
+  font-size: clamp(2.6rem, 5.6vw, 4.7rem);
+  font-weight: 700;
+  line-height: 0.94;
+  letter-spacing: -0.015em;
+}
+
+.lo-duo {
+  position: relative;
+  height: var(--lo-duo-h);
+  border-radius: 10px;
+  background: var(--lo-light);
+  box-shadow: var(--lo-duo-glow);
+  color: #070707;
+  transition: box-shadow 700ms ease;
+  --concept-focus: #070707;
+}
+
+.lo-duo-halves {
+  display: flex;
+  height: 100%;
+  border-radius: inherit;
+  overflow: hidden;
+}
+
+.lo-half {
+  flex: 1 1 0;
+  min-width: 0;
+  display: grid;
+  align-content: center;
+  justify-items: center;
+  gap: clamp(10px, 1.6vw, 18px);
+  padding: 34px 0 30px;
+  border: 0;
+  border-radius: 0;
+  color: #070707;
+  font: inherit;
+  cursor: pointer;
+  overflow: hidden;
+  transition: flex-grow 420ms cubic-bezier(0.6, 0, 0.2, 1), filter 200ms ease-out;
+}
+
+.lo-half--red {
+  background: var(--lo-red);
+}
+
+.lo-half--green {
+  background: var(--lo-green);
+}
+
+.lo-half:focus-visible {
+  outline-offset: -10px;
+}
+
+.lo-half-lens {
+  --lens: min(calc(var(--lo-duo-h) - 178px), 30vw, 330px);
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: var(--lens);
+  aspect-ratio: 1;
+  flex: none;
+  box-sizing: border-box;
+  border: calc(var(--lens) * 0.042) solid #070707;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.2);
+  box-shadow: inset 0 0 0 calc(var(--lens) * 0.018) transparent, inset 0 0 0 calc(var(--lens) * 0.025) #070707;
+  transition: transform 260ms cubic-bezier(0.2, 0.8, 0.2, 1), background-color 200ms ease-out, opacity 200ms ease-out;
+}
+
+.lo-half:hover .lo-half-lens,
+.lo-half:focus-visible .lo-half-lens {
+  transform: scale(1.035);
+  background: rgba(255, 255, 255, 0.34);
+}
+
+.lo-half-tab {
+  position: absolute;
+  top: calc(-1 * clamp(34px, 3.6vw, 46px));
+  left: 50%;
+  translate: -50% 0;
+  display: grid;
+  place-items: center;
+  width: clamp(30px, 3vw, 40px);
+  height: clamp(30px, 3.2vw, 42px);
+  border-radius: 8px 8px 0 0;
+  background: #070707;
+  color: var(--lo-light);
+  font-family: var(--lo-mono);
+  font-size: clamp(0.86rem, 1.2vw, 1.05rem);
+  font-weight: 500;
+  line-height: 1;
+}
+
+.lo-half-lens strong {
+  width: 76%;
+  font-family: var(--lo-display);
+  font-size: max(1.02rem, calc(var(--lens) * 0.118));
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  line-height: 0.94;
+  text-align: center;
+  text-transform: uppercase;
+  text-wrap: balance;
+}
+
+.lo-half-sub {
+  width: min(24ch, 84%);
+  min-height: 2.7em;
+  font-size: clamp(0.82rem, 1.2vw, 1rem);
+  line-height: 1.35;
+  text-align: center;
+  text-wrap: balance;
+}
+
+/* "About the same" sits on the seam between one and two */
+.lo-same {
+  position: absolute;
+  bottom: -23px;
+  left: 50%;
+  translate: -50% 0;
+  z-index: 2;
+  min-height: 46px;
+  padding: 0 26px;
+  border: 2px solid #070707;
+  border-radius: 999px;
+  background: var(--lo-light);
+  color: #070707;
+  font-family: var(--lo-display);
+  font-size: 1.1rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  line-height: 1;
+  text-transform: uppercase;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: transform 160ms ease-out, box-shadow 160ms ease-out;
+}
+
+.lo-same:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 0 #070707;
+}
+
+.lo-same[hidden] {
+  display: none;
+}
+
+/* Flood: the chosen colour takes the panel, the other gives way */
+.lo-duo.is-flood-0 .lo-half--green,
+.lo-duo.is-flood-1 .lo-half--red {
+  flex-grow: 0.0001;
+}
+
+.lo-duo.is-flood-0 .lo-half--red .lo-half-lens,
+.lo-duo.is-flood-1 .lo-half--green .lo-half-lens {
+  transform: scale(1.1);
+}
+
+.lo-duo.is-flood-same .lo-half {
+  filter: saturate(0) brightness(2.4);
+}
+
+.lo-duo.is-flood-same .lo-half {
+  transition: filter 420ms ease-out;
+}
+
+/* Flip in: the next pair swings into the aperture and snaps to focus */
+.lo-duo.is-in .lo-half-lens strong,
+.lo-duo.is-in .lo-half-sub {
+  animation: lo-snap 500ms cubic-bezier(0.2, 0.8, 0.2, 1) both;
+}
+
+.lo-duo.is-in .lo-half-lens {
+  animation: lo-lens-in 500ms cubic-bezier(0.2, 0.85, 0.3, 1.1) both;
+}
+
+.lo-duo.is-in .lo-half--green .lo-half-lens {
+  animation-delay: 60ms;
+}
+
+@keyframes lo-lens-in {
+  from {
+    transform: perspective(900px) rotateX(64deg) scale(0.92);
+    opacity: 0;
+  }
+  to {
+    transform: perspective(900px) rotateX(0) scale(1);
+    opacity: 1;
+  }
+}
+
+@keyframes lo-snap {
+  0% {
+    filter: blur(8px);
+    opacity: 0;
+  }
+  45% {
+    filter: blur(4px);
+    opacity: 1;
+  }
+  100% {
+    filter: blur(0);
+    opacity: 1;
+  }
+}
+
+/* Clear: the settled panel */
+.lo-duo.is-clear {
+  height: auto;
+  min-height: var(--lo-duo-h);
+  display: grid;
+}
+
+.lo-duo.is-clear .lo-duo-halves {
+  display: none;
+}
+
+.lo-clear {
+  display: grid;
+  grid-template-columns: clamp(40px, 7vw, 96px) minmax(0, 1fr) clamp(40px, 7vw, 96px);
+  align-items: center;
+  padding-block: clamp(28px, 4vw, 48px);
+  text-align: center;
+  animation: lo-come-into-focus 640ms cubic-bezier(0.2, 0.7, 0.2, 1) both;
+}
+
+.lo-clear[hidden] {
+  display: none;
+}
+
+.lo-clear-acuity {
+  align-self: start;
+  padding: 4px 0 0 clamp(10px, 1.6vw, 22px);
+  color: var(--lo-ink-soft);
+  font-family: var(--lo-mono);
+  font-size: 0.78rem;
+  text-align: left;
+}
+
+.lo-clear-body {
+  display: grid;
+  justify-items: center;
+  gap: 14px;
+}
+
+.lo-clear-kicker {
+  margin: 0;
+  color: #0f7a3a;
+  font-family: var(--lo-mono);
+  font-size: 0.78rem;
+  font-weight: 500;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+}
+
+.concept-leeopticians h2.lo-clear-name {
+  color: var(--lo-ink);
+  font-size: clamp(2.3rem, 6.6vw, 5.6rem);
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  line-height: 0.9;
+  text-transform: uppercase;
+  outline: none;
+}
+
+.lo-clear-line {
+  margin: 0;
+  max-width: 58ch;
+  color: var(--lo-ink-soft);
+  font-size: 1rem;
+  text-wrap: balance;
+}
+
+.lo-clear-book,
+.lo-open-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 10px 14px;
+  margin-top: 6px;
+}
+
+.lo-clear-label {
+  color: var(--lo-ink-soft);
+  font-family: var(--lo-mono);
+  font-size: 0.74rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.lo-clear .lo-pill:not(.lo-pill--ink) {
+  color: var(--lo-ink);
+}
+
+@keyframes lo-come-into-focus {
+  from {
+    filter: blur(12px);
+    opacity: 0.15;
+  }
+  to {
+    filter: blur(0);
+    opacity: 1;
+  }
 }
 
 .lo-hero-foot {
-  margin-top: 12px;
   display: flex;
-  justify-content: flex-end;
-}
-
-.lo-hero-caption {
-  margin: 0;
-  font-size: var(--lo-text-sm);
-  color: var(--lo-muted);
-}
-
-/* Interactive Obsidian Practice Switcher Band */
-.lo-stage {
-  background: var(--lo-dark);
-  color: #f6f4f0;
-  padding: clamp(64px, 8vw, 104px) 0;
-}
-
-.lo-stage-head {
-  display: flex;
+  flex-wrap: wrap;
   justify-content: space-between;
-  align-items: flex-end;
-  flex-wrap: wrap;
-  gap: 24px;
-  padding-bottom: 28px;
-  border-bottom: 1px solid var(--lo-line-dark);
+  gap: 6px 32px;
+  margin-top: 46px;
+  color: var(--lo-mute);
+  font-size: 0.86rem;
+  text-align: left;
 }
 
-.lo-stage-head h2 {
+.lo-hero-foot p {
   margin: 0;
-  font-family: var(--lo-display);
-  font-size: var(--lo-text-heading);
-  font-weight: 600;
-  letter-spacing: -0.025em;
-  line-height: 1.08;
-  color: #ffffff;
-  max-width: 22ch;
 }
 
-.lo-tabs {
-  display: inline-flex;
-  flex-wrap: wrap;
-  gap: 4px;
-  padding: 4px;
-  background: var(--lo-dark-soft);
-  border: 1px solid var(--lo-line-dark);
-  border-radius: 2px;
-  max-width: 100%;
+.lo-hero-foot a {
+  color: var(--lo-fg);
+  text-underline-offset: 4px;
 }
 
-.lo-tab {
-  padding: 9px 16px;
-  border: 0;
-  border-radius: 2px;
-  background: transparent;
-  color: #cbc6bf;
-  font-family: var(--lo-sans);
-  font-size: var(--lo-text-sm);
-  font-weight: 500;
-  cursor: pointer;
-  transition: background-color 160ms ease-out, color 160ms ease-out;
+/* ---------- Eye care: the trial case ---------- */
+
+.lo-case {
+  padding-top: clamp(24px, 4vw, 56px);
 }
 
-.lo-tab:hover {
-  color: #ffffff;
-}
-
-.lo-tab.is-active {
-  background: #ffffff;
-  color: var(--lo-dark);
+.concept-leeopticians h2.lo-case-title {
+  font-size: clamp(1.5rem, 2.4vw, 2rem);
   font-weight: 600;
 }
 
-.lo-stage-grid {
+.lo-slots {
   display: grid;
-  grid-template-columns: minmax(0, 1.08fr) minmax(0, 0.92fr);
-  gap: clamp(32px, 5vw, 68px);
-  align-items: start;
-  padding-top: clamp(32px, 4vw, 48px);
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: clamp(8px, 1.2vw, 16px);
+  margin: clamp(20px, 2.6vw, 32px) 0 0;
+  padding: 0;
+  list-style: none;
 }
 
-.lo-stage-copy {
-  min-width: 0;
+.lo-slot {
+  display: block;
+  width: 100%;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
 }
 
-.lo-panel h3 {
-  margin: 0 0 22px;
+.lo-slot:focus-visible {
+  outline-offset: 6px;
+}
+
+/* Lights down: a dark slot, the glass glowing in its tint */
+.lo-slot-niche {
+  --obj-rim: color-mix(in srgb, var(--tint) 82%, #ffffff);
+  --obj-glass: color-mix(in srgb, var(--tint) 30%, transparent);
+  --obj-shine: #ffffff;
+  --obj-shadow: rgba(0, 0, 0, 0.5);
+  display: grid;
+  place-items: center;
+  aspect-ratio: 5 / 8;
+  border-radius: 10px;
+  background: var(--lo-raise);
+  transition: background-color 700ms ease, transform 260ms cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+.lo-slot-niche .lo-obj {
+  width: 76%;
+  height: auto;
+  filter: drop-shadow(0 0 26px color-mix(in srgb, var(--tint) 60%, transparent));
+  transition: filter 300ms ease-out, transform 300ms cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+.lo-slot:hover .lo-slot-niche .lo-obj,
+.lo-slot:focus-visible .lo-slot-niche .lo-obj {
+  filter: drop-shadow(0 0 46px color-mix(in srgb, var(--tint) 92%, transparent));
+  transform: scale(1.04);
+}
+
+/* Lights up: the slot takes the tint, the object is drawn in ink */
+html[data-lo-room="up"] .lo-slot-niche {
+  --obj-rim: #121110;
+  --obj-glass: color-mix(in srgb, var(--tint) 48%, #ffffff);
+  --obj-shadow: rgba(18, 17, 16, 0.16);
+  background: var(--tint);
+}
+
+html[data-lo-room="up"] .lo-slot-niche .lo-obj,
+html[data-lo-room="up"] .lo-slot:hover .lo-slot-niche .lo-obj,
+html[data-lo-room="up"] .lo-slot:focus-visible .lo-slot-niche .lo-obj {
+  filter: none;
+}
+
+.lo-o-glass {
+  fill: var(--obj-glass);
+}
+
+.lo-o-rim {
+  fill: none;
+  stroke: var(--obj-rim);
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.lo-o-rim-fill {
+  fill: var(--obj-rim);
+}
+
+.lo-o-hair {
+  fill: none;
+  stroke: var(--obj-rim);
+  stroke-width: 2;
+  stroke-linecap: round;
+  opacity: 0.6;
+}
+
+.lo-o-shine {
+  fill: none;
+  stroke: var(--obj-shine);
+  stroke-width: 5;
+  stroke-linecap: round;
+  opacity: 0.8;
+}
+
+.lo-o-shadow {
+  fill: var(--obj-shadow);
+}
+
+.lo-defs {
+  position: absolute;
+}
+
+.lo-slot-label {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+  margin-top: 14px;
+}
+
+.lo-slot-no {
+  color: var(--lo-mute);
+  font-family: var(--lo-mono);
+  font-size: 0.76rem;
+}
+
+.lo-slot-name {
   font-family: var(--lo-display);
-  font-size: var(--lo-text-body);
-  font-weight: 600;
+  font-size: clamp(1.02rem, 1.5vw, 1.3rem);
+  font-weight: 700;
+  line-height: 1.1;
+}
+
+/* Open: one slot fills the band, edge to edge, in its own tint */
+.lo-case.is-open {
+  padding: 0;
+}
+
+.lo-case.is-open > .lo-wrap {
+  display: none;
+}
+
+.lo-open {
+  --obj-rim: #121110;
+  --obj-glass: color-mix(in srgb, var(--tint) 42%, #ffffff);
+  --obj-shine: #ffffff;
+  --obj-shadow: rgba(18, 17, 16, 0.16);
+  --concept-focus: #121110;
+  display: grid;
+  align-items: center;
+  min-height: min(calc(100svh - var(--lo-header-h)), 820px);
+  padding-block: clamp(40px, 6vw, 84px);
+  box-sizing: border-box;
+  background: var(--tint);
+  color: var(--lo-ink);
+}
+
+.lo-open[hidden] {
+  display: none;
+}
+
+.lo-open-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+  gap: clamp(24px, 5vw, 80px);
+  align-items: center;
+}
+
+.lo-open-object .lo-obj {
+  display: block;
+  width: min(100%, 500px);
+  height: auto;
+  margin-inline: auto;
+}
+
+.lo-open-copy {
+  display: grid;
+  justify-items: start;
+  gap: 18px;
+}
+
+.lo-open-no {
+  margin: 0;
+  font-family: var(--lo-mono);
+  font-size: 0.86rem;
+}
+
+.concept-leeopticians h3.lo-open-title {
+  font-size: clamp(2.8rem, 7vw, 6.2rem);
+  font-weight: 800;
+  line-height: 0.88;
+  letter-spacing: -0.02em;
+  outline: none;
+}
+
+.lo-open-lines {
+  margin: 6px 0 0;
+  padding: 0;
+  list-style: none;
+  max-width: 34ch;
+  font-size: clamp(1.05rem, 1.5vw, 1.24rem);
+  font-weight: 300;
+  line-height: 1.38;
+}
+
+.lo-open-lines li {
+  padding: 10px 0;
+  border-top: 1px solid rgba(18, 17, 16, 0.26);
+}
+
+.lo-open-lines li:last-child {
+  border-bottom: 1px solid rgba(18, 17, 16, 0.26);
+}
+
+.lo-open-actions {
+  justify-content: flex-start;
+}
+
+.lo-open .lo-clear-label {
+  color: var(--lo-ink);
+}
+
+::view-transition-group(lo-niche) {
+  animation-duration: 520ms;
+  animation-timing-function: cubic-bezier(0.3, 0.8, 0.2, 1);
+}
+
+/* ---------- Practices: three columns of one chart ---------- */
+
+.lo-practices {
+  border-top: 1px solid var(--lo-rule);
+}
+
+.lo-practices-head {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 400px);
+  gap: clamp(28px, 6vw, 96px);
+  align-items: center;
+}
+
+.lo-practices-head .lo-body {
+  margin-top: 18px;
+}
+
+.lo-trial {
+  margin: 0;
+}
+
+.lo-trial-frame {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 14px minmax(0, 1fr);
+  align-items: center;
+}
+
+.lo-trial-bar {
+  position: absolute;
+  top: 16%;
+  left: 9%;
+  right: 9%;
+  height: 6px;
+  border-radius: 3px;
+  background: var(--lo-fg);
+  opacity: 0.5;
+}
+
+.lo-trial-bridge {
+  position: relative;
+  z-index: 1;
+  height: 8px;
+  margin-inline: -5px;
+  border-radius: 4px;
+  background: var(--lo-fg);
+  opacity: 0.7;
+}
+
+.lo-lens {
+  position: relative;
+  z-index: 2;
+  aspect-ratio: 1;
+}
+
+.lo-lens-glass {
+  position: absolute;
+  inset: 13.5%;
+  border-radius: 50%;
+  overflow: hidden;
+  background: var(--lo-raise);
+}
+
+.lo-lens-glass img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.lo-lens-scale {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.lo-lens-rim {
+  fill: #0b0908;
+}
+
+.lo-tick {
+  stroke: rgba(241, 235, 221, 0.55);
+  stroke-width: 0.6;
+}
+
+.lo-tick.is-major {
+  stroke: #f1ebdd;
+  stroke-width: 0.9;
+}
+
+.lo-tick-label {
+  fill: #b9b0a0;
+  font-family: var(--lo-mono);
+  font-size: 5.6px;
+}
+
+.lo-trial figcaption {
+  margin-top: 12px;
+  color: var(--lo-mute);
+  font-size: 0.78rem;
+  text-align: center;
+}
+
+.lo-columns {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  margin: clamp(36px, 5vw, 64px) 0 0;
+  padding: 0;
+  list-style: none;
+  border-top: 2px solid var(--lo-fg);
+}
+
+.lo-column {
+  position: relative;
+  display: grid;
+  align-content: start;
+  justify-items: start;
+  padding: 22px clamp(16px, 2.4vw, 34px) 6px;
+  border-left: 1px solid var(--lo-rule);
+}
+
+.lo-column:first-child {
+  padding-left: 0;
+  border-left: 0;
+}
+
+.lo-column:last-child {
+  padding-right: 0;
+}
+
+.lo-column-no {
+  margin: 0;
+  color: var(--lo-mute);
+  font-family: var(--lo-mono);
+  font-size: 0.78rem;
+}
+
+.lo-column h3 {
+  margin-top: 6px;
+  font-size: clamp(1.5rem, 2.3vw, 2rem);
+  font-weight: 800;
+  letter-spacing: 0.1em;
+  line-height: 1;
+  text-transform: uppercase;
+}
+
+.lo-column-title {
+  margin: 10px 0 0;
+  color: var(--lo-mute);
+  font-size: 0.95rem;
   line-height: 1.45;
-  color: var(--lo-sand);
-  max-width: 50ch;
+  min-height: 2.9em;
 }
 
 .lo-spec-ledger {
-  margin: 0 0 24px;
-  border-top: 1px solid var(--lo-line-dark);
+  width: 100%;
+  margin: 16px 0 22px;
 }
 
 .lo-spec-ledger > div {
-  display: grid;
-  grid-template-columns: minmax(0, 146px) minmax(0, 1fr);
-  gap: 16px;
-  padding: 15px 0;
-  border-bottom: 1px solid var(--lo-line-dark);
+  padding: 11px 0;
+  border-top: 1px solid var(--lo-rule);
 }
 
-.lo-spec-ledger dt {
-  font-size: var(--lo-text-sm);
-  font-weight: 600;
-  color: #ffffff;
+.lo-spec-ledger dt,
+.lo-ledger dt {
+  color: var(--lo-mute);
+  font-family: var(--lo-mono);
+  font-size: 0.7rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
 }
 
 .lo-spec-ledger dd {
-  margin: 0;
-  font-size: var(--lo-text-body);
-  line-height: 1.55;
-  color: #dcd6ce;
-  font-variant-numeric: tabular-nums;
-  overflow-wrap: anywhere;
+  margin: 3px 0 0;
+  font-size: 0.98rem;
+  line-height: 1.5;
 }
 
-.lo-spec-ledger a {
-  color: var(--lo-sand);
-  text-decoration: none;
-  transition: color 150ms ease-out;
+.lo-spec-ledger a,
+.lo-ledger a {
+  color: inherit;
+  text-underline-offset: 4px;
 }
 
-.lo-spec-ledger a:hover {
-  color: #ffffff;
-}
+/* ---------- Appointments: the slip ---------- */
 
-.lo-stage-note {
-  margin: 0 0 24px;
-  font-size: var(--lo-text-sm);
-  line-height: 1.55;
-  color: #c2bbb2;
-  max-width: 56ch;
-}
-
-.lo-stage-cta {
-  display: inline-flex;
-  align-items: center;
-  padding: 12px 22px;
-  border-radius: 2px;
-  background: #ffffff;
-  color: var(--lo-dark);
-  font-family: var(--lo-sans);
-  font-size: var(--lo-text-sm);
-  font-weight: 600;
-  text-decoration: none;
-  transition: background-color 160ms ease-out;
-}
-
-.lo-stage-cta:hover {
-  background: var(--lo-sand);
-}
-
-.lo-plate {
-  margin: 0;
-  min-width: 0;
-}
-
-.lo-plate img {
-  width: 100%;
-  height: auto;
-  aspect-ratio: 16 / 10;
-  object-fit: cover;
-  display: block;
-  border-radius: 2px;
-}
-
-.lo-plate figcaption {
-  margin-top: 12px;
-  font-size: var(--lo-text-sm);
-  color: #c2bbb2;
-}
-
-/* Warm Travertine Clinical Care Band */
-.lo-section {
-  padding: clamp(64px, 8vw, 104px) 0;
-}
-
-.lo-care {
-  background: var(--lo-surface);
-  border-bottom: 1px solid var(--lo-line);
-}
-
-.lo-care-grid {
-  display: grid;
-  grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr);
-  gap: clamp(32px, 5vw, 72px);
-  align-items: start;
-}
-
-.lo-care-intro {
-  min-width: 0;
-}
-
-.lo-care-intro h2,
-.lo-split h2 {
-  margin: 0 0 16px;
-  font-family: var(--lo-display);
-  font-size: var(--lo-text-heading);
-  font-weight: 600;
-  letter-spacing: -0.025em;
-  line-height: 1.08;
-  color: var(--lo-ink);
-}
-
-.lo-body {
-  margin: 0 0 28px;
-  color: var(--lo-muted);
-  font-size: var(--lo-text-body);
-  line-height: 1.6;
-  max-width: 52ch;
-}
-
-.lo-service-ledger {
-  margin: 0;
-  border-top: 1px solid var(--lo-line);
-  min-width: 0;
-}
-
-.lo-service-row {
-  display: grid;
-  grid-template-columns: minmax(0, 215px) minmax(0, 1fr);
-  gap: 20px;
-  padding: 20px 0;
-  border-bottom: 1px solid var(--lo-line);
-}
-
-.lo-service-row dt {
-  font-family: var(--lo-display);
-  font-size: var(--lo-text-body);
-  font-weight: 600;
-  color: var(--lo-ink);
-  line-height: 1.35;
-}
-
-.lo-service-row dd {
-  margin: 0;
-  font-size: var(--lo-text-body);
-  line-height: 1.6;
-  color: var(--lo-muted);
-}
-
-/* Appointment Request Band */
 .lo-enquiry {
-  background: var(--lo-bg);
-  border-bottom: 1px solid var(--lo-line);
+  border-top: 1px solid var(--lo-rule);
 }
 
 .lo-split {
   display: grid;
-  grid-template-columns: minmax(0, 0.92fr) minmax(0, 1.08fr);
-  gap: clamp(32px, 5.5vw, 72px);
+  grid-template-columns: minmax(0, 0.86fr) minmax(0, 1.14fr);
+  gap: clamp(32px, 6vw, 96px);
   align-items: start;
 }
 
-.lo-col {
-  min-width: 0;
+.lo-enq-copy {
+  display: grid;
+  gap: 18px;
 }
 
 .lo-ledger {
-  margin: 0;
-  border-top: 1px solid var(--lo-line);
+  margin: 10px 0 0;
+  border-bottom: 1px solid var(--lo-rule);
 }
 
 .lo-ledger > div {
-  display: flex;
-  justify-content: space-between;
-  gap: 16px;
-  flex-wrap: wrap;
-  padding: 14px 0;
-  border-bottom: 1px solid var(--lo-line);
+  display: grid;
+  grid-template-columns: 8.2rem minmax(0, 1fr);
+  gap: 14px;
+  padding: 13px 0;
+  border-top: 1px solid var(--lo-rule);
 }
 
 .lo-ledger dt {
-  font-size: var(--lo-text-sm);
-  color: var(--lo-muted);
-  font-weight: 500;
+  padding-top: 0.34em;
 }
 
 .lo-ledger dd {
   margin: 0;
-  font-size: var(--lo-text-sm);
-  font-weight: 600;
+  font-size: 0.96rem;
+}
+
+.lo-slip {
+  position: relative;
+  padding: clamp(22px, 3.4vw, 42px);
+  border-radius: 3px;
+  background: var(--lo-paper);
   color: var(--lo-ink);
-  font-variant-numeric: tabular-nums;
-  overflow-wrap: anywhere;
-  text-align: right;
+  box-shadow: var(--lo-paper-shadow), 0 0 0 1.5px var(--lo-paper-edge);
+  transition: background-color 700ms ease, box-shadow 700ms ease;
+  --concept-focus: var(--lo-ink);
 }
 
-.lo-ledger a {
-  color: var(--lo-ink);
-  text-decoration: none;
-  transition: color 150ms ease-out;
-}
-
-.lo-ledger a:hover {
-  color: var(--lo-accent);
-}
-
-.lo-form {
-  background: var(--lo-surface);
-  padding: clamp(24px, 3.2vw, 36px);
-  border-radius: 2px;
-  border: 1px solid var(--lo-line);
-  display: grid;
+.lo-slip-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
   gap: 16px;
-  min-width: 0;
+  padding-bottom: 14px;
+  border-bottom: 2px solid var(--lo-ink);
 }
 
-.lo-row {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 14px;
+.lo-slip-head p {
+  margin: 0;
 }
 
-.lo-form label {
+.lo-slip-name {
+  font-family: var(--lo-display);
+  font-size: 1.4rem;
+  font-weight: 800;
+  letter-spacing: 0.12em;
+  line-height: 1;
+  text-transform: uppercase;
+}
+
+.lo-slip-kind {
+  color: var(--lo-ink-soft);
+  font-family: var(--lo-mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.lo-slip-grid {
+  margin-top: 22px;
+  border: 1.5px solid var(--lo-ink);
+}
+
+.lo-slip-row {
   display: grid;
-  gap: 7px;
-  font-size: var(--lo-text-sm);
-  font-weight: 600;
+  grid-template-columns: 8.4rem minmax(0, 1fr);
+  align-items: stretch;
+  min-height: 54px;
+}
+
+.lo-slip-row + .lo-slip-row {
+  border-top: 1px solid var(--lo-ink);
+}
+
+.lo-slip-key {
+  display: flex;
+  align-items: center;
+  padding: 0 14px;
+  border-right: 1px solid var(--lo-ink);
+  background: rgba(18, 17, 16, 0.05);
   color: var(--lo-ink);
-  min-width: 0;
+  font-family: var(--lo-mono);
+  font-size: 0.72rem;
+  font-weight: 500;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
 }
 
-.lo-form input,
-.lo-form select,
-.lo-form textarea {
+.concept-leeopticians .lo-slip .lo-slip-row select,
+.concept-leeopticians .lo-slip .lo-slip-row .mm-cp-trigger {
   width: 100%;
-  box-sizing: border-box;
-  padding: 11px 13px;
-  border: 1px solid rgba(20, 20, 22, 0.22);
-  border-radius: 2px;
-  font-family: inherit;
-  font-size: var(--lo-text-body);
-  background: var(--lo-bg);
+  min-height: 54px;
+  height: 100%;
+  padding: 0 14px;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
   color: var(--lo-ink);
+  font-family: var(--lo-sans);
+  font-size: 1rem;
+  font-weight: 500;
 }
+
+.concept-leeopticians .lo-slip .lo-slip-row .mm-cp-wrap {
+  display: flex;
+  height: 100%;
+}
+
+.concept-leeopticians .lo-slip .lo-slip-row .mm-cp-trigger:hover {
+  background: rgba(18, 17, 16, 0.05);
+}
+
+.concept-leeopticians .lo-slip .lo-slip-row .mm-cp-trigger[aria-expanded="true"],
+.concept-leeopticians .lo-slip .lo-slip-row .mm-cp-trigger:focus-visible {
+  box-shadow: inset 0 0 0 3px var(--lo-ink);
+}
+
+/* A value written onto the slip from elsewhere on the page settles in */
+.lo-slip.is-written .lo-slip-row {
+  animation: lo-written 1200ms ease-out both;
+}
+
+@keyframes lo-written {
+  0% {
+    background-color: rgba(39, 180, 92, 0.45);
+  }
+  100% {
+    background-color: transparent;
+  }
+}
+
+.lo-slip-lines {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0 26px;
+  margin-top: 22px;
+}
+
+.lo-slip-line {
+  display: grid;
+  gap: 2px;
+}
+
+.lo-slip-line > span {
+  color: var(--lo-ink-soft);
+  font-family: var(--lo-mono);
+  font-size: 0.7rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.concept-leeopticians .lo-slip .lo-slip-line input,
+.concept-leeopticians .lo-slip .lo-slip-line textarea {
+  width: 100%;
+  padding: 6px 2px;
+  border: 0;
+  border-bottom: 1.5px solid var(--lo-ink);
+  border-radius: 0;
+  background: transparent;
+  color: var(--lo-ink);
+  font-family: var(--lo-sans);
+  font-size: 1.05rem;
+  outline-offset: 4px;
+}
+
+.concept-leeopticians .lo-slip .lo-slip-line textarea {
+  min-height: 96px;
+  padding: 0 2px;
+  border-bottom: 0;
+  line-height: 32px;
+  background: repeating-linear-gradient(180deg, transparent 0 30.5px, var(--lo-ink) 30.5px 32px);
+  resize: vertical;
+}
+
+.lo-slip-line ::placeholder {
+  color: #736b5d;
+  opacity: 1;
+}
+
+.lo-slip-notes {
+  margin-top: 22px;
+}
+
+.lo-slip-foot {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px 24px;
+  margin-top: 26px;
+}
+
+.lo-slip-confirm {
+  margin: 0;
+  color: var(--lo-ink-soft);
+  font-size: 0.9rem;
+  max-width: 24ch;
+}
+
+.lo-slip-send {
+  min-height: 52px;
+  padding: 0 24px;
+  border: 0;
+  border-radius: 999px;
+  background: var(--lo-ink);
+  color: var(--lo-light);
+  font-family: var(--lo-display);
+  font-size: 1.14rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  line-height: 1;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: transform 160ms ease-out;
+}
+
+.lo-slip-send:hover {
+  transform: translateY(-1px);
+}
+
+/* ---------- Map ---------- */
 
 .lo-map-band {
-  background: var(--lo-surface);
+  padding-top: 0;
 }
 
-body.concept-leeopticians .mm-map-kicker {
-  display: none;
+.concept-leeopticians .lo-map-band .mm-map-card {
+  --cp-accent: var(--lo-map-chip);
+  --cp-accent-ink: var(--lo-map-chip-ink);
+  --cp-radius: 6px;
+  --map-bg: var(--lo-map-bg);
+  --map-land: var(--lo-map-land);
+  --map-water: var(--lo-map-water);
+  --map-coast: var(--lo-map-coast);
+  --map-upland: color-mix(in srgb, var(--lo-fg) 8%, transparent);
+  --map-road: color-mix(in srgb, var(--lo-fg) 28%, transparent);
+  --map-ink: var(--lo-fg);
+  --map-muted: var(--lo-mute);
+  --map-border: var(--lo-rule);
+  box-shadow: none;
+  transition: background-color 700ms ease, color 700ms ease;
 }
+
+.concept-leeopticians .lo-map-band .mm-map-title {
+  font-family: var(--lo-display);
+  font-weight: 700;
+}
+
+/* ---------- Footer: the last line of the chart ---------- */
 
 .lo-footer {
-  background: var(--lo-dark);
-  color: #f6f4f0;
-  padding: 44px 0;
+  padding: clamp(32px, 4.5vw, 52px) 0 clamp(96px, 9vw, 64px);
+  border-top: 1px solid var(--lo-rule);
 }
 
-.lo-footer-inner {
-  display: flex;
-  justify-content: space-between;
-  align-items: flex-start;
-  flex-wrap: wrap;
-  gap: 24px;
-}
-
-.lo-footer strong {
-  font-family: var(--lo-display);
-  font-size: var(--lo-text-body);
-  font-weight: 700;
-  display: block;
-  margin-bottom: 6px;
-  color: #ffffff;
-}
-
-.lo-footer p {
+.lo-footer-line {
+  display: grid;
+  grid-template-columns: 3rem minmax(0, 1fr) 3rem;
+  align-items: baseline;
   margin: 0;
-  font-size: var(--lo-text-sm);
-  color: #c8c2ba;
+}
+
+.lo-acuity,
+.lo-lineno {
+  color: var(--lo-mute);
+  font-family: var(--lo-mono);
+  font-size: 0.72rem;
+}
+
+.lo-lineno {
+  justify-self: end;
+}
+
+.lo-footer-letters {
+  color: var(--lo-mute);
+  font-family: var(--lo-display);
+  font-size: 0.95rem;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  line-height: 1.5;
+  text-align: center;
+  text-transform: uppercase;
+  text-wrap: balance;
+}
+
+.lo-footer-letters strong {
+  color: var(--lo-fg);
+  font-weight: 800;
+}
+
+.lo-footer-letters i {
+  font-style: normal;
 }
 
 .lo-footer-links {
   display: flex;
   flex-wrap: wrap;
-  gap: 20px;
+  justify-content: center;
+  gap: 10px 28px;
+  margin-top: 20px;
+  font-size: 0.88rem;
 }
 
 .lo-footer-links a {
-  color: var(--lo-sand);
-  text-decoration: none;
-  font-size: var(--lo-text-sm);
-  font-variant-numeric: tabular-nums;
-  overflow-wrap: anywhere;
-  transition: color 150ms ease-out;
+  color: var(--lo-fg);
+  text-underline-offset: 4px;
 }
 
-.lo-footer-links a:hover {
-  color: #ffffff;
-}
-
-@media (max-width: 960px) {
-  .lo-header-inner {
-    grid-template-columns: minmax(0, 1fr) auto auto;
-    gap: 12px;
-  }
-  .lo-nav,
-  .lo-header-tel {
-    display: none;
-  }
-  .lo-hero-lockup,
-  .lo-stage-grid,
-  .lo-care-grid,
-  .lo-split,
-  .lo-row {
-    grid-template-columns: minmax(0, 1fr);
-  }
-  .lo-hero-media img {
-    aspect-ratio: 16 / 10;
-    max-height: none;
-  }
-  .lo-hero-foot {
-    justify-content: flex-start;
-  }
-  .lo-spec-ledger > div,
-  .lo-service-row {
-    grid-template-columns: minmax(0, 1fr);
-    gap: 6px;
-  }
-  .lo-ledger dd {
-    text-align: left;
-  }
-  .lo-tab {
-    padding: 8px 12px;
-  }
-}
+/* ---------- Reduced motion: every state settled, nothing in between ---------- */
 
 @media (prefers-reduced-motion: reduce) {
-  .lo-header,
-  .lo-nav-link,
-  .lo-dd-trigger svg,
-  .lo-dd-item,
-  .lo-header-tel,
-  .lo-header-cta,
-  .lo-btn,
-  .lo-tab,
-  .lo-spec-ledger a,
-  .lo-stage-cta,
-  .lo-ledger a,
-  .lo-footer-links a {
-    transition: none;
+  .concept-leeopticians,
+  .concept-leeopticians *,
+  .concept-leeopticians *::before,
+  .concept-leeopticians *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}
+
+/* ---------- Shorter rooms: keep the whole panel in the first viewport ---------- */
+
+@media (min-width: 721px) and (max-height: 740px) {
+  html body.concept-page.concept-leeopticians {
+    --lo-duo-h: clamp(350px, calc(100svh - 285px), 540px);
+  }
+
+  .lo-half {
+    padding: 28px 0 26px;
+  }
+
+  .lo-half-lens {
+    --lens: min(calc(var(--lo-duo-h) - 162px), 30vw, 330px);
+  }
+
+  h1.lo-hero-title {
+    margin: 8px 0 20px;
+    font-size: clamp(2.2rem, 4.2vw, 3.1rem);
+  }
+
+  .lo-hero {
+    padding-top: 12px;
+  }
+}
+
+/* ---------- Narrower rooms ---------- */
+
+.concept-leeopticians .lo-header .lo-header-actions {
+  display: flex;
+}
+
+@media (max-width: 1000px) {
+  .lo-nav {
+    display: none;
+  }
+
+  .lo-header-inner {
+    grid-template-columns: auto 1fr auto;
+  }
+
+  .lo-header-actions {
+    grid-column: 2;
+  }
+}
+
+@media (max-width: 900px) {
+  .lo-practices-head,
+  .lo-split,
+  .lo-open-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .lo-trial {
+    max-width: 380px;
+  }
+
+  .lo-columns {
+    grid-template-columns: minmax(0, 1fr);
+    border-top: 0;
+  }
+
+  .lo-column,
+  .lo-column:first-child,
+  .lo-column:last-child {
+    padding: 22px 0 30px;
+    border-left: 0;
+    border-top: 2px solid var(--lo-fg);
+  }
+
+  .lo-column-title {
+    min-height: 0;
+  }
+
+  .lo-open-object .lo-obj {
+    width: min(58%, 260px);
+    margin-inline: 0;
+  }
+
+  .lo-slots {
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+  }
+
+  .lo-slots li {
+    grid-column: span 2;
+  }
+
+  .lo-slots li:nth-child(n + 4) {
+    grid-column: span 3;
+  }
+
+  .lo-slots li:nth-child(n + 4) .lo-slot-niche {
+    aspect-ratio: 15 / 13;
+  }
+
+  .lo-slots li:nth-child(n + 4) .lo-obj {
+    width: 46%;
+  }
+}
+
+@media (max-width: 720px) {
+  html body.concept-page.concept-leeopticians {
+    --lo-duo-h: clamp(318px, calc(100svh - 500px), 380px);
+  }
+
+  .lo-switch-label {
+    position: absolute;
+    clip-path: inset(50%);
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    white-space: nowrap;
+  }
+
+  .lo-brand {
+    font-size: 1.04rem;
+    letter-spacing: 0.1em;
+  }
+
+  .lo-half {
+    padding: 30px 0 34px;
+  }
+
+  .lo-half-lens {
+    --lens: min(calc(var(--lo-duo-h) - 170px), 37vw);
+  }
+
+  .lo-half-sub {
+    width: 88%;
+    min-height: 4.05em;
+  }
+
+  .lo-same {
+    font-size: 1rem;
+  }
+
+  .lo-hero-foot {
+    display: grid;
+    gap: 10px;
+    text-align: center;
+  }
+
+  .lo-clear {
+    grid-template-columns: 14px minmax(0, 1fr) 14px;
+  }
+
+  .lo-clear-acuity {
+    display: none;
+  }
+
+  .lo-clear-body {
+    grid-column: 2;
+  }
+
+  .lo-clear .lo-pills {
+    justify-content: center;
+  }
+
+  .lo-open {
+    padding-bottom: 112px;
+  }
+
+  .lo-ledger > div {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 2px;
+  }
+
+  .lo-slip-row {
+    grid-template-columns: 5.9rem minmax(0, 1fr);
+  }
+
+  .lo-slip-head {
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .lo-slip-name {
+    font-size: 1.24rem;
+  }
+
+  .concept-leeopticians .lo-slip .lo-slip-row select,
+  .concept-leeopticians .lo-slip .lo-slip-row .mm-cp-trigger {
+    padding: 0 10px;
+    font-size: 0.94rem;
+  }
+
+  .lo-slip-key {
+    padding: 0 10px;
+    font-size: 0.66rem;
+  }
+
+  .lo-slip-lines {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 18px;
+  }
+
+  .lo-slip-send {
+    width: 100%;
+  }
+
+  .lo-slip-confirm {
+    max-width: none;
+  }
+
+  .lo-footer-line {
+    grid-template-columns: 2rem minmax(0, 1fr) 2rem;
+  }
+
+  .lo-footer-letters {
+    font-size: 0.86rem;
+    letter-spacing: 0.1em;
   }
 }

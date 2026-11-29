@@ -1,0 +1,209 @@
+---
+/* Lee Opticians — the trial case.
+   The five verified services stand in a row, one object to a slot, each in its
+   own lens tint. Opening one fills the band edge to edge in that tint, with
+   the object large, its name, its three lines and the three practices to book
+   it in; "All five" puts it back. Lights down, the slots go dark and the glass
+   glows; lights up, the slots take the tint. Both are complete.
+
+   The objects are hand-drawn SVG, decorative, and say nothing the label does
+   not: a trial lens, a pair of frames, a lens with a night sky in it, a
+   contact lens edge-on, a tear. */
+import { services, practices } from "./services";
+---
+
+<section class="lo-section lo-case" id="care" aria-labelledby="lo-case-title" data-lo-case>
+  <div class="lo-wrap">
+    <h2 id="lo-case-title" class="lo-case-title">Five ways we look after your eyes.</h2>
+
+    <ul class="lo-slots" data-lo-slots>
+      {services.map((s) => (
+        <li>
+          <button
+            type="button"
+            class="lo-slot"
+            style={`--tint: ${s.tint}`}
+            aria-expanded="false"
+            aria-controls={`lo-open-${s.id}`}
+            data-lo-slot={s.id}
+          >
+            <span class="lo-slot-niche">
+              <svg class="lo-obj" viewBox="0 0 200 240" aria-hidden="true">
+                <use href={`#lo-obj-${s.id}`} />
+              </svg>
+            </span>
+            <span class="lo-slot-label">
+              <span class="lo-slot-no">{s.no}</span>
+              <span class="lo-slot-name">{s.name}</span>
+            </span>
+          </button>
+        </li>
+      ))}
+    </ul>
+  </div>
+
+  {services.map((s) => (
+    <div
+      class="lo-open"
+      id={`lo-open-${s.id}`}
+      style={`--tint: ${s.tint}`}
+      data-lo-open={s.id}
+      role="region"
+      aria-labelledby={`lo-open-title-${s.id}`}
+      hidden
+    >
+      <div class="lo-wrap lo-open-grid">
+        <div class="lo-open-object">
+          <svg class="lo-obj" viewBox="0 0 200 240" aria-hidden="true">
+            <use href={`#lo-obj-${s.id}`} />
+          </svg>
+        </div>
+        <div class="lo-open-copy">
+          <p class="lo-open-no">{s.no}</p>
+          <h3 class="lo-open-title" id={`lo-open-title-${s.id}`} tabindex="-1">{s.name}</h3>
+          <ul class="lo-open-lines">
+            {s.lines.map((line) => <li>{line}</li>)}
+          </ul>
+          <div class="lo-open-actions">
+            <span class="lo-clear-label">Book it in</span>
+            <div class="lo-pills">
+              {practices.map((p) => (
+                <a class="lo-pill lo-pill--ink" href="#enquire" data-lo-rx-service={s.value} data-lo-rx-branch={p.value}>
+                  {p.label}
+                </a>
+              ))}
+            </div>
+          </div>
+          <button type="button" class="lo-pill" data-lo-close>← All five</button>
+        </div>
+      </div>
+    </div>
+  ))}
+
+  <svg class="lo-defs" width="0" height="0" aria-hidden="true" focusable="false">
+    <defs>
+      <symbol id="lo-obj-exam" viewBox="0 0 200 240">
+        <path class="lo-o-rim-fill" d="M70 30a10 10 0 0 1 10-10h40a10 10 0 0 1 10 10v40H70Z" />
+        <circle class="lo-o-glass" cx="100" cy="142" r="80" />
+        <circle class="lo-o-rim" cx="100" cy="142" r="80" stroke-width="13" />
+        <path class="lo-o-hair" d="M30 142h16M154 142h16" />
+        <path class="lo-o-shine" d="M52 120a52 52 0 0 1 36-34" />
+      </symbol>
+      <symbol id="lo-obj-dispense" viewBox="0 0 200 240">
+        <path class="lo-o-glass" d="M14 120c0-22 10-30 36-30s36 8 36 30-12 42-36 42-36-20-36-42ZM114 120c0-22 10-30 36-30s36 8 36 30-12 42-36 42-36-20-36-42Z" />
+        <path class="lo-o-rim" stroke-width="11" d="M14 120c0-22 10-30 36-30s36 8 36 30-12 42-36 42-36-20-36-42ZM114 120c0-22 10-30 36-30s36 8 36 30-12 42-36 42-36-20-36-42Z" />
+        <path class="lo-o-rim" stroke-width="9" d="M86 112c6-9 22-9 28 0" />
+        <path class="lo-o-shine" d="M30 112c2-8 8-11 16-12M130 112c2-8 8-11 16-12" />
+      </symbol>
+      <symbol id="lo-obj-night" viewBox="0 0 200 240">
+        <circle class="lo-o-glass" cx="100" cy="132" r="78" />
+        <circle class="lo-o-rim" cx="100" cy="132" r="78" stroke-width="5" />
+        <path class="lo-o-rim-fill" d="M118 86a48 48 0 1 0 30 80 40 40 0 0 1-30-80Z" />
+        <circle class="lo-o-rim-fill" cx="138" cy="104" r="3.4" />
+        <circle class="lo-o-rim-fill" cx="152" cy="130" r="2.2" />
+      </symbol>
+      <symbol id="lo-obj-contact" viewBox="0 0 200 240">
+        <ellipse class="lo-o-shadow" cx="100" cy="192" rx="74" ry="7" />
+        <path class="lo-o-glass" d="M22 178c6-54 38-88 78-88s72 34 78 88c-22-12-50-18-78-18s-56 6-78 18Z" />
+        <path class="lo-o-rim" stroke-width="6" d="M22 178c6-54 38-88 78-88s72 34 78 88c-22-12-50-18-78-18s-56 6-78 18Z" />
+        <path class="lo-o-shine" d="M52 130c8-14 20-22 34-26" />
+      </symbol>
+      <symbol id="lo-obj-dry" viewBox="0 0 200 240">
+        <path class="lo-o-glass" d="M100 34c-26 40-58 76-58 110a58 58 0 0 0 116 0c0-34-32-70-58-110Z" />
+        <path class="lo-o-rim" stroke-width="9" d="M100 34c-26 40-58 76-58 110a58 58 0 0 0 116 0c0-34-32-70-58-110Z" />
+        <path class="lo-o-shine" d="M66 148a34 34 0 0 0 20 30" />
+      </symbol>
+    </defs>
+  </svg>
+</section>
+
+<script is:inline>
+  (() => {
+    const root = document.querySelector("[data-lo-case]");
+    if (!root) return;
+    const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const slots = [...root.querySelectorAll("[data-lo-slot]")];
+    const panels = [...root.querySelectorAll("[data-lo-open]")];
+    let openId = null;
+
+    /* Where the browser can morph one box into another, the slot grows into
+       the full band and back. Elsewhere, and under reduced motion, the two
+       states simply swap. */
+    const morph = (change) => {
+      if (reduce || !document.startViewTransition) {
+        change();
+        return Promise.resolve();
+      }
+      return document.startViewTransition(change).finished.catch(() => {});
+    };
+
+    /* Bring the band's top edge up under the header, without the page's
+       smooth scrolling, so the morph and the move are one motion. */
+    const align = () => {
+      const header = document.querySelector("[data-lo-header]");
+      const offset = header ? header.offsetHeight : 0;
+      const top = root.getBoundingClientRect().top + window.scrollY - offset;
+      window.scrollTo({ top, behavior: "instant" });
+    };
+
+    const open = (id) => {
+      const slot = slots.find((s) => s.dataset.loSlot === id);
+      const panel = panels.find((p) => p.dataset.loOpen === id);
+      if (!slot || !panel) return;
+      slot.querySelector(".lo-slot-niche").style.viewTransitionName = "lo-niche";
+      morph(() => {
+        slot.querySelector(".lo-slot-niche").style.viewTransitionName = "";
+        panels.forEach((p) => {
+          p.hidden = p !== panel;
+          p.style.viewTransitionName = p === panel ? "lo-niche" : "";
+        });
+        slots.forEach((s) => s.setAttribute("aria-expanded", s === slot ? "true" : "false"));
+        root.classList.add("is-open");
+        openId = id;
+        align();
+        panel.querySelector(".lo-open-title").focus({ preventScroll: true });
+      }).then(() => {
+        panel.style.viewTransitionName = "";
+      });
+    };
+
+    const close = () => {
+      if (!openId) return;
+      const slot = slots.find((s) => s.dataset.loSlot === openId);
+      const panel = panels.find((p) => p.dataset.loOpen === openId);
+      panel.style.viewTransitionName = "lo-niche";
+      morph(() => {
+        panel.style.viewTransitionName = "";
+        panel.hidden = true;
+        root.classList.remove("is-open");
+        slots.forEach((s) => s.setAttribute("aria-expanded", "false"));
+        slot.querySelector(".lo-slot-niche").style.viewTransitionName = "lo-niche";
+        align();
+        slot.focus({ preventScroll: true });
+      }).then(() => {
+        slot.querySelector(".lo-slot-niche").style.viewTransitionName = "";
+      });
+      openId = null;
+    };
+
+    slots.forEach((slot) => slot.addEventListener("click", () => open(slot.dataset.loSlot)));
+    root.querySelectorAll("[data-lo-close]").forEach((btn) => btn.addEventListener("click", close));
+    root.addEventListener("keydown", (e) => {
+      if (e.key === "Escape" && openId) {
+        e.preventDefault();
+        close();
+      }
+    });
+
+    root.querySelectorAll("[data-lo-rx-service]").forEach((link) => {
+      link.addEventListener("click", () => {
+        window.dispatchEvent(
+          new CustomEvent("lo:rx", {
+            detail: { service: link.dataset.loRxService, branch: link.dataset.loRxBranch },
+          }),
+        );
+        window.dispatchEvent(new CustomEvent("lo:slip-focus"));
+      });
+    });
+  })();
+</script>

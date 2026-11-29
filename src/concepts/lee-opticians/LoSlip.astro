@@ -1,0 +1,164 @@
+---
+/* Lee Opticians — the appointment slip.
+   The enquiry form takes the shape of the slip a patient leaves with: a ruled
+   grid whose rows (on a prescription, R and L) are Practice, Appointment and
+   When, write-on lines for name and telephone, and a foot for the practice to
+   confirm. The "one, or two?" questions, the reading card and the practice
+   panels all write onto it through the `lo:rx` event. */
+const mainEmail = "info@leeopticians.com";
+---
+
+<section class="lo-section lo-enquiry" id="enquire" aria-labelledby="lo-enq-title">
+  <div class="lo-wrap lo-split">
+    <div class="lo-col lo-enq-copy">
+      <h2 id="lo-enq-title" class="lo-focus">Book an appointment or frame consultation.</h2>
+      <p class="lo-body">
+        Select your preferred practice in Warrenpoint, Crossmaglen or Camlough and let us know
+        which clinic service you need. Our reception team will confirm a suitable time.
+      </p>
+
+      <dl class="lo-ledger">
+        <div>
+          <dt>Warrenpoint</dt>
+          <dd><a href="tel:+442841753030">028 4175 3030</a> · 10-12 Charlotte Street, BT34 3LF</dd>
+        </div>
+        <div>
+          <dt>Crossmaglen</dt>
+          <dd><a href="tel:+442830868866">028 3086 8866</a> · 25 The Square, BT35 9HG</dd>
+        </div>
+        <div>
+          <dt>Camlough</dt>
+          <dd><a href="tel:+442830442612">028 3044 2612</a> · 2 Crawfords Glen, BT35 7JG</dd>
+        </div>
+        <div>
+          <dt>Main email</dt>
+          <dd><a href={`mailto:${mainEmail}`}>{mainEmail}</a></dd>
+        </div>
+      </dl>
+    </div>
+
+    <div class="lo-col">
+      <form class="lo-slip" data-lo-form>
+        <div class="lo-slip-head">
+          <p class="lo-slip-name">Lee Opticians</p>
+          <p class="lo-slip-kind">Appointment request</p>
+        </div>
+
+        <div class="lo-slip-grid">
+          <label class="lo-slip-row">
+            <span class="lo-slip-key">Practice</span>
+            <select name="branch" data-lo-branch-select>
+              <option value="Warrenpoint (10-12 Charlotte Street)">Warrenpoint (10-12 Charlotte Street)</option>
+              <option value="Crossmaglen (25 The Square)">Crossmaglen (25 The Square)</option>
+              <option value="Camlough (2 Crawfords Glen)">Camlough (2 Crawfords Glen)</option>
+            </select>
+          </label>
+          <label class="lo-slip-row">
+            <span class="lo-slip-key">Appointment</span>
+            <select name="service" data-lo-service-select>
+              <option value="Comprehensive Eye Examination (NHS or Private)">Eye examination (NHS or private)</option>
+              <option value="Bespoke Eyewear Dispensing">Bespoke eyewear dispensing</option>
+              <option value="Night Lenses (Orthokeratology)">Night Lenses (orthokeratology)</option>
+              <option value="Contact Lens Consultation">Contact lens consultation</option>
+              <option value="Dry Eye Clinic">Dry Eye Clinic</option>
+            </select>
+          </label>
+          <label class="lo-slip-row">
+            <span class="lo-slip-key">When</span>
+            <select name="when" data-lo-when-select>
+              <option value="No preference">No preference</option>
+              <option value="A weekday">A weekday</option>
+              <option value="Late Thursday evening">Late Thursday evening</option>
+              <option value="Saturday morning">Saturday morning</option>
+            </select>
+          </label>
+        </div>
+
+        <div class="lo-slip-lines">
+          <label class="lo-slip-line">
+            <span>Your name</span>
+            <input name="name" type="text" required autocomplete="name" placeholder="Full name" data-lo-name />
+          </label>
+          <label class="lo-slip-line">
+            <span>Telephone</span>
+            <input name="phone" type="tel" required autocomplete="tel" placeholder="028 or 07..." />
+          </label>
+        </div>
+
+        <label class="lo-slip-line lo-slip-notes">
+          <span>Preferred days or notes</span>
+          <textarea
+            name="notes"
+            rows="3"
+            placeholder="Morning or afternoon, or any questions about frames or lenses..."
+          ></textarea>
+        </label>
+
+        <div class="lo-slip-foot">
+          <p class="lo-slip-confirm">Our reception team will confirm a suitable time.</p>
+          <button class="lo-slip-send" type="submit">Send appointment request</button>
+        </div>
+      </form>
+    </div>
+  </div>
+</section>
+
+<script is:inline>
+  (() => {
+    const form = document.querySelector("[data-lo-form]");
+    if (!form) return;
+
+    const fields = {
+      branch: form.querySelector("[data-lo-branch-select]"),
+      service: form.querySelector("[data-lo-service-select]"),
+      when: form.querySelector("[data-lo-when-select]"),
+    };
+
+    /* Anything on the page that settles a detail writes it onto the slip. */
+    window.addEventListener("lo:rx", (e) => {
+      const detail = (e && e.detail) || {};
+      let wrote = false;
+      Object.keys(fields).forEach((key) => {
+        const select = fields[key];
+        if (!select || !detail[key]) return;
+        if ([...select.options].some((o) => o.value === detail[key])) {
+          select.value = detail[key];
+          select.dispatchEvent(new Event("change", { bubbles: true }));
+          wrote = true;
+        }
+      });
+      if (wrote) {
+        form.classList.remove("is-written");
+        void form.offsetWidth;
+        form.classList.add("is-written");
+      }
+    });
+
+    window.addEventListener("lo:slip-focus", () => {
+      const name = form.querySelector("[data-lo-name]");
+      if (name) window.setTimeout(() => name.focus({ preventScroll: true }), 60);
+    });
+
+    form.addEventListener("submit", (e) => {
+      e.preventDefault();
+      if (!form.reportValidity()) return;
+      const fd = new FormData(form);
+      const subject = `Appointment Request: ${fd.get("service")} (${fd.get("branch")})`;
+      const body = [
+        `Name: ${fd.get("name")}`,
+        `Phone: ${fd.get("phone")}`,
+        `Preferred practice: ${fd.get("branch")}`,
+        `Appointment type: ${fd.get("service")}`,
+        `When: ${fd.get("when")}`,
+        `Preferred days or notes: ${fd.get("notes") || "None"}`,
+      ].join("\n");
+      const ev = new CustomEvent("mm:enquiry", {
+        cancelable: true,
+        detail: { to: "info@leeopticians.com", subject, body },
+      });
+      if (window.dispatchEvent(ev)) {
+        window.location.href = `mailto:info@leeopticians.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+      }
+    });
+  })();
+</script>
