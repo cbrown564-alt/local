@@ -651,6 +651,46 @@ const VERIFIED_SCHEDULES: ScheduleDef[] = [
       6: [11 * 60 + 30, 25 * 60],
     },
   },
+  // Wave 6 NMDDC concepts
+  {
+    bodyClass: "concept-dufferinarms",
+    selector: ".da-hours-list",
+    days: {
+      0: [12 * 60 + 30, 24 * 60],
+      1: [12 * 60, 24 * 60],
+      2: [12 * 60, 24 * 60],
+      3: [12 * 60, 24 * 60],
+      4: [12 * 60, 25 * 60],
+      5: [12 * 60, 25 * 60],
+      6: [12 * 60, 25 * 60],
+    },
+  },
+  {
+    bodyClass: "concept-cunninghams",
+    selector: ".cbf-hours-list",
+    days: {
+      0: [9 * 60 + 30, 17 * 60 + 30],
+      1: [8 * 60, 17 * 60 + 30],
+      2: [8 * 60, 17 * 60 + 30],
+      3: [8 * 60, 17 * 60 + 30],
+      4: [8 * 60, 17 * 60 + 30],
+      5: [8 * 60, 21 * 60],
+      6: [8 * 60, 21 * 60],
+    },
+  },
+  {
+    bodyClass: "concept-milestone",
+    selector: ".mr-hours-list",
+    days: {
+      0: [7 * 60, 22 * 60],
+      1: [7 * 60, 22 * 60],
+      2: [7 * 60, 22 * 60],
+      3: [7 * 60, 22 * 60],
+      4: [7 * 60, 22 * 60],
+      5: [7 * 60, 22 * 60],
+      6: [7 * 60, 22 * 60],
+    },
+  },
 ];
 
 const WEEKDAY_MAP: Record<string, number> = { Sun: 0, Mon: 1, Tue: 2, Wed: 3, Thu: 4, Fri: 5, Sat: 6 };

@@ -1,0 +1,233 @@
+---
+/* CD Architects Newry — Interactive Project Brief & RIBA-Style Stage Planner */
+const sectors = [
+  {
+    id: "private-homes",
+    label: "Private Homes",
+    optionValue: "Private Home or Residential Housing",
+    summary:
+      "Site-led bespoke houses, rural extensions and multi-unit residential schemes designed around light, aspect and local stone and timber.",
+    stages: [
+      {
+        stage: "Feasibility",
+        scope: "Site appraisal, orientation study, budget alignment and initial spatial massing.",
+      },
+      {
+        stage: "Planning",
+        scope: "Full planning drawings, design statements, rural policy coordination and statutory consultation.",
+      },
+      {
+        stage: "Technical Design",
+        scope: "Building Control packs, thermal detailing, structural coordination and interior joinery drawings.",
+      },
+      {
+        stage: "Site Delivery",
+        scope: "Contractor tender review, contract administration and regular site inspections through completion.",
+      },
+    ],
+    note: "Bring a site map, existing survey or rough brief to our first studio conversation on The Mall.",
+  },
+  {
+    id: "commercial",
+    label: "Commercial & Fit-Out",
+    optionValue: "Commercial, Retail or Interior Fit-Out",
+    summary:
+      "Workplaces, retail premises and industrial units planned for operational flow, brand clarity and commercial longevity.",
+    stages: [
+      {
+        stage: "Feasibility",
+        scope: "Test-fit layouts, lease diligence, headcount planning and building services assessment.",
+      },
+      {
+        stage: "Planning",
+        scope: "Change-of-use applications, shopfront approvals, accessibility compliance and fire strategy.",
+      },
+      {
+        stage: "Technical Design",
+        scope: "Interior architecture, bespoke lighting and joinery packages, and full tender documentation.",
+      },
+      {
+        stage: "Site Delivery",
+        scope: "Phased fit-out coordination, cost control and handover sign-off across NI, Ireland and the UK.",
+      },
+    ],
+    note: "Architecture and interior design are coordinated under one studio team so structure and finish align.",
+  },
+  {
+    id: "leisure-education",
+    label: "Leisure & Education",
+    optionValue: "Leisure, Hospitality or Education Building",
+    summary:
+      "Civic, hospitality and learning environments engineered for high daily footfall, daylight and acoustic comfort.",
+    stages: [
+      {
+        stage: "Feasibility",
+        scope: "Stakeholder briefing, capacity modelling, site masterplanning and phased capital budgeting.",
+      },
+      {
+        stage: "Planning",
+        scope: "Public consultation graphics, statutory approvals, transport access and environmental design.",
+      },
+      {
+        stage: "Technical Design",
+        scope: "Durable material specification, acoustic and daylight performance, and multidisciplinary BIM coordination.",
+      },
+      {
+        stage: "Site Delivery",
+        scope: "Live-site phasing, quality assurance and post-occupancy handover support.",
+      },
+    ],
+    note: "Experienced in managing multi-stakeholder public, leisure and educational briefs to firm programmes.",
+  },
+  {
+    id: "project-management",
+    label: "Project Management",
+    optionValue: "Project Management & Contract Administration",
+    summary:
+      "End-to-end leadership from early consultant appointment through tendering, site progress and final account.",
+    stages: [
+      {
+        stage: "Feasibility",
+        scope: "Master programme setup, risk register, procurement route advice and consultant assembly.",
+      },
+      {
+        stage: "Planning",
+        scope: "Statutory submission tracking, utility enquiries and pre-construction value engineering.",
+      },
+      {
+        stage: "Technical Design",
+        scope: "Design team coordination, tender compilation, contractor pre-qualification and bid analysis.",
+      },
+      {
+        stage: "Site Delivery",
+        scope: "Progress chairing, valuation certification, variation control and defects close-out.",
+      },
+    ],
+    note: "Available alongside architectural design or as dedicated client-side delivery management.",
+  },
+];
+---
+
+<section class="cda-brief" id="project-stages" aria-labelledby="cda-brief-title">
+  <div class="cda-wrap" data-cda-brief>
+    <div class="cda-brief-head">
+      <h2 id="cda-brief-title">Architecture, interior design and delivery by stage.</h2>
+      <div class="cda-tabs" role="tablist" aria-label="Architectural sectors">
+        {sectors.map((sector, idx) => (
+          <button
+            type="button"
+            role="tab"
+            id={`cda-tab-${sector.id}`}
+            aria-controls={`cda-panel-${sector.id}`}
+            aria-selected={idx === 0 ? "true" : "false"}
+            tabindex={idx === 0 ? "0" : "-1"}
+            class:list={["cda-tab", idx === 0 && "is-active"]}
+            data-cda-tab={sector.id}
+          >
+            {sector.label}
+          </button>
+        ))}
+      </div>
+    </div>
+
+    <div class="cda-brief-grid">
+      <div class="cda-brief-copy">
+        {sectors.map((sector, idx) => (
+          <div
+            class="cda-panel"
+            role="tabpanel"
+            id={`cda-panel-${sector.id}`}
+            aria-labelledby={`cda-tab-${sector.id}`}
+            data-cda-panel={sector.id}
+            hidden={idx !== 0}
+          >
+            <h3>{sector.summary}</h3>
+            <dl class="cda-stage-ledger">
+              {sector.stages.map((row) => (
+                <div>
+                  <dt>{row.stage}</dt>
+                  <dd>{row.scope}</dd>
+                </div>
+              ))}
+            </dl>
+            <p class="cda-brief-note">{sector.note}</p>
+            <a class="cda-btn" href="#consultation" data-cda-prefill={sector.optionValue}>
+              Discuss a {sector.label.toLowerCase()} brief
+            </a>
+          </div>
+        ))}
+      </div>
+
+      <figure class="cda-plate">
+        <picture>
+          <source
+            srcset="/media/concepts/cd-architects-newry/cd-architects-studio-640.webp 640w, /media/concepts/cd-architects-newry/cd-architects-studio-1265.webp 1265w"
+            sizes="(max-width: 960px) 100vw, 44vw"
+            type="image/webp"
+          />
+          <img
+            src="/media/concepts/cd-architects-newry/cd-architects-studio.jpg"
+            alt="Architectural studio worktable with timber scale model, rolled elevation drawings, natural stone samples and brass scale rule"
+            width="1376"
+            height="768"
+            loading="lazy"
+          />
+        </picture>
+        <figcaption>Indicative architectural studio worktable and scale model visualisation.</figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<script is:inline>
+  (() => {
+    const root = document.querySelector("[data-cda-brief]");
+    if (!root) return;
+    const tabs = [...root.querySelectorAll("[data-cda-tab]")];
+    const panels = [...root.querySelectorAll("[data-cda-panel]")];
+
+    const selectTab = (id, moveFocus = false) => {
+      const target = tabs.find((t) => t.getAttribute("data-cda-tab") === id);
+      if (!target) return;
+      tabs.forEach((t) => {
+        const active = t === target;
+        t.classList.toggle("is-active", active);
+        t.setAttribute("aria-selected", active ? "true" : "false");
+        t.setAttribute("tabindex", active ? "0" : "-1");
+        if (active && moveFocus) t.focus();
+      });
+      panels.forEach((p) => {
+        p.hidden = p.getAttribute("data-cda-panel") !== id;
+      });
+    };
+
+    tabs.forEach((btn, idx) => {
+      btn.addEventListener("click", () => {
+        const id = btn.getAttribute("data-cda-tab");
+        if (id) selectTab(id);
+      });
+      btn.addEventListener("keydown", (e) => {
+        if (e.key !== "ArrowRight" && e.key !== "ArrowLeft" && e.key !== "Home" && e.key !== "End") return;
+        e.preventDefault();
+        let next = idx;
+        if (e.key === "ArrowRight") next = (idx + 1) % tabs.length;
+        if (e.key === "ArrowLeft") next = (idx - 1 + tabs.length) % tabs.length;
+        if (e.key === "Home") next = 0;
+        if (e.key === "End") next = tabs.length - 1;
+        const nextId = tabs[next]?.getAttribute("data-cda-tab");
+        if (nextId) selectTab(nextId, true);
+      });
+    });
+
+    root.querySelectorAll("[data-cda-prefill]").forEach((link) => {
+      link.addEventListener("click", () => {
+        const value = link.getAttribute("data-cda-prefill");
+        const select = document.querySelector("[data-cda-sector-select]");
+        if (select && value) {
+          select.value = value;
+          select.dispatchEvent(new Event("change", { bubbles: true }));
+        }
+      });
+    });
+  })();
+</script>

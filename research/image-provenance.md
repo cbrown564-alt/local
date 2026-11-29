@@ -2260,3 +2260,128 @@ Twenty bespoke AI-generated editorial visualisations (2 per business, processed 
   - Subject: Quiet lakeside shoreline club slipway and grassy coastal caravan pitch overlooking calm golden-hour waters on Strangford Lough
   - Usage: Caravan & camping park and RYA training section plate
   - Limits: Indicative shoreline & park visualisation; disclosed in visible `<figcaption>` and `ConceptLayout` bannerNote.
+
+
+## NMDDC Wave 6 — 29 November 2026
+
+Ten live-verified independent businesses across Newry, Mourne and Down (Crossgar, Ardglass, Killyleagh, Kilkeel, Rathfriland, Warrenpoint, Rostrevor, and Newry). Each pair of 16:9 editorial visualisations was generated on 29 November 2026 with the built-in `image-generator`, converted into `.jpg`, `-1265.webp`, and `-640.webp`, and carries a visible disclosure in both `<figcaption>` / hero credit and the `ConceptLayout` `bannerNote`.
+
+### Rademon Estate Distillery (Crossgar)
+- `public/media/concepts/rademon-estate-distillery/rademon-still-house.jpg`
+  - Mode: AI-generated editorial visualisation; built-in `image-generator`; generated 29 November 2026
+  - Subject: Stone-walled Irish country estate distillery still house at twilight with gleaming hand-hammered copper pot stills and atmospheric slate shadows
+  - Usage: Hero on `/concepts/rademon-estate-distillery/` & `/for/rademon-estate-r6d2/`
+  - Limits: Indicative still house visualisation; disclosed in visible caption and `ConceptLayout` bannerNote.
+- `public/media/concepts/rademon-estate-distillery/rademon-tasting-bar.jpg`
+  - Mode: AI-generated editorial visualisation; built-in `image-generator`; generated 29 November 2026
+  - Subject: Distillery tasting flight with cut-crystal botanical gin glass and Glencairn amber Irish whiskey glass on seasoned dark oak
+  - Usage: Tasting experiences & bottle shop section plate
+  - Limits: Indicative tasting flight visualisation; disclosed in visible `<figcaption>` and `ConceptLayout` bannerNote.
+
+### Ardglass Golf Club (Ardglass)
+- `public/media/concepts/ardglass-golf-club/ardglass-links-cliffs.jpg`
+  - Mode: AI-generated editorial visualisation; built-in `image-generator`; generated 29 November 2026
+  - Subject: Morning coastal view of Irish Sea cliffside links fairways, fescue rough, dark coastal cliffs, and Atlantic-blue waters in County Down
+  - Usage: Hero on `/concepts/ardglass-golf-club/` & `/for/ardglass-golf-a6g4/`
+  - Limits: Indicative coastal links visualisation; disclosed in visible caption and `ConceptLayout` bannerNote.
+- `public/media/concepts/ardglass-golf-club/ardglass-clubhouse-terrace.jpg`
+  - Mode: AI-generated editorial visualisation; built-in `image-generator`; generated 29 November 2026
+  - Subject: Historic crenellated stone clubhouse terrace overlooking a coastal links green and harbour below in late-afternoon County Down light
+  - Usage: 1405 clubhouse & hospitality section plate
+  - Limits: Indicative clubhouse terrace visualisation; disclosed in visible `<figcaption>` and `ConceptLayout` bannerNote.
+
+### The Dufferin Arms (Killyleagh)
+- `public/media/concepts/the-dufferin-arms/dufferin-arms-interior.jpg`
+  - Mode: AI-generated editorial visualisation; built-in `image-generator`; generated 29 November 2026
+  - Subject: Warm dusk interior of a traditional County Down coaching inn pub with mahogany bar, brass sconces, and stone hearth fire
+  - Usage: Hero on `/concepts/the-dufferin-arms/` & `/for/dufferin-arms-d4a9/`
+  - Limits: Indicative coaching inn visualisation; disclosed in visible caption and `ConceptLayout` bannerNote.
+- `public/media/concepts/the-dufferin-arms/dufferin-arms-kitchen.jpg`
+  - Mode: AI-generated editorial visualisation; built-in `image-generator`; generated 29 November 2026
+  - Subject: Candlelit Irish pub supper with pan-seared local sea bass, slow-braised County Down beef, dark stout, and sourdough on dark oak
+  - Usage: Kitchen & Sunday table section plate
+  - Limits: Indicative pub supper visualisation; disclosed in visible `<figcaption>` and `ConceptLayout` bannerNote.
+
+### Cunningham's Butchers, Foodhall & Bistro (Kilkeel)
+- `public/media/concepts/cunninghams-kilkeel/cunninghams-salt-chamber.jpg`
+  - Mode: AI-generated editorial visualisation; built-in `image-generator`; generated 29 November 2026
+  - Subject: Backlit Himalayan pink salt brick dry-aging chamber inside a dark slate and oak craft butchery hall
+  - Usage: Hero on `/concepts/cunninghams-kilkeel/` & `/for/cunninghams-kilkeel-c8k5/`
+  - Limits: Indicative dry-aging chamber visualisation; disclosed in visible caption and `ConceptLayout` bannerNote.
+- `public/media/concepts/cunninghams-kilkeel/cunninghams-foodhall-bistro.jpg`
+  - Mode: AI-generated editorial visualisation; built-in `image-generator`; generated 29 November 2026
+  - Subject: Bright morning Irish farm foodhall and bistro counter stocked with rustic sourdough, local cheeses, preserves, and cooked breakfast plates
+  - Usage: Foodhall & Newcastle Street bistro section plate
+  - Limits: Indicative foodhall & bistro visualisation; disclosed in visible `<figcaption>` and `ConceptLayout` bannerNote.
+
+### Milestone Rathfriland (Rathfriland)
+- `public/media/concepts/milestone-rathfriland/milestone-foodhall-bakery.jpg`
+  - Mode: AI-generated editorial visualisation; built-in `image-generator`; generated 29 November 2026
+  - Subject: Sunlit interior of an independent County Down country foodhall and craft bakery counter with oak shelving, tarts, sourdough, and produce crates
+  - Usage: Hero on `/concepts/milestone-rathfriland/` & `/for/milestone-rathfriland-m7r3/`
+  - Limits: Indicative foodhall & bakery visualisation; disclosed in visible caption and `ConceptLayout` bannerNote.
+- `public/media/concepts/milestone-rathfriland/milestone-loft-wine.jpg`
+  - Mode: AI-generated editorial visualisation; built-in `image-generator`; generated 29 November 2026
+  - Subject: Afternoon café table with flat white coffees and celebration cake slices beside timber wine-cellar racks in gentle County Down sunlight
+  - Usage: Loft 56 café, bakery & wine cellar section plate
+  - Limits: Indicative café & wine cellar visualisation; disclosed in visible `<figcaption>` and `ConceptLayout` bannerNote.
+
+### The Whistledown Hotel (Warrenpoint)
+- `public/media/concepts/whistledown-hotel/whistledown-lough-twilight.jpg`
+  - Mode: AI-generated editorial visualisation; built-in `image-generator`; generated 29 November 2026
+  - Subject: Blue-hour twilight architectural view from a coastal seafront hotel terrace overlooking Carlingford Lough and the Cooley Mountains
+  - Usage: Hero on `/concepts/whistledown-hotel/` & `/for/whistledown-hotel-w5h8/`
+  - Limits: Indicative Carlingford Lough seafront visualisation; disclosed in visible caption and `ConceptLayout` bannerNote.
+- `public/media/concepts/whistledown-hotel/whistledown-dining-suite.jpg`
+  - Mode: AI-generated editorial visualisation; built-in `image-generator`; generated 29 November 2026
+  - Subject: Sunlit coastal hotel suite and dining table dressed with crisp white linen and champagne flutes overlooking Carlingford Lough
+  - Usage: Rooms, Finn's Bar & wedding suites section plate
+  - Limits: Indicative sea-view dining suite visualisation; disclosed in visible `<figcaption>` and `ConceptLayout` bannerNote.
+
+### Wood Innovations (Newry & Warrenpoint)
+- `public/media/concepts/wood-innovations/wood-innovations-showroom.jpg`
+  - Mode: AI-generated editorial visualisation; built-in `image-generator`; generated 29 November 2026
+  - Subject: Sunlit contemporary flooring showroom with European herringbone oak floorboards, minimalist timber sample monoliths, and steel-framed windows
+  - Usage: Hero on `/concepts/wood-innovations/` & `/for/wood-innovations-w9i4/`
+  - Limits: Indicative flooring showroom visualisation; disclosed in visible caption and `ConceptLayout` bannerNote.
+- `public/media/concepts/wood-innovations/wood-innovations-oak-detail.jpg`
+  - Mode: AI-generated editorial visualisation; built-in `image-generator`; generated 29 November 2026
+  - Subject: Macro editorial study of hand-brushed wide-plank engineered oak, smoked walnut chevron, and matte hardwood samples beside brass rule and stone
+  - Usage: Hardwood specification & trade collections section plate
+  - Limits: Indicative timber flooring sample visualisation; disclosed in visible `<figcaption>` and `ConceptLayout` bannerNote.
+
+### The Sands B&B (Rostrevor)
+- `public/media/concepts/the-sands-rostrevor/the-sands-coastal-room.jpg`
+  - Mode: AI-generated editorial visualisation; built-in `image-generator`; generated 29 November 2026
+  - Subject: Serene coastal boutique guest bedroom in soft morning light with crisp white bedding, slate-blue wool throw, and sash windows overlooking Carlingford Lough
+  - Usage: Hero on `/concepts/the-sands-rostrevor/` & `/for/the-sands-rostrevor-s4r6/`
+  - Limits: Indicative guest bedroom visualisation; disclosed in visible caption and `ConceptLayout` bannerNote.
+- `public/media/concepts/the-sands-rostrevor/the-sands-morning-table.jpg`
+  - Mode: AI-generated editorial visualisation; built-in `image-generator`; generated 29 November 2026
+  - Subject: Sunlit coastal guesthouse breakfast table with sliced Irish wheaten bread, berries, ceramic teapot, and coffee overlooking bay waters
+  - Usage: Morning breakfast & Rostrevor stay section plate
+  - Limits: Indicative breakfast table visualisation; disclosed in visible `<figcaption>` and `ConceptLayout` bannerNote.
+
+### CD Architects (Newry)
+- `public/media/concepts/cd-architects-newry/cd-architects-pavilion.jpg`
+  - Mode: AI-generated editorial visualisation; built-in `image-generator`; generated 29 November 2026
+  - Subject: Contemporary Irish stone, warm timber, and frameless glass residential pavilion nestled into rolling County Down countryside under soft overcast sky
+  - Usage: Hero on `/concepts/cd-architects-newry/` & `/for/cd-architects-c3a7/`
+  - Limits: Indicative architectural project visualisation; disclosed in visible caption and `ConceptLayout` bannerNote.
+- `public/media/concepts/cd-architects-newry/cd-architects-studio.jpg`
+  - Mode: AI-generated editorial visualisation; built-in `image-generator`; generated 29 November 2026
+  - Subject: Minimalist architectural studio oak worktable in daylight with basswood scale model, rolled floor plans, limestone samples, and brass drafting tools
+  - Usage: Practice approach & project management section plate
+  - Limits: Indicative design studio visualisation; disclosed in visible `<figcaption>` and `ConceptLayout` bannerNote.
+
+### Newry Foot Clinic (Newry)
+- `public/media/concepts/newry-foot-clinic/newry-foot-clinic-suite.jpg`
+  - Mode: AI-generated editorial visualisation; built-in `image-generator`; generated 29 November 2026
+  - Subject: Sunlit private podiatry reception and consultation space with pale porcelain walls, ash timber panelling, and indoor olive greenery
+  - Usage: Hero on `/concepts/newry-foot-clinic/` & `/for/newry-foot-clinic-n6f2/`
+  - Limits: Indicative clinical reception visualisation; disclosed in visible caption and `ConceptLayout` bannerNote.
+- `public/media/concepts/newry-foot-clinic/newry-foot-clinic-orthotics.jpg`
+  - Mode: AI-generated editorial visualisation; built-in `image-generator`; generated 29 November 2026
+  - Subject: Minimalist clinical studio close-up of a precision 3D-printed bespoke ergonomic orthotic insole beside a matte dark pressure-plate gait mat
+  - Usage: Footscan gait analysis & Phits 3D orthotics section plate
+  - Limits: Indicative clinical orthotics visualisation; disclosed in visible `<figcaption>` and `ConceptLayout` bannerNote.

@@ -1,0 +1,658 @@
+---
+import ConceptLayout from "../_shell/ConceptLayout.astro";
+import LocalAreaMap from "../_shell/LocalAreaMap.astro";
+import SpecimenSheet from "../_shell/SpecimenSheet.astro";
+import "./styles.css";
+
+/* The Whistledown Hotel
+   6 Seaview, Warrenpoint, County Down, BT34 3NH.
+   Phone: 028 4175 4174 · Email: info@thewhistledownhotel.com.
+   Bookings: https://www.thewhistledownhotel.com/bookings.html#!/accommodation/packages
+   Vouchers: https://giveavoucher.com/thewhistledownhotel */
+const phone = "028 4175 4174";
+const phoneHref = "tel:+442841754174";
+const email = "info@thewhistledownhotel.com";
+const bookingHref =
+  "https://www.thewhistledownhotel.com/bookings.html#!/accommodation/packages";
+const vouchersHref = "https://giveavoucher.com/thewhistledownhotel";
+const mapsHref =
+  "https://www.google.com/maps/search/?api=1&query=The+Whistledown+Hotel+6+Seaview+Warrenpoint+BT34+3NH";
+
+const stayDropdown = [
+  {
+    id: "bedrooms",
+    title: "Seaview Bedrooms",
+    desc: "Deluxe Seaview, Classic Double/Twin and Family Triple rooms facing the lough.",
+    img: "/media/concepts/whistledown-hotel/whistledown-dining-suite-640.webp",
+    note: "6 Seaview, Warrenpoint",
+  },
+  {
+    id: "dining",
+    title: "Finn's Bar & Bistro",
+    desc: "Loughside dining in Finn's Bar & Restaurant alongside Meabh's Lounge.",
+    img: "/media/concepts/whistledown-hotel/whistledown-lough-twilight-640.webp",
+    note: "Overlooking Carlingford Lough",
+  },
+  {
+    id: "weddings",
+    title: "Weddings & Events",
+    desc: "Civil ceremonies, Oisin Suite and Lough Cairlinn Suite receptions, and conferences.",
+    img: "/media/concepts/whistledown-hotel/whistledown-dining-suite-640.webp",
+    note: "Private waterfront suites",
+  },
+];
+
+const hotelTabs = [
+  {
+    id: "bedrooms",
+    label: "Seafront Bedrooms",
+    intro:
+      "Wake to tidal light across Carlingford Lough and the Cooley Mountains from our boutique seafront rooms on Warrenpoint promenade.",
+    items: [
+      {
+        title: "Deluxe Seaview rooms",
+        detail:
+          "Bright front-facing bedrooms framing uninterrupted views across Carlingford Lough toward the Cooley peninsula.",
+        meta: "Lough views",
+      },
+      {
+        title: "Classic Double and Twin rooms",
+        detail:
+          "Calm, thoughtfully dressed rooms designed for coastal breaks, business stays and Mourne walking weekends.",
+        meta: "Book direct",
+      },
+      {
+        title: "Family Triple rooms",
+        detail:
+          "Generous layouts suited to families exploring Warrenpoint, Rostrevor Forest and the Carlingford coastline.",
+        meta: "Family stays",
+      },
+    ],
+  },
+  {
+    id: "dining",
+    label: "Finn's Bar & Bistro",
+    intro:
+      "Dine beside tall seafront windows in Finn's Bar & Restaurant or linger over coffee and evening drinks in Meabh's Lounge.",
+    items: [
+      {
+        title: "Finn's Bar & Restaurant",
+        detail:
+          "Seasonal bistro dining, Sunday lunches and relaxed coastal suppers served looking straight across the promenade.",
+        meta: "Seafront bistro",
+      },
+      {
+        title: "Meabh's Lounge",
+        detail:
+          "An inviting residents' and visitors' lounge for afternoon tea, morning coffee and quiet evening conversation.",
+        meta: "Lounge service",
+      },
+      {
+        title: "Private dining rooms",
+        detail:
+          "Dedicated family celebration menus and intimate seafront tables arranged directly with our Warrenpoint team.",
+        meta: "By arrangement",
+      },
+    ],
+  },
+  {
+    id: "weddings",
+    label: "Weddings & Events",
+    intro:
+      "Licensed for civil ceremonies and built around waterfront views, our private suites host weddings, family milestones and conferences.",
+    items: [
+      {
+        title: "Oisin Suite",
+        detail:
+          "A light-filled reception room set for private wedding banquets, civil ceremonies and milestone dinners.",
+        meta: "Civil ceremonies",
+      },
+      {
+        title: "Lough Cairlinn Suite",
+        detail:
+          "Waterfront celebration and conference space tailored for intimate receptions, private dining and corporate meetings.",
+        meta: "Private suite",
+      },
+      {
+        title: "Dedicated Warrenpoint coordination",
+        detail:
+          "Work directly with our events desk to inspect the suites, plan menus and reserve guest bedrooms together.",
+        meta: "028 4175 4174",
+      },
+    ],
+  },
+];
+
+const sheetGroups = [
+  {
+    id: "bedrooms",
+    label: "Seafront Bedrooms",
+    items: [
+      {
+        name: "Deluxe Seaview Rooms",
+        note: "Boutique seafront rooms overlooking Carlingford Lough and the Cooley Mountains.",
+        meta: "Book packages ↗",
+      },
+      {
+        name: "Classic Double & Twin Rooms",
+        note: "Quiet coastal accommodation at 6 Seaview in Warrenpoint.",
+        meta: "Direct rates ↗",
+      },
+      {
+        name: "Family Triple Rooms",
+        note: "Spacious rooms for coastal family breaks near Rostrevor and Kilbroney.",
+        meta: "Family friendly",
+      },
+    ],
+  },
+  {
+    id: "dining",
+    label: "Finn's Bar & Bistro",
+    items: [
+      {
+        name: "Finn's Bar & Restaurant",
+        note: "All-day bistro dining and evening meals overlooking Warrenpoint seafront.",
+        meta: "Seafront dining",
+      },
+      {
+        name: "Meabh's Lounge",
+        note: "Morning coffee, afternoon gatherings and relaxed drinks in a warm coastal lounge.",
+        meta: "Lounge",
+      },
+      {
+        name: "Gift Vouchers",
+        note: "Treat friends and family to overnight stays or dining at The Whistledown Hotel.",
+        meta: "Give a voucher ↗",
+      },
+    ],
+  },
+  {
+    id: "weddings",
+    label: "Weddings & Events",
+    items: [
+      {
+        name: "Oisin Suite",
+        note: "Private wedding receptions and civil ceremonies overlooking Carlingford Lough.",
+        meta: "Weddings",
+      },
+      {
+        name: "Lough Cairlinn Suite",
+        note: "Intimate celebrations, private dining and coastal conferences in Warrenpoint.",
+        meta: "Events & meetings",
+      },
+    ],
+  },
+];
+---
+
+<ConceptLayout
+  title="The Whistledown Hotel: Carlingford Lough Seafront Hotel, Warrenpoint"
+  slug="whistledown-hotel"
+  bodyClass="concept-page concept-whistledown"
+  businessName="The Whistledown Hotel"
+  town="Warrenpoint"
+  bannerNote="Imagery comprises indicative Carlingford Lough twilight seafront and lough-view suite dining visualisations."
+>
+  <header class="wh-header" data-wh-header>
+    <div class="wh-header-inner">
+      <a class="wh-brand" href="#top">The Whistledown Hotel</a>
+
+      <nav class="wh-nav" aria-label="Primary">
+        <div class="wh-dd-wrap" data-wh-dd>
+          <button
+            type="button"
+            class="wh-nav-link wh-dd-trigger"
+            aria-expanded="false"
+            aria-controls="wh-stay-menu"
+            data-wh-dd-trigger
+          >
+            <span>Stay &amp; Dine</span>
+            <svg width="11" height="11" viewBox="0 0 12 12" fill="none" aria-hidden="true">
+              <path
+                d="M2.5 4.5L6 8l3.5-3.5"
+                stroke="currentColor"
+                stroke-width="1.5"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              />
+            </svg>
+          </button>
+          <div class="wh-dd-panel" id="wh-stay-menu" hidden data-wh-dd-panel>
+            <ul class="wh-dd-list">
+              {stayDropdown.map((item, idx) => (
+                <li>
+                  <a
+                    href="#stay-dine"
+                    class:list={["wh-dd-item", idx === 0 && "is-active"]}
+                    data-wh-dd-item
+                    data-tab-target={item.id}
+                    data-img={item.img}
+                    data-note={item.note}
+                  >
+                    <strong>{item.title}</strong>
+                    <span>{item.desc}</span>
+                  </a>
+                </li>
+              ))}
+            </ul>
+            <div class="wh-dd-preview" aria-hidden="true">
+              <div class="wh-dd-photo">
+                <img
+                  src={stayDropdown[0].img}
+                  alt=""
+                  width="640"
+                  height="357"
+                  data-wh-dd-img
+                />
+              </div>
+              <p class="wh-dd-note" data-wh-dd-note>{stayDropdown[0].note}</p>
+            </div>
+          </div>
+        </div>
+        <a class="wh-nav-link" href={vouchersHref} target="_blank" rel="noopener noreferrer">
+          Vouchers
+        </a>
+        <a class="wh-nav-link" href="#events-enquire">Events</a>
+        <a class="wh-nav-link" href="#location">Warrenpoint</a>
+      </nav>
+
+      <div class="wh-header-actions">
+        <a class="wh-header-tel" href={phoneHref}>{phone}</a>
+        <a class="wh-header-cta" href={bookingHref} target="_blank" rel="noopener noreferrer">
+          Book direct
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="wh-hero" aria-labelledby="wh-hero-title">
+      <div class="wh-sentinel" aria-hidden="true" data-wh-sentinel></div>
+
+      <div class="wh-hero-media">
+        <picture>
+          <source
+            srcset="/media/concepts/whistledown-hotel/whistledown-lough-twilight-640.webp 640w, /media/concepts/whistledown-hotel/whistledown-lough-twilight-1265.webp 1265w"
+            sizes="100vw"
+            type="image/webp"
+          />
+          <img
+            src="/media/concepts/whistledown-hotel/whistledown-lough-twilight.jpg"
+            alt="Twilight view along a seafront stone terrace and warmly lit hotel sash windows overlooking calm Carlingford Lough and the Cooley Mountains"
+            width="1376"
+            height="768"
+            loading="eager"
+          />
+        </picture>
+        <div class="wh-hero-scrim" aria-hidden="true"></div>
+      </div>
+
+      <div class="wh-wrap wh-hero-stage">
+        <div class="wh-hero-lead">
+          <h1 id="wh-hero-title" class="wh-reveal wh-reveal-1">
+            Overlooking Carlingford Lough and the Cooley Mountains.
+          </h1>
+          <p class="wh-hero-copy wh-reveal wh-reveal-2">
+            Seafront bedrooms, Finn's Bar &amp; Bistro and waterfront wedding suites at 6 Seaview
+            in Warrenpoint.
+          </p>
+          <div class="wh-reveal wh-reveal-2">
+            <a class="wh-btn wh-btn--champagne" href={bookingHref} target="_blank" rel="noopener noreferrer">
+              Check rooms &amp; packages
+            </a>
+          </div>
+        </div>
+
+        <div class="wh-hero-foot">
+          <p class="wh-hero-caption">Indicative Carlingford Lough twilight seafront visualisation.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="wh-section wh-editorial" id="stay-dine" aria-labelledby="wh-stay-title">
+      <div class="wh-wrap wh-split">
+        <div class="wh-col">
+          <h2 id="wh-stay-title">Seafront stays, loughside dining and private celebrations.</h2>
+
+          <div class="wh-tabs" role="tablist" aria-label="Hotel stays, dining and weddings">
+            {hotelTabs.map((tab, idx) => (
+              <button
+                type="button"
+                role="tab"
+                id={`wh-tab-${tab.id}`}
+                aria-selected={idx === 0 ? "true" : "false"}
+                aria-controls={`wh-panel-${tab.id}`}
+                tabindex={idx === 0 ? 0 : -1}
+                class:list={["wh-tab", idx === 0 && "is-active"]}
+                data-wh-tab={tab.id}
+              >
+                {tab.label}
+              </button>
+            ))}
+          </div>
+
+          {hotelTabs.map((tab, idx) => (
+            <div
+              id={`wh-panel-${tab.id}`}
+              role="tabpanel"
+              aria-labelledby={`wh-tab-${tab.id}`}
+              hidden={idx !== 0}
+              class="wh-panel"
+              data-wh-panel={tab.id}
+            >
+              <p class="wh-panel-intro">{tab.intro}</p>
+              <ul class="wh-ledger">
+                {tab.items.map((item) => (
+                  <li class="wh-ledger-row">
+                    <div class="wh-ledger-main">
+                      <h3>{item.title}</h3>
+                      <p>{item.detail}</p>
+                    </div>
+                    <span class="wh-ledger-meta">{item.meta}</span>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          ))}
+
+          <div class="wh-sheet-row">
+            <SpecimenSheet
+              id="wh-suites-sheet"
+              triggerLabel="View rooms, dining & suites"
+              kicker="The Whistledown Hotel, Warrenpoint"
+              title="Rooms, Finn's Bar & Bistro and Private Suites"
+              subtitle="6 Seaview, Warrenpoint, County Down. Call 028 4175 4174 or book rooms and packages directly online."
+              groups={sheetGroups}
+              ctaLabel="Check rooms & packages ↗"
+              ctaHref={bookingHref}
+              ctaExternal={true}
+              secondaryLabel="Gift vouchers ↗"
+              secondaryHref={vouchersHref}
+              buttonClass="wh-sheet-trigger"
+            />
+          </div>
+        </div>
+
+        <div class="wh-col">
+          <figure class="wh-plate">
+            <picture>
+              <source
+                srcset="/media/concepts/whistledown-hotel/whistledown-dining-suite-640.webp 640w, /media/concepts/whistledown-hotel/whistledown-dining-suite-1265.webp 1265w"
+                sizes="(max-width: 900px) 100vw, 45vw"
+                type="image/webp"
+              />
+              <img
+                src="/media/concepts/whistledown-hotel/whistledown-dining-suite.jpg"
+                alt="Bright seafront dining table and linen armchair framed by tall white sash windows overlooking sparkling Carlingford Lough and coastal hills"
+                width="1376"
+                height="768"
+                loading="lazy"
+              />
+            </picture>
+            <figcaption>Indicative seafront suite and lough-view dining visualisation.</figcaption>
+          </figure>
+
+          <dl class="wh-quick-links">
+            <div>
+              <dt>Rooms &amp; packages</dt>
+              <dd>
+                <a href={bookingHref} target="_blank" rel="noopener noreferrer">
+                  Book direct online ↗
+                </a>
+              </dd>
+            </div>
+            <div>
+              <dt>Gift vouchers</dt>
+              <dd>
+                <a href={vouchersHref} target="_blank" rel="noopener noreferrer">
+                  giveavoucher.com/thewhistledownhotel ↗
+                </a>
+              </dd>
+            </div>
+            <div>
+              <dt>Reception desk</dt>
+              <dd><a href={phoneHref}>{phone}</a></dd>
+            </div>
+          </dl>
+        </div>
+      </div>
+    </section>
+
+    <section class="wh-section wh-events" id="events-enquire" aria-labelledby="wh-events-title">
+      <div class="wh-wrap wh-split wh-split--events">
+        <div class="wh-col">
+          <h2 id="wh-events-title">Plan your seafront wedding or private gathering.</h2>
+          <p class="wh-dark-copy">
+            From civil ceremonies and wedding receptions in the Oisin Suite and Lough Cairlinn
+            Suite to intimate private dining and coastal conferences, share your preferred date
+            below and our Warrenpoint team will respond directly.
+          </p>
+
+          <dl class="wh-dark-ledger">
+            <div>
+              <dt>Reception &amp; events</dt>
+              <dd><a href={phoneHref}>{phone}</a></dd>
+            </div>
+            <div>
+              <dt>Email</dt>
+              <dd><a href={`mailto:${email}`}>{email}</a></dd>
+            </div>
+            <div>
+              <dt>Address</dt>
+              <dd>6 Seaview, Warrenpoint, Co. Down, BT34 3NH</dd>
+            </div>
+          </dl>
+        </div>
+
+        <div class="wh-col">
+          <form class="wh-form" data-wh-form>
+            <div class="wh-form-row">
+              <label>
+                <span>Your name</span>
+                <input name="name" type="text" required autocomplete="name" placeholder="Full name" />
+              </label>
+              <label>
+                <span>Telephone</span>
+                <input name="phone" type="tel" required autocomplete="tel" placeholder="028 or 07..." />
+              </label>
+            </div>
+            <div class="wh-form-row">
+              <label>
+                <span>Occasion or suite</span>
+                <select name="occasion">
+                  <option value="Wedding & Civil Ceremony (Oisin / Lough Cairlinn Suite)">
+                    Wedding &amp; Civil Ceremony
+                  </option>
+                  <option value="Private Dining & Family Celebration">
+                    Private Dining &amp; Family Celebration
+                  </option>
+                  <option value="Conference or Meeting Room">
+                    Conference or Meeting Room
+                  </option>
+                  <option value="Group Stay & Packages Enquiry">
+                    Group Stay &amp; Packages Enquiry
+                  </option>
+                </select>
+              </label>
+              <label>
+                <span>Preferred date &amp; guests</span>
+                <input name="date" type="text" placeholder="e.g. Autumn 2027, 90 guests" />
+              </label>
+            </div>
+            <label>
+              <span>Event or dining details</span>
+              <textarea
+                name="notes"
+                rows="3"
+                placeholder="Preferred suite, ceremony plans, dining notes or overnight room requirements."
+              ></textarea>
+            </label>
+            <button class="wh-btn wh-btn--champagne" type="submit">Send date enquiry</button>
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <section class="wh-section wh-map-band" id="location" aria-label="Warrenpoint seafront map">
+      <div class="wh-wrap">
+        <LocalAreaMap
+          id="wh-map"
+          kicker=""
+          businessName="The Whistledown Hotel"
+          address="6 Seaview, Warrenpoint, BT34 3NH"
+          lon={-6.2494}
+          lat={54.0987}
+          spanKm={16}
+          tone="light"
+          mapHref={mapsHref}
+          markers={[
+            { name: "Rostrevor", lon: -6.198, lat: 54.101, note: "6 mins east", side: "r" },
+            { name: "Newry", lon: -6.34, lat: 54.175, note: "12 mins north-west", side: "l" },
+            { name: "Carlingford", lon: -6.185, lat: 54.042, note: "Across the lough", side: "b" },
+            { name: "Kilbroney", lon: -6.186, lat: 54.102, note: "8 mins east", side: "t" },
+          ]}
+        />
+      </div>
+    </section>
+  </main>
+
+  <footer class="wh-footer">
+    <div class="wh-wrap wh-footer-inner">
+      <div>
+        <strong class="wh-footer-brand">The Whistledown Hotel</strong>
+        <p>6 Seaview, Warrenpoint, County Down, BT34 3NH</p>
+      </div>
+      <div class="wh-footer-links">
+        <a href={phoneHref}>{phone}</a>
+        <a href={`mailto:${email}`}>{email}</a>
+        <a href={bookingHref} target="_blank" rel="noopener noreferrer">Rooms &amp; Packages ↗</a>
+        <a href={vouchersHref} target="_blank" rel="noopener noreferrer">Gift Vouchers ↗</a>
+        <a href={mapsHref} target="_blank" rel="noopener noreferrer">Directions ↗</a>
+      </div>
+    </div>
+  </footer>
+
+  <script is:inline>
+    (() => {
+      const header = document.querySelector("[data-wh-header]");
+      const sentinel = document.querySelector("[data-wh-sentinel]");
+      if (header && sentinel && "IntersectionObserver" in window) {
+        const io = new IntersectionObserver(
+          (entries) => {
+            header.classList.toggle("is-scrolled", !entries[0].isIntersecting);
+          },
+          { threshold: 0 },
+        );
+        io.observe(sentinel);
+      }
+
+      const tabs = [...document.querySelectorAll("[data-wh-tab]")];
+      const panels = [...document.querySelectorAll("[data-wh-panel]")];
+      const ddWrap = document.querySelector("[data-wh-dd]");
+      const trigger = ddWrap?.querySelector("[data-wh-dd-trigger]");
+      const ddPanel = ddWrap?.querySelector("[data-wh-dd-panel]");
+      const previewImg = ddWrap?.querySelector("[data-wh-dd-img]");
+      const previewNote = ddWrap?.querySelector("[data-wh-dd-note]");
+      const ddItems = ddWrap ? [...ddWrap.querySelectorAll("[data-wh-dd-item]")] : [];
+
+      const syncDropdown = (id) => {
+        const match = ddItems.find((i) => i.dataset.tabTarget === id);
+        if (!match) return;
+        ddItems.forEach((i) => i.classList.toggle("is-active", i === match));
+        if (previewImg && match.dataset.img) previewImg.src = match.dataset.img;
+        if (previewNote && match.dataset.note) previewNote.textContent = match.dataset.note;
+      };
+
+      const activateTab = (id, focusTab = false) => {
+        tabs.forEach((btn) => {
+          const active = btn.dataset.whTab === id;
+          btn.classList.toggle("is-active", active);
+          btn.setAttribute("aria-selected", active ? "true" : "false");
+          btn.tabIndex = active ? 0 : -1;
+          if (active && focusTab) btn.focus();
+        });
+        panels.forEach((panel) => {
+          panel.hidden = panel.dataset.whPanel !== id;
+        });
+        syncDropdown(id);
+      };
+
+      tabs.forEach((btn, idx) => {
+        btn.addEventListener("click", () => activateTab(btn.dataset.whTab));
+        btn.addEventListener("keydown", (e) => {
+          if (e.key === "ArrowRight") {
+            e.preventDefault();
+            activateTab(tabs[(idx + 1) % tabs.length].dataset.whTab, true);
+          } else if (e.key === "ArrowLeft") {
+            e.preventDefault();
+            activateTab(tabs[(idx - 1 + tabs.length) % tabs.length].dataset.whTab, true);
+          } else if (e.key === "Home") {
+            e.preventDefault();
+            activateTab(tabs[0].dataset.whTab, true);
+          } else if (e.key === "End") {
+            e.preventDefault();
+            activateTab(tabs[tabs.length - 1].dataset.whTab, true);
+          }
+        });
+      });
+
+      if (ddWrap && trigger && ddPanel) {
+        const setOpen = (open) => {
+          ddPanel.hidden = !open;
+          trigger.setAttribute("aria-expanded", open ? "true" : "false");
+          ddWrap.classList.toggle("is-open", open);
+        };
+        trigger.addEventListener("click", (e) => {
+          e.stopPropagation();
+          setOpen(ddPanel.hidden);
+        });
+        document.addEventListener("click", (e) => {
+          if (!ddWrap.contains(e.target)) setOpen(false);
+        });
+        document.addEventListener("keydown", (e) => {
+          if (e.key === "Escape") setOpen(false);
+        });
+        ddItems.forEach((item) => {
+          const preview = () => {
+            ddItems.forEach((i) => i.classList.toggle("is-active", i === item));
+            if (previewImg && item.dataset.img) previewImg.src = item.dataset.img;
+            if (previewNote && item.dataset.note) previewNote.textContent = item.dataset.note;
+          };
+          item.addEventListener("mouseenter", preview);
+          item.addEventListener("focus", preview);
+          item.addEventListener("click", () => {
+            if (item.dataset.tabTarget) activateTab(item.dataset.tabTarget);
+            setOpen(false);
+          });
+        });
+      }
+
+      const form = document.querySelector("[data-wh-form]");
+      if (!form) return;
+      form.addEventListener("submit", (e) => {
+        e.preventDefault();
+        if (!form.reportValidity()) return;
+        const fd = new FormData(form);
+        const subject = `Whistledown Enquiry: ${fd.get("occasion")} (${fd.get("name")})`;
+        const body = [
+          `Name: ${fd.get("name")}`,
+          `Phone: ${fd.get("phone")}`,
+          `Occasion: ${fd.get("occasion")}`,
+          `Preferred date & guests: ${fd.get("date") || "Flexible"}`,
+          `Details: ${fd.get("notes") || "None"}`,
+        ].join("\n");
+        const ev = new CustomEvent("mm:enquiry", {
+          cancelable: true,
+          detail: {
+            to: "info@thewhistledownhotel.com",
+            subject,
+            body,
+          },
+        });
+        if (window.dispatchEvent(ev)) {
+          window.location.href = `mailto:info@thewhistledownhotel.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+        }
+      });
+    })();
+  </script>
+</ConceptLayout>

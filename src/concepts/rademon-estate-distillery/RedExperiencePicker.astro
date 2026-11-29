@@ -1,0 +1,256 @@
+---
+/* Rademon Estate Distillery: Interactive 4-tab experience picker for Crossgar visits. */
+const officialToursHref = "https://rademonestatedistillery.com/";
+const bottleShopHref = "https://rademonestatedistilleryshop.com/";
+
+const experiences = [
+  {
+    id: "gin-tour",
+    label: "Gin Discovery Tour",
+    optionValue: "Gin Discovery Tour",
+    title: "Step inside the home of Shortcross Gin and walk the copper still house.",
+    summary:
+      "See how Northern Ireland's first craft gin is distilled in copper pot stills using wild Crossgar botanicals and estate spring water.",
+    details: [
+      {
+        label: "Botanical profile",
+        value: "Wild clover, elderflower, elderberries and green apples distilled alongside classic juniper and citrus.",
+      },
+      {
+        label: "Still house access",
+        value: "Guided walkthrough of the Crossgar copper pot stills, botanical preparation and small-batch bottling.",
+      },
+      {
+        label: "Estate tasting",
+        value: "Guided Shortcross Gin serves poured in the tasting room following your tour of the still house.",
+      },
+    ],
+    ctaLabel: "Enquire for Gin Discovery Tour",
+    ctaHref: "#enquire",
+    external: false,
+    secondaryHref: officialToursHref,
+    secondaryLabel: "Check live tour dates at rademonestatedistillery.com",
+  },
+  {
+    id: "whiskey-tasting",
+    label: "Irish Whiskey Tasting",
+    optionValue: "Irish Whiskey Tasting",
+    title: "Explore Shortcross Single Malt and Rye Irish Whiskey at the estate.",
+    summary:
+      "Taste small-batch Irish whiskeys distilled, matured and bottled at Rademon Estate in Crossgar.",
+    details: [
+      {
+        label: "House expressions",
+        value: "Shortcross Single Malt and Rye Irish Whiskey crafted with grain-to-glass care on the estate.",
+      },
+      {
+        label: "Copper distillation",
+        value: "Double-distilled in custom copper pot stills for rich orchard fruit, warm spice and balanced texture.",
+      },
+      {
+        label: "Private tastings",
+        value: "Hosted group sessions and guided flights available by advance arrangement with the estate team.",
+      },
+    ],
+    ctaLabel: "Enquire for Irish Whiskey Tasting",
+    ctaHref: "#enquire",
+    external: false,
+    secondaryHref: officialToursHref,
+    secondaryLabel: "View distillery tours at rademonestatedistillery.com",
+  },
+  {
+    id: "estate-bar",
+    label: "Estate Bar & Serves",
+    optionValue: "Estate Bar Visit",
+    title: "Settle in at the Crossgar tasting bar from Thursday to Saturday.",
+    summary:
+      "Enjoy freshly poured Shortcross Gin serves, seasonal estate cocktails and whiskey flights in the stone-walled visitor space.",
+    details: [
+      {
+        label: "Bar and shop hours",
+        value: "Open Thursday to Saturday, 10:00 to 21:00 at 65 Church Road, Crossgar.",
+      },
+      {
+        label: "Signature serves",
+        value: "Shortcross Classic Gin with crisp tonic and fresh botanical garnish, plus neat estate whiskey pours.",
+      },
+      {
+        label: "Group tables",
+        value: "Contact the estate office Monday to Friday, 10:00 to 17:00, to plan larger afternoon or evening visits.",
+      },
+    ],
+    ctaLabel: "Arrange an estate bar visit",
+    ctaHref: "#enquire",
+    external: false,
+    secondaryHref: officialToursHref,
+    secondaryLabel: "Visit rademonestatedistillery.com",
+  },
+  {
+    id: "bottle-shop",
+    label: "Bottle Shop & Gifts",
+    optionValue: "Bottle Shop or Gift Enquiry",
+    title: "Take home estate-bottled Shortcross Gin, whiskey and distillery gifts.",
+    summary:
+      "Browse the full Shortcross range at the Church Road bottle shop or order directly online for delivery.",
+    details: [
+      {
+        label: "Distillery shop",
+        value: "Open Thursday to Saturday, 10:00 to 21:00 alongside the estate tasting bar.",
+      },
+      {
+        label: "Core & limited releases",
+        value: "Shortcross Gin, Single Malt and Rye Irish Whiskey releases, glassware and presentation gift packs.",
+      },
+      {
+        label: "Online bottle shop",
+        value: "Order estate releases and gift vouchers anytime via the official Rademon Estate online store.",
+      },
+    ],
+    ctaLabel: "Visit the official bottle shop",
+    ctaHref: bottleShopHref,
+    external: true,
+    secondaryHref: "#enquire",
+    secondaryLabel: "Send a corporate or private gift enquiry",
+  },
+];
+---
+
+<section class="red-section red-experiences" id="experiences" aria-labelledby="red-exp-title">
+  <div class="red-wrap" data-red-picker>
+    <div class="red-exp-head">
+      <h2 id="red-exp-title">Choose how to experience the distillery.</h2>
+      <div class="red-tabs" role="tablist" aria-label="Rademon Estate experiences">
+        {experiences.map((exp, idx) => (
+          <button
+            type="button"
+            role="tab"
+            id={`red-tab-${exp.id}`}
+            aria-controls={`red-panel-${exp.id}`}
+            aria-selected={idx === 0 ? "true" : "false"}
+            class:list={["red-tab", idx === 0 && "is-active"]}
+            data-red-tab={exp.id}
+          >
+            {exp.label}
+          </button>
+        ))}
+      </div>
+    </div>
+
+    <div class="red-exp-grid">
+      <div class="red-exp-stage">
+        {experiences.map((exp, idx) => (
+          <div
+            class="red-panel"
+            role="tabpanel"
+            id={`red-panel-${exp.id}`}
+            aria-labelledby={`red-tab-${exp.id}`}
+            data-red-panel={exp.id}
+            hidden={idx !== 0}
+          >
+            <h3>{exp.title}</h3>
+            <p class="red-panel-summary">{exp.summary}</p>
+            <dl class="red-ledger">
+              {exp.details.map((row) => (
+                <div class="red-ledger-row">
+                  <dt>{row.label}</dt>
+                  <dd>{row.value}</dd>
+                </div>
+              ))}
+            </dl>
+            <div class="red-panel-foot">
+              {exp.external ? (
+                <a
+                  class="red-btn"
+                  href={exp.ctaHref}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  {exp.ctaLabel}
+                </a>
+              ) : (
+                <a
+                  class="red-btn"
+                  href={exp.ctaHref}
+                  data-red-prefill={exp.optionValue}
+                >
+                  {exp.ctaLabel}
+                </a>
+              )}
+              <a
+                class="red-text-link"
+                href={exp.secondaryHref}
+                target={exp.secondaryHref.startsWith("http") ? "_blank" : undefined}
+                rel={exp.secondaryHref.startsWith("http") ? "noopener noreferrer" : undefined}
+                data-red-prefill={exp.secondaryHref === "#enquire" ? exp.optionValue : undefined}
+              >
+                {exp.secondaryLabel}
+              </a>
+            </div>
+          </div>
+        ))}
+      </div>
+
+      <figure class="red-plate">
+        <picture>
+          <source
+            srcset="/media/concepts/rademon-estate-distillery/rademon-tasting-bar-640.webp 640w, /media/concepts/rademon-estate-distillery/rademon-tasting-bar-1265.webp 1265w"
+            sizes="(max-width: 960px) 100vw, 45vw"
+            type="image/webp"
+          />
+          <img
+            src="/media/concepts/rademon-estate-distillery/rademon-tasting-bar.jpg"
+            alt="Cut-crystal Shortcross Gin serve garnished with wild clover beside a tasting glass of amber Irish whiskey on a dark timber bar with copper stills behind"
+            width="1376"
+            height="768"
+            loading="lazy"
+          />
+        </picture>
+        <figcaption>Indicative Shortcross gin serve and Irish whiskey tasting bar visualisation.</figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<script is:inline>
+  (() => {
+    const root = document.querySelector("[data-red-picker]");
+    if (!root) return;
+    const tabs = [...root.querySelectorAll("[data-red-tab]")];
+    const panels = [...root.querySelectorAll("[data-red-panel]")];
+
+    const activate = (id) => {
+      if (!id) return;
+      const match = tabs.find((t) => t.getAttribute("data-red-tab") === id);
+      if (!match) return;
+      tabs.forEach((t) => {
+        const active = t === match;
+        t.classList.toggle("is-active", active);
+        t.setAttribute("aria-selected", active ? "true" : "false");
+      });
+      panels.forEach((p) => {
+        p.hidden = p.getAttribute("data-red-panel") !== id;
+      });
+    };
+
+    tabs.forEach((btn) => {
+      btn.addEventListener("click", () => activate(btn.getAttribute("data-red-tab")));
+    });
+
+    window.addEventListener("red:select-tab", (e) => {
+      if (e && e.detail && e.detail.id) {
+        activate(e.detail.id);
+      }
+    });
+
+    root.querySelectorAll("[data-red-prefill]").forEach((el) => {
+      el.addEventListener("click", () => {
+        const val = el.getAttribute("data-red-prefill");
+        const select = document.querySelector("[data-red-experience-select]");
+        if (select && val) {
+          select.value = val;
+          select.dispatchEvent(new Event("change", { bubbles: true }));
+        }
+      });
+    });
+  })();
+</script>

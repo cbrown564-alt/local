@@ -1,0 +1,267 @@
+---
+const counterTabs = [
+  {
+    id: "salt-chamber",
+    label: "Himalayan Salt-Aged Beef",
+    selectValue: "Himalayan Salt-Aged Beef Cut",
+    intro:
+      "Matured for 28 days inside our visible Himalayan Salt Chamber right on the foodhall floor, concentrating flavour and tenderness on every prime cut.",
+    rows: [
+      {
+        title: "28-day dry-aged prime cuts",
+        detail:
+          "Hand-selected local beef aged on the bone behind the Himalayan salt wall and prepared to your preferred thickness at the butcher block.",
+        meta: "Aged 28 days",
+      },
+      {
+        title: "Four generations of Kilkeel craft",
+        detail:
+          "Family farming knowledge and traditional whole-carcass butchery passed down across four generations in County Down.",
+        meta: "Craft butchers",
+      },
+      {
+        title: "Cut to order for roasting or grilling",
+        detail:
+          "Ask our butchers for Sunday joints, dry-aged steaks or seasonal trimmings prepared fresh while you browse the foodhall.",
+        meta: "Cut fresh daily",
+      },
+    ],
+  },
+  {
+    id: "foodhall-deli",
+    label: "Farm Foodhall & Deli",
+    selectValue: "Deli, Bakery & Cheese Order",
+    intro:
+      "Over 1,000 farm-reared and locally sourced products gathered under one roof on Newcastle Street, alongside our daily deli, bakery and cheese counter.",
+    rows: [
+      {
+        title: "Over 1,000 local foodhall lines",
+        detail:
+          "Seasonal County Down produce, store-cupboard preserves, farm-reared meats and everyday essentials curated from trusted local makers.",
+        meta: "1,000+ products",
+      },
+      {
+        title: "Fresh deli and hot counter",
+        detail:
+          "House-cooked meats, salads, handmade pies and ready-to-roast accompaniments prepared each morning by our kitchen team.",
+        meta: "Open 7 days",
+      },
+      {
+        title: "Artisan bakery and cheese counter",
+        detail:
+          "Crusty loaves, fresh traybakes and a hand-picked selection of Irish and artisan cheeses cut to weight.",
+        meta: "Baked daily",
+      },
+    ],
+  },
+  {
+    id: "bistro",
+    label: "Newcastle Street Bistro",
+    selectValue: "Newcastle Street Bistro Table",
+    intro:
+      "Settle in beside the foodhall for hearty Kilkeel breakfasts, lunches and weekend dining built directly from our butcher counter and bakery.",
+    rows: [
+      {
+        title: "Farmhouse breakfasts and lunches",
+        detail:
+          "Sausages, dry-cured bacon, bakery breads and seasonal bistro plates cooked to order steps from the counter.",
+        meta: "Served daily",
+      },
+      {
+        title: "Friday and Saturday evening hours",
+        detail:
+          "Open until 9:00pm on Friday and Saturday evenings for relaxed bistro dining and late counter collections on Newcastle Street.",
+        meta: "Until 9:00pm",
+      },
+      {
+        title: "Coffee, bakes and unhurried tables",
+        detail:
+          "Drop in after a walk along Kilkeel Harbour or the Mourne coast for fresh coffee and bakery treats.",
+        meta: "Newcastle Street",
+      },
+    ],
+  },
+  {
+    id: "family-boxes",
+    label: "Family Boxes & Orders",
+    selectValue: "Family Butcher Box / Counter Order",
+    intro:
+      "Ring ahead or send a counter note for weekly family meat packs, weekend steak boxes, Sunday roasts or larger gathering orders ready to lift.",
+    rows: [
+      {
+        title: "Weekly butcher packs",
+        detail:
+          "Tailored family selections combining everyday cuts, house sausages, burgers and a Sunday joint packed to suit your household.",
+        meta: "Prepared to order",
+      },
+      {
+        title: "Weekend steak and roast pre-orders",
+        detail:
+          "Reserve specific 28-day salt-aged steaks or trimmed roasting joints ahead of busy Friday and Saturday collections.",
+        meta: "Counter pickup",
+      },
+      {
+        title: "Direct butcher advice on 028 4176 2385",
+        detail:
+          "Not sure how much to order for a family dinner? Call the Newcastle Street counter and our butchers will weigh and advise.",
+        meta: "028 4176 2385",
+      },
+    ],
+  },
+];
+---
+
+<section class="cbf-section cbf-counters" id="counters" aria-labelledby="cbf-counters-title">
+  <div class="cbf-wrap cbf-split">
+    <div class="cbf-col">
+      <h2 id="cbf-counters-title">From the salt chamber to the bistro table.</h2>
+
+      <div class="cbf-tabs" role="tablist" aria-label="Cunningham's counters and bistro">
+        {counterTabs.map((tab, idx) => (
+          <button
+            type="button"
+            role="tab"
+            id={`cbf-tab-${tab.id}`}
+            aria-selected={idx === 0 ? "true" : "false"}
+            aria-controls={`cbf-panel-${tab.id}`}
+            tabindex={idx === 0 ? 0 : -1}
+            class:list={["cbf-tab", idx === 0 && "is-active"]}
+            data-cbf-tab={tab.id}
+          >
+            {tab.label}
+          </button>
+        ))}
+      </div>
+
+      {counterTabs.map((tab, idx) => (
+        <div
+          id={`cbf-panel-${tab.id}`}
+          role="tabpanel"
+          aria-labelledby={`cbf-tab-${tab.id}`}
+          hidden={idx !== 0}
+          class="cbf-panel"
+          data-cbf-panel={tab.id}
+        >
+          <p class="cbf-panel-intro">{tab.intro}</p>
+          <ul class="cbf-ledger">
+            {tab.rows.map((row) => (
+              <li class="cbf-ledger-row">
+                <div class="cbf-ledger-main">
+                  <h3>{row.title}</h3>
+                  <p>{row.detail}</p>
+                </div>
+                <span class="cbf-ledger-meta">{row.meta}</span>
+              </li>
+            ))}
+          </ul>
+          <div class="cbf-panel-action">
+            <a
+              class="cbf-btn cbf-btn--outline"
+              href="#order"
+              data-cbf-prefill={tab.selectValue}
+            >
+              Enquire about {tab.label.toLowerCase()}
+            </a>
+          </div>
+        </div>
+      ))}
+    </div>
+
+    <div class="cbf-col" id="foodhall">
+      <figure class="cbf-plate">
+        <picture>
+          <source
+            srcset="/media/concepts/cunninghams-kilkeel/cunninghams-foodhall-bistro-640.webp 640w, /media/concepts/cunninghams-kilkeel/cunninghams-foodhall-bistro-1265.webp 1265w"
+            sizes="(max-width: 900px) 100vw, 45vw"
+            type="image/webp"
+          />
+          <img
+            src="/media/concepts/cunninghams-kilkeel/cunninghams-foodhall-bistro.jpg"
+            alt="Sunlit stone and timber foodhall and bistro with artisan cheeses, crusty loaves, preserves and freshly cooked breakfast plates"
+            width="1376"
+            height="768"
+            loading="lazy"
+          />
+        </picture>
+        <figcaption>Indicative Kilkeel foodhall and bistro visualisation.</figcaption>
+      </figure>
+
+      <div class="cbf-hours-block">
+        <h3 class="cbf-subhead">Opening hours in Kilkeel</h3>
+        <dl class="cbf-hours-list">
+          <div>
+            <dt>Monday to Thursday</dt>
+            <dd>8:00am to 5:30pm</dd>
+          </div>
+          <div>
+            <dt>Friday and Saturday</dt>
+            <dd>8:00am to 9:00pm</dd>
+          </div>
+          <div>
+            <dt>Sunday</dt>
+            <dd>9:30am to 5:30pm</dd>
+          </div>
+        </dl>
+        <p class="cbf-hours-note">
+          13-15 Newcastle Street, Kilkeel, County Down, BT34 4AF. Counter desk on{" "}
+          <a href="tel:+442841762385">028 4176 2385</a>.
+        </p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<script is:inline>
+  (() => {
+    const tabs = [...document.querySelectorAll("[data-cbf-tab]")];
+    const panels = [...document.querySelectorAll("[data-cbf-panel]")];
+    if (!tabs.length || !panels.length) return;
+
+    const activate = (id, focus = false) => {
+      tabs.forEach((btn) => {
+        const active = btn.dataset.cbfTab === id;
+        btn.classList.toggle("is-active", active);
+        btn.setAttribute("aria-selected", active ? "true" : "false");
+        btn.tabIndex = active ? 0 : -1;
+        if (active && focus) btn.focus();
+      });
+      panels.forEach((panel) => {
+        panel.hidden = panel.dataset.cbfPanel !== id;
+      });
+    };
+
+    tabs.forEach((btn, idx) => {
+      btn.addEventListener("click", () => activate(btn.dataset.cbfTab));
+      btn.addEventListener("keydown", (e) => {
+        if (e.key === "ArrowRight") {
+          e.preventDefault();
+          activate(tabs[(idx + 1) % tabs.length].dataset.cbfTab, true);
+        } else if (e.key === "ArrowLeft") {
+          e.preventDefault();
+          activate(tabs[(idx - 1 + tabs.length) % tabs.length].dataset.cbfTab, true);
+        } else if (e.key === "Home") {
+          e.preventDefault();
+          activate(tabs[0].dataset.cbfTab, true);
+        } else if (e.key === "End") {
+          e.preventDefault();
+          activate(tabs[tabs.length - 1].dataset.cbfTab, true);
+        }
+      });
+    });
+
+    window.addEventListener("cbf:select-tab", (e) => {
+      if (e && e.detail && e.detail.id) activate(e.detail.id);
+    });
+
+    document.querySelectorAll("[data-cbf-prefill]").forEach((link) => {
+      link.addEventListener("click", () => {
+        const value = link.getAttribute("data-cbf-prefill");
+        const select = document.querySelector("[data-cbf-order-select]");
+        if (select && value) {
+          select.value = value;
+          select.dispatchEvent(new Event("change", { bubbles: true }));
+        }
+      });
+    });
+  })();
+</script>

@@ -1,0 +1,706 @@
+---
+import ConceptLayout from "../_shell/ConceptLayout.astro";
+import LocalAreaMap from "../_shell/LocalAreaMap.astro";
+import SpecimenSheet from "../_shell/SpecimenSheet.astro";
+import "./styles.css";
+
+/* Milestone Rathfriland
+   66-83 Newry Street, Rathfriland, County Down, BT34 5PZ.
+   Phone: 028 4063 0336 · Email: info@milestonerathfriland.com.
+   Hours: Open 7 days, Monday to Sunday 7:00am to 10:00pm. */
+const phone = "028 4063 0336";
+const phoneHref = "tel:+442840630336";
+const email = "info@milestonerathfriland.com";
+const cakesHref = "https://milestonecakes.myshopify.com/";
+const wineShopHref = "https://www.milestonerathfriland.com/shop/";
+const mapsHref =
+  "https://www.google.com/maps/search/?api=1&query=Milestone+Rathfriland+66-83+Newry+Street+Rathfriland+BT34+5PZ";
+
+const departmentDropdown = [
+  {
+    id: "foodhall",
+    title: "Foodhall & Deli",
+    desc: "Independent family supermarket, fresh deli counter and local country foodhall.",
+    img: "/media/concepts/milestone-rathfriland/milestone-foodhall-bakery-640.webp",
+    note: "Open daily 7:00am to 10:00pm",
+  },
+  {
+    id: "loft56",
+    title: "Loft 56 Café",
+    desc: "Upstairs coffee lounge and kitchen overlooking Newry Street.",
+    img: "/media/concepts/milestone-rathfriland/milestone-loft-wine-640.webp",
+    note: "Fresh coffee, lunches and bakes",
+  },
+  {
+    id: "cakes",
+    title: "Cakes & Catering",
+    desc: "Bespoke celebration cakes, party platters and outside catering orders.",
+    img: "/media/concepts/milestone-rathfriland/milestone-foodhall-bakery-640.webp",
+    note: "Order online or via Newry Street",
+  },
+  {
+    id: "cellar",
+    title: "Wine Cellar",
+    desc: "Curated world wines, artisan spirits and gift bottles in-store and online.",
+    img: "/media/concepts/milestone-rathfriland/milestone-loft-wine-640.webp",
+    note: "Shop wine online and in-store",
+  },
+];
+
+const departmentTabs = [
+  {
+    id: "foodhall",
+    label: "Foodhall & Deli",
+    intro:
+      "An independent family-run supermarket and country foodhall on Newry Street, combining daily groceries, fresh bakery counters and a busy forecourt.",
+    items: [
+      {
+        title: "Fresh deli and bakery counters",
+        detail:
+          "Morning loaves, freshly prepared salads, deli meats and ready-to-cook family dishes stocked from 7:00am every day.",
+        meta: "Daily from 7:00am",
+      },
+      {
+        title: "Independent family supermarket",
+        detail:
+          "Everyday household shopping alongside seasonal fruit, local County Down vegetables and pantry favourites under one roof.",
+        meta: "Open 7 days",
+      },
+      {
+        title: "Forecourt service station",
+        detail:
+          "Convenient roadside fuel and quick essentials right beside the foodhall on Newry Street.",
+        meta: "Newry Street",
+      },
+    ],
+  },
+  {
+    id: "loft56",
+    label: "Loft 56 Café",
+    intro:
+      "Step upstairs from the foodhall into Loft 56, our bright coffee lounge and kitchen serving freshly brewed coffee, warm lunches and house bakes.",
+    items: [
+      {
+        title: "Upstairs coffee lounge",
+        detail:
+          "Relaxed seating above the bustle of Newry Street for morning catch-ups, fresh scones and barista coffee.",
+        meta: "Upstairs lounge",
+      },
+      {
+        title: "Freshly cooked kitchen menu",
+        detail:
+          "Hearty breakfasts, toasted sandwiches, soups and daily specials made using produce straight from the foodhall below.",
+        meta: "Cooked to order",
+      },
+      {
+        title: "Homemade traybakes and sponges",
+        detail:
+          "Sliced fresh from our Rathfriland bakery counter to pair with tea or coffee throughout the day.",
+        meta: "In-house bakery",
+      },
+    ],
+  },
+  {
+    id: "cakes",
+    label: "Cakes & Catering",
+    intro:
+      "From milestone birthday sponges to outside catering platters for family gatherings across County Down, prepared fresh by our bakery and deli teams.",
+    items: [
+      {
+        title: "Bespoke celebration cakes",
+        detail:
+          "Custom decorated sponges and occasion cakes ordered online through our dedicated cakes storefront or at the bakery desk.",
+        meta: "Order online",
+      },
+      {
+        title: "Outside catering and sandwich platters",
+        detail:
+          "Freshly prepared savoury platters, hot dishes and dessert trays tailored for family events, meetings and community functions.",
+        meta: "Custom menus",
+      },
+      {
+        title: "Milestone gift vouchers",
+        detail:
+          "Available online and in-store for use across the foodhall, Loft 56 Café, bakery and wine cellar.",
+        meta: "In-store & online",
+      },
+    ],
+  },
+  {
+    id: "cellar",
+    label: "Wine Cellar",
+    intro:
+      "A thoughtfully selected cellar of world wines, craft beers and small-batch spirits available to browse in Rathfriland or order online.",
+    items: [
+      {
+        title: "Curated world wines",
+        detail:
+          "Old-world classics and crisp new-world bottles chosen for easy pairing with weekend dinners and seasonal menus.",
+        meta: "Curated range",
+      },
+      {
+        title: "Spirits, craft beers and gifting",
+        detail:
+          "Local Northern Ireland distilleries, fine whiskeys and presentation wine gifts assembled to order.",
+        meta: "Cellar counter",
+      },
+      {
+        title: "Online wine and store orders",
+        detail:
+          "Browse the full Milestone wine and grocery selection online at milestonerathfriland.com/shop/.",
+        meta: "Shop online",
+      },
+    ],
+  },
+];
+
+const sheetGroups = [
+  {
+    id: "foodhall",
+    label: "Foodhall & Deli",
+    items: [
+      {
+        name: "Independent Family Supermarket & Country Foodhall",
+        note: "Seasonal produce, pantry lines and everyday groceries open 7:00am to 10:00pm daily.",
+        meta: "66-83 Newry St",
+      },
+      {
+        name: "Fresh Deli & In-House Bakery",
+        note: "Crusty breads, pies, salads and ready-to-cook family meals prepared each morning.",
+        meta: "Open 7 days",
+      },
+      {
+        name: "Forecourt Service Station",
+        note: "Roadside fuel and quick stop convenience beside the main foodhall.",
+        meta: "7:00am to 10:00pm",
+      },
+    ],
+  },
+  {
+    id: "loft56",
+    label: "Loft 56 Café",
+    items: [
+      {
+        name: "Upstairs Coffee Lounge",
+        note: "Freshly brewed coffee, teas and homemade bakery treats above the foodhall.",
+        meta: "Loft 56",
+      },
+      {
+        name: "All-Day Kitchen Plates",
+        note: "Breakfasts, soups and warm lunches cooked with ingredients from our deli and bakery.",
+        meta: "Cooked fresh",
+      },
+    ],
+  },
+  {
+    id: "cakes",
+    label: "Cakes & Catering",
+    items: [
+      {
+        name: "Bespoke Celebration Cakes",
+        note: "Personalised birthday, anniversary and family occasion cakes baked in Rathfriland.",
+        meta: "Shopify store ↗",
+      },
+      {
+        name: "Outside Catering & Platters",
+        note: "Tailored cold platters, hot buffets and bakery desserts for local events.",
+        meta: "Enquire below",
+      },
+      {
+        name: "Milestone Gift Vouchers",
+        note: "Redeemable across the foodhall, Loft 56 Café and wine cellar.",
+        meta: "Order online ↗",
+      },
+    ],
+  },
+  {
+    id: "cellar",
+    label: "Wine Cellar",
+    items: [
+      {
+        name: "Curated World Wines",
+        note: "Hand-picked reds, whites, rosés and sparkling bottles for everyday tables and celebrations.",
+        meta: "In-store & online",
+      },
+      {
+        name: "Spirits, Craft Beer & Gift Bottles",
+        note: "Independent spirits and wine gifts stocked in Rathfriland and on milestonerathfriland.com/shop/.",
+        meta: "Online store ↗",
+      },
+    ],
+  },
+];
+---
+
+<ConceptLayout
+  title="Milestone Rathfriland: Foodhall, Loft 56 Café, Bakery and Wine Cellar"
+  slug="milestone-rathfriland"
+  bodyClass="concept-page concept-milestone"
+  businessName="Milestone Rathfriland"
+  town="Rathfriland"
+  bannerNote="Imagery comprises indicative Rathfriland country foodhall, bakery, Loft 56 coffee lounge and wine cellar visualisations."
+>
+  <header class="mr-header" data-mr-header>
+    <div class="mr-header-inner">
+      <a class="mr-brand" href="#top">Milestone Rathfriland</a>
+
+      <nav class="mr-nav" aria-label="Primary">
+        <div class="mr-dd-wrap" data-mr-dd>
+          <button
+            type="button"
+            class="mr-nav-link mr-dd-trigger"
+            aria-expanded="false"
+            aria-controls="mr-dept-menu"
+            data-mr-dd-trigger
+          >
+            <span>Departments</span>
+            <svg width="11" height="11" viewBox="0 0 12 12" fill="none" aria-hidden="true">
+              <path
+                d="M2.5 4.5L6 8l3.5-3.5"
+                stroke="currentColor"
+                stroke-width="1.5"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              />
+            </svg>
+          </button>
+          <div class="mr-dd-panel" id="mr-dept-menu" hidden data-mr-dd-panel>
+            <ul class="mr-dd-list">
+              {departmentDropdown.map((item, idx) => (
+                <li>
+                  <a
+                    href="#departments"
+                    class:list={["mr-dd-item", idx === 0 && "is-active"]}
+                    data-mr-dd-item
+                    data-tab-target={item.id}
+                    data-img={item.img}
+                    data-note={item.note}
+                  >
+                    <strong>{item.title}</strong>
+                    <span>{item.desc}</span>
+                  </a>
+                </li>
+              ))}
+            </ul>
+            <div class="mr-dd-preview" aria-hidden="true">
+              <div class="mr-dd-photo">
+                <img
+                  src={departmentDropdown[0].img}
+                  alt=""
+                  width="640"
+                  height="357"
+                  data-mr-dd-img
+                />
+              </div>
+              <p class="mr-dd-note" data-mr-dd-note>{departmentDropdown[0].note}</p>
+            </div>
+          </div>
+        </div>
+        <a class="mr-nav-link" href="#hours">Opening Hours</a>
+        <a class="mr-nav-link" href="#enquire">Catering</a>
+        <a class="mr-nav-link" href="#location">Rathfriland</a>
+      </nav>
+
+      <div class="mr-header-actions">
+        <a class="mr-header-tel" href={phoneHref}>{phone}</a>
+        <a class="mr-header-cta" href={cakesHref} target="_blank" rel="noopener noreferrer">
+          Order cakes
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="mr-hero" aria-labelledby="mr-hero-title">
+      <div class="mr-sentinel" aria-hidden="true" data-mr-sentinel></div>
+
+      <div class="mr-wrap">
+        <div class="mr-hero-lockup">
+          <h1 id="mr-hero-title" class="mr-reveal mr-reveal-1">
+            Fresh foodhall, bakery and café
+            <br /><mark>on Newry Street.</mark>
+          </h1>
+          <div class="mr-hero-lead mr-reveal mr-reveal-2">
+            <p>
+              Independent family supermarket, Loft 56 coffee lounge, celebration cakes and curated
+              wine cellar open daily in Rathfriland.
+            </p>
+            <a class="mr-btn" href={cakesHref} target="_blank" rel="noopener noreferrer">
+              Order cakes &amp; catering
+            </a>
+          </div>
+        </div>
+
+        <div class="mr-hero-media mr-reveal mr-reveal-3">
+          <picture>
+            <source
+              srcset="/media/concepts/milestone-rathfriland/milestone-foodhall-bakery-640.webp 640w, /media/concepts/milestone-rathfriland/milestone-foodhall-bakery-1265.webp 1265w"
+              sizes="(max-width: 1280px) 92vw, 1240px"
+              type="image/webp"
+            />
+            <img
+              src="/media/concepts/milestone-rathfriland/milestone-foodhall-bakery.jpg"
+              alt="Sunlit stone and oak country foodhall and bakery stocked with sourdough loaves, fruit tarts, pastries and crates of orchard apples and fresh greens"
+              width="1376"
+              height="768"
+              loading="eager"
+            />
+          </picture>
+        </div>
+
+        <div class="mr-hero-foot">
+          <p class="mr-hero-caption">Indicative Newry Street foodhall and bakery visualisation.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="mr-stage" id="departments" aria-labelledby="mr-dept-title">
+      <div class="mr-wrap">
+        <div class="mr-stage-head">
+          <h2 id="mr-dept-title">Four counters under one Rathfriland roof.</h2>
+
+          <div class="mr-tabs" role="tablist" aria-label="Milestone Rathfriland departments">
+            {departmentTabs.map((tab, idx) => (
+              <button
+                type="button"
+                role="tab"
+                id={`mr-tab-${tab.id}`}
+                aria-selected={idx === 0 ? "true" : "false"}
+                aria-controls={`mr-panel-${tab.id}`}
+                tabindex={idx === 0 ? 0 : -1}
+                class:list={["mr-tab", idx === 0 && "is-active"]}
+                data-mr-tab={tab.id}
+              >
+                {tab.label}
+              </button>
+            ))}
+          </div>
+        </div>
+
+        <div class="mr-stage-grid">
+          <div class="mr-col">
+            {departmentTabs.map((tab, idx) => (
+              <div
+                id={`mr-panel-${tab.id}`}
+                role="tabpanel"
+                aria-labelledby={`mr-tab-${tab.id}`}
+                hidden={idx !== 0}
+                class="mr-panel"
+                data-mr-panel={tab.id}
+              >
+                <p class="mr-panel-intro">{tab.intro}</p>
+                <ul class="mr-stage-ledger">
+                  {tab.items.map((item) => (
+                    <li class="mr-stage-row">
+                      <div class="mr-stage-main">
+                        <h3>{item.title}</h3>
+                        <p>{item.detail}</p>
+                      </div>
+                      <span class="mr-stage-meta">{item.meta}</span>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            ))}
+
+            <div class="mr-sheet-row">
+              <SpecimenSheet
+                id="mr-departments-sheet"
+                triggerLabel="Browse all departments"
+                kicker="Milestone Rathfriland"
+                title="Foodhall, Loft 56 Café, Cakes & Wine Cellar"
+                subtitle="66-83 Newry Street, Rathfriland. Open 7 days a week from 7:00am to 10:00pm."
+                groups={sheetGroups}
+                ctaLabel="Order cakes & vouchers ↗"
+                ctaHref={cakesHref}
+                ctaExternal={true}
+                secondaryLabel="Online wine & store ↗"
+                secondaryHref={wineShopHref}
+                buttonClass="mr-sheet-trigger"
+              />
+            </div>
+          </div>
+
+          <div class="mr-col">
+            <figure class="mr-plate">
+              <picture>
+                <source
+                  srcset="/media/concepts/milestone-rathfriland/milestone-loft-wine-640.webp 640w, /media/concepts/milestone-rathfriland/milestone-loft-wine-1265.webp 1265w"
+                  sizes="(max-width: 900px) 100vw, 45vw"
+                  type="image/webp"
+                />
+                <img
+                  src="/media/concepts/milestone-rathfriland/milestone-loft-wine.jpg"
+                  alt="Upstairs coffee lounge table set with fresh lattes and berry sponge slices beside an illuminated arched wine cellar rack"
+                  width="1376"
+                  height="768"
+                  loading="lazy"
+                />
+              </picture>
+              <figcaption>Indicative Loft 56 coffee lounge and wine cellar visualisation.</figcaption>
+            </figure>
+
+            <dl class="mr-store-links">
+              <div>
+                <dt>Cakes, catering &amp; vouchers</dt>
+                <dd>
+                  <a href={cakesHref} target="_blank" rel="noopener noreferrer">
+                    milestonecakes.myshopify.com ↗
+                  </a>
+                </dd>
+              </div>
+              <div>
+                <dt>Online wine &amp; store</dt>
+                <dd>
+                  <a href={wineShopHref} target="_blank" rel="noopener noreferrer">
+                    milestonerathfriland.com/shop ↗
+                  </a>
+                </dd>
+              </div>
+            </dl>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="mr-section mr-enquire" id="hours" aria-labelledby="mr-enq-title">
+      <div class="mr-wrap mr-split" id="enquire">
+        <div class="mr-col">
+          <h2 id="mr-enq-title">Open seven days on Newry Street.</h2>
+          <p class="mr-body">
+            Whether you are ordering a custom birthday cake, arranging outside catering for a
+            County Down gathering or picking up a bottle from the wine cellar, our Rathfriland team
+            is here from early morning until late evening.
+          </p>
+
+          <dl class="mr-hours-list">
+            <div>
+              <dt>Monday to Sunday</dt>
+              <dd>7:00am to 10:00pm</dd>
+            </div>
+          </dl>
+
+          <dl class="mr-contact-ledger">
+            <div>
+              <dt>Telephone</dt>
+              <dd><a href={phoneHref}>{phone}</a></dd>
+            </div>
+            <div>
+              <dt>Email</dt>
+              <dd><a href={`mailto:${email}`}>{email}</a></dd>
+            </div>
+            <div>
+              <dt>Address</dt>
+              <dd>66-83 Newry Street, Rathfriland, Co. Down, BT34 5PZ</dd>
+            </div>
+            <div>
+              <dt>Forecourt</dt>
+              <dd>Service station &amp; customer parking on site</dd>
+            </div>
+          </dl>
+        </div>
+
+        <div class="mr-col">
+          <form class="mr-form" data-mr-form>
+            <div class="mr-form-row">
+              <label>
+                <span>Your name</span>
+                <input name="name" type="text" required autocomplete="name" placeholder="Full name" />
+              </label>
+              <label>
+                <span>Telephone</span>
+                <input name="phone" type="tel" required autocomplete="tel" placeholder="028 or 07..." />
+              </label>
+            </div>
+            <div class="mr-form-row">
+              <label>
+                <span>Department or order</span>
+                <select name="department">
+                  <option value="Celebration cake order">Celebration cake order</option>
+                  <option value="Outside catering & platters">Outside catering &amp; platters</option>
+                  <option value="Wine cellar & gift order">Wine cellar &amp; gift order</option>
+                  <option value="Loft 56 café or general enquiry">Loft 56 café or general enquiry</option>
+                </select>
+              </label>
+              <label>
+                <span>Event or collection date</span>
+                <input name="date" type="text" placeholder="e.g. Saturday 14th, 25 guests" />
+              </label>
+            </div>
+            <label>
+              <span>Cake flavours, catering notes or wine request</span>
+              <textarea
+                name="notes"
+                rows="3"
+                placeholder="Share sponge flavour, inscription, platter preferences or dietary notes."
+              ></textarea>
+            </label>
+            <button class="mr-btn" type="submit">Send catering or cake enquiry</button>
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <section class="mr-section mr-map-band" id="location" aria-label="Rathfriland Newry Street map">
+      <div class="mr-wrap">
+        <LocalAreaMap
+          id="mr-map"
+          kicker=""
+          businessName="Milestone Rathfriland"
+          address="66-83 Newry Street, Rathfriland, BT34 5PZ"
+          lon={-6.1608}
+          lat={54.238}
+          spanKm={18}
+          tone="light"
+          mapHref={mapsHref}
+          markers={[
+            { name: "Hilltown", lon: -6.144, lat: 54.195, note: "6 mins south", side: "b" },
+            { name: "Castlewellan", lon: -5.942, lat: 54.26, note: "16 mins east", side: "r" },
+            { name: "Newry", lon: -6.34, lat: 54.175, note: "15 mins south-west", side: "l" },
+            { name: "Banbridge Rd", lon: -6.22, lat: 54.285, note: "8 mins north-west", side: "t" },
+          ]}
+        />
+      </div>
+    </section>
+  </main>
+
+  <footer class="mr-footer">
+    <div class="mr-wrap mr-footer-inner">
+      <div>
+        <strong class="mr-footer-brand">Milestone Rathfriland</strong>
+        <p>66-83 Newry Street, Rathfriland, County Down, BT34 5PZ</p>
+      </div>
+      <div class="mr-footer-links">
+        <a href={phoneHref}>{phone}</a>
+        <a href={`mailto:${email}`}>{email}</a>
+        <a href={cakesHref} target="_blank" rel="noopener noreferrer">Cakes &amp; Vouchers ↗</a>
+        <a href={wineShopHref} target="_blank" rel="noopener noreferrer">Online Wine Shop ↗</a>
+        <a href={mapsHref} target="_blank" rel="noopener noreferrer">Directions ↗</a>
+      </div>
+    </div>
+  </footer>
+
+  <script is:inline>
+    (() => {
+      const header = document.querySelector("[data-mr-header]");
+      const sentinel = document.querySelector("[data-mr-sentinel]");
+      if (header && sentinel && "IntersectionObserver" in window) {
+        const io = new IntersectionObserver(
+          (entries) => {
+            header.classList.toggle("is-scrolled", !entries[0].isIntersecting);
+          },
+          { rootMargin: "-72px 0px 0px 0px", threshold: 0 },
+        );
+        io.observe(sentinel);
+      }
+
+      const tabs = [...document.querySelectorAll("[data-mr-tab]")];
+      const panels = [...document.querySelectorAll("[data-mr-panel]")];
+      const ddWrap = document.querySelector("[data-mr-dd]");
+      const trigger = ddWrap?.querySelector("[data-mr-dd-trigger]");
+      const ddPanel = ddWrap?.querySelector("[data-mr-dd-panel]");
+      const previewImg = ddWrap?.querySelector("[data-mr-dd-img]");
+      const previewNote = ddWrap?.querySelector("[data-mr-dd-note]");
+      const ddItems = ddWrap ? [...ddWrap.querySelectorAll("[data-mr-dd-item]")] : [];
+
+      const syncDropdown = (id) => {
+        const match = ddItems.find((i) => i.dataset.tabTarget === id);
+        if (!match) return;
+        ddItems.forEach((i) => i.classList.toggle("is-active", i === match));
+        if (previewImg && match.dataset.img) previewImg.src = match.dataset.img;
+        if (previewNote && match.dataset.note) previewNote.textContent = match.dataset.note;
+      };
+
+      const activateTab = (id, focusTab = false) => {
+        tabs.forEach((btn) => {
+          const active = btn.dataset.mrTab === id;
+          btn.classList.toggle("is-active", active);
+          btn.setAttribute("aria-selected", active ? "true" : "false");
+          btn.tabIndex = active ? 0 : -1;
+          if (active && focusTab) btn.focus();
+        });
+        panels.forEach((panel) => {
+          panel.hidden = panel.dataset.mrPanel !== id;
+        });
+        syncDropdown(id);
+      };
+
+      tabs.forEach((btn, idx) => {
+        btn.addEventListener("click", () => activateTab(btn.dataset.mrTab));
+        btn.addEventListener("keydown", (e) => {
+          if (e.key === "ArrowRight") {
+            e.preventDefault();
+            activateTab(tabs[(idx + 1) % tabs.length].dataset.mrTab, true);
+          } else if (e.key === "ArrowLeft") {
+            e.preventDefault();
+            activateTab(tabs[(idx - 1 + tabs.length) % tabs.length].dataset.mrTab, true);
+          } else if (e.key === "Home") {
+            e.preventDefault();
+            activateTab(tabs[0].dataset.mrTab, true);
+          } else if (e.key === "End") {
+            e.preventDefault();
+            activateTab(tabs[tabs.length - 1].dataset.mrTab, true);
+          }
+        });
+      });
+
+      if (ddWrap && trigger && ddPanel) {
+        const setOpen = (open) => {
+          ddPanel.hidden = !open;
+          trigger.setAttribute("aria-expanded", open ? "true" : "false");
+          ddWrap.classList.toggle("is-open", open);
+        };
+        trigger.addEventListener("click", (e) => {
+          e.stopPropagation();
+          setOpen(ddPanel.hidden);
+        });
+        document.addEventListener("click", (e) => {
+          if (!ddWrap.contains(e.target)) setOpen(false);
+        });
+        document.addEventListener("keydown", (e) => {
+          if (e.key === "Escape") setOpen(false);
+        });
+        ddItems.forEach((item) => {
+          const preview = () => {
+            ddItems.forEach((i) => i.classList.toggle("is-active", i === item));
+            if (previewImg && item.dataset.img) previewImg.src = item.dataset.img;
+            if (previewNote && item.dataset.note) previewNote.textContent = item.dataset.note;
+          };
+          item.addEventListener("mouseenter", preview);
+          item.addEventListener("focus", preview);
+          item.addEventListener("click", () => {
+            if (item.dataset.tabTarget) activateTab(item.dataset.tabTarget);
+            setOpen(false);
+          });
+        });
+      }
+
+      const form = document.querySelector("[data-mr-form]");
+      if (!form) return;
+      form.addEventListener("submit", (e) => {
+        e.preventDefault();
+        if (!form.reportValidity()) return;
+        const fd = new FormData(form);
+        const subject = `Milestone Enquiry: ${fd.get("department")} (${fd.get("name")})`;
+        const body = [
+          `Name: ${fd.get("name")}`,
+          `Phone: ${fd.get("phone")}`,
+          `Department: ${fd.get("department")}`,
+          `Event or collection date: ${fd.get("date") || "Flexible"}`,
+          `Details: ${fd.get("notes") || "None"}`,
+        ].join("\n");
+        const ev = new CustomEvent("mm:enquiry", {
+          cancelable: true,
+          detail: {
+            to: "info@milestonerathfriland.com",
+            subject,
+            body,
+          },
+        });
+        if (window.dispatchEvent(ev)) {
+          window.location.href = `mailto:info@milestonerathfriland.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+        }
+      });
+    })();
+  </script>
+</ConceptLayout>

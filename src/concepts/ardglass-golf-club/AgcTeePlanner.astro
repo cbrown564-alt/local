@@ -1,0 +1,238 @@
+---
+/* Ardglass Golf Club: Interactive 4-tab visitor & tee planner on deep coastal pine ground. */
+const brsHref = "https://visitors.brsgolf.com/ardglass#/course/1";
+
+const visitorTabs = [
+  {
+    id: "visitor-tee-times",
+    label: "Visitor Tee Times",
+    optionValue: "Visitor Tee Time Enquiry",
+    title: "Play eighteen coastal cliffside holes with sea views from every tee.",
+    summary:
+      "Visitors are warmly welcomed throughout the season. Check real-time tee sheet availability and secure your round directly via BRS Golf.",
+    rows: [
+      {
+        label: "Course character",
+        value: "18-hole coastal cliffside links founded in 1896 overlooking the Irish Sea and Mourne horizon.",
+      },
+      {
+        label: "Signature hole",
+        value: "The iconic par-3 2nd plays directly across an ocean inlet toward a cliff-perched links green.",
+      },
+      {
+        label: "Live booking",
+        value: "Reserve visitor times online through BRS Golf or contact the club office on 028 4484 1219.",
+      },
+    ],
+    ctaLabel: "Book online via BRS Golf",
+    ctaHref: brsHref,
+    external: true,
+    secondaryLabel: "Send a bespoke visitor enquiry",
+    secondaryHref: "#enquire",
+  },
+  {
+    id: "societies-groups",
+    label: "Societies & Groups",
+    optionValue: "Visiting Society or Group Day",
+    title: "Tailored society days and travelling golf groups on the County Down coast.",
+    summary:
+      "Coordinate consecutive tee times, welcome hospitality and post-round dining inside our 1405 castle clubhouse.",
+    rows: [
+      {
+        label: "Group bookings",
+        value: "Dedicated tee-sheet coordination for visiting societies, corporate groups and overseas golf tours.",
+      },
+      {
+        label: "Pro shop support",
+        value: "Nearest-the-pin markers, club logo merchandise and PGA professional shop assistance on arrival.",
+      },
+      {
+        label: "Direct desk",
+        value: "Email golf@ardglassgolfclub.com or prepare your society brief below for a prompt reply.",
+      },
+    ],
+    ctaLabel: "Plan a society golf day",
+    ctaHref: "#enquire",
+    external: false,
+    secondaryLabel: "View live visitor tee sheet",
+    secondaryHref: brsHref,
+  },
+  {
+    id: "caddie-buggy",
+    label: "Caddie & Buggy Hire",
+    optionValue: "Caddie, Buggy or Equipment Hire",
+    title: "Local links caddies, buggies and PGA professional shop hire.",
+    summary:
+      "Arrange experienced local caddies, motorised buggies or trolley hire ahead of your tee time through the professional shop.",
+    rows: [
+      {
+        label: "Local caddies",
+        value: "Request an experienced Ardglass caddie in advance for coastal wind reading and links line guidance.",
+      },
+      {
+        label: "Buggy & trolley hire",
+        value: "Reserve buggies and pull or electric trolleys prior to arrival, subject to daily course conditions.",
+      },
+      {
+        label: "PGA professional shop",
+        value: "Stocked for visiting players arriving at Castle Place, with club hire and wet-weather essentials.",
+      },
+    ],
+    ctaLabel: "Request caddie or buggy hire",
+    ctaHref: "#enquire",
+    external: false,
+    secondaryLabel: "Book your tee time on BRS Golf",
+    secondaryHref: brsHref,
+  },
+  {
+    id: "clubhouse-dining",
+    label: "1405 Clubhouse Dining",
+    optionValue: "1405 Clubhouse Dining Reservation",
+    title: "Pre-round breakfast and coastal dining inside the world's oldest clubhouse.",
+    summary:
+      "Relax after eighteen holes in a fortified stone castle dating back to 1405 AD overlooking Ardglass harbour and the Irish Sea.",
+    rows: [
+      {
+        label: "Historic setting",
+        value: "Dine beneath castle stonework looking straight across the harbour, first tee and coastal cliffs.",
+      },
+      {
+        label: "Visitor hospitality",
+        value: "Morning coffee, post-round lunches and group dining packages tailored around your tee times.",
+      },
+      {
+        label: "Group tables",
+        value: "Let the club team know your party size and dining timings in advance for unhurried table service.",
+      },
+    ],
+    ctaLabel: "Enquire about clubhouse dining",
+    ctaHref: "#enquire",
+    external: false,
+    secondaryLabel: "Book a visitor round on BRS Golf",
+    secondaryHref: brsHref,
+  },
+];
+---
+
+<section class="agc-section agc-planner" id="planner" aria-labelledby="agc-planner-title">
+  <div class="agc-wrap" data-agc-planner>
+    <div class="agc-planner-head">
+      <h2 id="agc-planner-title">Plan your round on the County Down coast.</h2>
+      <div class="agc-tabs" role="tablist" aria-label="Visitor golf planning options">
+        {visitorTabs.map((tab, idx) => (
+          <button
+            type="button"
+            role="tab"
+            id={`agc-tab-${tab.id}`}
+            aria-controls={`agc-panel-${tab.id}`}
+            aria-selected={idx === 0 ? "true" : "false"}
+            class:list={["agc-tab", idx === 0 && "is-active"]}
+            data-agc-tab={tab.id}
+          >
+            {tab.label}
+          </button>
+        ))}
+      </div>
+    </div>
+
+    <div class="agc-planner-body">
+      {visitorTabs.map((tab, idx) => (
+        <div
+          class="agc-panel"
+          role="tabpanel"
+          id={`agc-panel-${tab.id}`}
+          aria-labelledby={`agc-tab-${tab.id}`}
+          data-agc-panel={tab.id}
+          hidden={idx !== 0}
+        >
+          <div class="agc-panel-lead-col">
+            <h3>{tab.title}</h3>
+            <p class="agc-panel-summary">{tab.summary}</p>
+            <div class="agc-panel-actions">
+              {tab.external ? (
+                <a
+                  class="agc-light-btn"
+                  href={tab.ctaHref}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  {tab.ctaLabel}
+                </a>
+              ) : (
+                <a
+                  class="agc-light-btn"
+                  href={tab.ctaHref}
+                  data-agc-prefill={tab.optionValue}
+                >
+                  {tab.ctaLabel}
+                </a>
+              )}
+              <a
+                class="agc-dark-link"
+                href={tab.secondaryHref}
+                target={tab.secondaryHref.startsWith("http") ? "_blank" : undefined}
+                rel={tab.secondaryHref.startsWith("http") ? "noopener noreferrer" : undefined}
+                data-agc-prefill={tab.secondaryHref === "#enquire" ? tab.optionValue : undefined}
+              >
+                {tab.secondaryLabel}
+              </a>
+            </div>
+          </div>
+
+          <dl class="agc-dark-ledger">
+            {tab.rows.map((row) => (
+              <div class="agc-dark-ledger-row">
+                <dt>{row.label}</dt>
+                <dd>{row.value}</dd>
+              </div>
+            ))}
+          </dl>
+        </div>
+      ))}
+    </div>
+  </div>
+</section>
+
+<script is:inline>
+  (() => {
+    const root = document.querySelector("[data-agc-planner]");
+    if (!root) return;
+    const tabs = [...root.querySelectorAll("[data-agc-tab]")];
+    const panels = [...root.querySelectorAll("[data-agc-panel]")];
+
+    const activate = (id) => {
+      if (!id) return;
+      const target = tabs.find((t) => t.getAttribute("data-agc-tab") === id);
+      if (!target) return;
+      tabs.forEach((t) => {
+        const active = t === target;
+        t.classList.toggle("is-active", active);
+        t.setAttribute("aria-selected", active ? "true" : "false");
+      });
+      panels.forEach((p) => {
+        p.hidden = p.getAttribute("data-agc-panel") !== id;
+      });
+    };
+
+    tabs.forEach((btn) => {
+      btn.addEventListener("click", () => activate(btn.getAttribute("data-agc-tab")));
+    });
+
+    window.addEventListener("agc:select-tab", (e) => {
+      if (e && e.detail && e.detail.id) {
+        activate(e.detail.id);
+      }
+    });
+
+    root.querySelectorAll("[data-agc-prefill]").forEach((el) => {
+      el.addEventListener("click", () => {
+        const val = el.getAttribute("data-agc-prefill");
+        const select = document.querySelector("[data-agc-topic-select]");
+        if (select && val) {
+          select.value = val;
+          select.dispatchEvent(new Event("change", { bubbles: true }));
+        }
+      });
+    });
+  })();
+</script>
