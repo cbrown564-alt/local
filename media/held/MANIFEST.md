@@ -63,6 +63,14 @@ Restore an asset deliberately to public/media before linking it from the site.
 | `public/media/concepts/scopers/scopers-logo.jpg` | `media/held/concepts/scopers/scopers-logo.jpg` | 26315 | `a1f58735b512fbbdd9f2718631aeaa99ce8fee683c632212a7d962d8d198ecbf` |
 | `public/media/maps/arley-house-village-generated.png` | `media/held/maps/arley-house-village-generated.png` | 2581201 | `bce9214755f89a31b163534f29bb01d9cadf3c94637a19514951a4709d79ce0e` |
 
+## About page postcard — 30 November 2026
+
+| Previous path | Current path | Bytes | SHA-256 |
+|---|---|---:|---|
+| `public/media/studio/conor-tollymore.jpg` | `media/held/studio/conor-tollymore.jpg` | 449494 | `bc021050dc2ffc9878e3e064d46e89c54f6be0983654a90178f5f70a24d90ea7` |
+| `public/media/studio/conor-tollymore-640.webp` | `media/held/studio/conor-tollymore-640.webp` | 134784 | `13636db7ceceed4524a8745f215243fa62608a09d2d68764af71d58b4471ab1b` |
+| `public/media/studio/conor-tollymore-1265.webp` | `media/held/studio/conor-tollymore-1265.webp` | 390084 | `9b46c445dcf7191b94ee9173ca11dd1f06e6d49e7c81d97b30e46c985ac1877e` |
+
 ## Town film originals
 
 The site still uses these films. These copies preserve the encodes from before

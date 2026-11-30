@@ -28,6 +28,15 @@ sourcing copy afterwards.
 `public/`. Archive retired assets outside the deployment and record their
 location here.
 
+## About page postcards — 30 November 2026
+
+- `public/media/studio/carlingford.webp` — photograph supplied by Conor for
+  the About page. Resized to 720 × 960 and encoded as WebP with metadata removed.
+- The Tollymore Forest photograph and its WebP variants were retired from the
+  About page. Their archive paths and checksums are in the
+  [archive manifest](../media/held/MANIFEST.md). The originals are recoverable
+  from Git history.
+
 ## Deployment media cleanup — 10 September 2026
 
 Unused public media now lives under `media/held/`, outside the deployment.
