@@ -1,0 +1,251 @@
+---
+/* George Preston Florist: Interactive 4-tab bouquet, wedding, sympathy and Irish gift planner. */
+const onlineShopHref = "https://george-preston.com/";
+
+const floralTracks = [
+  {
+    id: "same-day",
+    label: "Same-Day Bouquets",
+    optionValue: "Same-Day Bouquet",
+    title: "Hand-tied seasonal bouquets arranged fresh on Sugar Island.",
+    summary:
+      "Place your order before 10:00am for same-day local delivery across Newry and surrounding villages, or collect straight from our workbench at 7 Sugar Island.",
+    details: [
+      {
+        label: "10:00am cutoff",
+        value: "Order by 10:00am Monday to Saturday for same-day local delivery or shop collection in Newry.",
+      },
+      {
+        label: "Seasonal stems",
+        value: "Florist-choice hand-tied bouquets wrapped in crisp botanical paper with hydration wraps for lasting freshness.",
+      },
+      {
+        label: "Personal card note",
+        value: "Include your handwritten message and preferred colour palette when ordering online or enquiring below.",
+      },
+    ],
+    ctaLabel: "Enquire about same-day flowers",
+  },
+  {
+    id: "weddings",
+    label: "Weddings & Events",
+    optionValue: "Weddings & Events",
+    title: "Natural, season-led florals for County Down weddings and celebrations.",
+    summary:
+      "From bridal bouquets and buttonholes to ceremony arches and reception tables, every arrangement is designed around the season, venue light and your chosen palette.",
+    details: [
+      {
+        label: "Bridal party florals",
+        value: "Hand-tied bridal bouquets, bridesmaid posies, corsages and buttonholes prepared on the morning of your wedding.",
+      },
+      {
+        label: "Ceremony & venue",
+        value: "Church pew ends, urn arrangements, table runners and meadow bowls tailored to your Newry, Mourne or Down venue.",
+      },
+      {
+        label: "Consultations",
+        value: "Share your wedding date, venue and guest numbers below to arrange a consultation at 7 Sugar Island.",
+      },
+    ],
+    ctaLabel: "Plan wedding or event florals",
+  },
+  {
+    id: "sympathy",
+    label: "Sympathy Tributes",
+    optionValue: "Sympathy Tributes",
+    title: "Thoughtful, respectful funeral and sympathy arrangements.",
+    summary:
+      "Quietly crafted casket sprays, wreaths, sheaves and sympathy bouquets prepared with care and delivered directly to family homes or local funeral directors in Newry.",
+    details: [
+      {
+        label: "Bespoke tributes",
+        value: "Traditional wreaths, double-ended sprays, tied sheaves and soft natural garden-style arrangements.",
+      },
+      {
+        label: "Direct coordination",
+        value: "We liaise directly with local Newry and County Down funeral directors to ensure calm, timely delivery.",
+      },
+      {
+        label: "Speak directly",
+        value: "Call us on 028 3026 2171 or leave a note below if you prefer to discuss specific favourite blooms quietly.",
+      },
+    ],
+    ctaLabel: "Arrange a sympathy tribute",
+  },
+  {
+    id: "artisan-gifts",
+    label: "Irish Artisan Gifts",
+    optionValue: "Irish Artisan Gifts",
+    title: "Curated Irish makers paired effortlessly with fresh flowers.",
+    summary:
+      "Alongside daily stems, our Sugar Island shelves stock small-batch Irish chocolate, scented candles, notebooks and paper goods chosen to elevate any floral gift.",
+    details: [
+      {
+        label: "Scent & home",
+        value: "La Bougie aromatics, Candella Candles and MAMO pieces ready to wrap alongside a hand-tied bouquet.",
+      },
+      {
+        label: "Local chocolate",
+        value: "Bean-to-bar NearyNógs craft chocolate made right here on the Mourne coast.",
+      },
+      {
+        label: "Paper & print",
+        value: "Badly Made Books stationery and illustrated cards from The Pear in Paper for thoughtful notes.",
+      },
+    ],
+    ctaLabel: "Build a flower and gift bundle",
+  },
+];
+---
+
+<section class="gpf-section gpf-planner" id="bouquets" aria-labelledby="gpf-planner-title">
+  <div class="gpf-wrap" data-gpf-tabs>
+    <div class="gpf-planner-head">
+      <h2 id="gpf-planner-title">Fresh flowers and thoughtful gifts for every occasion.</h2>
+      <div class="gpf-tabs" role="tablist" aria-label="George Preston Florist floral services">
+        {floralTracks.map((track, idx) => (
+          <button
+            type="button"
+            role="tab"
+            id={`gpf-tab-${track.id}`}
+            aria-controls={`gpf-panel-${track.id}`}
+            aria-selected={idx === 0 ? "true" : "false"}
+            tabindex={idx === 0 ? 0 : -1}
+            class:list={["gpf-tab", idx === 0 && "is-active"]}
+            data-gpf-tab={track.id}
+          >
+            {track.label}
+          </button>
+        ))}
+      </div>
+    </div>
+
+    <div class="gpf-planner-grid">
+      <div class="gpf-planner-stage">
+        {floralTracks.map((track, idx) => (
+          <div
+            class="gpf-panel"
+            role="tabpanel"
+            id={`gpf-panel-${track.id}`}
+            aria-labelledby={`gpf-tab-${track.id}`}
+            data-gpf-panel={track.id}
+            hidden={idx !== 0}
+          >
+            <h3>{track.title}</h3>
+            <p class="gpf-body">{track.summary}</p>
+            <dl class="gpf-ledger">
+              {track.details.map((row) => (
+                <div class="gpf-ledger-row">
+                  <dt>{row.label}</dt>
+                  <dd>{row.value}</dd>
+                </div>
+              ))}
+            </dl>
+            <div class="gpf-panel-action">
+              <a class="gpf-btn" href="#enquire" data-gpf-prefill={track.optionValue}>
+                {track.ctaLabel}
+              </a>
+            </div>
+          </div>
+        ))}
+      </div>
+
+      <div class="gpf-planner-aside">
+        <figure class="gpf-plate">
+          <picture>
+            <source
+              srcset="/media/concepts/george-preston-florist/george-preston-gifts-640.webp 640w, /media/concepts/george-preston-florist/george-preston-gifts-1265.webp 1265w"
+              sizes="(max-width: 960px) 100vw, 44vw"
+              type="image/webp"
+            />
+            <img
+              src="/media/concepts/george-preston-florist/george-preston-gifts.jpg"
+              alt="Hand-tied seasonal bouquet wrapped in brown craft paper beside small-batch Irish chocolate, scented candles and illustrated stationery"
+              width="1376"
+              height="768"
+              loading="lazy"
+            />
+          </picture>
+          <figcaption>Indicative Sugar Island seasonal bouquet and Irish artisan gift visualisation.</figcaption>
+        </figure>
+
+        <dl class="gpf-shop-bar">
+          <div>
+            <dt>Same-day local delivery</dt>
+            <dd>Order before 10:00am</dd>
+          </div>
+          <div>
+            <dt>Online flower shop</dt>
+            <dd>
+              <a href={onlineShopHref} target="_blank" rel="noopener noreferrer">
+                george-preston.com ↗
+              </a>
+            </dd>
+          </div>
+        </dl>
+      </div>
+    </div>
+  </div>
+</section>
+
+<script is:inline>
+  (() => {
+    const root = document.querySelector("[data-gpf-tabs]");
+    if (!root) return;
+    const tabs = [...root.querySelectorAll("[data-gpf-tab]")];
+    const panels = [...root.querySelectorAll("[data-gpf-panel]")];
+
+    const activate = (id, focusTab = false) => {
+      if (!id) return;
+      const match = tabs.find((t) => t.getAttribute("data-gpf-tab") === id);
+      if (!match) return;
+      tabs.forEach((t) => {
+        const active = t === match;
+        t.classList.toggle("is-active", active);
+        t.setAttribute("aria-selected", active ? "true" : "false");
+        t.tabIndex = active ? 0 : -1;
+        if (active && focusTab) t.focus();
+      });
+      panels.forEach((p) => {
+        p.hidden = p.getAttribute("data-gpf-panel") !== id;
+      });
+      window.dispatchEvent(new CustomEvent("gpf:tab-changed", { detail: { id } }));
+    };
+
+    tabs.forEach((btn, idx) => {
+      btn.addEventListener("click", () => activate(btn.getAttribute("data-gpf-tab")));
+      btn.addEventListener("keydown", (e) => {
+        if (e.key === "ArrowRight") {
+          e.preventDefault();
+          activate(tabs[(idx + 1) % tabs.length].getAttribute("data-gpf-tab"), true);
+        } else if (e.key === "ArrowLeft") {
+          e.preventDefault();
+          activate(tabs[(idx - 1 + tabs.length) % tabs.length].getAttribute("data-gpf-tab"), true);
+        } else if (e.key === "Home") {
+          e.preventDefault();
+          activate(tabs[0].getAttribute("data-gpf-tab"), true);
+        } else if (e.key === "End") {
+          e.preventDefault();
+          activate(tabs[tabs.length - 1].getAttribute("data-gpf-tab"), true);
+        }
+      });
+    });
+
+    window.addEventListener("gpf:select-tab", (e) => {
+      if (e && e.detail && e.detail.id) {
+        activate(e.detail.id);
+      }
+    });
+
+    root.querySelectorAll("[data-gpf-prefill]").forEach((el) => {
+      el.addEventListener("click", () => {
+        const val = el.getAttribute("data-gpf-prefill");
+        const select = document.querySelector("[data-gpf-topic-select]");
+        if (select && val) {
+          select.value = val;
+          select.dispatchEvent(new Event("change", { bubbles: true }));
+        }
+      });
+    });
+  })();
+</script>

@@ -1,0 +1,194 @@
+---
+/* Strangford Boat Excursions: Interactive 4-tab RIB voyage planner with enquiry prefill. */
+const voyages = [
+  {
+    id: "narrows-wildlife",
+    label: "Narrows & wildlife",
+    optionValue: "Narrows & Wildlife Excursion",
+    title: "Spot grey seal colonies and seabirds across Strangford Lough.",
+    summary:
+      "Depart Main Quay on our high-speed RIB to glide past sheltered rocky skerries where harbour and grey seals haul out alongside coastal birdlife.",
+    details: [
+      {
+        label: "Departure point",
+        value: "Main Quay, Strangford village, County Down (BT30 7ND).",
+      },
+      {
+        label: "Coastal highlights",
+        value: "Sheltered lough islets, grey seal haul-outs, marine birdlife and panoramic Mourne views.",
+      },
+      {
+        label: "On board",
+        value: "Skippered high-speed RIB with lifejackets and safety briefing included before casting off.",
+      },
+    ],
+    ctaLabel: "Enquire about Narrows & wildlife",
+  },
+  {
+    id: "whirlpool-castles",
+    label: "Whirlpool & castles",
+    optionValue: "Whirlpool & Castles Tour",
+    title: "Ride the Strangford Narrows tide past historic stone tower houses.",
+    summary:
+      "Feel the surge of one of Europe's strongest tidal races while your skipper traces centuries-old coastal castles guarding both shores of the Narrows.",
+    details: [
+      {
+        label: "Tidal waters",
+        value: "Experience the famous Routen Wheel whirlpool and fast-flowing Strangford Narrows currents.",
+      },
+      {
+        label: "Historic shoreline",
+        value: "Waterside views of historic stone castles and heritage landmarks between Strangford and Portaferry.",
+      },
+      {
+        label: "Skipper commentary",
+        value: "Local maritime stories, tidal lore and coastal history shared along the route.",
+      },
+    ],
+    ctaLabel: "Enquire about Whirlpool & castles",
+  },
+  {
+    id: "private-charters",
+    label: "Private charters",
+    optionValue: "Private Group Charter",
+    title: "Charter the RIB exclusively for families, clubs and celebrations.",
+    summary:
+      "Reserve the whole vessel with your skipper for a tailored route across Strangford Lough or out along the County Down coast at your group's own pace.",
+    details: [
+      {
+        label: "Tailored itinerary",
+        value: "Combine wildlife watching, historic shore stops and thrilling open-water runs to suit your party.",
+      },
+      {
+        label: "Ideal occasions",
+        value: "Family gatherings, corporate outings, photography trips and milestone celebrations from Main Quay.",
+      },
+      {
+        label: "Direct planning",
+        value: "Share your preferred date and party size below to confirm vessel availability and tide times.",
+      },
+    ],
+    ctaLabel: "Enquire about a private charter",
+  },
+  {
+    id: "isle-of-man-tt",
+    label: "Isle of Man TT trips",
+    optionValue: "Isle of Man TT Crossing",
+    title: "Seasonal fast sea crossings from Strangford to the Isle of Man.",
+    summary:
+      "Travel direct across the Irish Sea during TT season aboard our offshore RIB, bypassing ferry queues with an unforgettable coastal crossing.",
+    details: [
+      {
+        label: "Seasonal schedule",
+        value: "Dedicated crossings planned around Isle of Man TT race dates and favourable Irish Sea conditions.",
+      },
+      {
+        label: "Direct departure",
+        value: "Board at Strangford Quay for an exhilarating open-water run across to the Isle of Man.",
+      },
+      {
+        label: "Advance enquiries",
+        value: "Register your interest early with passenger numbers and preferred race-week dates below.",
+      },
+    ],
+    ctaLabel: "Enquire about TT crossings",
+  },
+];
+---
+
+<section class="sbe-section sbe-planner" id="voyages" aria-labelledby="sbe-planner-title">
+  <div class="sbe-wrap" data-sbe-planner>
+    <div class="sbe-planner-head">
+      <h2 id="sbe-planner-title">Choose your voyage from Strangford Main Quay.</h2>
+      <div class="sbe-tabs" role="tablist" aria-label="Strangford Boat Excursions voyages">
+        {voyages.map((voyage, idx) => (
+          <button
+            type="button"
+            role="tab"
+            id={`sbe-tab-${voyage.id}`}
+            aria-controls={`sbe-panel-${voyage.id}`}
+            aria-selected={idx === 0 ? "true" : "false"}
+            class:list={["sbe-tab", idx === 0 && "is-active"]}
+            data-sbe-tab={voyage.id}
+          >
+            {voyage.label}
+          </button>
+        ))}
+      </div>
+    </div>
+
+    <div class="sbe-planner-panels">
+      {voyages.map((voyage, idx) => (
+        <div
+          class="sbe-panel"
+          role="tabpanel"
+          id={`sbe-panel-${voyage.id}`}
+          aria-labelledby={`sbe-tab-${voyage.id}`}
+          data-sbe-panel={voyage.id}
+          hidden={idx !== 0}
+        >
+          <div class="sbe-panel-lead">
+            <h3>{voyage.title}</h3>
+            <p class="sbe-body">{voyage.summary}</p>
+            <div class="sbe-panel-action">
+              <a
+                class="sbe-btn-orange"
+                href="#enquire"
+                data-sbe-prefill={voyage.optionValue}
+              >
+                {voyage.ctaLabel}
+              </a>
+            </div>
+          </div>
+
+          <dl class="sbe-ledger">
+            {voyage.details.map((row) => (
+              <div class="sbe-ledger-row">
+                <dt>{row.label}</dt>
+                <dd>{row.value}</dd>
+              </div>
+            ))}
+          </dl>
+        </div>
+      ))}
+    </div>
+  </div>
+</section>
+
+<script is:inline>
+  (() => {
+    const root = document.querySelector("[data-sbe-planner]");
+    if (!root) return;
+    const tabs = [...root.querySelectorAll("[data-sbe-tab]")];
+    const panels = [...root.querySelectorAll("[data-sbe-panel]")];
+
+    const activate = (id) => {
+      if (!id) return;
+      const match = tabs.find((t) => t.getAttribute("data-sbe-tab") === id);
+      if (!match) return;
+      tabs.forEach((t) => {
+        const active = t === match;
+        t.classList.toggle("is-active", active);
+        t.setAttribute("aria-selected", active ? "true" : "false");
+      });
+      panels.forEach((p) => {
+        p.hidden = p.getAttribute("data-sbe-panel") !== id;
+      });
+    };
+
+    tabs.forEach((btn) => {
+      btn.addEventListener("click", () => activate(btn.getAttribute("data-sbe-tab")));
+    });
+
+    root.querySelectorAll("[data-sbe-prefill]").forEach((el) => {
+      el.addEventListener("click", () => {
+        const val = el.getAttribute("data-sbe-prefill");
+        const select = document.querySelector("[data-sbe-voyage-select]");
+        if (select && val) {
+          select.value = val;
+          select.dispatchEvent(new Event("change", { bubbles: true }));
+        }
+      });
+    });
+  })();
+</script>

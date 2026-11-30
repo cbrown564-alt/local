@@ -2510,3 +2510,128 @@ Ten live-verified independent businesses across Newry, Mourne and Down (Ballynah
   - Subject: Sunlit bakery café table with sliced Irish soda bread, homemade lemon meringue tart, and fresh coffee on warm timber
   - Usage: Bakery café & celebration cakes section plate
   - Limits: Indicative bakery café visualisation; disclosed in visible `<figcaption>` and `ConceptLayout` bannerNote.
+
+
+## NMDDC Wave 8 — 30 November 2026
+
+Ten live-verified independent businesses across Newry, Mourne and Down (Strangford, Castlewellan, Newry, Rathfriland, Mayobridge, Rostrevor, Annalong, and Kilkeel). Each pair of 16:9 editorial visualisations was generated on 30 November 2026 with the built-in `image-generator`, converted into `.jpg`, `-1265.webp`, and `-640.webp`, and carries a visible disclosure in both `<figcaption>` / hero credit and the `ConceptLayout` `bannerNote`.
+
+### Strangford Boat Excursions (Strangford)
+- `public/media/concepts/strangford-boat-excursions/strangford-rib-narrows.jpg`
+  - Mode: AI-generated editorial visualisation; built-in `image-generator`; generated 30 November 2026
+  - Subject: Rigid inflatable excursion boat carving a white wake across Atlantic-blue Strangford Narrows with County Down shoreline and stone castle tower
+  - Usage: Hero on `/concepts/strangford-boat-excursions/` & `/for/strangford-boats-s8b4/`
+  - Limits: Indicative Strangford Narrows RIB excursion visualisation; disclosed in visible caption and `ConceptLayout` bannerNote.
+- `public/media/concepts/strangford-boat-excursions/strangford-lough-wildlife.jpg`
+  - Mode: AI-generated editorial visualisation; built-in `image-generator`; generated 30 November 2026
+  - Subject: Calm Strangford Lough rocky reefs with grey seals basking in coastal sunlight and emerald-blue tidal water
+  - Usage: Wildlife & charter tours section plate
+  - Limits: Indicative Strangford Lough marine wildlife visualisation; disclosed in visible `<figcaption>` and `ConceptLayout` bannerNote.
+
+### Hillyard House Hotel (Castlewellan)
+- `public/media/concepts/hillyard-house-hotel/hillyard-house-twilight.jpg`
+  - Mode: AI-generated editorial visualisation; built-in `image-generator`; generated 30 November 2026
+  - Subject: Blue-hour twilight facade of a refined stone boutique hotel with glowing sash windows beside Castlewellan forest-park gates
+  - Usage: Hero on `/concepts/hillyard-house-hotel/` & `/for/hillyard-house-h8c2/`
+  - Limits: Indicative Castlewellan boutique hotel visualisation; disclosed in visible caption and `ConceptLayout` bannerNote.
+- `public/media/concepts/hillyard-house-hotel/hillyard-yard-dining.jpg`
+  - Mode: AI-generated editorial visualisation; built-in `image-generator`; generated 30 November 2026
+  - Subject: Warm-lit modern Irish hotel dining room and bar corner with brass lamps, linen tables, and plated County Down dishes
+  - Usage: The Yard Restaurant & Mrs. Coleman's Bar section plate
+  - Limits: Indicative hotel dining & bar visualisation; disclosed in visible `<figcaption>` and `ConceptLayout` bannerNote.
+
+### Jack Murphy Jewellers (Newry)
+- `public/media/concepts/jack-murphy-jewellers/jack-murphy-atelier.jpg`
+  - Mode: AI-generated editorial visualisation; built-in `image-generator`; generated 30 November 2026
+  - Subject: Editorial still life of an 18ct gold Claddagh ring and solitaire diamond ring on pale honed travertine stone in gallery daylight
+  - Usage: Hero on `/concepts/jack-murphy-jewellers/` & `/for/jack-murphy-j8m6/`
+  - Limits: Indicative fine jewellery atelier visualisation; disclosed in visible caption and `ConceptLayout` bannerNote.
+- `public/media/concepts/jack-murphy-jewellers/jack-murphy-showroom.jpg`
+  - Mode: AI-generated editorial visualisation; built-in `image-generator`; generated 30 November 2026
+  - Subject: Sunlit fine jewellery consultation table in pale oak and brushed brass with velvet ring trays and jeweller's loupe
+  - Usage: Hill Street showroom & bespoke appointments section plate
+  - Limits: Indicative jewellery showroom visualisation; disclosed in visible `<figcaption>` and `ConceptLayout` bannerNote.
+
+### George Preston Florist (Newry)
+- `public/media/concepts/george-preston-florist/george-preston-bench.jpg`
+  - Mode: AI-generated editorial visualisation; built-in `image-generator`; generated 30 November 2026
+  - Subject: Sunlit botanical florist workbench overflowing with seasonal garden roses, eucalyptus, ranunculus, stoneware vases, and brass shears
+  - Usage: Hero on `/concepts/george-preston-florist/` & `/for/george-preston-g8f3/`
+  - Limits: Indicative Sugar Island florist studio visualisation; disclosed in visible caption and `ConceptLayout` bannerNote.
+- `public/media/concepts/george-preston-florist/george-preston-gifts.jpg`
+  - Mode: AI-generated editorial visualisation; built-in `image-generator`; generated 30 November 2026
+  - Subject: Sunlit shop shelf featuring hand-wrapped seasonal bouquets alongside artisanal scented candles, ceramic vessels, and ribbons
+  - Usage: Weddings, sympathy & Irish gifts section plate
+  - Limits: Indicative floral & gifting shelf visualisation; disclosed in visible `<figcaption>` and `ConceptLayout` bannerNote.
+
+### The Homeland Diner (Rathfriland)
+- `public/media/concepts/the-homeland-diner/homeland-diner-mournes.jpg`
+  - Mode: AI-generated editorial visualisation; built-in `image-generator`; generated 30 November 2026
+  - Subject: Golden-hour interior of a timber-and-stone hilltop Irish diner booth looking out toward the silhouettes of the Mourne Mountains
+  - Usage: Hero on `/concepts/the-homeland-diner/` & `/for/homeland-diner-h8r5/`
+  - Limits: Indicative Rathfriland hilltop diner visualisation; disclosed in visible caption and `ConceptLayout` bannerNote.
+- `public/media/concepts/the-homeland-diner/homeland-diner-table.jpg`
+  - Mode: AI-generated editorial visualisation; built-in `image-generator`; generated 30 November 2026
+  - Subject: Comforting freshly cooked County Down bistro and diner spread with homemade steak pie, chips, seasonal greens, and fruit crumble
+  - Usage: Eat-in classics, evening bistro & catering section plate
+  - Limits: Indicative diner dishes visualisation; disclosed in visible `<figcaption>` and `ConceptLayout` bannerNote.
+
+### Michael Walsh Physio (Mayobridge)
+- `public/media/concepts/michael-walsh-physio/walsh-performance-studio.jpg`
+  - Mode: AI-generated editorial visualisation; built-in `image-generator`; generated 30 November 2026
+  - Subject: Dark architectural high-performance strength and physiotherapy training studio with turf sled lane, matte racks, and directional skylight
+  - Usage: Hero on `/concepts/michael-walsh-physio/` & `/for/michael-walsh-m8p9/`
+  - Limits: Indicative Mayobridge performance studio visualisation; disclosed in visible caption and `ConceptLayout` bannerNote.
+- `public/media/concepts/michael-walsh-physio/walsh-physio-treatment.jpg`
+  - Mode: AI-generated editorial visualisation; built-in `image-generator`; generated 30 November 2026
+  - Subject: Bright sports physiotherapy treatment and diagnostic screening suite with assessment plinth and force-plate equipment
+  - Usage: Physiotherapy, athlete profiling & rehabilitation section plate
+  - Limits: Indicative physiotherapy clinic visualisation; disclosed in visible `<figcaption>` and `ConceptLayout` bannerNote.
+
+### East Coast Adventure (Rostrevor)
+- `public/media/concepts/east-coast-adventure/east-coast-rostrevor-trail.jpg`
+  - Mode: AI-generated editorial visualisation; built-in `image-generator`; generated 30 November 2026
+  - Subject: Atmospheric County Down forest and mountain trail above Carlingford Lough in golden morning mist with mountain bikers and evergreen pines
+  - Usage: Hero on `/concepts/east-coast-adventure/` & `/for/east-coast-e8a7/`
+  - Limits: Indicative Rostrevor mountain adventure visualisation; disclosed in visible caption and `ConceptLayout` bannerNote.
+- `public/media/concepts/east-coast-adventure/east-coast-revive-sauna.jpg`
+  - Mode: AI-generated editorial visualisation; built-in `image-generator`; generated 30 November 2026
+  - Subject: Cedarwood outdoor barrel sauna steaming softly beside a clear rocky mountain plunge stream and pine woodland
+  - Usage: Revive Saunas & Mountain Lodge stays section plate
+  - Limits: Indicative outdoor sauna & lodge visualisation; disclosed in visible `<figcaption>` and `ConceptLayout` bannerNote.
+
+### A. Robinson & Son (Annalong)
+- `public/media/concepts/a-robinson-stone/a-robinson-granite-yard.jpg`
+  - Mode: AI-generated editorial visualisation; built-in `image-generator`; generated 30 November 2026
+  - Subject: Architectural study of hand-dressed silver-grey Mourne granite masonry blocks, chiselled stone sills, and sunlit stone workshop facade
+  - Usage: Hero on `/concepts/a-robinson-stone/` & `/for/a-robinson-r8s4/`
+  - Limits: Indicative Annalong granite masonry yard visualisation; disclosed in visible caption and `ConceptLayout` bannerNote.
+- `public/media/concepts/a-robinson-stone/a-robinson-stone-craft.jpg`
+  - Mode: AI-generated editorial visualisation; built-in `image-generator`; generated 30 November 2026
+  - Subject: Close-up architectural study of honed Mourne granite, dark Irish slate, and marble slab edge profiles beside mason's mallet and square
+  - Usage: Stonework specification & restoration section plate
+  - Limits: Indicative natural stone craft visualisation; disclosed in visible `<figcaption>` and `ConceptLayout` bannerNote.
+
+### Strangford Coffee Roastery (Strangford Lough)
+- `public/media/concepts/strangford-coffee-roastery/strangford-coffee-roaster.jpg`
+  - Mode: AI-generated editorial visualisation; built-in `image-generator`; generated 30 November 2026
+  - Subject: Warm atmospheric small-batch cast-iron drum coffee roaster cooling freshly roasted bronze beans inside a timber-and-stone workshop
+  - Usage: Hero on `/concepts/strangford-coffee-roastery/` & `/for/strangford-coffee-s8c3/`
+  - Limits: Indicative small-batch roastery visualisation; disclosed in visible caption and `ConceptLayout` bannerNote.
+- `public/media/concepts/strangford-coffee-roastery/strangford-coffee-pour.jpg`
+  - Mode: AI-generated editorial visualisation; built-in `image-generator`; generated 30 November 2026
+  - Subject: Sunlit pour-over glass carafe and ceramic espresso cup beside roasted coffee beans on a weathered coastal oak bench
+  - Usage: Brew guides, subscriptions & wholesale section plate
+  - Limits: Indicative specialty coffee pour visualisation; disclosed in visible `<figcaption>` and `ConceptLayout` bannerNote.
+
+### NearyNógs Stoneground Chocolate (Kilkeel)
+- `public/media/concepts/nearynogs-chocolate/nearynogs-cacao-atelier.jpg`
+  - Mode: AI-generated editorial visualisation; built-in `image-generator`; generated 30 November 2026
+  - Subject: Atmospheric artisan stoneground chocolate workshop with glossy tempered dark chocolate flowing from a granite melanger beside roasted cacao nibs
+  - Usage: Hero on `/concepts/nearynogs-chocolate/` & `/for/nearynogs-n8c6/`
+  - Limits: Indicative Mourne Coast bean-to-bar atelier visualisation; disclosed in visible caption and `ConceptLayout` bannerNote.
+- `public/media/concepts/nearynogs-chocolate/nearynogs-tasting-bars.jpg`
+  - Mode: AI-generated editorial visualisation; built-in `image-generator`; generated 30 November 2026
+  - Subject: Editorial tasting flight of snapped dark craft chocolate squares, roasted cacao pods, and sea salt crystals on dark Mourne slate
+  - Usage: Single-origin bars & chocolate tasting tours section plate
+  - Limits: Indicative stoneground chocolate tasting visualisation; disclosed in visible `<figcaption>` and `ConceptLayout` bannerNote.

@@ -1,0 +1,207 @@
+---
+/* East Coast Adventure: Interactive 4-tab adventure & lodge planner on mountain-chalk band. */
+const adventureModes = [
+  {
+    id: "activities",
+    label: "Outdoor activities",
+    optionValue: "Outdoor Activities",
+    title: "Climb, paddle and ride across the Mourne Mountains and Carlingford Lough.",
+    summary:
+      "Guided half-day and full-day sessions led by experienced instructors from our Rostrevor basecamp, tailored for families, friends and active groups.",
+    details: [
+      {
+        label: "Mountain and rock",
+        value: "Guided rock climbing, wet bouldering and gorge walking on local Mourne crags and mountain streams.",
+      },
+      {
+        label: "Mountain biking",
+        value: "Red and black Rostrevor trail riding with uplift support, bike hire and skills coaching.",
+      },
+      {
+        label: "Lough and target",
+        value: "Water sports on Carlingford Lough alongside archery sessions near Rostrevor Mountain Lodge.",
+      },
+    ],
+    ctaLabel: "Plan outdoor activities",
+  },
+  {
+    id: "saunas",
+    label: "Revive saunas",
+    optionValue: "Revive Saunas",
+    title: "Wood-fired cedar heat beside a cold Mourne mountain stream.",
+    summary:
+      "Step straight from Rostrevor's forest trails into our outdoor cedar sauna and crisp cold plunge for recovery, warmth and mountain views.",
+    details: [
+      {
+        label: "Cedar sauna",
+        value: "Outdoor timber-lined sauna overlooking the Rostrevor valley and woodland trees.",
+      },
+      {
+        label: "Cold plunge",
+        value: "Fresh cold-water plunge and stream-side contrast therapy between sauna rounds.",
+      },
+      {
+        label: "Private or shared",
+        value: "Ideal after a mountain bike ride, hill walk or weekend stay at Rostrevor Mountain Lodge.",
+      },
+    ],
+    ctaLabel: "Enquire about Revive Saunas",
+  },
+  {
+    id: "lodge",
+    label: "Mountain lodge stays",
+    optionValue: "Mountain Lodge Stays",
+    title: "Stay right at the trailhead in Rostrevor Mountain Lodge or glamping.",
+    summary:
+      "Wake up on Lower Knockbarragh Road with direct access to mountain biking trails, forest walks and quiet evenings under Mourne skies.",
+    details: [
+      {
+        label: "Residential lodge",
+        value: "Comfortable group accommodation at 34 Lower Knockbarragh Road for clubs, families and retreats.",
+      },
+      {
+        label: "Glamping stays",
+        value: "Sheltered outdoor stays surrounded by pine trees, stream water and valley views.",
+      },
+      {
+        label: "Stay and play",
+        value: "Combine overnight accommodation with guided activities, bike uplift and Revive Sauna sessions.",
+      },
+    ],
+    ctaLabel: "Check lodge and glamping dates",
+  },
+  {
+    id: "youth-gaisce",
+    label: "Youth, schools and Gaisce",
+    optionValue: "Youth, Schools & Gaisce",
+    title: "Structured residential programmes built for confidence and teamwork.",
+    summary:
+      "Since 2002 we have hosted schools, youth groups and Gaisce President's Award participants for safe, memorable outdoor residentials in County Down.",
+    details: [
+      {
+        label: "School residentials",
+        value: "Multi-activity itineraries balancing water, rock and trail challenges for primary and post-primary groups.",
+      },
+      {
+        label: "Gaisce Award",
+        value: "Adventure journey support, navigation skills and residential stays for Gaisce participants.",
+      },
+      {
+        label: "Youth clubs and teams",
+        value: "Tailored leadership and team-building programmes coordinated with group leaders from enquiry to departure.",
+      },
+    ],
+    ctaLabel: "Arrange a group or school programme",
+  },
+];
+---
+
+<section class="eca-section eca-builder" id="adventures" aria-labelledby="eca-builder-title">
+  <div class="eca-wrap" data-eca-tabs>
+    <div class="eca-builder-head">
+      <h2 id="eca-builder-title">Four ways to explore Rostrevor.</h2>
+      <div class="eca-tabs" role="tablist" aria-label="East Coast Adventure experiences">
+        {adventureModes.map((mode, idx) => (
+          <button
+            type="button"
+            role="tab"
+            id={`eca-tab-${mode.id}`}
+            aria-controls={`eca-panel-${mode.id}`}
+            aria-selected={idx === 0 ? "true" : "false"}
+            class:list={["eca-tab", idx === 0 && "is-active"]}
+            data-eca-tab={mode.id}
+          >
+            {mode.label}
+          </button>
+        ))}
+      </div>
+    </div>
+
+    <div class="eca-builder-grid">
+      <div class="eca-stage">
+        {adventureModes.map((mode, idx) => (
+          <div
+            class="eca-panel"
+            role="tabpanel"
+            id={`eca-panel-${mode.id}`}
+            aria-labelledby={`eca-tab-${mode.id}`}
+            data-eca-panel={mode.id}
+            hidden={idx !== 0}
+          >
+            <h3>{mode.title}</h3>
+            <p class="eca-body">{mode.summary}</p>
+            <dl class="eca-ledger-list">
+              {mode.details.map((row) => (
+                <div class="eca-ledger-row">
+                  <dt>{row.label}</dt>
+                  <dd>{row.value}</dd>
+                </div>
+              ))}
+            </dl>
+            <div class="eca-panel-action">
+              <a class="eca-btn" href="#enquire" data-eca-prefill={mode.optionValue}>
+                {mode.ctaLabel}
+              </a>
+            </div>
+          </div>
+        ))}
+      </div>
+
+      <figure class="eca-plate">
+        <picture>
+          <source
+            srcset="/media/concepts/east-coast-adventure/east-coast-revive-sauna-640.webp 640w, /media/concepts/east-coast-adventure/east-coast-revive-sauna-1265.webp 1265w"
+            sizes="(max-width: 960px) 100vw, 45vw"
+            type="image/webp"
+          />
+          <img
+            src="/media/concepts/east-coast-adventure/east-coast-revive-sauna.jpg"
+            alt="Outdoor cedar sauna cabin beside a clear woodland stream in the Rostrevor hills"
+            width="1376"
+            height="768"
+            loading="lazy"
+          />
+        </picture>
+        <figcaption>Indicative Revive Saunas cedar cabin and mountain stream visualisation.</figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<script is:inline>
+  (() => {
+    const root = document.querySelector("[data-eca-tabs]");
+    if (!root) return;
+    const tabs = [...root.querySelectorAll("[data-eca-tab]")];
+    const panels = [...root.querySelectorAll("[data-eca-panel]")];
+
+    const activate = (id) => {
+      if (!id) return;
+      const match = tabs.find((t) => t.getAttribute("data-eca-tab") === id);
+      if (!match) return;
+      tabs.forEach((t) => {
+        const active = t === match;
+        t.classList.toggle("is-active", active);
+        t.setAttribute("aria-selected", active ? "true" : "false");
+      });
+      panels.forEach((p) => {
+        p.hidden = p.getAttribute("data-eca-panel") !== id;
+      });
+    };
+
+    tabs.forEach((btn) => {
+      btn.addEventListener("click", () => activate(btn.getAttribute("data-eca-tab")));
+    });
+
+    root.querySelectorAll("[data-eca-prefill]").forEach((el) => {
+      el.addEventListener("click", () => {
+        const val = el.getAttribute("data-eca-prefill");
+        const select = document.querySelector("[data-eca-topic-select]");
+        if (select && val) {
+          select.value = val;
+          select.dispatchEvent(new Event("change", { bubbles: true }));
+        }
+      });
+    });
+  })();
+</script>

@@ -1,0 +1,836 @@
+/* Hillyard House Hotel: Deep Forest-Park Slate, Antique Linen, Forest Green & Burnished Brass */
+body.concept-hillyardhouse {
+  --hh-slate: #17211d;
+  --hh-forest: #223b31;
+  --hh-forest-hover: #192d25;
+  --hh-brass: #c9a25e;
+  --hh-brass-hover: #d8b371;
+  --hh-brass-ink: #17211d;
+  --hh-bg: #faf9f5;
+  --hh-stone: #f2efe8;
+  --hh-ink: #17211d;
+  --hh-muted: #4b5853;
+  --hh-ink-light: #f6f4ee;
+  --hh-muted-light: rgba(246, 244, 238, 0.82);
+  --hh-line: rgba(23, 33, 29, 0.14);
+  --hh-line-dark: rgba(246, 244, 238, 0.18);
+  --hh-display: "Cormorant Garamond", Georgia, serif;
+  --hh-sans: "Manrope", sans-serif;
+  --max: 1240px;
+  --gutter: clamp(20px, 5vw, 68px);
+  --header-h: 76px;
+  --text-heading: clamp(2.1rem, 3.55vw, 2.95rem);
+  --text-body: 1.0625rem;
+  --text-sm: 0.875rem;
+  --concept-accent: #223b31;
+  --concept-focus: #223b31;
+  background: var(--hh-bg);
+  color: var(--hh-ink);
+  font-family: var(--hh-sans);
+  font-size: var(--text-body);
+  line-height: 1.62;
+  margin: 0;
+  -webkit-font-smoothing: antialiased;
+}
+
+body.concept-hillyardhouse .mm-map-kicker {
+  display: none;
+}
+
+.hh-wrap {
+  width: min(var(--max), calc(100% - (var(--gutter) * 2)));
+  margin: 0 auto;
+}
+
+/* Header: defeats concept-shell flex-shrink trap; transparent over twilight townhouse at y = 0 */
+.hh-header {
+  display: block;
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  height: var(--header-h);
+  box-sizing: border-box;
+  color: var(--hh-ink-light);
+  background: transparent;
+  border-bottom: 1px solid transparent;
+  transition: background-color 200ms cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 200ms cubic-bezier(0.22, 1, 0.36, 1),
+    backdrop-filter 200ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.hh-header.is-scrolled {
+  background: rgba(23, 33, 29, 0.94);
+  backdrop-filter: blur(12px);
+  border-bottom-color: var(--hh-line-dark);
+}
+
+.hh-header-inner {
+  width: min(var(--max), calc(100% - (var(--gutter) * 2)));
+  margin: 0 auto;
+  height: var(--header-h);
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+  gap: 20px;
+}
+
+.hh-brand {
+  justify-self: start;
+  text-decoration: none;
+  color: var(--hh-ink-light);
+  font-family: var(--hh-display);
+  font-size: 1.66rem;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  line-height: 1;
+  white-space: nowrap;
+}
+
+.hh-nav {
+  justify-self: center;
+  display: flex;
+  align-items: center;
+  gap: 26px;
+}
+
+.hh-nav-link,
+.hh-nav-drop-btn {
+  color: rgba(246, 244, 238, 0.92);
+  font-family: var(--hh-sans);
+  font-size: var(--text-sm);
+  font-weight: 500;
+  text-decoration: none;
+  white-space: nowrap;
+  transition: color 180ms ease;
+}
+
+.hh-nav-link:hover,
+.hh-nav-drop-btn:hover,
+.hh-nav-drop-btn[aria-expanded="true"] {
+  color: var(--hh-brass-hover);
+}
+
+.hh-nav-drop {
+  position: relative;
+}
+
+.hh-nav-drop-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  border: 0;
+  padding: 0;
+  background: transparent;
+  cursor: pointer;
+}
+
+.hh-drop-panel {
+  position: absolute;
+  top: calc(100% + 18px);
+  left: 50%;
+  transform: translateX(-50%);
+  width: min(680px, calc(100vw - 40px));
+  background: var(--hh-bg);
+  color: var(--hh-ink);
+  border: 1px solid var(--hh-line);
+  border-radius: 2px;
+  box-shadow: 0 24px 52px rgba(15, 22, 19, 0.28);
+  padding: 16px;
+  display: grid;
+  grid-template-columns: minmax(0, 1.06fr) minmax(0, 0.94fr);
+  gap: 16px;
+  z-index: 60;
+}
+
+.hh-drop-panel[hidden] {
+  display: none;
+}
+
+.hh-drop-list {
+  display: grid;
+  gap: 4px;
+  min-width: 0;
+}
+
+.hh-drop-item {
+  width: 100%;
+  border: 0;
+  border-left: 2px solid transparent;
+  background: transparent;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  text-align: left;
+  gap: 3px;
+  padding: 11px 14px;
+  color: var(--hh-ink);
+  border-radius: 2px;
+  cursor: pointer;
+  transition: background-color 150ms ease, border-color 150ms ease;
+}
+
+.hh-drop-item:hover,
+.hh-drop-item.is-active {
+  background: var(--hh-stone);
+  border-left-color: var(--hh-forest);
+}
+
+.hh-drop-item strong {
+  font-family: var(--hh-sans);
+  font-size: var(--text-body);
+  font-weight: 600;
+  color: var(--hh-ink);
+  line-height: 1.3;
+}
+
+.hh-drop-item span {
+  font-family: var(--hh-sans);
+  font-size: var(--text-sm);
+  color: var(--hh-muted);
+  white-space: normal;
+  line-height: 1.42;
+}
+
+.hh-drop-preview {
+  background: var(--hh-stone);
+  padding: 10px;
+  border-radius: 2px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 10px;
+  min-width: 0;
+}
+
+.hh-drop-preview img {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 16 / 10;
+  object-fit: cover;
+  display: block;
+  border-radius: 2px;
+}
+
+.hh-drop-preview-cap {
+  margin: 0;
+  font-size: var(--text-sm);
+  color: var(--hh-muted);
+  line-height: 1.45;
+}
+
+.hh-header-actions {
+  justify-self: end;
+  display: inline-flex;
+  align-items: center;
+  gap: 18px;
+}
+
+.hh-header-tel {
+  text-decoration: none;
+  color: rgba(246, 244, 238, 0.9);
+  font-size: var(--text-sm);
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+  transition: color 180ms ease;
+}
+
+.hh-header-tel:hover {
+  color: #ffffff;
+}
+
+.hh-header-cta {
+  text-decoration: none;
+  background: var(--hh-brass);
+  color: var(--hh-brass-ink);
+  padding: 9px 18px;
+  border-radius: 2px;
+  font-size: var(--text-sm);
+  font-weight: 600;
+  white-space: nowrap;
+  transition: background-color 180ms ease;
+}
+
+.hh-header-cta:hover {
+  background: var(--hh-brass-hover);
+}
+
+/* Hero: Full-bleed twilight Georgian townhouse takeover */
+.hh-hero {
+  position: relative;
+  margin-top: calc(var(--header-h) * -1);
+  min-height: clamp(620px, 92svh, 860px);
+  display: flex;
+  align-items: flex-end;
+  overflow: hidden;
+  background: var(--hh-slate);
+}
+
+.hh-sentinel {
+  position: absolute;
+  top: 64px;
+  left: 0;
+  width: 1px;
+  height: 1px;
+  pointer-events: none;
+}
+
+.hh-hero-media {
+  position: absolute;
+  inset: 0;
+}
+
+.hh-hero-media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 56% 42%;
+  display: block;
+}
+
+.hh-hero-scrim {
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(180deg, rgba(23, 33, 29, 0.72) 0%, rgba(23, 33, 29, 0.16) 24%, rgba(23, 33, 29, 0.08) 48%, rgba(23, 33, 29, 0.84) 82%, rgba(23, 33, 29, 0.96) 100%),
+    linear-gradient(90deg, rgba(23, 33, 29, 0.86) 0%, rgba(23, 33, 29, 0.52) 40%, rgba(23, 33, 29, 0.02) 68%);
+}
+
+.hh-hero-stage {
+  position: relative;
+  z-index: 2;
+  padding-top: calc(var(--header-h) + clamp(110px, 24vh, 220px));
+  padding-bottom: clamp(30px, 4.5vh, 46px);
+}
+
+.hh-hero-copy {
+  max-width: 600px;
+  display: grid;
+  justify-items: start;
+  gap: 18px;
+}
+
+.hh-hero-copy h1 {
+  margin: 0;
+  font-family: var(--hh-display);
+  font-weight: 500;
+  font-size: clamp(3.05rem, 5.8vw, 5.15rem);
+  line-height: 0.96;
+  letter-spacing: -0.02em;
+  color: var(--hh-ink-light);
+  max-width: 14ch;
+}
+
+.hh-hero-lead {
+  margin: 0;
+  font-size: var(--text-body);
+  line-height: 1.58;
+  color: rgba(246, 244, 238, 0.92);
+  max-width: 46ch;
+}
+
+.hh-btn-brass {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 13px 26px;
+  border: 0;
+  border-radius: 2px;
+  background: var(--hh-brass);
+  color: var(--hh-brass-ink);
+  text-decoration: none;
+  font-family: var(--hh-sans);
+  font-size: var(--text-sm);
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 180ms ease, transform 180ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.hh-btn-brass:hover {
+  background: var(--hh-brass-hover);
+  transform: translateY(-1px);
+}
+
+.hh-btn-forest {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 13px 24px;
+  border: 0;
+  border-radius: 2px;
+  background: var(--hh-forest);
+  color: var(--hh-ink-light);
+  text-decoration: none;
+  font-family: var(--hh-sans);
+  font-size: var(--text-sm);
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 180ms ease, transform 180ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.hh-btn-forest:hover {
+  background: var(--hh-forest-hover);
+  transform: translateY(-1px);
+}
+
+.hh-hero-foot {
+  margin-top: 28px;
+  padding-top: 14px;
+  border-top: 1px solid rgba(246, 244, 238, 0.18);
+}
+
+.hh-hero-caption {
+  margin: 0;
+  font-size: var(--text-sm);
+  color: rgba(246, 244, 238, 0.78);
+}
+
+@keyframes hhFadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.hh-reveal {
+  animation: hhFadeUp 560ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+.hh-reveal-1 {
+  animation-delay: 20ms;
+}
+.hh-reveal-2 {
+  animation-delay: 100ms;
+}
+.hh-reveal-3 {
+  animation-delay: 170ms;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hh-reveal {
+    animation: none;
+  }
+  .hh-btn-brass:hover,
+  .hh-btn-forest:hover,
+  body.concept-hillyardhouse .hh-sheet-trigger:hover {
+    transform: none;
+  }
+}
+
+/* Shared section rhythm */
+.hh-section {
+  padding: clamp(68px, 8.5vw, 112px) 0;
+}
+
+.hh-body {
+  margin: 0;
+  font-size: var(--text-body);
+  color: var(--hh-muted);
+  max-width: 56ch;
+}
+
+.hh-body-dark {
+  margin: 0;
+  font-size: var(--text-body);
+  color: var(--hh-muted-light);
+  max-width: 56ch;
+}
+
+/* House overview & SpecimenSheet band */
+.hh-house {
+  background: var(--hh-bg);
+}
+
+.hh-house-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 0.92fr) minmax(0, 1.08fr);
+  gap: clamp(32px, 5vw, 72px);
+  align-items: start;
+}
+
+.hh-house-lead,
+.hh-house-ledger {
+  min-width: 0;
+}
+
+.hh-house-lead {
+  display: grid;
+  justify-items: start;
+  gap: 20px;
+}
+
+.hh-house-lead h2,
+.hh-enquire-info h2 {
+  margin: 0;
+  font-family: var(--hh-display);
+  font-weight: 500;
+  font-size: var(--text-heading);
+  line-height: 1.04;
+  letter-spacing: -0.015em;
+  color: var(--hh-ink);
+  max-width: 24ch;
+}
+
+.hh-house-sheet {
+  padding-top: 6px;
+}
+
+body.concept-hillyardhouse .hh-sheet-trigger {
+  background: var(--hh-forest);
+  color: var(--hh-ink-light);
+  border: 0;
+  border-radius: 2px;
+  padding: 13px 22px;
+  font-family: var(--hh-sans);
+  font-size: var(--text-sm);
+  font-weight: 600;
+  transition: background-color 180ms ease, transform 180ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+body.concept-hillyardhouse .hh-sheet-trigger:hover {
+  background: var(--hh-forest-hover);
+  color: var(--hh-ink-light);
+  transform: translateY(-1px);
+}
+
+.hh-house-ledger {
+  margin: 0;
+  border-top: 1px solid var(--hh-line);
+}
+
+.hh-house-ledger > div {
+  padding: 18px 0;
+  border-bottom: 1px solid var(--hh-line);
+  display: grid;
+  gap: 5px;
+}
+
+.hh-house-ledger dt {
+  font-size: var(--text-body);
+  font-weight: 600;
+  color: var(--hh-forest);
+}
+
+.hh-house-ledger dd {
+  margin: 0;
+  font-size: var(--text-body);
+  color: var(--hh-ink);
+  font-variant-numeric: tabular-nums;
+}
+
+.hh-house-ledger a {
+  color: var(--hh-forest);
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+/* Deep forest-park slate dining band */
+.hh-dining {
+  background: var(--hh-slate);
+  color: var(--hh-ink-light);
+}
+
+.hh-dining-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 0.96fr) minmax(0, 1.04fr);
+  gap: clamp(32px, 5vw, 72px);
+  align-items: start;
+}
+
+.hh-plate,
+.hh-dining-copy {
+  min-width: 0;
+}
+
+.hh-plate {
+  margin: 0;
+}
+
+.hh-plate img {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 16 / 10;
+  object-fit: cover;
+  display: block;
+  border-radius: 2px;
+}
+
+.hh-plate figcaption {
+  margin-top: 12px;
+  font-size: var(--text-sm);
+  color: var(--hh-muted-light);
+}
+
+.hh-dining-copy {
+  display: grid;
+  justify-items: start;
+  gap: 20px;
+}
+
+.hh-dining-copy h2 {
+  margin: 0;
+  font-family: var(--hh-display);
+  font-weight: 500;
+  font-size: var(--text-heading);
+  line-height: 1.04;
+  letter-spacing: -0.015em;
+  color: var(--hh-ink-light);
+  max-width: 24ch;
+}
+
+.hh-dark-ledger {
+  margin: 4px 0 0;
+  width: 100%;
+  border-top: 1px solid var(--hh-line-dark);
+}
+
+.hh-dark-ledger > div {
+  padding: 16px 0;
+  border-bottom: 1px solid var(--hh-line-dark);
+  display: grid;
+  gap: 5px;
+}
+
+.hh-dark-ledger dt {
+  font-size: var(--text-body);
+  font-weight: 600;
+  color: var(--hh-brass-hover);
+}
+
+.hh-dark-ledger dd {
+  margin: 0;
+  font-size: var(--text-body);
+  color: var(--hh-muted-light);
+  font-variant-numeric: tabular-nums;
+}
+
+.hh-dark-ledger a {
+  color: var(--hh-ink-light);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.hh-dark-ledger a:hover {
+  color: var(--hh-brass-hover);
+}
+
+.hh-dining-action {
+  padding-top: 6px;
+}
+
+/* Enquiry band (warm stone surface) */
+.hh-enquire {
+  background: var(--hh-stone);
+  border-bottom: 1px solid var(--hh-line);
+}
+
+.hh-enquire-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 0.92fr) minmax(0, 1.08fr);
+  gap: clamp(32px, 5vw, 72px);
+  align-items: start;
+}
+
+.hh-enquire-info,
+.hh-form {
+  min-width: 0;
+}
+
+.hh-enquire-info {
+  display: grid;
+  gap: 20px;
+}
+
+.hh-contact-ledger {
+  margin: 0;
+  border-top: 1px solid var(--hh-line);
+}
+
+.hh-contact-ledger > div {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 16px;
+  flex-wrap: wrap;
+  padding: 14px 0;
+  border-bottom: 1px solid var(--hh-line);
+}
+
+.hh-contact-ledger dt {
+  font-size: var(--text-sm);
+  color: var(--hh-muted);
+}
+
+.hh-contact-ledger dd {
+  margin: 0;
+  font-size: var(--text-body);
+  font-variant-numeric: tabular-nums;
+  color: var(--hh-ink);
+}
+
+.hh-contact-ledger a {
+  color: var(--hh-forest);
+  text-decoration: none;
+  font-weight: 600;
+}
+
+.hh-contact-ledger a:hover {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.hh-form {
+  display: grid;
+  gap: 18px;
+  padding-top: 4px;
+}
+
+.hh-form-row {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.hh-field {
+  display: grid;
+  gap: 7px;
+  min-width: 0;
+}
+
+.hh-field > span {
+  font-size: var(--text-sm);
+  font-weight: 500;
+  color: var(--hh-ink);
+}
+
+.hh-field input,
+.hh-field select {
+  width: 100%;
+  padding: 0 12px;
+  background: #ffffff;
+  border: 1px solid rgba(23, 33, 29, 0.22);
+  border-radius: 2px;
+  color: var(--hh-ink);
+  font-family: var(--hh-sans);
+  font-size: var(--text-body);
+}
+
+.hh-field input::placeholder {
+  color: rgba(23, 33, 29, 0.45);
+}
+
+.hh-field input:focus-visible,
+.hh-field select:focus-visible {
+  border-color: var(--hh-forest);
+  outline: 2px solid rgba(34, 59, 49, 0.24);
+  outline-offset: 1px;
+}
+
+.hh-form-foot {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 16px;
+  padding-top: 6px;
+}
+
+.hh-form-status {
+  margin: 0;
+  font-size: var(--text-sm);
+  color: var(--hh-forest);
+}
+
+/* Map band */
+.hh-map-band {
+  background: var(--hh-bg);
+}
+
+/* Footer */
+.hh-footer {
+  background: var(--hh-slate);
+  color: var(--hh-ink-light);
+  padding: 44px 0;
+}
+
+.hh-footer-inner {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  flex-wrap: wrap;
+  gap: 24px;
+}
+
+.hh-footer-brand {
+  font-family: var(--hh-display);
+  font-size: 1.56rem;
+  font-weight: 600;
+  display: block;
+  margin-bottom: 6px;
+}
+
+.hh-footer-addr {
+  margin: 0;
+  font-size: var(--text-sm);
+  color: var(--hh-muted-light);
+}
+
+.hh-footer-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 20px;
+}
+
+.hh-footer-links a {
+  color: var(--hh-ink-light);
+  text-decoration: none;
+  font-size: var(--text-sm);
+  font-weight: 500;
+}
+
+.hh-footer-links a:hover {
+  color: var(--hh-brass-hover);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+@media (max-width: 960px) {
+  .hh-header-inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+  }
+  .hh-header-actions {
+    margin-left: auto;
+  }
+  .hh-nav,
+  .hh-header-tel {
+    display: none;
+  }
+  .hh-house-grid,
+  .hh-dining-grid,
+  .hh-enquire-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (max-width: 600px) {
+  .hh-header-inner {
+    width: 100%;
+    padding-inline: 16px;
+    box-sizing: border-box;
+  }
+  .hh-brand {
+    font-size: 1.38rem;
+  }
+  .hh-header-cta {
+    padding: 8px 14px;
+  }
+  .hh-form-row {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

@@ -1,0 +1,207 @@
+---
+/* A. Robinson & Son: Interactive 4-tab natural stone specifier on dressed-ash band. */
+const stoneDivisions = [
+  {
+    id: "granite-masonry",
+    label: "Mourne granite masonry",
+    optionValue: "Mourne Granite Masonry",
+    title: "Hand-dressed Mourne granite sills, piers, kerbs and walling.",
+    summary:
+      "Worked in Annalong for coastal and rural weather, our Mourne granite masonry brings permanence and crisp line work to residential and civic builds.",
+    details: [
+      {
+        label: "Sills and lintels",
+        value: "Cut and hand-finished window sills, door lintels, steps and thresholds dressed to exact site openings.",
+      },
+      {
+        label: "Entrance piers",
+        value: "Solid granite gate piers, pier caps, coping stones and boundary walling built to endure decades.",
+      },
+      {
+        label: "Surface finishes",
+        value: "Fine-axed, split-faced, flamed or honed finishes matched to new builds or surrounding stone.",
+      },
+    ],
+    ctaLabel: "Enquire about Mourne granite",
+  },
+  {
+    id: "heritage-restoration",
+    label: "Heritage restoration",
+    optionValue: "Heritage Restoration",
+    title: "Sensitive conservation and masonry repair for historic buildings.",
+    summary:
+      "We repair, match and replace weathered stonework on listed facades, churches, bridges and period dwellings using sympathetic natural stone.",
+    details: [
+      {
+        label: "Stone matching",
+        value: "Careful selection of local Mourne granite, natural slate and dressed stone to sit seamlessly beside original fabric.",
+      },
+      {
+        label: "Indent and rebuild",
+        value: "Precision masonry indents, mullion repairs, gable copings and lime-compatible jointing.",
+      },
+      {
+        label: "Site consultation",
+        value: "Practical assessment with property owners, conservation architects and main contractors across County Down.",
+      },
+    ],
+    ctaLabel: "Discuss a restoration project",
+  },
+  {
+    id: "architectural-stone",
+    label: "Architectural stone",
+    optionValue: "Architectural Stone",
+    title: "Bespoke cut masonry fabricated straight from architectural drawings.",
+    summary:
+      "Supplying architects, builders and self-builders with accurately dimensioned granite, limestone, marble and slate architectural elements.",
+    details: [
+      {
+        label: "Cut to schedule",
+        value: "Working from CAD drawings or site templates for plinths, quoins, cladding panels and hearth surrounds.",
+      },
+      {
+        label: "Natural palette",
+        value: "Mourne granite alongside architectural marble and natural slate selected for durability and tone.",
+      },
+      {
+        label: "Coordinated supply",
+        value: "Fabricated at our Main Street yard in Annalong with clear lead times for site programming.",
+      },
+    ],
+    ctaLabel: "Send drawings or dimensions",
+  },
+  {
+    id: "work-surfaces",
+    label: "Work surfaces and slabs",
+    optionValue: "Work Surfaces & Slabs",
+    title: "Solid granite, marble and slate surfaces cut and finished in Annalong.",
+    summary:
+      "Natural stone kitchen worktops, vanity tops, fireplace hearths and solid slabs templated and edged cleanly in our stone workshop.",
+    details: [
+      {
+        label: "Kitchen and utility",
+        value: "Hard-wearing solid granite and natural stone worktops with cut-outs, drainer grooves and upstands.",
+      },
+      {
+        label: "Hearths and mantels",
+        value: "Honed slate and dressed granite fireplace hearths and surrounds sized to your room.",
+      },
+      {
+        label: "Slab inspection",
+        value: "Call ahead to our Annalong yard to view natural stone grain, colour and edge profiles in person.",
+      },
+    ],
+    ctaLabel: "Ask about stone surfaces",
+  },
+];
+---
+
+<section class="ar-section ar-spec" id="stonework" aria-labelledby="ar-spec-title">
+  <div class="ar-wrap" data-ar-tabs>
+    <div class="ar-spec-head">
+      <h2 id="ar-spec-title">Natural stone shaped for buildings, walls and interiors.</h2>
+      <div class="ar-tabs" role="tablist" aria-label="A. Robinson and Son stonework divisions">
+        {stoneDivisions.map((div, idx) => (
+          <button
+            type="button"
+            role="tab"
+            id={`ar-tab-${div.id}`}
+            aria-controls={`ar-panel-${div.id}`}
+            aria-selected={idx === 0 ? "true" : "false"}
+            class:list={["ar-tab", idx === 0 && "is-active"]}
+            data-ar-tab={div.id}
+          >
+            {div.label}
+          </button>
+        ))}
+      </div>
+    </div>
+
+    <div class="ar-spec-grid">
+      <figure class="ar-plate">
+        <picture>
+          <source
+            srcset="/media/concepts/a-robinson-stone/a-robinson-stone-craft-640.webp 640w, /media/concepts/a-robinson-stone/a-robinson-stone-craft-1265.webp 1265w"
+            sizes="(max-width: 960px) 100vw, 45vw"
+            type="image/webp"
+          />
+          <img
+            src="/media/concepts/a-robinson-stone/a-robinson-stone-craft.jpg"
+            alt="Close study of hand-dressed Mourne granite, slate and natural stone profiles on a workshop bench"
+            width="1376"
+            height="768"
+            loading="lazy"
+          />
+        </picture>
+        <figcaption>Indicative Mourne granite, marble and slate craft profile visualisation.</figcaption>
+      </figure>
+
+      <div class="ar-stage">
+        {stoneDivisions.map((div, idx) => (
+          <div
+            class="ar-panel"
+            role="tabpanel"
+            id={`ar-panel-${div.id}`}
+            aria-labelledby={`ar-tab-${div.id}`}
+            data-ar-panel={div.id}
+            hidden={idx !== 0}
+          >
+            <h3>{div.title}</h3>
+            <p class="ar-body">{div.summary}</p>
+            <dl class="ar-spec-ledger">
+              {div.details.map((row) => (
+                <div class="ar-spec-row">
+                  <dt>{row.label}</dt>
+                  <dd>{row.value}</dd>
+                </div>
+              ))}
+            </dl>
+            <div class="ar-panel-action">
+              <a class="ar-btn" href="#enquire" data-ar-prefill={div.optionValue}>
+                {div.ctaLabel}
+              </a>
+            </div>
+          </div>
+        ))}
+      </div>
+    </div>
+  </div>
+</section>
+
+<script is:inline>
+  (() => {
+    const root = document.querySelector("[data-ar-tabs]");
+    if (!root) return;
+    const tabs = [...root.querySelectorAll("[data-ar-tab]")];
+    const panels = [...root.querySelectorAll("[data-ar-panel]")];
+
+    const activate = (id) => {
+      if (!id) return;
+      const match = tabs.find((t) => t.getAttribute("data-ar-tab") === id);
+      if (!match) return;
+      tabs.forEach((t) => {
+        const active = t === match;
+        t.classList.toggle("is-active", active);
+        t.setAttribute("aria-selected", active ? "true" : "false");
+      });
+      panels.forEach((p) => {
+        p.hidden = p.getAttribute("data-ar-panel") !== id;
+      });
+    };
+
+    tabs.forEach((btn) => {
+      btn.addEventListener("click", () => activate(btn.getAttribute("data-ar-tab")));
+    });
+
+    root.querySelectorAll("[data-ar-prefill]").forEach((el) => {
+      el.addEventListener("click", () => {
+        const val = el.getAttribute("data-ar-prefill");
+        const select = document.querySelector("[data-ar-service-select]");
+        if (select && val) {
+          select.value = val;
+          select.dispatchEvent(new Event("change", { bubbles: true }));
+        }
+      });
+    });
+  })();
+</script>

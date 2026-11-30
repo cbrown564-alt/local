@@ -718,6 +718,33 @@ const VERIFIED_SCHEDULES: ScheduleDef[] = [
       6: [8 * 60 + 30, 16 * 60 + 30],
     },
   },
+  // Wave 8 NMDDC concepts
+  {
+    bodyClass: "concept-jackmurphy",
+    selector: ".jm-hours-list",
+    days: {
+      0: null,
+      1: [9 * 60 + 30, 17 * 60 + 30],
+      2: [9 * 60 + 30, 17 * 60 + 30],
+      3: [9 * 60 + 30, 17 * 60 + 30],
+      4: [9 * 60 + 30, 17 * 60 + 30],
+      5: [9 * 60 + 30, 17 * 60 + 30],
+      6: [9 * 60 + 30, 17 * 60 + 30],
+    },
+  },
+  {
+    bodyClass: "concept-nearynogs",
+    selector: ".nn-hours-list",
+    days: {
+      0: null,
+      1: [10 * 60, 17 * 60],
+      2: [10 * 60, 17 * 60],
+      3: [10 * 60, 17 * 60],
+      4: [10 * 60, 17 * 60],
+      5: [10 * 60, 17 * 60],
+      6: [10 * 60, 17 * 60],
+    },
+  },
 ];
 
 const WEEKDAY_MAP: Record<string, number> = { Sun: 0, Mon: 1, Tue: 2, Wed: 3, Thu: 4, Fri: 5, Sat: 6 };
