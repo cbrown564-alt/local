@@ -656,13 +656,14 @@ const VERIFIED_SCHEDULES: ScheduleDef[] = [
     bodyClass: "concept-dufferinarms",
     selector: ".da-hours-list",
     days: {
-      0: [12 * 60 + 30, 24 * 60],
-      1: [12 * 60, 24 * 60],
-      2: [12 * 60, 24 * 60],
-      3: [12 * 60, 24 * 60],
-      4: [12 * 60, 25 * 60],
-      5: [12 * 60, 25 * 60],
-      6: [12 * 60, 25 * 60],
+      // Kitchen hours as published (bar start times are not listed on the site).
+      0: [12 * 60, 20 * 60],
+      1: [12 * 60, 20 * 60],
+      2: [12 * 60, 20 * 60],
+      3: [12 * 60, 20 * 60],
+      4: [12 * 60, 21 * 60],
+      5: [12 * 60, 21 * 60],
+      6: [12 * 60, 21 * 60],
     },
   },
   {
@@ -692,19 +693,7 @@ const VERIFIED_SCHEDULES: ScheduleDef[] = [
     },
   },
   // Wave 7 NMDDC concepts
-  {
-    bodyClass: "concept-primrose",
-    selector: ".pr-hours-list",
-    days: {
-      0: [12 * 60 + 30, 20 * 60],
-      1: [17 * 60, 20 * 60],
-      2: null,
-      3: null,
-      4: [17 * 60, 22 * 60],
-      5: [12 * 60 + 30, 23 * 60],
-      6: [12 * 60 + 30, 23 * 60],
-    },
-  },
+  // The Primrose publishes opening days and 'from' times only, not closing times.
   {
     bodyClass: "concept-corndolly",
     selector: ".cd-hours-list",
