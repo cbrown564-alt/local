@@ -629,7 +629,7 @@ const VERIFIED_SCHEDULES: ScheduleDef[] = [
     bodyClass: "concept-gullioncycles",
     selector: ".rgc-hours-list",
     days: {
-      0: [12 * 60, 16 * 60],
+      0: [13 * 60, 17 * 60],
       1: [9 * 60 + 30, 17 * 60 + 30],
       2: [9 * 60 + 30, 17 * 60 + 30],
       3: [9 * 60 + 30, 17 * 60 + 30],
