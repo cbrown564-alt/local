@@ -712,12 +712,13 @@ const VERIFIED_SCHEDULES: ScheduleDef[] = [
     bodyClass: "concept-jackmurphy",
     selector: ".jm-hours-list",
     days: {
+      // Official showroom hours from jackmurphyjewellers.com/pages/contact (1 Dec 2026).
       0: null,
-      1: [9 * 60 + 30, 17 * 60 + 30],
-      2: [9 * 60 + 30, 17 * 60 + 30],
-      3: [9 * 60 + 30, 17 * 60 + 30],
-      4: [9 * 60 + 30, 17 * 60 + 30],
-      5: [9 * 60 + 30, 17 * 60 + 30],
+      1: [10 * 60, 17 * 60],
+      2: [10 * 60, 17 * 60],
+      3: [10 * 60, 17 * 60],
+      4: [10 * 60, 20 * 60],
+      5: [10 * 60, 17 * 60 + 30],
       6: [9 * 60 + 30, 17 * 60 + 30],
     },
   },
@@ -725,13 +726,15 @@ const VERIFIED_SCHEDULES: ScheduleDef[] = [
     bodyClass: "concept-nearynogs",
     selector: ".nn-hours-list",
     days: {
+      // Official opening hours from nearynogs.com/pages/contact-us (1 Dec 2026).
+      // Telephone is separately listed as available 10am–5pm Monday–Saturday.
       0: null,
-      1: [10 * 60, 17 * 60],
-      2: [10 * 60, 17 * 60],
-      3: [10 * 60, 17 * 60],
-      4: [10 * 60, 17 * 60],
-      5: [10 * 60, 17 * 60],
-      6: [10 * 60, 17 * 60],
+      1: [9 * 60, 17 * 60],
+      2: [9 * 60, 17 * 60],
+      3: [9 * 60, 17 * 60],
+      4: [9 * 60, 17 * 60],
+      5: [9 * 60, 17 * 60],
+      6: [10 * 60, 16 * 60],
     },
   },
 ];
