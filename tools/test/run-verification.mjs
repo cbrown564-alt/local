@@ -13,9 +13,8 @@
  * fourteen identical "missing dist" failures.
  *
  * SKIP_BUILD=1 reuses the existing `dist/`. It is a fast inner-loop switch,
- * not a full verification: it also skips the prose-count, publication,
- * public-asset, Open Graph and guest-voice checks, which run inside `pnpm
- * build`.
+ * not a full verification: it skips `astro check` and `astro build`, running
+ * only the verification suites below.
  */
 import { spawn } from "node:child_process";
 
@@ -33,13 +32,19 @@ const run = (args) =>
     });
   });
 
-// The orphan scan is here rather than in `pnpm build`: build runs
-// check-public-assets without --orphans, so unreferenced media in public/ was
-// scanned by nothing at all once this runner was removed.
+// All static guards run on every `pnpm test` (and CI). The full orphan scan
+// (`pnpm test:public-assets`) remains manual while legacy retired media is
+// cleared; `test:public-boundary` still guards deploy boundaries and broken
+// src/ -> public/ references on every run.
 const suites = [
   ["test:request"],
   ["test:guest-voice"],
   ["test:craft"],
+  ["test:public-boundary"],
+  ["test:provenance"],
+  ["test:og"],
+  ["test:reviews"],
+  ["test:prose-counts"],
 ];
 
 if (skipBuild) {

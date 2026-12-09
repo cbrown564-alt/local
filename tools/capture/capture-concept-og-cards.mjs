@@ -11,6 +11,7 @@ import { spawn } from "node:child_process";
 import fs from "node:fs";
 import path from "node:path";
 import puppeteer from "puppeteer-core";
+import { findChrome } from "../lib/chrome.mjs";
 
 const PORT = 4391;
 const BASE = `http://127.0.0.1:${PORT}`;
@@ -33,6 +34,7 @@ console.log(`Capturing ${toCapture.length} concept OG cards...`);
 
 const srv = spawn("pnpm", ["preview", "--host", "127.0.0.1", "--port", String(PORT)], {
   stdio: ["ignore", "ignore", "pipe"],
+  shell: process.platform === "win32",
 });
 srv.stderr.on("data", (d) => process.stderr.write(d));
 
@@ -50,11 +52,12 @@ const waitUp = async () => {
 let browser;
 try {
   await waitUp();
-  const executablePath = [
-    "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome",
-    "/Applications/Chromium.app/Contents/MacOS/Chromium",
-  ].find((p) => fs.existsSync(p));
-  browser = await puppeteer.launch({ executablePath, headless: true, args: ["--no-sandbox"] });
+  const executablePath = findChrome();
+  browser = await puppeteer.launch({
+    executablePath,
+    headless: true,
+    args: ["--no-sandbox"],
+  });
   const page = await browser.newPage();
   await page.setViewport({ width: 1200, height: 630, deviceScaleFactor: 1 });
 
@@ -95,5 +98,10 @@ try {
   }
 } finally {
   if (browser) await browser.close();
-  srv.kill("SIGTERM");
+  if (process.platform === "win32" && srv.pid) {
+    spawn("taskkill", ["/pid", String(srv.pid), "/T", "/F"], { stdio: "ignore" });
+  } else {
+    srv.kill("SIGTERM");
+  }
 }
+process.exit(0);

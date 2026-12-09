@@ -48,14 +48,39 @@ const parseCssBlocks = (css) => {
   return blocks;
 };
 
-const slugs = readdirSync(conceptsRoot, { withFileTypes: true })
+const entryFileFor = (slug) => {
+  for (const name of ["home.astro", "Page.astro"]) {
+    const candidate = path.join(conceptsRoot, slug, name);
+    if (existsSync(candidate)) return candidate;
+  }
+  return null;
+};
+
+const conceptDirs = readdirSync(conceptsRoot, { withFileTypes: true })
   .filter((entry) => entry.isDirectory() && !entry.name.startsWith("_"))
   .map((entry) => entry.name)
-  .filter((slug) => existsSync(path.join(conceptsRoot, slug, "home.astro")))
   .sort();
 
+const slugs = [];
 const errors = [];
 const warnings = [];
+
+for (const slug of conceptDirs) {
+  const entry = entryFileFor(slug);
+  if (entry) {
+    slugs.push(slug);
+    continue;
+  }
+  const hasAstro = readdirSync(path.join(conceptsRoot, slug)).some((f) => f.endsWith(".astro"));
+  if (hasAstro) {
+    errors.push({
+      file: path.join("src", "concepts", slug),
+      rule: "entry-file-unrecognised",
+      message:
+        "Concept directory contains `.astro` files but neither `home.astro` nor `Page.astro`; add its entry filename to check-concept-craft.mjs so it cannot silently bypass craft checks.",
+    });
+  }
+}
 const stats = {
   total: 0,
   serif: 0,
@@ -68,7 +93,7 @@ const stats = {
 
 for (const slug of slugs) {
   const dir = path.join(conceptsRoot, slug);
-  const homePath = path.join(dir, "home.astro");
+  const homePath = entryFileFor(slug);
   const cssPath = path.join(dir, "styles.css");
   const relCss = path.relative(projectRoot, cssPath);
 
@@ -77,8 +102,8 @@ for (const slug of slugs) {
   const css = existsSync(cssPath) ? readFileSync(cssPath, "utf8") : "";
   const cssBlocks = css ? parseCssBlocks(css) : [];
 
-  // 1. Check mm:enquiry event target across all .astro files in the concept folder
-  for (const file of readdirSync(dir).filter((f) => f.endsWith(".astro"))) {
+  // 1. Check mm:enquiry event target across all .astro/.ts files in the concept folder
+  for (const file of readdirSync(dir).filter((f) => f.endsWith(".astro") || f.endsWith(".ts"))) {
     const full = path.join(dir, file);
     const content = stripCodeComments(readFileSync(full, "utf8"));
     if (

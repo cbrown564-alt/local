@@ -80,9 +80,58 @@ errors.push(
     .map((token) => `${token} — named in ${RECORD}, not in the tree.`),
 );
 
+/**
+ * Reverse check: every concept media folder under public/media/concepts/<slug>/
+ * must be documented in research/image-provenance.md so generated media cannot
+ * ship without a provenance record. Five early concepts pre-date this guard and
+ * are tracked explicitly as legacy warnings until backfilled.
+ */
+const LEGACY_PROVENANCE_EXEMPTIONS = new Set([
+  "dundrum-physio",
+  "joke-and-toy-shop",
+  "kd-hair",
+  "kelly-mcevoy-brown",
+  "mccreadys-footwear",
+]);
+
+const conceptMediaRoot = path.join(projectRoot, "public", "media", "concepts");
+const legacyUnrecorded = [];
+if (fs.existsSync(conceptMediaRoot)) {
+  const mediaSlugs = fs
+    .readdirSync(conceptMediaRoot, { withFileTypes: true })
+    .filter((entry) => entry.isDirectory())
+    .map((entry) => entry.name)
+    .sort();
+
+  for (const slug of mediaSlugs) {
+    if (text.includes(slug)) continue;
+    if (LEGACY_PROVENANCE_EXEMPTIONS.has(slug)) {
+      legacyUnrecorded.push(slug);
+    } else {
+      errors.push(
+        `public/media/concepts/${slug}/ — shipped concept media folder has no provenance entry in ${RECORD}.`,
+      );
+    }
+  }
+}
+
+const verbose = process.argv.includes("--verbose");
+
 if (absentMasters.length) {
+  if (verbose) {
+    console.warn(
+      `Provenance check: ${absentMasters.length} private master path(s) named but not present here. Expected on a checkout without the masters; on the machine that holds them, the file has moved or been lost:\n- ${absentMasters.join("\n- ")}`,
+    );
+  } else {
+    console.warn(
+      `Provenance check: ${absentMasters.length} private master path(s) under media/ absent on this checkout (expected when masters are off-repo; pass --verbose to list).`,
+    );
+  }
+}
+
+if (legacyUnrecorded.length) {
   console.warn(
-    `Provenance check: ${absentMasters.length} private master path(s) named but not present here. Expected on a checkout without the masters; on the machine that holds them, the file has moved or been lost:\n- ${absentMasters.join("\n- ")}`,
+    `Provenance check: ${legacyUnrecorded.length} legacy concept media folder(s) pre-dating reverse check still owe backfill entries in ${RECORD}: ${legacyUnrecorded.join(", ")}`,
   );
 }
 
@@ -93,6 +142,6 @@ if (errors.length) {
   process.exitCode = 1;
 } else {
   console.log(
-    `Image provenance check passed: ${cited.length} cited paths exist${absentMasters.length ? `, ${absentMasters.length} private master path(s) absent` : ""}.`,
+    `Image provenance check passed: ${cited.length} cited paths exist and all non-legacy concept media folders are documented${absentMasters.length ? ` (${absentMasters.length} private master path(s) absent)` : ""}.`,
   );
 }

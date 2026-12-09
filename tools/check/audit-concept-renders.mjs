@@ -18,6 +18,7 @@ import http from "node:http";
 import fs from "node:fs";
 import path from "node:path";
 import puppeteer from "puppeteer-core";
+import { findChrome } from "../lib/chrome.mjs";
 import { projectRoot } from "../lib/public-slugs.mjs";
 
 const distDir = path.join(projectRoot, "dist");
@@ -53,6 +54,7 @@ const mime = {
   ".jpg": "image/jpeg",
   ".jpeg": "image/jpeg",
   ".webp": "image/webp",
+  ".avif": "image/avif",
   ".woff2": "font/woff2",
   ".json": "application/json",
 };
@@ -76,21 +78,20 @@ const server = http.createServer((req, res) => {
 await new Promise((resolve) => server.listen(0, "127.0.0.1", resolve));
 const port = server.address().port;
 
-const chromePaths = [
-  process.env.CHROME_PATH,
-  "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome",
-  "/Applications/Chromium.app/Contents/MacOS/Chromium",
-  "/usr/bin/chromium",
-  "/usr/bin/google-chrome",
-].filter(Boolean);
-const executablePath = chromePaths.find((p) => fs.existsSync(p));
-if (!executablePath) {
-  console.error("Chrome/Chromium executable not found. Set CHROME_PATH to run audit:renders.");
+let executablePath;
+try {
+  executablePath = findChrome();
+} catch (error) {
+  console.error(error.message);
   server.close();
   process.exit(1);
 }
 
-const browser = await puppeteer.launch({ executablePath, headless: "new" });
+const browser = await puppeteer.launch({
+  executablePath,
+  headless: "new",
+  args: process.env.CHROME_NO_SANDBOX ? ["--no-sandbox"] : [],
+});
 const page = await browser.newPage();
 
 const failures = [];
@@ -99,6 +100,15 @@ for (const slug of slugs) {
   const pageErrors = [];
   const onPageError = (err) => pageErrors.push(err.message);
   page.on("pageerror", onPageError);
+
+  const viewports = [
+    { name: "desktop-1440", width: 1440, height: 900 },
+    { name: "laptop-1150", width: 1150, height: 800 },
+    { name: "tablet-1024", width: 1024, height: 768 },
+    { name: "split-900", width: 900, height: 800 },
+    { name: "tablet-768", width: 768, height: 1024 },
+    { name: "mobile-390", width: 390, height: 844 },
+  ];
 
   await page.setViewport({ width: 1440, height: 900, deviceScaleFactor: 1 });
   const resp = await page.goto(`http://127.0.0.1:${port}/concepts/${slug}/`, {
@@ -109,36 +119,57 @@ for (const slug of slugs) {
     await document.fonts.ready;
   });
 
-  const desktop = await page.evaluate(() => {
-    const overflow = Math.max(0, document.documentElement.scrollWidth - window.innerWidth);
-    const header = document.querySelector("body.concept-page header");
-    let headerSkew = 0;
-    if (header) {
-      const inner = header.firstElementChild;
-      if (inner && header.children.length === 1) {
-        const r = inner.getBoundingClientRect();
-        const rightGap = Math.max(0, window.innerWidth - r.right);
-        headerSkew = Math.round(Math.abs(r.left - rightGap));
-      }
-    }
-    const mark = document.querySelector("h1 mark");
-    let markOverlap = false;
-    if (mark) {
-      const cs = getComputedStyle(mark);
-      const hasBoxFill =
-        cs.backgroundColor !== "rgba(0, 0, 0, 0)" && cs.backgroundColor !== "transparent";
-      const rects = Array.from(mark.getClientRects()).filter((r) => r.width > 2 && r.height > 2);
-      if (hasBoxFill && rects.length > 1) {
-        for (let i = 1; i < rects.length; i++) {
-          if (rects[i].top < rects[i - 1].bottom - 1) {
-            markOverlap = true;
-            break;
+  const measureViewport = () =>
+    page.evaluate(() => {
+      const vw = window.innerWidth;
+      const overflow = Math.max(0, document.documentElement.scrollWidth - vw);
+      const header = document.querySelector("body.concept-page header");
+      let headerSkew = 0;
+      let headerClip = 0;
+      if (header) {
+        const hs = getComputedStyle(header);
+        const headerVisible =
+          hs.display !== "none" && hs.visibility !== "hidden" && parseFloat(hs.opacity || "1") > 0.05;
+        const inner = header.firstElementChild;
+        if (headerVisible && inner && header.children.length === 1) {
+          const r = inner.getBoundingClientRect();
+          const rightGap = Math.max(0, vw - r.right);
+          headerSkew = Math.round(Math.abs(r.left - rightGap));
+        }
+        if (headerVisible) {
+          headerClip = Math.max(headerClip, Math.round(header.scrollWidth - header.clientWidth));
+          const items = header.querySelectorAll("a, button, nav, .brand, [class*='brand'], [class*='cta'], [class*='actions']");
+          for (const el of items) {
+            const cs = getComputedStyle(el);
+            if (cs.display === "none" || cs.visibility === "hidden") continue;
+            const r = el.getBoundingClientRect();
+            if (r.width < 1 || r.height < 1) continue;
+            if (r.right > vw + 1) headerClip = Math.max(headerClip, Math.round(r.right - vw));
+            if (r.left < -1) headerClip = Math.max(headerClip, Math.round(-r.left));
           }
         }
       }
-    }
-    return { overflow, headerSkew, markOverlap };
-  });
+      const mark = document.querySelector("h1 mark");
+      let markOverlap = false;
+      if (mark) {
+        const cs = getComputedStyle(mark);
+        const hasBoxFill =
+          cs.backgroundColor !== "rgba(0, 0, 0, 0)" && cs.backgroundColor !== "transparent";
+        const rects = Array.from(mark.getClientRects()).filter((r) => r.width > 2 && r.height > 2);
+        if (hasBoxFill && rects.length > 1) {
+          for (let i = 1; i < rects.length; i++) {
+            if (rects[i].top < rects[i - 1].bottom - 1) {
+              markOverlap = true;
+              break;
+            }
+          }
+        }
+      }
+      return { overflow, headerSkew, headerClip, markOverlap };
+    });
+
+  const results = {};
+  results["desktop-1440"] = await measureViewport();
 
   if (captureDir) {
     await page.screenshot({
@@ -148,19 +179,23 @@ for (const slug of slugs) {
     });
   }
 
-  await page.setViewport({ width: 390, height: 844, deviceScaleFactor: 1 });
-  await new Promise((r) => setTimeout(r, 80));
-  const mobileOverflow = await page.evaluate(() =>
-    Math.max(0, document.documentElement.scrollWidth - window.innerWidth),
-  );
+  for (const vp of viewports.slice(1)) {
+    await page.setViewport({ width: vp.width, height: vp.height, deviceScaleFactor: 1 });
+    await new Promise((r) => setTimeout(r, 70));
+    results[vp.name] = await measureViewport();
+  }
 
   page.off("pageerror", onPageError);
 
+  const desktop = results["desktop-1440"];
   const issues = [];
   if (!resp || resp.status() >= 400) issues.push(`HTTP ${resp?.status() ?? "ERR"}`);
   if (pageErrors.length) issues.push(`pageerror: ${pageErrors[0]}`);
-  if (desktop.overflow > 0) issues.push(`desktop overflow ${desktop.overflow}px`);
-  if (mobileOverflow > 0) issues.push(`mobile overflow ${mobileOverflow}px`);
+  for (const vp of viewports) {
+    const r = results[vp.name];
+    if (r.overflow > 0) issues.push(`${vp.name} overflow ${r.overflow}px`);
+    if (r.headerClip > 1) issues.push(`${vp.name} header clip ${r.headerClip}px`);
+  }
   if (desktop.headerSkew > 2) issues.push(`header rail skew ${desktop.headerSkew}px`);
   if (desktop.markOverlap) issues.push(`h1 <mark> line-box vertical overlap`);
 
@@ -175,7 +210,9 @@ for (const slug of slugs) {
     failures.push({ slug, issues });
     console.error(`FAIL  ${slug.padEnd(28)} | ${issues.join("; ")}`);
   } else {
-    console.log(`PASS  ${slug.padEnd(28)} | desktop=0px mobile=0px skew=${desktop.headerSkew}px`);
+    console.log(
+      `PASS  ${slug.padEnd(28)} | 1440/1150/1024/900/768/390=0px clip=0px skew=${desktop.headerSkew}px`,
+    );
   }
 }
 

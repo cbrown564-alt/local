@@ -90,12 +90,15 @@ onto single-focus venues.
 
 These recurring CSS/JS defects are checked automatically:
 
-1. **Defeat the `concept-shell.css` header flex-shrink trap:**
+1. **Defeat the `concept-shell.css` header flex-shrink trap & `1fr auto 1fr` clip trap:**
    `src/concepts/_shell/concept-shell.css` applies
    `:where(body.concept-page) > :where(header) { display: flex; justify-content: space-between; }`.
    Whenever `<header>` wraps a single inner container (`.xx-wrap` or
    `.xx-header-inner`), explicitly set `display: block;` on the header class
    and give the inner container a definite `width: min(var(--max), calc(100% - gutter * 2))`.
+   Prefer `display: flex; justify-content: space-between;` over
+   `grid-template-columns: 1fr auto 1fr` inside `.xx-header-inner` so wide brand
+   or action groups never push nav CTAs off-screen at `1024px`–`1150px` laptop widths.
 2. **Never override a `.xx-wrap` rail with `width: 100%`:**
    On hero overlays (`class="xx-wrap xx-hero-inner"`), a later rule setting
    `width: 100%` silently cancels the `1240px` rail and pushes hero text flush
@@ -109,9 +112,9 @@ These recurring CSS/JS defects are checked automatically:
 ## 6. Verification workflow before pushing
 
 ```bash
-pnpm test:craft          # Fast static guard + portfolio typography diversity report
-pnpm test                # Build + request, guest-voice, and craft verification suites
-pnpm audit:renders       # Headless Chromium check (0px desktop/mobile overflow, rails, 0 errors)
+pnpm test:craft          # Fast static guard (home.astro + Page.astro) + portfolio typography mix
+pnpm test                # Build + 8 suites: request, guest-voice, craft, public-boundary, provenance, og, reviews, prose-counts
+pnpm audit:renders       # Headless Chromium check (0px desktop/mobile overflow, rails, <mark> overlap, 0 errors)
 pnpm test:cloudflare     # Workers runtime suite
 ```
 

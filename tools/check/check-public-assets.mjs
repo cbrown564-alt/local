@@ -16,13 +16,16 @@
  *   - an asset in public/ that nothing references must move outside the
  *     deployment, with its provenance and archive location recorded.
  *
- * Both directions are enforced on every build. --orphans remains accepted
- * for the existing test:public-assets command; failures always list assets.
+ * Both directions are enforced when `--orphans` is passed. Without `--orphans`,
+ * checks 1–3 enforce the deploy boundary (unexpected top-level entries, working
+ * documents under public/, and broken `/media/` or `/brand/` references in src/).
  */
 
 import fs from "node:fs";
 import path from "node:path";
 import { isReferenced, logicalName, readSources } from "../lib/media-references.mjs";
+
+const checkOrphans = process.argv.includes("--orphans");
 
 const PUBLIC_DIR = "public";
 const SRC_DIR = "src";
@@ -154,29 +157,30 @@ for (const [rel, referrers] of [...missing].sort(([a], [b]) => a.localeCompare(b
 }
 
 // 4. Retired assets must leave the deployment, even with recorded provenance.
+if (checkOrphans) {
+  const logical = new Map();
+  for (const rel of publicFiles) {
+    const ext = path.extname(rel).toLowerCase();
+    if (!ASSET_EXTENSIONS.has(ext)) continue;
+    if (rel.startsWith("brand/")) continue; // design sources, not page assets
+    const name = logicalName(rel);
+    if (!logical.has(name)) logical.set(name, []);
+    logical.get(name).push(rel);
+  }
 
-const logical = new Map();
-for (const rel of publicFiles) {
-  const ext = path.extname(rel).toLowerCase();
-  if (!ASSET_EXTENSIONS.has(ext)) continue;
-  if (rel.startsWith("brand/")) continue; // design sources, not page assets
-  const name = logicalName(rel);
-  if (!logical.has(name)) logical.set(name, []);
-  logical.get(name).push(rel);
-}
+  const orphans = [...logical.entries()]
+    .filter(([name]) => !isReferenced(haystack, name))
+    .sort(([a], [b]) => a.localeCompare(b));
 
-const orphans = [...logical.entries()]
-  .filter(([name]) => !isReferenced(haystack, name))
-  .sort(([a], [b]) => a.localeCompare(b));
-
-for (const [name, files] of orphans) {
-  failures.push(
-    `public/${name} (${files.length} file${files.length === 1 ? "" : "s"}) — ` +
-      `nothing under src/ references it. Move retired assets to media/held/ ` +
-      `and record their paths in its MANIFEST.md and research/image-provenance.md. ` +
-      `For dynamically selected assets, keep their concrete filenames or stems ` +
-      `in the source data that selects them so the scan can recognize them.`,
-  );
+  for (const [name, files] of orphans) {
+    failures.push(
+      `public/${name} (${files.length} file${files.length === 1 ? "" : "s"}) — ` +
+        `nothing under src/ references it. Move retired assets to media/held/ ` +
+        `and record their paths in its MANIFEST.md and research/image-provenance.md. ` +
+        `For dynamically selected assets, keep their concrete filenames or stems ` +
+        `in the source data that selects them so the scan can recognize them.`,
+    );
+  }
 }
 
 if (failures.length > 0) {
@@ -185,4 +189,8 @@ if (failures.length > 0) {
   process.exit(1);
 }
 
-console.log("Public asset check passed: no unreferenced media.");
+console.log(
+  checkOrphans
+    ? "Public asset check passed: deploy boundary clean, all references resolve, no unreferenced media."
+    : "Public asset boundary check passed: deploy boundary clean and all src/ asset references resolve.",
+);

@@ -8,8 +8,8 @@ Mourne Made is a single static [Astro](https://astro.build/) site (no backend, n
 
 There is one service: the Astro site. Standard commands live in `package.json`:
 - Dev server: `pnpm dev` (serves `http://localhost:4321/`; pass `--host` to expose on the network). This is the command to use for development.
-- Lint/typecheck + build: `pnpm build` runs prose-count, publication, public-asset and concept guest-voice guards, `astro check`, then `astro build`.
-- CI and local check: `pnpm test` runs `pnpm build`, then fourteen suites via `tools/test/run-verification.mjs` — the request handler, the printed-QR attribution chain, the orphan-media scan, the lights-payload anonymity guard, the rebuild-canvas guard and nine per-page pins. Every suite runs even when an earlier one fails, so the report is the whole picture rather than the first casualty. `SKIP_BUILD=1 pnpm test` reuses the existing `dist/` for the inner loop, and is not a full verification.
+- Lint/typecheck + build: `pnpm build` runs `astro check && astro build`.
+- CI and local check: `pnpm test` runs `pnpm build`, then eight verification suites via `tools/test/run-verification.mjs` — request handler (`test:request`), concept guest-voice (`test:guest-voice`), concept craft (`test:craft`), public deploy boundary & asset references (`test:public-boundary`), forward & reverse image provenance (`test:provenance`), Open Graph cards (`test:og`), publication reviews (`test:reviews`), and prose counts (`test:prose-counts`). Every suite runs even when an earlier one fails, so the report is the whole picture rather than the first casualty. `SKIP_BUILD=1 pnpm test` reuses the existing `dist/` for the inner loop, and is not a full verification. Run `pnpm test:public-assets` separately for the full unreferenced-orphan scan.
 - Preview the production build: `pnpm preview` (needed by the capture scripts).
 
 Key routes are documented in `README.md`. The core user flow is the request form at `/request/`. It posts to `/api/request`. `api/request.ts` owns shared validation, attribution and email formatting; `deploy/cloudflare-worker.ts` adapts it to Workers and owns the persistent address counter. The Vercel-compatible default handler remains for rollback during migration. See README.md for the current hosting commands and promotion status. Cloudflare production uses the restricted native Email Service binding and a rate-limit salt. The Vercel recovery transport needs `GMAIL_USER` and `GMAIL_APP_PASSWORD`; without delivery credentials, the endpoint validates but cannot deliver; `pnpm test:request` exercises input handling without sending anything. `pnpm test:cloudflare` runs the Worker and SQLite counter tests in the Workers runtime. `pnpm build:cloudflare` packages a delivery-disabled, noindex preview; production needs an explicit mode.
@@ -26,11 +26,11 @@ Studio / meta voice belongs only in:
 - code comments
 - transformation case-study Sources & limits
 
-`pnpm build` runs `tools/check/check-concept-guest-voice.mjs` against `src/concepts/` (excluding `_shell/`). Keep that denylist honest when new failure phrases appear.
+`pnpm test` runs `tools/check/check-concept-guest-voice.mjs` against `src/concepts/` (excluding `_shell/`). Keep that denylist honest when new failure phrases appear.
 
 ### Concept craft & visual standards
 
-Apply visual craft principles without reusing one template across concepts. See [`docs/concept-craft-standards.md`](docs/concept-craft-standards.md) and `.cursor/rules/concept-craft.mdc`:
+Apply visual craft principles without reusing one template across concepts. See [`docs/concept-craft-standards.md`](docs/concept-craft-standards.md), `.cursor/rules/concept-craft.mdc`, and `.agents/skills/concept-wave/SKILL.md`:
 - Vary hero compositions and typography across each wave; avoid defaulting to serif italics everywhere — pair modern sans-serif display faces with brand-native highlighted `<mark>` phrases on modern trades, workshops, clinics, parks, breweries, and contemporary venues.
 - Add visual preview nav dropdowns selectively only where a business has multiple distinct families or locations to browse.
 - Defeat the `concept-shell.css` header flex-shrink trap (`display: block` on `<header>` wrappers), never override a `*-wrap` rail with `width: 100%`, declare `font-family` explicitly on hero `<h1>`, and dispatch `mm:enquiry` on `window`.
