@@ -2644,3 +2644,126 @@ Ten live-verified independent businesses across Newry, Mourne and Down (Strangfo
   - Subject: Editorial tasting flight of snapped dark craft chocolate squares, roasted cacao pods, and sea salt crystals on dark Mourne slate
   - Usage: Single-origin bars & chocolate tasting tours section plate
   - Limits: Indicative stoneground chocolate tasting visualisation; disclosed in visible `<figcaption>` and `ConceptLayout` bannerNote.
+
+
+## Wave 9 NMDDC concepts (9 December 2026)
+
+### Annett's Garden Centre (Warrenpoint)
+- `public/media/concepts/annetts-garden-centre/annetts-nursery-hero.jpg`
+  - Mode: AI-generated editorial visualisation; built-in `image-generator`; generated 9 December 2026
+  - Subject: Independent Irish plant nursery and glasshouse walkway nestled in the foothills of the Mourne Mountains with terracotta pots, ornamental trees, and perennial borders
+  - Usage: Hero on `/concepts/annetts-garden-centre/` & `/for/annetts-garden-a9g4/`
+  - Limits: Indicative Warrenpoint nursery and Mourne foothills visualisation; disclosed in visible caption and `ConceptLayout` bannerNote.
+- `public/media/concepts/annetts-garden-centre/annetts-garden-room.jpg`
+  - Mode: AI-generated editorial visualisation; built-in `image-generator`; generated 9 December 2026
+  - Subject: Sunlit conservatory garden cafe and botanical gift boutique interior with timber tables, stoneware coffee cups, and indoor plants
+  - Usage: The Garden Room cafe & The Aviary floral boutique section plate
+  - Limits: Indicative garden cafe and botanical boutique visualisation; disclosed in visible `<figcaption>` and `ConceptLayout` bannerNote.
+
+### Lawson Dental (Ballynahinch)
+- `public/media/concepts/lawson-dental/lawson-dental-clinic.jpg`
+  - Mode: AI-generated editorial visualisation; built-in `image-generator`; generated 9 December 2026
+  - Subject: Calm contemporary architectural dental practice reception with pale limestone walls, warm European oak cabinetry, eucalyptus foliage, and diffused northern daylight
+  - Usage: Hero on `/concepts/lawson-dental/` & `/for/lawson-dental-l9d2/`
+  - Limits: Indicative Ballynahinch dental clinic reception visualisation; disclosed in visible caption and `ConceptLayout` bannerNote.
+- `public/media/concepts/lawson-dental/lawson-dental-suite.jpg`
+  - Mode: AI-generated editorial visualisation; built-in `image-generator`; generated 9 December 2026
+  - Subject: Modern calm Nordic-inspired dental treatment suite in soft alabaster, muted eucalyptus, and brushed oak
+  - Usage: NHS, cosmetic & preventative care section plate
+  - Limits: Indicative dental surgery suite visualisation; disclosed in visible `<figcaption>` and `ConceptLayout` bannerNote.
+
+### Walsh's Pharmacy (Warrenpoint)
+- `public/media/concepts/walshs-pharmacy/walshs-pharmacy-dispensary.jpg`
+  - Mode: AI-generated editorial visualisation; built-in `image-generator`; generated 9 December 2026
+  - Subject: Contemporary independent heritage community pharmacy interior with deep forest-teal timber shelving, amber glass vessels, and pale oak dispensary counter
+  - Usage: Hero on `/concepts/walshs-pharmacy/` & `/for/walshs-pharmacy-w9p7/`
+  - Limits: Indicative Warrenpoint community pharmacy visualisation; disclosed in visible caption and `ConceptLayout` bannerNote.
+- `public/media/concepts/walshs-pharmacy/walshs-pharmacy-consult.jpg`
+  - Mode: AI-generated editorial visualisation; built-in `image-generator`; generated 9 December 2026
+  - Subject: Calm private pharmacy consultation room with pale oak desk, sage-linen seating, and soft northern daylight through a frosted sash window
+  - Usage: Private consultation room, Minor Ailments & travel clinic section plate
+  - Limits: Indicative pharmacy consultation room visualisation; disclosed in visible `<figcaption>` and `ConceptLayout` bannerNote.
+
+### King's Inn Hotel (Castlewellan)
+- `public/media/concepts/kings-inn-castlewellan/kings-inn-exterior.jpg`
+  - Mode: AI-generated editorial visualisation; built-in `image-generator`; generated 9 December 2026
+  - Subject: Blue-hour twilight view of a historic Georgian-fronted County Down market-town coaching inn overlooking a leafy town square with warm glowing sash windows
+  - Usage: Hero on `/concepts/kings-inn-castlewellan/` & `/for/kings-inn-k9c5/`
+  - Limits: Indicative Castlewellan Lower Square coaching inn visualisation; disclosed in visible caption and `ConceptLayout` bannerNote.
+- `public/media/concepts/kings-inn-castlewellan/kings-inn-dining.jpg`
+  - Mode: AI-generated editorial visualisation; built-in `image-generator`; generated 9 December 2026
+  - Subject: Intimate traditional Irish country hotel dining room and lounge hearth at dusk with walnut tables, crisp linen, brass sconces, and glowing fire
+  - Usage: Fi Fi's Restaurant, bar & 8 en-suite bedrooms section plate
+  - Limits: Indicative restaurant and lounge hearth visualisation; disclosed in visible `<figcaption>` and `ConceptLayout` bannerNote.
+
+### Bedwin Soft Furnishings (Kilkeel)
+- `public/media/concepts/bedwin-soft-furnishings/bedwin-curtains-hero.jpg`
+  - Mode: AI-generated editorial visualisation; built-in `image-generator`; generated 9 December 2026
+  - Subject: Sunlit Georgian drawing room dressed with floor-to-ceiling hand-pleated heavyweight herringbone linen drapes on a dark bronze pole and tailored Roman blinds
+  - Usage: Hero on `/concepts/bedwin-soft-furnishings/` & `/for/bedwin-kilkeel-b9s3/`
+  - Limits: Indicative made-to-measure curtains and blinds visualisation; disclosed in visible caption and `ConceptLayout` bannerNote.
+- `public/media/concepts/bedwin-soft-furnishings/bedwin-atelier-fabrics.jpg`
+  - Mode: AI-generated editorial visualisation; built-in `image-generator`; generated 9 December 2026
+  - Subject: Soft-furnishings workroom cutting table draped with folded British wool, botanical linen, velvet swatches, brass dressmaker shears, and wooden Venetian slats
+  - Usage: In-house workshop & fabric houses section plate
+  - Limits: Indicative Kilkeel soft-furnishings atelier visualisation; disclosed in visible `<figcaption>` and `ConceptLayout` bannerNote.
+
+### J.W. McCall (Clough, Downpatrick)
+- `public/media/concepts/jw-mccall/jw-mccall-showroom.jpg`
+  - Mode: AI-generated editorial visualisation; built-in `image-generator`; generated 9 December 2026
+  - Subject: Architectural bathroom and tile showroom featuring large-format limestone porcelain tiles, honed stone basin, warm oak vanity, and brushed brass brassware
+  - Usage: Hero on `/concepts/jw-mccall/` & `/for/jw-mccall-j9m8/`
+  - Limits: Indicative Clough tile and bathroom showroom visualisation; disclosed in visible caption and `ConceptLayout` bannerNote.
+- `public/media/concepts/jw-mccall/jw-mccall-timber-yard.jpg`
+  - Mode: AI-generated editorial visualisation; built-in `image-generator`; generated 9 December 2026
+  - Subject: Traditional County Down joinery machine shop and timber yard stacked with dressed European oak, redwood boards, and precision-machined timber mouldings
+  - Usage: Blackstaff Road timber yard & joinery machining section plate
+  - Limits: Indicative Clough timber yard and joinery visualisation; disclosed in visible `<figcaption>` and `ConceptLayout` bannerNote.
+
+### Finney's Pram & Nursery Specialist (Newry)
+- `public/media/concepts/finneys-newry/finneys-showroom-hero.jpg`
+  - Mode: AI-generated editorial visualisation; built-in `image-generator`; generated 9 December 2026
+  - Subject: Bright warm independent nursery and pram showroom with oak shelving, woven Moses baskets, tailored neutral travel-system stroller, and soft oat textiles
+  - Usage: Hero on `/concepts/finneys-newry/` & `/for/finneys-newry-f9n6/`
+  - Limits: Indicative Newry pram and nursery showroom visualisation; disclosed in visible caption and `ConceptLayout` bannerNote.
+- `public/media/concepts/finneys-newry/finneys-nursery-room.jpg`
+  - Mode: AI-generated editorial visualisation; built-in `image-generator`; generated 9 December 2026
+  - Subject: Calm daylight baby nursery room styled with natural beech cot bed, knitted organic cotton blanket, and warm linen curtains
+  - Usage: Nursery furniture, car seat fitting & curated brands section plate
+  - Limits: Indicative nursery room styling visualisation; disclosed in visible `<figcaption>` and `ConceptLayout` bannerNote.
+
+### SMM Chartered Accountants (Saintfield)
+- `public/media/concepts/smm-saintfield/smm-practice-study.jpg`
+  - Mode: AI-generated editorial visualisation; built-in `image-generator`; generated 9 December 2026
+  - Subject: Restrained dark-panelled modern partner advisory office in a historic County Down market town with walnut conference table, brass desk lamp, and linen ledgers
+  - Usage: Hero on `/concepts/smm-saintfield/` & `/for/smm-saintfield-s9a1/`
+  - Limits: Indicative Saintfield accountancy practice visualisation; disclosed in visible caption and `ConceptLayout` bannerNote.
+- `public/media/concepts/smm-saintfield/smm-county-down-farm.jpg`
+  - Mode: AI-generated editorial visualisation; built-in `image-generator`; generated 9 December 2026
+  - Subject: Atmospheric golden-hour view across rolling County Down drumlin farmland, dry-stone field walls, and traditional farmstead near Saintfield
+  - Usage: Agricultural & family business advisory section plate
+  - Limits: Indicative County Down agricultural landscape visualisation; disclosed in visible `<figcaption>` and `ConceptLayout` bannerNote.
+
+### Bessbrook Veterinary Clinic (Bessbrook)
+- `public/media/concepts/bessbrook-vet-clinic/bessbrook-vet-hero.jpg`
+  - Mode: AI-generated editorial visualisation; built-in `image-generator`; generated 9 December 2026
+  - Subject: Calm sunlit independent small-animal veterinary consultation room with warm timber joinery, clean stainless examination table, and soft sage-tinted walls
+  - Usage: Hero on `/concepts/bessbrook-vet-clinic/` & `/for/bessbrook-vet-b9v4/`
+  - Limits: Indicative Bessbrook veterinary clinic visualisation; disclosed in visible caption and `ConceptLayout` bannerNote.
+- `public/media/concepts/bessbrook-vet-clinic/bessbrook-vet-diagnostics.jpg`
+  - Mode: AI-generated editorial visualisation; built-in `image-generator`; generated 9 December 2026
+  - Subject: Bright modern veterinary diagnostic imaging and orthopaedic preparation suite with clean clinical cabinetry and precision surgical lighting
+  - Usage: Specialist orthopaedic surgery & diagnostic imaging section plate
+  - Limits: Indicative veterinary diagnostic suite visualisation; disclosed in visible `<figcaption>` and `ConceptLayout` bannerNote.
+
+### Ardglass Marina (Ardglass)
+- `public/media/concepts/ardglass-marina/ardglass-marina-harbour.jpg`
+  - Mode: AI-generated editorial visualisation; built-in `image-generator`; generated 9 December 2026
+  - Subject: Atmospheric twilight coastal view of a sheltered County Down deep-water yacht marina with floating pontoons, moored cruising yachts, stone breakwater, and white harbour lighthouse beam
+  - Usage: Hero on `/concepts/ardglass-marina/` & `/for/ardglass-marina-a9m2/`
+  - Limits: Indicative Ardglass harbour and pontoon marina visualisation; disclosed in visible caption and `ConceptLayout` bannerNote.
+- `public/media/concepts/ardglass-marina/ardglass-motorhome-quay.jpg`
+  - Mode: AI-generated editorial visualisation; built-in `image-generator`; generated 9 December 2026
+  - Subject: Crisp coastal morning view of a landscaped harbourside motorhome touring park with timber picnic tables, stone wall, and Irish Sea horizon beyond the marina masts
+  - Usage: Harbourside motorhome park & shore facilities section plate
+  - Limits: Indicative Ardglass harbourside motorhome park visualisation; disclosed in visible `<figcaption>` and `ConceptLayout` bannerNote.

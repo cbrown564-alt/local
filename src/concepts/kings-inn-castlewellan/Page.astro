@@ -1,0 +1,455 @@
+---
+import ConceptLayout from "../_shell/ConceptLayout.astro";
+import LocalAreaMap from "../_shell/LocalAreaMap.astro";
+import SpecimenSheet from "../_shell/SpecimenSheet.astro";
+import {
+  diningSpaces,
+  directPromises,
+  kingsInnContact,
+  mourneDistances,
+  roomTypes,
+  stayDiningGroups,
+} from "./content";
+import "./styles.css";
+---
+
+<ConceptLayout
+  title="King's Inn Hotel: Rooms, Fi Fi's Restaurant & Lounge Bar, Castlewellan"
+  slug="kings-inn-castlewellan"
+  bodyClass="concept-page concept-kingsinn"
+  businessName="King's Inn Hotel"
+  town="Castlewellan"
+  bannerNote="The Lower Square exterior and dining hearth plates are indicative visualisations. Room and dining enquiries prepare an email for kingsinn@me.com."
+>
+  <header class="ki-header" data-ki-header>
+    <div class="ki-header-inner">
+      <a class="ki-brand" href="#top">King's Inn Hotel</a>
+
+      <nav class="ki-nav" aria-label="Primary">
+        <a href="#stay">Rooms</a>
+        <a href="#dining">Fi Fi's &amp; bar</a>
+        <a href="#enquire">Enquire</a>
+        <a href="#location">Castlewellan</a>
+      </nav>
+
+      <div class="ki-header-actions">
+        <a class="ki-header-tel" href={kingsInnContact.phoneHref}>{kingsInnContact.phone}</a>
+        <a class="ki-header-cta" href="#enquire">Book direct</a>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="ki-hero" aria-labelledby="ki-hero-title">
+      <div class="ki-sentinel" aria-hidden="true" data-ki-sentinel></div>
+
+      <div class="ki-hero-media">
+        <picture>
+          <source
+            srcset="/media/concepts/kings-inn-castlewellan/kings-inn-exterior-640.webp 640w, /media/concepts/kings-inn-castlewellan/kings-inn-exterior-1265.webp 1265w"
+            sizes="100vw"
+            type="image/webp"
+          />
+          <img
+            src="/media/concepts/kings-inn-castlewellan/kings-inn-exterior.jpg"
+            alt="Traditional coaching inn exterior glowing warmly at dusk on Lower Square in Castlewellan"
+            width="1376"
+            height="768"
+            loading="eager"
+          />
+        </picture>
+        <div class="ki-hero-scrim" aria-hidden="true"></div>
+      </div>
+
+      <div class="ki-wrap ki-hero-stage">
+        <div class="ki-hero-copy">
+          <h1 id="ki-hero-title">Four generations of Castlewellan hospitality.</h1>
+          <p class="ki-hero-lead">
+            Eight en-suite bedrooms, Fi Fi's Restaurant and fireside drinks on Lower Square, right
+            beside Castlewellan Forest Park.
+          </p>
+          <a class="ki-btn-brass" href="#enquire">Enquire about a stay</a>
+        </div>
+
+        <div class="ki-hero-foot">
+          <p class="ki-hero-caption">
+            Indicative Castlewellan Lower Square coaching inn visualisation.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <section class="ki-section ki-stay" id="stay" aria-labelledby="ki-stay-title">
+      <div class="ki-wrap ki-stay-grid">
+        <div class="ki-stay-intro">
+          <h2 id="ki-stay-title">Over 70 years in the King family.</h2>
+          <p class="ki-body-dark">
+            Now in our fourth generation of family ownership on Lower Square, King's Inn Hotel
+            welcomes guests the old fashioned way. Every overnight stay includes direct-booking
+            reassurance and immediate access to Castlewellan Forest Park.
+          </p>
+
+          <dl class="ki-promises">
+            {directPromises.map((item) => (
+              <div>
+                <dt>{item.title}</dt>
+                <dd>{item.note}</dd>
+              </div>
+            ))}
+          </dl>
+
+          <div class="ki-sheet-wrap">
+            <SpecimenSheet
+              id="ki-stay-guide"
+              triggerLabel="Open stay & dining guide"
+              kicker="28 Lower Square, Castlewellan"
+              title="Stay & Dining Guide"
+              subtitle="Eight en-suite bedrooms, Fi Fi's Restaurant, Lounge Bar and Mourne drive times."
+              groups={stayDiningGroups}
+              ctaLabel="Prepare room or table enquiry"
+              ctaHref="#enquire"
+              secondaryLabel={`Call ${kingsInnContact.phone}`}
+              secondaryHref={kingsInnContact.phoneHref}
+              buttonClass="ki-sheet-trigger"
+            />
+          </div>
+        </div>
+
+        <div class="ki-rooms-panel" data-ki-rooms>
+          <div class="ki-room-tabs" role="tablist" aria-label="Bedroom types">
+            {roomTypes.map((room, idx) => (
+              <button
+                type="button"
+                role="tab"
+                id={`ki-tab-${room.id}`}
+                aria-selected={idx === 0 ? "true" : "false"}
+                aria-controls={`ki-panel-${room.id}`}
+                class:list={["ki-room-tab", idx === 0 && "is-active"]}
+                data-ki-tab={room.id}
+              >
+                {room.label}
+              </button>
+            ))}
+          </div>
+
+          <div class="ki-room-stage">
+            {roomTypes.map((room, idx) => (
+              <div
+                role="tabpanel"
+                id={`ki-panel-${room.id}`}
+                aria-labelledby={`ki-tab-${room.id}`}
+                class="ki-room-pane"
+                hidden={idx !== 0}
+                data-ki-panel={room.id}
+              >
+                <h3>{room.label}</h3>
+                <p class="ki-room-summary">{room.summary}</p>
+                <p class="ki-body-dark">{room.detail}</p>
+                <ul class="ki-room-inclusions">
+                  {room.inclusions.map((inc) => (
+                    <li>{inc}</li>
+                  ))}
+                </ul>
+                <button
+                  type="button"
+                  class="ki-room-link"
+                  data-ki-select-room={room.label}
+                >
+                  Enquire about a {room.label}
+                </button>
+              </div>
+            ))}
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="ki-section ki-dining" id="dining" aria-labelledby="ki-dining-title">
+      <div class="ki-wrap ki-dining-grid">
+        <figure class="ki-plate">
+          <picture>
+            <source
+              srcset="/media/concepts/kings-inn-castlewellan/kings-inn-dining-640.webp 640w, /media/concepts/kings-inn-castlewellan/kings-inn-dining-1265.webp 1265w"
+              sizes="(max-width: 960px) 100vw, 46vw"
+              type="image/webp"
+            />
+            <img
+              src="/media/concepts/kings-inn-castlewellan/kings-inn-dining.jpg"
+              alt="Warm candlelit coaching-inn restaurant and hearth lounge table setting in Castlewellan"
+              width="1376"
+              height="768"
+              loading="lazy"
+            />
+          </picture>
+          <figcaption>Indicative Fi Fi's Restaurant and hearth lounge visualisation.</figcaption>
+        </figure>
+
+        <div class="ki-dining-copy">
+          <h2 id="ki-dining-title">Fi Fi's Restaurant, Lounge Bar and The Back Door.</h2>
+          <p class="ki-body-light">
+            Whether sitting down for intimate à la carte dining and Sunday lunch in Fi Fi's
+            Restaurant or dropping in for daily bar specials, call {kingsInnContact.phone} or email{" "}
+            {kingsInnContact.email} for current serving times and table availability.
+          </p>
+
+          <dl class="ki-dark-ledger">
+            {diningSpaces.map((space) => (
+              <div>
+                <dt>{space.name}</dt>
+                <dd>{space.detail}</dd>
+              </div>
+            ))}
+          </dl>
+        </div>
+      </div>
+    </section>
+
+    <section class="ki-section ki-enquire" id="enquire" aria-labelledby="ki-enquire-title">
+      <div class="ki-wrap ki-enquire-grid">
+        <div class="ki-enquire-info">
+          <h2 id="ki-enquire-title">Book rooms, dining or private functions directly.</h2>
+          <p class="ki-body-light">
+            Send your preferred dates and party size to prepare a direct email for{" "}
+            {kingsInnContact.email}, or telephone reception on {kingsInnContact.phone} for current
+            rates, kitchen hours and room availability.
+          </p>
+
+          <dl class="ki-contact-ledger">
+            <div>
+              <dt>Telephone</dt>
+              <dd><a href={kingsInnContact.phoneHref}>{kingsInnContact.phone}</a></dd>
+            </div>
+            <div>
+              <dt>Email</dt>
+              <dd><a href={`mailto:${kingsInnContact.email}`}>{kingsInnContact.email}</a></dd>
+            </div>
+            <div>
+              <dt>Address</dt>
+              <dd>{kingsInnContact.address}</dd>
+            </div>
+            {mourneDistances.map((item) => (
+              <div>
+                <dt>{item.place}</dt>
+                <dd>{item.time}</dd>
+              </div>
+            ))}
+          </dl>
+        </div>
+
+        <form class="ki-form" data-ki-form novalidate>
+          <div class="ki-form-row">
+            <label class="ki-field">
+              <span>Your name</span>
+              <input
+                type="text"
+                name="name"
+                required
+                autocomplete="name"
+                placeholder="Your full name"
+              />
+            </label>
+            <label class="ki-field">
+              <span>Telephone</span>
+              <input
+                type="tel"
+                name="phone"
+                required
+                autocomplete="tel"
+                placeholder="028 or 07..."
+              />
+            </label>
+          </div>
+
+          <div class="ki-form-row">
+            <label class="ki-field">
+              <span>Enquiry type</span>
+              <select name="topic" data-ki-topic>
+                <option value="Double Room">Double Room</option>
+                <option value="Twin Room">Twin Room</option>
+                <option value="Suite Room">Suite Room</option>
+                <option value="Family Room">Family Room</option>
+                <option value="Fi Fi's Restaurant table">Fi Fi's Restaurant table</option>
+                <option value="Private function">Private function</option>
+              </select>
+            </label>
+            <label class="ki-field">
+              <span>Preferred date</span>
+              <input type="date" name="date" />
+            </label>
+          </div>
+
+          <div class="ki-form-row">
+            <label class="ki-field">
+              <span>Guests</span>
+              <input type="number" name="guests" min="1" max="80" value="2" />
+            </label>
+            <label class="ki-field">
+              <span>Nights or dining notes</span>
+              <input
+                type="text"
+                name="notes"
+                placeholder="Number of nights, Sunday lunch or dietary notes"
+              />
+            </label>
+          </div>
+
+          <div class="ki-form-foot">
+            <button type="submit" class="ki-btn-brass">Prepare direct enquiry</button>
+            <p class="ki-form-status" role="status" aria-live="polite" data-ki-status></p>
+          </div>
+        </form>
+      </div>
+    </section>
+
+    <section class="ki-section ki-map-band" id="location" aria-label="King's Inn Hotel Castlewellan map">
+      <div class="ki-wrap">
+        <LocalAreaMap
+          id="ki-map"
+          kicker=""
+          businessName="King's Inn Hotel"
+          address="28 Lower Square, Castlewellan, BT31 9DW"
+          lat={54.256625}
+          lon={-5.944451}
+          tone="dark"
+          spanKm={18}
+          mapHref={kingsInnContact.mapsHref}
+          markers={[
+            {
+              name: "Castlewellan Forest Park",
+              lat: 54.2588,
+              lon: -5.9555,
+              note: "Beside the hotel",
+              side: "l",
+            },
+            {
+              name: "Peace Maze & Lake",
+              lat: 54.2612,
+              lon: -5.9635,
+              note: "Forest Park grounds",
+              side: "t",
+            },
+            {
+              name: "Newcastle & Slieve Donard",
+              lat: 54.212,
+              lon: -5.889,
+              note: "5 mins by car",
+              side: "b",
+            },
+            {
+              name: "Dundrum Bay",
+              lat: 54.256,
+              lon: -5.844,
+              note: "Coastal road east",
+              side: "r",
+            },
+          ]}
+        />
+      </div>
+    </section>
+  </main>
+
+  <footer class="ki-footer">
+    <div class="ki-wrap ki-footer-inner">
+      <div>
+        <strong class="ki-footer-brand">King's Inn Hotel</strong>
+        <p class="ki-footer-addr">{kingsInnContact.address}</p>
+      </div>
+      <div class="ki-footer-links">
+        <a href={kingsInnContact.phoneHref}>{kingsInnContact.phone}</a>
+        <a href={`mailto:${kingsInnContact.email}`}>{kingsInnContact.email}</a>
+        <a href={kingsInnContact.mapsHref} target="_blank" rel="noopener noreferrer">Directions</a>
+        <a href="#top">Back to top</a>
+      </div>
+    </div>
+  </footer>
+
+  <script is:inline>
+    (() => {
+      const header = document.querySelector("[data-ki-header]");
+      const sentinel = document.querySelector("[data-ki-sentinel]");
+      if (header && sentinel && "IntersectionObserver" in window) {
+        const io = new IntersectionObserver(
+          (entries) => {
+            const entry = entries[0];
+            if (!entry) return;
+            header.classList.toggle(
+              "is-scrolled",
+              !entry.isIntersecting && entry.boundingClientRect.top < 0,
+            );
+          },
+          { threshold: 0 },
+        );
+        io.observe(sentinel);
+      }
+
+      const tabs = [...document.querySelectorAll("[data-ki-tab]")];
+      const panels = [...document.querySelectorAll("[data-ki-panel]")];
+      const activateRoom = (id) => {
+        tabs.forEach((t) => {
+          const active = t.getAttribute("data-ki-tab") === id;
+          t.classList.toggle("is-active", active);
+          t.setAttribute("aria-selected", String(active));
+        });
+        panels.forEach((p) => {
+          p.hidden = p.getAttribute("data-ki-panel") !== id;
+        });
+      };
+
+      tabs.forEach((tab) => {
+        tab.addEventListener("click", () => {
+          const id = tab.getAttribute("data-ki-tab");
+          if (id) activateRoom(id);
+        });
+      });
+
+      const topicSelect = document.querySelector("[data-ki-topic]");
+      document.querySelectorAll("[data-ki-select-room]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const roomName = btn.getAttribute("data-ki-select-room");
+          if (topicSelect && roomName) {
+            topicSelect.value = roomName;
+            topicSelect.dispatchEvent(new Event("change", { bubbles: true }));
+          }
+          document.getElementById("enquire")?.scrollIntoView({ behavior: "smooth" });
+        });
+      });
+
+      const form = document.querySelector("[data-ki-form]");
+      const statusEl = document.querySelector("[data-ki-status]");
+      if (form) {
+        form.addEventListener("submit", (e) => {
+          e.preventDefault();
+          if (!form.reportValidity()) return;
+          const fd = new FormData(form);
+          const name = String(fd.get("name") || "").trim();
+          const topic = String(fd.get("topic") || "Stay enquiry");
+          const subject = `King's Inn Hotel enquiry: ${topic} (${name})`;
+          const body = [
+            `Name: ${name}`,
+            `Telephone: ${fd.get("phone") || ""}`,
+            `Enquiry type: ${topic}`,
+            `Preferred date: ${fd.get("date") || "Flexible"}`,
+            `Guests: ${fd.get("guests") || "2"}`,
+            `Notes: ${fd.get("notes") || "None"}`,
+          ].join("\n");
+          const url = `mailto:kingsinn@me.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+
+          const ev = new CustomEvent("mm:enquiry", {
+            cancelable: true,
+            detail: {
+              to: "kingsinn@me.com",
+              subject,
+              body,
+              url,
+            },
+          });
+          const notHandled = window.dispatchEvent(ev);
+          if (notHandled && statusEl) {
+            statusEl.textContent =
+              "Enquiry ready. Email kingsinn@me.com or telephone 028 4377 8247.";
+          }
+        });
+      }
+    })();
+  </script>
+</ConceptLayout>

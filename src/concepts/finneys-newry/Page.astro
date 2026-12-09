@@ -1,0 +1,401 @@
+---
+import ConceptLayout from "../_shell/ConceptLayout.astro";
+import LocalAreaMap from "../_shell/LocalAreaMap.astro";
+import SpecimenSheet from "../_shell/SpecimenSheet.astro";
+import {
+  brandDirectoryGroups,
+  brandStages,
+  finneysDetails,
+  finneysMapMarkers,
+  showroomDepartments,
+} from "./content";
+import "./styles.css";
+---
+
+<ConceptLayout
+  title="Finney's Pram & Nursery Specialist: Prams, Car Seats and Nursery Care in Newry"
+  slug="finneys-newry"
+  bodyClass="concept-page concept-finneys"
+  businessName="Finney's Pram & Nursery"
+  town="Newry"
+  bannerNote="The Newry showroom and nursery room plates are indicative retail visualisations. Showroom enquiries prepare an email for info@finneysnewry.com."
+>
+  <header class="fn-header">
+    <div class="fn-header-inner">
+      <a class="fn-brand" href="#top">Finney's Pram &amp; Nursery</a>
+
+      <nav class="fn-nav" aria-label="Primary">
+        <a href="#brands">Brands</a>
+        <a href="#departments">Departments</a>
+        <a href="#enquire">Showroom</a>
+        <a href="#location">Find us</a>
+      </nav>
+
+      <div class="fn-header-actions">
+        <a class="fn-header-tel" href={finneysDetails.phoneNiHref}>{finneysDetails.phoneNi}</a>
+        <a class="fn-header-cta" href="#enquire">Showroom enquiry</a>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="fn-hero" aria-labelledby="fn-hero-title">
+      <div class="fn-wrap">
+        <div class="fn-hero-top">
+          <h1 id="fn-hero-title">
+            Prams, car seats &amp;
+            <br /><mark>nursery care.</mark>
+          </h1>
+
+          <div class="fn-hero-aside">
+            <p class="fn-hero-lead">
+              Independent family-owned nursery store in Newry town centre stocking Cybex, iCandy,
+              Silver Cross, Egg, Shnuggle and Snuz.
+            </p>
+            <a class="fn-btn" href="#brands">Explore stocked brands</a>
+          </div>
+        </div>
+
+        <div class="fn-hero-frame">
+          <picture>
+            <source
+              srcset="/media/concepts/finneys-newry/finneys-showroom-hero-640.webp 640w, /media/concepts/finneys-newry/finneys-showroom-hero-1265.webp 1265w"
+              sizes="(max-width: 960px) 100vw, 1240px"
+              type="image/webp"
+            />
+            <img
+              src="/media/concepts/finneys-newry/finneys-showroom-hero.jpg"
+              alt="Bright independent pram and nursery showroom displaying travel systems, car seats and wooden nursery furniture"
+              width="1376"
+              height="768"
+              loading="eager"
+            />
+          </picture>
+        </div>
+
+        <div class="fn-hero-foot">
+          <p class="fn-hero-caption">Indicative Newry pram and nursery showroom visualisation.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="fn-section fn-brands" id="brands" aria-labelledby="fn-brands-title">
+      <div class="fn-wrap">
+        <div class="fn-brands-head">
+          <h2 id="fn-brands-title">Compare trusted nursery brands by family stage.</h2>
+          <p class="fn-body-light">
+            Filter our eleven showroom brands by travel systems, car seats, nursery sleep or bath
+            and feeding, then open the full directory for every range.
+          </p>
+
+          <div class="fn-tabs" role="tablist" aria-label="Filter brands by family stage">
+            {brandStages.map((stage, idx) => (
+              <button
+                type="button"
+                role="tab"
+                class={`fn-tab ${idx === 0 ? "is-active" : ""}`}
+                id={`fn-tab-${stage.id}`}
+                aria-selected={idx === 0 ? "true" : "false"}
+                aria-controls={`fn-panel-${stage.id}`}
+                data-fn-tab={stage.id}
+              >
+                {stage.label}
+              </button>
+            ))}
+          </div>
+        </div>
+
+        {brandStages.map((stage, idx) => (
+          <div
+            class="fn-stage-panel"
+            id={`fn-panel-${stage.id}`}
+            role="tabpanel"
+            aria-labelledby={`fn-tab-${stage.id}`}
+            data-fn-panel={stage.id}
+            hidden={idx !== 0}
+          >
+            <div class="fn-stage-meta">
+              <p class="fn-stage-summary">{stage.summary}</p>
+              <p class="fn-stage-count">
+                {stage.brands.length} {stage.brands.length === 1 ? "brand" : "brands"} shown
+              </p>
+            </div>
+
+            <dl class="fn-brand-ledger">
+              {stage.brands.map((brand) => (
+                <div class="fn-brand-row">
+                  <dt>{brand.name}</dt>
+                  <dd class="fn-brand-focus">{brand.focus}</dd>
+                  <dd class="fn-brand-detail">{brand.detail}</dd>
+                </div>
+              ))}
+            </dl>
+          </div>
+        ))}
+
+        <div class="fn-sheet-row">
+          <SpecimenSheet
+            id="fn-brand-directory"
+            triggerLabel="Open Travel System & Brand Directory"
+            kicker="10A John Mitchel Place, Newry"
+            title="Travel System & Brand Directory"
+            subtitle="All eleven stocked nursery brands grouped across travel systems, car seats, nursery sleep and bath essentials."
+            groups={brandDirectoryGroups}
+            ctaLabel="Shop online at finneysnewry.com"
+            ctaHref={finneysDetails.shopHref}
+            ctaExternal={true}
+            secondaryLabel="Ask about a showroom visit"
+            secondaryHref="#enquire"
+            buttonClass="fn-sheet-trigger"
+          />
+        </div>
+      </div>
+    </section>
+
+    <section class="fn-section fn-departments" id="departments" aria-labelledby="fn-dept-title">
+      <div class="fn-wrap fn-dept-grid">
+        <div class="fn-dept-copy">
+          <h2 id="fn-dept-title">Every department under one Newry roof.</h2>
+          <p class="fn-body-dark">
+            From your first pram test-push to nursery room furniture, car seat guidance and newborn
+            gifts, Finney's Pram and Nursery Specialist supports families across Northern Ireland
+            and the Republic of Ireland.
+          </p>
+
+          <dl class="fn-dept-ledger">
+            {showroomDepartments.map((dept) => (
+              <div class="fn-dept-row">
+                <dt>{dept.name}</dt>
+                <dd>{dept.detail}</dd>
+              </div>
+            ))}
+          </dl>
+        </div>
+
+        <div class="fn-dept-media">
+          <figure class="fn-plate">
+            <picture>
+              <source
+                srcset="/media/concepts/finneys-newry/finneys-nursery-room-640.webp 640w, /media/concepts/finneys-newry/finneys-nursery-room-1265.webp 1265w"
+                sizes="(max-width: 960px) 100vw, 45vw"
+                type="image/webp"
+              />
+              <img
+                src="/media/concepts/finneys-newry/finneys-nursery-room.jpg"
+                alt="Calm sunlit nursery interior featuring timber cot bed, soft organic bedding and storage dresser"
+                width="1376"
+                height="768"
+                loading="lazy"
+              />
+            </picture>
+            <figcaption>Indicative nursery furniture and bedding visualisation.</figcaption>
+          </figure>
+
+          <p class="fn-shop-note">
+            Browse stocked travel systems, Shnuggle bath essentials, Little Love Hooded Blankets,
+            bundles and ex-display pieces directly in our online shop.
+          </p>
+          <a
+            class="fn-btn fn-btn--clay"
+            href={finneysDetails.shopHref}
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            Visit finneysnewry.com ↗
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <section class="fn-section fn-enquire" id="enquire" aria-labelledby="fn-enquire-title">
+      <div class="fn-wrap fn-enquire-grid">
+        <div class="fn-enquire-copy">
+          <h2 id="fn-enquire-title">Plan your Newry showroom visit or stock check.</h2>
+          <p class="fn-body-light">
+            Families travelling from across Northern Ireland and the Republic of Ireland are
+            welcome to telephone or email ahead before visiting John Mitchel Place to check
+            showroom availability or specific models.
+          </p>
+
+          <dl class="fn-contact-ledger">
+            <div>
+              <dt>Showroom address</dt>
+              <dd>{finneysDetails.address}</dd>
+            </div>
+            <div>
+              <dt>Telephone (NI / UK)</dt>
+              <dd><a href={finneysDetails.phoneNiHref}>{finneysDetails.phoneNi}</a></dd>
+            </div>
+            <div>
+              <dt>Telephone (ROI)</dt>
+              <dd><a href={finneysDetails.phoneRoiHref}>{finneysDetails.phoneRoi}</a></dd>
+            </div>
+            <div>
+              <dt>Email</dt>
+              <dd><a href={`mailto:${finneysDetails.email}`}>{finneysDetails.email}</a></dd>
+            </div>
+            <div>
+              <dt>Online shop</dt>
+              <dd>
+                <a href={finneysDetails.shopHref} target="_blank" rel="noopener noreferrer">
+                  finneysnewry.com ↗
+                </a>
+              </dd>
+            </div>
+          </dl>
+        </div>
+
+        <form class="fn-form" data-fn-form novalidate>
+          <div class="fn-form-row">
+            <label class="fn-field">
+              <span>Your name</span>
+              <input type="text" name="name" required autocomplete="name" placeholder="Full name" />
+            </label>
+            <label class="fn-field">
+              <span>Telephone or email</span>
+              <input type="text" name="contact" required placeholder="Best number or email" />
+            </label>
+          </div>
+
+          <div class="fn-form-row">
+            <label class="fn-field">
+              <span>Department</span>
+              <select name="department">
+                <option value="Prams, Strollers & Carriers">Prams, Strollers &amp; Carriers</option>
+                <option value="Car Seats (incl. Cybex Anoris T2)">Car Seats (incl. Cybex Anoris T2)</option>
+                <option value="Nursery Furniture">Nursery Furniture</option>
+                <option value="Bath & Bedtime">Bath &amp; Bedtime</option>
+                <option value="Feeding & Safety">Feeding &amp; Safety</option>
+                <option value="Baby Gifts, Bundles & Ex-Display">Baby Gifts, Bundles &amp; Ex-Display</option>
+              </select>
+            </label>
+            <label class="fn-field">
+              <span>Brand of interest</span>
+              <select name="brand">
+                <option value="Not sure yet">Not sure yet</option>
+                <option value="Cybex">Cybex</option>
+                <option value="iCandy">iCandy</option>
+                <option value="Egg">Egg</option>
+                <option value="Silver Cross">Silver Cross</option>
+                <option value="Oyster">Oyster</option>
+                <option value="Venicci">Venicci</option>
+                <option value="Snuz">Snuz</option>
+                <option value="Little Green Sheep">Little Green Sheep</option>
+                <option value="Stokke">Stokke</option>
+                <option value="Shnuggle">Shnuggle</option>
+                <option value="BabyBjörn">BabyBjörn</option>
+              </select>
+            </label>
+          </div>
+
+          <label class="fn-field">
+            <span>Models, car fit or visit notes</span>
+            <textarea
+              name="notes"
+              rows="3"
+              placeholder="Tell us what you would like to compare in store, due date or any questions on stock."
+            ></textarea>
+          </label>
+
+          <div class="fn-form-foot">
+            <button type="submit" class="fn-btn">Prepare showroom enquiry</button>
+            <p class="fn-form-status" role="status" aria-live="polite" data-fn-status></p>
+          </div>
+        </form>
+      </div>
+    </section>
+
+    <section class="fn-section fn-map-band" id="location" aria-label="Finney's Newry location map">
+      <div class="fn-wrap">
+        <LocalAreaMap
+          id="fn-map"
+          kicker=""
+          businessName={finneysDetails.shortName}
+          address="10A John Mitchel Place, Newry, BT34 2BP"
+          lat={finneysDetails.coords.lat}
+          lon={finneysDetails.coords.lon}
+          tone="light"
+          spanKm={2.5}
+          mapHref={finneysDetails.mapsHref}
+          markers={finneysMapMarkers}
+        />
+      </div>
+    </section>
+  </main>
+
+  <footer class="fn-footer">
+    <div class="fn-wrap fn-footer-inner">
+      <div>
+        <strong class="fn-footer-brand">{finneysDetails.tradingName}</strong>
+        <p class="fn-footer-addr">{finneysDetails.legalName} · {finneysDetails.address}</p>
+      </div>
+      <div class="fn-footer-links">
+        <a href={finneysDetails.phoneNiHref}>NI/UK {finneysDetails.phoneNi}</a>
+        <a href={finneysDetails.phoneRoiHref}>ROI {finneysDetails.phoneRoi}</a>
+        <a href={`mailto:${finneysDetails.email}`}>{finneysDetails.email}</a>
+        <a href={finneysDetails.shopHref} target="_blank" rel="noopener noreferrer">Online shop ↗</a>
+      </div>
+    </div>
+  </footer>
+
+  <script is:inline>
+    (() => {
+      const tabs = Array.from(document.querySelectorAll("[data-fn-tab]"));
+      const panels = Array.from(document.querySelectorAll("[data-fn-panel]"));
+
+      const activateStage = (id) => {
+        tabs.forEach((tab) => {
+          const active = tab.getAttribute("data-fn-tab") === id;
+          tab.classList.toggle("is-active", active);
+          tab.setAttribute("aria-selected", active ? "true" : "false");
+        });
+        panels.forEach((panel) => {
+          panel.hidden = panel.getAttribute("data-fn-panel") !== id;
+        });
+      };
+
+      tabs.forEach((tab) => {
+        tab.addEventListener("click", () => {
+          const id = tab.getAttribute("data-fn-tab");
+          if (id) activateStage(id);
+        });
+      });
+
+      const form = document.querySelector("[data-fn-form]");
+      const statusEl = document.querySelector("[data-fn-status]");
+      if (form) {
+        form.addEventListener("submit", (e) => {
+          e.preventDefault();
+          if (!form.reportValidity()) return;
+          const fd = new FormData(form);
+          const name = String(fd.get("name") || "").trim();
+          const department = String(fd.get("department") || "Showroom enquiry");
+          const brand = String(fd.get("brand") || "Not sure yet");
+          const subject = `Showroom Enquiry (${department}): ${name}`;
+          const body = [
+            `Name: ${name}`,
+            `Contact: ${fd.get("contact") || ""}`,
+            `Department: ${department}`,
+            `Brand of interest: ${brand}`,
+            `Notes: ${fd.get("notes") || "None"}`,
+          ].join("\n");
+          const url = `mailto:info@finneysnewry.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+
+          const ev = new CustomEvent("mm:enquiry", {
+            cancelable: true,
+            detail: {
+              to: "info@finneysnewry.com",
+              subject,
+              body,
+              url,
+            },
+          });
+          if (window.dispatchEvent(ev) && statusEl) {
+            statusEl.textContent =
+              "Enquiry prepared for info@finneysnewry.com. You can also call 028 3027 7172 (NI/UK) or 048 3027 7172 (ROI).";
+          }
+        });
+      }
+    })();
+  </script>
+</ConceptLayout>

@@ -1,0 +1,423 @@
+---
+import ConceptLayout from "../_shell/ConceptLayout.astro";
+import LocalAreaMap from "../_shell/LocalAreaMap.astro";
+import {
+  bessbrookDetails,
+  bessbrookMapMarkers,
+  clinicalServices,
+  diagnosticCapabilities,
+  visitPlannerTracks,
+} from "./content";
+import "./styles.css";
+---
+
+<ConceptLayout
+  title="Bessbrook Veterinary Clinic: Companion Care and Specialist Orthopaedic Surgery"
+  slug="bessbrook-vet-clinic"
+  bodyClass="concept-page concept-bessbrookvet"
+  businessName="Bessbrook Veterinary Clinic"
+  town="Bessbrook"
+  bannerNote="The Bessbrook consultation and diagnostic imaging plates are indicative clinical visualisations. Appointment requests prepare an email for info@bessbrookvet.co.uk."
+>
+  <header class="bv-header">
+    <div class="bv-header-inner">
+      <a class="bv-brand" href="#top">Bessbrook Veterinary Clinic</a>
+
+      <nav class="bv-nav" aria-label="Primary">
+        <a href="#planner">Visit planner</a>
+        <a href="#specialist">Specialist care</a>
+        <a href="#enquire">Hours &amp; fees</a>
+        <a href="#location">Bessbrook</a>
+      </nav>
+
+      <div class="bv-header-actions">
+        <a class="bv-header-tel" href={bessbrookDetails.phoneHref}>{bessbrookDetails.phone}</a>
+        <a class="bv-header-cta" href="#enquire">Request appointment</a>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="bv-hero" aria-labelledby="bv-hero-title">
+      <div class="bv-wrap">
+        <div class="bv-hero-center">
+          <h1 id="bv-hero-title">
+            Compassionate care,
+            <br /><mark>specialist surgery.</mark>
+          </h1>
+          <p class="bv-hero-lead">
+            Routine consultations, vaccinations, advanced diagnostic imaging and specialist
+            orthopaedic referrals with Dr Billy McCartney in Bessbrook.
+          </p>
+          <a class="bv-btn" href="#planner">Plan your clinic visit</a>
+        </div>
+
+        <div class="bv-hero-frame">
+          <picture>
+            <source
+              srcset="/media/concepts/bessbrook-vet-clinic/bessbrook-vet-hero-640.webp 640w, /media/concepts/bessbrook-vet-clinic/bessbrook-vet-hero-1265.webp 1265w"
+              sizes="(max-width: 960px) 100vw, 1240px"
+              type="image/webp"
+            />
+            <img
+              src="/media/concepts/bessbrook-vet-clinic/bessbrook-vet-hero.jpg"
+              alt="Calm daylight veterinary consultation room with clean clinical bench, warm timber accents and welcoming seating"
+              width="1376"
+              height="768"
+              loading="eager"
+            />
+          </picture>
+        </div>
+
+        <div class="bv-hero-foot">
+          <p class="bv-hero-caption">Indicative Bessbrook veterinary consultation room visualisation.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="bv-section bv-planner" id="planner" aria-labelledby="bv-planner-title">
+      <div class="bv-wrap">
+        <div class="bv-planner-head">
+          <h2 id="bv-planner-title">Clinic visit and referral planner.</h2>
+          <p class="bv-body-light">
+            Choose the type of visit your pet needs to review published example fees, referral
+            details or urgent out-of-hours guidance with Midnight Vet.
+          </p>
+
+          <div class="bv-tabs" role="tablist" aria-label="Choose veterinary visit type">
+            {visitPlannerTracks.map((track, idx) => (
+              <button
+                type="button"
+                role="tab"
+                class={`bv-tab ${idx === 0 ? "is-active" : ""}`}
+                id={`bv-tab-${track.id}`}
+                aria-selected={idx === 0 ? "true" : "false"}
+                aria-controls={`bv-panel-${track.id}`}
+                data-bv-tab={track.id}
+                data-bv-topic={track.formValue}
+              >
+                {track.label}
+              </button>
+            ))}
+          </div>
+        </div>
+
+        {visitPlannerTracks.map((track, idx) => (
+          <div
+            class="bv-panel"
+            id={`bv-panel-${track.id}`}
+            role="tabpanel"
+            aria-labelledby={`bv-tab-${track.id}`}
+            data-bv-panel={track.id}
+            hidden={idx !== 0}
+          >
+            <div class="bv-planner-grid">
+              <div class="bv-planner-lead">
+                <h3>{track.heading}</h3>
+                <p class="bv-body-light">{track.summary}</p>
+
+                <div class={`bv-guide-band ${track.isEmergency ? "bv-guide-band--urgent" : ""}`}>
+                  <span class="bv-guide-label">{track.guideLabel}</span>
+                  <strong class="bv-guide-value">{track.guideValue}</strong>
+                </div>
+
+                <p class="bv-booking-note">{track.bookingNote}</p>
+
+                {track.isEmergency ? (
+                  <a class="bv-btn bv-btn--marigold" href={bessbrookDetails.emergencyPhoneHref}>
+                    Call Midnight Vet: {bessbrookDetails.emergencyPhone}
+                  </a>
+                ) : (
+                  <a class="bv-btn" href="#enquire" data-bv-prefill={track.formValue}>
+                    Request this appointment
+                  </a>
+                )}
+              </div>
+
+              <div class="bv-planner-ledger-wrap">
+                <dl class="bv-ledger">
+                  {track.details.map((row) => (
+                    <div class="bv-ledger-row">
+                      <dt>{row.label}</dt>
+                      <dd>{row.value}</dd>
+                    </div>
+                  ))}
+                </dl>
+              </div>
+            </div>
+          </div>
+        ))}
+      </div>
+    </section>
+
+    <section class="bv-section bv-specialist" id="specialist" aria-labelledby="bv-spec-title">
+      <div class="bv-wrap bv-spec-grid">
+        <div class="bv-spec-copy">
+          <h2 id="bv-spec-title">General veterinary care backed by specialist surgical referral.</h2>
+          <p class="bv-body-dark">
+            Alongside everyday companion animal medicine, Bessbrook Veterinary Clinic hosts
+            specialist referral appointments with Dr Billy McCartney (MVB, Dipl ECVS, DSAS (Orth),
+            C Eng, MIMeche, FRCVS), an RCVS and ECVS Recognised Specialist.
+          </p>
+
+          <dl class="bv-dark-ledger">
+            {clinicalServices.map((item) => (
+              <div class="bv-dark-row">
+                <dt>{item.group}</dt>
+                <dd>{item.items}</dd>
+              </div>
+            ))}
+          </dl>
+        </div>
+
+        <div class="bv-spec-media">
+          <figure class="bv-plate">
+            <picture>
+              <source
+                srcset="/media/concepts/bessbrook-vet-clinic/bessbrook-vet-diagnostics-640.webp 640w, /media/concepts/bessbrook-vet-clinic/bessbrook-vet-diagnostics-1265.webp 1265w"
+                sizes="(max-width: 960px) 100vw, 45vw"
+                type="image/webp"
+              />
+              <img
+                src="/media/concepts/bessbrook-vet-clinic/bessbrook-vet-diagnostics.jpg"
+                alt="Modern veterinary surgical and diagnostic imaging room with digital radiography and clinical monitoring equipment"
+                width="1376"
+                height="768"
+                loading="lazy"
+              />
+            </picture>
+            <figcaption>Indicative veterinary surgical and diagnostic imaging suite visualisation.</figcaption>
+          </figure>
+
+          <h3 class="bv-diag-title">Diagnostic facilities available</h3>
+          <dl class="bv-dark-ledger">
+            {diagnosticCapabilities.map((cap) => (
+              <div class="bv-dark-row">
+                <dt>{cap.area}</dt>
+                <dd>{cap.detail}</dd>
+              </div>
+            ))}
+          </dl>
+        </div>
+      </div>
+    </section>
+
+    <section class="bv-section bv-enquire" id="enquire" aria-labelledby="bv-enquire-title">
+      <div class="bv-wrap bv-enquire-grid">
+        <div class="bv-enquire-info">
+          <h2 id="bv-enquire-title">Clinic hours, published fees and appointments.</h2>
+          <p class="bv-body-light">
+            We operate an appointment system: please book one slot per pet, and telephone
+            028 3083 7037 directly if your pet needs to be seen within 24 hours.
+          </p>
+
+          <dl class="bv-hours-list" aria-label="Clinic opening hours">
+            <div>
+              <dt>Monday, Tuesday, Thursday &amp; Friday</dt>
+              <dd>09:00 to 18:00</dd>
+            </div>
+            <div>
+              <dt>Wednesday</dt>
+              <dd>09:00 to 16:00</dd>
+            </div>
+            <div>
+              <dt>Saturday, Sunday &amp; Bank Holidays</dt>
+              <dd>Closed</dd>
+            </div>
+          </dl>
+
+          <dl class="bv-contact-ledger" aria-label="Clinic contact details and example fees">
+            <div>
+              <dt>Clinic address</dt>
+              <dd>{bessbrookDetails.address}</dd>
+            </div>
+            <div>
+              <dt>Appointments &amp; enquiries</dt>
+              <dd><a href={bessbrookDetails.phoneHref}>{bessbrookDetails.phone}</a></dd>
+            </div>
+            <div>
+              <dt>Email</dt>
+              <dd><a href={`mailto:${bessbrookDetails.email}`}>{bessbrookDetails.email}</a></dd>
+            </div>
+            <div>
+              <dt>Out-of-hours emergency ({bessbrookDetails.emergencyName})</dt>
+              <dd><a href={bessbrookDetails.emergencyPhoneHref}>{bessbrookDetails.emergencyPhone}</a></dd>
+            </div>
+            <div>
+              <dt>Published example fees</dt>
+              <dd>Consultation £40 · Booster £39 · Spay £169 to £275</dd>
+            </div>
+          </dl>
+        </div>
+
+        <form class="bv-form" data-bv-form novalidate>
+          <div class="bv-form-row">
+            <label class="bv-field">
+              <span>Your name</span>
+              <input type="text" name="name" required autocomplete="name" placeholder="Full name" />
+            </label>
+            <label class="bv-field">
+              <span>Telephone</span>
+              <input type="tel" name="phone" required autocomplete="tel" placeholder="028 or 07..." />
+            </label>
+          </div>
+
+          <div class="bv-form-row">
+            <label class="bv-field">
+              <span>Visit type</span>
+              <select name="visitType" data-bv-visit-select>
+                <option value="Routine Consultation">Routine consultation (£40 example fee)</option>
+                <option value="Vaccination Booster">Vaccination booster (£39 example fee)</option>
+                <option value="Specialist Orthopaedic Referral (Dr Billy McCartney)">
+                  Specialist orthopaedic referral (Dr Billy McCartney)
+                </option>
+                <option value="Diagnostic Imaging & Workup">Diagnostic imaging &amp; workup</option>
+                <option value="Dentistry, Spay or Surgery">Dentistry, spay or surgery</option>
+                <option value="Hydrotherapy or Therapeutic Grooming">
+                  Hydrotherapy or therapeutic grooming
+                </option>
+              </select>
+            </label>
+            <label class="bv-field">
+              <span>Pet name &amp; species</span>
+              <input type="text" name="pet" required placeholder="e.g. Daisy, dog (one slot per pet)" />
+            </label>
+          </div>
+
+          <label class="bv-field">
+            <span>Preferred days &amp; clinical notes</span>
+            <textarea
+              name="notes"
+              rows="3"
+              placeholder="Share preferred weekday times, vaccination due date or referral details."
+            ></textarea>
+          </label>
+
+          <p class="bv-form-reminder">
+            Need an appointment within 24 hours? Please telephone {bessbrookDetails.phone} directly.
+            For out-of-hours emergencies call {bessbrookDetails.emergencyName} on{" "}
+            {bessbrookDetails.emergencyPhone}.
+          </p>
+
+          <div class="bv-form-foot">
+            <button type="submit" class="bv-btn">Prepare appointment request</button>
+            <p class="bv-form-status" role="status" aria-live="polite" data-bv-status></p>
+          </div>
+        </form>
+      </div>
+    </section>
+
+    <section class="bv-section bv-map-band" id="location" aria-label="Bessbrook Veterinary Clinic location map">
+      <div class="bv-wrap">
+        <LocalAreaMap
+          id="bv-map"
+          kicker=""
+          businessName={bessbrookDetails.shortName}
+          address="5 Wakefield Terrace, Bessbrook, BT35 7DA"
+          lat={bessbrookDetails.coords.lat}
+          lon={bessbrookDetails.coords.lon}
+          tone="light"
+          spanKm={17}
+          mapHref={bessbrookDetails.mapsHref}
+          markers={bessbrookMapMarkers}
+        />
+      </div>
+    </section>
+  </main>
+
+  <footer class="bv-footer">
+    <div class="bv-wrap bv-footer-inner">
+      <div>
+        <strong class="bv-footer-brand">{bessbrookDetails.name}</strong>
+        <p class="bv-footer-addr">{bessbrookDetails.address}</p>
+      </div>
+      <div class="bv-footer-links">
+        <a href={bessbrookDetails.phoneHref}>Clinic {bessbrookDetails.phone}</a>
+        <a href={bessbrookDetails.emergencyPhoneHref}>
+          Out-of-hours ({bessbrookDetails.emergencyName}) {bessbrookDetails.emergencyPhone}
+        </a>
+        <a href={`mailto:${bessbrookDetails.email}`}>{bessbrookDetails.email}</a>
+      </div>
+    </div>
+  </footer>
+
+  <script is:inline>
+    (() => {
+      const tabs = Array.from(document.querySelectorAll("[data-bv-tab]"));
+      const panels = Array.from(document.querySelectorAll("[data-bv-panel]"));
+      const visitSelect = document.querySelector("[data-bv-visit-select]");
+
+      const syncSelect = (val) => {
+        if (!visitSelect || !val) return;
+        const match = Array.from(visitSelect.options).find((o) => o.value === val);
+        if (match) {
+          visitSelect.value = val;
+          visitSelect.dispatchEvent(new Event("change", { bubbles: true }));
+        }
+      };
+
+      const selectTrack = (id) => {
+        tabs.forEach((tab) => {
+          const active = tab.getAttribute("data-bv-tab") === id;
+          tab.classList.toggle("is-active", active);
+          tab.setAttribute("aria-selected", active ? "true" : "false");
+        });
+        panels.forEach((panel) => {
+          panel.hidden = panel.getAttribute("data-bv-panel") !== id;
+        });
+      };
+
+      tabs.forEach((tab) => {
+        tab.addEventListener("click", () => {
+          const id = tab.getAttribute("data-bv-tab");
+          const topic = tab.getAttribute("data-bv-topic");
+          if (id) selectTrack(id);
+          if (topic) syncSelect(topic);
+        });
+      });
+
+      document.querySelectorAll("[data-bv-prefill]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const topic = btn.getAttribute("data-bv-prefill");
+          if (topic) syncSelect(topic);
+        });
+      });
+
+      const form = document.querySelector("[data-bv-form]");
+      const statusEl = document.querySelector("[data-bv-status]");
+      if (form) {
+        form.addEventListener("submit", (e) => {
+          e.preventDefault();
+          if (!form.reportValidity()) return;
+          const fd = new FormData(form);
+          const name = String(fd.get("name") || "").trim();
+          const visitType = String(fd.get("visitType") || "Routine Consultation");
+          const pet = String(fd.get("pet") || "").trim();
+          const subject = `Appointment Request (${visitType}): ${name}`;
+          const body = [
+            `Owner name: ${name}`,
+            `Telephone: ${fd.get("phone") || ""}`,
+            `Visit type: ${visitType}`,
+            `Pet name & species: ${pet}`,
+            `Notes: ${fd.get("notes") || "None"}`,
+          ].join("\n");
+          const url = `mailto:info@bessbrookvet.co.uk?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+
+          const ev = new CustomEvent("mm:enquiry", {
+            cancelable: true,
+            detail: {
+              to: "info@bessbrookvet.co.uk",
+              subject,
+              body,
+              url,
+            },
+          });
+          if (window.dispatchEvent(ev) && statusEl) {
+            statusEl.textContent =
+              "Appointment request prepared for info@bessbrookvet.co.uk. For visits within 24 hours please call 028 3083 7037.";
+          }
+        });
+      }
+    })();
+  </script>
+</ConceptLayout>

@@ -1,0 +1,433 @@
+---
+import ConceptLayout from "../_shell/ConceptLayout.astro";
+import LocalAreaMap from "../_shell/LocalAreaMap.astro";
+import {
+  PHARMACY_SERVICES,
+  TRAVEL_VACCINES,
+  WALSHS_CONTACT,
+  WALSHS_HOURS,
+  WALSHS_MAP_MARKERS,
+} from "./content";
+import "./styles.css";
+---
+
+<ConceptLayout
+  title="Walsh's Pharmacy: Community Dispensary and Travel Clinic, Warrenpoint"
+  slug="walshs-pharmacy"
+  bodyClass="concept-page concept-walshspharmacy"
+  businessName={WALSHS_CONTACT.businessName}
+  town="Warrenpoint"
+  bannerNote="The dispensary and private consultation room plates are indicative visualisations. Service enquiries prepare a telephone summary for 028 4175 3661."
+>
+  <header class="wp-header" data-wp-header>
+    <div class="wp-header-inner">
+      <a class="wp-brand" href="#top">Walsh's Pharmacy</a>
+
+      <nav class="wp-nav" aria-label="Primary">
+        <a class="wp-nav-link" href="#planner">Service planner</a>
+        <a class="wp-nav-link" href="#travel-clinic">Travel clinic</a>
+        <a class="wp-nav-link" href="#enquire">Hours &amp; contact</a>
+        <a class="wp-nav-link" href="#location">Church Street</a>
+      </nav>
+
+      <div class="wp-header-actions">
+        <a class="wp-header-tel" href={WALSHS_CONTACT.phoneHref}>{WALSHS_CONTACT.phone}</a>
+        <a class="wp-header-cta" href="#enquire">Prepare a call</a>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="wp-hero" aria-labelledby="wp-hero-title">
+      <div class="wp-sentinel" aria-hidden="true" data-wp-sentinel></div>
+
+      <div class="wp-wrap">
+        <div class="wp-hero-lockup">
+          <h1 id="wp-hero-title" class="wp-reveal wp-reveal-1">
+            Family pharmacy<br /><mark>in Warrenpoint.</mark>
+          </h1>
+          <div class="wp-hero-lead wp-reveal wp-reveal-2">
+            <p>
+              Serving Warrenpoint for almost fifty years with local prescription delivery, minor
+              ailments care, private consultations and our travel vaccination clinic.
+            </p>
+            <a class="wp-btn" href="#planner">Plan your pharmacy visit</a>
+          </div>
+        </div>
+
+        <div class="wp-hero-media wp-reveal wp-reveal-3">
+          <picture>
+            <source
+              srcset="/media/concepts/walshs-pharmacy/walshs-pharmacy-dispensary-640.webp 640w, /media/concepts/walshs-pharmacy/walshs-pharmacy-dispensary-1265.webp 1265w"
+              sizes="(max-width: 1280px) 92vw, 1240px"
+              type="image/webp"
+            />
+            <img
+              src="/media/concepts/walshs-pharmacy/walshs-pharmacy-dispensary.jpg"
+              alt="Clean sunlit Warrenpoint community pharmacy dispensary counter with apothecary shelving and organised healthcare displays"
+              width="1376"
+              height="768"
+              loading="eager"
+            />
+          </picture>
+        </div>
+
+        <div class="wp-hero-foot">
+          <p class="wp-hero-caption">Indicative Warrenpoint community pharmacy visualisation.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="wp-section wp-planner" id="planner" aria-labelledby="wp-planner-title">
+      <div class="wp-wrap">
+        <div class="wp-planner-head">
+          <h2 id="wp-planner-title">Match your need and prepare before calling the dispensary.</h2>
+          <div class="wp-tabs" role="tablist" aria-label="Pharmacy services">
+            {PHARMACY_SERVICES.map((service, idx) => (
+              <button
+                type="button"
+                role="tab"
+                id={`wp-tab-${service.id}`}
+                aria-selected={idx === 0 ? "true" : "false"}
+                aria-controls={`wp-panel-${service.id}`}
+                class:list={["wp-tab", idx === 0 && "is-active"]}
+                data-wp-tab={service.id}
+              >
+                {service.tabLabel}
+              </button>
+            ))}
+          </div>
+        </div>
+
+        <div class="wp-planner-grid">
+          <div class="wp-planner-stage">
+            {PHARMACY_SERVICES.map((service, idx) => (
+              <div
+                id={`wp-panel-${service.id}`}
+                role="tabpanel"
+                aria-labelledby={`wp-tab-${service.id}`}
+                class="wp-panel"
+                hidden={idx !== 0}
+                data-wp-panel={service.id}
+              >
+                <h3>{service.heading}</h3>
+                <p class="wp-body">{service.body}</p>
+
+                <dl class="wp-ledger">
+                  <div class="wp-ledger-row">
+                    <dt>How to access</dt>
+                    <dd>{service.access}</dd>
+                  </div>
+                  <div class="wp-ledger-row">
+                    <dt>What to bring</dt>
+                    <dd>{service.bring}</dd>
+                  </div>
+                  <div class="wp-ledger-row">
+                    <dt>Dispensary note</dt>
+                    <dd>{service.note}</dd>
+                  </div>
+                </dl>
+
+                {service.hasVaccinePicker && (
+                  <fieldset class="wp-vaccine-fieldset">
+                    <legend>Select travel vaccines to include in your call summary</legend>
+                    <div class="wp-vaccine-grid">
+                      {TRAVEL_VACCINES.map((vaccine) => (
+                        <label class="wp-vaccine-opt">
+                          <input type="checkbox" value={vaccine} data-wp-vaccine />
+                          <span>{vaccine}</span>
+                        </label>
+                      ))}
+                    </div>
+                  </fieldset>
+                )}
+
+                <button
+                  type="button"
+                  class="wp-btn"
+                  data-wp-prefill-service={service.selectValue}
+                  data-wp-prefill-id={service.id}
+                >
+                  Prepare call summary for {service.tabLabel.toLowerCase()}
+                </button>
+              </div>
+            ))}
+          </div>
+
+          <aside class="wp-planner-aside">
+            <figure class="wp-plate">
+              <picture>
+                <source
+                  srcset="/media/concepts/walshs-pharmacy/walshs-pharmacy-consult-640.webp 640w, /media/concepts/walshs-pharmacy/walshs-pharmacy-consult-1265.webp 1265w"
+                  sizes="(max-width: 900px) 92vw, 500px"
+                  type="image/webp"
+                />
+                <img
+                  src="/media/concepts/walshs-pharmacy/walshs-pharmacy-consult.jpg"
+                  alt="Quiet private pharmacy consultation room with two comfortable seats, clean desk and reassuring daylight"
+                  width="1376"
+                  height="768"
+                  loading="lazy"
+                />
+              </picture>
+              <figcaption>Indicative private pharmacy consultation room visualisation.</figcaption>
+            </figure>
+
+            <dl class="wp-aside-bar">
+              <div>
+                <dt>Dispensary line</dt>
+                <dd><a href={WALSHS_CONTACT.phoneHref}>{WALSHS_CONTACT.phone}</a></dd>
+              </div>
+              <div>
+                <dt>Address</dt>
+                <dd>{WALSHS_CONTACT.shortAddress}</dd>
+              </div>
+              <div>
+                <dt>Opening hours</dt>
+                <dd>Monday to Saturday, 09:00 to 18:00</dd>
+              </div>
+            </dl>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <section class="wp-section wp-travel-band" id="travel-clinic" aria-labelledby="wp-travel-title">
+      <div class="wp-wrap wp-travel-grid">
+        <div class="wp-travel-intro">
+          <h2 id="wp-travel-title">Twelve travel and protection vaccines in Warrenpoint.</h2>
+          <p class="wp-dark-body">
+            Planning overseas travel from County Down? Ring {WALSHS_CONTACT.phone} ahead of your
+            departure date to check vaccine availability, schedule timing and consultation slots at
+            25–27 Church Street.
+          </p>
+          <a class="wp-btn wp-btn-amber" href="#planner" data-wp-jump-travel>
+            Select vaccines in planner
+          </a>
+        </div>
+
+        <ul class="wp-travel-list" aria-label="Available travel clinic vaccinations">
+          {TRAVEL_VACCINES.map((vaccine) => (
+            <li>{vaccine}</li>
+          ))}
+        </ul>
+      </div>
+    </section>
+
+    <section class="wp-section wp-enquire" id="enquire" aria-labelledby="wp-enquire-title">
+      <div class="wp-wrap wp-enquire-grid">
+        <div class="wp-enquire-info">
+          <h2 id="wp-enquire-title">Hours and dispensary contact on Church Street.</h2>
+          <p class="wp-body">
+            Use the form to prepare a clear telephone summary for our Warrenpoint pharmacy team, or
+            ring {WALSHS_CONTACT.phone} directly during opening hours.
+          </p>
+
+          <div class="wp-hours-block">
+            <dl class="wp-hours-list">
+              {WALSHS_HOURS.map((row) => (
+                <div>
+                  <dt>{row.days}</dt>
+                  <dd>{row.hours}</dd>
+                </div>
+              ))}
+            </dl>
+          </div>
+
+          <dl class="wp-contact-ledger">
+            <div>
+              <dt>Telephone</dt>
+              <dd><a href={WALSHS_CONTACT.phoneHref}>{WALSHS_CONTACT.phone}</a></dd>
+            </div>
+            <div>
+              <dt>Address</dt>
+              <dd>{WALSHS_CONTACT.address}</dd>
+            </div>
+            <div>
+              <dt>Heritage</dt>
+              <dd>Family-run pharmacy serving Warrenpoint for almost 50 years</dd>
+            </div>
+          </dl>
+        </div>
+
+        <form class="wp-form" data-wp-form novalidate>
+          <div class="wp-form-row">
+            <label class="wp-field">
+              <span>Your name</span>
+              <input type="text" name="name" required autocomplete="name" placeholder="Full name" />
+            </label>
+            <label class="wp-field">
+              <span>Telephone</span>
+              <input type="tel" name="phone" required autocomplete="tel" placeholder="028 or 07..." />
+            </label>
+          </div>
+
+          <div class="wp-form-row">
+            <label class="wp-field">
+              <span>Pharmacy service</span>
+              <select name="service" data-wp-service-select>
+                {PHARMACY_SERVICES.map((service) => (
+                  <option value={service.selectValue}>{service.selectValue}</option>
+                ))}
+              </select>
+            </label>
+            <label class="wp-field">
+              <span>Preferred date or travel departure</span>
+              <input type="date" name="date" />
+            </label>
+          </div>
+
+          <label class="wp-field">
+            <span>Prescription, symptom or travel vaccine details</span>
+            <textarea
+              name="notes"
+              rows="4"
+              data-wp-notes
+              placeholder="Note your delivery request, travel destination, vaccines needed or private consultation topic."
+            ></textarea>
+          </label>
+
+          <div class="wp-form-foot">
+            <button type="submit" class="wp-btn">Prepare dispensary call summary</button>
+            <p class="wp-form-status" role="status" aria-live="polite" data-wp-status></p>
+          </div>
+        </form>
+      </div>
+    </section>
+
+    <section class="wp-section wp-map-band" id="location" aria-label="Walsh's Pharmacy Warrenpoint map">
+      <div class="wp-wrap">
+        <LocalAreaMap
+          id="wp-map"
+          kicker=""
+          businessName={WALSHS_CONTACT.businessName}
+          address={WALSHS_CONTACT.shortAddress}
+          lat={54.10054}
+          lon={-6.252737}
+          tone="light"
+          spanKm={12}
+          mapHref={WALSHS_CONTACT.mapsHref}
+          markers={WALSHS_MAP_MARKERS}
+        />
+      </div>
+    </section>
+  </main>
+
+  <footer class="wp-footer">
+    <div class="wp-wrap wp-footer-inner">
+      <div>
+        <strong class="wp-footer-brand">{WALSHS_CONTACT.businessName}</strong>
+        <p class="wp-footer-addr">{WALSHS_CONTACT.address}</p>
+      </div>
+      <div class="wp-footer-links">
+        <a href={WALSHS_CONTACT.phoneHref}>{WALSHS_CONTACT.phone}</a>
+        <a href="#planner">Service planner</a>
+        <a href="#travel-clinic">Travel clinic</a>
+        <a href={WALSHS_CONTACT.mapsHref} target="_blank" rel="noopener noreferrer">Directions ↗</a>
+      </div>
+    </div>
+  </footer>
+
+  <script is:inline define:vars={{ ENQUIRY_TO: WALSHS_CONTACT.enquiryTo }}>
+    (() => {
+      const header = document.querySelector("[data-wp-header]");
+      const sentinel = document.querySelector("[data-wp-sentinel]");
+      if (header && sentinel && "IntersectionObserver" in window) {
+        const io = new IntersectionObserver(
+          (entries) => {
+            header.classList.toggle("is-scrolled", !entries[0].isIntersecting);
+          },
+          { rootMargin: "-72px 0px 0px 0px", threshold: 0 },
+        );
+        io.observe(sentinel);
+      }
+
+      const tabs = [...document.querySelectorAll("[data-wp-tab]")];
+      const panels = [...document.querySelectorAll("[data-wp-panel]")];
+      const serviceSelect = document.querySelector("[data-wp-service-select]");
+      const notesField = document.querySelector("[data-wp-notes]");
+
+      const activateTab = (id) => {
+        tabs.forEach((tab) => {
+          const active = tab.dataset.wpTab === id;
+          tab.classList.toggle("is-active", active);
+          tab.setAttribute("aria-selected", active ? "true" : "false");
+        });
+        panels.forEach((panel) => {
+          panel.hidden = panel.dataset.wpPanel !== id;
+        });
+      };
+
+      tabs.forEach((tab) => {
+        tab.addEventListener("click", () => {
+          if (tab.dataset.wpTab) activateTab(tab.dataset.wpTab);
+        });
+      });
+
+      const jumpTravel = document.querySelector("[data-wp-jump-travel]");
+      if (jumpTravel) {
+        jumpTravel.addEventListener("click", () => {
+          activateTab("travel-clinic");
+        });
+      }
+
+      document.querySelectorAll("[data-wp-prefill-service]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const serviceVal = btn.dataset.wpPrefillService;
+          const serviceId = btn.dataset.wpPrefillId;
+          if (serviceSelect && serviceVal) {
+            serviceSelect.value = serviceVal;
+            serviceSelect.dispatchEvent(new Event("change", { bubbles: true }));
+          }
+          if (notesField && serviceId === "travel-clinic") {
+            const chosen = [...document.querySelectorAll("[data-wp-vaccine]:checked")].map(
+              (input) => input.value,
+            );
+            notesField.value = chosen.length
+              ? `Travel clinic vaccines to discuss: ${chosen.join(", ")}.`
+              : "Travel vaccination clinic enquiry: please advise on vaccine availability and timing before departure.";
+          } else if (notesField && !notesField.value.trim()) {
+            notesField.value = `Enquiry regarding ${serviceVal}.`;
+          }
+          const enquire = document.getElementById("enquire");
+          if (enquire) enquire.scrollIntoView({ behavior: "smooth" });
+        });
+      });
+
+      const form = document.querySelector("[data-wp-form]");
+      const statusEl = document.querySelector("[data-wp-status]");
+      if (form) {
+        form.addEventListener("submit", (e) => {
+          e.preventDefault();
+          if (!form.reportValidity()) return;
+          const fd = new FormData(form);
+          const name = String(fd.get("name") || "").trim();
+          const service = String(fd.get("service") || "Pharmacy service");
+          const subject = `${service} call summary: ${name}`;
+          const body = [
+            `Name: ${name}`,
+            `Telephone: ${fd.get("phone") || ""}`,
+            `Pharmacy service: ${service}`,
+            `Preferred date or departure: ${fd.get("date") || "Flexible"}`,
+            `Details: ${fd.get("notes") || "None"}`,
+          ].join("\n");
+
+          const ev = new CustomEvent("mm:enquiry", {
+            cancelable: true,
+            detail: {
+              to: ENQUIRY_TO,
+              subject,
+              body,
+              url: "tel:+442841753661",
+            },
+          });
+          const notHandled = window.dispatchEvent(ev);
+          if (notHandled && statusEl) {
+            statusEl.textContent =
+              "Dispensary call summary ready. Ring Walsh's Pharmacy on 028 4175 3661.";
+          }
+        });
+      }
+    })();
+  </script>
+</ConceptLayout>

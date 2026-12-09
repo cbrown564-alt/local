@@ -737,6 +737,49 @@ const VERIFIED_SCHEDULES: ScheduleDef[] = [
       6: [10 * 60, 16 * 60],
     },
   },
+  // Wave 9 NMDDC concepts (exact first-party verified continuous daily schedules only)
+  {
+    bodyClass: "concept-walshspharmacy",
+    selector: ".wp-hours-list",
+    days: {
+      // Official hours from walshs-pharmacy.com (9 Dec 2026): Mon–Sat 09:00–18:00, Sun Closed.
+      0: null,
+      1: [9 * 60, 18 * 60],
+      2: [9 * 60, 18 * 60],
+      3: [9 * 60, 18 * 60],
+      4: [9 * 60, 18 * 60],
+      5: [9 * 60, 18 * 60],
+      6: [9 * 60, 18 * 60],
+    },
+  },
+  {
+    bodyClass: "concept-bedwin",
+    selector: ".bw-hours-list",
+    days: {
+      // Official Kilkeel showroom hours from bedwinsoftfurnishing.com/contact (9 Dec 2026).
+      0: null,
+      1: [9 * 60, 17 * 60 + 30],
+      2: [9 * 60, 17 * 60 + 30],
+      3: [9 * 60, 17 * 60 + 30],
+      4: [9 * 60, 17 * 60 + 30],
+      5: [9 * 60, 17 * 60 + 30],
+      6: [9 * 60, 17 * 60 + 30],
+    },
+  },
+  {
+    bodyClass: "concept-bessbrookvet",
+    selector: ".bv-hours-list",
+    days: {
+      // Official opening times from bessbrookvet.co.uk/contact-us/ (9 Dec 2026).
+      0: null,
+      1: [9 * 60, 18 * 60],
+      2: [9 * 60, 18 * 60],
+      3: [9 * 60, 16 * 60],
+      4: [9 * 60, 18 * 60],
+      5: [9 * 60, 18 * 60],
+      6: null,
+    },
+  },
 ];
 
 const WEEKDAY_MAP: Record<string, number> = { Sun: 0, Mon: 1, Tue: 2, Wed: 3, Thu: 4, Fri: 5, Sat: 6 };

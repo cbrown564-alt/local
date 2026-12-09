@@ -1,0 +1,724 @@
+---
+import ConceptLayout from "../_shell/ConceptLayout.astro";
+import LocalAreaMap from "../_shell/LocalAreaMap.astro";
+import { branches, departments, jwMcCallMeta } from "./content";
+import "./styles.css";
+---
+
+<ConceptLayout
+  title="J.W. McCall: Tiles, Bathrooms, Timber Yard & Joinery Shop in Clough & Carryduff"
+  slug="jw-mccall"
+  bodyClass="concept-page concept-jwmccall"
+  businessName="J.W. McCall"
+  town="Clough, Downpatrick"
+  bannerNote="The Clough showroom and timber machine-shop plates are indicative architectural visualisations. Project enquiries prepare an email for info@jwmccall.com."
+>
+  <header class="jm-header" data-jm-header>
+    <div class="jm-header-inner">
+      <a class="jm-brand" href="#top">J.W. McCall</a>
+
+      <nav class="jm-nav" aria-label="Primary">
+        <div class="jm-nav-drop" data-jm-drop>
+          <button
+            type="button"
+            class="jm-nav-drop-btn"
+            aria-expanded="false"
+            aria-controls="jm-locations-menu"
+          >
+            Locations <span aria-hidden="true">▾</span>
+          </button>
+
+          <div class="jm-drop-panel" id="jm-locations-menu" hidden>
+            <div class="jm-drop-list">
+              {branches.map((branch, idx) => (
+                <button
+                  type="button"
+                  class:list={["jm-drop-item", idx === 0 && "is-active"]}
+                  data-jm-drop-branch={branch.id}
+                  data-jm-drop-img={branch.previewImg}
+                  data-jm-drop-cap={branch.previewCaption}
+                >
+                  <strong>{branch.name}</strong>
+                  <span>{branch.address} · {branch.phone}</span>
+                </button>
+              ))}
+            </div>
+            <div class="jm-drop-preview">
+              <img
+                src={branches[0].previewImg}
+                alt="Preview of J.W. McCall tile showroom and Clough timber yard"
+                width="1376"
+                height="768"
+                loading="lazy"
+                data-jm-drop-preview-img
+              />
+              <p class="jm-drop-preview-cap" data-jm-drop-preview-cap>
+                {branches[0].previewCaption}
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <a class="jm-nav-link" href="#calculator">Calculator</a>
+        <a class="jm-nav-link" href="#departments">Departments</a>
+        <a class="jm-nav-link" href="#enquire">Enquire</a>
+      </nav>
+
+      <div class="jm-header-actions">
+        <a class="jm-header-tel" href={branches[0].phoneHref}>{branches[0].phone}</a>
+        <a class="jm-header-cta" href="#enquire">Request a quote</a>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="jm-hero" aria-labelledby="jm-hero-title">
+      <div class="jm-sentinel" aria-hidden="true" data-jm-sentinel></div>
+
+      <div class="jm-wrap">
+        <div class="jm-monograph-head">
+          <h1 id="jm-hero-title">
+            Tiles, bathrooms &amp; timber<br /><mark>since 1957.</mark>
+          </h1>
+          <div class="jm-monograph-bar">
+            <p class="jm-hero-lead">
+              Serving trade contractors and homeowners across County Down from showrooms in Clough
+              and Carryduff plus our Blackstaff Road timber yard.
+            </p>
+            <a class="jm-btn" href="#calculator">Open coverage calculator</a>
+          </div>
+        </div>
+
+        <div class="jm-hero-media">
+          <picture>
+            <source
+              srcset="/media/concepts/jw-mccall/jw-mccall-showroom-640.webp 640w, /media/concepts/jw-mccall/jw-mccall-showroom-1265.webp 1265w"
+              sizes="(max-width: 1280px) 92vw, 1240px"
+              type="image/webp"
+            />
+            <img
+              src="/media/concepts/jw-mccall/jw-mccall-showroom.jpg"
+              alt="Daylight architectural tile and bathroom showroom with large-format porcelain panels and vanity displays"
+              width="1376"
+              height="768"
+              loading="eager"
+            />
+          </picture>
+        </div>
+
+        <div class="jm-hero-foot">
+          <p class="jm-hero-caption">
+            Indicative Clough tile and bathroom showroom visualisation.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <section class="jm-section jm-calc-band" id="calculator" aria-labelledby="jm-calc-title">
+      <div class="jm-wrap">
+        <div class="jm-calc-head">
+          <h2 id="jm-calc-title">Tile and linear timber coverage calculator.</h2>
+          <p class="jm-body">
+            Estimate tile quantities, adhesive bags and Schlüter trim notes or calculate linear
+            metres and standard 4.2 m timber lengths ahead of ordering.
+          </p>
+
+          <div class="jm-tabs" role="tablist" aria-label="Calculator mode">
+            <button
+              type="button"
+              role="tab"
+              aria-selected="true"
+              class="jm-tab is-active"
+              data-jm-mode="tile"
+            >
+              Tile area estimator
+            </button>
+            <button
+              type="button"
+              role="tab"
+              aria-selected="false"
+              class="jm-tab"
+              data-jm-mode="timber"
+            >
+              Linear timber &amp; skirting estimator
+            </button>
+          </div>
+        </div>
+
+        <div class="jm-calc-grid">
+          <div class="jm-calc-inputs">
+            <div class="jm-calc-pane" data-jm-pane="tile">
+              <div class="jm-input-row">
+                <label class="jm-field">
+                  <span>Surface width (m)</span>
+                  <input type="number" min="0.5" max="100" step="0.1" value="4.2" data-jm-tile-w />
+                </label>
+                <label class="jm-field">
+                  <span>Surface length (m)</span>
+                  <input type="number" min="0.5" max="100" step="0.1" value="3.6" data-jm-tile-l />
+                </label>
+              </div>
+              <div class="jm-input-row">
+                <label class="jm-field">
+                  <span>Tile format</span>
+                  <select data-jm-tile-format>
+                    <option value="0.36" selected>600 x 600 mm porcelain</option>
+                    <option value="0.18">300 x 600 mm wall or floor</option>
+                    <option value="0.72">1200 x 600 mm large format</option>
+                    <option value="0.09">300 x 300 mm standard</option>
+                  </select>
+                </label>
+                <label class="jm-field">
+                  <span>Cut and wastage allowance</span>
+                  <select data-jm-tile-waste>
+                    <option value="1.10" selected>Standard grid layout (10%)</option>
+                    <option value="1.15">Herringbone or diagonal (15%)</option>
+                  </select>
+                </label>
+              </div>
+              <p class="jm-out-note">
+                Adhesive estimate assumes roughly 4 m² per 20 kg bag on a flat substrate. Ask our
+                Clough or Carryduff counter about Schlüter-Systems waterproofing membranes,
+                uncoupling matting and edge profiles.
+              </p>
+            </div>
+
+            <div class="jm-calc-pane" data-jm-pane="timber" hidden>
+              <div class="jm-input-row">
+                <label class="jm-field">
+                  <span>Room perimeter (m)</span>
+                  <input type="number" min="1" max="300" step="0.5" value="18.0" data-jm-perim />
+                </label>
+                <label class="jm-field">
+                  <span>Doorway deductions (m)</span>
+                  <input type="number" min="0" max="60" step="0.1" value="1.8" data-jm-deduct />
+                </label>
+              </div>
+              <div class="jm-input-row">
+                <label class="jm-field">
+                  <span>Cut and mitre allowance</span>
+                  <select data-jm-timber-waste>
+                    <option value="1.10" selected>Standard cut allowance (10%)</option>
+                    <option value="1.15">Bay windows or mitred returns (15%)</option>
+                  </select>
+                </label>
+                <label class="jm-field">
+                  <span>Section profile</span>
+                  <select data-jm-timber-profile>
+                    <option value="Skirting or architrave">Skirting or architrave</option>
+                    <option value="Custom machined moulding">Custom machined moulding</option>
+                    <option value="Structural or carcassing timber">Structural or carcassing timber</option>
+                  </select>
+                </label>
+              </div>
+              <p class="jm-out-note">
+                Calculations use standard 4.2 m timber lengths. Our Blackstaff Road joinery machine
+                shop can run custom mouldings and prepared sections to your drawing or sample.
+              </p>
+            </div>
+          </div>
+
+          <div class="jm-calc-output" aria-live="polite">
+            <p class="jm-out-title" data-jm-out-title>Tile coverage takeoff</p>
+            <dl class="jm-out-ledger">
+              <div>
+                <dt data-jm-r1-label>Net area</dt>
+                <dd data-jm-r1-val>15.12 m²</dd>
+              </div>
+              <div>
+                <dt data-jm-r2-label>Order area with wastage</dt>
+                <dd data-jm-r2-val>16.63 m²</dd>
+              </div>
+              <div>
+                <dt data-jm-r3-label>Approximate tile count</dt>
+                <dd data-jm-r3-val>47 tiles (600 x 600 mm)</dd>
+              </div>
+              <div>
+                <dt data-jm-r4-label>Adhesive &amp; Schlüter note</dt>
+                <dd data-jm-r4-val>5 x 20 kg bags guide · check trims</dd>
+              </div>
+            </dl>
+            <p class="jm-out-note" data-jm-out-sub>
+              Bring room plans or tile notes to Clough or Carryduff for box-quantity confirmation
+              and Schlüter-Systems profile matching.
+            </p>
+            <button type="button" class="jm-btn jm-btn--dark" data-jm-prefill>
+              Pre-fill enquiry with this takeoff
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="jm-section jm-departments" id="departments" aria-labelledby="jm-dept-title">
+      <div class="jm-wrap jm-dept-grid">
+        <figure class="jm-plate">
+          <picture>
+            <source
+              srcset="/media/concepts/jw-mccall/jw-mccall-timber-yard-640.webp 640w, /media/concepts/jw-mccall/jw-mccall-timber-yard-1265.webp 1265w"
+              sizes="(max-width: 960px) 92vw, 46vw"
+              type="image/webp"
+            />
+            <img
+              src="/media/concepts/jw-mccall/jw-mccall-timber-yard.jpg"
+              alt="Clean County Down timber yard and joinery machine shop stacked with prepared timber sections"
+              width="1376"
+              height="768"
+              loading="lazy"
+            />
+          </picture>
+          <figcaption>
+            Indicative Blackstaff Road timber yard and joinery shop visualisation.
+          </figcaption>
+        </figure>
+
+        <div class="jm-dept-copy">
+          <h2 id="jm-dept-title">Founded by joiner Robert McCall in 1957.</h2>
+          <p class="jm-body-light">
+            From Robert McCall's original 1960s joinery workshop on Dundrum Road to our mid-1970s
+            Blackstaff Road timber yard and 15,000 sq ft stores, J&amp;W McCall Supplies Ltd has
+            spent nearly 70 years backing County Down builders and homeowners.
+          </p>
+
+          <dl class="jm-dark-ledger">
+            {departments.map((dept) => (
+              <div>
+                <dt>{dept.name}</dt>
+                <dd>{dept.detail}</dd>
+              </div>
+            ))}
+          </dl>
+        </div>
+      </div>
+    </section>
+
+    <section class="jm-section jm-enquire" id="enquire" aria-labelledby="jm-enquire-title">
+      <div class="jm-wrap jm-enquire-grid">
+        <div class="jm-locations-info" id="locations">
+          <h2 id="jm-enquire-title">Three branches across Clough and Carryduff.</h2>
+          <p class="jm-body">
+            Select a branch below for its address and direct telephone line. Please call the
+            showroom or timber yard ahead to confirm current opening hours before travelling.
+          </p>
+
+          <div class="jm-tabs" role="tablist" aria-label="J.W. McCall branches">
+            {branches.map((branch, idx) => (
+              <button
+                type="button"
+                role="tab"
+                id={`jm-br-tab-${branch.id}`}
+                aria-selected={idx === 0 ? "true" : "false"}
+                aria-controls={`jm-br-panel-${branch.id}`}
+                class:list={["jm-tab", idx === 0 && "is-active"]}
+                data-jm-branch-tab={branch.id}
+              >
+                {branch.shortLabel}
+              </button>
+            ))}
+          </div>
+
+          <div>
+            {branches.map((branch, idx) => (
+              <div
+                role="tabpanel"
+                id={`jm-br-panel-${branch.id}`}
+                aria-labelledby={`jm-br-tab-${branch.id}`}
+                class="jm-branch-pane"
+                hidden={idx !== 0}
+                data-jm-branch-panel={branch.id}
+              >
+                <dl class="jm-branch-ledger">
+                  <div>
+                    <dt>Branch</dt>
+                    <dd>{branch.name}</dd>
+                  </div>
+                  <div>
+                    <dt>Address</dt>
+                    <dd>{branch.address}</dd>
+                  </div>
+                  <div>
+                    <dt>Telephone</dt>
+                    <dd><a href={branch.phoneHref}>{branch.phone}</a></dd>
+                  </div>
+                  <div>
+                    <dt>Email</dt>
+                    <dd><a href={`mailto:${jwMcCallMeta.email}`}>{jwMcCallMeta.email}</a></dd>
+                  </div>
+                  <div>
+                    <dt>Directions</dt>
+                    <dd>
+                      <a href={branch.mapsHref} target="_blank" rel="noopener noreferrer">
+                        Open in Google Maps
+                      </a>
+                    </dd>
+                  </div>
+                </dl>
+                <p class="jm-branch-note">{branch.note}</p>
+              </div>
+            ))}
+          </div>
+        </div>
+
+        <form class="jm-form" data-jm-form novalidate>
+          <div class="jm-input-row">
+            <label class="jm-field">
+              <span>Your name or company</span>
+              <input
+                type="text"
+                name="name"
+                required
+                autocomplete="name"
+                placeholder="Name or trade account"
+              />
+            </label>
+            <label class="jm-field">
+              <span>Telephone</span>
+              <input
+                type="tel"
+                name="phone"
+                required
+                autocomplete="tel"
+                placeholder="028 or 07..."
+              />
+            </label>
+          </div>
+
+          <div class="jm-input-row">
+            <label class="jm-field">
+              <span>Branch</span>
+              <select name="branch" data-jm-form-branch>
+                <option value="Clough Tiles & Bathroom Showroom (10 Dundrum Road)">
+                  Clough Tiles &amp; Bathroom Showroom
+                </option>
+                <option value="Clough Timber & Building Supplies Yard (16 Blackstaff Road)">
+                  Clough Timber Yard &amp; Machine Shop
+                </option>
+                <option value="Carryduff Tiles & Bathroom Showroom (14A Ballynahinch Road)">
+                  Carryduff Tiles &amp; Bathroom Showroom
+                </option>
+              </select>
+            </label>
+            <label class="jm-field">
+              <span>Department</span>
+              <select name="department" data-jm-form-dept>
+                <option value="Tiles & Porcelain">Tiles &amp; Porcelain</option>
+                <option value="Bathroom Design Service">Bathroom Design Service</option>
+                <option value="Timber Machining & Moulding">Timber Machining &amp; Moulding</option>
+                <option value="Schlüter-Systems">Schlüter-Systems</option>
+                <option value="Timber & Building Supplies">Timber &amp; Building Supplies</option>
+              </select>
+            </label>
+          </div>
+
+          <label class="jm-field">
+            <span>Quantities, drawings or project notes</span>
+            <textarea
+              name="notes"
+              rows="4"
+              data-jm-form-notes
+              placeholder="Area in m², tile format, skirting lengths, Schlüter trims or bathroom project details..."
+            ></textarea>
+          </label>
+
+          <div class="jm-form-foot">
+            <button type="submit" class="jm-btn">Prepare project enquiry</button>
+            <p class="jm-form-status" role="status" aria-live="polite" data-jm-status></p>
+          </div>
+        </form>
+      </div>
+    </section>
+
+    <section class="jm-section jm-map-band" id="map" aria-label="J.W. McCall Clough showroom map">
+      <div class="jm-wrap">
+        <LocalAreaMap
+          id="jm-map"
+          kicker=""
+          businessName="J.W. McCall Clough"
+          address="10 Dundrum Road, Clough, BT30 8SH"
+          lat={54.285054}
+          lon={-5.838574}
+          tone="light"
+          spanKm={18}
+          mapHref={jwMcCallMeta.cloughMapsHref}
+          markers={[
+            {
+              name: "Blackstaff Road Timber Yard",
+              lat: 54.2945,
+              lon: -5.8442,
+              note: "Head office & machine shop",
+              side: "t",
+            },
+            { name: "Dundrum Bay", lat: 54.254, lon: -5.838, note: "South on A2", side: "b" },
+            { name: "Downpatrick", lat: 54.3285, lon: -5.7165, note: "East on A25", side: "r" },
+            { name: "Castlewellan", lat: 54.259, lon: -5.939, note: "West on A25", side: "l" },
+          ]}
+        />
+      </div>
+    </section>
+  </main>
+
+  <footer class="jm-footer">
+    <div class="jm-wrap jm-footer-inner">
+      <div>
+        <strong class="jm-footer-brand">{jwMcCallMeta.legalName}</strong>
+        <p class="jm-footer-addr">
+          Established 1957 · Company Reg No. {jwMcCallMeta.regNo} · Clough &amp; Carryduff
+        </p>
+      </div>
+      <div class="jm-footer-links">
+        <a href={branches[0].phoneHref}>Clough Showroom {branches[0].phone}</a>
+        <a href={branches[1].phoneHref}>Timber Yard {branches[1].phone}</a>
+        <a href={branches[2].phoneHref}>Carryduff {branches[2].phone}</a>
+        <a href={`mailto:${jwMcCallMeta.email}`}>{jwMcCallMeta.email}</a>
+      </div>
+    </div>
+  </footer>
+
+  <script is:inline>
+    (() => {
+      const header = document.querySelector("[data-jm-header]");
+      const sentinel = document.querySelector("[data-jm-sentinel]");
+      if (header && sentinel && "IntersectionObserver" in window) {
+        const io = new IntersectionObserver(
+          (entries) => {
+            header.classList.toggle("is-scrolled", !entries[0].isIntersecting);
+          },
+          { threshold: 0 },
+        );
+        io.observe(sentinel);
+      }
+
+      /* Branch Tabs */
+      const branchTabs = [...document.querySelectorAll("[data-jm-branch-tab]")];
+      const branchPanels = [...document.querySelectorAll("[data-jm-branch-panel]")];
+      const activateBranch = (id) => {
+        branchTabs.forEach((t) => {
+          const active = t.getAttribute("data-jm-branch-tab") === id;
+          t.classList.toggle("is-active", active);
+          t.setAttribute("aria-selected", String(active));
+        });
+        branchPanels.forEach((p) => {
+          p.hidden = p.getAttribute("data-jm-branch-panel") !== id;
+        });
+      };
+
+      branchTabs.forEach((tab) => {
+        tab.addEventListener("click", () => {
+          const id = tab.getAttribute("data-jm-branch-tab");
+          if (id) activateBranch(id);
+        });
+      });
+
+      /* Locations Visual Nav Preview Dropdown */
+      const dropWrap = document.querySelector("[data-jm-drop]");
+      if (dropWrap) {
+        const dropBtn = dropWrap.querySelector(".jm-nav-drop-btn");
+        const dropMenu = document.getElementById("jm-locations-menu");
+        const dropImg = dropWrap.querySelector("[data-jm-drop-preview-img]");
+        const dropCap = dropWrap.querySelector("[data-jm-drop-preview-cap]");
+        const dropItems = [...dropWrap.querySelectorAll("[data-jm-drop-branch]")];
+
+        const setDrop = (open) => {
+          if (!dropBtn || !dropMenu) return;
+          dropBtn.setAttribute("aria-expanded", String(open));
+          dropMenu.hidden = !open;
+        };
+
+        dropBtn?.addEventListener("click", () => setDrop(Boolean(dropMenu?.hidden)));
+
+        dropItems.forEach((item) => {
+          const preview = () => {
+            dropItems.forEach((el) => el.classList.toggle("is-active", el === item));
+            const nextImg = item.getAttribute("data-jm-drop-img");
+            const nextCap = item.getAttribute("data-jm-drop-cap");
+            if (dropImg && nextImg) dropImg.setAttribute("src", nextImg);
+            if (dropCap && nextCap) dropCap.textContent = nextCap;
+          };
+          item.addEventListener("mouseenter", preview);
+          item.addEventListener("focus", preview);
+          item.addEventListener("click", () => {
+            const branchId = item.getAttribute("data-jm-drop-branch");
+            setDrop(false);
+            if (branchId) activateBranch(branchId);
+            document.getElementById("locations")?.scrollIntoView({ behavior: "smooth" });
+          });
+        });
+
+        document.addEventListener("click", (e) => {
+          if (!dropWrap.contains(e.target)) setDrop(false);
+        });
+        document.addEventListener("keydown", (e) => {
+          if (e.key === "Escape") setDrop(false);
+        });
+      }
+
+      /* Tile & Timber Coverage Calculator */
+      const modeTabs = [...document.querySelectorAll("[data-jm-mode]")];
+      const panes = [...document.querySelectorAll("[data-jm-pane]")];
+      const tileW = document.querySelector("[data-jm-tile-w]");
+      const tileL = document.querySelector("[data-jm-tile-l]");
+      const tileFormat = document.querySelector("[data-jm-tile-format]");
+      const tileWaste = document.querySelector("[data-jm-tile-waste]");
+      const perimInput = document.querySelector("[data-jm-perim]");
+      const deductInput = document.querySelector("[data-jm-deduct]");
+      const timberWaste = document.querySelector("[data-jm-timber-waste]");
+      const timberProfile = document.querySelector("[data-jm-timber-profile]");
+
+      const outTitle = document.querySelector("[data-jm-out-title]");
+      const r1Label = document.querySelector("[data-jm-r1-label]");
+      const r1Val = document.querySelector("[data-jm-r1-val]");
+      const r2Label = document.querySelector("[data-jm-r2-label]");
+      const r2Val = document.querySelector("[data-jm-r2-val]");
+      const r3Label = document.querySelector("[data-jm-r3-label]");
+      const r3Val = document.querySelector("[data-jm-r3-val]");
+      const r4Label = document.querySelector("[data-jm-r4-label]");
+      const r4Val = document.querySelector("[data-jm-r4-val]");
+      const outSub = document.querySelector("[data-jm-out-sub]");
+
+      let activeMode = "tile";
+      let latestTakeoff = "";
+
+      const updateCalc = () => {
+        if (activeMode === "tile") {
+          const w = Math.max(0.5, Number(tileW?.value) || 4.0);
+          const l = Math.max(0.5, Number(tileL?.value) || 3.5);
+          const tileSqm = Number(tileFormat?.value) || 0.36;
+          const formatName =
+            tileFormat?.options[tileFormat.selectedIndex]?.text || "600 x 600 mm porcelain";
+          const wasteFactor = Number(tileWaste?.value) || 1.1;
+          const wastePct = Math.round((wasteFactor - 1) * 100);
+
+          const netArea = +(w * l).toFixed(2);
+          const orderArea = +(netArea * wasteFactor).toFixed(2);
+          const tileCount = Math.ceil(orderArea / tileSqm);
+          const adhesiveBags = Math.max(1, Math.ceil(orderArea / 4));
+
+          if (outTitle) outTitle.textContent = "Tile coverage takeoff";
+          if (r1Label) r1Label.textContent = "Net area";
+          if (r1Val) r1Val.textContent = `${netArea.toFixed(2)} m²`;
+          if (r2Label) r2Label.textContent = `Order area (+${wastePct}% wastage)`;
+          if (r2Val) r2Val.textContent = `${orderArea.toFixed(2)} m²`;
+          if (r3Label) r3Label.textContent = "Approximate tile count";
+          if (r3Val) r3Val.textContent = `${tileCount} tiles (${formatName})`;
+          if (r4Label) r4Label.textContent = "Adhesive & Schlüter note";
+          if (r4Val) r4Val.textContent = `${adhesiveBags} x 20 kg bags guide · check trims`;
+          if (outSub) {
+            outSub.textContent =
+              "Include Schlüter-Systems edge profiles, tanking or Ditra uncoupling matting for wet areas and timber floors.";
+          }
+
+          latestTakeoff = `Tile takeoff: ${w} m x ${l} m (${netArea.toFixed(2)} m² net, ${orderArea.toFixed(2)} m² with ${wastePct}% wastage), approx. ${tileCount} tiles in ${formatName}, approx. ${adhesiveBags} adhesive bags + Schlüter trim check.`;
+        } else {
+          const perim = Math.max(1, Number(perimInput?.value) || 18);
+          const deduct = Math.max(0, Math.min(perim - 0.5, Number(deductInput?.value) || 0));
+          const wasteFactor = Number(timberWaste?.value) || 1.1;
+          const wastePct = Math.round((wasteFactor - 1) * 100);
+          const profile = timberProfile?.value || "Skirting or architrave";
+
+          const netLinear = +(perim - deduct).toFixed(2);
+          const orderLinear = +(netLinear * wasteFactor).toFixed(2);
+          const lengths42 = Math.max(1, Math.ceil(orderLinear / 4.2));
+
+          if (outTitle) outTitle.textContent = "Linear timber & skirting takeoff";
+          if (r1Label) r1Label.textContent = "Net perimeter after deductions";
+          if (r1Val) r1Val.textContent = `${netLinear.toFixed(2)} linear metres`;
+          if (r2Label) r2Label.textContent = `Order length (+${wastePct}% cuts)`;
+          if (r2Val) r2Val.textContent = `${orderLinear.toFixed(2)} linear metres`;
+          if (r3Label) r3Label.textContent = "Standard 4.2 m lengths";
+          if (r3Val) r3Val.textContent = `${lengths42} lengths`;
+          if (r4Label) r4Label.textContent = "Profile type";
+          if (r4Val) r4Val.textContent = profile;
+          if (outSub) {
+            outSub.textContent =
+              "Prepared and custom-machined timber sections are produced at our Blackstaff Road timber yard and joinery shop.";
+          }
+
+          latestTakeoff = `Linear timber takeoff (${profile}): ${netLinear.toFixed(2)} m net perimeter, ${orderLinear.toFixed(2)} m with ${wastePct}% cut allowance, approx. ${lengths42} standard 4.2 m lengths.`;
+        }
+      };
+
+      modeTabs.forEach((tab) => {
+        tab.addEventListener("click", () => {
+          activeMode = tab.getAttribute("data-jm-mode") || "tile";
+          modeTabs.forEach((t) => {
+            const active = t === tab;
+            t.classList.toggle("is-active", active);
+            t.setAttribute("aria-selected", String(active));
+          });
+          panes.forEach((p) => {
+            p.hidden = p.getAttribute("data-jm-pane") !== activeMode;
+          });
+          updateCalc();
+        });
+      });
+
+      [tileW, tileL, tileFormat, tileWaste, perimInput, deductInput, timberWaste, timberProfile].forEach(
+        (el) => {
+          el?.addEventListener("input", updateCalc);
+          el?.addEventListener("change", updateCalc);
+        },
+      );
+      updateCalc();
+
+      const prefillBtn = document.querySelector("[data-jm-prefill]");
+      const formBranch = document.querySelector("[data-jm-form-branch]");
+      const formDept = document.querySelector("[data-jm-form-dept]");
+      const formNotes = document.querySelector("[data-jm-form-notes]");
+      prefillBtn?.addEventListener("click", () => {
+        if (formBranch) {
+          formBranch.value =
+            activeMode === "timber"
+              ? "Clough Timber & Building Supplies Yard (16 Blackstaff Road)"
+              : "Clough Tiles & Bathroom Showroom (10 Dundrum Road)";
+          formBranch.dispatchEvent(new Event("change", { bubbles: true }));
+        }
+        if (formDept) {
+          formDept.value =
+            activeMode === "timber" ? "Timber Machining & Moulding" : "Tiles & Porcelain";
+          formDept.dispatchEvent(new Event("change", { bubbles: true }));
+        }
+        if (formNotes && latestTakeoff) {
+          formNotes.value = latestTakeoff;
+        }
+        document.getElementById("enquire")?.scrollIntoView({ behavior: "smooth" });
+      });
+
+      /* Project Enquiry Form */
+      const form = document.querySelector("[data-jm-form]");
+      const statusEl = document.querySelector("[data-jm-status]");
+      if (form) {
+        form.addEventListener("submit", (e) => {
+          e.preventDefault();
+          if (!form.reportValidity()) return;
+          const fd = new FormData(form);
+          const name = String(fd.get("name") || "").trim();
+          const dept = String(fd.get("department") || "Project enquiry");
+          const subject = `J.W. McCall enquiry: ${dept} (${name})`;
+          const body = [
+            `Name / Company: ${name}`,
+            `Telephone: ${fd.get("phone") || ""}`,
+            `Branch: ${fd.get("branch") || ""}`,
+            `Department: ${dept}`,
+            `Project notes: ${fd.get("notes") || "None"}`,
+          ].join("\n");
+          const url = `mailto:info@jwmccall.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+
+          const ev = new CustomEvent("mm:enquiry", {
+            cancelable: true,
+            detail: {
+              to: "info@jwmccall.com",
+              subject,
+              body,
+              url,
+            },
+          });
+          const notHandled = window.dispatchEvent(ev);
+          if (notHandled && statusEl) {
+            statusEl.textContent =
+              "Enquiry prepared. Email info@jwmccall.com or call Clough Showroom on 028 4481 1999.";
+          }
+        });
+      }
+    })();
+  </script>
+</ConceptLayout>

@@ -1,0 +1,512 @@
+---
+import ConceptLayout from "../_shell/ConceptLayout.astro";
+import LocalAreaMap from "../_shell/LocalAreaMap.astro";
+import SpecimenSheet from "../_shell/SpecimenSheet.astro";
+import {
+  CORE_TREATMENTS,
+  LAWSON_MAP_MARKERS,
+  LAWSON_MAPS_HREF,
+  LAWSON_PRACTICES,
+  LAWSON_SPECIMEN_GROUPS,
+} from "./content";
+import "./styles.css";
+
+const primaryPractice = LAWSON_PRACTICES[0];
+---
+
+<ConceptLayout
+  title="Lawson Dental: NHS, Private and Cosmetic Dentistry, Ballynahinch"
+  slug="lawson-dental"
+  bodyClass="concept-page concept-lawsondental"
+  businessName="Lawson Dental"
+  town="Ballynahinch"
+  bannerNote="The Ballynahinch clinic reception and treatment suite plates are indicative architectural visualisations. Appointment requests prepare a telephone summary for your chosen practice."
+>
+  <header class="ld-header" data-ld-header>
+    <div class="ld-header-inner">
+      <a class="ld-brand" href="#top">Lawson Dental</a>
+
+      <nav class="ld-nav" aria-label="Primary">
+        <div class="ld-dd-wrap" data-ld-dd>
+          <button
+            type="button"
+            class="ld-nav-link ld-dd-trigger"
+            aria-expanded="false"
+            aria-controls="ld-practices-menu"
+            data-ld-dd-trigger
+          >
+            <span>Practices</span>
+            <svg width="11" height="11" viewBox="0 0 12 12" fill="none" aria-hidden="true">
+              <path
+                d="M2.5 4.5L6 8l3.5-3.5"
+                stroke="currentColor"
+                stroke-width="1.5"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              />
+            </svg>
+          </button>
+          <div class="ld-dd-panel" id="ld-practices-menu" hidden data-ld-dd-panel>
+            <ul class="ld-dd-list">
+              {LAWSON_PRACTICES.map((practice, idx) => (
+                <li>
+                  <a
+                    href="#practices"
+                    class:list={["ld-dd-item", idx === 0 && "is-active"]}
+                    data-ld-dd-item
+                    data-practice-target={practice.id}
+                    data-img={practice.previewImg}
+                    data-note={practice.previewNote}
+                  >
+                    <strong>{practice.town}</strong>
+                    <span>{practice.dropdownNote}</span>
+                  </a>
+                </li>
+              ))}
+            </ul>
+            <div class="ld-dd-preview" aria-hidden="true">
+              <div class="ld-dd-photo">
+                <img
+                  src={primaryPractice.previewImg}
+                  alt=""
+                  width="640"
+                  height="357"
+                  data-ld-dd-img
+                />
+              </div>
+              <p class="ld-dd-note" data-ld-dd-note>{primaryPractice.previewNote}</p>
+            </div>
+          </div>
+        </div>
+        <a class="ld-nav-link" href="#treatments">Treatments</a>
+        <a class="ld-nav-link" href="#practices">Ballynahinch team</a>
+        <a class="ld-nav-link" href="#appointments">Appointments</a>
+      </nav>
+
+      <div class="ld-header-actions">
+        <a class="ld-header-tel" href={primaryPractice.phoneHref}>{primaryPractice.phone}</a>
+        <a class="ld-header-cta" href="#appointments">Request appointment</a>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="ld-hero" aria-labelledby="ld-hero-title">
+      <div class="ld-sentinel" aria-hidden="true" data-ld-sentinel></div>
+
+      <div class="ld-wrap">
+        <div class="ld-hero-band">
+          <div class="ld-hero-copy">
+            <h1 id="ld-hero-title" class="ld-reveal ld-reveal-1">
+              Family dental care across County Down for thirty years.
+            </h1>
+            <p class="ld-reveal ld-reveal-2">
+              NHS, private and cosmetic dentistry across Ballynahinch, Banbridge and Comber,
+              welcoming new NHS patients at our renovated Main Street surgery.
+            </p>
+            <a class="ld-btn ld-reveal ld-reveal-3" href="#appointments">Request an appointment</a>
+          </div>
+
+          <div class="ld-hero-vignette ld-reveal ld-reveal-3">
+            <div class="ld-hero-media">
+              <picture>
+                <source
+                  srcset="/media/concepts/lawson-dental/lawson-dental-clinic-640.webp 640w, /media/concepts/lawson-dental/lawson-dental-clinic-1265.webp 1265w"
+                  sizes="(max-width: 900px) 92vw, 540px"
+                  type="image/webp"
+                />
+                <img
+                  src="/media/concepts/lawson-dental/lawson-dental-clinic.jpg"
+                  alt="Calm modern Ballynahinch dental clinic reception with warm timber, alabaster walls and natural daylight"
+                  width="1376"
+                  height="768"
+                  loading="eager"
+                />
+              </picture>
+            </div>
+            <div class="ld-hero-foot">
+              <p class="ld-hero-caption">Indicative Ballynahinch dental reception visualisation.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="ld-section ld-treatments" id="treatments" aria-labelledby="ld-treatments-title">
+      <div class="ld-wrap ld-treatments-grid">
+        <div class="ld-treatments-intro">
+          <h2 id="ld-treatments-title">Preventive, restorative and cosmetic dentistry.</h2>
+          <p class="ld-body">
+            With over 25 years of experience in our 30th year, our team focuses on prevention and
+            minimal invasion alongside tailored whitening, white fillings, crowns and dental hygiene.
+          </p>
+          <SpecimenSheet
+            id="ld-treatment-guide"
+            triggerLabel="Open patient care & treatment guide"
+            kicker="Lawson Dental"
+            title="Patient Care & Treatment Guide"
+            subtitle="NHS, private, cosmetic and emergency care across Ballynahinch, Banbridge and Comber."
+            groups={LAWSON_SPECIMEN_GROUPS}
+            ctaLabel="Request an appointment"
+            ctaHref="#appointments"
+            secondaryLabel="Call Ballynahinch (028 9756 2676)"
+            secondaryHref={primaryPractice.phoneHref}
+            buttonClass="ld-specimen-btn"
+          />
+        </div>
+
+        <dl class="ld-treatment-ledger">
+          {CORE_TREATMENTS.map((item) => (
+            <div class="ld-treatment-row">
+              <dt>{item.name}</dt>
+              <dd>{item.detail}</dd>
+            </div>
+          ))}
+        </dl>
+      </div>
+    </section>
+
+    <section class="ld-section ld-practices" id="practices" aria-labelledby="ld-practices-title">
+      <div class="ld-wrap">
+        <div class="ld-practices-head">
+          <h2 id="ld-practices-title">Three County Down practices, one family standard.</h2>
+          <div class="ld-tabs-dark" role="tablist" aria-label="Lawson Dental practices">
+            {LAWSON_PRACTICES.map((practice, idx) => (
+              <button
+                type="button"
+                role="tab"
+                id={`ld-tab-${practice.id}`}
+                aria-selected={idx === 0 ? "true" : "false"}
+                aria-controls={`ld-panel-${practice.id}`}
+                class:list={["ld-tab", idx === 0 && "is-active"]}
+                data-ld-tab={practice.id}
+              >
+                {practice.town}
+              </button>
+            ))}
+          </div>
+        </div>
+
+        <div class="ld-practices-grid">
+          <div class="ld-practices-stage">
+            {LAWSON_PRACTICES.map((practice, idx) => (
+              <div
+                id={`ld-panel-${practice.id}`}
+                role="tabpanel"
+                aria-labelledby={`ld-tab-${practice.id}`}
+                class="ld-panel"
+                hidden={idx !== 0}
+                data-ld-panel={practice.id}
+              >
+                <h3>{practice.heading}</h3>
+                <p class="ld-dark-body">{practice.body}</p>
+                <dl class="ld-dark-ledger">
+                  {practice.details.map((row) => (
+                    <div class="ld-dark-row">
+                      <dt>{row.label}</dt>
+                      <dd>{row.value}</dd>
+                    </div>
+                  ))}
+                </dl>
+                <button
+                  type="button"
+                  class="ld-btn-light"
+                  data-ld-select-practice={practice.id}
+                >
+                  Prepare call summary for {practice.town}
+                </button>
+              </div>
+            ))}
+          </div>
+
+          <aside class="ld-practices-aside">
+            <figure class="ld-plate">
+              <picture>
+                <source
+                  srcset="/media/concepts/lawson-dental/lawson-dental-suite-640.webp 640w, /media/concepts/lawson-dental/lawson-dental-suite-1265.webp 1265w"
+                  sizes="(max-width: 900px) 92vw, 520px"
+                  type="image/webp"
+                />
+                <img
+                  src="/media/concepts/lawson-dental/lawson-dental-suite.jpg"
+                  alt="Bright modern dental treatment suite with ergonomic chair, clean clinical cabinetry and soft daylight"
+                  width="1376"
+                  height="768"
+                  loading="lazy"
+                />
+              </picture>
+              <figcaption>Indicative modern dental surgery suite visualisation.</figcaption>
+            </figure>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <section class="ld-section ld-appoint" id="appointments" aria-labelledby="ld-appoint-title">
+      <div class="ld-wrap ld-appoint-grid">
+        <div class="ld-appoint-info">
+          <h2 id="ld-appoint-title">Arrange care at your chosen practice.</h2>
+          <p class="ld-body">
+            Call your chosen practice directly for current surgery hours and same-day emergency
+            triage. Emergency dental care is available for registered patients during working hours.
+          </p>
+
+          <dl class="ld-contact-ledger">
+            <div>
+              <dt>Ballynahinch</dt>
+              <dd>
+                11 Main Street, BT24 8DN<br />
+                <a href="tel:+442897562676">028 9756 2676</a>
+              </dd>
+            </div>
+            <div>
+              <dt>Banbridge</dt>
+              <dd>
+                26–32 Rathfriland Street, BT32 3LA<br />
+                <a href="tel:+442840662645">028 4066 2645</a> · <a href="tel:+447587886626">075 8788 6626</a>
+              </dd>
+            </div>
+            <div>
+              <dt>Comber</dt>
+              <dd>
+                56 Castle Street, BT23 5DZ<br />
+                <a href="tel:+442891872839">028 9187 2839</a>
+              </dd>
+            </div>
+          </dl>
+        </div>
+
+        <form class="ld-form" data-ld-form novalidate>
+          <div class="ld-form-row">
+            <label class="ld-field">
+              <span>Your name</span>
+              <input type="text" name="name" required autocomplete="name" placeholder="Full name" />
+            </label>
+            <label class="ld-field">
+              <span>Telephone</span>
+              <input type="tel" name="phone" required autocomplete="tel" placeholder="028 or 07..." />
+            </label>
+          </div>
+
+          <div class="ld-form-row">
+            <label class="ld-field">
+              <span>Preferred practice</span>
+              <select name="practice" data-ld-practice-select>
+                <option value="ballynahinch">Ballynahinch (028 9756 2676)</option>
+                <option value="banbridge">Banbridge (028 4066 2645)</option>
+                <option value="comber">Comber (028 9187 2839)</option>
+              </select>
+            </label>
+            <label class="ld-field">
+              <span>Appointment type</span>
+              <select name="careType">
+                <option value="New NHS patient (Ballynahinch)">New NHS patient (Ballynahinch)</option>
+                <option value="Routine check-up (existing patient)">Routine check-up (existing patient)</option>
+                <option value="Dental hygienist">Dental hygienist</option>
+                <option value="Tooth whitening or cosmetic dentistry">Tooth whitening or cosmetic dentistry</option>
+                <option value="White fillings or crowns">White fillings or crowns</option>
+                <option value="Non-surgical anti-wrinkle treatment">Non-surgical anti-wrinkle treatment</option>
+                <option value="Emergency care (registered patient)">Emergency care (registered patient)</option>
+              </select>
+            </label>
+          </div>
+
+          <label class="ld-field">
+            <span>Preferred days or clinical notes</span>
+            <textarea
+              name="notes"
+              rows="3"
+              placeholder="Share preferred appointment days, new patient enquiry details or urgent symptoms for triage."
+            ></textarea>
+          </label>
+
+          <div class="ld-form-foot">
+            <button type="submit" class="ld-btn ld-btn-slate" data-ld-submit-btn>
+              Prepare Ballynahinch call summary
+            </button>
+            <p class="ld-form-status" role="status" aria-live="polite" data-ld-status></p>
+          </div>
+        </form>
+      </div>
+    </section>
+
+    <section class="ld-section ld-map-band" id="location" aria-label="Lawson Dental Ballynahinch map">
+      <div class="ld-wrap">
+        <LocalAreaMap
+          id="ld-map"
+          kicker=""
+          businessName="Lawson Dental"
+          address="11 Main Street, Ballynahinch, BT24 8DN"
+          lat={54.40336}
+          lon={-5.896179}
+          tone="light"
+          spanKm={16}
+          mapHref={LAWSON_MAPS_HREF}
+          markers={LAWSON_MAP_MARKERS}
+        />
+      </div>
+    </section>
+  </main>
+
+  <footer class="ld-footer">
+    <div class="ld-wrap ld-footer-inner">
+      <div>
+        <strong class="ld-footer-brand">Lawson Dental</strong>
+        <p class="ld-footer-addr">11 Main Street, Ballynahinch, Co. Down, BT24 8DN</p>
+      </div>
+      <div class="ld-footer-links">
+        <a href="tel:+442897562676">Ballynahinch 028 9756 2676</a>
+        <a href="tel:+442840662645">Banbridge 028 4066 2645</a>
+        <a href="tel:+442891872839">Comber 028 9187 2839</a>
+        <a href={LAWSON_MAPS_HREF} target="_blank" rel="noopener noreferrer">Directions ↗</a>
+      </div>
+    </div>
+  </footer>
+
+  <script is:inline define:vars={{ LAWSON_PRACTICES }}>
+    (() => {
+      const header = document.querySelector("[data-ld-header]");
+      const sentinel = document.querySelector("[data-ld-sentinel]");
+      if (header && sentinel && "IntersectionObserver" in window) {
+        const io = new IntersectionObserver(
+          (entries) => {
+            header.classList.toggle("is-scrolled", !entries[0].isIntersecting);
+          },
+          { rootMargin: "-72px 0px 0px 0px", threshold: 0 },
+        );
+        io.observe(sentinel);
+      }
+
+      const tabs = [...document.querySelectorAll("[data-ld-tab]")];
+      const panels = [...document.querySelectorAll("[data-ld-panel]")];
+      const ddWrap = document.querySelector("[data-ld-dd]");
+      const ddTrigger = ddWrap?.querySelector("[data-ld-dd-trigger]");
+      const ddPanel = ddWrap?.querySelector("[data-ld-dd-panel]");
+      const ddImg = ddWrap?.querySelector("[data-ld-dd-img]");
+      const ddNote = ddWrap?.querySelector("[data-ld-dd-note]");
+      const ddItems = ddWrap ? [...ddWrap.querySelectorAll("[data-ld-dd-item]")] : [];
+      const practiceSelect = document.querySelector("[data-ld-practice-select]");
+      const submitBtn = document.querySelector("[data-ld-submit-btn]");
+
+      const syncSubmitLabel = (id) => {
+        const match = LAWSON_PRACTICES.find((p) => p.id === id) || LAWSON_PRACTICES[0];
+        if (submitBtn) submitBtn.textContent = `Prepare ${match.town} call summary`;
+      };
+
+      const activatePractice = (id) => {
+        tabs.forEach((tab) => {
+          const active = tab.dataset.ldTab === id;
+          tab.classList.toggle("is-active", active);
+          tab.setAttribute("aria-selected", active ? "true" : "false");
+        });
+        panels.forEach((panel) => {
+          panel.hidden = panel.dataset.ldPanel !== id;
+        });
+        const ddMatch = ddItems.find((i) => i.dataset.practiceTarget === id);
+        if (ddMatch) {
+          ddItems.forEach((i) => i.classList.toggle("is-active", i === ddMatch));
+          if (ddImg && ddMatch.dataset.img) ddImg.src = ddMatch.dataset.img;
+          if (ddNote && ddMatch.dataset.note) ddNote.textContent = ddMatch.dataset.note;
+        }
+      };
+
+      tabs.forEach((tab) => {
+        tab.addEventListener("click", () => {
+          if (tab.dataset.ldTab) activatePractice(tab.dataset.ldTab);
+        });
+      });
+
+      document.querySelectorAll("[data-ld-select-practice]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const id = btn.dataset.ldSelectPractice;
+          if (practiceSelect && id) {
+            practiceSelect.value = id;
+            practiceSelect.dispatchEvent(new Event("change", { bubbles: true }));
+            syncSubmitLabel(id);
+          }
+          const appoint = document.getElementById("appointments");
+          if (appoint) appoint.scrollIntoView({ behavior: "smooth" });
+        });
+      });
+
+      if (practiceSelect) {
+        practiceSelect.addEventListener("change", () => syncSubmitLabel(practiceSelect.value));
+      }
+
+      if (ddWrap && ddTrigger && ddPanel) {
+        const setOpen = (open) => {
+          ddPanel.hidden = !open;
+          ddTrigger.setAttribute("aria-expanded", open ? "true" : "false");
+          ddWrap.classList.toggle("is-open", open);
+        };
+        ddTrigger.addEventListener("click", (e) => {
+          e.stopPropagation();
+          setOpen(ddPanel.hidden);
+        });
+        document.addEventListener("click", (e) => {
+          if (!ddWrap.contains(e.target)) setOpen(false);
+        });
+        document.addEventListener("keydown", (e) => {
+          if (e.key === "Escape") setOpen(false);
+        });
+        ddItems.forEach((item) => {
+          const preview = () => {
+            ddItems.forEach((i) => i.classList.toggle("is-active", i === item));
+            if (ddImg && item.dataset.img) ddImg.src = item.dataset.img;
+            if (ddNote && item.dataset.note) ddNote.textContent = item.dataset.note;
+          };
+          item.addEventListener("mouseenter", preview);
+          item.addEventListener("focus", preview);
+          item.addEventListener("click", () => {
+            const id = item.dataset.practiceTarget;
+            if (id) {
+              activatePractice(id);
+              if (practiceSelect) {
+                practiceSelect.value = id;
+                practiceSelect.dispatchEvent(new Event("change", { bubbles: true }));
+                syncSubmitLabel(id);
+              }
+            }
+            setOpen(false);
+          });
+        });
+      }
+
+      const form = document.querySelector("[data-ld-form]");
+      const statusEl = document.querySelector("[data-ld-status]");
+      if (form) {
+        form.addEventListener("submit", (e) => {
+          e.preventDefault();
+          if (!form.reportValidity()) return;
+          const fd = new FormData(form);
+          const practiceId = String(fd.get("practice") || "ballynahinch");
+          const practice = LAWSON_PRACTICES.find((p) => p.id === practiceId) || LAWSON_PRACTICES[0];
+          const name = String(fd.get("name") || "").trim();
+          const careType = String(fd.get("careType") || "Dental appointment");
+          const subject = `${practice.town} appointment summary: ${name}`;
+          const body = [
+            `Practice: Lawson Dental ${practice.town} (${practice.address})`,
+            `Patient name: ${name}`,
+            `Telephone: ${fd.get("phone") || ""}`,
+            `Appointment type: ${careType}`,
+            `Notes: ${fd.get("notes") || "None"}`,
+          ].join("\n");
+
+          const ev = new CustomEvent("mm:enquiry", {
+            cancelable: true,
+            detail: {
+              to: practice.enquiryTo,
+              subject,
+              body,
+              url: practice.phoneHref,
+            },
+          });
+          const notHandled = window.dispatchEvent(ev);
+          if (notHandled && statusEl) {
+            statusEl.textContent = `Appointment summary ready. Call Lawson Dental ${practice.town} on ${practice.phone}.`;
+          }
+        });
+      }
+    })();
+  </script>
+</ConceptLayout>

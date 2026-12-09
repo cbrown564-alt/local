@@ -1,0 +1,650 @@
+---
+import ConceptLayout from "../_shell/ConceptLayout.astro";
+import LocalAreaMap from "../_shell/LocalAreaMap.astro";
+import {
+  ANNETTS_CONTACT,
+  ANNETTS_MAP_MARKERS,
+  ANNETTS_SPACES,
+  HEDGE_PRESETS,
+} from "./content";
+import "./styles.css";
+
+const initialSpace = ANNETTS_SPACES[0];
+const initialHedge = HEDGE_PRESETS[0];
+---
+
+<ConceptLayout
+  title="Annett's Garden Centre: Nursery, Cafe and Outdoor Living, Warrenpoint"
+  slug="annetts-garden-centre"
+  bodyClass="concept-page concept-annetts"
+  businessName={ANNETTS_CONTACT.businessName}
+  town="Warrenpoint"
+  bannerNote="The Mourne foothills nursery and Garden Room plates are indicative botanical visualisations. Enquiries prepare a telephone summary for 028 4177 3237."
+>
+  <header class="ag-header" data-ag-header>
+    <div class="ag-header-inner">
+      <a class="ag-brand" href="#top">Annett's Garden Centre</a>
+
+      <nav class="ag-nav" aria-label="Primary">
+        <div class="ag-dd-wrap" data-ag-dd>
+          <button
+            type="button"
+            class="ag-nav-link ag-dd-trigger"
+            aria-expanded="false"
+            aria-controls="ag-explore-menu"
+            data-ag-dd-trigger
+          >
+            <span>Explore</span>
+            <svg width="11" height="11" viewBox="0 0 12 12" fill="none" aria-hidden="true">
+              <path
+                d="M2.5 4.5L6 8l3.5-3.5"
+                stroke="currentColor"
+                stroke-width="1.5"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              />
+            </svg>
+          </button>
+          <div class="ag-dd-panel" id="ag-explore-menu" hidden data-ag-dd-panel>
+            <ul class="ag-dd-list">
+              {ANNETTS_SPACES.map((space, idx) => (
+                <li>
+                  <a
+                    href="#spaces"
+                    class:list={["ag-dd-item", idx === 0 && "is-active"]}
+                    data-ag-dd-item
+                    data-space-target={space.id}
+                    data-img={space.previewImg}
+                    data-note={space.previewNote}
+                  >
+                    <strong>{space.dropdownTitle}</strong>
+                    <span>{space.dropdownDesc}</span>
+                  </a>
+                </li>
+              ))}
+            </ul>
+            <div class="ag-dd-preview" aria-hidden="true">
+              <div class="ag-dd-photo">
+                <img
+                  src={initialSpace.previewImg}
+                  alt=""
+                  width="640"
+                  height="357"
+                  data-ag-dd-img
+                />
+              </div>
+              <p class="ag-dd-note" data-ag-dd-note>{initialSpace.previewNote}</p>
+            </div>
+          </div>
+        </div>
+        <a class="ag-nav-link" href="#estimator">Hedge estimator</a>
+        <a class="ag-nav-link" href="#visit">Gift vouchers</a>
+        <a class="ag-nav-link" href="#location">Rath Road</a>
+      </nav>
+
+      <div class="ag-header-actions">
+        <a class="ag-header-tel" href={ANNETTS_CONTACT.phoneHref}>{ANNETTS_CONTACT.phone}</a>
+        <a class="ag-header-cta" href="#visit">Plan a visit</a>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="ag-hero" aria-labelledby="ag-hero-title">
+      <div class="ag-sentinel" aria-hidden="true" data-ag-sentinel></div>
+
+      <div class="ag-wrap ag-hero-grid">
+        <div class="ag-hero-copy">
+          <h1 id="ag-hero-title" class="ag-reveal ag-reveal-1">
+            Mourne foothills plants, trees and garden living.
+          </h1>
+          <p class="ag-reveal ag-reveal-2">
+            Family-run Warrenpoint garden centre offering seasonal plants, hedging, ornamental trees,
+            The Garden Room cafe and The Aviary floral boutique.
+          </p>
+          <a class="ag-btn ag-reveal ag-reveal-3" href="#estimator">Estimate hedging plants</a>
+        </div>
+
+        <div class="ag-hero-frame ag-reveal ag-reveal-3">
+          <div class="ag-hero-media">
+            <picture>
+              <source
+                srcset="/media/concepts/annetts-garden-centre/annetts-nursery-hero-640.webp 640w, /media/concepts/annetts-garden-centre/annetts-nursery-hero-1265.webp 1265w"
+                sizes="(max-width: 900px) 92vw, 620px"
+                type="image/webp"
+              />
+              <img
+                src="/media/concepts/annetts-garden-centre/annetts-nursery-hero.jpg"
+                alt="Warrenpoint garden nursery benches stocked with evergreens, shrubs and terracotta pots beneath the Mourne foothills"
+                width="1376"
+                height="768"
+                loading="eager"
+              />
+            </picture>
+          </div>
+          <div class="ag-hero-foot">
+            <p class="ag-hero-caption">Indicative Warrenpoint nursery and Mourne foothills visualisation.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="ag-section ag-spaces" id="spaces" aria-labelledby="ag-spaces-title">
+      <div class="ag-wrap">
+        <div class="ag-section-head">
+          <h2 id="ag-spaces-title">Four spaces to explore on Rath Road.</h2>
+          <div class="ag-tabs" role="tablist" aria-label="On-site spaces and partners">
+            {ANNETTS_SPACES.map((space, idx) => (
+              <button
+                type="button"
+                role="tab"
+                id={`ag-tab-${space.id}`}
+                aria-selected={idx === 0 ? "true" : "false"}
+                aria-controls={`ag-panel-${space.id}`}
+                class:list={["ag-tab", idx === 0 && "is-active"]}
+                data-ag-tab={space.id}
+              >
+                {space.label}
+              </button>
+            ))}
+          </div>
+        </div>
+
+        <div class="ag-spaces-grid">
+          <div class="ag-spaces-stage">
+            {ANNETTS_SPACES.map((space, idx) => (
+              <div
+                id={`ag-panel-${space.id}`}
+                role="tabpanel"
+                aria-labelledby={`ag-tab-${space.id}`}
+                class="ag-panel"
+                hidden={idx !== 0}
+                data-ag-panel={space.id}
+              >
+                <h3>{space.heading}</h3>
+                <p class="ag-body">{space.body}</p>
+                <dl class="ag-ledger">
+                  {space.ledger.map((row) => (
+                    <div class="ag-ledger-row">
+                      <dt>{row.label}</dt>
+                      <dd>{row.value}</dd>
+                    </div>
+                  ))}
+                </dl>
+              </div>
+            ))}
+          </div>
+
+          <aside class="ag-spaces-aside">
+            <figure class="ag-plate">
+              <picture>
+                <source
+                  srcset="/media/concepts/annetts-garden-centre/annetts-garden-room-640.webp 640w, /media/concepts/annetts-garden-centre/annetts-garden-room-1265.webp 1265w"
+                  sizes="(max-width: 900px) 92vw, 520px"
+                  type="image/webp"
+                />
+                <img
+                  src="/media/concepts/annetts-garden-centre/annetts-garden-room.jpg"
+                  alt="Daylit garden centre cafe seating and floral boutique displays with indoor greenery and ceramics"
+                  width="1376"
+                  height="768"
+                  loading="lazy"
+                />
+              </picture>
+              <figcaption>Indicative Garden Room cafe and floral boutique visualisation.</figcaption>
+            </figure>
+
+            <dl class="ag-site-bar">
+              <div>
+                <dt>Address</dt>
+                <dd>{ANNETTS_CONTACT.shortAddress}</dd>
+              </div>
+              <div>
+                <dt>Monday to Saturday</dt>
+                <dd>08:00 to 18:00</dd>
+              </div>
+              <div>
+                <dt>Telephone</dt>
+                <dd><a href={ANNETTS_CONTACT.phoneHref}>{ANNETTS_CONTACT.phone}</a></dd>
+              </div>
+            </dl>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <section class="ag-section ag-estimator" id="estimator" aria-labelledby="ag-estimator-title">
+      <div class="ag-wrap ag-estimator-grid">
+        <div class="ag-estimator-controls">
+          <h2 id="ag-estimator-title">Estimate hedging and border quantities before you call.</h2>
+          <p class="ag-dark-body">
+            Select your hedge or border style, run length and planting pattern to calculate plant
+            numbers and compost bags for the nursery counter.
+          </p>
+
+          <div class="ag-control-group">
+            <span class="ag-control-label" id="ag-species-label">Hedge or border type</span>
+            <div class="ag-seg-dark" role="radiogroup" aria-labelledby="ag-species-label">
+              {HEDGE_PRESETS.map((preset, idx) => (
+                <button
+                  type="button"
+                  role="radio"
+                  aria-checked={idx === 0 ? "true" : "false"}
+                  class:list={["ag-seg-btn", idx === 0 && "is-active"]}
+                  data-ag-species={preset.id}
+                >
+                  {preset.label}
+                </button>
+              ))}
+            </div>
+          </div>
+
+          <div class="ag-control-group">
+            <label class="ag-control-label" for="ag-length-range">
+              Planting run length: <span class="ag-length-val" data-ag-length-val>15 metres</span>
+            </label>
+            <div class="ag-length-row">
+              <button
+                type="button"
+                class="ag-step-btn"
+                aria-label="Decrease run length by 1 metre"
+                data-ag-step="-1"
+              >
+                -
+              </button>
+              <input
+                id="ag-length-range"
+                class="ag-range"
+                type="range"
+                min="2"
+                max="80"
+                step="1"
+                value="15"
+                data-ag-length-range
+              />
+              <button
+                type="button"
+                class="ag-step-btn"
+                aria-label="Increase run length by 1 metre"
+                data-ag-step="1"
+              >
+                +
+              </button>
+            </div>
+          </div>
+
+          <div class="ag-control-group">
+            <span class="ag-control-label" id="ag-row-label">Planting layout</span>
+            <div class="ag-seg-dark" role="radiogroup" aria-labelledby="ag-row-label">
+              <button
+                type="button"
+                role="radio"
+                aria-checked="true"
+                class="ag-seg-btn is-active"
+                data-ag-row="single"
+              >
+                Single row
+              </button>
+              <button
+                type="button"
+                role="radio"
+                aria-checked="false"
+                class="ag-seg-btn"
+                data-ag-row="double"
+              >
+                Staggered double row
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <div class="ag-estimator-output">
+          <dl class="ag-est-ledger" aria-live="polite">
+            <div class="ag-est-row">
+              <dt>Recommended plants</dt>
+              <dd class="ag-est-count" data-ag-out-plants>26 Laurel plants</dd>
+            </div>
+            <div class="ag-est-row">
+              <dt>Planting spacing</dt>
+              <dd data-ag-out-spacing>{initialHedge.spacingCm} cm centres (single row)</dd>
+            </div>
+            <div class="ag-est-row">
+              <dt>Compost &amp; mulch</dt>
+              <dd data-ag-out-bags>5 bags (50L compost or bark mulch)</dd>
+            </div>
+          </dl>
+
+          <p class="ag-est-note" data-ag-out-note>{initialHedge.note}</p>
+
+          <button type="button" class="ag-btn" data-ag-prefill>
+            Use estimate in nursery enquiry
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <section class="ag-section ag-visit" id="visit" aria-labelledby="ag-visit-title">
+      <div class="ag-wrap ag-visit-grid">
+        <div class="ag-visit-info">
+          <h2 id="ag-visit-title">Plan a visit, order gift vouchers or ring the nursery.</h2>
+          <p class="ag-body">
+            Gift vouchers are printed in store and posted the next working day. Sunday hours vary
+            seasonally between the nursery and cafe, so please ring {ANNETTS_CONTACT.phone} before
+            travelling on Sunday.
+          </p>
+
+          <dl class="ag-contact-ledger">
+            <div>
+              <dt>Telephone</dt>
+              <dd><a href={ANNETTS_CONTACT.phoneHref}>{ANNETTS_CONTACT.phone}</a></dd>
+            </div>
+            <div>
+              <dt>Address</dt>
+              <dd>{ANNETTS_CONTACT.address}</dd>
+            </div>
+            <div>
+              <dt>Monday to Saturday</dt>
+              <dd>08:00 to 18:00</dd>
+            </div>
+            <div>
+              <dt>Sunday opening</dt>
+              <dd>Varies seasonally; ring 028 4177 3237 before travelling</dd>
+            </div>
+            <div>
+              <dt>Gift vouchers</dt>
+              <dd>Printed in store and posted next working day</dd>
+            </div>
+          </dl>
+        </div>
+
+        <form class="ag-form" data-ag-form novalidate>
+          <div class="ag-form-row">
+            <label class="ag-field">
+              <span>Your name</span>
+              <input type="text" name="name" required autocomplete="name" placeholder="Full name" />
+            </label>
+            <label class="ag-field">
+              <span>Telephone</span>
+              <input type="tel" name="phone" required autocomplete="tel" placeholder="028 or 07..." />
+            </label>
+          </div>
+
+          <div class="ag-form-row">
+            <label class="ag-field">
+              <span>Area of enquiry</span>
+              <select name="department" data-ag-dept-select>
+                <option value="Our nursery & seasonal plants">Our nursery &amp; seasonal plants</option>
+                <option value="Hedging & ornamental trees">Hedging &amp; ornamental trees</option>
+                <option value="Gift vouchers (posted next working day)">Gift vouchers (posted next working day)</option>
+                <option value="The Aviary floral boutique">The Aviary floral boutique</option>
+                <option value="Landscaping & trade partners">Landscaping &amp; trade partners</option>
+              </select>
+            </label>
+            <label class="ag-field">
+              <span>Planned visit date</span>
+              <input type="date" name="visitDate" />
+            </label>
+          </div>
+
+          <label class="ag-field">
+            <span>Plant list, voucher details or hedging notes</span>
+            <textarea
+              name="notes"
+              rows="4"
+              data-ag-notes
+              placeholder="Share plant varieties, boundary lengths, gift voucher amounts or Sunday timing questions."
+            ></textarea>
+          </label>
+
+          <div class="ag-form-foot">
+            <button type="submit" class="ag-btn ag-btn-forest">Prepare telephone summary</button>
+            <p class="ag-form-status" role="status" aria-live="polite" data-ag-status></p>
+          </div>
+        </form>
+      </div>
+    </section>
+
+    <section class="ag-section ag-map-band" id="location" aria-label="Annett's Garden Centre map">
+      <div class="ag-wrap">
+        <LocalAreaMap
+          id="ag-map"
+          kicker=""
+          businessName={ANNETTS_CONTACT.businessName}
+          address={ANNETTS_CONTACT.shortAddress}
+          lat={54.108162}
+          lon={-6.235031}
+          tone="light"
+          spanKm={16}
+          mapHref={ANNETTS_CONTACT.mapsHref}
+          markers={ANNETTS_MAP_MARKERS}
+        />
+      </div>
+    </section>
+  </main>
+
+  <footer class="ag-footer">
+    <div class="ag-wrap ag-footer-inner">
+      <div>
+        <strong class="ag-footer-brand">{ANNETTS_CONTACT.businessName}</strong>
+        <p class="ag-footer-addr">{ANNETTS_CONTACT.address}</p>
+      </div>
+      <div class="ag-footer-links">
+        <a href={ANNETTS_CONTACT.phoneHref}>{ANNETTS_CONTACT.phone}</a>
+        <a href="#estimator">Hedge estimator</a>
+        <a href="#spaces">On-site spaces</a>
+        <a href={ANNETTS_CONTACT.mapsHref} target="_blank" rel="noopener noreferrer">Directions ↗</a>
+      </div>
+    </div>
+  </footer>
+
+  <script is:inline define:vars={{ HEDGE_PRESETS, ENQUIRY_TO: ANNETTS_CONTACT.enquiryTo }}>
+    (() => {
+      const header = document.querySelector("[data-ag-header]");
+      const sentinel = document.querySelector("[data-ag-sentinel]");
+      if (header && sentinel && "IntersectionObserver" in window) {
+        const io = new IntersectionObserver(
+          (entries) => {
+            header.classList.toggle("is-scrolled", !entries[0].isIntersecting);
+          },
+          { rootMargin: "-72px 0px 0px 0px", threshold: 0 },
+        );
+        io.observe(sentinel);
+      }
+
+      const tabs = [...document.querySelectorAll("[data-ag-tab]")];
+      const panels = [...document.querySelectorAll("[data-ag-panel]")];
+      const ddWrap = document.querySelector("[data-ag-dd]");
+      const ddTrigger = ddWrap?.querySelector("[data-ag-dd-trigger]");
+      const ddPanel = ddWrap?.querySelector("[data-ag-dd-panel]");
+      const ddImg = ddWrap?.querySelector("[data-ag-dd-img]");
+      const ddNote = ddWrap?.querySelector("[data-ag-dd-note]");
+      const ddItems = ddWrap ? [...ddWrap.querySelectorAll("[data-ag-dd-item]")] : [];
+
+      const activateSpace = (id) => {
+        tabs.forEach((tab) => {
+          const active = tab.dataset.agTab === id;
+          tab.classList.toggle("is-active", active);
+          tab.setAttribute("aria-selected", active ? "true" : "false");
+        });
+        panels.forEach((panel) => {
+          panel.hidden = panel.dataset.agPanel !== id;
+        });
+        const match = ddItems.find((item) => item.dataset.spaceTarget === id);
+        if (match) {
+          ddItems.forEach((item) => item.classList.toggle("is-active", item === match));
+          if (ddImg && match.dataset.img) ddImg.src = match.dataset.img;
+          if (ddNote && match.dataset.note) ddNote.textContent = match.dataset.note;
+        }
+      };
+
+      tabs.forEach((tab) => {
+        tab.addEventListener("click", () => {
+          if (tab.dataset.agTab) activateSpace(tab.dataset.agTab);
+        });
+      });
+
+      if (ddWrap && ddTrigger && ddPanel) {
+        const setOpen = (open) => {
+          ddPanel.hidden = !open;
+          ddTrigger.setAttribute("aria-expanded", open ? "true" : "false");
+          ddWrap.classList.toggle("is-open", open);
+        };
+        ddTrigger.addEventListener("click", (e) => {
+          e.stopPropagation();
+          setOpen(ddPanel.hidden);
+        });
+        document.addEventListener("click", (e) => {
+          if (!ddWrap.contains(e.target)) setOpen(false);
+        });
+        document.addEventListener("keydown", (e) => {
+          if (e.key === "Escape") setOpen(false);
+        });
+        ddItems.forEach((item) => {
+          const preview = () => {
+            ddItems.forEach((i) => i.classList.toggle("is-active", i === item));
+            if (ddImg && item.dataset.img) ddImg.src = item.dataset.img;
+            if (ddNote && item.dataset.note) ddNote.textContent = item.dataset.note;
+          };
+          item.addEventListener("mouseenter", preview);
+          item.addEventListener("focus", preview);
+          item.addEventListener("click", () => {
+            if (item.dataset.spaceTarget) activateSpace(item.dataset.spaceTarget);
+            setOpen(false);
+          });
+        });
+      }
+
+      /* Interactive Hedging & Planting Estimator */
+      const speciesBtns = [...document.querySelectorAll("[data-ag-species]")];
+      const rowBtns = [...document.querySelectorAll("[data-ag-row]")];
+      const rangeInput = document.querySelector("[data-ag-length-range]");
+      const lengthVal = document.querySelector("[data-ag-length-val]");
+      const stepBtns = [...document.querySelectorAll("[data-ag-step]")];
+      const outPlants = document.querySelector("[data-ag-out-plants]");
+      const outSpacing = document.querySelector("[data-ag-out-spacing]");
+      const outBags = document.querySelector("[data-ag-out-bags]");
+      const outNote = document.querySelector("[data-ag-out-note]");
+      const prefillBtn = document.querySelector("[data-ag-prefill]");
+      const deptSelect = document.querySelector("[data-ag-dept-select]");
+      const notesField = document.querySelector("[data-ag-notes]");
+
+      let activeSpecies = HEDGE_PRESETS[0];
+      let runMetres = 15;
+      let rowMode = "single";
+
+      const computeEstimate = () => {
+        const spacingM = activeSpecies.spacingCm / 100;
+        const baseCount = Math.ceil(runMetres / spacingM) + 1;
+        const plants = rowMode === "double" ? Math.round(baseCount * 1.65) : baseCount;
+        const rowMultiplier = rowMode === "double" ? 1.5 : 1;
+        const bags = Math.max(1, Math.ceil((runMetres / 10) * activeSpecies.bagsPer10m * rowMultiplier));
+        return { plants, bags };
+      };
+
+      const renderEstimate = () => {
+        const { plants, bags } = computeEstimate();
+        const layoutText = rowMode === "double" ? "staggered double row" : "single row";
+        if (lengthVal) lengthVal.textContent = `${runMetres} ${runMetres === 1 ? "metre" : "metres"}`;
+        if (outPlants) outPlants.textContent = `${plants} ${activeSpecies.label} plants`;
+        if (outSpacing) outSpacing.textContent = `${activeSpecies.spacingCm} cm centres (${layoutText})`;
+        if (outBags) outBags.textContent = `${bags} ${bags === 1 ? "bag" : "bags"} (50L compost or bark mulch)`;
+        if (outNote) outNote.textContent = activeSpecies.note;
+      };
+
+      speciesBtns.forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const found = HEDGE_PRESETS.find((p) => p.id === btn.dataset.agSpecies);
+          if (!found) return;
+          activeSpecies = found;
+          speciesBtns.forEach((b) => {
+            const active = b === btn;
+            b.classList.toggle("is-active", active);
+            b.setAttribute("aria-checked", active ? "true" : "false");
+          });
+          renderEstimate();
+        });
+      });
+
+      rowBtns.forEach((btn) => {
+        btn.addEventListener("click", () => {
+          rowMode = btn.dataset.agRow === "double" ? "double" : "single";
+          rowBtns.forEach((b) => {
+            const active = b === btn;
+            b.classList.toggle("is-active", active);
+            b.setAttribute("aria-checked", active ? "true" : "false");
+          });
+          renderEstimate();
+        });
+      });
+
+      if (rangeInput) {
+        rangeInput.addEventListener("input", () => {
+          runMetres = Number(rangeInput.value) || 15;
+          renderEstimate();
+        });
+      }
+
+      stepBtns.forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const delta = Number(btn.dataset.agStep) || 0;
+          runMetres = Math.min(80, Math.max(2, runMetres + delta));
+          if (rangeInput) rangeInput.value = String(runMetres);
+          renderEstimate();
+        });
+      });
+
+      if (prefillBtn) {
+        prefillBtn.addEventListener("click", () => {
+          const { plants, bags } = computeEstimate();
+          const layoutText = rowMode === "double" ? "staggered double row" : "single row";
+          if (deptSelect) {
+            deptSelect.value = "Hedging & ornamental trees";
+            deptSelect.dispatchEvent(new Event("change", { bubbles: true }));
+          }
+          if (notesField) {
+            notesField.value = `Hedging estimate: ${activeSpecies.label}, ${runMetres}m run (${layoutText}, ${activeSpecies.spacingCm} cm centres), approx. ${plants} plants and ${bags} bags of compost or mulch.`;
+          }
+          const visitEl = document.getElementById("visit");
+          if (visitEl) visitEl.scrollIntoView({ behavior: "smooth" });
+        });
+      }
+
+      renderEstimate();
+
+      const form = document.querySelector("[data-ag-form]");
+      const statusEl = document.querySelector("[data-ag-status]");
+      if (form) {
+        form.addEventListener("submit", (e) => {
+          e.preventDefault();
+          if (!form.reportValidity()) return;
+          const fd = new FormData(form);
+          const name = String(fd.get("name") || "").trim();
+          const dept = String(fd.get("department") || "Nursery enquiry");
+          const subject = `${dept} call summary: ${name}`;
+          const body = [
+            `Name: ${name}`,
+            `Telephone: ${fd.get("phone") || ""}`,
+            `Area of enquiry: ${dept}`,
+            `Planned visit date: ${fd.get("visitDate") || "Flexible"}`,
+            `Notes: ${fd.get("notes") || "None"}`,
+          ].join("\n");
+
+          const ev = new CustomEvent("mm:enquiry", {
+            cancelable: true,
+            detail: {
+              to: ENQUIRY_TO,
+              subject,
+              body,
+              url: "tel:+442841773237",
+            },
+          });
+          const notHandled = window.dispatchEvent(ev);
+          if (notHandled && statusEl) {
+            statusEl.textContent =
+              "Telephone summary ready. Ring Annett's Garden Centre on 028 4177 3237.";
+          }
+        });
+      }
+    })();
+  </script>
+</ConceptLayout>
