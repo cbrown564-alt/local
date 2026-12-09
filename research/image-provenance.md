@@ -2914,3 +2914,31 @@ Generated via `gemini-nano-banana-3` (`@google/genai` `v1beta` Interactions API,
 - `public/media/concepts/montalto-estate-front-door/w-ledge-3840.webp` — Vertical rise transition 4K RGBA wipe: full-width horizontal weathered Mourne granite terrace parapet coping slab.
 - `public/media/concepts/montalto-estate-front-door/w-doors-left-3840.webp` — Symmetrical parting transition 4K RGBA wipe (left half): Georgian panelled oak carriage house door.
 - `public/media/concepts/montalto-estate-front-door/w-doors-right-3840.webp` — Symmetrical parting transition 4K RGBA wipe (right half): Georgian panelled oak carriage house door.
+
+## Waves 9 & 10 — 4K Multi-Plane 2.5D Parallax Hero Stacks (9 December 2026)
+
+Generated via `nano-banana-parallax` (`layer_pipeline.mjs`, `gemini-nano-banana-3` 4K `3840x2160`, native 4-channel RGBA transparency for `z-mid` & `z-near`, cleaned via `clean-rgba` and verified via `inspect-alpha` and pixel-contrast QA):
+
+### Ardglass Marina (Wave 9)
+- `public/media/concepts/ardglass-marina/hero-scene-3840.webp` — 4K opaque blue-hour Ardglass harbour & glowing 10m stone lighthouse plate
+- `public/media/concepts/ardglass-marina/hero-mid-3840.webp` — 4K native-alpha RGBA moored cruising sailboat & slender white mast layer
+- `public/media/concepts/ardglass-marina/hero-near-3840.webp` — 4K native-alpha RGBA wet Mourne granite quay bollard & coiled hawser layer
+- Limits: Indicative 4K multi-plane Ardglass harbour visualisation; disclosed in visible caption and `ConceptLayout` bannerNote.
+
+### Annett's Garden Centre (Wave 9)
+- `public/media/concepts/annetts-garden-centre/hero-scene-3840.webp` — 4K opaque overcast County Down plant nursery walkway, Victorian glasshouse & misty Mourne foothills plate
+- `public/media/concepts/annetts-garden-centre/hero-mid-3840.webp` — 4K native-alpha RGBA terracotta-potted multi-stem olive tree & lavender pots layer
+- `public/media/concepts/annetts-garden-centre/hero-near-3840.webp` — 4K native-alpha RGBA overhanging Irish fern fronds & ivy canopy layer
+- Limits: Indicative 4K multi-plane Warrenpoint nursery visualisation; disclosed in visible caption and `ConceptLayout` bannerNote.
+
+### Samuel's Antique Emporium (Wave 10)
+- `public/media/concepts/samuels-antiques/hero-scene-3840.webp` — 4K opaque chiaroscuro Georgian panelled salon, sunlit sash window, Victorian mahogany chest & gilt mirror plate
+- `public/media/concepts/samuels-antiques/hero-mid-3840.webp` — 4K native-alpha RGBA carved walnut pedestal table, five-branch antique brass candelabra & porcelain ginger jar layer
+- `public/media/concepts/samuels-antiques/hero-near-3840.webp` — 4K native-alpha RGBA dark mahogany Georgian doorway architrave & olive-velvet drapery layer
+- Limits: Indicative 4K multi-plane Ballynahinch antiques salon visualisation; disclosed in visible caption and `ConceptLayout` bannerNote.
+
+### Killyleagh Yacht Club (Wave 10)
+- `public/media/concepts/killyleagh-yacht-club/hero-scene-3840.webp` — 4K opaque sunlit Strangford Lough water, green County Down drumlins & distant racing fleet plate
+- `public/media/concepts/killyleagh-yacht-club/hero-mid-3840.webp` — 4K native-alpha RGBA heeled white racing keelboat & blank mainsail layer (left wake softly feathered)
+- `public/media/concepts/killyleagh-yacht-club/hero-near-3840.webp` — 4K native-alpha RGBA weathered oak slipway post, stainless cleat & coiled regatta-red halyard layer
+- Limits: Indicative 4K multi-plane Strangford Lough keelboat racing visualisation; disclosed in visible caption and `ConceptLayout` bannerNote.

@@ -1,0 +1,357 @@
+/* ==========================================================================
+   Nano Banana Parallax — Shared 4K Multi-Plane 2.5D Homepage Hero Stage
+   Three native-alpha 4K depth planes (z-scene + z-mid + z-near) with a
+   monumental Z-sandwiched cover title, reversible scroll choreography,
+   opposing fine-pointer depth, and reduced-motion settled framing.
+   ========================================================================== */
+
+body.concept-page.has-parallax-hero header {
+  position: fixed;
+  inset-block-start: var(--px-banner-offset, 0px);
+  inset-inline: 0;
+  z-index: 60;
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transform: translateY(-10px);
+  transition:
+    opacity 320ms cubic-bezier(0.22, 1, 0.36, 1),
+    transform 320ms cubic-bezier(0.22, 1, 0.36, 1),
+    visibility 0s linear 320ms;
+}
+
+body.concept-page.has-parallax-hero header.is-parallax-revealed {
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+  transform: translateY(0);
+  transition:
+    opacity 320ms cubic-bezier(0.22, 1, 0.36, 1),
+    transform 320ms cubic-bezier(0.22, 1, 0.36, 1),
+    visibility 0s linear 0s;
+}
+
+.mm-px-hero {
+  --px-bg: #101820;
+  --px-title-color: #f2f4f6;
+  --px-story-ink: #f2f4f6;
+  --px-story-muted: rgba(242, 244, 246, 0.86);
+  --px-accent: #d85231;
+  --px-accent-ink: #f8f8f6;
+  --px-title-font: inherit;
+  --px-body-font: inherit;
+  --px-title-y: 19%;
+  --px-title-size: clamp(3.8rem, min(11.5vw, 17.5dvh), 10.6rem);
+  --px-title-tracking: -0.035em;
+  --px-title-weight: 700;
+  --px-veil-rgb: 12, 24, 38;
+  --px-veil-alpha: 0;
+  position: relative;
+  height: 195svh;
+  background: var(--px-bg);
+  isolation: isolate;
+}
+
+.mm-px-stage {
+  position: sticky;
+  top: var(--px-banner-offset, 0px);
+  width: 100%;
+  height: calc(100svh - var(--px-banner-offset, 0px));
+  overflow: hidden;
+  background: var(--px-bg);
+}
+
+/* Shared 16:9 cover-sized overscan layer stack so z-scene, title, z-mid & z-near stay locked */
+.mm-px-canvas {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: max(108vw, calc(108svh * 16 / 9));
+  height: max(108svh, calc(108vw * 9 / 16));
+  transform: translate(-50%, -50%);
+  pointer-events: none;
+}
+
+.mm-px-layer {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  user-select: none;
+  -webkit-user-drag: none;
+  transform-origin: center center;
+}
+
+.mm-px-layer-scene {
+  z-index: 1;
+}
+
+.mm-px-cover {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+  padding-top: var(--px-title-y);
+  padding-inline: clamp(20px, 5vw, 72px);
+  text-align: center;
+  pointer-events: none;
+}
+
+.mm-px-cover-title {
+  margin: 0;
+  font-family: var(--px-title-font);
+  font-size: var(--px-title-size);
+  font-weight: var(--px-title-weight);
+  line-height: 0.94;
+  letter-spacing: var(--px-title-tracking);
+  color: var(--px-title-color);
+  text-shadow: none;
+  max-width: 14ch;
+  will-change: transform, opacity;
+}
+
+.mm-px-layer-mid {
+  z-index: 3;
+}
+
+.mm-px-layer-near {
+  z-index: 4;
+}
+
+/* Second beat: focused business story + CTA revealed as the visitor scrolls into the world */
+.mm-px-story-shell {
+  position: absolute;
+  inset: 0;
+  z-index: 5;
+  display: flex;
+  pointer-events: none;
+  padding: clamp(86px, 12dvh, 132px) clamp(24px, 6vw, 88px) clamp(52px, 8dvh, 88px);
+}
+
+.mm-px-story-shell[data-align="upper-center"] {
+  align-items: flex-start;
+  justify-content: center;
+  text-align: center;
+}
+
+.mm-px-story-shell[data-align="upper-left"] {
+  align-items: flex-start;
+  justify-content: flex-start;
+  text-align: left;
+}
+
+.mm-px-story-shell[data-align="upper-right"] {
+  align-items: flex-start;
+  justify-content: flex-end;
+  text-align: left;
+}
+
+.mm-px-story {
+  position: relative;
+  max-width: min(36rem, 86vw);
+  opacity: 0;
+  transform: translateY(22px);
+  pointer-events: none;
+  isolation: isolate;
+}
+
+.mm-px-story.is-interactive {
+  pointer-events: auto;
+}
+
+.mm-px-story::before {
+  content: "";
+  position: absolute;
+  inset: -44px -60px;
+  z-index: -1;
+  pointer-events: none;
+  background: radial-gradient(
+    closest-side,
+    rgba(var(--px-veil-rgb), var(--px-veil-alpha)) 0%,
+    rgba(var(--px-veil-rgb), calc(var(--px-veil-alpha) * 0.55)) 56%,
+    rgba(var(--px-veil-rgb), 0) 100%
+  );
+}
+
+.mm-px-story-heading {
+  margin: 0 0 clamp(12px, 1.8dvh, 18px);
+  font-family: var(--px-title-font);
+  font-size: clamp(2rem, min(4vw, 6.2dvh), 3.6rem);
+  font-weight: var(--px-title-weight);
+  line-height: 1.06;
+  letter-spacing: -0.024em;
+  color: var(--px-story-ink);
+  text-shadow: none;
+}
+
+.mm-px-story-body {
+  margin: 0 0 clamp(18px, 2.6dvh, 26px);
+  font-family: var(--px-body-font);
+  font-size: clamp(0.98rem, min(1.25vw, 2.2dvh), 1.12rem);
+  line-height: 1.56;
+  color: var(--px-story-muted);
+  text-shadow: none;
+}
+
+.mm-px-story-actions {
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  align-items: center;
+}
+
+.mm-px-story-shell[data-align="upper-center"] .mm-px-story-actions {
+  justify-content: center;
+}
+
+.mm-px-cta {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 46px;
+  padding: 0 24px;
+  border-radius: 2px;
+  border: 1px solid transparent;
+  background: var(--px-accent);
+  color: var(--px-accent-ink);
+  font-family: var(--px-body-font);
+  font-size: 0.92rem;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+  text-decoration: none;
+  cursor: pointer;
+  transition: transform 180ms cubic-bezier(0.22, 1, 0.36, 1), opacity 180ms ease;
+}
+
+.mm-px-cta:hover {
+  transform: translateY(-1px);
+  opacity: 0.94;
+}
+
+.mm-px-cta--ghost {
+  background: rgba(var(--px-veil-rgb), 0.16);
+  color: var(--px-story-ink);
+  border-color: currentColor;
+  backdrop-filter: blur(8px);
+}
+
+/* Subtle bottom disclosure bar so generated imagery stays visibly disclosed */
+.mm-px-caption {
+  position: absolute;
+  inset-inline: clamp(18px, 3vw, 44px);
+  bottom: clamp(14px, 2.2dvh, 24px);
+  z-index: 6;
+  margin: 0;
+  font-family: var(--px-body-font);
+  font-size: 0.78rem;
+  line-height: 1.4;
+  color: var(--px-caption-color, rgba(242, 244, 246, 0.82));
+  text-align: right;
+  pointer-events: none;
+}
+
+.mm-px-caption span {
+  display: inline-block;
+  padding: 4px 10px;
+  border-radius: 2px;
+  background: var(--px-caption-bg, rgba(12, 20, 28, 0.42));
+}
+
+/* Reduced motion & deterministic reduced-motion QA settled frame */
+@media (prefers-reduced-motion: reduce) {
+  body.concept-page.has-parallax-hero header {
+    opacity: 1;
+    visibility: visible;
+    pointer-events: auto;
+    transform: none;
+  }
+
+  .mm-px-hero {
+    height: auto;
+  }
+
+  .mm-px-stage {
+    position: relative;
+    height: clamp(560px, 88svh, 860px);
+  }
+
+  .mm-px-cover {
+    padding-top: clamp(78px, 12dvh, 118px);
+  }
+
+  .mm-px-cover-title {
+    font-size: clamp(3rem, min(8vw, 12dvh), 7.4rem);
+  }
+
+  .mm-px-story-shell {
+    align-items: flex-end !important;
+    padding-bottom: clamp(54px, 8dvh, 84px);
+  }
+
+  .mm-px-story {
+    opacity: 1 !important;
+    transform: none !important;
+    pointer-events: auto !important;
+  }
+}
+
+body.is-reduced-motion.has-parallax-hero header {
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+  transform: none;
+}
+
+body.is-reduced-motion .mm-px-hero {
+  height: auto;
+}
+
+body.is-reduced-motion .mm-px-stage {
+  position: relative;
+  height: clamp(560px, 88svh, 860px);
+}
+
+body.is-reduced-motion .mm-px-cover {
+  padding-top: clamp(78px, 12dvh, 118px);
+}
+
+body.is-reduced-motion .mm-px-cover-title {
+  font-size: clamp(3rem, min(8vw, 12dvh), 7.4rem);
+}
+
+body.is-reduced-motion .mm-px-story-shell {
+  align-items: flex-end !important;
+  padding-bottom: clamp(54px, 8dvh, 84px);
+}
+
+body.is-reduced-motion .mm-px-story {
+  opacity: 1 !important;
+  transform: none !important;
+  pointer-events: auto !important;
+}
+
+@media (max-width: 720px) {
+  .mm-px-hero {
+    height: 155svh;
+  }
+
+  .mm-px-cover {
+    padding-top: max(16svh, 88px);
+  }
+
+  .mm-px-cover-title {
+    font-size: clamp(2.8rem, 13.5vw, 4.6rem);
+  }
+
+  .mm-px-story-shell {
+    padding: 84px 20px 58px;
+  }
+
+  .mm-px-caption {
+    text-align: left;
+  }
+}

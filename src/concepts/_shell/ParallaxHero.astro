@@ -1,0 +1,126 @@
+---
+import "./parallax-hero.css";
+
+interface Props {
+  id?: string;
+  sectionClass?: string;
+  ariaLabel: string;
+  sceneSrc: string;
+  sceneAlt: string;
+  midSrc: string;
+  nearSrc: string;
+  coverTitle: string;
+  storyHeading: string;
+  storyBody: string;
+  primaryCtaLabel: string;
+  primaryCtaHref: string;
+  secondaryCtaLabel?: string;
+  secondaryCtaHref?: string;
+  secondaryDialogId?: string;
+  caption: string;
+  align?: "upper-center" | "upper-left" | "upper-right";
+  sceneVec?: string;
+  midVec?: string;
+  nearVec?: string;
+  titleDrift?: string;
+  styleVars?: string;
+}
+
+const {
+  id,
+  sectionClass = "",
+  ariaLabel,
+  sceneSrc,
+  sceneAlt,
+  midSrc,
+  nearSrc,
+  coverTitle,
+  storyHeading,
+  storyBody,
+  primaryCtaLabel,
+  primaryCtaHref,
+  secondaryCtaLabel,
+  secondaryCtaHref,
+  secondaryDialogId,
+  caption,
+  align = "upper-center",
+  sceneVec,
+  midVec,
+  nearVec,
+  titleDrift,
+  styleVars,
+} = Astro.props;
+---
+
+<section
+  id={id}
+  class={`mm-px-hero ${sectionClass}`.trim()}
+  aria-label={ariaLabel}
+  data-parallax-hero
+  data-scene-vec={sceneVec}
+  data-mid-vec={midVec}
+  data-near-vec={nearVec}
+  data-title-drift={titleDrift}
+  style={styleVars}
+>
+  <div class="mm-px-stage">
+    <div class="mm-px-canvas">
+      <img
+        class="mm-px-layer mm-px-layer-scene"
+        data-px-scene
+        src={sceneSrc}
+        alt={sceneAlt}
+        width="3840"
+        height="2160"
+        fetchpriority="high"
+      />
+      <div class="mm-px-cover" data-px-cover>
+        <h1 class="mm-px-cover-title" data-qa-label="cover-h1">{coverTitle}</h1>
+      </div>
+      <img
+        class="mm-px-layer mm-px-layer-mid"
+        data-px-mid
+        src={midSrc}
+        alt=""
+        width="3840"
+        height="2160"
+        fetchpriority="high"
+      />
+      <img
+        class="mm-px-layer mm-px-layer-near"
+        data-px-near
+        src={nearSrc}
+        alt=""
+        width="3840"
+        height="2160"
+        fetchpriority="high"
+      />
+    </div>
+
+    <div class="mm-px-story-shell" data-align={align}>
+      <div class="mm-px-story" data-px-story>
+        <h2 class="mm-px-story-heading" data-qa-label="story-h2">{storyHeading}</h2>
+        <p class="mm-px-story-body" data-qa-label="story-body">{storyBody}</p>
+        <div class="mm-px-story-actions">
+          <a class="mm-px-cta" href={primaryCtaHref}>{primaryCtaLabel}</a>
+          {secondaryDialogId && secondaryCtaLabel && (
+            <button
+              type="button"
+              class="mm-px-cta mm-px-cta--ghost"
+              data-specimen-open={secondaryDialogId}
+            >
+              {secondaryCtaLabel}
+            </button>
+          )}
+          {!secondaryDialogId && secondaryCtaHref && secondaryCtaLabel && (
+            <a class="mm-px-cta mm-px-cta--ghost" href={secondaryCtaHref}>
+              {secondaryCtaLabel}
+            </a>
+          )}
+        </div>
+      </div>
+    </div>
+
+    <p class="mm-px-caption"><span>{caption}</span></p>
+  </div>
+</section>
