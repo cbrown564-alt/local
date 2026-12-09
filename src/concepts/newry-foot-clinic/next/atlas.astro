@@ -1,0 +1,202 @@
+---
+/* Direction B — "The Atlas". The foot is the way in. A cut-paper relief of
+   the sole sits where a hero photograph would, and choosing a part of it is
+   the first thing a visitor does. Leads with the question people arrive with. */
+import ConceptLayout from "../../_shell/ConceptLayout.astro";
+import FootFinder from "./FootFinder.astro";
+import RequestForm from "./RequestForm.astro";
+import { ACCESS, CLINIC, FEES, TEAM, fee } from "./clinic-data";
+import "./atlas.css";
+
+const fontHref =
+  "https://fonts.googleapis.com/css2?family=Gloock&family=Hanken+Grotesk:wght@400;500;600;700&display=swap";
+
+const firstVisit = [
+  {
+    title: "We listen first",
+    body: "We take your full history: medication, lifestyle, past injuries, how active you are and what your working day asks of your feet.",
+  },
+  {
+    title: "We examine and explain",
+    body: "Your podiatrist forms a complete diagnosis and a management plan, and talks you through it, before any treatment takes place.",
+  },
+  {
+    title: "We treat",
+    body: "The aim is simple: reduce your pain, treat what is causing it, and get you back to normal.",
+  },
+];
+
+const surgery = [
+  { q: "Will it hurt?", a: "The toe is anaesthetised first. The procedure itself is painless." },
+  { q: "Does it work?", a: "Nail surgery using phenol has a 95% success rate, and the risk of complications is very small." },
+  { q: "What should I bring?", a: "A list of any medication you take, and a roomy slipper or sandal to go home in." },
+  { q: "Can I drive home?", a: "No. Bring someone to drive you, as your car insurance will not cover you after surgery." },
+  { q: "What happens after?", a: "We see you again a few days later to review and re-dress the toe." },
+];
+---
+
+<ConceptLayout
+  title="Newry Foot Clinic: Podiatrists on John Mitchel Place, Newry"
+  slug="newry-foot-clinic"
+  bodyClass="concept-page concept-nfc-atlas"
+  businessName="Newry Foot Clinic"
+  town="Newry"
+  fontHref={fontHref}
+  bannerNote="Direction B of three: The Atlas. The foot is a drawn relief, not a medical image, and the guidance beside it is not a diagnosis. Fees, hours and team are as published by the clinic on 9 December 2026."
+>
+  <header class="na-header">
+    <div class="na-header-inner">
+      <a class="na-brand" href="#top">Newry Foot Clinic</a>
+      <nav class="na-nav" aria-label="Primary">
+        <a href="#top">Where it hurts</a>
+        <a href="#first-visit">Your first visit</a>
+        <a href="#fees">Treatments and fees</a>
+        <a href="#team">Podiatrists</a>
+        <a href="#visit">Find us</a>
+      </nav>
+      <div class="na-header-actions">
+        <a class="na-tel" href={CLINIC.phoneHref}>{CLINIC.phone}</a>
+        <a class="na-cta" href="#request">Request appointment</a>
+      </div>
+    </div>
+  </header>
+
+  <main id="top" class="na-main">
+    <section class="na-hero" aria-labelledby="na-h1">
+      <div class="na-wrap">
+        <FootFinder id="na-finder" caption="Right foot, seen from below">
+          <div slot="intro" class="na-hero-intro">
+            <h1 class="na-h1" id="na-h1">Where does<br />it <mark>hurt?</mark></h1>
+            <p class="na-lead">
+              Choose the spot. You'll see what it often is, what we do about it and what it costs.
+            </p>
+          </div>
+        </FootFinder>
+      </div>
+    </section>
+
+    <section class="na-band" aria-label="At a glance">
+      <dl class="na-wrap na-glance">
+        <div><dt>Three podiatrists</dt><dd>All HCPC registered</dd></div>
+        <div><dt>First visit</dt><dd>£50</dd></div>
+        <div><dt>Open</dt><dd>Monday to Friday, 9 to 5</dd></div>
+        <div><dt>Ground floor</dt><dd>On-street parking outside</dd></div>
+      </dl>
+    </section>
+
+    <section class="na-section" id="first-visit" aria-labelledby="na-first-h">
+      <div class="na-wrap na-first">
+        <h2 class="na-h2" id="na-first-h">What happens at your first visit.</h2>
+        <ol class="na-first-list">
+          {firstVisit.map((s) => (
+            <li>
+              <h3>{s.title}</h3>
+              <p>{s.body}</p>
+            </li>
+          ))}
+        </ol>
+        <p class="na-first-foot">
+          An initial assessment is £50.{" "}
+          <a href="#request" data-request={fee("initial").option}>Request yours</a>
+        </p>
+      </div>
+    </section>
+
+    <section class="na-section na-fees" id="fees" aria-labelledby="na-fees-h">
+      <div class="na-wrap na-fees-grid">
+        <div class="na-fees-head">
+          <h2 class="na-h2" id="na-fees-h">Treatments and 2026 fees.</h2>
+          <p class="na-sub">Every price we charge, in one place. Call us if you would like to talk any of them through.</p>
+        </div>
+        <ul class="na-menu">
+          {FEES.map((f) => (
+            <li>
+              <div class="na-menu-line">
+                <h3>{f.name}</h3>
+                <i aria-hidden="true"></i>
+                <span>{f.from ? "from " : ""}{f.price}</span>
+              </div>
+              <p>{f.note}</p>
+              <a href="#request" data-request={f.option} aria-label={`Request ${f.name}`}>Request this</a>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </section>
+
+    <section class="na-section na-surgery" aria-labelledby="na-surgery-h">
+      <div class="na-wrap na-surgery-grid">
+        <div>
+          <h2 class="na-h2" id="na-surgery-h">Ingrown toenail surgery, plainly.</h2>
+          <p class="na-sub">
+            A painful ingrown nail, or part of it, is removed under local anaesthetic and treated
+            so that it does not grow back.
+          </p>
+          <a class="na-btn" href="#request" data-request={fee("surgery").option}>Ask about nail surgery · from £350</a>
+        </div>
+        <dl class="na-qa">
+          {surgery.map((s) => (
+            <div>
+              <dt>{s.q}</dt>
+              <dd>{s.a}</dd>
+            </div>
+          ))}
+        </dl>
+      </div>
+    </section>
+
+    <section class="na-section" id="team" aria-labelledby="na-team-h">
+      <div class="na-wrap">
+        <h2 class="na-h2" id="na-team-h">Your podiatrists.</h2>
+        <ul class="na-team">
+          {TEAM.map((t) => (
+            <li>
+              <h3>{t.name}</h3>
+              <p class="na-role">{t.role} · {t.letters}</p>
+              <p>{t.line}</p>
+              <ul class="na-focus">
+                {t.focus.map((f) => <li>{f}</li>)}
+              </ul>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </section>
+
+    <section class="na-section na-visit" id="visit" aria-labelledby="na-visit-h">
+      <div class="na-wrap na-visit-grid">
+        <div>
+          <h2 class="na-h2" id="na-visit-h">Seven John Mitchel Place.</h2>
+          <ul class="na-access">
+            {ACCESS.map((a) => (
+              <li>
+                <strong>{a.label}</strong>
+                <span>{a.detail}</span>
+              </li>
+            ))}
+          </ul>
+          <p class="na-contact">
+            <a href={CLINIC.phoneHref}>{CLINIC.phone}</a>
+            <a href={CLINIC.mapsHref} target="_blank" rel="noopener noreferrer">Directions to {CLINIC.postcode}</a>
+          </p>
+          <p class="na-hours">{CLINIC.hours}. {CLINIC.closed}.</p>
+        </div>
+        <div class="na-request" id="request">
+          <h3>Request an appointment</h3>
+          <RequestForm askWho />
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="na-footer">
+    <div class="na-wrap na-footer-inner">
+      <p class="na-footer-mark">Newry Foot Clinic</p>
+      <p>{CLINIC.address}<br />{CLINIC.hours}</p>
+      <p>
+        <a href={CLINIC.phoneHref}>{CLINIC.phone}</a><br />
+        <a href={`mailto:${CLINIC.email}`}>{CLINIC.email}</a>
+      </p>
+    </div>
+  </footer>
+</ConceptLayout>

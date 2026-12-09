@@ -1,0 +1,300 @@
+/* Structure for the foot finder. Colour, type and surface come from the
+   direction that hosts it, through the --ff-* properties. */
+
+.ff {
+  display: grid;
+  grid-template-columns: minmax(200px, 0.72fr) minmax(0, 1.28fr);
+  gap: clamp(28px, 5vw, 80px);
+  align-items: center;
+}
+
+.ff-plate {
+  justify-self: center;
+  width: min(100%, var(--ff-plate-width, 340px));
+}
+
+.ff-svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  overflow: visible;
+}
+
+.ff-caption {
+  margin: 14px 0 0;
+  text-align: center;
+  font-size: 0.8125rem;
+  color: var(--ff-muted);
+}
+
+.ff-layer {
+  will-change: transform;
+}
+
+.ff-sil {
+  fill: var(--ff-sil, transparent);
+  stroke: var(--ff-sil-stroke, currentColor);
+  stroke-width: var(--ff-sil-width, 0.8);
+}
+
+.ff-band {
+  fill: var(--ff-band-fill, none);
+  stroke: var(--ff-band-stroke, currentColor);
+  stroke-width: 0.5;
+  filter: var(--ff-band-shadow, none);
+}
+
+.ff-band-0 { fill: var(--ff-b0, var(--ff-band-fill, none)); }
+.ff-band-1 { fill: var(--ff-b1, var(--ff-band-fill, none)); }
+.ff-band-2 { fill: var(--ff-b2, var(--ff-band-fill, none)); }
+.ff-band-3 { fill: var(--ff-b3, var(--ff-band-fill, none)); }
+.ff-band-4 { fill: var(--ff-b4, var(--ff-band-fill, none)); }
+.ff-band-5 { fill: var(--ff-b5, var(--ff-band-fill, none)); }
+
+.ff-hatch-line {
+  stroke: var(--ff-accent);
+  stroke-width: 1.1;
+}
+
+.ff-region {
+  fill: var(--ff-region-fill, var(--ff-accent));
+  opacity: 0;
+  cursor: pointer;
+  transition: opacity 220ms ease;
+}
+
+.ff-region:hover {
+  opacity: var(--ff-region-hover, 0.16);
+}
+
+.ff-region.is-on {
+  opacity: var(--ff-region-on, 0.3);
+}
+
+.ff-tendon {
+  fill: none;
+  stroke: var(--ff-sil-stroke, currentColor);
+  stroke-width: 0.8;
+  stroke-dasharray: 1.6 2;
+}
+
+.ff-pin {
+  cursor: pointer;
+}
+
+.ff-pin-halo {
+  fill: var(--ff-accent);
+  opacity: 0;
+  transition: opacity 220ms ease;
+}
+
+.ff-pin-dot {
+  fill: var(--ff-pin, #fff);
+  stroke: var(--ff-pin-stroke, currentColor);
+  stroke-width: 0.8;
+  transition: fill 220ms ease, stroke 220ms ease;
+}
+
+.ff-pin-n {
+  font-family: var(--ff-num-font, inherit);
+  font-size: 7px;
+  font-weight: 600;
+  line-height: 1;
+  fill: var(--ff-pin-ink, currentColor);
+  pointer-events: none;
+  transition: fill 220ms ease;
+}
+
+.ff-pin.is-on .ff-pin-halo {
+  opacity: 0.28;
+}
+
+.ff-pin.is-on .ff-pin-dot {
+  fill: var(--ff-accent);
+  stroke: var(--ff-accent);
+}
+
+.ff-pin.is-on .ff-pin-n {
+  fill: var(--ff-accent-ink, #fff);
+}
+
+.ff-keys {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.ff-key {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 44px;
+  padding: 8px 16px 8px 8px;
+  border: 1px solid var(--ff-line);
+  border-radius: var(--ff-radius, 999px);
+  background: var(--ff-key-bg, transparent);
+  color: inherit;
+  font: inherit;
+  font-size: 0.9375rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background 180ms ease, border-color 180ms ease, color 180ms ease;
+}
+
+.ff-key-whole {
+  padding-left: 16px;
+  border-style: dashed;
+}
+
+.ff-key-n {
+  display: grid;
+  place-items: center;
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  border: 1px solid var(--ff-line);
+  font-family: var(--ff-num-font, inherit);
+  font-size: 0.75rem;
+  font-weight: 600;
+  line-height: 1;
+}
+
+.ff-key:hover {
+  border-color: var(--ff-accent);
+}
+
+.ff-key.is-on {
+  background: var(--ff-accent);
+  border-color: var(--ff-accent);
+  border-style: solid;
+  color: var(--ff-accent-ink, #fff);
+}
+
+.ff-key.is-on .ff-key-n {
+  border-color: currentColor;
+}
+
+.ff-key:focus-visible,
+.ff-btn:focus-visible,
+.ff-link:focus-visible {
+  outline: 2px solid var(--ff-focus, var(--ff-accent));
+  outline-offset: 3px;
+}
+
+.ff-panels {
+  margin-top: clamp(22px, 3vw, 36px);
+  padding-top: clamp(22px, 3vw, 36px);
+  border-top: 1px solid var(--ff-line);
+  min-height: 21rem;
+}
+
+.ff-panel-title {
+  margin: 0;
+  font-family: var(--ff-title-font, inherit);
+  font-size: var(--ff-title-size, clamp(1.75rem, 3vw, 2.5rem));
+  font-weight: var(--ff-title-weight, 600);
+  line-height: 1.08;
+  letter-spacing: var(--ff-title-tracking, -0.02em);
+}
+
+.ff-panel-where {
+  margin: 10px 0 0;
+  max-width: 46ch;
+  color: var(--ff-muted);
+}
+
+.ff-often {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 8px;
+  margin: 18px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.ff-often li {
+  padding: 4px 12px;
+  border-radius: var(--ff-chip-radius, 999px);
+  background: var(--ff-chip, rgba(127, 127, 127, 0.14));
+  font-size: 0.875rem;
+  font-weight: 500;
+}
+
+.ff-panel-line {
+  margin: 18px 0 0;
+  max-width: 52ch;
+}
+
+.ff-care {
+  margin: 20px 0 0;
+  max-width: 30rem;
+}
+
+.ff-care div {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 9px 0;
+  border-bottom: 1px solid var(--ff-line);
+}
+
+.ff-care dt {
+  font-weight: 500;
+}
+
+.ff-care dd {
+  margin: 0;
+  font-family: var(--ff-num-font, inherit);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.ff-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px 22px;
+  margin-top: 24px;
+}
+
+.ff-btn {
+  display: inline-flex;
+  align-items: center;
+  min-height: 48px;
+  padding: 12px 22px;
+  border-radius: var(--ff-btn-radius, 999px);
+  background: var(--ff-accent);
+  color: var(--ff-accent-ink, #fff);
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.ff-link {
+  color: inherit;
+  font-weight: 500;
+  text-underline-offset: 4px;
+}
+
+@media (max-width: 820px) {
+  .ff {
+    grid-template-columns: 1fr;
+    gap: 28px;
+  }
+
+  .ff-plate {
+    width: min(58vw, 240px);
+  }
+
+  .ff-panels {
+    min-height: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ff-region,
+  .ff-pin-halo,
+  .ff-pin-dot,
+  .ff-key {
+    transition: none;
+  }
+}

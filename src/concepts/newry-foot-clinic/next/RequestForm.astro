@@ -1,0 +1,95 @@
+---
+/* Appointment request shared by the three directions. Sends through the
+   studio's mm:enquiry bus (on window) and falls back to the visitor's own
+   mail client, addressed to the clinic. Skinned through --rq-* properties. */
+import { CLINIC, REQUEST_OPTIONS } from "./clinic-data";
+import "./request-form.css";
+
+interface Props {
+  /** Ask who the appointment is for; used where booking for a relative is a first-class path. */
+  askWho?: boolean;
+  submitLabel?: string;
+}
+const { askWho = false, submitLabel = "Send appointment request" } = Astro.props;
+---
+
+<form class="rq" data-rq novalidate>
+  <div class="rq-row">
+    <label class="rq-field">
+      <span>Your name</span>
+      <input name="name" type="text" required autocomplete="name" />
+    </label>
+    <label class="rq-field">
+      <span>Phone</span>
+      <input name="phone" type="tel" required autocomplete="tel" inputmode="tel" />
+    </label>
+  </div>
+  {askWho && (
+    <fieldset class="rq-who">
+      <legend>Who is the appointment for?</legend>
+      <label><input type="radio" name="who" value="Me" checked /><span>Me</span></label>
+      <label><input type="radio" name="who" value="A parent or relative" /><span>A parent or relative</span></label>
+      <label><input type="radio" name="who" value="Someone else" /><span>Someone else</span></label>
+    </fieldset>
+  )}
+  <div class="rq-row">
+    <label class="rq-field">
+      <span>Appointment</span>
+      <select name="appointment" data-rq-appointment>
+        {REQUEST_OPTIONS.map((o) => <option value={o}>{o}</option>)}
+      </select>
+    </label>
+    <label class="rq-field">
+      <span>Best time</span>
+      <select name="when">
+        <option>First available</option>
+        <option>Mornings</option>
+        <option>Afternoons</option>
+      </select>
+    </label>
+  </div>
+  <label class="rq-field">
+    <span>Anything we should know <em>(optional)</em></span>
+    <textarea name="notes" rows="3"></textarea>
+  </label>
+  <div class="rq-foot">
+    <button class="rq-submit" type="submit">{submitLabel}</button>
+    <p class="rq-note">We reply during clinic hours, {CLINIC.hours.toLowerCase()}.</p>
+  </div>
+  <p class="rq-status" data-rq-status role="status"></p>
+</form>
+
+<script>
+  const select = () => document.querySelector<HTMLSelectElement>("[data-rq-appointment]");
+  document.querySelectorAll<HTMLElement>("[data-request]").forEach((el) => {
+    el.addEventListener("click", () => {
+      const s = select();
+      const value = el.dataset.request;
+      if (s && value) s.value = value;
+    });
+  });
+  document.querySelectorAll<HTMLFormElement>("[data-rq]").forEach((form) => {
+    form.addEventListener("submit", (e) => {
+      e.preventDefault();
+      if (!form.reportValidity()) return;
+      const fd = new FormData(form);
+      const to = "enquiries@newryfootclinic.co.uk";
+      const subject = `Appointment request: ${fd.get("appointment")}`;
+      const body = [
+        `Name: ${fd.get("name")}`,
+        `Phone: ${fd.get("phone")}`,
+        fd.get("who") ? `For: ${fd.get("who")}` : "",
+        `Appointment: ${fd.get("appointment")}`,
+        `Best time: ${fd.get("when")}`,
+        `Notes: ${fd.get("notes") || "None"}`,
+      ]
+        .filter(Boolean)
+        .join("\n");
+      const url = `mailto:${to}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+      const ev = new CustomEvent("mm:enquiry", { cancelable: true, detail: { to, subject, body, url } });
+      const status = form.querySelector<HTMLElement>("[data-rq-status]");
+      if (window.dispatchEvent(ev)) window.location.href = url;
+      if (status) status.textContent = "Request ready to send. You can also call 028 3027 8141.";
+    });
+  });
+</script>

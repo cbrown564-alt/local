@@ -1,0 +1,101 @@
+---
+/* Directions board for Newry Foot Clinic. This page is the studio speaking to
+   the owner about three ways the new site could go, so it sits outside
+   src/concepts/ and uses the studio layout rather than a concept shell. */
+import BaseLayout from "../../../../site/layouts/BaseLayout.astro";
+import { BASE_ROUTE, CLINIC } from "../../../../concepts/newry-foot-clinic/next/clinic-data";
+import { FOOT_LENGTH, contourPath, fieldAt, silhouetteAt } from "../../../../concepts/newry-foot-clinic/next/foot-field";
+import "../../../../concepts/newry-foot-clinic/next/board.css";
+
+const L = FOOT_LENGTH * 100;
+const sil = contourPath(silhouetteAt, 0.13);
+const bands = [0.14, 0.3, 0.48, 0.68, 0.88, 1.08].map((l) => contourPath((x, y) => fieldAt(x, y), l));
+const print = contourPath((x, y) => fieldAt(x, y), 0.17, { cols: 56 });
+
+const directions = [
+  {
+    id: "plate",
+    letter: "A",
+    name: "The Plate",
+    idea: "Your Footscan® plate becomes the look of the site. A live pressure reading walks across the first screen, and scrolling takes one step apart.",
+    leads: "Gait analysis and Phits orthotics",
+    best: "Runners, heel pain, anyone comparing clinics on what they can measure",
+    effort: "Most ambitious",
+  },
+  {
+    id: "atlas",
+    letter: "B",
+    name: "The Atlas",
+    idea: "The foot is the menu. Visitors pick where it hurts and see what it often is, what you do about it and what it costs, before they have read a word of navigation.",
+    leads: "The question people arrive with",
+    best: "New patients who do not know which appointment they need",
+    effort: "Middle",
+  },
+  {
+    id: "stride",
+    letter: "C",
+    name: "Stride",
+    idea: "Big, warm and plain. Three taps to the right appointment and its price, a larger-text switch, and a phone number that is never more than a thumb away.",
+    leads: "Getting booked, for yourself or for a parent",
+    best: "Regular patients, older patients, family members booking for someone else",
+    effort: "Lightest to build and keep",
+  },
+];
+---
+
+<BaseLayout
+  title="Three directions for Newry Foot Clinic | Mourne Made"
+  description="Three design directions for a new Newry Foot Clinic website."
+  class="nfc-board"
+  robots="noindex, nofollow"
+>
+  <main class="nb-main">
+    <header class="nb-head">
+      <p class="nb-for">For {CLINIC.name}</p>
+      <h1>Three directions for your new website.</h1>
+      <p class="nb-intro">
+        Each one is a working first page built on the same facts: your 2026 prices, your hours,
+        your three podiatrists and your own descriptions of each treatment. They differ in what
+        a visitor meets first. Open each on a phone as well as a laptop.
+      </p>
+    </header>
+
+    <ol class="nb-list">
+      {directions.map((d) => (
+        <li class={`nb-card nb-${d.id}`}>
+          <a class="nb-thumb" href={`${BASE_ROUTE}/${d.id}/`} aria-label={`Open direction ${d.letter}: ${d.name}`}>
+            <svg viewBox={`-90 -20 280 ${L + 40}`} aria-hidden="true" focusable="false">
+              {d.id === "stride" ? (
+                <g>
+                  <g transform="translate(-30 150) rotate(-14) scale(-0.62 0.62) translate(-50 -131)"><path class="nb-print" d={print}></path></g>
+                  <g transform="translate(60 60) rotate(10) scale(0.62) translate(-50 -131)"><path class="nb-print" d={print}></path></g>
+                  <g transform="translate(120 220) rotate(16) scale(0.62) translate(-50 -131)"><path class="nb-print" d={print}></path></g>
+                </g>
+              ) : (
+                <g>
+                  <path class="nb-sil" d={sil}></path>
+                  {bands.map((b, i) => <path class={`nb-band nb-band-${i}`} d={b}></path>)}
+                </g>
+              )}
+            </svg>
+          </a>
+          <div class="nb-body">
+            <h2><span>{d.letter}</span> {d.name}</h2>
+            <p>{d.idea}</p>
+            <dl>
+              <div><dt>Leads with</dt><dd>{d.leads}</dd></div>
+              <div><dt>Best for</dt><dd>{d.best}</dd></div>
+              <div><dt>Build</dt><dd>{d.effort}</dd></div>
+            </dl>
+            <a class="nb-open" href={`${BASE_ROUTE}/${d.id}/`}>Open {d.name}</a>
+          </div>
+        </li>
+      ))}
+    </ol>
+
+    <p class="nb-foot">
+      The pages take appointment requests by email, as your site does now. Real-time booking,
+      your own photography and the remaining pages come with the direction you choose.
+    </p>
+  </main>
+</BaseLayout>

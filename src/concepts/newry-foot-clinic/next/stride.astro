@@ -1,0 +1,309 @@
+---
+/* Direction C — "Stride". Big, warm and plain-spoken, built for the person
+   who just wants the right appointment: three taps to a recommendation and a
+   price, a larger-text switch, and footprints that walk the page. The lightest
+   of the three to build and to keep. */
+import ConceptLayout from "../../_shell/ConceptLayout.astro";
+import RequestForm from "./RequestForm.astro";
+import { ACCESS, CLINIC, FEES, TEAM, fee } from "./clinic-data";
+import { contourPath, fieldAt } from "./foot-field";
+import "./stride.css";
+
+const fontHref =
+  "https://fonts.googleapis.com/css2?family=Gabarito:wght@500;700;800;900&family=Onest:wght@400;500;600;700&display=swap";
+
+const print = contourPath((x, y) => fieldAt(x, y), 0.17, { cols: 56 });
+
+type Step = { x: number; y: number; turn: number; left: boolean };
+
+/** Footprints along a curve: alternate feet, each turned to face the way it is walking. */
+const walk = (count: number, at: (t: number) => [number, number], spread = 26): Step[] =>
+  Array.from({ length: count }, (_, i) => {
+    const t = i / (count - 1);
+    const [x, y] = at(t);
+    const [x2, y2] = at(Math.min(1, t + 0.01));
+    const [x1, y1] = at(Math.max(0, t - 0.01));
+    const dx = x2 - x1;
+    const dy = y2 - y1;
+    const len = Math.hypot(dx, dy) || 1;
+    const left = i % 2 === 0;
+    const side = left ? -1 : 1;
+    return {
+      x: x + (-dy / len) * spread * -side,
+      y: y + (dx / len) * spread * -side,
+      turn: (Math.atan2(dx, -dy) * 180) / Math.PI + side * 7,
+      left,
+    };
+  });
+
+const heroTrail = walk(9, (t) => [330 + Math.sin(t * Math.PI * 1.55 - 0.5) * 150, 790 - t * 760], 34);
+const rowTrail = walk(9, (t) => [40 + t * 1120, 56 + Math.sin(t * Math.PI * 2) * 10], 20);
+
+const who = [
+  { id: "me", label: "Me", note: "" },
+  {
+    id: "relative",
+    label: "A parent or relative",
+    note: "The clinic is on the ground floor with full disabled access, and there is parking on the street outside.",
+  },
+  { id: "other", label: "Someone else", note: "" },
+];
+
+const what = [
+  { id: "heel", label: "A sore heel or arch", fee: "shockwave", note: "Includes your assessment and a first shockwave treatment if it suits." },
+  { id: "ingrown", label: "An ingrown or painful toenail", fee: "initial", note: "We'll assess it and tell you whether nail surgery is the better fix." },
+  { id: "skin", label: "Hard skin, corns or nails that need care", fee: "initial", note: "Your first visit is £50. Routine visits after that are £45." },
+  { id: "nail", label: "A damaged or discoloured nail", fee: "reconstruction", note: "A flexible gel nail, shaped to look and feel natural." },
+  { id: "diabetes", label: "Diabetes, and I want my feet checked", fee: "diabetic", note: "You leave with a written report of your results." },
+  { id: "sport", label: "Pain when I run or play sport", fee: "gait", note: "We examine you, then read how you move on the Footscan® plate." },
+  { id: "other", label: "Something else", fee: "initial", note: "We take a full history and agree a plan before any treatment." },
+];
+
+const prints = (steps: Step[], scale: number) =>
+  steps.map((s, i) => ({
+    i,
+    transform: `translate(${s.x.toFixed(1)} ${s.y.toFixed(1)}) rotate(${s.turn.toFixed(1)}) scale(${s.left ? -scale : scale} ${scale}) translate(-50 -131)`,
+  }));
+---
+
+<ConceptLayout
+  title="Newry Foot Clinic: Friendly Podiatry on John Mitchel Place, Newry"
+  slug="newry-foot-clinic"
+  bodyClass="concept-page concept-nfc-stride"
+  businessName="Newry Foot Clinic"
+  town="Newry"
+  fontHref={fontHref}
+  bannerNote="Direction C of three: Stride. The appointment suggestions are a guide to where to start, not a diagnosis. Fees, hours and team are as published by the clinic on 9 December 2026."
+>
+  <header class="ns-header">
+    <div class="ns-header-inner">
+      <a class="ns-brand" href="#top">Newry Foot Clinic</a>
+      <nav class="ns-nav" aria-label="Primary">
+        <a href="#match">Find my appointment</a>
+        <a href="#fees">Prices</a>
+        <a href="#visit">Getting here</a>
+        <a href="#team">Our podiatrists</a>
+      </nav>
+      <div class="ns-header-actions">
+        <button type="button" class="ns-text-size" data-ns-text aria-pressed="false">
+          <span aria-hidden="true">Aa</span> Larger text
+        </button>
+        <a class="ns-cta" href={CLINIC.phoneHref}>Call {CLINIC.phone}</a>
+      </div>
+    </div>
+  </header>
+
+  <main id="top" class="ns-main">
+    <section class="ns-hero" aria-labelledby="ns-h1">
+      <svg class="ns-hero-trail" viewBox="0 0 640 820" aria-hidden="true" focusable="false">
+        {prints(heroTrail, 0.4).map((p) => (
+          <g transform={p.transform}>
+            <path class="ns-print" style={`--i:${p.i}`} d={print}></path>
+          </g>
+        ))}
+      </svg>
+      <div class="ns-wrap ns-hero-inner">
+        <h1 class="ns-h1" id="ns-h1">Back on<br />your <mark>feet.</mark></h1>
+        <p class="ns-lead">
+          Friendly, HCPC-registered podiatrists in the middle of Newry. Tell us what's bothering
+          you and we'll point you to the right appointment.
+        </p>
+        <div class="ns-actions">
+          <a class="ns-btn" href="#match">Find my appointment</a>
+          <a class="ns-btn ns-btn-line" href={CLINIC.phoneHref}>Call {CLINIC.phone}</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="ns-match" id="match" aria-labelledby="ns-match-h">
+      <div class="ns-wrap">
+        <h2 class="ns-h2" id="ns-match-h">Three taps to the right appointment.</h2>
+        <form class="ns-matcher" data-ns-matcher>
+          <fieldset class="ns-q">
+            <legend><span>1</span> Who is it for?</legend>
+            <div class="ns-tiles ns-tiles-3">
+              {who.map((w, i) => (
+                <label class="ns-tile">
+                  <input type="radio" name="who" value={w.id} data-label={w.label} data-note={w.note} checked={i === 0} />
+                  <span>{w.label}</span>
+                </label>
+              ))}
+            </div>
+          </fieldset>
+
+          <fieldset class="ns-q">
+            <legend><span>2</span> What's the trouble?</legend>
+            <div class="ns-tiles">
+              {what.map((w) => {
+                const f = fee(w.fee);
+                return (
+                  <label class="ns-tile">
+                    <input
+                      type="radio"
+                      name="what"
+                      value={w.id}
+                      data-name={f.name}
+                      data-price={`${f.from ? "from " : ""}${f.price}`}
+                      data-option={f.option}
+                      data-note={w.note}
+                    />
+                    <span>{w.label}</span>
+                  </label>
+                );
+              })}
+            </div>
+          </fieldset>
+
+          <div class="ns-q ns-result" data-ns-result aria-live="polite">
+            <p class="ns-result-kicker"><span>3</span> We'd start with</p>
+            <p class="ns-result-empty" data-ns-empty>Pick what's troubling you and your appointment appears here.</p>
+            <div class="ns-result-body" data-ns-body hidden>
+              <p class="ns-result-name"><b data-ns-name></b><i data-ns-price></i></p>
+              <p class="ns-result-note" data-ns-note></p>
+              <p class="ns-result-who" data-ns-who></p>
+              <div class="ns-actions">
+                <a class="ns-btn" href="#request" data-ns-go>Request this appointment</a>
+                <a class="ns-btn ns-btn-line" href={CLINIC.phoneHref}>Call {CLINIC.phone}</a>
+              </div>
+            </div>
+          </div>
+        </form>
+      </div>
+    </section>
+
+    <div class="ns-row-trail" data-ns-walk aria-hidden="true">
+      <svg viewBox="0 0 1200 112" preserveAspectRatio="xMidYMid meet" focusable="false">
+        {prints(rowTrail, 0.2).map((p) => (
+          <g transform={p.transform}>
+            <path class="ns-print" style={`--i:${p.i}`} d={print}></path>
+          </g>
+        ))}
+      </svg>
+    </div>
+
+    <section class="ns-fees" id="fees" aria-labelledby="ns-fees-h">
+      <div class="ns-wrap">
+        <h2 class="ns-h2" id="ns-fees-h">What it costs.</h2>
+        <p class="ns-sub">Our 2026 prices, all of them.</p>
+        <ul class="ns-price-grid">
+          {FEES.map((f) => (
+            <li>
+              <p class="ns-price">{f.from && <small>from</small>}{f.price}</p>
+              <h3>{f.name}</h3>
+              <p>{f.note}</p>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </section>
+
+    <section class="ns-visit" id="visit" aria-labelledby="ns-visit-h">
+      <div class="ns-wrap">
+        <h2 class="ns-h2" id="ns-visit-h">Easy to get to. Easy to get into.</h2>
+        <ul class="ns-access">
+          {ACCESS.map((a) => (
+            <li>
+              <h3>{a.label}</h3>
+              <p>{a.detail}</p>
+            </li>
+          ))}
+        </ul>
+        <p class="ns-address">
+          {CLINIC.address}. {CLINIC.hours}.
+          <a href={CLINIC.mapsHref} target="_blank" rel="noopener noreferrer">Get directions</a>
+        </p>
+      </div>
+    </section>
+
+    <section class="ns-team" id="team" aria-labelledby="ns-team-h">
+      <div class="ns-wrap">
+        <h2 class="ns-h2" id="ns-team-h">The people who'll look after you.</h2>
+        <ul class="ns-team-list">
+          {TEAM.map((t) => (
+            <li>
+              <h3>{t.name}</h3>
+              <p class="ns-role">{t.role}</p>
+              <p>{t.line}</p>
+              <p class="ns-focus">{t.focus.join(", ")}</p>
+            </li>
+          ))}
+        </ul>
+        <p class="ns-reg">Every podiatrist is registered with the HCPC and a member of the Royal College of Podiatry.</p>
+      </div>
+    </section>
+
+    <section class="ns-request" id="request" aria-labelledby="ns-request-h">
+      <div class="ns-wrap ns-request-grid">
+        <div>
+          <h2 class="ns-h2" id="ns-request-h">Ask for an appointment.</h2>
+          <p class="ns-sub">Send this and we'll ring you back to agree a time. Or just call.</p>
+          <a class="ns-phone" href={CLINIC.phoneHref}>{CLINIC.phone}</a>
+        </div>
+        <RequestForm askWho submitLabel="Send my request" />
+      </div>
+    </section>
+  </main>
+
+  <footer class="ns-footer">
+    <div class="ns-wrap ns-footer-inner">
+      <p><strong>Newry Foot Clinic</strong><br />{CLINIC.address}</p>
+      <p>{CLINIC.hours}<br />{CLINIC.closed}</p>
+      <p>
+        <a href={CLINIC.phoneHref}>{CLINIC.phone}</a><br />
+        <a href={`mailto:${CLINIC.email}`}>{CLINIC.email}</a>
+      </p>
+    </div>
+  </footer>
+</ConceptLayout>
+
+<script>
+  const textBtn = document.querySelector<HTMLButtonElement>("[data-ns-text]");
+  textBtn?.addEventListener("click", () => {
+    const on = document.body.classList.toggle("ns-big");
+    textBtn.setAttribute("aria-pressed", on ? "true" : "false");
+  });
+
+  const matcher = document.querySelector<HTMLFormElement>("[data-ns-matcher]");
+  if (matcher) {
+    const q = <T extends HTMLElement>(sel: string) => matcher.querySelector<T>(sel);
+    const update = () => {
+      const what = matcher.querySelector<HTMLInputElement>('input[name="what"]:checked');
+      const who = matcher.querySelector<HTMLInputElement>('input[name="who"]:checked');
+      const body = q("[data-ns-body]");
+      const empty = q("[data-ns-empty]");
+      if (!what || !body || !empty) return;
+      body.hidden = false;
+      empty.hidden = true;
+      q("[data-ns-name]")!.textContent = what.dataset.name ?? "";
+      q("[data-ns-price]")!.textContent = what.dataset.price ?? "";
+      q("[data-ns-note]")!.textContent = what.dataset.note ?? "";
+      const whoNote = q("[data-ns-who]")!;
+      whoNote.textContent = who?.dataset.note ?? "";
+      whoNote.hidden = !who?.dataset.note;
+      matcher.dataset.option = what.dataset.option ?? "";
+      matcher.dataset.who = who?.dataset.label ?? "Me";
+    };
+    matcher.addEventListener("change", update);
+    q<HTMLAnchorElement>("[data-ns-go]")?.addEventListener("click", () => {
+      const select = document.querySelector<HTMLSelectElement>("[data-rq-appointment]");
+      if (select && matcher.dataset.option) select.value = matcher.dataset.option;
+      const who = matcher.dataset.who === "A parent or relative" ? "A parent or relative" : matcher.dataset.who;
+      document.querySelectorAll<HTMLInputElement>('.rq input[name="who"]').forEach((r) => {
+        r.checked = r.value === who;
+      });
+    });
+  }
+
+  const walkers = document.querySelectorAll<HTMLElement>("[data-ns-walk]");
+  if ("IntersectionObserver" in window) {
+    const io = new IntersectionObserver(
+      (entries) => {
+        for (const e of entries) if (e.isIntersecting) e.target.classList.add("is-walking");
+      },
+      { threshold: 0.5 },
+    );
+    walkers.forEach((w) => io.observe(w));
+  } else {
+    walkers.forEach((w) => w.classList.add("is-walking"));
+  }
+</script>
