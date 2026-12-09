@@ -780,6 +780,63 @@ const VERIFIED_SCHEDULES: ScheduleDef[] = [
       6: null,
     },
   },
+  // Wave 10 NMDDC concepts (exact first-party verified continuous daily schedules only)
+  {
+    bodyClass: "concept-jacksons",
+    selector: ".js-hours-list",
+    days: {
+      // Official Saintfield hours from jacksonsofsaintfield.com/pages/contact-us (9 Dec 2026).
+      0: null,
+      1: [9 * 60, 17 * 60 + 45],
+      2: [9 * 60, 17 * 60 + 45],
+      3: [9 * 60, 17 * 60 + 45],
+      4: [9 * 60, 17 * 60 + 45],
+      5: [9 * 60, 17 * 60 + 45],
+      6: [9 * 60, 17 * 60 + 45],
+    },
+  },
+  {
+    bodyClass: "concept-gieoutdoor",
+    selector: ".go-hours-list",
+    days: {
+      // Official showroom hours from gieoutdoor.com (9 Dec 2026): Mon–Fri 9am–5pm.
+      0: null,
+      1: [9 * 60, 17 * 60],
+      2: [9 * 60, 17 * 60],
+      3: [9 * 60, 17 * 60],
+      4: [9 * 60, 17 * 60],
+      5: [9 * 60, 17 * 60],
+      6: null,
+    },
+  },
+  {
+    bodyClass: "concept-jjdonnelly",
+    selector: ".jd-hours-list",
+    days: {
+      // Official Ballynahinch hours from jjdonnelly.co.uk/pages/our-stores (9 Dec 2026).
+      0: null,
+      1: null,
+      2: [10 * 60, 17 * 60],
+      3: [10 * 60, 17 * 60],
+      4: [10 * 60, 17 * 60],
+      5: [10 * 60, 17 * 60],
+      6: [9 * 60, 17 * 60],
+    },
+  },
+  {
+    bodyClass: "concept-petalsandpots",
+    selector: ".pp-hours-list",
+    days: {
+      // Official Downpatrick hours from petalsandpots.co.uk/contact.htm (9 Dec 2026).
+      0: null,
+      1: [9 * 60, 17 * 60],
+      2: [9 * 60, 17 * 60],
+      3: [9 * 60, 17 * 60],
+      4: [9 * 60, 17 * 60],
+      5: [9 * 60, 17 * 60],
+      6: [9 * 60, 17 * 60],
+    },
+  },
 ];
 
 const WEEKDAY_MAP: Record<string, number> = { Sun: 0, Mon: 1, Tue: 2, Wed: 3, Thu: 4, Fri: 5, Sat: 6 };

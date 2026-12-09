@@ -1,0 +1,594 @@
+---
+import ConceptLayout from "../_shell/ConceptLayout.astro";
+import LocalAreaMap from "../_shell/LocalAreaMap.astro";
+import {
+  floristCollections,
+  petalsDetails,
+  petalsMapMarkers,
+  plannerOccasions,
+  plannerPalettes,
+} from "./content";
+import "./styles.css";
+
+const initialCollection = floristCollections[0];
+const initialOccasion = plannerOccasions[0];
+const initialPalette = plannerPalettes[0];
+---
+
+<ConceptLayout
+  title="Petals & Pots: Independent Downpatrick Florist, Weddings and Houseplants"
+  slug="petals-and-pots"
+  bodyClass="concept-page concept-petalsandpots"
+  businessName="Petals & Pots"
+  town="Downpatrick"
+  bannerNote="The Market Street florist workbench and bridal bouquet plates are indicative botanical visualisations. Flower and wedding enquiries prepare an email for info@petalsandpots.co.uk."
+>
+  <header class="pp-header" data-pp-header>
+    <div class="pp-header-inner">
+      <a class="pp-brand" href="#top">Petals &amp; Pots</a>
+
+      <nav class="pp-nav" aria-label="Primary">
+        <div class="pp-dd-wrap" data-pp-dd>
+          <button
+            type="button"
+            class="pp-nav-link pp-dd-trigger"
+            aria-expanded="false"
+            aria-controls="pp-collections-menu"
+            data-pp-dd-trigger
+          >
+            <span>Collections</span>
+            <svg width="11" height="11" viewBox="0 0 12 12" fill="none" aria-hidden="true">
+              <path
+                d="M2.5 4.5L6 8l3.5-3.5"
+                stroke="currentColor"
+                stroke-width="1.5"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              />
+            </svg>
+          </button>
+          <div class="pp-dd-panel" id="pp-collections-menu" hidden data-pp-dd-panel>
+            <ul class="pp-dd-list">
+              {floristCollections.map((col, idx) => (
+                <li>
+                  <a
+                    href="#collections"
+                    class:list={["pp-dd-item", idx === 0 && "is-active"]}
+                    data-pp-dd-item
+                    data-collection-target={col.id}
+                    data-img={col.previewImg}
+                    data-note={col.previewNote}
+                  >
+                    <strong>{col.label}</strong>
+                    <span>{col.dropdownDesc}</span>
+                  </a>
+                </li>
+              ))}
+            </ul>
+            <div class="pp-dd-preview" aria-hidden="true">
+              <div class="pp-dd-photo">
+                <img
+                  src={initialCollection.previewImg}
+                  alt=""
+                  width="640"
+                  height="357"
+                  data-pp-dd-img
+                />
+              </div>
+              <p class="pp-dd-note" data-pp-dd-note>{initialCollection.previewNote}</p>
+            </div>
+          </div>
+        </div>
+        <a class="pp-nav-link" href="#planner">Floral planner</a>
+        <a class="pp-nav-link" href="#enquire">Hours &amp; orders</a>
+        <a class="pp-nav-link" href="#location">Market Street</a>
+      </nav>
+
+      <div class="pp-header-actions">
+        <a class="pp-header-tel" href={petalsDetails.phoneHref}>{petalsDetails.phone}</a>
+        <a class="pp-header-cta" href="#enquire">Enquire now</a>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="pp-hero" aria-labelledby="pp-hero-title">
+      <div class="pp-sentinel" aria-hidden="true" data-pp-sentinel></div>
+
+      <div class="pp-wrap pp-hero-grid">
+        <div class="pp-hero-copy">
+          <h1 id="pp-hero-title">Fresh seasonal floristry on Market Street.</h1>
+          <p class="pp-hero-lead">
+            Award-winning independent Downpatrick florist since 2010, crafting hand-tied bouquets,
+            County Down wedding flowers, houseplants and thoughtful gifts.
+          </p>
+          <a class="pp-btn" href="#planner">Plan your flowers</a>
+        </div>
+
+        <div class="pp-hero-visual">
+          <div class="pp-hero-frame">
+            <picture>
+              <source
+                srcset="/media/concepts/petals-and-pots/petals-and-pots-shop-hero-640.webp 640w, /media/concepts/petals-and-pots/petals-and-pots-shop-hero-1265.webp 1265w"
+                sizes="(max-width: 960px) 100vw, 52vw"
+                type="image/webp"
+              />
+              <img
+                src="/media/concepts/petals-and-pots/petals-and-pots-shop-hero.jpg"
+                alt="Daylight florist workbench filled with fresh seasonal bouquets, eucalyptus foliage and ceramic planters on Market Street"
+                width="1376"
+                height="768"
+                loading="eager"
+              />
+            </picture>
+          </div>
+          <p class="pp-hero-caption">
+            Indicative Downpatrick Market Street florist shop visualisation.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <section class="pp-section pp-collections" id="collections" aria-labelledby="pp-collections-title">
+      <div class="pp-wrap">
+        <div class="pp-collections-head">
+          <h2 id="pp-collections-title">Seasonal stems, wedding floristry, plants and gifts.</h2>
+          <p class="pp-body-light">
+            Explore all four collections crafted and curated at 50 Market Street, Downpatrick.
+          </p>
+
+          <div class="pp-tabs" role="tablist" aria-label="Petals & Pots collections">
+            {floristCollections.map((col, idx) => (
+              <button
+                type="button"
+                role="tab"
+                id={`pp-tab-${col.id}`}
+                aria-selected={idx === 0 ? "true" : "false"}
+                aria-controls={`pp-panel-${col.id}`}
+                class:list={["pp-tab", idx === 0 && "is-active"]}
+                data-pp-tab={col.id}
+              >
+                {col.label}
+              </button>
+            ))}
+          </div>
+        </div>
+
+        {floristCollections.map((col, idx) => (
+          <div
+            role="tabpanel"
+            id={`pp-panel-${col.id}`}
+            aria-labelledby={`pp-tab-${col.id}`}
+            class="pp-panel"
+            hidden={idx !== 0}
+            data-pp-panel={col.id}
+          >
+            <div class="pp-panel-grid">
+              <div class="pp-panel-lead">
+                <h3>{col.heading}</h3>
+                <p class="pp-body-light">{col.summary}</p>
+                <a
+                  class="pp-btn pp-btn--moss"
+                  href="#planner"
+                  data-pp-launch-occasion={col.plannerOccasion}
+                >
+                  Build a {col.label.toLowerCase()} brief
+                </a>
+              </div>
+
+              <div class="pp-panel-ledger">
+                <dl class="pp-light-ledger">
+                  {col.rows.map((row) => (
+                    <div>
+                      <dt>{row.term}</dt>
+                      <dd>{row.detail}</dd>
+                    </div>
+                  ))}
+                </dl>
+              </div>
+            </div>
+          </div>
+        ))}
+      </div>
+    </section>
+
+    <section class="pp-section pp-planner" id="planner" aria-labelledby="pp-planner-title">
+      <div class="pp-wrap pp-planner-grid">
+        <div class="pp-planner-media">
+          <figure class="pp-plate">
+            <picture>
+              <source
+                srcset="/media/concepts/petals-and-pots/petals-wedding-floral-640.webp 640w, /media/concepts/petals-and-pots/petals-wedding-floral-1265.webp 1265w"
+                sizes="(max-width: 960px) 100vw, 44vw"
+                type="image/webp"
+              />
+              <img
+                src="/media/concepts/petals-and-pots/petals-wedding-floral.jpg"
+                alt="Hand-tied bridal bouquet of garden roses, seasonal foliage and silk ribbon prepared on a florist table"
+                width="1376"
+                height="768"
+                loading="lazy"
+              />
+            </picture>
+            <figcaption>Indicative bespoke wedding floristry visualisation.</figcaption>
+          </figure>
+
+          <h2 id="pp-planner-title">Occasion and wedding floral planner.</h2>
+          <p class="pp-body-dark">
+            Choose your occasion and preferred botanical colour palette to prepare a clear floral
+            brief for our Downpatrick florists. Ideal for bridal bouquets, ceremony flowers,
+            County Down reception installations and hand-tied bouquets.
+          </p>
+        </div>
+
+        <div class="pp-planner-tool" data-pp-planner>
+          <fieldset class="pp-planner-step">
+            <legend>Choose your occasion</legend>
+            <div class="pp-radio-grid">
+              {plannerOccasions.map((occ, idx) => (
+                <label class:list={["pp-choice", idx === 0 && "is-selected"]} data-pp-occ-card>
+                  <input
+                    class="pp-choice-input"
+                    type="radio"
+                    name="pp-occasion"
+                    value={occ.label}
+                    data-summary={occ.summary}
+                    checked={idx === 0}
+                  />
+                  <span class="pp-choice-title">{occ.label}</span>
+                  <span class="pp-choice-desc">{occ.summary}</span>
+                </label>
+              ))}
+            </div>
+          </fieldset>
+
+          <fieldset class="pp-planner-step">
+            <legend>Select your preferred palette</legend>
+            <div class="pp-radio-grid">
+              {plannerPalettes.map((pal, idx) => (
+                <label class:list={["pp-choice", idx === 0 && "is-selected"]} data-pp-pal-card>
+                  <input
+                    class="pp-choice-input"
+                    type="radio"
+                    name="pp-palette"
+                    value={pal.label}
+                    data-desc={pal.description}
+                    checked={idx === 0}
+                  />
+                  <span class="pp-swatches" aria-hidden="true">
+                    {pal.swatches.map((hex) => (
+                      <span class="pp-swatch" style={`background:${hex}`}></span>
+                    ))}
+                  </span>
+                  <span class="pp-choice-title">{pal.label}</span>
+                  <span class="pp-choice-desc">{pal.description}</span>
+                </label>
+              ))}
+            </div>
+          </fieldset>
+
+          <div class="pp-brief-preview" aria-live="polite">
+            <span class="pp-brief-heading">Selected floral brief</span>
+            <p class="pp-brief-text" data-pp-brief-summary>
+              {initialOccasion.label} in {initialPalette.label}: {initialOccasion.summary}{" "}
+              {initialPalette.description}
+            </p>
+            <button type="button" class="pp-btn" data-pp-apply-brief>
+              Use this brief in my enquiry
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="pp-section pp-enquire" id="enquire" aria-labelledby="pp-enquire-title">
+      <div class="pp-wrap pp-enquire-grid">
+        <div class="pp-enquire-info">
+          <h2 id="pp-enquire-title">Shop hours, Market Street contact and orders.</h2>
+          <p class="pp-body-light">
+            Visit Petals &amp; Pots on Market Street Monday to Saturday, call our Downpatrick shop
+            lines directly, or prepare a flower or wedding consultation email for{" "}
+            {petalsDetails.email}.
+          </p>
+
+          <dl class="pp-hours-list" aria-label="Petals & Pots opening hours">
+            <div>
+              <dt>Monday to Saturday</dt>
+              <dd>09:00 to 17:00</dd>
+            </div>
+            <div>
+              <dt>Sunday</dt>
+              <dd>Closed</dd>
+            </div>
+          </dl>
+
+          <dl class="pp-contact-ledger" aria-label="Petals & Pots contact details">
+            <div>
+              <dt>Shop address</dt>
+              <dd>{petalsDetails.address}</dd>
+            </div>
+            <div>
+              <dt>Telephone</dt>
+              <dd><a href={petalsDetails.phoneHref}>{petalsDetails.phone}</a></dd>
+            </div>
+            <div>
+              <dt>Alternative line</dt>
+              <dd><a href={petalsDetails.altPhoneHref}>{petalsDetails.altPhone}</a></dd>
+            </div>
+            <div>
+              <dt>Email</dt>
+              <dd><a href={`mailto:${petalsDetails.email}`}>{petalsDetails.email}</a></dd>
+            </div>
+            <div>
+              <dt>Independent florist</dt>
+              <dd>Under current ownership in Downpatrick since {petalsDetails.sinceYear}</dd>
+            </div>
+          </dl>
+        </div>
+
+        <form class="pp-form" data-pp-form novalidate>
+          <div class="pp-form-row">
+            <label class="pp-field">
+              <span>Your name</span>
+              <input type="text" name="name" required autocomplete="name" placeholder="Full name" />
+            </label>
+            <label class="pp-field">
+              <span>Telephone or email</span>
+              <input type="text" name="contact" required placeholder="028, 07 or email" />
+            </label>
+          </div>
+
+          <div class="pp-form-row">
+            <label class="pp-field">
+              <span>Occasion</span>
+              <select name="occasion" data-pp-occasion-select>
+                <option value="Seasonal Bouquet">Seasonal Bouquet</option>
+                <option value="County Down Wedding">County Down Wedding</option>
+                <option value="Plants & Gifts">Plants &amp; Gifts</option>
+                <option value="Sympathy & Tribute">Sympathy &amp; Tribute</option>
+              </select>
+            </label>
+            <label class="pp-field">
+              <span>Preferred date</span>
+              <input type="date" name="date" />
+            </label>
+          </div>
+
+          <label class="pp-field">
+            <span>Palette, venue or bouquet notes</span>
+            <textarea
+              name="notes"
+              rows="4"
+              data-pp-notes
+              placeholder="Share your preferred palette, County Down wedding venue, card message or collection notes."
+            ></textarea>
+          </label>
+
+          <div class="pp-form-foot">
+            <button type="submit" class="pp-btn pp-btn--moss">Prepare floral enquiry</button>
+            <p class="pp-form-status" role="status" aria-live="polite" data-pp-status></p>
+          </div>
+        </form>
+      </div>
+    </section>
+
+    <section class="pp-section pp-map-band" id="location" aria-label="Petals & Pots Downpatrick map">
+      <div class="pp-wrap">
+        <LocalAreaMap
+          id="pp-map"
+          kicker=""
+          businessName="Petals & Pots"
+          address={petalsDetails.shortAddress}
+          lat={petalsDetails.coords.lat}
+          lon={petalsDetails.coords.lon}
+          tone="light"
+          spanKm={14}
+          mapHref={petalsDetails.mapsHref}
+          markers={petalsMapMarkers}
+        />
+      </div>
+    </section>
+  </main>
+
+  <footer class="pp-footer">
+    <div class="pp-wrap pp-footer-inner">
+      <div>
+        <strong class="pp-footer-brand">{petalsDetails.businessName}</strong>
+        <p class="pp-footer-addr">
+          Independent Downpatrick florist since {petalsDetails.sinceYear} · {petalsDetails.address}
+        </p>
+      </div>
+      <div class="pp-footer-links">
+        <a href={petalsDetails.phoneHref}>{petalsDetails.phone}</a>
+        <a href={petalsDetails.altPhoneHref}>{petalsDetails.altPhone}</a>
+        <a href={`mailto:${petalsDetails.email}`}>{petalsDetails.email}</a>
+        <a href={petalsDetails.mapsHref} target="_blank" rel="noopener noreferrer">Directions</a>
+      </div>
+    </div>
+  </footer>
+
+  <script is:inline>
+    (() => {
+      const header = document.querySelector("[data-pp-header]");
+      const sentinel = document.querySelector("[data-pp-sentinel]");
+      if (header && sentinel && "IntersectionObserver" in window) {
+        const io = new IntersectionObserver(
+          (entries) => {
+            const entry = entries[0];
+            if (!entry) return;
+            header.classList.toggle(
+              "is-scrolled",
+              !entry.isIntersecting && entry.boundingClientRect.top < 0,
+            );
+          },
+          { threshold: 0 },
+        );
+        io.observe(sentinel);
+      }
+
+      /* Collections tablist */
+      const tabs = Array.from(document.querySelectorAll("[data-pp-tab]"));
+      const panels = Array.from(document.querySelectorAll("[data-pp-panel]"));
+
+      const selectCollection = (id) => {
+        tabs.forEach((tab) => {
+          const active = tab.getAttribute("data-pp-tab") === id;
+          tab.classList.toggle("is-active", active);
+          tab.setAttribute("aria-selected", active ? "true" : "false");
+        });
+        panels.forEach((panel) => {
+          panel.hidden = panel.getAttribute("data-pp-panel") !== id;
+        });
+      };
+
+      tabs.forEach((tab) => {
+        tab.addEventListener("click", () => {
+          const id = tab.getAttribute("data-pp-tab");
+          if (id) selectCollection(id);
+        });
+      });
+
+      /* Visual Nav Preview Dropdown */
+      const ddWrap = document.querySelector("[data-pp-dd]");
+      const ddTrigger = document.querySelector("[data-pp-dd-trigger]");
+      const ddPanel = document.querySelector("[data-pp-dd-panel]");
+      const ddItems = Array.from(document.querySelectorAll("[data-pp-dd-item]"));
+      const ddImg = document.querySelector("[data-pp-dd-img]");
+      const ddNote = document.querySelector("[data-pp-dd-note]");
+
+      const setDdOpen = (open) => {
+        if (!ddWrap || !ddTrigger || !ddPanel) return;
+        ddWrap.classList.toggle("is-open", open);
+        ddTrigger.setAttribute("aria-expanded", open ? "true" : "false");
+        ddPanel.hidden = !open;
+      };
+
+      if (ddTrigger && ddPanel && ddWrap) {
+        ddTrigger.addEventListener("click", () => {
+          setDdOpen(ddPanel.hidden);
+        });
+
+        document.addEventListener("click", (e) => {
+          if (!ddWrap.contains(e.target)) setDdOpen(false);
+        });
+
+        document.addEventListener("keydown", (e) => {
+          if (e.key === "Escape") setDdOpen(false);
+        });
+
+        ddItems.forEach((item) => {
+          const preview = () => {
+            ddItems.forEach((el) => el.classList.toggle("is-active", el === item));
+            const imgSrc = item.getAttribute("data-img");
+            const note = item.getAttribute("data-note");
+            if (ddImg && imgSrc) ddImg.setAttribute("src", imgSrc);
+            if (ddNote && note) ddNote.textContent = note;
+          };
+          item.addEventListener("mouseenter", preview);
+          item.addEventListener("focus", preview);
+          item.addEventListener("click", () => {
+            const targetId = item.getAttribute("data-collection-target");
+            if (targetId) selectCollection(targetId);
+            setDdOpen(false);
+          });
+        });
+      }
+
+      /* Interactive Occasion & Wedding Floral Planner */
+      const occInputs = Array.from(document.querySelectorAll('input[name="pp-occasion"]'));
+      const palInputs = Array.from(document.querySelectorAll('input[name="pp-palette"]'));
+      const briefSummaryEl = document.querySelector("[data-pp-brief-summary]");
+      const applyBtn = document.querySelector("[data-pp-apply-brief]");
+      const occasionSelect = document.querySelector("[data-pp-occasion-select]");
+      const notesField = document.querySelector("[data-pp-notes]");
+
+      const getSelectedPlanner = () => {
+        const occ = occInputs.find((i) => i.checked) || occInputs[0];
+        const pal = palInputs.find((i) => i.checked) || palInputs[0];
+        return {
+          occasion: occ?.value || "Seasonal Bouquet",
+          occSummary: occ?.getAttribute("data-summary") || "",
+          palette: pal?.value || "Soft Garden Whites & Sage",
+          palDesc: pal?.getAttribute("data-desc") || "",
+        };
+      };
+
+      const renderPlanner = () => {
+        occInputs.forEach((input) => {
+          input.closest("[data-pp-occ-card]")?.classList.toggle("is-selected", input.checked);
+        });
+        palInputs.forEach((input) => {
+          input.closest("[data-pp-pal-card]")?.classList.toggle("is-selected", input.checked);
+        });
+        const state = getSelectedPlanner();
+        if (briefSummaryEl) {
+          briefSummaryEl.textContent = `${state.occasion} in ${state.palette}: ${state.occSummary} ${state.palDesc}`;
+        }
+      };
+
+      occInputs.forEach((i) => i.addEventListener("change", renderPlanner));
+      palInputs.forEach((i) => i.addEventListener("change", renderPlanner));
+
+      document.querySelectorAll("[data-pp-launch-occasion]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const val = btn.getAttribute("data-pp-launch-occasion");
+          const target = occInputs.find((i) => i.value === val);
+          if (target) {
+            target.checked = true;
+            renderPlanner();
+          }
+        });
+      });
+
+      if (applyBtn) {
+        applyBtn.addEventListener("click", () => {
+          const state = getSelectedPlanner();
+          if (occasionSelect) {
+            occasionSelect.value = state.occasion;
+            occasionSelect.dispatchEvent(new Event("change", { bubbles: true }));
+          }
+          if (notesField) {
+            notesField.value = `Preferred palette: ${state.palette} (${state.palDesc})\nBrief: ${state.occSummary}`;
+          }
+          document.getElementById("enquire")?.scrollIntoView({ behavior: "smooth" });
+        });
+      }
+
+      /* Enquiry Form */
+      const form = document.querySelector("[data-pp-form]");
+      const statusEl = document.querySelector("[data-pp-status]");
+      if (form) {
+        form.addEventListener("submit", (e) => {
+          e.preventDefault();
+          if (!form.reportValidity()) return;
+          const fd = new FormData(form);
+          const name = String(fd.get("name") || "").trim();
+          const occasion = String(fd.get("occasion") || "Floral enquiry");
+          const subject = `Petals & Pots enquiry: ${occasion} (${name})`;
+          const body = [
+            `Name: ${name}`,
+            `Contact: ${fd.get("contact") || ""}`,
+            `Occasion: ${occasion}`,
+            `Preferred date: ${fd.get("date") || "Flexible"}`,
+            `Notes: ${fd.get("notes") || "None"}`,
+          ].join("\n");
+          const url = `mailto:info@petalsandpots.co.uk?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+
+          const ev = new CustomEvent("mm:enquiry", {
+            cancelable: true,
+            detail: {
+              to: "info@petalsandpots.co.uk",
+              subject,
+              body,
+              url,
+            },
+          });
+          if (window.dispatchEvent(ev) && statusEl) {
+            statusEl.textContent =
+              "Floral enquiry prepared for info@petalsandpots.co.uk. Or call 028 4461 6160.";
+          }
+        });
+      }
+    })();
+  </script>
+</ConceptLayout>

@@ -1,0 +1,412 @@
+---
+import ConceptLayout from "../_shell/ConceptLayout.astro";
+import LocalAreaMap from "../_shell/LocalAreaMap.astro";
+import SpecimenSheet from "../_shell/SpecimenSheet.astro";
+import {
+  SALON_HIGHLIGHTS,
+  SAMUELS_CATEGORIES,
+  SAMUELS_CONTACT,
+  SAMUELS_MAP_MARKERS,
+  SAMUELS_SPECIMEN_GROUPS,
+  SOURCING_LEDGER,
+} from "./content";
+import "./styles.css";
+---
+
+<ConceptLayout
+  title="Samuel's Antique Emporium: Victorian Furniture, Vintage & Collectibles, Ballynahinch"
+  slug="samuels-antiques"
+  bodyClass="concept-page concept-samuelsantiques"
+  businessName={SAMUELS_CONTACT.businessName}
+  town="Ballynahinch"
+  bannerNote="The High Street antique salon and collectibles still-life plates are indicative visualisations. Collector and sourcing enquiries prepare an email for info@samuelsantiqueemporium.co.uk."
+>
+  <header class="sa-header" data-sa-header>
+    <div class="sa-header-inner">
+      <a class="sa-brand" href="#top">Samuel's Antique Emporium</a>
+
+      <nav class="sa-nav" aria-label="Primary">
+        <a href="#collection">Collection</a>
+        <a href="#sourcing">Visiting &amp; eBay</a>
+        <a href="#enquire">Enquire</a>
+        <a href="#location">High Street</a>
+      </nav>
+
+      <div class="sa-header-actions">
+        <a class="sa-header-tel" href={SAMUELS_CONTACT.phoneHref}>{SAMUELS_CONTACT.phone}</a>
+        <a class="sa-header-cta" href="#enquire">Ask about stock</a>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="sa-hero" aria-labelledby="sa-hero-title">
+      <div class="sa-sentinel" aria-hidden="true" data-sa-sentinel></div>
+
+      <div class="sa-hero-media">
+        <picture>
+          <source
+            srcset="/media/concepts/samuels-antiques/samuels-salon-hero-640.webp 640w, /media/concepts/samuels-antiques/samuels-salon-hero-1265.webp 1265w"
+            sizes="100vw"
+            type="image/webp"
+          />
+          <img
+            src="/media/concepts/samuels-antiques/samuels-salon-hero.jpg"
+            alt="Atmospheric Ballynahinch antiques salon filled with warm-lit Victorian furniture, gilded mirrors and vintage collectibles"
+            width="1376"
+            height="768"
+            loading="eager"
+          />
+        </picture>
+        <div class="sa-hero-scrim" aria-hidden="true"></div>
+      </div>
+
+      <div class="sa-wrap sa-hero-stage">
+        <div class="sa-hero-copy">
+          <h1 id="sa-hero-title" class="sa-reveal sa-reveal-1">
+            Victorian furniture and rare finds in Ballynahinch.
+          </h1>
+          <p class="sa-hero-lead sa-reveal sa-reveal-2">
+            Curated antiques, Victorian-era furniture, vintage items, retro decor and one-of-a-kind
+            collectibles at 39 High Street, plus online purchasing via eBay and PayPal.
+          </p>
+          <a class="sa-btn-gilt sa-reveal sa-reveal-3" href="#collection">Explore the collection</a>
+        </div>
+
+        <div class="sa-hero-foot">
+          <p class="sa-hero-caption">Indicative Ballynahinch antiques salon visualisation.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="sa-section sa-collection" id="collection" aria-labelledby="sa-collection-title">
+      <div class="sa-wrap sa-collection-grid">
+        <div class="sa-collection-intro">
+          <h2 id="sa-collection-title">Curated pieces for collectors and characterful homes.</h2>
+          <p class="sa-body-dark">
+            Situated on Ballynahinch's High Street, Samuel's Antique Emporium gathers Victorian-era
+            furniture, vintage home pieces, charming retro decor and one-of-a-kind collectibles for
+            local visitors and remote buyers alike.
+          </p>
+
+          <dl class="sa-highlights">
+            {SALON_HIGHLIGHTS.map((item) => (
+              <div>
+                <dt>{item.title}</dt>
+                <dd>{item.note}</dd>
+              </div>
+            ))}
+          </dl>
+
+          <div class="sa-sheet-wrap">
+            <SpecimenSheet
+              id="sa-collector-guide"
+              triggerLabel="Open collector's & sourcing guide"
+              kicker="39 High Street, Ballynahinch"
+              title="Collector's & Sourcing Guide"
+              subtitle="Victorian furniture, vintage and retro decor, rare collectibles, and remote eBay purchasing."
+              groups={SAMUELS_SPECIMEN_GROUPS}
+              ctaLabel="Prepare a collector enquiry"
+              ctaHref="#enquire"
+              secondaryLabel={`Call ${SAMUELS_CONTACT.phone}`}
+              secondaryHref={SAMUELS_CONTACT.phoneHref}
+              buttonClass="sa-sheet-trigger"
+            />
+          </div>
+        </div>
+
+        <div class="sa-cat-panel" data-sa-categories>
+          <div class="sa-cat-tabs" role="tablist" aria-label="Emporium categories">
+            {SAMUELS_CATEGORIES.map((cat, idx) => (
+              <button
+                type="button"
+                role="tab"
+                id={`sa-tab-${cat.id}`}
+                aria-selected={idx === 0 ? "true" : "false"}
+                aria-controls={`sa-panel-${cat.id}`}
+                class:list={["sa-cat-tab", idx === 0 && "is-active"]}
+                data-sa-tab={cat.id}
+              >
+                {cat.label}
+              </button>
+            ))}
+          </div>
+
+          <div class="sa-cat-stage">
+            {SAMUELS_CATEGORIES.map((cat, idx) => (
+              <div
+                role="tabpanel"
+                id={`sa-panel-${cat.id}`}
+                aria-labelledby={`sa-tab-${cat.id}`}
+                class="sa-cat-pane"
+                hidden={idx !== 0}
+                data-sa-panel={cat.id}
+              >
+                <h3>{cat.heading}</h3>
+                <p class="sa-cat-summary">{cat.summary}</p>
+                <p class="sa-body-dark">{cat.detail}</p>
+                <ul class="sa-cat-list">
+                  {cat.highlights.map((line) => (
+                    <li>{line}</li>
+                  ))}
+                </ul>
+                <button
+                  type="button"
+                  class="sa-cat-link"
+                  data-sa-select-cat={cat.selectValue}
+                >
+                  Enquire about {cat.label.toLowerCase()}
+                </button>
+              </div>
+            ))}
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="sa-section sa-sourcing" id="sourcing" aria-labelledby="sa-sourcing-title">
+      <div class="sa-wrap sa-sourcing-grid">
+        <figure class="sa-plate">
+          <picture>
+            <source
+              srcset="/media/concepts/samuels-antiques/samuels-collectibles-detail-640.webp 640w, /media/concepts/samuels-antiques/samuels-collectibles-detail-1265.webp 1265w"
+              sizes="(max-width: 960px) 100vw, 46vw"
+              type="image/webp"
+            />
+            <img
+              src="/media/concepts/samuels-antiques/samuels-collectibles-detail.jpg"
+              alt="Still-life study of brass candlesticks, porcelain and vintage collectibles arranged on polished dark timber"
+              width="1376"
+              height="768"
+              loading="lazy"
+            />
+          </picture>
+          <figcaption>Indicative antique collectibles study visualisation.</figcaption>
+        </figure>
+
+        <div class="sa-sourcing-copy">
+          <h2 id="sa-sourcing-title">Visit High Street or arrange remote purchasing.</h2>
+          <p class="sa-body-light">
+            Planning a trip into Ballynahinch? Please call {SAMUELS_CONTACT.phone} or email{" "}
+            {SAMUELS_CONTACT.email} ahead of your visit to check opening times and ask about pieces
+            currently on display at 39 High Street.
+          </p>
+
+          <dl class="sa-dark-ledger">
+            {SOURCING_LEDGER.map((row) => (
+              <div>
+                <dt>{row.title}</dt>
+                <dd>{row.detail}</dd>
+              </div>
+            ))}
+          </dl>
+        </div>
+      </div>
+    </section>
+
+    <section class="sa-section sa-enquire" id="enquire" aria-labelledby="sa-enquire-title">
+      <div class="sa-wrap sa-enquire-grid">
+        <div class="sa-enquire-info">
+          <h2 id="sa-enquire-title">Check current stock or plan a Ballynahinch visit.</h2>
+          <p class="sa-body-light">
+            Tell us what era, furniture piece or collectible you have in mind to prepare a direct
+            email for {SAMUELS_CONTACT.email}, or telephone {SAMUELS_CONTACT.phone} before
+            travelling.
+          </p>
+
+          <dl class="sa-contact-ledger">
+            <div>
+              <dt>Telephone</dt>
+              <dd><a href={SAMUELS_CONTACT.phoneHref}>{SAMUELS_CONTACT.phone}</a></dd>
+            </div>
+            <div>
+              <dt>Email</dt>
+              <dd><a href={`mailto:${SAMUELS_CONTACT.email}`}>{SAMUELS_CONTACT.email}</a></dd>
+            </div>
+            <div>
+              <dt>Address</dt>
+              <dd>{SAMUELS_CONTACT.address}</dd>
+            </div>
+            <div>
+              <dt>Visiting</dt>
+              <dd>Please call or email before travelling to confirm hours</dd>
+            </div>
+            <div>
+              <dt>Online shop</dt>
+              <dd>eBay shop with PayPal purchasing</dd>
+            </div>
+          </dl>
+        </div>
+
+        <form class="sa-form" data-sa-form novalidate>
+          <div class="sa-form-row">
+            <label class="sa-field">
+              <span>Your name</span>
+              <input type="text" name="name" required autocomplete="name" placeholder="Full name" />
+            </label>
+            <label class="sa-field">
+              <span>Telephone</span>
+              <input type="tel" name="phone" required autocomplete="tel" placeholder="028 or 07..." />
+            </label>
+          </div>
+
+          <div class="sa-form-row">
+            <label class="sa-field">
+              <span>Area of interest</span>
+              <select name="category" data-sa-category-select>
+                {SAMUELS_CATEGORIES.map((cat) => (
+                  <option value={cat.selectValue}>{cat.selectValue}</option>
+                ))}
+                <option value="Confirming a High Street visit">Confirming a High Street visit</option>
+              </select>
+            </label>
+            <label class="sa-field">
+              <span>Preferred contact or visit day</span>
+              <input type="date" name="preferredDate" />
+            </label>
+          </div>
+
+          <label class="sa-field">
+            <span>Pieces sought or visit note</span>
+            <textarea
+              name="notes"
+              rows="4"
+              data-sa-notes
+              placeholder="Share the furniture style, collectible interest, eBay listing question or when you plan to visit Ballynahinch."
+            ></textarea>
+          </label>
+
+          <div class="sa-form-foot">
+            <button type="submit" class="sa-btn-gilt">Prepare collector enquiry</button>
+            <p class="sa-form-status" role="status" aria-live="polite" data-sa-status></p>
+          </div>
+        </form>
+      </div>
+    </section>
+
+    <section class="sa-section sa-map-band" id="location" aria-label="Samuel's Antique Emporium map">
+      <div class="sa-wrap">
+        <LocalAreaMap
+          id="sa-map"
+          kicker=""
+          businessName={SAMUELS_CONTACT.mapBusinessName}
+          address={SAMUELS_CONTACT.shortAddress}
+          lat={54.401805}
+          lon={-5.897675}
+          tone="dark"
+          spanKm={16}
+          mapHref={SAMUELS_CONTACT.mapsHref}
+          markers={SAMUELS_MAP_MARKERS}
+        />
+      </div>
+    </section>
+  </main>
+
+  <footer class="sa-footer">
+    <div class="sa-wrap sa-footer-inner">
+      <div>
+        <strong class="sa-footer-brand">{SAMUELS_CONTACT.businessName}</strong>
+        <p class="sa-footer-addr">{SAMUELS_CONTACT.address}</p>
+      </div>
+      <div class="sa-footer-links">
+        <a href={SAMUELS_CONTACT.phoneHref}>{SAMUELS_CONTACT.phone}</a>
+        <a href={`mailto:${SAMUELS_CONTACT.email}`}>{SAMUELS_CONTACT.email}</a>
+        <a href={SAMUELS_CONTACT.mapsHref} target="_blank" rel="noopener noreferrer">Directions ↗</a>
+        <a href="#top">Back to top</a>
+      </div>
+    </div>
+  </footer>
+
+  <script is:inline define:vars={{ ENQUIRY_TO: SAMUELS_CONTACT.email }}>
+    (() => {
+      const header = document.querySelector("[data-sa-header]");
+      const sentinel = document.querySelector("[data-sa-sentinel]");
+      if (header && sentinel && "IntersectionObserver" in window) {
+        const io = new IntersectionObserver(
+          (entries) => {
+            const entry = entries[0];
+            if (!entry) return;
+            header.classList.toggle(
+              "is-scrolled",
+              !entry.isIntersecting && entry.boundingClientRect.top < 0,
+            );
+          },
+          { threshold: 0 },
+        );
+        io.observe(sentinel);
+      }
+
+      const tabs = [...document.querySelectorAll("[data-sa-tab]")];
+      const panels = [...document.querySelectorAll("[data-sa-panel]")];
+      const activateCategory = (id) => {
+        tabs.forEach((tab) => {
+          const active = tab.getAttribute("data-sa-tab") === id;
+          tab.classList.toggle("is-active", active);
+          tab.setAttribute("aria-selected", String(active));
+        });
+        panels.forEach((panel) => {
+          panel.hidden = panel.getAttribute("data-sa-panel") !== id;
+        });
+      };
+
+      tabs.forEach((tab) => {
+        tab.addEventListener("click", () => {
+          const id = tab.getAttribute("data-sa-tab");
+          if (id) activateCategory(id);
+        });
+      });
+
+      const catSelect = document.querySelector("[data-sa-category-select]");
+      const notesField = document.querySelector("[data-sa-notes]");
+      document.querySelectorAll("[data-sa-select-cat]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const catName = btn.getAttribute("data-sa-select-cat");
+          if (catSelect && catName) {
+            catSelect.value = catName;
+            catSelect.dispatchEvent(new Event("change", { bubbles: true }));
+          }
+          if (notesField && !notesField.value.trim() && catName) {
+            notesField.value = `Collector enquiry regarding ${catName}: `;
+          }
+          document.getElementById("enquire")?.scrollIntoView({ behavior: "smooth" });
+        });
+      });
+
+      const form = document.querySelector("[data-sa-form]");
+      const statusEl = document.querySelector("[data-sa-status]");
+      if (form) {
+        form.addEventListener("submit", (e) => {
+          e.preventDefault();
+          if (!form.reportValidity()) return;
+          const fd = new FormData(form);
+          const name = String(fd.get("name") || "").trim();
+          const category = String(fd.get("category") || "Collector enquiry");
+          const subject = `Samuel's Antique Emporium enquiry: ${category} (${name})`;
+          const body = [
+            `Name: ${name}`,
+            `Telephone: ${fd.get("phone") || ""}`,
+            `Area of interest: ${category}`,
+            `Preferred date: ${fd.get("preferredDate") || "Flexible"}`,
+            `Notes: ${fd.get("notes") || "None"}`,
+          ].join("\n");
+          const url = `mailto:${ENQUIRY_TO}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+
+          const ev = new CustomEvent("mm:enquiry", {
+            cancelable: true,
+            detail: {
+              to: ENQUIRY_TO,
+              subject,
+              body,
+              url,
+            },
+          });
+          const notHandled = window.dispatchEvent(ev);
+          if (notHandled && statusEl) {
+            statusEl.textContent =
+              "Enquiry ready. Email info@samuelsantiqueemporium.co.uk or telephone 07553 475771.";
+          }
+        });
+      }
+    })();
+  </script>
+</ConceptLayout>

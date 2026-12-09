@@ -1,0 +1,385 @@
+---
+import ConceptLayout from "../_shell/ConceptLayout.astro";
+import LocalAreaMap from "../_shell/LocalAreaMap.astro";
+import SpecimenSheet from "../_shell/SpecimenSheet.astro";
+import {
+  brandFilters,
+  departmentLedger,
+  donnellyDetails,
+  donnellyMapMarkers,
+  stockedBrands,
+  weddingAndBrandGuideGroups,
+} from "./content";
+import "./styles.css";
+---
+
+<ConceptLayout
+  title="J.J. Donnelly Menswear: Tailoring, Wedding Suit Hire and Labels in Ballynahinch"
+  slug="jj-donnelly"
+  bodyClass="concept-page concept-jjdonnelly"
+  businessName="J.J. Donnelly Menswear"
+  town="Ballynahinch"
+  bannerNote="The menswear salon and formal wedding hire plates are indicative retail visualisations. Fitting and suit hire enquiries prepare an email for info@jjdonnelly.co.uk."
+>
+  <header class="jd-header">
+    <div class="jd-header-inner">
+      <a class="jd-brand" href="#top">J.J. Donnelly Menswear</a>
+
+      <nav class="jd-nav" aria-label="Primary">
+        <a href="#brands">Stocked brands</a>
+        <a href="#hire">Wedding hire</a>
+        <a href="#enquire">Hours &amp; fittings</a>
+        <a href="#location">Ballynahinch</a>
+      </nav>
+
+      <div class="jd-header-actions">
+        <a class="jd-header-tel" href={donnellyDetails.phoneHref}>{donnellyDetails.phone}</a>
+        <a class="jd-header-cta" href="#enquire">Book a fitting</a>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="jd-hero" aria-labelledby="jd-hero-title">
+      <div class="jd-wrap">
+        <div class="jd-hero-top">
+          <h1 id="jd-hero-title">Tailored menswear and formal hire in Ballynahinch.</h1>
+        </div>
+
+        <div class="jd-hero-spread">
+          <div class="jd-hero-media-col">
+            <div class="jd-hero-plate">
+              <picture>
+                <source
+                  srcset="/media/concepts/jj-donnelly/jj-donnelly-tailoring-hero-640.webp 640w, /media/concepts/jj-donnelly/jj-donnelly-tailoring-hero-1265.webp 1265w"
+                  sizes="(max-width: 960px) 100vw, 66vw"
+                  type="image/webp"
+                />
+                <img
+                  src="/media/concepts/jj-donnelly/jj-donnelly-tailoring-hero.jpg"
+                  alt="Independent menswear tailoring salon with navy and tweed suits arranged beside warm timber shelving and crisp folded shirts"
+                  width="1376"
+                  height="768"
+                  loading="eager"
+                />
+              </picture>
+            </div>
+            <p class="jd-hero-caption">
+              Indicative Ballynahinch menswear tailoring salon visualisation.
+            </p>
+          </div>
+
+          <div class="jd-hero-copy-col">
+            <p class="jd-hero-lead">
+              Established for over 40 years serving Downpatrick and Ballynahinch with men's and
+              boys' suits, wedding suit hire, smart casual wear and footwear.
+            </p>
+            <a class="jd-btn" href="#enquire">Arrange a store fitting</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="jd-section jd-brands" id="brands" aria-labelledby="jd-brands-title">
+      <div class="jd-wrap">
+        <div class="jd-brands-head">
+          <h2 id="jd-brands-title">Fourteen menswear and footwear labels on High Street.</h2>
+          <p class="jd-body-dark">
+            Filter our stocked labels by occasion or department below, or open the full Wedding
+            Party &amp; Brand Guide before visiting 53 High Street.
+          </p>
+
+          <div class="jd-filter-bar">
+            <div class="jd-tabs" role="tablist" aria-label="Filter stocked menswear brands">
+              {brandFilters.map((filter, idx) => (
+                <button
+                  type="button"
+                  role="tab"
+                  id={`jd-tab-${filter.id}`}
+                  aria-selected={idx === 0 ? "true" : "false"}
+                  class:list={["jd-tab", idx === 0 && "is-active"]}
+                  data-jd-filter={filter.id}
+                >
+                  {filter.label}
+                </button>
+              ))}
+            </div>
+
+            <p class="jd-filter-count" role="status" aria-live="polite" data-jd-count>
+              Showing {stockedBrands.length} stocked labels
+            </p>
+          </div>
+        </div>
+
+        <ul class="jd-brand-ledger" data-jd-brand-list>
+          {stockedBrands.map((brand) => (
+            <li class="jd-brand-row" data-jd-category={brand.category}>
+              <strong class="jd-brand-name">{brand.name}</strong>
+              <div class="jd-brand-meta">
+                <span class="jd-brand-dept">{brand.department}</span>
+                <p class="jd-brand-focus">{brand.focus}</p>
+              </div>
+            </li>
+          ))}
+        </ul>
+
+        <div class="jd-sheet-action">
+          <SpecimenSheet
+            id="jd-brand-guide"
+            triggerLabel="Open Wedding Party & Brand Guide"
+            kicker="53 High Street, Ballynahinch"
+            title="Wedding Party & Brand Guide"
+            subtitle="Groom and groomsmen hire, men's and boys' suits, casual labels, footwear and Ballynahinch store fitting hours."
+            groups={weddingAndBrandGuideGroups}
+            ctaLabel="Arrange a fitting enquiry"
+            ctaHref="#enquire"
+            secondaryLabel={`Call ${donnellyDetails.phone}`}
+            secondaryHref={donnellyDetails.phoneHref}
+            buttonClass="jd-sheet-trigger"
+          />
+        </div>
+      </div>
+    </section>
+
+    <section class="jd-section jd-hire" id="hire" aria-labelledby="jd-hire-title">
+      <div class="jd-wrap jd-hire-grid">
+        <div class="jd-hire-media">
+          <figure class="jd-plate">
+            <picture>
+              <source
+                srcset="/media/concepts/jj-donnelly/jj-donnelly-wedding-hire-640.webp 640w, /media/concepts/jj-donnelly/jj-donnelly-wedding-hire-1265.webp 1265w"
+                sizes="(max-width: 960px) 100vw, 45vw"
+                type="image/webp"
+              />
+              <img
+                src="/media/concepts/jj-donnelly/jj-donnelly-wedding-hire.jpg"
+                alt="Tailored wedding suits, tuxedos, waistcoats and silk ties prepared for groom and groomsmen fittings"
+                width="1376"
+                height="768"
+                loading="lazy"
+              />
+            </picture>
+            <figcaption>Indicative formal tailoring and wedding hire visualisation.</figcaption>
+          </figure>
+        </div>
+
+        <div class="jd-hire-copy">
+          <h2 id="jd-hire-title">Wedding hire, men's and boys' suits and everyday wear.</h2>
+          <p class="jd-body-light">
+            Whether fitting a full wedding party, choosing a first communion or formal suit, or
+            updating everyday knitwear and footwear, visit our High Street store in Ballynahinch
+            or enjoy free UK &amp; Ireland shipping over £75 and free click &amp; collect.
+          </p>
+
+          <dl class="jd-dark-ledger">
+            {departmentLedger.map((item) => (
+              <div>
+                <dt>{item.term}</dt>
+                <dd>{item.detail}</dd>
+              </div>
+            ))}
+          </dl>
+        </div>
+      </div>
+    </section>
+
+    <section class="jd-section jd-enquire" id="enquire" aria-labelledby="jd-enquire-title">
+      <div class="jd-wrap jd-enquire-grid">
+        <div class="jd-enquire-info">
+          <h2 id="jd-enquire-title">Visit 53 High Street or request a fitting.</h2>
+          <p class="jd-body-light">
+            Over 40 years serving Downpatrick and Ballynahinch. Check our store opening hours
+            below or send a fitting, wedding hire or brand availability enquiry directly to{" "}
+            {donnellyDetails.email}.
+          </p>
+
+          <dl class="jd-hours-list" aria-label="Ballynahinch store opening hours">
+            <div>
+              <dt>Tuesday to Friday</dt>
+              <dd>10:00 to 17:00</dd>
+            </div>
+            <div>
+              <dt>Saturday</dt>
+              <dd>09:00 to 17:00</dd>
+            </div>
+            <div>
+              <dt>Sunday &amp; Monday</dt>
+              <dd>Closed</dd>
+            </div>
+          </dl>
+
+          <dl class="jd-contact-ledger" aria-label="Store contact details">
+            <div>
+              <dt>Ballynahinch store</dt>
+              <dd>{donnellyDetails.address}</dd>
+            </div>
+            <div>
+              <dt>Telephone</dt>
+              <dd><a href={donnellyDetails.phoneHref}>{donnellyDetails.phone}</a></dd>
+            </div>
+            <div>
+              <dt>Mobile</dt>
+              <dd><a href={donnellyDetails.mobileHref}>{donnellyDetails.mobile}</a></dd>
+            </div>
+            <div>
+              <dt>Email</dt>
+              <dd><a href={`mailto:${donnellyDetails.email}`}>{donnellyDetails.email}</a></dd>
+            </div>
+            <div>
+              <dt>Delivery &amp; collection</dt>
+              <dd>Free UK &amp; Ireland shipping over £75 · Free click &amp; collect</dd>
+            </div>
+          </dl>
+        </div>
+
+        <form class="jd-form" data-jd-form novalidate>
+          <div class="jd-form-row">
+            <label class="jd-field">
+              <span>Your name</span>
+              <input type="text" name="name" required autocomplete="name" placeholder="Full name" />
+            </label>
+            <label class="jd-field">
+              <span>Telephone or email</span>
+              <input type="text" name="contact" required placeholder="028, 07 or email" />
+            </label>
+          </div>
+
+          <div class="jd-form-row">
+            <label class="jd-field">
+              <span>Department or service</span>
+              <select name="department" data-jd-dept>
+                <option value="Wedding & Formal Suit Hire">Wedding &amp; formal suit hire</option>
+                <option value="Tuxedo & Black-Tie Hire">Tuxedo &amp; black-tie hire</option>
+                <option value="Men's Tailored Suit">Men's tailored suit</option>
+                <option value="Boys' Suit Fitting">Boys' suit fitting</option>
+                <option value="Casual Wear & Footwear">Casual wear &amp; footwear</option>
+                <option value="Click & Collect or Brand Enquiry">
+                  Click &amp; collect or brand enquiry
+                </option>
+              </select>
+            </label>
+            <label class="jd-field">
+              <span>Occasion or preferred visit date</span>
+              <input type="date" name="date" />
+            </label>
+          </div>
+
+          <label class="jd-field">
+            <span>Party size, preferred brands or sizing notes</span>
+            <textarea
+              name="notes"
+              rows="3"
+              placeholder="Let us know groom party numbers, preferred labels (such as Benetti, Cavani or Marc Darcy) or preferred fitting day."
+            ></textarea>
+          </label>
+
+          <div class="jd-form-foot">
+            <button type="submit" class="jd-btn">Prepare fitting enquiry</button>
+            <p class="jd-form-status" role="status" aria-live="polite" data-jd-status></p>
+          </div>
+        </form>
+      </div>
+    </section>
+
+    <section class="jd-section jd-map-band" id="location" aria-label="J.J. Donnelly Menswear Ballynahinch map">
+      <div class="jd-wrap">
+        <LocalAreaMap
+          id="jd-map"
+          kicker=""
+          businessName="J.J. Donnelly Menswear"
+          address={donnellyDetails.shortAddress}
+          lat={donnellyDetails.coords.lat}
+          lon={donnellyDetails.coords.lon}
+          tone="dark"
+          spanKm={16}
+          mapHref={donnellyDetails.mapsHref}
+          markers={donnellyMapMarkers}
+        />
+      </div>
+    </section>
+  </main>
+
+  <footer class="jd-footer">
+    <div class="jd-wrap jd-footer-inner">
+      <div>
+        <strong class="jd-footer-brand">{donnellyDetails.businessName}</strong>
+        <p class="jd-footer-addr">
+          Established over 40 years · {donnellyDetails.address}
+        </p>
+      </div>
+      <div class="jd-footer-links">
+        <a href={donnellyDetails.phoneHref}>{donnellyDetails.phone}</a>
+        <a href={donnellyDetails.mobileHref}>Mobile {donnellyDetails.mobile}</a>
+        <a href={`mailto:${donnellyDetails.email}`}>{donnellyDetails.email}</a>
+        <a href={donnellyDetails.mapsHref} target="_blank" rel="noopener noreferrer">Directions</a>
+      </div>
+    </div>
+  </footer>
+
+  <script is:inline>
+    (() => {
+      const filterTabs = Array.from(document.querySelectorAll("[data-jd-filter]"));
+      const brandRows = Array.from(document.querySelectorAll("[data-jd-category]"));
+      const countEl = document.querySelector("[data-jd-count]");
+
+      const applyFilter = (cat) => {
+        let visible = 0;
+        filterTabs.forEach((tab) => {
+          const active = tab.getAttribute("data-jd-filter") === cat;
+          tab.classList.toggle("is-active", active);
+          tab.setAttribute("aria-selected", active ? "true" : "false");
+        });
+        brandRows.forEach((row) => {
+          const match = cat === "all" || row.getAttribute("data-jd-category") === cat;
+          row.hidden = !match;
+          if (match) visible += 1;
+        });
+        if (countEl) {
+          countEl.textContent = `Showing ${visible} stocked ${visible === 1 ? "label" : "labels"}`;
+        }
+      };
+
+      filterTabs.forEach((tab) => {
+        tab.addEventListener("click", () => {
+          const cat = tab.getAttribute("data-jd-filter");
+          if (cat) applyFilter(cat);
+        });
+      });
+
+      const form = document.querySelector("[data-jd-form]");
+      const statusEl = document.querySelector("[data-jd-status]");
+      if (form) {
+        form.addEventListener("submit", (e) => {
+          e.preventDefault();
+          if (!form.reportValidity()) return;
+          const fd = new FormData(form);
+          const name = String(fd.get("name") || "").trim();
+          const department = String(fd.get("department") || "Store fitting");
+          const subject = `J.J. Donnelly enquiry: ${department} (${name})`;
+          const body = [
+            `Name: ${name}`,
+            `Contact: ${fd.get("contact") || ""}`,
+            `Department or service: ${department}`,
+            `Preferred date: ${fd.get("date") || "Flexible"}`,
+            `Notes: ${fd.get("notes") || "None"}`,
+          ].join("\n");
+          const url = `mailto:info@jjdonnelly.co.uk?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+
+          const ev = new CustomEvent("mm:enquiry", {
+            cancelable: true,
+            detail: {
+              to: "info@jjdonnelly.co.uk",
+              subject,
+              body,
+              url,
+            },
+          });
+          if (window.dispatchEvent(ev) && statusEl) {
+            statusEl.textContent =
+              "Fitting enquiry prepared for info@jjdonnelly.co.uk. Or call 028 9756 3478.";
+          }
+        });
+      }
+    })();
+  </script>
+</ConceptLayout>

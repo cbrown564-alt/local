@@ -1,0 +1,524 @@
+---
+import ConceptLayout from "../_shell/ConceptLayout.astro";
+import LocalAreaMap from "../_shell/LocalAreaMap.astro";
+import SpecimenSheet from "../_shell/SpecimenSheet.astro";
+import {
+  JACKSONS_CONTACT,
+  JACKSONS_DEPARTMENTS,
+  JACKSONS_MAP_MARKERS,
+  JACKSONS_SPECIMEN_GROUPS,
+  SAINTFIELD_HOURS,
+  STORE_LOCATIONS,
+} from "./content";
+import "./styles.css";
+
+const initialDept = JACKSONS_DEPARTMENTS[0];
+---
+
+<ConceptLayout
+  title="Jacksons of Saintfield: Six Departments on Main Street, Co. Down"
+  slug="jacksons-of-saintfield"
+  bodyClass="concept-page concept-jacksons"
+  businessName={JACKSONS_CONTACT.businessName}
+  town="Saintfield"
+  bannerNote="The Cooks Emporium and boutique courtyard plates are indicative retail visualisations. Store and gift list enquiries prepare an email for websales@jacksonsofsaintfield.com."
+>
+  <header class="js-header" data-js-header>
+    <div class="js-header-inner">
+      <a class="js-brand" href="#top">Jacksons of Saintfield</a>
+
+      <nav class="js-nav" aria-label="Primary">
+        <div class="js-dd-wrap" data-js-dd>
+          <button
+            type="button"
+            class="js-nav-link js-dd-trigger"
+            aria-expanded="false"
+            aria-controls="js-departments-menu"
+            data-js-dd-trigger
+          >
+            <span>Departments</span>
+            <svg width="11" height="11" viewBox="0 0 12 12" fill="none" aria-hidden="true">
+              <path
+                d="M2.5 4.5L6 8l3.5-3.5"
+                stroke="currentColor"
+                stroke-width="1.5"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              />
+            </svg>
+          </button>
+          <div class="js-dd-panel" id="js-departments-menu" hidden data-js-dd-panel>
+            <ul class="js-dd-list">
+              {JACKSONS_DEPARTMENTS.map((dept, idx) => (
+                <li>
+                  <a
+                    href="#departments"
+                    class:list={["js-dd-item", idx === 0 && "is-active"]}
+                    data-js-dd-item
+                    data-dept-target={dept.id}
+                    data-img={dept.previewImg}
+                    data-note={dept.previewNote}
+                  >
+                    <strong>{dept.dropdownTitle}</strong>
+                    <span>{dept.dropdownDesc}</span>
+                  </a>
+                </li>
+              ))}
+            </ul>
+            <div class="js-dd-preview" aria-hidden="true">
+              <div class="js-dd-photo">
+                <img
+                  src={initialDept.previewImg}
+                  alt=""
+                  width="640"
+                  height="357"
+                  data-js-dd-img
+                />
+              </div>
+              <p class="js-dd-note" data-js-dd-note>{initialDept.previewNote}</p>
+            </div>
+          </div>
+        </div>
+        <a class="js-nav-link" href="#wedding-lists">Wedding lists</a>
+        <a class="js-nav-link" href="#visit">Hours &amp; stores</a>
+        <a class="js-nav-link" href="#location">Saintfield</a>
+      </nav>
+
+      <div class="js-header-actions">
+        <a class="js-header-tel" href={JACKSONS_CONTACT.phoneHref}>{JACKSONS_CONTACT.phone}</a>
+        <a class="js-header-cta" href="#visit">Enquire</a>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="js-hero" aria-labelledby="js-hero-title">
+      <div class="js-sentinel" aria-hidden="true" data-js-sentinel></div>
+
+      <div class="js-wrap js-hero-grid">
+        <div class="js-hero-copy">
+          <h1 id="js-hero-title" class="js-reveal js-reveal-1">
+            Six departments across Saintfield's Main Street.
+          </h1>
+          <p class="js-reveal js-reveal-2">
+            Family-run department store in the centre of Saintfield, with our Cooks Emporium,
+            boutique, hardware, garden living, coffee shop and Moira store.
+          </p>
+          <a class="js-btn js-reveal js-reveal-3" href="#departments">Browse departments</a>
+        </div>
+
+        <div class="js-hero-frame js-reveal js-reveal-3">
+          <div class="js-hero-media">
+            <picture>
+              <source
+                srcset="/media/concepts/jacksons-of-saintfield/jacksons-cookshop-hero-640.webp 640w, /media/concepts/jacksons-of-saintfield/jacksons-cookshop-hero-1265.webp 1265w"
+                sizes="(max-width: 900px) 92vw, 640px"
+                type="image/webp"
+              />
+              <img
+                src="/media/concepts/jacksons-of-saintfield/jacksons-cookshop-hero.jpg"
+                alt="Daylit department store cookshop interior displaying cast iron cookware, tableware and kitchen shelving in Saintfield"
+                width="1376"
+                height="768"
+                loading="eager"
+              />
+            </picture>
+          </div>
+          <div class="js-hero-foot">
+            <p class="js-hero-caption">
+              Indicative Saintfield department store and Cooks Emporium visualisation.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="js-section js-departments" id="departments" aria-labelledby="js-dept-title">
+      <div class="js-wrap">
+        <div class="js-section-head">
+          <h2 id="js-dept-title">Six departments across five nearby locations in Saintfield.</h2>
+          <div class="js-tabs" role="tablist" aria-label="Jacksons of Saintfield departments">
+            {JACKSONS_DEPARTMENTS.map((dept, idx) => (
+              <button
+                type="button"
+                role="tab"
+                id={`js-tab-${dept.id}`}
+                aria-selected={idx === 0 ? "true" : "false"}
+                aria-controls={`js-panel-${dept.id}`}
+                class:list={["js-tab", idx === 0 && "is-active"]}
+                data-js-tab={dept.id}
+              >
+                {dept.label}
+              </button>
+            ))}
+          </div>
+        </div>
+
+        <div class="js-dept-grid">
+          <div class="js-dept-stage">
+            {JACKSONS_DEPARTMENTS.map((dept, idx) => (
+              <div
+                id={`js-panel-${dept.id}`}
+                role="tabpanel"
+                aria-labelledby={`js-tab-${dept.id}`}
+                class="js-panel"
+                hidden={idx !== 0}
+                data-js-panel={dept.id}
+              >
+                <h3>{dept.heading}</h3>
+                <p class="js-body">{dept.body}</p>
+                <dl class="js-ledger">
+                  {dept.ledger.map((row) => (
+                    <div class="js-ledger-row">
+                      <dt>{row.label}</dt>
+                      <dd>{row.value}</dd>
+                    </div>
+                  ))}
+                </dl>
+                <button
+                  type="button"
+                  class="js-text-action"
+                  data-js-prefill-dept={dept.selectValue}
+                >
+                  Enquire about {dept.label}
+                </button>
+              </div>
+            ))}
+          </div>
+
+          <aside class="js-dept-aside">
+            <figure class="js-plate">
+              <picture>
+                <source
+                  srcset="/media/concepts/jacksons-of-saintfield/jacksons-boutique-garden-640.webp 640w, /media/concepts/jacksons-of-saintfield/jacksons-boutique-garden-1265.webp 1265w"
+                  sizes="(max-width: 900px) 92vw, 520px"
+                  type="image/webp"
+                />
+                <img
+                  src="/media/concepts/jacksons-of-saintfield/jacksons-boutique-garden.jpg"
+                  alt="Boutique apparel, accessories and lifestyle garden interiors staged in bright daylight"
+                  width="1376"
+                  height="768"
+                  loading="lazy"
+                />
+              </picture>
+              <figcaption>Indicative boutique and lifestyle interiors visualisation.</figcaption>
+            </figure>
+
+            <dl class="js-site-bar">
+              <div>
+                <dt>Saintfield address</dt>
+                <dd>{JACKSONS_CONTACT.shortAddress}</dd>
+              </div>
+              <div>
+                <dt>Saintfield telephone</dt>
+                <dd><a href={JACKSONS_CONTACT.phoneHref}>{JACKSONS_CONTACT.phone}</a></dd>
+              </div>
+              <div>
+                <dt>Jacksons of Moira</dt>
+                <dd>
+                  <a href={JACKSONS_CONTACT.moiraPhoneHref}>{JACKSONS_CONTACT.moiraPhone}</a>
+                </dd>
+              </div>
+            </dl>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <section class="js-section js-wedding-band" id="wedding-lists" aria-labelledby="js-wedding-title">
+      <div class="js-wrap js-wedding-grid">
+        <div class="js-wedding-intro">
+          <h2 id="js-wedding-title">Wedding lists, gift vouchers and two County Down stores.</h2>
+          <p class="js-dark-body">
+            Register a Wedding &amp; Gift List across our Cooks Emporium and home departments, pick
+            up gift vouchers in store, or visit our sister store on Main Street in Moira.
+          </p>
+          <SpecimenSheet
+            id="js-department-guide"
+            triggerLabel="Open department & wedding list guide"
+            kicker="Main Street, Saintfield & Moira"
+            title="Department & Wedding List Guide"
+            subtitle="All six Saintfield departments, key brands, Wedding & Gift List Service and opening hours."
+            groups={JACKSONS_SPECIMEN_GROUPS}
+            ctaLabel="Prepare a store or gift list enquiry"
+            ctaHref="#visit"
+            secondaryLabel={`Call ${JACKSONS_CONTACT.phone}`}
+            secondaryHref={JACKSONS_CONTACT.phoneHref}
+            buttonClass="js-sheet-trigger"
+          />
+        </div>
+
+        <dl class="js-store-ledger">
+          {STORE_LOCATIONS.map((item) => (
+            <div>
+              <dt>{item.name}</dt>
+              <dd>{item.detail}</dd>
+            </div>
+          ))}
+        </dl>
+      </div>
+    </section>
+
+    <section class="js-section js-visit" id="visit" aria-labelledby="js-visit-title">
+      <div class="js-wrap js-visit-grid">
+        <div class="js-visit-info">
+          <h2 id="js-visit-title">Opening hours, stores and direct enquiries.</h2>
+          <p class="js-body">
+            Check stock across any of our six departments, ask about our Wedding &amp; Gift List
+            Service or gift vouchers, and prepare an email directly for{" "}
+            {JACKSONS_CONTACT.email}.
+          </p>
+
+          <div class="js-hours-block">
+            <dl class="js-hours-list">
+              {SAINTFIELD_HOURS.map((row) => (
+                <div>
+                  <dt>{row.days}</dt>
+                  <dd>{row.hours}</dd>
+                </div>
+              ))}
+            </dl>
+          </div>
+
+          <dl class="js-contact-ledger">
+            <div>
+              <dt>Saintfield store</dt>
+              <dd>{JACKSONS_CONTACT.address}</dd>
+            </div>
+            <div>
+              <dt>Saintfield telephone</dt>
+              <dd><a href={JACKSONS_CONTACT.phoneHref}>{JACKSONS_CONTACT.phone}</a></dd>
+            </div>
+            <div>
+              <dt>Moira store</dt>
+              <dd>{JACKSONS_CONTACT.moiraAddress} (Mon to Sat, 09:30 to 17:15)</dd>
+            </div>
+            <div>
+              <dt>Moira telephone</dt>
+              <dd><a href={JACKSONS_CONTACT.moiraPhoneHref}>{JACKSONS_CONTACT.moiraPhone}</a></dd>
+            </div>
+            <div>
+              <dt>Email</dt>
+              <dd><a href={`mailto:${JACKSONS_CONTACT.email}`}>{JACKSONS_CONTACT.email}</a></dd>
+            </div>
+          </dl>
+        </div>
+
+        <form class="js-form" data-js-form novalidate>
+          <div class="js-form-row">
+            <label class="js-field">
+              <span>Your name</span>
+              <input type="text" name="name" required autocomplete="name" placeholder="Full name" />
+            </label>
+            <label class="js-field">
+              <span>Telephone</span>
+              <input type="tel" name="phone" required autocomplete="tel" placeholder="028 or 07..." />
+            </label>
+          </div>
+
+          <div class="js-form-row">
+            <label class="js-field">
+              <span>Department or service</span>
+              <select name="department" data-js-dept-select>
+                {JACKSONS_DEPARTMENTS.map((dept) => (
+                  <option value={dept.selectValue}>{dept.selectValue}</option>
+                ))}
+                <option value="Wedding & Gift List Service">Wedding &amp; Gift List Service</option>
+                <option value="Gift Vouchers">Gift Vouchers</option>
+              </select>
+            </label>
+            <label class="js-field">
+              <span>Preferred store</span>
+              <select name="store">
+                <option value="Jacksons of Saintfield">Jacksons of Saintfield</option>
+                <option value="Jacksons of Moira">Jacksons of Moira</option>
+              </select>
+            </label>
+          </div>
+
+          <label class="js-field">
+            <span>Product, gift list or store enquiry</span>
+            <textarea
+              name="notes"
+              rows="4"
+              data-js-notes
+              placeholder="Ask about brand availability, garden sets, Wedding & Gift List appointments or gift vouchers."
+            ></textarea>
+          </label>
+
+          <div class="js-form-foot">
+            <button type="submit" class="js-btn js-btn-teal">Prepare store enquiry</button>
+            <p class="js-form-status" role="status" aria-live="polite" data-js-status></p>
+          </div>
+        </form>
+      </div>
+    </section>
+
+    <section class="js-section js-map-band" id="location" aria-label="Jacksons of Saintfield map">
+      <div class="js-wrap">
+        <LocalAreaMap
+          id="js-map"
+          kicker=""
+          businessName={JACKSONS_CONTACT.businessName}
+          address={JACKSONS_CONTACT.shortAddress}
+          lat={54.460184}
+          lon={-5.834224}
+          tone="light"
+          spanKm={14}
+          mapHref={JACKSONS_CONTACT.mapsHref}
+          markers={JACKSONS_MAP_MARKERS}
+        />
+      </div>
+    </section>
+  </main>
+
+  <footer class="js-footer">
+    <div class="js-wrap js-footer-inner">
+      <div>
+        <strong class="js-footer-brand">{JACKSONS_CONTACT.businessName}</strong>
+        <p class="js-footer-addr">
+          {JACKSONS_CONTACT.address} · {JACKSONS_CONTACT.moiraName}: {JACKSONS_CONTACT.moiraAddress}
+        </p>
+      </div>
+      <div class="js-footer-links">
+        <a href={JACKSONS_CONTACT.phoneHref}>{JACKSONS_CONTACT.phone}</a>
+        <a href={JACKSONS_CONTACT.moiraPhoneHref}>{JACKSONS_CONTACT.moiraPhone}</a>
+        <a href={`mailto:${JACKSONS_CONTACT.email}`}>{JACKSONS_CONTACT.email}</a>
+        <a href={JACKSONS_CONTACT.mapsHref} target="_blank" rel="noopener noreferrer">Directions ↗</a>
+      </div>
+    </div>
+  </footer>
+
+  <script is:inline define:vars={{ ENQUIRY_TO: JACKSONS_CONTACT.email }}>
+    (() => {
+      const header = document.querySelector("[data-js-header]");
+      const sentinel = document.querySelector("[data-js-sentinel]");
+      if (header && sentinel && "IntersectionObserver" in window) {
+        const io = new IntersectionObserver(
+          (entries) => {
+            header.classList.toggle("is-scrolled", !entries[0].isIntersecting);
+          },
+          { rootMargin: "-72px 0px 0px 0px", threshold: 0 },
+        );
+        io.observe(sentinel);
+      }
+
+      const tabs = [...document.querySelectorAll("[data-js-tab]")];
+      const panels = [...document.querySelectorAll("[data-js-panel]")];
+      const ddWrap = document.querySelector("[data-js-dd]");
+      const ddTrigger = ddWrap?.querySelector("[data-js-dd-trigger]");
+      const ddPanel = ddWrap?.querySelector("[data-js-dd-panel]");
+      const ddImg = ddWrap?.querySelector("[data-js-dd-img]");
+      const ddNote = ddWrap?.querySelector("[data-js-dd-note]");
+      const ddItems = ddWrap ? [...ddWrap.querySelectorAll("[data-js-dd-item]")] : [];
+
+      const activateDept = (id) => {
+        tabs.forEach((tab) => {
+          const active = tab.dataset.jsTab === id;
+          tab.classList.toggle("is-active", active);
+          tab.setAttribute("aria-selected", active ? "true" : "false");
+        });
+        panels.forEach((panel) => {
+          panel.hidden = panel.dataset.jsPanel !== id;
+        });
+        const match = ddItems.find((item) => item.dataset.deptTarget === id);
+        if (match) {
+          ddItems.forEach((item) => item.classList.toggle("is-active", item === match));
+          if (ddImg && match.dataset.img) ddImg.src = match.dataset.img;
+          if (ddNote && match.dataset.note) ddNote.textContent = match.dataset.note;
+        }
+      };
+
+      tabs.forEach((tab) => {
+        tab.addEventListener("click", () => {
+          if (tab.dataset.jsTab) activateDept(tab.dataset.jsTab);
+        });
+      });
+
+      if (ddWrap && ddTrigger && ddPanel) {
+        const setOpen = (open) => {
+          ddPanel.hidden = !open;
+          ddTrigger.setAttribute("aria-expanded", open ? "true" : "false");
+          ddWrap.classList.toggle("is-open", open);
+        };
+        ddTrigger.addEventListener("click", (e) => {
+          e.stopPropagation();
+          setOpen(ddPanel.hidden);
+        });
+        document.addEventListener("click", (e) => {
+          if (!ddWrap.contains(e.target)) setOpen(false);
+        });
+        document.addEventListener("keydown", (e) => {
+          if (e.key === "Escape") setOpen(false);
+        });
+        ddItems.forEach((item) => {
+          const preview = () => {
+            ddItems.forEach((i) => i.classList.toggle("is-active", i === item));
+            if (ddImg && item.dataset.img) ddImg.src = item.dataset.img;
+            if (ddNote && item.dataset.note) ddNote.textContent = item.dataset.note;
+          };
+          item.addEventListener("mouseenter", preview);
+          item.addEventListener("focus", preview);
+          item.addEventListener("click", () => {
+            if (item.dataset.deptTarget) activateDept(item.dataset.deptTarget);
+            setOpen(false);
+          });
+        });
+      }
+
+      const deptSelect = document.querySelector("[data-js-dept-select]");
+      const notesField = document.querySelector("[data-js-notes]");
+      document.querySelectorAll("[data-js-prefill-dept]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const deptVal = btn.dataset.jsPrefillDept;
+          if (deptSelect && deptVal) {
+            deptSelect.value = deptVal;
+            deptSelect.dispatchEvent(new Event("change", { bubbles: true }));
+          }
+          if (notesField && !notesField.value.trim() && deptVal) {
+            notesField.value = `Enquiry regarding ${deptVal}: `;
+          }
+          document.getElementById("visit")?.scrollIntoView({ behavior: "smooth" });
+        });
+      });
+
+      const form = document.querySelector("[data-js-form]");
+      const statusEl = document.querySelector("[data-js-status]");
+      if (form) {
+        form.addEventListener("submit", (e) => {
+          e.preventDefault();
+          if (!form.reportValidity()) return;
+          const fd = new FormData(form);
+          const name = String(fd.get("name") || "").trim();
+          const department = String(fd.get("department") || "Store enquiry");
+          const store = String(fd.get("store") || "Jacksons of Saintfield");
+          const subject = `Jacksons enquiry: ${department} (${name})`;
+          const body = [
+            `Name: ${name}`,
+            `Telephone: ${fd.get("phone") || ""}`,
+            `Department or service: ${department}`,
+            `Preferred store: ${store}`,
+            `Enquiry: ${fd.get("notes") || "None"}`,
+          ].join("\n");
+          const url = `mailto:${ENQUIRY_TO}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+
+          const ev = new CustomEvent("mm:enquiry", {
+            cancelable: true,
+            detail: {
+              to: ENQUIRY_TO,
+              subject,
+              body,
+              url,
+            },
+          });
+          const notHandled = window.dispatchEvent(ev);
+          if (notHandled && statusEl) {
+            statusEl.textContent =
+              "Enquiry ready. Email websales@jacksonsofsaintfield.com or call 028 9751 1429.";
+          }
+        });
+      }
+    })();
+  </script>
+</ConceptLayout>

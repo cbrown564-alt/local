@@ -2767,3 +2767,150 @@ Ten live-verified independent businesses across Newry, Mourne and Down (Strangfo
   - Subject: Crisp coastal morning view of a landscaped harbourside motorhome touring park with timber picnic tables, stone wall, and Irish Sea horizon beyond the marina masts
   - Usage: Harbourside motorhome park & shore facilities section plate
   - Limits: Indicative Ardglass harbourside motorhome park visualisation; disclosed in visible `<figcaption>` and `ConceptLayout` bannerNote.
+
+
+## Wave 10 NMDDC concepts (9 December 2026)
+
+### Jacksons of Saintfield (Saintfield)
+- `public/media/concepts/jacksons-of-saintfield/jacksons-cookshop-hero.jpg`
+  - Mode: AI-generated editorial visualisation; built-in `image-generator`; generated 9 December 2026
+  - Subject: Warm sunlit independent Irish country department store and cookware emporium interior with enamel cast-iron pots, stoneware tableware, and oak shelving
+  - Usage: Hero on `/concepts/jacksons-of-saintfield/` & `/for/jacksons-saintfield-j0s4/`
+  - Limits: Indicative Saintfield department store and Cooks Emporium visualisation; disclosed in visible caption and `ConceptLayout` bannerNote.
+- `public/media/concepts/jacksons-of-saintfield/jacksons-boutique-garden.jpg`
+  - Mode: AI-generated editorial visualisation; built-in `image-generator`; generated 9 December 2026
+  - Subject: Editorial lifestyle display pairing tailored country knitwear and leather boots beside a timber garden pergola courtyard display
+  - Usage: Six Saintfield departments & Moira store section plate
+  - Limits: Indicative boutique and lifestyle interiors visualisation; disclosed in visible `<figcaption>` and `ConceptLayout` bannerNote.
+
+### Samuel's Antique Emporium (Ballynahinch)
+- `public/media/concepts/samuels-antiques/samuels-salon-hero.jpg`
+  - Mode: AI-generated editorial visualisation; built-in `image-generator`; generated 9 December 2026
+  - Subject: Atmospheric collector's antique salon with polished Victorian mahogany chest, gilded brass candlesticks, heirloom ceramics, and warm afternoon light
+  - Usage: Hero on `/concepts/samuels-antiques/` & `/for/samuels-antiques-s0a8/`
+  - Limits: Indicative Ballynahinch antiques salon visualisation; disclosed in visible caption and `ConceptLayout` bannerNote.
+- `public/media/concepts/samuels-antiques/samuels-collectibles-detail.jpg`
+  - Mode: AI-generated editorial visualisation; built-in `image-generator`; generated 9 December 2026
+  - Subject: Editorial still life of vintage silver, antique pocket watch, cut-crystal decanter, and leather-bound volumes on an aged walnut table
+  - Usage: Antiques, vintage furniture & collectibles section plate
+  - Limits: Indicative antique collectibles study visualisation; disclosed in visible `<figcaption>` and `ConceptLayout` bannerNote.
+
+### GIE Outdoor Furniture (Crossmaglen)
+- `public/media/concepts/gie-outdoor/gie-rattan-patio-hero.jpg`
+  - Mode: AI-generated editorial visualisation; built-in `image-generator`; generated 9 December 2026
+  - Subject: Sunlit Irish stone patio terrace styled with a woven all-weather rattan corner dining sofa set, neutral outdoor cushions, and lush green County Down hedging
+  - Usage: Hero on `/concepts/gie-outdoor/` & `/for/gie-outdoor-g0x3/`
+  - Limits: Indicative Crossmaglen rattan patio living visualisation; disclosed in visible caption and `ConceptLayout` bannerNote.
+- `public/media/concepts/gie-outdoor/gie-showroom-detail.jpg`
+  - Mode: AI-generated editorial visualisation; built-in `image-generator`; generated 9 December 2026
+  - Subject: Close-up architectural study of hand-woven natural-tone rattan dining chairs with powder-coated aluminium framing and tailored linen cushions in a bright showroom
+  - Usage: Showroom range & Ireland-wide delivery section plate
+  - Limits: Indicative rattan weave and showroom craft visualisation; disclosed in visible `<figcaption>` and `ConceptLayout` bannerNote.
+
+### Quinns Carpets (Newry)
+- `public/media/concepts/quinns-carpets/quinns-flooring-hero.jpg`
+  - Mode: AI-generated editorial visualisation; built-in `image-generator`; generated 9 December 2026
+  - Subject: Sunlit architectural living space showcasing herringbone engineered oak flooring transitioning cleanly into heavyweight wool-loop carpet beside pale plaster walls
+  - Usage: Hero on `/concepts/quinns-carpets/` & `/for/quinns-carpets-q0c5/`
+  - Limits: Indicative Newry flooring and wool carpet interior visualisation; disclosed in visible caption and `ConceptLayout` bannerNote.
+- `public/media/concepts/quinns-carpets/quinns-samples-bench.jpg`
+  - Mode: AI-generated editorial visualisation; built-in `image-generator`; generated 9 December 2026
+  - Subject: Flooring showroom design bench displaying woven wool carpet swatches, brushed oak laminate planks, LVT stone tiles, and brass stair rods
+  - Usage: Flooring departments & Quick-Step installation section plate
+  - Limits: Indicative flooring showroom swatch bench visualisation; disclosed in visible `<figcaption>` and `ConceptLayout` bannerNote.
+
+### AM Rentals (Newry)
+- `public/media/concepts/am-rentals/am-rentals-machinery-hero.jpg`
+  - Mode: AI-generated editorial visualisation; built-in `image-generator`; generated 9 December 2026
+  - Subject: Dramatic crisp morning view of a clean modern ride-on lawn tractor parked beside freshly striped green Irish estate turf and a timber-and-steel machinery workshop
+  - Usage: Hero on `/concepts/am-rentals/` & `/for/am-rentals-a0m7/`
+  - Limits: Indicative Newry ride-on mower and turf care visualisation; disclosed in visible caption and `ConceptLayout` bannerNote.
+- `public/media/concepts/am-rentals/am-rentals-workshop.jpg`
+  - Mode: AI-generated editorial visualisation; built-in `image-generator`; generated 9 December 2026
+  - Subject: Organised professional garden machinery servicing workshop with diagnostic tool wall, precision workbenches, and battery-powered outdoor equipment
+  - Usage: Newry servicing workshops & Ireland-wide sales section plate
+  - Limits: Indicative garden machinery servicing workshop visualisation; disclosed in visible `<figcaption>` and `ConceptLayout` bannerNote.
+
+### Annett's Picture Framing (Warrenpoint)
+- `public/media/concepts/annetts-framing/annetts-framing-gallery-hero.jpg`
+  - Mode: AI-generated editorial visualisation; built-in `image-generator`; generated 9 December 2026
+  - Subject: Minimalist architectural hotel and gallery corridor hung with large-format bespoke walnut-framed fine-art prints under crisp gallery lighting
+  - Usage: Hero on `/concepts/annetts-framing/` & `/for/annetts-framing-a0f2/`
+  - Limits: Indicative commercial and gallery framing installation visualisation; disclosed in visible caption and `ConceptLayout` bannerNote.
+- `public/media/concepts/annetts-framing/annetts-framing-workshop.jpg`
+  - Mode: AI-generated editorial visualisation; built-in `image-generator`; generated 9 December 2026
+  - Subject: Precision picture-framing workshop bench with mitred oak and black-ash frame mouldings, conservation mountboard stacks, and brass corner clamps
+  - Usage: In-house Warrenpoint manufacturing & global logistics section plate
+  - Limits: Indicative Warrenpoint framing workshop visualisation; disclosed in visible `<figcaption>` and `ConceptLayout` bannerNote.
+
+### Margaret's Cottage (Ardglass)
+- `public/media/concepts/margarets-cottage/margarets-cottage-harbour-hero.jpg`
+  - Mode: AI-generated editorial visualisation; built-in `image-generator`; generated 9 December 2026
+  - Subject: Atmospheric dusk view of a whitewashed historic Irish coastal stone cottage with an inviting warm-lit doorway overlooking a quiet Ardglass harbour inlet
+  - Usage: Hero on `/concepts/margarets-cottage/` & `/for/margarets-cottage-m0c9/`
+  - Limits: Indicative Ardglass harbourside cottage visualisation; disclosed in visible caption and `ConceptLayout` bannerNote.
+- `public/media/concepts/margarets-cottage/margarets-afternoon-tea.jpg`
+  - Mode: AI-generated editorial visualisation; built-in `image-generator`; generated 9 December 2026
+  - Subject: Intimate coastal window table laid with vintage porcelain tiered afternoon tea stand, freshly baked scones, jam, pastries, and teapot overlooking the Irish Sea
+  - Usage: Vintage afternoon tea & sea-view bedrooms section plate
+  - Limits: Indicative vintage afternoon tea visualisation; disclosed in visible `<figcaption>` and `ConceptLayout` bannerNote.
+
+### J.J. Donnelly Menswear (Ballynahinch)
+- `public/media/concepts/jj-donnelly/jj-donnelly-tailoring-hero.jpg`
+  - Mode: AI-generated editorial visualisation; built-in `image-generator`; generated 9 December 2026
+  - Subject: Refined independent menswear tailoring salon with structured navy and tweed wool jackets on dark walnut rails, silk ties, and warm architectural lighting
+  - Usage: Hero on `/concepts/jj-donnelly/` & `/for/jj-donnelly-j0d6/`
+  - Limits: Indicative Ballynahinch menswear tailoring salon visualisation; disclosed in visible caption and `ConceptLayout` bannerNote.
+- `public/media/concepts/jj-donnelly/jj-donnelly-wedding-hire.jpg`
+  - Mode: AI-generated editorial visualisation; built-in `image-generator`; generated 9 December 2026
+  - Subject: Editorial detail of bespoke midnight-navy tuxedo lapel, crisp cotton shirt collar, leather brogues, and folded herringbone wool waistcoat on a tailor's table
+  - Usage: Wedding suit hire & formal wear section plate
+  - Limits: Indicative formal tailoring and wedding hire visualisation; disclosed in visible `<figcaption>` and `ConceptLayout` bannerNote.
+
+### Killyleagh Yacht Club (Killyleagh)
+- `public/media/concepts/killyleagh-yacht-club/killyleagh-racing-hero.jpg`
+  - Mode: AI-generated editorial visualisation; built-in `image-generator`; generated 9 December 2026
+  - Subject: Crisp bright coastal photograph of white keelboats and sailing dinghies heeled cleanly on sparkling blue Strangford Lough water beside green County Down drumlins
+  - Usage: Hero on `/concepts/killyleagh-yacht-club/` & `/for/killyleagh-yc-k0y1/`
+  - Limits: Indicative Strangford Lough keelboat racing visualisation; disclosed in visible caption and `ConceptLayout` bannerNote.
+- `public/media/concepts/killyleagh-yacht-club/killyleagh-clubhouse-shore.jpg`
+  - Mode: AI-generated editorial visualisation; built-in `image-generator`; generated 9 December 2026
+  - Subject: Welcoming timber-and-stone sailing club slipway and foreshore on Strangford Lough with neatly rigged training dinghies ready for afternoon youth sailing
+  - Usage: RYA youth training, membership & Cuan Beach clubhouse section plate
+  - Limits: Indicative Cuan Beach slipway and dinghy sailing visualisation; disclosed in visible `<figcaption>` and `ConceptLayout` bannerNote.
+
+### Petals & Pots (Downpatrick)
+- `public/media/concepts/petals-and-pots/petals-and-pots-shop-hero.jpg`
+  - Mode: AI-generated editorial visualisation; built-in `image-generator`; generated 9 December 2026
+  - Subject: Sunlit independent Irish high-street florist shopfilled with seasonal garden roses, eucalyptus, ranunculus, terracotta pots, and hand-tied bouquets on an oak workbench
+  - Usage: Hero on `/concepts/petals-and-pots/` & `/for/petals-and-pots-p0p4/`
+  - Limits: Indicative Downpatrick Market Street florist shop visualisation; disclosed in visible caption and `ConceptLayout` bannerNote.
+- `public/media/concepts/petals-and-pots/petals-wedding-floral.jpg`
+  - Mode: AI-generated editorial visualisation; built-in `image-generator`; generated 9 December 2026
+  - Subject: Editorial botanical study of a hand-tied bridal bouquet of cream garden roses, blush astilbe, olive foliage, and silk ribbon resting on warm linen
+  - Usage: County Down wedding floristry & curated gifts section plate
+  - Limits: Indicative bespoke wedding floristry visualisation; disclosed in visible `<figcaption>` and `ConceptLayout` bannerNote.
+
+
+## Montalto Estate — Front-Door & Speed Pass (9 December 2026)
+
+Generated via `gemini-nano-banana-3` (`@google/genai` `v1beta` Interactions API, `3840x2160` 4K native RGBA / opaque WebP export) for the dedicated `/for/montalto-estate-front-door/` 2.5D multi-plane parallax concept. Disclosed in `ConceptLayout` `bannerNote` and image `alt` descriptions.
+
+- `public/media/concepts/montalto-estate-front-door/s1-scene-3840.webp` — Opening cover 4K base plate: County Down morning view across estate lake toward Georgian manor house.
+- `public/media/concepts/montalto-estate-front-door/s1-mid-3840.webp` — Opening cover 4K RGBA midground: weathered Mourne stone garden terrace parapet with flowering lavender, hydrangeas, and boxwood.
+- `public/media/concepts/montalto-estate-front-door/s1-near-3840.webp` — Opening cover 4K RGBA near-lens framing: sunlit beech leaves and woodland fern fronds along outer left/right edges.
+- `public/media/concepts/montalto-estate-front-door/s2-scene-3840.webp` — Trails & Gardens 4K base plate: restored walled garden gravel path, timber footbridge, and lakeside woodland walk.
+- `public/media/concepts/montalto-estate-front-door/s2-mid-3840.webp` — Trails & Gardens 4K RGBA midground: weathered oak estate trail signpost and mossy stone border.
+- `public/media/concepts/montalto-estate-front-door/s2-near-3840.webp` — Trails & Gardens 4K RGBA near-lens framing: sunlit woodland fern fronds and garden foxgloves along right edge.
+- `public/media/concepts/montalto-estate-front-door/s3-scene-3840.webp` — The Café & Afternoon Tea 4K base plate: sunlit stone courtyard, arched timber doorway, climbing white roses, and limewash wall.
+- `public/media/concepts/montalto-estate-front-door/s3-mid-3840.webp` — The Café & Afternoon Tea 4K RGBA midground: rustic oak café table corner laid with stoneware teapot and scones on a tiered stand.
+- `public/media/concepts/montalto-estate-front-door/s3-near-3840.webp` — The Café & Afternoon Tea 4K RGBA near-lens framing: climbing white roses, rosemary sprigs, and wrought-iron courtyard lantern along left edge.
+- `public/media/concepts/montalto-estate-front-door/s4-scene-3840.webp` — Weddings & Montalto House 4K base plate: twilight Georgian manor house with glowing candlelit windows and stone courtyard string lights.
+- `public/media/concepts/montalto-estate-front-door/s4-mid-3840.webp` — Weddings & Montalto House 4K RGBA midground: white-linen wedding reception table corner with garden roses and glass hurricane candles.
+- `public/media/concepts/montalto-estate-front-door/s4-near-3840.webp` — Weddings & Montalto House 4K RGBA near-lens framing: white garden rose and eucalyptus floral arch bough along right edge.
+- `public/media/concepts/montalto-estate-front-door/s5-scene-3840.webp` — Estate Overview Finale 4K base plate: panoramic twilight view from elevated garden balustrade overlooking the estate lake, woodland, valley house lights, and distant Mourne hills.
+- `public/media/concepts/montalto-estate-front-door/s5-near-3840.webp` — Estate Overview Finale 4K RGBA near-lens framing: silhouetted dusk pine and beech boughs along far outer left/right borders.
+- `public/media/concepts/montalto-estate-front-door/w-pier-3840.webp` — Lateral transition 4K RGBA wipe: full-height weathered Georgian cut-stone garden gate pier.
+- `public/media/concepts/montalto-estate-front-door/w-ledge-3840.webp` — Vertical rise transition 4K RGBA wipe: full-width horizontal weathered Mourne granite terrace parapet coping slab.
+- `public/media/concepts/montalto-estate-front-door/w-doors-left-3840.webp` — Symmetrical parting transition 4K RGBA wipe (left half): Georgian panelled oak carriage house door.
+- `public/media/concepts/montalto-estate-front-door/w-doors-right-3840.webp` — Symmetrical parting transition 4K RGBA wipe (right half): Georgian panelled oak carriage house door.

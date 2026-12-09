@@ -1,0 +1,419 @@
+---
+import ConceptLayout from "../_shell/ConceptLayout.astro";
+import LocalAreaMap from "../_shell/LocalAreaMap.astro";
+import SpecimenSheet from "../_shell/SpecimenSheet.astro";
+import {
+  clubHeritageLedger,
+  clubProgramTabs,
+  kycDetails,
+  kycGuideGroups,
+  kycMapMarkers,
+} from "./content";
+import "./styles.css";
+---
+
+<ConceptLayout
+  title="Killyleagh Yacht Club: RYA Accredited Sailing on Strangford Lough Since 1853"
+  slug="killyleagh-yacht-club"
+  bodyClass="concept-page concept-killyleaghyc"
+  businessName="Killyleagh Yacht Club"
+  town="Killyleagh"
+  bannerNote="The Strangford Lough keelboat racing and Cuan Beach slipway plates are indicative sailing visualisations. Membership and sailing enquiries prepare an email for info@killyleaghyachtclub.co.uk."
+>
+  <header class="ky-header">
+    <div class="ky-header-inner">
+      <a class="ky-brand" href="#top">Killyleagh Yacht Club</a>
+
+      <nav class="ky-nav" aria-label="Primary">
+        <a href="#membership">Membership</a>
+        <a href="#sailing">Sailing &amp; youth</a>
+        <a href="#enquire">Contacts</a>
+        <a href="#location">Cuan Beach</a>
+      </nav>
+
+      <div class="ky-header-actions">
+        <a class="ky-header-cta" href="#enquire">Join KYC</a>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="ky-hero" aria-labelledby="ky-hero-title">
+      <div class="ky-wrap">
+        <div class="ky-hero-head">
+          <h1 id="ky-hero-title">
+            Strangford sailing
+            <br /><mark>since 1853.</mark>
+          </h1>
+
+          <div class="ky-hero-aside">
+            <p class="ky-hero-lead">
+              RYA accredited sailing club of around 400 members on the south-western shores of
+              Strangford Lough, welcoming racers, families and junior sailors.
+            </p>
+            <a class="ky-btn" href="#membership">Explore membership tiers</a>
+          </div>
+        </div>
+
+        <div class="ky-hero-plate">
+          <picture>
+            <source
+              srcset="/media/concepts/killyleagh-yacht-club/killyleagh-racing-hero-640.webp 640w, /media/concepts/killyleagh-yacht-club/killyleagh-racing-hero-1265.webp 1265w"
+              sizes="(max-width: 960px) 100vw, 1240px"
+              type="image/webp"
+            />
+            <img
+              src="/media/concepts/killyleagh-yacht-club/killyleagh-racing-hero.jpg"
+              alt="Keelboats racing under crisp white sails across the blue water of Strangford Lough beneath northern daylight"
+              width="1376"
+              height="768"
+              loading="eager"
+            />
+          </picture>
+        </div>
+
+        <div class="ky-hero-foot">
+          <p class="ky-hero-caption">Indicative Strangford Lough keelboat racing visualisation.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="ky-section ky-membership" id="membership" aria-labelledby="ky-membership-title">
+      <div class="ky-wrap">
+        <div class="ky-membership-head">
+          <h2 id="ky-membership-title">Membership subscriptions, racing and RYA youth sailing.</h2>
+          <p class="ky-body-light">
+            Switch between annual membership fees, Squib Irish National Championship 2026 and club
+            racing, or our Monday Junior Sailing Sessions and RYA Summer Sailing Courses.
+          </p>
+
+          <div class="ky-tabs" role="tablist" aria-label="Killyleagh Yacht Club programmes">
+            {clubProgramTabs.map((tab, idx) => (
+              <button
+                type="button"
+                role="tab"
+                id={`ky-tab-${tab.id}`}
+                aria-selected={idx === 0 ? "true" : "false"}
+                aria-controls={`ky-panel-${tab.id}`}
+                class:list={["ky-tab", idx === 0 && "is-active"]}
+                data-ky-tab={tab.id}
+              >
+                {tab.label}
+              </button>
+            ))}
+          </div>
+        </div>
+
+        {clubProgramTabs.map((tab, idx) => (
+          <div
+            role="tabpanel"
+            id={`ky-panel-${tab.id}`}
+            aria-labelledby={`ky-tab-${tab.id}`}
+            class="ky-panel"
+            hidden={idx !== 0}
+            data-ky-panel={tab.id}
+          >
+            <div class="ky-panel-top">
+              <h3>{tab.heading}</h3>
+              <p class="ky-body-light">{tab.summary}</p>
+            </div>
+
+            <div class="ky-ledger">
+              {tab.rows.map((row) => (
+                <div class="ky-ledger-row">
+                  <strong class="ky-ledger-term">{row.term}</strong>
+                  <span class="ky-ledger-val">{row.value}</span>
+                  <p class="ky-ledger-detail">{row.detail}</p>
+                </div>
+              ))}
+            </div>
+
+            {tab.footnote && <p class="ky-panel-note">{tab.footnote}</p>}
+
+            <div class="ky-panel-actions">
+              <a class="ky-btn" href="#enquire" data-ky-prefill={tab.enquiryTopic}>
+                Enquire about {tab.label.toLowerCase()}
+              </a>
+              {idx === 0 && (
+                <SpecimenSheet
+                  id="ky-membership-guide"
+                  triggerLabel="Open Membership & RYA Youth Guide"
+                  kicker="22 Cuan Beach, Killyleagh"
+                  title="Membership & RYA Youth Guide"
+                  subtitle="Annual membership fees, Monday Junior Sailing, RYA Summer Sailing Courses, Squib Nationals 2026 and club contacts."
+                  groups={kycGuideGroups}
+                  ctaLabel="Send membership enquiry"
+                  ctaHref="#enquire"
+                  secondaryLabel="Email membership secretary"
+                  secondaryHref={`mailto:${kycDetails.emails.membership}`}
+                  buttonClass="ky-sheet-trigger"
+                />
+              )}
+            </div>
+          </div>
+        ))}
+      </div>
+    </section>
+
+    <section class="ky-section ky-sailing" id="sailing" aria-labelledby="ky-sailing-title">
+      <div class="ky-wrap ky-sailing-grid">
+        <div class="ky-sailing-media">
+          <figure class="ky-plate">
+            <picture>
+              <source
+                srcset="/media/concepts/killyleagh-yacht-club/killyleagh-clubhouse-shore-640.webp 640w, /media/concepts/killyleagh-yacht-club/killyleagh-clubhouse-shore-1265.webp 1265w"
+                sizes="(max-width: 960px) 100vw, 46vw"
+                type="image/webp"
+              />
+              <img
+                src="/media/concepts/killyleagh-yacht-club/killyleagh-clubhouse-shore.jpg"
+                alt="Dinghy sailors rigging on a quiet coastal slipway along Cuan Beach beside Strangford Lough"
+                width="1376"
+                height="768"
+                loading="lazy"
+              />
+            </picture>
+            <figcaption>Indicative Cuan Beach slipway and dinghy sailing visualisation.</figcaption>
+          </figure>
+        </div>
+
+        <div class="ky-sailing-copy">
+          <h2 id="ky-sailing-title">RYA accredited sailing on the south-western shore.</h2>
+          <p class="ky-body-dark">
+            From our earliest recorded regatta in 1853 to hosting the Squib Irish National
+            Championship 2026, Killyleagh Yacht Club combines active lough racing with twenty-plus
+            years of Monday Junior Sailing and RYA Youth Sailing Scheme courses.
+          </p>
+
+          <dl class="ky-dark-ledger">
+            {clubHeritageLedger.map((item) => (
+              <div>
+                <dt>{item.term}</dt>
+                <dd>{item.detail}</dd>
+              </div>
+            ))}
+          </dl>
+        </div>
+      </div>
+    </section>
+
+    <section class="ky-section ky-enquire" id="enquire" aria-labelledby="ky-enquire-title">
+      <div class="ky-wrap ky-enquire-grid">
+        <div class="ky-enquire-info">
+          <h2 id="ky-enquire-title">Club contacts and membership enquiries.</h2>
+          <p class="ky-body-light">
+            Prepare an email directly for Killyleagh Yacht Club below. Membership requests address{" "}
+            {kycDetails.emails.membership}, while general and racing enquiries address{" "}
+            {kycDetails.emails.general}.
+          </p>
+
+          <dl class="ky-contact-ledger" aria-label="Killyleagh Yacht Club contacts">
+            <div>
+              <dt>Clubhouse</dt>
+              <dd>{kycDetails.address}</dd>
+            </div>
+            <div>
+              <dt>General enquiries</dt>
+              <dd>
+                <a href={`mailto:${kycDetails.emails.general}`}>{kycDetails.emails.general}</a>
+              </dd>
+            </div>
+            <div>
+              <dt>Membership</dt>
+              <dd>
+                <a href={`mailto:${kycDetails.emails.membership}`}>{kycDetails.emails.membership}</a>
+              </dd>
+            </div>
+            <div>
+              <dt>Honorary Secretary</dt>
+              <dd>
+                <a href={`mailto:${kycDetails.emails.secretary}`}>{kycDetails.emails.secretary}</a>
+              </dd>
+            </div>
+            <div>
+              <dt>Sailing Secretary</dt>
+              <dd>
+                <a href={`mailto:${kycDetails.emails.sailingSec}`}>{kycDetails.emails.sailingSec}</a>
+              </dd>
+            </div>
+            <div>
+              <dt>Club motto</dt>
+              <dd>{kycDetails.motto}</dd>
+            </div>
+          </dl>
+        </div>
+
+        <form class="ky-form" data-ky-form novalidate>
+          <div class="ky-form-row">
+            <label class="ky-field">
+              <span>Your name</span>
+              <input type="text" name="name" required autocomplete="name" placeholder="Full name" />
+            </label>
+            <label class="ky-field">
+              <span>Email or telephone</span>
+              <input type="text" name="contact" required placeholder="Best contact details" />
+            </label>
+          </div>
+
+          <div class="ky-form-row">
+            <label class="ky-field">
+              <span>Enquiry area</span>
+              <select name="topic" data-ky-topic>
+                <option value="Membership application">Membership application</option>
+                <option value="Boat Owner membership (£270)">Boat Owner membership (£270)</option>
+                <option value="Crew Member membership (£135)">Crew Member membership (£135)</option>
+                <option value="Social Member membership (£50)">Social Member membership (£50)</option>
+                <option value="18 to 25 membership (£40)">18 to 25 membership (£40)</option>
+                <option value="Junior membership (£25)">Junior membership (£25)</option>
+                <option value="Monday Junior Sailing & RYA Summer Courses">
+                  Monday Junior Sailing &amp; RYA Summer Courses
+                </option>
+                <option value="Club racing & Squib Nationals 2026">
+                  Club racing &amp; Squib Nationals 2026
+                </option>
+              </select>
+            </label>
+            <label class="ky-field">
+              <span>Sailing experience</span>
+              <select name="experience">
+                <option value="New to sailing">New to sailing</option>
+                <option value="Dinghy or youth sailor">Dinghy or youth sailor</option>
+                <option value="Experienced crew">Experienced crew</option>
+                <option value="Boat owner or visiting racer">Boat owner or visiting racer</option>
+                <option value="Social member">Social member</option>
+              </select>
+            </label>
+          </div>
+
+          <label class="ky-field">
+            <span>Boat class, junior ages or enquiry notes</span>
+            <textarea
+              name="notes"
+              rows="3"
+              placeholder="Share any questions about membership, RYA Summer Sailing Courses, Monday Junior Sailing or Squib racing."
+            ></textarea>
+          </label>
+
+          <p class="ky-form-reminder">
+            All new members complete the Killyleagh Yacht Club Child Protection Declaration during
+            onboarding.
+          </p>
+
+          <div class="ky-form-foot">
+            <button type="submit" class="ky-btn">Prepare club enquiry</button>
+            <p class="ky-form-status" role="status" aria-live="polite" data-ky-status></p>
+          </div>
+        </form>
+      </div>
+    </section>
+
+    <section class="ky-section ky-map-band" id="location" aria-label="Killyleagh Yacht Club map">
+      <div class="ky-wrap">
+        <LocalAreaMap
+          id="ky-map"
+          kicker=""
+          businessName="Killyleagh Yacht Club"
+          address={kycDetails.shortAddress}
+          lat={kycDetails.coords.lat}
+          lon={kycDetails.coords.lon}
+          tone="light"
+          spanKm={16}
+          showFerry={true}
+          mapHref={kycDetails.mapsHref}
+          markers={kycMapMarkers}
+        />
+      </div>
+    </section>
+  </main>
+
+  <footer class="ky-footer">
+    <div class="ky-wrap ky-footer-inner">
+      <div>
+        <strong class="ky-footer-brand">{kycDetails.businessName}</strong>
+        <p class="ky-footer-addr">
+          RYA Accredited · {kycDetails.address}
+        </p>
+      </div>
+      <div class="ky-footer-links">
+        <a href={`mailto:${kycDetails.emails.general}`}>{kycDetails.emails.general}</a>
+        <a href={`mailto:${kycDetails.emails.membership}`}>{kycDetails.emails.membership}</a>
+        <a href={kycDetails.mapsHref} target="_blank" rel="noopener noreferrer">Directions</a>
+        <a href="#top">Back to top</a>
+      </div>
+    </div>
+  </footer>
+
+  <script is:inline>
+    (() => {
+      const tabs = Array.from(document.querySelectorAll("[data-ky-tab]"));
+      const panels = Array.from(document.querySelectorAll("[data-ky-panel]"));
+
+      const selectTab = (id) => {
+        tabs.forEach((tab) => {
+          const active = tab.getAttribute("data-ky-tab") === id;
+          tab.classList.toggle("is-active", active);
+          tab.setAttribute("aria-selected", active ? "true" : "false");
+        });
+        panels.forEach((panel) => {
+          panel.hidden = panel.getAttribute("data-ky-panel") !== id;
+        });
+      };
+
+      tabs.forEach((tab) => {
+        tab.addEventListener("click", () => {
+          const id = tab.getAttribute("data-ky-tab");
+          if (id) selectTab(id);
+        });
+      });
+
+      const topicSelect = document.querySelector("[data-ky-topic]");
+      document.querySelectorAll("[data-ky-prefill]").forEach((link) => {
+        link.addEventListener("click", () => {
+          const val = link.getAttribute("data-ky-prefill");
+          if (topicSelect && val) {
+            topicSelect.value = val;
+            topicSelect.dispatchEvent(new Event("change", { bubbles: true }));
+          }
+        });
+      });
+
+      const form = document.querySelector("[data-ky-form]");
+      const statusEl = document.querySelector("[data-ky-status]");
+      if (form) {
+        form.addEventListener("submit", (e) => {
+          e.preventDefault();
+          if (!form.reportValidity()) return;
+          const fd = new FormData(form);
+          const name = String(fd.get("name") || "").trim();
+          const topic = String(fd.get("topic") || "Club enquiry");
+          const isMembership = /membership/i.test(topic);
+          const to = isMembership
+            ? "membership@killyleaghyachtclub.co.uk"
+            : "info@killyleaghyachtclub.co.uk";
+          const subject = `Killyleagh Yacht Club: ${topic} (${name})`;
+          const body = [
+            `Name: ${name}`,
+            `Contact: ${fd.get("contact") || ""}`,
+            `Enquiry area: ${topic}`,
+            `Sailing experience: ${fd.get("experience") || ""}`,
+            `Notes: ${fd.get("notes") || "None"}`,
+          ].join("\n");
+          const url = `mailto:${to}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+
+          const ev = new CustomEvent("mm:enquiry", {
+            cancelable: true,
+            detail: {
+              to,
+              subject,
+              body,
+              url,
+            },
+          });
+          if (window.dispatchEvent(ev) && statusEl) {
+            statusEl.textContent = `Enquiry prepared for ${to}.`;
+          }
+        });
+      }
+    })();
+  </script>
+</ConceptLayout>

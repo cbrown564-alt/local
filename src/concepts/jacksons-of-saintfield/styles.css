@@ -1,0 +1,947 @@
+/* Jacksons of Saintfield: Warm Stone, Crisp White, Deep Slate-Teal & Terracotta Brass */
+body.concept-jacksons {
+  --js-stone: #f7f5f0;
+  --js-surface: #ffffff;
+  --js-tint: #ede9df;
+  --js-teal: #193236;
+  --js-teal-deep: #102225;
+  --js-ink: #1a2d30;
+  --js-muted: #4b6164;
+  --js-brass: #b6643a;
+  --js-brass-hover: #99512c;
+  --js-brass-soft: #e7c9b6;
+  --js-line: rgba(25, 50, 54, 0.14);
+  --js-line-dark: rgba(247, 245, 240, 0.16);
+  --js-display: "Fraunces", Georgia, serif;
+  --js-sans: "Plus Jakarta Sans", sans-serif;
+  --js-max: 1240px;
+  --js-gutter: clamp(20px, 4.8vw, 60px);
+  --js-header-h: 72px;
+  --js-text-heading: clamp(1.9rem, 3.1vw, 2.65rem);
+  --js-text-body: 1.0625rem;
+  --js-text-sm: 0.875rem;
+  --concept-accent: #193236;
+  --concept-focus: #b6643a;
+  background: var(--js-stone);
+  color: var(--js-ink);
+  font-family: var(--js-sans);
+  font-size: var(--js-text-body);
+  line-height: 1.6;
+  margin: 0;
+  -webkit-font-smoothing: antialiased;
+}
+
+body.concept-jacksons .mm-map-kicker {
+  display: none;
+}
+
+.js-wrap {
+  width: min(var(--js-max), calc(100% - (var(--js-gutter) * 2)));
+  margin: 0 auto;
+}
+
+/* Single-line sticky daylight header (defeats concept-shell flex-shrink trap) */
+.js-header {
+  display: block;
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  height: var(--js-header-h);
+  box-sizing: border-box;
+  background: rgba(247, 245, 240, 0.94);
+  backdrop-filter: blur(12px);
+  border-bottom: 1px solid transparent;
+  transition:
+    background-color 180ms cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 180ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.js-header.is-scrolled {
+  background: rgba(255, 255, 255, 0.98);
+  border-bottom-color: var(--js-line);
+}
+
+.js-header-inner {
+  width: min(var(--js-max), calc(100% - (var(--js-gutter) * 2)));
+  margin: 0 auto;
+  height: 100%;
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+  gap: 20px;
+}
+
+.js-brand {
+  justify-self: start;
+  text-decoration: none;
+  color: var(--js-teal);
+  font-family: var(--js-display);
+  font-size: 1.38rem;
+  font-weight: 600;
+  letter-spacing: -0.025em;
+  line-height: 1;
+  white-space: nowrap;
+}
+
+.js-nav {
+  justify-self: center;
+  display: flex;
+  align-items: center;
+  gap: 26px;
+}
+
+.js-nav-link {
+  background: none;
+  border: 0;
+  padding: 6px 0;
+  color: var(--js-muted);
+  font-family: var(--js-sans);
+  font-size: var(--js-text-sm);
+  font-weight: 500;
+  text-decoration: none;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  white-space: nowrap;
+  transition: color 160ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.js-nav-link:hover {
+  color: var(--js-teal);
+}
+
+/* Visual Nav Preview Dropdown covering all 6 Saintfield departments */
+.js-dd-wrap {
+  position: relative;
+}
+
+.js-dd-trigger svg {
+  transition: transform 180ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.js-dd-wrap.is-open .js-dd-trigger svg {
+  transform: rotate(180deg);
+}
+
+.js-dd-panel {
+  position: absolute;
+  top: calc(100% + 14px);
+  left: 50%;
+  transform: translateX(-50%);
+  width: min(680px, 92vw);
+  display: grid;
+  grid-template-columns: minmax(0, 1.32fr) minmax(0, 0.68fr);
+  gap: 16px;
+  padding: 16px;
+  background: var(--js-surface);
+  border: 1px solid var(--js-line);
+  border-radius: 3px;
+  box-shadow: 0 22px 48px rgba(25, 50, 54, 0.14);
+}
+
+.js-dd-panel[hidden] {
+  display: none;
+}
+
+.js-dd-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 4px;
+}
+
+.js-dd-item {
+  display: grid;
+  gap: 3px;
+  padding: 10px 12px;
+  border-radius: 3px;
+  text-decoration: none;
+  align-content: start;
+  transition: background-color 150ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.js-dd-item strong {
+  font-size: var(--js-text-sm);
+  font-weight: 600;
+  color: var(--js-teal);
+}
+
+.js-dd-item span {
+  font-size: var(--js-text-sm);
+  line-height: 1.4;
+  color: var(--js-muted);
+}
+
+.js-dd-item:hover,
+.js-dd-item.is-active {
+  background: var(--js-stone);
+}
+
+.js-dd-preview {
+  display: grid;
+  gap: 8px;
+  align-content: start;
+}
+
+.js-dd-photo {
+  border-radius: 3px;
+  overflow: hidden;
+  background: var(--js-tint);
+}
+
+.js-dd-photo img {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 16 / 10;
+  object-fit: cover;
+  display: block;
+}
+
+.js-dd-note {
+  margin: 0;
+  font-size: var(--js-text-sm);
+  color: var(--js-muted);
+  line-height: 1.4;
+}
+
+.js-header-actions {
+  justify-self: end;
+  display: inline-flex;
+  align-items: center;
+  gap: 18px;
+}
+
+.js-header-tel {
+  text-decoration: none;
+  color: var(--js-muted);
+  font-size: var(--js-text-sm);
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+  transition: color 160ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.js-header-tel:hover {
+  color: var(--js-teal);
+}
+
+.js-header-cta {
+  text-decoration: none;
+  background: var(--js-teal);
+  color: #ffffff;
+  padding: 10px 18px;
+  border-radius: 3px;
+  font-size: var(--js-text-sm);
+  font-weight: 600;
+  white-space: nowrap;
+  transition: background-color 160ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.js-header-cta:hover {
+  background: var(--js-teal-deep);
+}
+
+/* Daylight heritage department-store editorial split hero */
+.js-hero {
+  position: relative;
+  padding-top: clamp(22px, 2.8vw, 34px);
+  padding-bottom: clamp(44px, 5.5vw, 68px);
+  background: var(--js-stone);
+}
+
+.js-sentinel {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 1px;
+  height: 1px;
+  pointer-events: none;
+}
+
+.js-hero-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.18fr);
+  gap: clamp(28px, 4.5vw, 64px);
+  align-items: center;
+}
+
+.js-hero-copy {
+  display: grid;
+  gap: 20px;
+  justify-items: start;
+  min-width: 0;
+}
+
+.js-hero-copy h1 {
+  margin: 0;
+  font-family: var(--js-display);
+  font-weight: 500;
+  font-size: clamp(2.6rem, 4.4vw, 4.05rem);
+  line-height: 1.03;
+  letter-spacing: -0.028em;
+  color: var(--js-teal);
+  max-width: 14ch;
+}
+
+.js-hero-copy p {
+  margin: 0;
+  font-size: var(--js-text-body);
+  line-height: 1.58;
+  color: var(--js-muted);
+  max-width: 44ch;
+}
+
+.js-btn {
+  box-sizing: border-box;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-block-size: 46px;
+  padding: 12px 24px;
+  border: 0;
+  border-radius: 3px;
+  background: var(--js-brass);
+  color: #ffffff;
+  font-family: var(--js-sans);
+  font-size: var(--js-text-sm);
+  font-weight: 600;
+  text-decoration: none;
+  cursor: pointer;
+  width: fit-content;
+  transition:
+    background-color 180ms cubic-bezier(0.22, 1, 0.36, 1),
+    transform 180ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.js-btn:hover {
+  background: var(--js-brass-hover);
+  transform: translateY(-1px);
+}
+
+.js-btn-teal {
+  background: var(--js-teal);
+  color: #ffffff;
+}
+
+.js-btn-teal:hover {
+  background: var(--js-teal-deep);
+}
+
+.js-hero-frame {
+  min-width: 0;
+  background: var(--js-surface);
+  padding: 12px 12px 14px;
+  border: 1px solid var(--js-line);
+  border-top: 3px solid var(--js-brass);
+  border-radius: 3px;
+}
+
+.js-hero-media {
+  overflow: hidden;
+  border-radius: 2px;
+  background: var(--js-tint);
+}
+
+.js-hero-media img {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 16 / 10;
+  object-fit: cover;
+  object-position: center 45%;
+  display: block;
+}
+
+.js-hero-foot {
+  margin-top: 10px;
+}
+
+.js-hero-caption {
+  margin: 0;
+  font-size: var(--js-text-sm);
+  color: var(--js-muted);
+}
+
+@keyframes jsFadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.js-reveal {
+  animation: jsFadeUp 480ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.js-reveal-1 {
+  animation-delay: 20ms;
+}
+
+.js-reveal-2 {
+  animation-delay: 90ms;
+}
+
+.js-reveal-3 {
+  animation-delay: 150ms;
+}
+
+/* Shared section spacing */
+.js-section {
+  padding: clamp(64px, 8vw, 104px) 0;
+}
+
+/* Six Departments Band (Crisp White) */
+.js-departments {
+  background: var(--js-surface);
+  border-top: 1px solid var(--js-line);
+  border-bottom: 1px solid var(--js-line);
+}
+
+.js-section-head {
+  display: grid;
+  gap: 22px;
+  margin-bottom: clamp(32px, 4vw, 48px);
+}
+
+.js-section-head h2,
+.js-visit-info h2 {
+  margin: 0;
+  font-family: var(--js-display);
+  font-weight: 500;
+  font-size: var(--js-text-heading);
+  line-height: 1.08;
+  letter-spacing: -0.025em;
+  color: var(--js-teal);
+  max-width: 24ch;
+}
+
+.js-tabs {
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  padding: 4px;
+  background: var(--js-stone);
+  border: 1px solid var(--js-line);
+  border-radius: 3px;
+  max-width: 100%;
+  justify-self: start;
+}
+
+.js-tab {
+  border: 0;
+  background: transparent;
+  color: var(--js-muted);
+  font-family: var(--js-sans);
+  font-size: var(--js-text-sm);
+  font-weight: 600;
+  padding: 10px 15px;
+  border-radius: 2px;
+  cursor: pointer;
+  transition:
+    background-color 160ms cubic-bezier(0.22, 1, 0.36, 1),
+    color 160ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.js-tab:hover {
+  color: var(--js-teal);
+}
+
+.js-tab.is-active {
+  background: var(--js-teal);
+  color: #ffffff;
+}
+
+.js-dept-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.08fr) minmax(0, 0.92fr);
+  gap: clamp(32px, 5vw, 72px);
+  align-items: start;
+}
+
+.js-dept-stage,
+.js-dept-aside {
+  min-width: 0;
+}
+
+.js-panel[hidden] {
+  display: none;
+}
+
+.js-panel h3 {
+  margin: 0 0 12px;
+  font-family: var(--js-sans);
+  font-size: var(--js-text-body);
+  font-weight: 600;
+  color: var(--js-teal);
+  line-height: 1.45;
+}
+
+.js-body {
+  margin: 0 0 24px;
+  font-size: var(--js-text-body);
+  color: var(--js-muted);
+  max-width: 58ch;
+}
+
+.js-ledger {
+  margin: 0 0 24px;
+  border-top: 1px solid var(--js-line);
+}
+
+.js-ledger-row {
+  padding: 15px 0;
+  border-bottom: 1px solid var(--js-line);
+  display: grid;
+  grid-template-columns: minmax(0, 165px) minmax(0, 1fr);
+  gap: 8px 24px;
+  align-items: baseline;
+}
+
+.js-ledger-row dt {
+  font-size: var(--js-text-sm);
+  font-weight: 600;
+  color: var(--js-brass);
+}
+
+.js-ledger-row dd {
+  margin: 0;
+  font-size: var(--js-text-body);
+  color: var(--js-ink);
+  font-variant-numeric: tabular-nums;
+}
+
+.js-text-action {
+  border: 0;
+  background: transparent;
+  padding: 0;
+  color: var(--js-teal);
+  font-family: var(--js-sans);
+  font-size: var(--js-text-sm);
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+  cursor: pointer;
+  transition: color 160ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.js-text-action:hover {
+  color: var(--js-brass);
+}
+
+.js-plate {
+  margin: 0 0 20px;
+}
+
+.js-plate img {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 16 / 10;
+  object-fit: cover;
+  display: block;
+  border-radius: 3px;
+}
+
+.js-plate figcaption {
+  margin-top: 10px;
+  font-size: var(--js-text-sm);
+  color: var(--js-muted);
+}
+
+.js-site-bar {
+  margin: 0;
+  border-top: 1px solid var(--js-line);
+}
+
+.js-site-bar > div {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 8px 16px;
+  padding: 13px 0;
+  border-bottom: 1px solid var(--js-line);
+}
+
+.js-site-bar dt {
+  font-size: var(--js-text-sm);
+  color: var(--js-muted);
+}
+
+.js-site-bar dd {
+  margin: 0;
+  font-size: var(--js-text-sm);
+  font-weight: 600;
+  color: var(--js-ink);
+  font-variant-numeric: tabular-nums;
+}
+
+.js-site-bar a {
+  color: var(--js-teal);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+/* Contrasting Deep Slate-Teal Band: Wedding Lists, Vouchers & Two Stores */
+.js-wedding-band {
+  background: var(--js-teal);
+  color: var(--js-stone);
+}
+
+.js-wedding-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 0.92fr) minmax(0, 1.08fr);
+  gap: clamp(32px, 5vw, 72px);
+  align-items: start;
+}
+
+.js-wedding-intro,
+.js-store-ledger {
+  min-width: 0;
+}
+
+.js-wedding-intro {
+  display: grid;
+  gap: 20px;
+  justify-items: start;
+}
+
+.js-wedding-intro h2 {
+  margin: 0;
+  font-family: var(--js-display);
+  font-weight: 500;
+  font-size: var(--js-text-heading);
+  line-height: 1.08;
+  letter-spacing: -0.025em;
+  color: #ffffff;
+  max-width: 20ch;
+}
+
+.js-dark-body {
+  margin: 0;
+  font-size: var(--js-text-body);
+  color: rgba(247, 245, 240, 0.84);
+  max-width: 52ch;
+}
+
+body.concept-jacksons .js-sheet-trigger {
+  background: var(--js-brass);
+  color: #ffffff;
+  border: 0;
+  border-radius: 3px;
+  padding: 12px 22px;
+  font-family: var(--js-sans);
+  font-size: var(--js-text-sm);
+  font-weight: 600;
+  transition:
+    background-color 180ms cubic-bezier(0.22, 1, 0.36, 1),
+    transform 180ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+body.concept-jacksons .js-sheet-trigger:hover {
+  background: var(--js-brass-hover);
+  color: #ffffff;
+  transform: translateY(-1px);
+}
+
+.js-store-ledger {
+  margin: 0;
+  border-top: 1px solid var(--js-line-dark);
+}
+
+.js-store-ledger > div {
+  padding: 18px 0;
+  border-bottom: 1px solid var(--js-line-dark);
+  display: grid;
+  gap: 6px;
+}
+
+.js-store-ledger dt {
+  font-size: var(--js-text-body);
+  font-weight: 600;
+  color: var(--js-brass-soft);
+}
+
+.js-store-ledger dd {
+  margin: 0;
+  font-size: var(--js-text-body);
+  color: rgba(247, 245, 240, 0.88);
+  font-variant-numeric: tabular-nums;
+}
+
+/* Hours & Direct Store Enquiry Band (Warm Stone) */
+.js-visit {
+  background: var(--js-stone);
+}
+
+.js-visit-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 0.92fr) minmax(0, 1.08fr);
+  gap: clamp(32px, 5vw, 72px);
+  align-items: start;
+}
+
+.js-visit-info,
+.js-form {
+  min-width: 0;
+}
+
+.js-visit-info {
+  display: grid;
+  gap: 18px;
+}
+
+.js-visit-info .js-body {
+  margin: 0;
+}
+
+.js-hours-block {
+  display: grid;
+  gap: 10px;
+}
+
+.js-hours-list,
+.js-contact-ledger {
+  margin: 0;
+  border-top: 1px solid var(--js-line);
+}
+
+.js-hours-list > div,
+.js-contact-ledger > div {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 8px 18px;
+  padding: 13px 0;
+  border-bottom: 1px solid var(--js-line);
+}
+
+.js-hours-list dt,
+.js-contact-ledger dt {
+  font-size: var(--js-text-sm);
+  color: var(--js-muted);
+}
+
+.js-hours-list dd,
+.js-contact-ledger dd {
+  margin: 0;
+  font-size: var(--js-text-sm);
+  font-weight: 600;
+  color: var(--js-ink);
+  font-variant-numeric: tabular-nums;
+  text-align: right;
+  overflow-wrap: anywhere;
+}
+
+.js-contact-ledger a {
+  color: var(--js-teal);
+  text-decoration: none;
+}
+
+.js-contact-ledger a:hover {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.js-form {
+  display: grid;
+  gap: 16px;
+  padding: clamp(24px, 3vw, 36px);
+  background: var(--js-surface);
+  border: 1px solid var(--js-line);
+  border-radius: 3px;
+}
+
+.js-form-row {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+}
+
+.js-field {
+  display: grid;
+  gap: 7px;
+  min-width: 0;
+}
+
+.js-field > span {
+  font-size: var(--js-text-sm);
+  font-weight: 600;
+  color: var(--js-teal);
+}
+
+.js-field input,
+.js-field select,
+.js-field textarea {
+  width: 100%;
+  min-width: 0;
+  box-sizing: border-box;
+  padding: 10px 12px;
+  border: 1px solid rgba(25, 50, 54, 0.22);
+  border-radius: 3px;
+  background: var(--js-surface);
+  color: var(--js-ink);
+  font-family: var(--js-sans);
+  font-size: var(--js-text-body);
+  transition: border-color 160ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.js-field input:focus-visible,
+.js-field select:focus-visible,
+.js-field textarea:focus-visible {
+  outline: 2px solid rgba(182, 100, 58, 0.35);
+  outline-offset: 1px;
+  border-color: var(--js-teal);
+}
+
+.js-form-foot {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 16px;
+  padding-top: 4px;
+}
+
+.js-form-status {
+  margin: 0;
+  font-size: var(--js-text-sm);
+  color: var(--js-teal);
+}
+
+/* Map Band */
+.js-map-band {
+  background: var(--js-surface);
+  border-top: 1px solid var(--js-line);
+}
+
+/* Footer */
+.js-footer {
+  background: var(--js-teal-deep);
+  color: var(--js-stone);
+  padding: 44px 0;
+}
+
+.js-footer-inner {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  flex-wrap: wrap;
+  gap: 24px;
+}
+
+.js-footer-brand {
+  display: block;
+  font-family: var(--js-display);
+  font-size: 1.32rem;
+  font-weight: 600;
+  color: #ffffff;
+}
+
+.js-footer-addr {
+  margin: 6px 0 0;
+  font-size: var(--js-text-sm);
+  color: rgba(247, 245, 240, 0.78);
+}
+
+.js-footer-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px 24px;
+  align-items: center;
+}
+
+.js-footer-links a {
+  color: rgba(247, 245, 240, 0.88);
+  text-decoration: none;
+  font-size: var(--js-text-sm);
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+  transition: color 150ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.js-footer-links a:hover {
+  color: #ffffff;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+@media (max-width: 1080px) {
+  .js-header-inner {
+    grid-template-columns: auto 1fr auto;
+  }
+  .js-header-tel {
+    display: none;
+  }
+}
+
+@media (max-width: 900px) {
+  .js-header-inner {
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 12px;
+  }
+  .js-nav {
+    display: none;
+  }
+  .js-hero-grid,
+  .js-dept-grid,
+  .js-wedding-grid,
+  .js-visit-grid,
+  .js-form-row {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .js-ledger-row {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 4px;
+  }
+}
+
+@media (max-width: 560px) {
+  .js-brand {
+    font-size: 1.18rem;
+  }
+  .js-header-cta {
+    padding: 9px 14px;
+  }
+  .js-tabs {
+    width: 100%;
+    box-sizing: border-box;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .js-tab {
+    padding: 10px 10px;
+    text-align: center;
+  }
+  .js-hours-list dd,
+  .js-contact-ledger dd {
+    text-align: left;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .js-reveal {
+    animation: none;
+  }
+  .js-header,
+  .js-nav-link,
+  .js-dd-trigger svg,
+  .js-dd-item,
+  .js-header-tel,
+  .js-header-cta,
+  .js-btn,
+  .js-tab,
+  .js-text-action,
+  body.concept-jacksons .js-sheet-trigger,
+  .js-field input,
+  .js-field select,
+  .js-field textarea,
+  .js-footer-links a {
+    transition: none;
+  }
+}

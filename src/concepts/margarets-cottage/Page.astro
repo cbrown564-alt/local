@@ -1,0 +1,418 @@
+---
+import ConceptLayout from "../_shell/ConceptLayout.astro";
+import LocalAreaMap from "../_shell/LocalAreaMap.astro";
+import SpecimenSheet from "../_shell/SpecimenSheet.astro";
+import {
+  cottageGuideGroups,
+  cottageHeritageLedger,
+  margaretsDetails,
+  margaretsMapMarkers,
+  stayStyleTabs,
+  teaAndBakingLedger,
+} from "./content";
+import "./styles.css";
+---
+
+<ConceptLayout
+  title="Margaret's Cottage: Ardglass Harbourside Rooms and Vintage Afternoon Tea"
+  slug="margarets-cottage"
+  bodyClass="concept-page concept-margaretscottage"
+  businessName="Margaret's Cottage"
+  town="Ardglass"
+  bannerNote="The Ardglass harbourside cottage and vintage afternoon tea plates are indicative hospitality visualisations. Stay and afternoon tea enquiries prepare an email for info@margarets-cottage.com."
+>
+  <header class="mc-header" data-mc-header>
+    <div class="mc-header-inner">
+      <a class="mc-brand" href="#top">Margaret's Cottage</a>
+
+      <nav class="mc-nav" aria-label="Primary">
+        <a href="#stay">Sea-view rooms</a>
+        <a href="#tea">Afternoon tea</a>
+        <a href="#enquire">Enquire</a>
+        <a href="#location">Ardglass</a>
+      </nav>
+
+      <div class="mc-header-actions">
+        <a class="mc-header-tel" href={margaretsDetails.phoneHref}>{margaretsDetails.phone}</a>
+        <a class="mc-header-cta" href="#enquire">Stay or tea enquiry</a>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="mc-hero" aria-labelledby="mc-hero-title">
+      <div class="mc-sentinel" aria-hidden="true" data-mc-sentinel></div>
+
+      <div class="mc-hero-media">
+        <picture>
+          <source
+            srcset="/media/concepts/margarets-cottage/margarets-cottage-harbour-hero-640.webp 640w, /media/concepts/margarets-cottage/margarets-cottage-harbour-hero-1265.webp 1265w"
+            sizes="100vw"
+            type="image/webp"
+          />
+          <img
+            src="/media/concepts/margarets-cottage/margarets-cottage-harbour-hero.jpg"
+            alt="Historic coastal stone cottage glowing warmly at dusk overlooking Ardglass harbour and calm sea water"
+            width="1376"
+            height="768"
+            loading="eager"
+          />
+        </picture>
+        <div class="mc-hero-scrim" aria-hidden="true"></div>
+      </div>
+
+      <div class="mc-wrap mc-hero-stage">
+        <div class="mc-hero-copy">
+          <h1 id="mc-hero-title">Ardglass harbour rooms and vintage afternoon tea.</h1>
+          <p class="mc-hero-lead">
+            Enter through the open stable door of a historic Ardglass coastguards' cottage with
+            three sea-view en-suite bedrooms and bespoke afternoon tea.
+          </p>
+          <a class="mc-btn" href="#enquire">Enquire about a stay or tea</a>
+        </div>
+
+        <div class="mc-hero-foot">
+          <p class="mc-hero-caption">Indicative Ardglass harbourside cottage visualisation.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="mc-section mc-stay" id="stay" aria-labelledby="mc-stay-title">
+      <div class="mc-wrap mc-stay-grid">
+        <div class="mc-stay-intro">
+          <h2 id="mc-stay-title">Three newly refurbished sea-view bedrooms on Castle Place.</h2>
+          <p class="mc-body-dark">
+            A former harbour office, lighthouse keeper's home and coastguards' cottage, Margaret's
+            Cottage welcomes guests through its open stable door for relaxed stays beside the
+            water and Ardglass Golf Club.
+          </p>
+
+          <dl class="mc-heritage-ledger">
+            {cottageHeritageLedger.map((item) => (
+              <div>
+                <dt>{item.term}</dt>
+                <dd>{item.detail}</dd>
+              </div>
+            ))}
+          </dl>
+
+          <div class="mc-sheet-wrap">
+            <SpecimenSheet
+              id="mc-stay-guide"
+              triggerLabel="Open Stay & Afternoon Tea Guide"
+              kicker="9 Castle Place, Ardglass"
+              title="Stay & Afternoon Tea Guide"
+              subtitle="Three sea-view en-suite bedrooms, vintage afternoon tea for two to twelve guests, golf breaks and bespoke cake baking."
+              groups={cottageGuideGroups}
+              ctaLabel="Prepare stay or tea enquiry"
+              ctaHref="#enquire"
+              secondaryLabel={`Call ${margaretsDetails.phone}`}
+              secondaryHref={margaretsDetails.phoneHref}
+              buttonClass="mc-sheet-trigger"
+            />
+          </div>
+        </div>
+
+        <div class="mc-stay-explorer">
+          <div class="mc-tabs" role="tablist" aria-label="Ways to stay at Margaret's Cottage">
+            {stayStyleTabs.map((tab, idx) => (
+              <button
+                type="button"
+                role="tab"
+                id={`mc-tab-${tab.id}`}
+                aria-selected={idx === 0 ? "true" : "false"}
+                aria-controls={`mc-panel-${tab.id}`}
+                class:list={["mc-tab", idx === 0 && "is-active"]}
+                data-mc-tab={tab.id}
+              >
+                {tab.label}
+              </button>
+            ))}
+          </div>
+
+          {stayStyleTabs.map((tab, idx) => (
+            <div
+              role="tabpanel"
+              id={`mc-panel-${tab.id}`}
+              aria-labelledby={`mc-tab-${tab.id}`}
+              class="mc-panel"
+              hidden={idx !== 0}
+              data-mc-panel={tab.id}
+            >
+              <h3>{tab.heading}</h3>
+              <p class="mc-panel-summary">{tab.summary}</p>
+              <dl class="mc-light-ledger">
+                {tab.details.map((row) => (
+                  <div>
+                    <dt>{row.term}</dt>
+                    <dd>{row.detail}</dd>
+                  </div>
+                ))}
+              </dl>
+              <button
+                type="button"
+                class="mc-text-action"
+                data-mc-select-topic={tab.topicValue}
+              >
+                Enquire about {tab.label.toLowerCase()}
+              </button>
+            </div>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <section class="mc-section mc-tea" id="tea" aria-labelledby="mc-tea-title">
+      <div class="mc-wrap mc-tea-grid">
+        <div class="mc-tea-media">
+          <figure class="mc-plate">
+            <picture>
+              <source
+                srcset="/media/concepts/margarets-cottage/margarets-afternoon-tea-640.webp 640w, /media/concepts/margarets-cottage/margarets-afternoon-tea-1265.webp 1265w"
+                sizes="(max-width: 960px) 100vw, 46vw"
+                type="image/webp"
+              />
+              <img
+                src="/media/concepts/margarets-cottage/margarets-afternoon-tea.jpg"
+                alt="Vintage porcelain afternoon tea stand with freshly baked scones, cakes and finger sandwiches on linen beside a cottage window"
+                width="1376"
+                height="768"
+                loading="lazy"
+              />
+            </picture>
+            <figcaption>Indicative vintage afternoon tea visualisation.</figcaption>
+          </figure>
+        </div>
+
+        <div class="mc-tea-copy">
+          <h2 id="mc-tea-title">Vintage afternoon tea baked to order for two to twelve guests.</h2>
+          <p class="mc-body-light">
+            Whether gathering for an intimate Vintage Afternoon Tea, Eating at Margaret's, or
+            ordering a bespoke celebration cake, every sitting is prepared fresh to order at
+            Castle Place.
+          </p>
+
+          <dl class="mc-dark-ledger">
+            {teaAndBakingLedger.map((item) => (
+              <div>
+                <dt>{item.term}</dt>
+                <dd>{item.detail}</dd>
+              </div>
+            ))}
+          </dl>
+        </div>
+      </div>
+    </section>
+
+    <section class="mc-section mc-enquire" id="enquire" aria-labelledby="mc-enquire-title">
+      <div class="mc-wrap mc-enquire-grid">
+        <div class="mc-enquire-info">
+          <h2 id="mc-enquire-title">Plan your Ardglass stay, afternoon tea or cake order.</h2>
+          <p class="mc-body-light">
+            Send your preferred dates and party size below to prepare a direct email for{" "}
+            {margaretsDetails.email}, or call {margaretsDetails.phone} to check bedroom
+            availability and baked-to-order sittings.
+          </p>
+
+          <dl class="mc-contact-ledger">
+            <div>
+              <dt>Address</dt>
+              <dd>{margaretsDetails.address}</dd>
+            </div>
+            <div>
+              <dt>Telephone</dt>
+              <dd><a href={margaretsDetails.phoneHref}>{margaretsDetails.phone}</a></dd>
+            </div>
+            <div>
+              <dt>Email</dt>
+              <dd><a href={`mailto:${margaretsDetails.email}`}>{margaretsDetails.email}</a></dd>
+            </div>
+            <div>
+              <dt>Rooms</dt>
+              <dd>3 refurbished en-suite bedrooms with sea views</dd>
+            </div>
+            <div>
+              <dt>Afternoon tea</dt>
+              <dd>Baked to order for 2 to 12 guests</dd>
+            </div>
+          </dl>
+        </div>
+
+        <form class="mc-form" data-mc-form novalidate>
+          <div class="mc-form-row">
+            <label class="mc-field">
+              <span>Your name</span>
+              <input type="text" name="name" required autocomplete="name" placeholder="Full name" />
+            </label>
+            <label class="mc-field">
+              <span>Telephone or email</span>
+              <input type="text" name="contact" required placeholder="Best contact details" />
+            </label>
+          </div>
+
+          <div class="mc-form-row">
+            <label class="mc-field">
+              <span>Enquiry type</span>
+              <select name="topic" data-mc-topic>
+                <option value="Sea-view bedroom stay">Sea-view bedroom stay</option>
+                <option value="Golf group stay">Golf group stay</option>
+                <option value="Family stay & afternoon tea">Family stay &amp; afternoon tea</option>
+                <option value="Vintage Afternoon Tea (2 to 12 guests)">
+                  Vintage Afternoon Tea (2 to 12 guests)
+                </option>
+                <option value="Eating at Margaret's">Eating at Margaret's</option>
+                <option value="Bespoke cake baking">Bespoke cake baking</option>
+              </select>
+            </label>
+            <label class="mc-field">
+              <span>Preferred date</span>
+              <input type="date" name="date" />
+            </label>
+          </div>
+
+          <div class="mc-form-row">
+            <label class="mc-field">
+              <span>Number of guests</span>
+              <input type="number" name="guests" min="1" max="12" value="2" />
+            </label>
+            <label class="mc-field">
+              <span>Stay or baking notes</span>
+              <input
+                type="text"
+                name="notes"
+                placeholder="Nights, golf dates, dietary notes or cake occasion"
+              />
+            </label>
+          </div>
+
+          <div class="mc-form-foot">
+            <button type="submit" class="mc-btn">Prepare enquiry email</button>
+            <p class="mc-form-status" role="status" aria-live="polite" data-mc-status></p>
+          </div>
+        </form>
+      </div>
+    </section>
+
+    <section class="mc-section mc-map-band" id="location" aria-label="Margaret's Cottage Ardglass map">
+      <div class="mc-wrap">
+        <LocalAreaMap
+          id="mc-map"
+          kicker=""
+          businessName="Margaret's Cottage"
+          address={margaretsDetails.shortAddress}
+          lat={margaretsDetails.coords.lat}
+          lon={margaretsDetails.coords.lon}
+          tone="dark"
+          spanKm={16}
+          mapHref={margaretsDetails.mapsHref}
+          markers={margaretsMapMarkers}
+        />
+      </div>
+    </section>
+  </main>
+
+  <footer class="mc-footer">
+    <div class="mc-wrap mc-footer-inner">
+      <div>
+        <strong class="mc-footer-brand">{margaretsDetails.businessName}</strong>
+        <p class="mc-footer-addr">{margaretsDetails.address}</p>
+      </div>
+      <div class="mc-footer-links">
+        <a href={margaretsDetails.phoneHref}>{margaretsDetails.phone}</a>
+        <a href={`mailto:${margaretsDetails.email}`}>{margaretsDetails.email}</a>
+        <a href={margaretsDetails.mapsHref} target="_blank" rel="noopener noreferrer">Directions</a>
+        <a href="#top">Back to top</a>
+      </div>
+    </div>
+  </footer>
+
+  <script is:inline>
+    (() => {
+      const header = document.querySelector("[data-mc-header]");
+      const sentinel = document.querySelector("[data-mc-sentinel]");
+      if (header && sentinel && "IntersectionObserver" in window) {
+        const io = new IntersectionObserver(
+          (entries) => {
+            const entry = entries[0];
+            if (!entry) return;
+            header.classList.toggle(
+              "is-scrolled",
+              !entry.isIntersecting && entry.boundingClientRect.top < 0,
+            );
+          },
+          { threshold: 0 },
+        );
+        io.observe(sentinel);
+      }
+
+      const tabs = Array.from(document.querySelectorAll("[data-mc-tab]"));
+      const panels = Array.from(document.querySelectorAll("[data-mc-panel]"));
+
+      const selectTab = (id) => {
+        tabs.forEach((tab) => {
+          const active = tab.getAttribute("data-mc-tab") === id;
+          tab.classList.toggle("is-active", active);
+          tab.setAttribute("aria-selected", active ? "true" : "false");
+        });
+        panels.forEach((panel) => {
+          panel.hidden = panel.getAttribute("data-mc-panel") !== id;
+        });
+      };
+
+      tabs.forEach((tab) => {
+        tab.addEventListener("click", () => {
+          const id = tab.getAttribute("data-mc-tab");
+          if (id) selectTab(id);
+        });
+      });
+
+      const topicSelect = document.querySelector("[data-mc-topic]");
+      document.querySelectorAll("[data-mc-select-topic]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const val = btn.getAttribute("data-mc-select-topic");
+          if (topicSelect && val) {
+            topicSelect.value = val;
+            topicSelect.dispatchEvent(new Event("change", { bubbles: true }));
+          }
+          document.getElementById("enquire")?.scrollIntoView({ behavior: "smooth" });
+        });
+      });
+
+      const form = document.querySelector("[data-mc-form]");
+      const statusEl = document.querySelector("[data-mc-status]");
+      if (form) {
+        form.addEventListener("submit", (e) => {
+          e.preventDefault();
+          if (!form.reportValidity()) return;
+          const fd = new FormData(form);
+          const name = String(fd.get("name") || "").trim();
+          const topic = String(fd.get("topic") || "Stay enquiry");
+          const subject = `Margaret's Cottage enquiry: ${topic} (${name})`;
+          const body = [
+            `Name: ${name}`,
+            `Contact: ${fd.get("contact") || ""}`,
+            `Enquiry type: ${topic}`,
+            `Preferred date: ${fd.get("date") || "Flexible"}`,
+            `Guests: ${fd.get("guests") || "2"}`,
+            `Notes: ${fd.get("notes") || "None"}`,
+          ].join("\n");
+          const url = `mailto:info@margarets-cottage.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+
+          const ev = new CustomEvent("mm:enquiry", {
+            cancelable: true,
+            detail: {
+              to: "info@margarets-cottage.com",
+              subject,
+              body,
+              url,
+            },
+          });
+          if (window.dispatchEvent(ev) && statusEl) {
+            statusEl.textContent =
+              "Enquiry prepared for info@margarets-cottage.com. Or telephone 028 4484 3328.";
+          }
+        });
+      }
+    })();
+  </script>
+</ConceptLayout>
