@@ -1,15 +1,86 @@
 ---
 import ConceptLayout from "../_shell/ConceptLayout.astro";
 import LocalAreaMap from "../_shell/LocalAreaMap.astro";
-import SpecimenSheet from "../_shell/SpecimenSheet.astro";
 import {
-  agriculturalPillars,
-  practiceGuideGroups,
-  practiceServiceTabs,
+  bringItems,
+  clientTypes,
+  dateGroups,
+  farmLine,
+  farmPoints,
+  heroFigures,
+  keyDates,
+  monthNames,
+  serviceAreas,
   smmDetails,
   smmMapMarkers,
+  stateWords,
+  statementColumns,
+  switchSteps,
+  type LineState,
+  type StateEntry,
 } from "./content";
 import "./styles.css";
+
+const defaultClient = clientTypes[0];
+const entryFor = (map: Record<string, StateEntry>, id: string): { state: LineState; note: string } => {
+  const entry = map[id];
+  return { state: entry?.[0] ?? "no", note: entry?.[1] ?? "" };
+};
+
+const allLines = [...statementColumns.flatMap((col) => col.lines), farmLine];
+const totalsFor = (map: Record<string, StateEntry>) => {
+  const totals: Record<LineState, number> = { yes: 0, if: 0, no: 0 };
+  for (const line of allLines) totals[entryFor(map, line.id).state] += 1;
+  return totals;
+};
+const defaultTotals = totalsFor(defaultClient.lines);
+
+/* The chart runs April to March: twelve equal month columns, with each date
+   placed by its day within the month. */
+const daysIn = [31, 28, 31, 30, 31, 30, 31, 31, 30, 31, 30, 31];
+const taxYearMonths = [4, 5, 6, 7, 8, 9, 10, 11, 12, 1, 2, 3];
+const monthShort = (month: number) => monthNames[month - 1].slice(0, 3);
+const xFor = (month: number, day: number) =>
+  +((((month - 4 + 12) % 12) + (day - 0.5) / daysIn[month - 1]) / 12 * 100).toFixed(2);
+
+const yearMarks = keyDates
+  .filter((d) => d.fixed)
+  .map((d, idx) => ({
+    ...d,
+    x: xFor(d.fixed!.month, d.fixed!.day),
+    short: `${d.fixed!.day} ${monthShort(d.fixed!.month)}`,
+    lift: idx % 2 === 0 ? "up" : "down",
+  }));
+const monthlyLanes = keyDates
+  .filter((d) => d.monthlyDay)
+  .map((d) => ({
+    ...d,
+    dots: taxYearMonths.map((m) => xFor(m, d.monthlyDay!)),
+  }));
+
+const dateState = (id: string) => entryFor(defaultClient.dates, id);
+const noteColumns = [dateGroups.slice(0, 2), dateGroups.slice(2)];
+
+/* Passed to the inline script: only what it needs to re-light the page. */
+const scriptClients = clientTypes.map((c) => ({
+  id: c.id,
+  label: c.label,
+  article: c.article,
+  formValue: c.formValue,
+  lead: c.lead,
+  lines: c.lines,
+  dates: c.dates,
+}));
+const scriptDates = keyDates.map((d) => ({
+  id: d.id,
+  n: d.n,
+  when: d.when,
+  what: d.what,
+  fixed: d.fixed ?? null,
+  monthlyDay: d.monthlyDay ?? null,
+  company: d.company ?? null,
+}));
+const scriptLineIds = allLines.map((l) => l.id);
 ---
 
 <ConceptLayout
@@ -18,17 +89,20 @@ import "./styles.css";
   bodyClass="concept-page concept-smmsaintfield"
   businessName="SMM Chartered Accountants"
   town="Saintfield"
-  bannerNote="The partner study and County Down farmland plates are indicative visualisations. Consultation requests prepare an email for info@smmsaintfield.com."
+  bannerNote="The partner study and County Down farmland plates are indicative visualisations. Key dates are general UK deadlines shown as a planning aid. Consultation requests prepare an email for info@smmsaintfield.com."
 >
   <header class="smm-header">
     <div class="smm-header-inner">
-      <a class="smm-brand" href="#top">SMM Chartered Accountants</a>
+      <a class="smm-brand" href="#top">
+        <strong><span class="smm-brand-mark">SMM</span> <span class="smm-brand-name">Chartered Accountants</span></strong>
+      </a>
 
       <nav class="smm-nav" aria-label="Primary">
-        <a href="#services">Services</a>
-        <a href="#agriculture">Agricultural</a>
-        <a href="#enquire">Consultation</a>
-        <a href="#location">Saintfield</a>
+        <a href="#clients">Services</a>
+        <a href="#year">Key dates</a>
+        <a href="#agriculture">Farms</a>
+        <a href="#switching">Switching</a>
+        <a href="#location">Find us</a>
       </nav>
 
       <div class="smm-header-actions">
@@ -41,19 +115,47 @@ import "./styles.css";
   <main id="top">
     <section class="smm-hero" aria-labelledby="smm-hero-title">
       <div class="smm-wrap">
-        <div class="smm-hero-horizon">
-          <h1 id="smm-hero-title">Plain-English accountancy for County Down since 1981.</h1>
+        <p class="smm-hero-kicker">
+          <span>Smyth M<i>c</i>Ilhone M<i>ac</i>Mullan</span>
+          <span>Chartered Accountants</span>
+          <span>Saintfield</span>
+        </p>
 
-          <div class="smm-hero-aside">
-            <p class="smm-hero-lead">
-              Partner-led accounts, taxation, payroll, VAT and agricultural advisory from Smyth
-              McIlhone MacMullan in Saintfield.
-            </p>
-            <a class="smm-btn" href="#enquire">Arrange a free consultation</a>
-          </div>
+        <h1 id="smm-hero-title">
+          Plain-English accountancy for County&nbsp;Down, <em>since&nbsp;1981.</em>
+        </h1>
+
+        <p class="smm-hero-lead">
+          Partner-led accounts, tax, payroll, VAT and farm advisory from 60 Main Street, Saintfield.
+        </p>
+
+        <div class="smm-hero-actions">
+          <a class="smm-btn" href="#enquire">Arrange a free consultation</a>
+          <a class="smm-hero-tel" href={smmDetails.phoneHref}>
+            <span>or call</span>
+            <b>{smmDetails.phone}</b>
+          </a>
         </div>
 
-        <div class="smm-hero-plate">
+        <dl class="smm-figures">
+          {heroFigures.map((fig) => (
+            <div class="smm-figure">
+              <dt>{fig.label}</dt>
+              <dd>
+                <span class="smm-figure-num">{fig.figure}</span>
+                <span class="smm-figure-detail">{fig.detail}</span>
+                {fig.id === "hours" && (
+                  <span class="smm-open" data-smm-open hidden>
+                    <i aria-hidden="true"></i>
+                    <span data-smm-open-text></span>
+                  </span>
+                )}
+              </dd>
+            </div>
+          ))}
+        </dl>
+
+        <figure class="smm-hero-plate">
           <picture>
             <source
               srcset="/media/concepts/smm-saintfield/smm-practice-study-640.webp 640w, /media/concepts/smm-saintfield/smm-practice-study-1265.webp 1265w"
@@ -68,227 +170,531 @@ import "./styles.css";
               loading="eager"
             />
           </picture>
+          <figcaption>Indicative Saintfield partner advisory study visualisation.</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section class="smm-section smm-clients" id="clients" aria-labelledby="smm-clients-title">
+      <div class="smm-wrap">
+        <p class="smm-folio"><span>Who we act for</span><b aria-hidden="true">01</b></p>
+
+        <div class="smm-clients-head">
+          <h2 id="smm-clients-title">Which describes you?</h2>
+          <p>
+            Choose the one closest to you. We will show, line by line, what we would look after and
+            what only comes into play in certain circumstances.
+          </p>
         </div>
 
-        <div class="smm-hero-foot">
-          <p class="smm-hero-caption">Indicative Saintfield partner advisory study visualisation.</p>
+        <fieldset class="smm-who" data-smm-who>
+          <legend>I am, or we are</legend>
+          <div class="smm-who-list">
+            {clientTypes.map((client, idx) => (
+              <label class="smm-who-opt">
+                <input type="radio" name="smm-client" value={client.id} checked={idx === 0} />
+                <span class="smm-who-face">
+                  <span class="smm-who-label">{client.label}</span>
+                  <span class="smm-who-blurb">{client.blurb}</span>
+                </span>
+              </label>
+            ))}
+          </div>
+        </fieldset>
+
+        <div class="smm-statement" data-smm-statement>
+          <div class="smm-statement-head">
+            <div>
+              <p class="smm-statement-kicker">Statement of services</p>
+              <p class="smm-statement-for" aria-live="polite" data-smm-summary>
+                For {defaultClient.article}: {defaultTotals.yes} lines apply, {defaultTotals.if} may apply.
+              </p>
+            </div>
+            <p class="smm-statement-lead" data-smm-lead>{defaultClient.lead}</p>
+          </div>
+
+          <div class="smm-statement-grid">
+            {statementColumns.map((col) => (
+              <section class="smm-col" aria-labelledby={`smm-col-${col.id}`}>
+                <header class="smm-col-head">
+                  <h3 id={`smm-col-${col.id}`}>{col.title}</h3>
+                  <p>{col.sub}</p>
+                </header>
+                <ul class="smm-lines">
+                  {col.lines.map((line) => {
+                    const { state, note } = entryFor(defaultClient.lines, line.id);
+                    return (
+                      <li class="smm-line" data-smm-line={line.id} data-state={state}>
+                        <span class="smm-line-text">
+                          <span class="smm-line-label">{line.label}</span>
+                          <span class="smm-line-note" data-smm-line-note>{note}</span>
+                        </span>
+                        <span class="smm-line-state" data-smm-line-state>{stateWords[state]}</span>
+                      </li>
+                    );
+                  })}
+                </ul>
+              </section>
+            ))}
+          </div>
+
+          {(() => {
+            const { state, note } = entryFor(defaultClient.lines, farmLine.id);
+            return (
+              <ul class="smm-lines smm-lines--farm">
+                <li class="smm-line smm-line--farm" data-smm-line={farmLine.id} data-state={state}>
+                  <span class="smm-line-text">
+                    <span class="smm-line-label">{farmLine.label}</span>
+                    <span class="smm-line-note" data-smm-line-note>
+                      {note || "A dedicated practice for farms and rural businesses"}
+                    </span>
+                  </span>
+                  <span class="smm-line-state" data-smm-line-state>{stateWords[state]}</span>
+                </li>
+              </ul>
+            );
+          })()}
+
+          <dl class="smm-totals">
+            <div data-total="yes">
+              <dt>Applies</dt>
+              <dd data-smm-total="yes">{defaultTotals.yes}</dd>
+            </div>
+            <div data-total="if">
+              <dt>May apply</dt>
+              <dd data-smm-total="if">{defaultTotals.if}</dd>
+            </div>
+            <div data-total="no">
+              <dt>Not usually</dt>
+              <dd data-smm-total="no">{defaultTotals.no}</dd>
+            </div>
+          </dl>
+
+          <div class="smm-statement-foot">
+            <p>
+              Every line stays on our books. Those in grey simply do not usually apply to{" "}
+              <span data-smm-article>{defaultClient.article}</span>, and we will tell you plainly if
+              one does.
+            </p>
+            <div class="smm-statement-actions">
+              <a class="smm-btn smm-btn--ink" href="#enquire" data-smm-carry>
+                <span>Ask about this as <span data-smm-article>{defaultClient.article}</span></span>
+              </a>
+              <a class="smm-textlink" href="#year">See the dates that go with it</a>
+            </div>
+          </div>
         </div>
       </div>
     </section>
 
-    <section class="smm-section smm-services" id="services" aria-labelledby="smm-services-title">
+    <section class="smm-section smm-year" id="year" aria-labelledby="smm-year-title">
       <div class="smm-wrap">
-        <div class="smm-services-head">
-          <h2 id="smm-services-title">Partner-led services across accounts, tax, payroll and VAT.</h2>
-          <p class="smm-body-light">
-            Select a practice area below to review how Smyth McIlhone MacMullan supports sole
-            traders, partnerships, landlords, limited companies and farming families across
-            Northern Ireland.
-          </p>
+        <p class="smm-folio smm-folio--dark"><span>Key dates</span><b aria-hidden="true">02</b></p>
 
-          <div class="smm-tabs" role="tablist" aria-label="Accountancy practice areas">
-            {practiceServiceTabs.map((tab, idx) => (
+        <div class="smm-year-head">
+          <div class="smm-year-title">
+            <h2 id="smm-year-title">The year at a glance.</h2>
+            <p>
+              Twelve dates worth knowing, set out along the tax year from April to March and lit
+              for the kind of client you chose.
+            </p>
+          </div>
+
+          <p class="smm-next" data-smm-next hidden>
+            <span class="smm-next-kicker" data-smm-next-kicker></span>
+            <span class="smm-next-date" data-smm-next-date></span>
+            <span class="smm-next-what" data-smm-next-what></span>
+          </p>
+        </div>
+
+        <div class="smm-year-bar">
+          <div class="smm-chips" role="group" aria-label="Show dates for">
+            {clientTypes.map((client, idx) => (
               <button
                 type="button"
-                role="tab"
-                class={`smm-tab ${idx === 0 ? "is-active" : ""}`}
-                id={`smm-tab-${tab.id}`}
-                aria-selected={idx === 0 ? "true" : "false"}
-                aria-controls={`smm-panel-${tab.id}`}
-                data-smm-tab={tab.id}
+                class="smm-chip"
+                aria-pressed={idx === 0 ? "true" : "false"}
+                data-smm-chip={client.id}
               >
-                {tab.label}
+                {client.label}
               </button>
             ))}
           </div>
+
+          <label class="smm-yearend" data-smm-yearend-wrap hidden>
+            <span>Company year ends</span>
+            <select data-smm-yearend>
+              {monthNames.map((name, idx) => (
+                <option value={idx + 1} selected={idx === 2}>End of {name}</option>
+              ))}
+            </select>
+          </label>
         </div>
 
-        {practiceServiceTabs.map((tab, idx) => (
-          <div
-            class="smm-panel"
-            id={`smm-panel-${tab.id}`}
-            role="tabpanel"
-            aria-labelledby={`smm-tab-${tab.id}`}
-            data-smm-panel={tab.id}
-            hidden={idx !== 0}
-          >
-            <p class="smm-panel-summary">{tab.summary}</p>
-            <dl class="smm-service-ledger">
-              {tab.rows.map((row) => (
-                <div class="smm-service-row">
-                  <dt>{row.term}</dt>
-                  <dd>{row.detail}</dd>
-                </div>
-              ))}
-            </dl>
+        <div class="smm-chart" aria-hidden="true" data-smm-chart>
+          <div class="smm-chart-row smm-chart-row--months">
+            <span class="smm-chart-label">Tax year</span>
+            <div class="smm-chart-track smm-chart-months">
+              {taxYearMonths.map((m) => <span>{monthShort(m)}</span>)}
+            </div>
           </div>
-        ))}
 
-        <div class="smm-sheet-action">
-          <SpecimenSheet
-            id="smm-practice-guide"
-            triggerLabel="Open Practice & Switching Guide"
-            kicker="60 Main Street, Saintfield"
-            title="Practice & Switching Guide"
-            subtitle="Client types, full services matrix and a free initial consultation checklist from Smyth McIlhone MacMullan."
-            groups={practiceGuideGroups}
-            ctaLabel="Request a free consultation"
-            ctaHref="#enquire"
-            secondaryLabel="Call 028 9751 0770"
-            secondaryHref={smmDetails.phoneHref}
-            buttonClass="smm-sheet-trigger"
+          <div class="smm-chart-row smm-chart-row--tall">
+            <span class="smm-chart-label">Self Assessment<small>Notes 1–5</small></span>
+            <div class="smm-chart-track">
+              {yearMarks.map((mark) => (
+                <span
+                  class={`smm-mark smm-mark--${mark.lift}`}
+                  style={`--x:${mark.x}`}
+                  data-smm-date={mark.id}
+                  data-state={dateState(mark.id).state}
+                >
+                  <span class="smm-mark-label"><b>{mark.short}</b><i>{mark.n}</i></span>
+                </span>
+              ))}
+            </div>
+          </div>
+
+          {monthlyLanes.map((lane) => (
+            <div class="smm-chart-row">
+              <span class="smm-chart-label">
+                {lane.id === "d6" ? "CIS return" : "PAYE payment"}
+                <small>Note {lane.n} · the {lane.figure}</small>
+              </span>
+              <div class="smm-chart-track" data-smm-date={lane.id} data-state={dateState(lane.id).state}>
+                {lane.dots.map((x) => <span class="smm-dot" style={`left:${x}%`}></span>)}
+              </div>
+            </div>
+          ))}
+
+          <div class="smm-chart-row">
+            <span class="smm-chart-label">VAT<small>Note 8</small></span>
+            <div class="smm-chart-track smm-chart-track--text" data-smm-date="d8" data-state={dateState("d8").state}>
+              <span class="smm-chart-run">One calendar month and seven days after each VAT period ends</span>
+            </div>
+          </div>
+
+          <div class="smm-chart-row smm-chart-row--tall">
+            <span class="smm-chart-label">Limited company<small>Notes 9–11</small></span>
+            <div class="smm-chart-track" data-smm-company-lane>
+              <span
+                class="smm-mark smm-mark--up smm-mark--end"
+                style="--x:75"
+                data-smm-date="d9"
+                data-smm-co="accounts"
+                data-state={dateState("d9").state}
+              >
+                <span class="smm-mark-label"><i>9</i><b>End Dec</b><i>10</i><b>1 Jan</b></span>
+              </span>
+              <span
+                class="smm-mark smm-mark--up smm-mark--bare"
+                style="--x:75"
+                data-smm-date="d10"
+                data-smm-co="tax"
+                data-state={dateState("d10").state}
+              >
+                <span class="smm-mark-label"></span>
+              </span>
+              <span
+                class="smm-mark smm-mark--down smm-mark--end"
+                style="--x:100"
+                data-smm-date="d11"
+                data-smm-co="return"
+                data-state={dateState("d11").state}
+              >
+                <span class="smm-mark-label"><b>Year end</b><i>11</i></span>
+              </span>
+            </div>
+          </div>
+
+          <div class="smm-chart-row">
+            <span class="smm-chart-label">MTD for Income Tax<small>Note 12</small></span>
+            <div class="smm-chart-track smm-chart-track--text" data-smm-date="d12" data-state={dateState("d12").state}>
+              <span class="smm-chart-run">From 6 April 2026 over £50,000 · from 6 April 2027 over £30,000</span>
+            </div>
+          </div>
+
+          <div class="smm-chart-today" data-smm-today hidden><span>Today</span></div>
+        </div>
+
+        <div class="smm-notes" data-smm-notes>
+          {noteColumns.map((column) => (
+            <div class="smm-notes-col">
+          {column.map((group) => (
+            <section class={`smm-notes-group smm-notes-group--${group.id}`}>
+              <h3>{group.title}</h3>
+              <ol>
+                {keyDates
+                  .filter((d) => d.group === group.id)
+                  .map((d) => {
+                    const { state, note } = dateState(d.id);
+                    return (
+                      <li class="smm-note" value={d.n} data-smm-date={d.id} data-state={state}>
+                        <div class="smm-note-rail" aria-hidden="true">
+                          <b>{d.figure}</b>
+                          <span>{d.unit}</span>
+                        </div>
+                        <div class="smm-note-body">
+                          <p class="smm-note-meta">
+                            <span class="smm-note-n">Note {d.n}</span>
+                            <span class="smm-note-state" data-smm-date-state>{stateWords[state]}</span>
+                          </p>
+                          <p class="smm-note-what">
+                            <span class="smm-note-when">{d.when}.</span>
+                            {d.what}
+                          </p>
+                          {d.company && (
+                            <p class="smm-note-own" data-smm-co-text={d.company}>
+                              {d.company === "accounts" && "For a year ending at the end of March: by the end of December."}
+                              {d.company === "tax" && "For a year ending at the end of March: on 1 January."}
+                              {d.company === "return" && "For a year ending at the end of March: by the end of the following March."}
+                            </p>
+                          )}
+                          <p class="smm-note-if" data-smm-date-note>{note}</p>
+                        </div>
+                      </li>
+                    );
+                  })}
+              </ol>
+            </section>
+          ))}
+            </div>
+          ))}
+        </div>
+
+        <p class="smm-year-aid">
+          <span>
+            A planning aid: these are the general UK dates. Our partners confirm exactly which
+            apply to you, and when.
+          </span>
+        </p>
+      </div>
+    </section>
+
+    <section class="smm-farm" id="agriculture" aria-labelledby="smm-farm-title">
+      <figure class="smm-farm-plate">
+        <picture>
+          <source
+            srcset="/media/concepts/smm-saintfield/smm-county-down-farm-640.webp 640w, /media/concepts/smm-saintfield/smm-county-down-farm-1265.webp 1265w"
+            sizes="100vw"
+            type="image/webp"
           />
+          <img
+            src="/media/concepts/smm-saintfield/smm-county-down-farm.jpg"
+            alt="Rolling green County Down agricultural fields with dry-stone walls under soft northern daylight"
+            width="1376"
+            height="768"
+            loading="lazy"
+          />
+        </picture>
+        <figcaption>Indicative County Down agricultural farmland visualisation.</figcaption>
+      </figure>
+
+      <div class="smm-wrap">
+        <div class="smm-farm-panel">
+          <p class="smm-folio"><span>Farms &amp; rural business</span><b aria-hidden="true">03</b></p>
+          <h2 id="smm-farm-title">A dedicated practice for farming families.</h2>
+          <p class="smm-farm-lead">
+            Farms keep their own calendar. Our farming and rural business practice works to it,
+            and has done since the firm was formed in {smmDetails.formedYear}.
+          </p>
+          <ol class="smm-farm-points">
+            {farmPoints.map((point) => (
+              <li>
+                <h3>{point.heading}</h3>
+                <p>{point.detail}</p>
+              </li>
+            ))}
+          </ol>
+          <a class="smm-btn smm-btn--ink" href="#enquire" data-smm-preset="farm-visit">Ask for a farm visit</a>
         </div>
       </div>
     </section>
 
-    <section class="smm-section smm-agriculture" id="agriculture" aria-labelledby="smm-agri-title">
-      <div class="smm-wrap smm-agri-grid">
-        <div class="smm-agri-media">
-          <figure class="smm-plate">
-            <picture>
-              <source
-                srcset="/media/concepts/smm-saintfield/smm-county-down-farm-640.webp 640w, /media/concepts/smm-saintfield/smm-county-down-farm-1265.webp 1265w"
-                sizes="(max-width: 960px) 100vw, 45vw"
-                type="image/webp"
-              />
-              <img
-                src="/media/concepts/smm-saintfield/smm-county-down-farm.jpg"
-                alt="Rolling green County Down agricultural fields with dry-stone walls under soft northern daylight"
-                width="1376"
-                height="768"
-                loading="lazy"
-              />
-            </picture>
-            <figcaption>Indicative County Down agricultural farmland visualisation.</figcaption>
-          </figure>
-        </div>
+    <section class="smm-section smm-switch" id="switching" aria-labelledby="smm-switch-title">
+      <div class="smm-wrap">
+        <p class="smm-folio"><span>Changing accountant</span><b aria-hidden="true">04</b></p>
 
-        <div class="smm-agri-copy">
-          <h2 id="smm-agri-title">Dedicated agricultural advisory and straightforward switching.</h2>
-          <p class="smm-body-dark">
-            Formed in 1981, SMM Saintfield combines a dedicated farming and rural business practice
-            with personal service for local companies, tradespeople and individuals.
-          </p>
+        <div class="smm-switch-grid">
+          <div class="smm-switch-intro">
+            <h2 id="smm-switch-title">Switching to us, in four steps.</h2>
+            <p>
+              Moving from another accountant is handled on your behalf. Here is how it usually
+              goes, in order.
+            </p>
+            <a class="smm-textlink" href="#enquire" data-smm-preset="switching">Start with step one</a>
+          </div>
 
-          <dl class="smm-pillar-ledger">
-            {agriculturalPillars.map((item) => (
-              <div class="smm-pillar-row">
-                <dt>{item.heading}</dt>
-                <dd>{item.detail}</dd>
-              </div>
+          <ol class="smm-steps">
+            {switchSteps.map((step, idx) => (
+              <li class="smm-step">
+                <span class="smm-step-n" aria-hidden="true">{idx + 1}</span>
+                <div class="smm-step-body">
+                  <h3>{step.title}</h3>
+                  <p>{step.detail}</p>
+                  {idx === 2 && (
+                    <fieldset class="smm-bring" data-smm-bring>
+                      <legend>What you can bring</legend>
+                      {bringItems.map((item) => (
+                        <label class="smm-bring-item smm-tick">
+                          <input type="checkbox" value={item.label} />
+                          <span>{item.label}</span>
+                        </label>
+                      ))}
+                    </fieldset>
+                  )}
+                </div>
+              </li>
             ))}
-          </dl>
+          </ol>
         </div>
       </div>
     </section>
 
     <section class="smm-section smm-consult" id="enquire" aria-labelledby="smm-consult-title">
-      <div class="smm-wrap smm-consult-grid">
-        <div class="smm-consult-info">
-          <h2 id="smm-consult-title">Book your free no-obligation initial consultation.</h2>
-          <p class="smm-body-dark">
-            Meet our partners at 60 Main Street with off-street parking directly behind the
-            building, or let us know if a visit to your business or farm is more convenient.
-          </p>
+      <div class="smm-wrap">
+        <p class="smm-folio smm-folio--dark"><span>Consultation</span><b aria-hidden="true">05</b></p>
 
-          <dl class="smm-contact-ledger">
-            <div>
-              <dt>Saintfield office</dt>
-              <dd>{smmDetails.address}</dd>
-            </div>
-            <div>
-              <dt>Parking</dt>
-              <dd>{smmDetails.parkingNote}</dd>
-            </div>
-            <div>
-              <dt>Office hours</dt>
-              <dd>Mon to Fri 09:00 to 17:00 (closed for lunch 13:00 to 14:00)</dd>
-            </div>
-            <div>
-              <dt>Weekends</dt>
-              <dd>Sat &amp; Sun closed</dd>
-            </div>
-            <div>
-              <dt>Telephone</dt>
-              <dd><a href={smmDetails.phoneHref}>{smmDetails.phone}</a></dd>
-            </div>
-            <div>
-              <dt>Mobile ({smmDetails.mobileName})</dt>
-              <dd><a href={smmDetails.mobileHref}>{smmDetails.mobile}</a></dd>
-            </div>
-            <div>
-              <dt>Email</dt>
-              <dd><a href={`mailto:${smmDetails.email}`}>{smmDetails.email}</a></dd>
-            </div>
-          </dl>
+        <div class="smm-consult-head">
+          <h2 id="smm-consult-title">Book your free, no&#8209;obligation first consultation.</h2>
+          <p>
+            Meet our partners at 60 Main Street, with off-street parking directly behind the
+            building, or tell us if a visit to your business or farm is more convenient.
+          </p>
         </div>
 
-        <form class="smm-form" data-smm-form novalidate>
-          <div class="smm-form-row">
-            <label class="smm-field">
-              <span>Your name</span>
-              <input type="text" name="name" required autocomplete="name" placeholder="Full name" />
-            </label>
-            <label class="smm-field">
-              <span>Telephone or email</span>
-              <input type="text" name="contact" required placeholder="Best contact details" />
-            </label>
-          </div>
+        <div class="smm-consult-grid">
+          <form class="smm-form" data-smm-form novalidate>
+            <div class="smm-form-row">
+              <label class="smm-field">
+                <span>Your name</span>
+                <input type="text" name="name" required autocomplete="name" placeholder="Full name" />
+              </label>
+              <label class="smm-field">
+                <span>Telephone or email</span>
+                <input type="text" name="contact" required placeholder="Best contact details" />
+              </label>
+            </div>
 
-          <div class="smm-form-row">
-            <label class="smm-field">
-              <span>Client type</span>
-              <select name="clientType">
-                <option value="Sole Trader or Partnership">Sole trader or partnership</option>
-                <option value="Limited Company">Limited company</option>
-                <option value="Farmer or Rural Business">Farmer or rural business</option>
-                <option value="Landlord or Individual">Landlord or individual</option>
-                <option value="Switching Accountants">Switching accountants</option>
-              </select>
-            </label>
-            <label class="smm-field">
-              <span>Primary area</span>
-              <select name="service">
-                <option value="Accounts Preparation">Accounts preparation</option>
-                <option value="Taxation">Taxation</option>
-                <option value="Payroll & CIS">Payroll &amp; CIS</option>
-                <option value="VAT & MTD">VAT &amp; MTD</option>
-                <option value="Farmers & Agricultural Advisory">Farmers &amp; agricultural advisory</option>
-              </select>
-            </label>
-          </div>
+            <div class="smm-form-row">
+              <label class="smm-field">
+                <span>Client type</span>
+                <select name="clientType" data-smm-form-client>
+                  {clientTypes.map((client) => (
+                    <option value={client.formValue} data-client={client.id}>{client.label}</option>
+                  ))}
+                </select>
+              </label>
+              <label class="smm-field">
+                <span>Primary area</span>
+                <select name="service" data-smm-form-service>
+                  {serviceAreas.map((area) => <option value={area}>{area}</option>)}
+                </select>
+              </label>
+            </div>
 
-          <label class="smm-field">
-            <span>Meeting preference &amp; brief notes</span>
-            <textarea
-              name="notes"
-              rows="3"
-              placeholder="Let us know whether you prefer to meet in Saintfield or request a client visit, plus any upcoming deadlines."
-            ></textarea>
-          </label>
+            <fieldset class="smm-meet">
+              <legend>Where would you like to meet?</legend>
+              <label class="smm-meet-opt">
+                <input type="radio" name="meeting" value="At 60 Main Street, Saintfield" checked />
+                <span>At 60 Main Street</span>
+              </label>
+              <label class="smm-meet-opt">
+                <input type="radio" name="meeting" value="A visit to my business or farm" />
+                <span>At my business or farm</span>
+              </label>
+            </fieldset>
 
-          <div class="smm-form-foot">
-            <button type="submit" class="smm-btn">Prepare consultation request</button>
-            <p class="smm-form-status" role="status" aria-live="polite" data-smm-status></p>
-          </div>
-        </form>
+            <label class="smm-check smm-tick">
+              <input type="checkbox" name="switching" value="yes" data-smm-form-switching />
+              <span>I am moving from another accountant</span>
+            </label>
+
+            <label class="smm-field">
+              <span>Brief notes</span>
+              <textarea
+                name="notes"
+                rows="3"
+                placeholder="Anything that would help us prepare, such as a deadline on your mind."
+              ></textarea>
+            </label>
+
+            <p class="smm-form-carry" data-smm-carry-line>
+              <b>Carried forward</b>
+              <span data-smm-carry-text>{defaultClient.label}</span>
+            </p>
+
+            <div class="smm-form-foot">
+              <button type="submit" class="smm-btn">Prepare consultation request</button>
+              <p class="smm-form-status" role="status" aria-live="polite" data-smm-status></p>
+            </div>
+          </form>
+
+          <aside class="smm-contact" aria-label="Contact details">
+            <dl class="smm-contact-ledger">
+              <div>
+                <dt>Office</dt>
+                <dd>
+                  60 Main Street<br />Saintfield, Co. Down<br />BT24 7AB
+                </dd>
+              </div>
+              <div>
+                <dt>Car park</dt>
+                <dd>Our own, off-street, directly behind the building</dd>
+              </div>
+              <div>
+                <dt>Hours</dt>
+                <dd>
+                  Monday to Friday, 09:00 to 17:00<br />
+                  Closed for lunch 13:00 to 14:00<br />
+                  Saturday and Sunday closed
+                </dd>
+              </div>
+              <div>
+                <dt>Telephone</dt>
+                <dd><a href={smmDetails.phoneHref}>{smmDetails.phone}</a></dd>
+              </div>
+              <div>
+                <dt>Mobile</dt>
+                <dd>
+                  <a href={smmDetails.mobileHref}>{smmDetails.mobile}</a>
+                  <span class="smm-contact-who">{smmDetails.mobileName}</span>
+                </dd>
+              </div>
+              <div>
+                <dt>Email</dt>
+                <dd><a href={`mailto:${smmDetails.email}`}>{smmDetails.email}</a></dd>
+              </div>
+            </dl>
+          </aside>
+        </div>
       </div>
     </section>
 
-    <section class="smm-section smm-map-band" id="location" aria-label="SMM Saintfield office location map">
+    <section class="smm-section smm-map-band" id="location" aria-labelledby="smm-map-title">
       <div class="smm-wrap">
+        <p class="smm-folio smm-folio--dark"><span>Find us</span><b aria-hidden="true">06</b></p>
+
+        <div class="smm-map-head">
+          <h2 id="smm-map-title">On Main Street, with our own car park behind.</h2>
+          <p>
+            Saintfield sits between Carryduff, Comber, Ballynahinch, Crossgar and Killyleagh. If
+            the journey does not suit, we will come to you.
+          </p>
+        </div>
+
         <LocalAreaMap
           id="smm-map"
-          kicker=""
+          kicker="Saintfield, County Down"
           businessName={smmDetails.shortName}
-          address="60 Main Street, Saintfield, BT24 7AB"
+          address={smmDetails.streetAddress}
           lat={smmDetails.coords.lat}
           lon={smmDetails.coords.lon}
           tone="dark"
-          spanKm={15}
+          spanKm={20}
           mapHref={smmDetails.mapsHref}
           markers={smmMapMarkers}
+          caption="Distances are straight-line from 60 Main Street."
         />
       </div>
     </section>
@@ -296,11 +702,15 @@ import "./styles.css";
 
   <footer class="smm-footer">
     <div class="smm-wrap smm-footer-inner">
-      <div>
-        <strong class="smm-footer-brand">{smmDetails.firmName} ({smmDetails.shortName})</strong>
-        <p class="smm-footer-addr">
-          Chartered Accountants formed in {smmDetails.formedYear} · {smmDetails.address}
-        </p>
+      <div class="smm-footer-firm">
+        <strong class="smm-footer-brand">{smmDetails.firmName}</strong>
+        <p>Chartered Accountants, formed in {smmDetails.formedYear}</p>
+        <p>{smmDetails.address}</p>
+      </div>
+      <div class="smm-footer-hours">
+        <p>Monday to Friday, 09:00 to 17:00</p>
+        <p>Closed for lunch 13:00 to 14:00</p>
+        <p>Saturday and Sunday closed</p>
       </div>
       <div class="smm-footer-links">
         <a href={smmDetails.phoneHref}>{smmDetails.phone}</a>
@@ -311,61 +721,401 @@ import "./styles.css";
     </div>
   </footer>
 
-  <script is:inline>
+  <script
+    is:inline
+    define:vars={{
+      smmClients: scriptClients,
+      smmDates: scriptDates,
+      smmLineIds: scriptLineIds,
+      smmStateWords: stateWords,
+      smmMonths: monthNames,
+      smmEmail: smmDetails.email,
+      smmPhone: smmDetails.phone,
+    }}
+  >
     (() => {
-      const tabs = Array.from(document.querySelectorAll("[data-smm-tab]"));
-      const panels = Array.from(document.querySelectorAll("[data-smm-panel]"));
+      const $ = (sel, root) => (root || document).querySelector(sel);
+      const $$ = (sel, root) => Array.from((root || document).querySelectorAll(sel));
+      const clientById = Object.fromEntries(smmClients.map((c) => [c.id, c]));
+      const DAYS_IN = [31, 28, 31, 30, 31, 30, 31, 31, 30, 31, 30, 31];
+      const short = (month) => smmMonths[month - 1].slice(0, 3);
+      const entry = (map, id) => {
+        const e = map[id];
+        return { state: e ? e[0] : "no", note: e && e[1] ? e[1] : "" };
+      };
 
-      const selectTab = (id) => {
-        tabs.forEach((tab) => {
-          const active = tab.getAttribute("data-smm-tab") === id;
-          tab.classList.toggle("is-active", active);
-          tab.setAttribute("aria-selected", active ? "true" : "false");
-        });
-        panels.forEach((panel) => {
-          panel.hidden = panel.getAttribute("data-smm-panel") !== id;
+      /* ---------- London clock ---------- */
+      const londonNow = () => {
+        const parts = new Intl.DateTimeFormat("en-GB", {
+          timeZone: "Europe/London",
+          weekday: "short",
+          year: "numeric",
+          month: "numeric",
+          day: "numeric",
+          hour: "2-digit",
+          minute: "2-digit",
+          hourCycle: "h23",
+        }).formatToParts(new Date());
+        const get = (type) => (parts.find((p) => p.type === type) || {}).value || "";
+        const dayIdx = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"].indexOf(get("weekday"));
+        return {
+          day: dayIdx < 0 ? 1 : dayIdx,
+          mins: (Number(get("hour")) % 24) * 60 + Number(get("minute")),
+          y: Number(get("year")),
+          m: Number(get("month")),
+          d: Number(get("day")),
+        };
+      };
+
+      /* ---------- Office status: Mon–Fri 09:00–17:00, closed 13:00–14:00 ---------- */
+      const OPEN = 9 * 60;
+      const LUNCH = 13 * 60;
+      const BACK = 14 * 60;
+      const CLOSE = 17 * 60;
+      const officeStatus = (day, mins) => {
+        const weekday = day >= 1 && day <= 5;
+        if (weekday && mins >= OPEN && mins < LUNCH) return { state: "open", text: "Open now, until lunch at 1pm" };
+        if (weekday && mins >= LUNCH && mins < BACK) return { state: "lunch", text: "Closed for lunch, back at 2pm" };
+        if (weekday && mins >= BACK && mins < CLOSE) return { state: "open", text: "Open now, until 5pm" };
+        if (weekday && mins < OPEN) return { state: "closed", text: "Closed now, opens at 9am" };
+        if (day >= 1 && day <= 4) return { state: "closed", text: "Closed now, opens 9am tomorrow" };
+        return { state: "closed", text: "Closed now, opens 9am Monday" };
+      };
+
+      const openEl = $("[data-smm-open]");
+      const openText = $("[data-smm-open-text]");
+      const paintStatus = () => {
+        if (!openEl || !openText) return;
+        const now = londonNow();
+        const status = officeStatus(now.day, now.mins);
+        openEl.dataset.state = status.state;
+        openText.textContent = status.text;
+        openEl.hidden = false;
+      };
+      try {
+        paintStatus();
+        window.setInterval(paintStatus, 30000);
+      } catch (err) {
+        if (openEl) openEl.hidden = true;
+      }
+
+      /* ---------- State ---------- */
+      let currentId = smmClients[0].id;
+      let yearEnd = 3; // calendar month the company's year ends in
+
+      const radios = $$('input[name="smm-client"]');
+      const chips = $$("[data-smm-chip]");
+      const formClient = $("[data-smm-form-client]");
+      const formService = $("[data-smm-form-service]");
+      const formSwitching = $("[data-smm-form-switching]");
+      const yearEndWrap = $("[data-smm-yearend-wrap]");
+      const yearEndSelect = $("[data-smm-yearend]");
+      const bringBoxes = $$("[data-smm-bring] input[type=checkbox]");
+      const carryText = $("[data-smm-carry-text]");
+      const FARM_AREA = "Farmers & agricultural advisory";
+
+      /* ---------- Company dates, counted from the year end ---------- */
+      const wrapMonth = (m) => ((m - 1) % 12 + 12) % 12 + 1;
+      const taxIdx = (m) => (m - 4 + 12) % 12;
+      const companyDates = () => {
+        const accountsMonth = wrapMonth(yearEnd + 9);
+        const taxMonth = wrapMonth(yearEnd + 10);
+        return {
+          accounts: { month: accountsMonth, edge: "end", x: (taxIdx(accountsMonth) + 1) / 12 },
+          tax: { month: taxMonth, edge: "start", x: taxIdx(taxMonth) / 12 },
+          return: { month: yearEnd, edge: "end", x: (taxIdx(yearEnd) + 1) / 12 },
+        };
+      };
+
+      /* ---------- Next date for the chosen client ---------- */
+      const dayNumber = (y, m, d) => Math.round(Date.UTC(y, m - 1, d) / 86400000);
+      const lastDay = (y, m) => new Date(Date.UTC(y, m, 0)).getUTCDate();
+      const nextOccurrence = (info, now, co) => {
+        const today = dayNumber(now.y, now.m, now.d);
+        let month = 0;
+        let dayOf = (_y) => 1;
+        if (info.fixed) {
+          month = info.fixed.month;
+          dayOf = () => info.fixed.day;
+        } else if (info.company) {
+          const c = co[info.company];
+          month = c.month;
+          dayOf = (y) => (c.edge === "end" ? lastDay(y, c.month) : 1);
+        } else {
+          return null;
+        }
+        for (let y = now.y; y <= now.y + 1; y += 1) {
+          const d = dayOf(y);
+          const n = dayNumber(y, month, d);
+          if (n >= today) return { days: n - today, label: d + " " + smmMonths[month - 1] };
+        }
+        return null;
+      };
+
+      const paintNext = (client, co) => {
+        const box = $("[data-smm-next]");
+        if (!box) return;
+        let best = null;
+        try {
+          const now = londonNow();
+          smmDates.forEach((info) => {
+            if (entry(client.dates, info.id).state !== "yes") return;
+            const hit = nextOccurrence(info, now, co);
+            if (hit && (!best || hit.days < best.days)) best = { ...hit, info };
+          });
+        } catch (err) {
+          best = null;
+        }
+        if (!best) {
+          box.hidden = true;
+          return;
+        }
+        const away = best.days === 0 ? "today" : best.days === 1 ? "tomorrow" : "in " + best.days + " days";
+        $("[data-smm-next-kicker]", box).textContent = "Next for " + client.article + ", note " + best.info.n;
+        $("[data-smm-next-date]", box).textContent = best.label + ", " + away;
+        $("[data-smm-next-what]", box).textContent = best.info.what;
+        box.hidden = false;
+      };
+
+      /* ---------- Today marker on the chart ---------- */
+      const paintToday = () => {
+        const el = $("[data-smm-today]");
+        if (!el) return;
+        try {
+          const now = londonNow();
+          const x = (taxIdx(now.m) + (now.d - 0.5) / DAYS_IN[now.m - 1]) / 12;
+          el.style.setProperty("--x", String(Math.min(1, Math.max(0, x))));
+          el.dataset.side = x > 0.9 ? "left" : "right";
+          el.hidden = false;
+        } catch (err) {
+          el.hidden = true;
+        }
+      };
+
+      /* ---------- Company lane on the chart + worked wording in the notes ---------- */
+      const paintCompany = (co) => {
+        const accounts = $('[data-smm-co="accounts"]');
+        const tax = $('[data-smm-co="tax"]');
+        const ret = $('[data-smm-co="return"]');
+        const endLabel = "End " + short(co.accounts.month);
+        const taxLabel = "1 " + short(co.tax.month);
+        const setLabel = (el, html) => {
+          const label = $(".smm-mark-label", el);
+          if (label) label.innerHTML = html;
+        };
+        if (accounts && tax) {
+          accounts.style.setProperty("--x", String(co.accounts.x * 100));
+          tax.style.setProperty("--x", String(co.tax.x * 100));
+          const split = co.accounts.x > 0.99; // accounts at the right edge, tax wraps to the left edge
+          accounts.classList.remove("smm-mark--end", "smm-mark--bare");
+          tax.classList.remove("smm-mark--end", "smm-mark--bare");
+          if (split) {
+            accounts.classList.add("smm-mark--end");
+            setLabel(accounts, "<i>9</i><b>" + endLabel + "</b>");
+            setLabel(tax, "<b>" + taxLabel + "</b><i>10</i>");
+          } else if (co.accounts.x > 0.5) {
+            accounts.classList.add("smm-mark--end");
+            tax.classList.add("smm-mark--bare");
+            setLabel(accounts, "<i>9</i><b>" + endLabel + "</b><i>10</i><b>" + taxLabel + "</b>");
+            setLabel(tax, "");
+          } else {
+            accounts.classList.add("smm-mark--bare");
+            setLabel(accounts, "");
+            setLabel(tax, "<i>9</i><b>" + endLabel + "</b><i>10</i><b>" + taxLabel + "</b>");
+          }
+        }
+        if (ret) {
+          ret.style.setProperty("--x", String(co.return.x * 100));
+          ret.classList.toggle("smm-mark--end", co.return.x > 0.5);
+        }
+        const endName = smmMonths[yearEnd - 1];
+        const lead = "For a year ending at the end of " + endName + ": ";
+        const texts = {
+          accounts: lead + "by the end of " + smmMonths[co.accounts.month - 1] + ".",
+          tax: lead + "on 1 " + smmMonths[co.tax.month - 1] + ".",
+          return: lead + "by the end of the following " + endName + ".",
+        };
+        Object.keys(texts).forEach((key) => {
+          const el = $('[data-smm-co-text="' + key + '"]');
+          if (el) el.textContent = texts[key];
         });
       };
 
-      tabs.forEach((tab) => {
-        tab.addEventListener("click", () => {
-          const id = tab.getAttribute("data-smm-tab");
-          if (id) selectTab(id);
+      /* ---------- Carried forward line in the form ---------- */
+      const broughtList = () => bringBoxes.filter((b) => b.checked).map((b) => b.value);
+      const paintCarry = () => {
+        if (!carryText) return;
+        const client = clientById[currentId];
+        const bits = [client.label];
+        if (currentId === "company") bits.push("year ending end of " + smmMonths[yearEnd - 1]);
+        if (formSwitching && formSwitching.checked) bits.push("moving from another accountant");
+        const brought = broughtList();
+        if (brought.length) bits.push("bringing " + brought.length + (brought.length === 1 ? " record" : " records"));
+        carryText.textContent = bits.join(" · ");
+      };
+
+      /* ---------- Paint everything for the chosen client ---------- */
+      const paint = () => {
+        const client = clientById[currentId];
+        const totals = { yes: 0, if: 0, no: 0 };
+
+        smmLineIds.forEach((id) => {
+          const el = $('[data-smm-line="' + id + '"]');
+          if (!el) return;
+          const { state, note } = entry(client.lines, id);
+          totals[state] += 1;
+          el.dataset.state = state;
+          const noteEl = $("[data-smm-line-note]", el);
+          if (noteEl) {
+            noteEl.textContent =
+              note || (id === "farm-adv" ? "A dedicated practice for farms and rural businesses" : "");
+          }
+          const stateEl = $("[data-smm-line-state]", el);
+          if (stateEl) stateEl.textContent = smmStateWords[state];
+        });
+
+        Object.keys(totals).forEach((key) => {
+          const el = $('[data-smm-total="' + key + '"]');
+          if (el) el.textContent = String(totals[key]);
+        });
+
+        const summary = $("[data-smm-summary]");
+        if (summary) {
+          summary.textContent =
+            "For " + client.article + ": " + totals.yes + (totals.yes === 1 ? " line applies, " : " lines apply, ") +
+            totals.if + " may apply.";
+        }
+        const lead = $("[data-smm-lead]");
+        if (lead) lead.textContent = client.lead;
+        $$("[data-smm-article]").forEach((el) => {
+          el.textContent = client.article;
+        });
+
+        $$("[data-smm-date]").forEach((el) => {
+          const { state, note } = entry(client.dates, el.dataset.smmDate);
+          el.dataset.state = state;
+          const stateEl = $("[data-smm-date-state]", el);
+          if (stateEl) stateEl.textContent = smmStateWords[state];
+          const noteEl = $("[data-smm-date-note]", el);
+          if (noteEl) noteEl.textContent = note;
+        });
+
+        radios.forEach((r) => {
+          r.checked = r.value === currentId;
+        });
+        chips.forEach((chip) => {
+          chip.setAttribute("aria-pressed", chip.dataset.smmChip === currentId ? "true" : "false");
+        });
+        if (yearEndWrap) yearEndWrap.hidden = currentId !== "company";
+
+        const co = companyDates();
+        paintCompany(co);
+        paintNext(client, co);
+        paintCarry();
+      };
+
+      const setSelect = (select, value) => {
+        if (!select || select.value === value) return;
+        select.value = value;
+        select.dispatchEvent(new Event("change", { bubbles: true }));
+      };
+
+      const setClient = (id, fromForm) => {
+        if (!clientById[id]) return;
+        currentId = id;
+        if (!fromForm) setSelect(formClient, clientById[id].formValue);
+        if (formService) {
+          if (id === "farm") setSelect(formService, FARM_AREA);
+          else if (formService.value === FARM_AREA) setSelect(formService, formService.options[0].value);
+        }
+        paint();
+      };
+
+      radios.forEach((radio) => {
+        radio.addEventListener("change", () => {
+          if (radio.checked) setClient(radio.value);
+        });
+      });
+      chips.forEach((chip) => {
+        chip.addEventListener("click", () => setClient(chip.dataset.smmChip));
+      });
+      if (formClient) {
+        formClient.addEventListener("change", () => {
+          const match = smmClients.find((c) => c.formValue === formClient.value);
+          if (match && match.id !== currentId) setClient(match.id, true);
+        });
+      }
+      if (yearEndSelect) {
+        yearEndSelect.addEventListener("change", () => {
+          const value = Number(yearEndSelect.value);
+          if (value >= 1 && value <= 12) {
+            yearEnd = value;
+            paint();
+          }
+        });
+      }
+      bringBoxes.forEach((box) => box.addEventListener("change", paintCarry));
+      if (formSwitching) formSwitching.addEventListener("change", paintCarry);
+
+      /* Shortcuts that carry a choice into the consultation form. */
+      $$("[data-smm-preset]").forEach((link) => {
+        link.addEventListener("click", () => {
+          const preset = link.dataset.smmPreset;
+          if (preset === "farm-visit") {
+            setClient("farm");
+            const visit = $('input[name="meeting"][value^="A visit"]');
+            if (visit) visit.checked = true;
+          }
+          if (preset === "switching" && formSwitching) {
+            formSwitching.checked = true;
+            paintCarry();
+          }
         });
       });
 
-      const form = document.querySelector("[data-smm-form]");
-      const statusEl = document.querySelector("[data-smm-status]");
+      /* Honour a choice the browser restored on reload. */
+      const restored = radios.find((r) => r.checked);
+      if (restored && clientById[restored.value]) currentId = restored.value;
+      if (yearEndSelect && Number(yearEndSelect.value) >= 1) yearEnd = Number(yearEndSelect.value);
+      paint();
+      paintToday();
+
+      /* ---------- Consultation request ---------- */
+      const form = $("[data-smm-form]");
+      const statusEl = $("[data-smm-status]");
       if (form) {
         form.addEventListener("submit", (e) => {
           e.preventDefault();
           if (!form.reportValidity()) return;
           const fd = new FormData(form);
+          const client = clientById[currentId];
           const name = String(fd.get("name") || "").trim();
-          const clientType = String(fd.get("clientType") || "Consultation");
-          const service = String(fd.get("service") || "Accounts Preparation");
-          const subject = `Initial Consultation (${clientType}): ${name}`;
-          const body = [
-            `Name: ${name}`,
-            `Contact: ${fd.get("contact") || ""}`,
-            `Client type: ${clientType}`,
-            `Primary area: ${service}`,
-            `Notes: ${fd.get("notes") || "None"}`,
-          ].join("\n");
-          const url = `mailto:info@smmsaintfield.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+          const clientType = String(fd.get("clientType") || client.formValue);
+          const service = String(fd.get("service") || "Accounts preparation");
+          const brought = broughtList();
+          const subject = "Initial consultation (" + clientType + "): " + name;
+          const lines = [
+            "Name: " + name,
+            "Contact: " + String(fd.get("contact") || "").trim(),
+            "Client type: " + clientType,
+            "Primary area: " + service,
+            "Meeting: " + String(fd.get("meeting") || "At 60 Main Street, Saintfield"),
+            "Moving from another accountant: " + (fd.get("switching") ? "Yes" : "No"),
+          ];
+          if (currentId === "company") lines.push("Company year ends: end of " + smmMonths[yearEnd - 1]);
+          lines.push("Can bring: " + (brought.length ? brought.join(", ") : "Not said"));
+          lines.push("Notes: " + (String(fd.get("notes") || "").trim() || "None"));
+          const body = lines.join("\n");
+          const url =
+            "mailto:" + smmEmail + "?subject=" + encodeURIComponent(subject) + "&body=" + encodeURIComponent(body);
 
           const ev = new CustomEvent("mm:enquiry", {
             cancelable: true,
-            detail: {
-              to: "info@smmsaintfield.com",
-              subject,
-              body,
-              url,
-            },
+            detail: { to: smmEmail, subject, body, url },
           });
           if (window.dispatchEvent(ev) && statusEl) {
             statusEl.textContent =
-              "Consultation request prepared for info@smmsaintfield.com. Or call 028 9751 0770.";
+              "Consultation request prepared for " + smmEmail + ". Or call " + smmPhone + ".";
           }
         });
       }

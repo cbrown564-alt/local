@@ -2669,7 +2669,7 @@ Ten live-verified independent businesses across Newry, Mourne and Down (Strangfo
 - `public/media/concepts/lawson-dental/lawson-dental-suite.jpg`
   - Mode: AI-generated editorial visualisation; built-in `image-generator`; generated 9 December 2026
   - Subject: Modern calm Nordic-inspired dental treatment suite in soft alabaster, muted eucalyptus, and brushed oak
-  - Usage: NHS, cosmetic & preventative care section plate
+  - Usage: Treatments index plate (preventive, restorative & cosmetic care)
   - Limits: Indicative dental surgery suite visualisation; disclosed in visible `<figcaption>` and `ConceptLayout` bannerNote.
 
 ### Walsh's Pharmacy (Warrenpoint)
@@ -2780,7 +2780,7 @@ Ten live-verified independent businesses across Newry, Mourne and Down (Strangfo
 - `public/media/concepts/jacksons-of-saintfield/jacksons-boutique-garden.jpg`
   - Mode: AI-generated editorial visualisation; built-in `image-generator`; generated 9 December 2026
   - Subject: Editorial lifestyle display pairing tailored country knitwear and leather boots beside a timber garden pergola courtyard display
-  - Usage: Six Saintfield departments & Moira store section plate
+  - Usage: Department directory plate, between the six departments and the brand index
   - Limits: Indicative boutique and lifestyle interiors visualisation; disclosed in visible `<figcaption>` and `ConceptLayout` bannerNote.
 
 ### Samuel's Antique Emporium (Ballynahinch)
@@ -2864,7 +2864,7 @@ Ten live-verified independent businesses across Newry, Mourne and Down (Strangfo
 - `public/media/concepts/jj-donnelly/jj-donnelly-wedding-hire.jpg`
   - Mode: AI-generated editorial visualisation; built-in `image-generator`; generated 9 December 2026
   - Subject: Editorial detail of bespoke midnight-navy tuxedo lapel, crisp cotton shirt collar, leather brogues, and folded herringbone wool waistcoat on a tailor's table
-  - Usage: Wedding suit hire & formal wear section plate
+  - Usage: Three departments section plate (suits, wedding & formal hire, casual wear)
   - Limits: Indicative formal tailoring and wedding hire visualisation; disclosed in visible `<figcaption>` and `ConceptLayout` bannerNote.
 
 ### Killyleagh Yacht Club (Killyleagh)

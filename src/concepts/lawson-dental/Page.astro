@@ -1,17 +1,49 @@
 ---
 import ConceptLayout from "../_shell/ConceptLayout.astro";
 import LocalAreaMap from "../_shell/LocalAreaMap.astro";
-import SpecimenSheet from "../_shell/SpecimenSheet.astro";
 import {
-  CORE_TREATMENTS,
+  APPOINTMENT_TYPES,
+  CARE_NEEDS,
+  LAWSON_MAP_CENTRE,
   LAWSON_MAP_MARKERS,
-  LAWSON_MAPS_HREF,
   LAWSON_PRACTICES,
-  LAWSON_SPECIMEN_GROUPS,
+  STORY_FIGURES,
+  STORY_STEPS,
+  TREATMENT_GROUPS,
 } from "./content";
 import "./styles.css";
 
-const primaryPractice = LAWSON_PRACTICES[0];
+const home = LAWSON_PRACTICES[0];
+const firstNeed = CARE_NEEDS[0];
+const pad = (n: number) => String(n).padStart(2, "0");
+
+let entryNo = 0;
+const treatmentGroups = TREATMENT_GROUPS.map((group) => ({
+  ...group,
+  entries: group.entries.map((entry) => ({ ...entry, no: pad(++entryNo) })),
+}));
+
+const scriptPractices = LAWSON_PRACTICES.map((p) => ({
+  id: p.id,
+  town: p.town,
+  street: p.street,
+  postcode: p.postcode,
+  address: p.address,
+  phone: p.phone,
+  phoneHref: p.phoneHref,
+  mobile: p.mobile || "",
+  mobileHref: p.mobileHref || "",
+  enquiryTo: p.enquiryTo,
+}));
+const scriptNeeds = CARE_NEEDS.map((n) => ({
+  id: n.id,
+  label: n.label,
+  practices: n.practices,
+  ringNote: n.ringNote,
+  formType: n.formType,
+  alsoFor: n.alsoFor || [],
+  urgent: !!n.urgent,
+}));
 ---
 
 <ConceptLayout
@@ -27,64 +59,17 @@ const primaryPractice = LAWSON_PRACTICES[0];
       <a class="ld-brand" href="#top">Lawson Dental</a>
 
       <nav class="ld-nav" aria-label="Primary">
-        <div class="ld-dd-wrap" data-ld-dd>
-          <button
-            type="button"
-            class="ld-nav-link ld-dd-trigger"
-            aria-expanded="false"
-            aria-controls="ld-practices-menu"
-            data-ld-dd-trigger
-          >
-            <span>Practices</span>
-            <svg width="11" height="11" viewBox="0 0 12 12" fill="none" aria-hidden="true">
-              <path
-                d="M2.5 4.5L6 8l3.5-3.5"
-                stroke="currentColor"
-                stroke-width="1.5"
-                stroke-linecap="round"
-                stroke-linejoin="round"
-              />
-            </svg>
-          </button>
-          <div class="ld-dd-panel" id="ld-practices-menu" hidden data-ld-dd-panel>
-            <ul class="ld-dd-list">
-              {LAWSON_PRACTICES.map((practice, idx) => (
-                <li>
-                  <a
-                    href="#practices"
-                    class:list={["ld-dd-item", idx === 0 && "is-active"]}
-                    data-ld-dd-item
-                    data-practice-target={practice.id}
-                    data-img={practice.previewImg}
-                    data-note={practice.previewNote}
-                  >
-                    <strong>{practice.town}</strong>
-                    <span>{practice.dropdownNote}</span>
-                  </a>
-                </li>
-              ))}
-            </ul>
-            <div class="ld-dd-preview" aria-hidden="true">
-              <div class="ld-dd-photo">
-                <img
-                  src={primaryPractice.previewImg}
-                  alt=""
-                  width="640"
-                  height="357"
-                  data-ld-dd-img
-                />
-              </div>
-              <p class="ld-dd-note" data-ld-dd-note>{primaryPractice.previewNote}</p>
-            </div>
-          </div>
-        </div>
-        <a class="ld-nav-link" href="#treatments">Treatments</a>
-        <a class="ld-nav-link" href="#practices">Ballynahinch team</a>
-        <a class="ld-nav-link" href="#appointments">Appointments</a>
+        <a href="#practices">Practices</a>
+        <a href="#care">What brings you in?</a>
+        <a href="#treatments">Treatments</a>
+        <a href="#story">Our story</a>
+        <a href="#find">Find us</a>
       </nav>
 
       <div class="ld-header-actions">
-        <a class="ld-header-tel" href={primaryPractice.phoneHref}>{primaryPractice.phone}</a>
+        <a class="ld-header-tel" href={home.phoneHref} data-ld-header-tel>
+          <span data-ld-header-town>{home.town}</span> <b data-ld-header-phone>{home.phone}</b>
+        </a>
         <a class="ld-header-cta" href="#appointments">Request appointment</a>
       </div>
     </div>
@@ -94,38 +79,181 @@ const primaryPractice = LAWSON_PRACTICES[0];
     <section class="ld-hero" aria-labelledby="ld-hero-title">
       <div class="ld-sentinel" aria-hidden="true" data-ld-sentinel></div>
 
-      <div class="ld-wrap">
-        <div class="ld-hero-band">
-          <div class="ld-hero-copy">
-            <h1 id="ld-hero-title" class="ld-reveal ld-reveal-1">
-              Family dental care across County Down for thirty years.
-            </h1>
-            <p class="ld-reveal ld-reveal-2">
-              NHS, private and cosmetic dentistry across Ballynahinch, Banbridge and Comber,
-              welcoming new NHS patients at our renovated Main Street surgery.
-            </p>
-            <a class="ld-btn ld-reveal ld-reveal-3" href="#appointments">Request an appointment</a>
+      <div class="ld-wrap ld-hero-grid">
+        <div class="ld-hero-copy">
+          <p class="ld-eyebrow ld-rise ld-rise-1">Ballynahinch <span aria-hidden="true">·</span> Banbridge <span aria-hidden="true">·</span> Comber</p>
+          <h1 id="ld-hero-title" class="ld-rise ld-rise-1">
+            Family dental care across County&nbsp;Down, in our <em>thirtieth year.</em>
+          </h1>
+          <p class="ld-hero-lead ld-rise ld-rise-2">
+            NHS, private and cosmetic dentistry in Ballynahinch, Banbridge and Comber, with new NHS
+            patients welcome at our renovated Main Street surgery.
+          </p>
+          <div class="ld-hero-actions ld-rise ld-rise-3">
+            <a class="ld-btn" href="#appointments">Request an appointment</a>
+            <a class="ld-link" href="#care">
+              What brings you in?
+              <svg width="16" height="16" aria-hidden="true"><use href="#ld-i-arrow" /></svg>
+            </a>
           </div>
+        </div>
 
-          <div class="ld-hero-vignette ld-reveal ld-reveal-3">
-            <div class="ld-hero-media">
-              <picture>
-                <source
-                  srcset="/media/concepts/lawson-dental/lawson-dental-clinic-640.webp 640w, /media/concepts/lawson-dental/lawson-dental-clinic-1265.webp 1265w"
-                  sizes="(max-width: 900px) 92vw, 540px"
-                  type="image/webp"
+        <figure class="ld-hero-figure ld-rise ld-rise-2">
+          <div class="ld-hero-media">
+            <picture>
+              <source
+                srcset="/media/concepts/lawson-dental/lawson-dental-clinic-640.webp 640w, /media/concepts/lawson-dental/lawson-dental-clinic-1265.webp 1265w"
+                sizes="(max-width: 900px) 150vw, 1000px"
+                type="image/webp"
+              />
+              <img
+                src="/media/concepts/lawson-dental/lawson-dental-clinic.jpg"
+                alt="Calm modern Ballynahinch dental clinic reception with warm timber, alabaster walls and natural daylight"
+                width="1376"
+                height="768"
+                loading="eager"
+              />
+            </picture>
+          </div>
+          <figcaption>Indicative Ballynahinch dental reception visualisation.</figcaption>
+        </figure>
+
+        <div class="ld-rail ld-rise ld-rise-3" id="practices" aria-label="Our three practices">
+          {LAWSON_PRACTICES.map((practice, idx) => (
+            <article class="ld-door" data-ld-door={practice.id}>
+              <div class="ld-door-id">
+                <span class="ld-arch" aria-hidden="true">{idx + 1}</span>
+                <div class="ld-door-name">
+                  <h2>{practice.town}</h2>
+                  <p>
+                    {practice.street}, {practice.postcode}
+                  </p>
+                </div>
+              </div>
+
+              {practice.tag && (
+                <p class="ld-door-extra">
+                  <span class="ld-tag">{practice.tag}</span>
+                </p>
+              )}
+              {practice.mobile && (
+                <p class="ld-door-extra ld-door-extra-mobile">
+                  <a class="ld-door-mobile" href={practice.mobileHref}>
+                    Mobile {practice.mobile}
+                  </a>
+                </p>
+              )}
+
+              <div class:list={["ld-door-actions", practice.mobile && "has-mobile"]}>
+                <a class="ld-call" href={practice.phoneHref} aria-label={`Call Lawson Dental ${practice.town} on ${practice.phone}`}>
+                  <svg width="17" height="17" aria-hidden="true"><use href="#ld-i-phone" /></svg>
+                  <span>{practice.phone}</span>
+                </a>
+                {practice.mobile && (
+                  <a class="ld-call ld-call-ghost ld-door-mobile-btn" href={practice.mobileHref} aria-label={`Call Lawson Dental ${practice.town} mobile on ${practice.mobile}`}>
+                    <span>Mobile {practice.mobile}</span>
+                  </a>
+                )}
+                <a class="ld-door-book" href="#appointments" data-ld-pick={practice.id}>
+                  Request here
+                  <span class="ld-sr"> at {practice.town}</span>
+                </a>
+              </div>
+            </article>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <section class="ld-section ld-care" id="care" aria-labelledby="ld-care-title">
+      <div class="ld-wrap">
+        <div class="ld-head">
+          <h2 id="ld-care-title">What brings you in?</h2>
+          <p class="ld-body">
+            Pick the nearest match to see which practice to ring and what to have ready when you do.
+          </p>
+        </div>
+
+        <div class="ld-care-grid">
+          <fieldset class="ld-needs">
+            <legend class="ld-sr">What brings you in?</legend>
+            {CARE_NEEDS.map((need, idx) => (
+              <label class="ld-need">
+                <input
+                  type="radio"
+                  name="ld-need"
+                  value={need.id}
+                  checked={idx === 0}
+                  data-ld-need
                 />
-                <img
-                  src="/media/concepts/lawson-dental/lawson-dental-clinic.jpg"
-                  alt="Calm modern Ballynahinch dental clinic reception with warm timber, alabaster walls and natural daylight"
-                  width="1376"
-                  height="768"
-                  loading="eager"
-                />
-              </picture>
-            </div>
-            <div class="ld-hero-foot">
-              <p class="ld-hero-caption">Indicative Ballynahinch dental reception visualisation.</p>
+                <span class="ld-need-no" aria-hidden="true">{pad(idx + 1)}</span>
+                <span class="ld-need-label">{need.label}</span>
+                <span class="ld-need-where">{need.where}</span>
+                <svg class="ld-need-arrow" width="18" height="18" aria-hidden="true"><use href="#ld-i-arrow" /></svg>
+              </label>
+            ))}
+          </fieldset>
+
+          <div class:list={["ld-card", firstNeed.urgent && "is-urgent"]} data-ld-card>
+            {CARE_NEEDS.map((need, idx) => (
+              <div class="ld-card-panel" data-ld-need-panel={need.id} hidden={idx !== 0}>
+                <div class="ld-card-head">
+                  <p class="ld-card-kicker">
+                    <span>{pad(idx + 1)}</span> {need.where}
+                  </p>
+                  <h3>{need.title}</h3>
+                  <p>{need.body}</p>
+                </div>
+                <div class="ld-card-tell">
+                  <h4>What to tell us when you ring</h4>
+                  <ul>
+                    {need.tell.map((line) => (
+                      <li>
+                        <svg width="16" height="16" aria-hidden="true"><use href="#ld-i-tick" /></svg>
+                        <span>{line}</span>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              </div>
+            ))}
+
+            <fieldset class="ld-card-ring">
+              <legend>Who to ring</legend>
+              <p class="ld-card-ringnote" data-ld-ringnote>{firstNeed.ringNote}</p>
+              <div class="ld-ring-list">
+                {LAWSON_PRACTICES.map((practice, idx) => (
+                  <label class="ld-ring" hidden={!firstNeed.practices.includes(practice.id)}>
+                    <input
+                      type="radio"
+                      name="ld-ring"
+                      value={practice.id}
+                      checked={idx === 0}
+                      disabled={!firstNeed.practices.includes(practice.id)}
+                      data-ld-ring
+                    />
+                    <span class="ld-ring-dot" aria-hidden="true"></span>
+                    <span class="ld-ring-town">{practice.town}</span>
+                    <span class="ld-ring-phone">{practice.phone}</span>
+                  </label>
+                ))}
+              </div>
+            </fieldset>
+
+            <div class="ld-card-foot">
+              <p class="ld-card-live" aria-live="polite" data-ld-live>
+                <strong>{firstNeed.label}</strong> at <strong>{home.town}</strong>
+              </p>
+              <div class="ld-card-actions">
+                <a class="ld-btn ld-card-request" href="#appointments" data-ld-card-request>
+                  <span data-ld-card-request-label>Request this at {home.town}</span>
+                  <svg width="16" height="16" aria-hidden="true"><use href="#ld-i-arrow" /></svg>
+                </a>
+                <a class="ld-call ld-card-call" href={home.phoneHref} data-ld-card-call>
+                  <svg width="17" height="17" aria-hidden="true"><use href="#ld-i-phone" /></svg>
+                  <span data-ld-card-call-label>Call {home.phone}</span>
+                </a>
+              </div>
             </div>
           </div>
         </div>
@@ -133,112 +261,87 @@ const primaryPractice = LAWSON_PRACTICES[0];
     </section>
 
     <section class="ld-section ld-treatments" id="treatments" aria-labelledby="ld-treatments-title">
-      <div class="ld-wrap ld-treatments-grid">
-        <div class="ld-treatments-intro">
+      <div class="ld-wrap">
+        <div class="ld-head ld-head-split">
           <h2 id="ld-treatments-title">Preventive, restorative and cosmetic dentistry.</h2>
           <p class="ld-body">
-            With over 25 years of experience in our 30th year, our team focuses on prevention and
-            minimal invasion alongside tailored whitening, white fillings, crowns and dental hygiene.
+            Our team brings over 25 years of experience to every chair, with a focus on prevention and
+            minimal invasion before anything else.
           </p>
-          <SpecimenSheet
-            id="ld-treatment-guide"
-            triggerLabel="Open patient care & treatment guide"
-            kicker="Lawson Dental"
-            title="Patient Care & Treatment Guide"
-            subtitle="NHS, private, cosmetic and emergency care across Ballynahinch, Banbridge and Comber."
-            groups={LAWSON_SPECIMEN_GROUPS}
-            ctaLabel="Request an appointment"
-            ctaHref="#appointments"
-            secondaryLabel="Call Ballynahinch (028 9756 2676)"
-            secondaryHref={primaryPractice.phoneHref}
-            buttonClass="ld-specimen-btn"
-          />
         </div>
 
-        <dl class="ld-treatment-ledger">
-          {CORE_TREATMENTS.map((item) => (
-            <div class="ld-treatment-row">
-              <dt>{item.name}</dt>
-              <dd>{item.detail}</dd>
+        <div class="ld-index-grid">
+          <figure class="ld-plate">
+            <div class="ld-plate-media">
+            <picture>
+              <source
+                srcset="/media/concepts/lawson-dental/lawson-dental-suite-640.webp 640w, /media/concepts/lawson-dental/lawson-dental-suite-1265.webp 1265w"
+                sizes="(max-width: 900px) 125vw, 1265px"
+                type="image/webp"
+              />
+              <img
+                src="/media/concepts/lawson-dental/lawson-dental-suite.jpg"
+                alt="Bright modern dental treatment suite with ergonomic chair, clean clinical cabinetry and soft daylight"
+                width="1376"
+                height="768"
+                loading="lazy"
+              />
+            </picture>
             </div>
-          ))}
-        </dl>
+            <figcaption>Indicative modern dental surgery suite visualisation.</figcaption>
+          </figure>
+
+          <div class="ld-index">
+            {treatmentGroups.map((group) => (
+              <section class="ld-index-group" aria-labelledby={`ld-group-${group.id}`}>
+                <div class="ld-index-title">
+                  <h3 id={`ld-group-${group.id}`}>{group.name}</h3>
+                  <p>{group.summary}</p>
+                </div>
+                <ol class="ld-index-list">
+                  {group.entries.map((entry) => (
+                    <li>
+                      <span class="ld-index-no" aria-hidden="true">{entry.no}</span>
+                      <div>
+                        <h4>{entry.name}</h4>
+                        <p>{entry.detail}</p>
+                      </div>
+                    </li>
+                  ))}
+                </ol>
+              </section>
+            ))}
+          </div>
+        </div>
       </div>
     </section>
 
-    <section class="ld-section ld-practices" id="practices" aria-labelledby="ld-practices-title">
+    <section class="ld-section ld-story" id="story" aria-labelledby="ld-story-title">
       <div class="ld-wrap">
-        <div class="ld-practices-head">
-          <h2 id="ld-practices-title">Three County Down practices, one family standard.</h2>
-          <div class="ld-tabs-dark" role="tablist" aria-label="Lawson Dental practices">
-            {LAWSON_PRACTICES.map((practice, idx) => (
-              <button
-                type="button"
-                role="tab"
-                id={`ld-tab-${practice.id}`}
-                aria-selected={idx === 0 ? "true" : "false"}
-                aria-controls={`ld-panel-${practice.id}`}
-                class:list={["ld-tab", idx === 0 && "is-active"]}
-                data-ld-tab={practice.id}
-              >
-                {practice.town}
-              </button>
-            ))}
-          </div>
-        </div>
-
-        <div class="ld-practices-grid">
-          <div class="ld-practices-stage">
-            {LAWSON_PRACTICES.map((practice, idx) => (
-              <div
-                id={`ld-panel-${practice.id}`}
-                role="tabpanel"
-                aria-labelledby={`ld-tab-${practice.id}`}
-                class="ld-panel"
-                hidden={idx !== 0}
-                data-ld-panel={practice.id}
-              >
-                <h3>{practice.heading}</h3>
-                <p class="ld-dark-body">{practice.body}</p>
-                <dl class="ld-dark-ledger">
-                  {practice.details.map((row) => (
-                    <div class="ld-dark-row">
-                      <dt>{row.label}</dt>
-                      <dd>{row.value}</dd>
-                    </div>
-                  ))}
-                </dl>
-                <button
-                  type="button"
-                  class="ld-btn-light"
-                  data-ld-select-practice={practice.id}
-                >
-                  Prepare call summary for {practice.town}
-                </button>
+        <div class="ld-story-top">
+          <h2 id="ld-story-title">
+            The <em>next generation</em> of Lawsons has joined the family practice.
+          </h2>
+          <dl class="ld-figures">
+            {STORY_FIGURES.map((item) => (
+              <div>
+                <dt>{item.label}</dt>
+                <dd>{item.figure}</dd>
               </div>
             ))}
-          </div>
-
-          <aside class="ld-practices-aside">
-            <figure class="ld-plate">
-              <picture>
-                <source
-                  srcset="/media/concepts/lawson-dental/lawson-dental-suite-640.webp 640w, /media/concepts/lawson-dental/lawson-dental-suite-1265.webp 1265w"
-                  sizes="(max-width: 900px) 92vw, 520px"
-                  type="image/webp"
-                />
-                <img
-                  src="/media/concepts/lawson-dental/lawson-dental-suite.jpg"
-                  alt="Bright modern dental treatment suite with ergonomic chair, clean clinical cabinetry and soft daylight"
-                  width="1376"
-                  height="768"
-                  loading="lazy"
-                />
-              </picture>
-              <figcaption>Indicative modern dental surgery suite visualisation.</figcaption>
-            </figure>
-          </aside>
+          </dl>
         </div>
+
+        <ol class="ld-sequence">
+          {STORY_STEPS.map((step) => (
+            <li>
+              <p class="ld-sequence-when">{step.when}</p>
+              <h3>{step.title}</h3>
+              <p class="ld-sequence-body">{step.body}</p>
+              {step.meta && <p class="ld-sequence-meta">{step.meta}</p>}
+            </li>
+          ))}
+        </ol>
       </div>
     </section>
 
@@ -247,36 +350,47 @@ const primaryPractice = LAWSON_PRACTICES[0];
         <div class="ld-appoint-info">
           <h2 id="ld-appoint-title">Arrange care at your chosen practice.</h2>
           <p class="ld-body">
-            Call your chosen practice directly for current surgery hours and same-day emergency
-            triage. Emergency dental care is available for registered patients during working hours.
+            Leave your details and we will have them to hand when you ring. Please ring your chosen
+            practice for current surgery hours.
           </p>
 
-          <dl class="ld-contact-ledger">
-            <div>
-              <dt>Ballynahinch</dt>
-              <dd>
-                11 Main Street, BT24 8DN<br />
-                <a href="tel:+442897562676">028 9756 2676</a>
-              </dd>
-            </div>
-            <div>
-              <dt>Banbridge</dt>
-              <dd>
-                26–32 Rathfriland Street, BT32 3LA<br />
-                <a href="tel:+442840662645">028 4066 2645</a> · <a href="tel:+447587886626">075 8788 6626</a>
-              </dd>
-            </div>
-            <div>
-              <dt>Comber</dt>
-              <dd>
-                56 Castle Street, BT23 5DZ<br />
-                <a href="tel:+442891872839">028 9187 2839</a>
-              </dd>
-            </div>
-          </dl>
+          <div class="ld-slip" aria-label="Your appointment request so far">
+            <p class="ld-slip-head">
+              <span class="ld-arch" aria-hidden="true" data-ld-slip-no>1</span>
+              <span>
+                Lawson Dental <strong data-ld-slip-town>{home.town}</strong>
+              </span>
+            </p>
+            <dl>
+              <div>
+                <dt>For</dt>
+                <dd data-ld-slip-type>{firstNeed.formType}</dd>
+              </div>
+              <div>
+                <dt>At</dt>
+                <dd data-ld-slip-address>{home.address}</dd>
+              </div>
+              <div>
+                <dt>Ring</dt>
+                <dd>
+                  <a href={home.phoneHref} data-ld-slip-phone>{home.phone}</a>
+                  <a href="tel:" hidden data-ld-slip-mobile></a>
+                </dd>
+              </div>
+              <div>
+                <dt>Hours</dt>
+                <dd>Ring the practice for current surgery hours.</dd>
+              </div>
+            </dl>
+          </div>
+
+          <p class="ld-urgent-line">
+            <strong>In pain today?</strong> Emergency dental care is available for registered patients
+            during working hours. Ring your practice rather than writing.
+          </p>
         </div>
 
-        <form class="ld-form" data-ld-form novalidate>
+        <form class="ld-form" id="request" data-ld-form novalidate>
           <div class="ld-form-row">
             <label class="ld-field">
               <span>Your name</span>
@@ -284,45 +398,45 @@ const primaryPractice = LAWSON_PRACTICES[0];
             </label>
             <label class="ld-field">
               <span>Telephone</span>
-              <input type="tel" name="phone" required autocomplete="tel" placeholder="028 or 07..." />
+              <input type="tel" name="phone" required autocomplete="tel" placeholder="028 or 07…" />
             </label>
           </div>
 
-          <div class="ld-form-row">
-            <label class="ld-field">
-              <span>Preferred practice</span>
-              <select name="practice" data-ld-practice-select>
-                <option value="ballynahinch">Ballynahinch (028 9756 2676)</option>
-                <option value="banbridge">Banbridge (028 4066 2645)</option>
-                <option value="comber">Comber (028 9187 2839)</option>
-              </select>
-            </label>
-            <label class="ld-field">
-              <span>Appointment type</span>
-              <select name="careType">
-                <option value="New NHS patient (Ballynahinch)">New NHS patient (Ballynahinch)</option>
-                <option value="Routine check-up (existing patient)">Routine check-up (existing patient)</option>
-                <option value="Dental hygienist">Dental hygienist</option>
-                <option value="Tooth whitening or cosmetic dentistry">Tooth whitening or cosmetic dentistry</option>
-                <option value="White fillings or crowns">White fillings or crowns</option>
-                <option value="Non-surgical anti-wrinkle treatment">Non-surgical anti-wrinkle treatment</option>
-                <option value="Emergency care (registered patient)">Emergency care (registered patient)</option>
-              </select>
-            </label>
-          </div>
+          <fieldset class="ld-choose">
+            <legend>Your practice</legend>
+            <div class="ld-choose-list">
+              {LAWSON_PRACTICES.map((practice, idx) => (
+                <label class="ld-choice">
+                  <input type="radio" name="practice" value={practice.id} checked={idx === 0} data-ld-practice />
+                  <span class="ld-choice-town">{practice.town}</span>
+                  <span class="ld-choice-phone">{practice.phone}</span>
+                </label>
+              ))}
+            </div>
+          </fieldset>
 
           <label class="ld-field">
-            <span>Preferred days or clinical notes</span>
+            <span>Appointment type</span>
+            <select name="careType" data-ld-type>
+              {APPOINTMENT_TYPES.map((type) => (
+                <option value={type} selected={type === firstNeed.formType}>{type}</option>
+              ))}
+            </select>
+          </label>
+          <p class="ld-form-note" hidden data-ld-note></p>
+
+          <label class="ld-field">
+            <span>Preferred days or anything we should know</span>
             <textarea
               name="notes"
               rows="3"
-              placeholder="Share preferred appointment days, new patient enquiry details or urgent symptoms for triage."
+              placeholder="The days that suit you, who the appointment is for, or what is bothering you."
             ></textarea>
           </label>
 
           <div class="ld-form-foot">
-            <button type="submit" class="ld-btn ld-btn-slate" data-ld-submit-btn>
-              Prepare Ballynahinch call summary
+            <button type="submit" class="ld-btn ld-btn-slate" data-ld-submit>
+              Prepare {home.town} call summary
             </button>
             <p class="ld-form-status" role="status" aria-live="polite" data-ld-status></p>
           </div>
@@ -330,18 +444,32 @@ const primaryPractice = LAWSON_PRACTICES[0];
       </div>
     </section>
 
-    <section class="ld-section ld-map-band" id="location" aria-label="Lawson Dental Ballynahinch map">
+    <section class="ld-section ld-find" id="find" aria-labelledby="ld-find-title">
       <div class="ld-wrap">
+        <div class="ld-find-head">
+          <h2 id="ld-find-title">Three doors across County Down.</h2>
+          <ul class="ld-directions">
+            {LAWSON_PRACTICES.map((practice) => (
+              <li>
+                <a href={practice.mapsHref} target="_blank" rel="noopener noreferrer">
+                  Directions to {practice.town}
+                  <span aria-hidden="true">↗</span>
+                </a>
+              </li>
+            ))}
+          </ul>
+        </div>
+
         <LocalAreaMap
           id="ld-map"
           kicker=""
-          businessName="Lawson Dental"
+          businessName="Ballynahinch practice"
           address="11 Main Street, Ballynahinch, BT24 8DN"
-          lat={54.40336}
-          lon={-5.896179}
+          lat={LAWSON_MAP_CENTRE.lat}
+          lon={LAWSON_MAP_CENTRE.lon}
           tone="light"
-          spanKm={16}
-          mapHref={LAWSON_MAPS_HREF}
+          spanKm={34}
+          mapHref={home.mapsHref}
           markers={LAWSON_MAP_MARKERS}
         />
       </div>
@@ -350,146 +478,254 @@ const primaryPractice = LAWSON_PRACTICES[0];
 
   <footer class="ld-footer">
     <div class="ld-wrap ld-footer-inner">
-      <div>
-        <strong class="ld-footer-brand">Lawson Dental</strong>
-        <p class="ld-footer-addr">11 Main Street, Ballynahinch, Co. Down, BT24 8DN</p>
+      <div class="ld-footer-brand">
+        <strong>Lawson Dental</strong>
+        <p>Family dental care across County Down.</p>
       </div>
-      <div class="ld-footer-links">
-        <a href="tel:+442897562676">Ballynahinch 028 9756 2676</a>
-        <a href="tel:+442840662645">Banbridge 028 4066 2645</a>
-        <a href="tel:+442891872839">Comber 028 9187 2839</a>
-        <a href={LAWSON_MAPS_HREF} target="_blank" rel="noopener noreferrer">Directions ↗</a>
-      </div>
+      <ul class="ld-footer-list">
+        {LAWSON_PRACTICES.map((practice) => (
+          <li>
+            <span class="ld-footer-town">{practice.town}</span>
+            <span class="ld-footer-addr">
+              {practice.street}, {practice.postcode}
+            </span>
+            <a href={practice.phoneHref}>{practice.phone}</a>
+          </li>
+        ))}
+      </ul>
     </div>
+    <svg class="ld-sprite" width="0" height="0" aria-hidden="true" focusable="false">
+      <symbol id="ld-i-phone" viewBox="0 0 24 24">
+        <path
+          d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="1.8"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+        />
+      </symbol>
+      <symbol id="ld-i-arrow" viewBox="0 0 20 20">
+        <path
+          d="M4 10h12M11.5 5.5 16 10l-4.5 4.5"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="1.6"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+        />
+      </symbol>
+      <symbol id="ld-i-tick" viewBox="0 0 20 20">
+        <path
+          d="m4.5 10.5 3.5 3.5 7.5-8"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="1.8"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+        />
+      </symbol>
+    </svg>
   </footer>
 
-  <script is:inline define:vars={{ LAWSON_PRACTICES }}>
+  <script is:inline define:vars={{ PRACTICES: scriptPractices, NEEDS: scriptNeeds }}>
     (() => {
-      const header = document.querySelector("[data-ld-header]");
-      const sentinel = document.querySelector("[data-ld-sentinel]");
+      const $ = (sel, root = document) => root.querySelector(sel);
+      const $$ = (sel, root = document) => [...root.querySelectorAll(sel)];
+
+      /* Header hairline once the hero top has scrolled away. */
+      const header = $("[data-ld-header]");
+      const sentinel = $("[data-ld-sentinel]");
       if (header && sentinel && "IntersectionObserver" in window) {
-        const io = new IntersectionObserver(
-          (entries) => {
-            header.classList.toggle("is-scrolled", !entries[0].isIntersecting);
-          },
+        new IntersectionObserver(
+          (entries) => header.classList.toggle("is-scrolled", !entries[0].isIntersecting),
           { rootMargin: "-72px 0px 0px 0px", threshold: 0 },
-        );
-        io.observe(sentinel);
+        ).observe(sentinel);
       }
 
-      const tabs = [...document.querySelectorAll("[data-ld-tab]")];
-      const panels = [...document.querySelectorAll("[data-ld-panel]")];
-      const ddWrap = document.querySelector("[data-ld-dd]");
-      const ddTrigger = ddWrap?.querySelector("[data-ld-dd-trigger]");
-      const ddPanel = ddWrap?.querySelector("[data-ld-dd-panel]");
-      const ddImg = ddWrap?.querySelector("[data-ld-dd-img]");
-      const ddNote = ddWrap?.querySelector("[data-ld-dd-note]");
-      const ddItems = ddWrap ? [...ddWrap.querySelectorAll("[data-ld-dd-item]")] : [];
-      const practiceSelect = document.querySelector("[data-ld-practice-select]");
-      const submitBtn = document.querySelector("[data-ld-submit-btn]");
+      const NHS_TYPE = NEEDS[0].formType;
+      const DEFAULT_TYPE = NEEDS[1].formType;
+      const practiceById = (id) => PRACTICES.find((p) => p.id === id) || PRACTICES[0];
+      const needForType = (type) =>
+        NEEDS.find((n) => n.formType === type || n.alsoFor.includes(type)) || NEEDS[1];
 
-      const syncSubmitLabel = (id) => {
-        const match = LAWSON_PRACTICES.find((p) => p.id === id) || LAWSON_PRACTICES[0];
-        if (submitBtn) submitBtn.textContent = `Prepare ${match.town} call summary`;
+      const form = $("[data-ld-form]");
+      const typeSelect = $("[data-ld-type]");
+      const practiceRadios = $$("[data-ld-practice]");
+      const needRadios = $$("[data-ld-need]");
+      const ringRadios = $$("[data-ld-ring]");
+      const panels = $$("[data-ld-need-panel]");
+      const doors = $$("[data-ld-door]");
+      const card = $("[data-ld-card]");
+      const ringNote = $("[data-ld-ringnote]");
+      const live = $("[data-ld-live]");
+      const requestLabel = $("[data-ld-card-request-label]");
+      const callLink = $("[data-ld-card-call]");
+      const callLabel = $("[data-ld-card-call-label]");
+      const submitBtn = $("[data-ld-submit]");
+      const noteEl = $("[data-ld-note]");
+      const statusEl = $("[data-ld-status]");
+      const headerTel = $("[data-ld-header-tel]");
+      const headerTown = $("[data-ld-header-town]");
+      const headerPhone = $("[data-ld-header-phone]");
+      const slip = {
+        no: $("[data-ld-slip-no]"),
+        town: $("[data-ld-slip-town]"),
+        type: $("[data-ld-slip-type]"),
+        address: $("[data-ld-slip-address]"),
+        phone: $("[data-ld-slip-phone]"),
+        mobile: $("[data-ld-slip-mobile]"),
       };
 
-      const activatePractice = (id) => {
-        tabs.forEach((tab) => {
-          const active = tab.dataset.ldTab === id;
-          tab.classList.toggle("is-active", active);
-          tab.setAttribute("aria-selected", active ? "true" : "false");
+      const state = {
+        practice: PRACTICES[0].id,
+        type: typeSelect ? typeSelect.value : NHS_TYPE,
+        typeChosen: false,
+        note: "",
+      };
+
+      const render = () => {
+        const practice = practiceById(state.practice);
+        const need = needForType(state.type);
+        const index = PRACTICES.indexOf(practice) + 1;
+
+        needRadios.forEach((radio) => {
+          radio.checked = radio.value === need.id;
         });
         panels.forEach((panel) => {
-          panel.hidden = panel.dataset.ldPanel !== id;
+          panel.hidden = panel.dataset.ldNeedPanel !== need.id;
         });
-        const ddMatch = ddItems.find((i) => i.dataset.practiceTarget === id);
-        if (ddMatch) {
-          ddItems.forEach((i) => i.classList.toggle("is-active", i === ddMatch));
-          if (ddImg && ddMatch.dataset.img) ddImg.src = ddMatch.dataset.img;
-          if (ddNote && ddMatch.dataset.note) ddNote.textContent = ddMatch.dataset.note;
+        ringRadios.forEach((radio) => {
+          const offered = need.practices.includes(radio.value);
+          radio.disabled = !offered;
+          radio.checked = radio.value === practice.id;
+          const row = radio.closest("label");
+          if (row) row.hidden = !offered;
+        });
+        practiceRadios.forEach((radio) => {
+          radio.checked = radio.value === practice.id;
+        });
+        doors.forEach((door) => {
+          door.classList.toggle("is-chosen", door.dataset.ldDoor === practice.id);
+        });
+
+        if (card) card.classList.toggle("is-urgent", need.urgent);
+        if (ringNote) ringNote.textContent = need.ringNote;
+        if (requestLabel) requestLabel.textContent = `Request this at ${practice.town}`;
+        if (callLink) callLink.setAttribute("href", practice.phoneHref);
+        if (callLabel) callLabel.textContent = `Call ${practice.phone}`;
+        if (live) {
+          const html = `<strong>${need.label}</strong> at <strong>${practice.town}</strong>`;
+          if (live.innerHTML !== html) live.innerHTML = html;
+        }
+
+        if (typeSelect && typeSelect.value !== state.type) typeSelect.value = state.type;
+        if (submitBtn) submitBtn.textContent = `Prepare ${practice.town} call summary`;
+        if (noteEl) {
+          noteEl.textContent = state.note;
+          noteEl.hidden = !state.note;
+        }
+
+        if (slip.no) slip.no.textContent = String(index);
+        if (slip.town) slip.town.textContent = practice.town;
+        if (slip.type) slip.type.textContent = state.type;
+        if (slip.address) slip.address.textContent = practice.address;
+        if (slip.phone) {
+          slip.phone.textContent = practice.phone;
+          slip.phone.setAttribute("href", practice.phoneHref);
+        }
+        if (slip.mobile) {
+          slip.mobile.hidden = !practice.mobile;
+          slip.mobile.textContent = practice.mobile ? `Mobile ${practice.mobile}` : "";
+          slip.mobile.setAttribute("href", practice.mobileHref || "tel:");
+        }
+        if (statusEl) statusEl.textContent = "";
+
+        /* Keep every shortcut on the chosen practice's line: the header number,
+           and the phone dock and menu drawer once they exist. */
+        if (headerTel) headerTel.setAttribute("href", practice.phoneHref);
+        if (headerTown) headerTown.textContent = practice.town;
+        if (headerPhone) headerPhone.textContent = practice.phone;
+        const dockCall = $('.mm-mobile-dock a[href^="tel:"]');
+        if (dockCall) dockCall.setAttribute("href", practice.phoneHref);
+        const drawerCall = $('.mm-drawer a.mm-drawer-cta[href^="tel:"]');
+        if (drawerCall) {
+          drawerCall.setAttribute("href", practice.phoneHref);
+          const label = $("span", drawerCall);
+          if (label) label.textContent = `Call ${practice.town} ${practice.phone}`;
         }
       };
 
-      tabs.forEach((tab) => {
-        tab.addEventListener("click", () => {
-          if (tab.dataset.ldTab) activatePractice(tab.dataset.ldTab);
-        });
-      });
+      /* New NHS patient requests are for Ballynahinch. Choosing that type moves
+         the practice there; choosing another practice moves the type on. */
+      const setType = (type) => {
+        state.type = type;
+        state.typeChosen = true;
+        state.note = "";
+        const need = needForType(type);
+        if (!need.practices.includes(state.practice)) {
+          state.practice = need.practices[0];
+          state.note = "New NHS patient requests go to our Ballynahinch practice, so we have set that for you.";
+        }
+        render();
+      };
 
-      document.querySelectorAll("[data-ld-select-practice]").forEach((btn) => {
-        btn.addEventListener("click", () => {
-          const id = btn.dataset.ldSelectPractice;
-          if (practiceSelect && id) {
-            practiceSelect.value = id;
-            practiceSelect.dispatchEvent(new Event("change", { bubbles: true }));
-            syncSubmitLabel(id);
+      const setPractice = (id) => {
+        const practice = practiceById(id);
+        state.practice = practice.id;
+        state.note = "";
+        const need = needForType(state.type);
+        if (!need.practices.includes(practice.id)) {
+          if (state.typeChosen) {
+            state.note = `New NHS patient requests go to our Ballynahinch practice. To ask about joining at ${practice.town}, ring ${practice.phone}.`;
           }
-          const appoint = document.getElementById("appointments");
-          if (appoint) appoint.scrollIntoView({ behavior: "smooth" });
+          state.type = DEFAULT_TYPE;
+        }
+        render();
+      };
+
+      needRadios.forEach((radio) => {
+        radio.addEventListener("change", () => {
+          const need = NEEDS.find((n) => n.id === radio.value);
+          if (radio.checked && need) setType(need.formType);
         });
       });
-
-      if (practiceSelect) {
-        practiceSelect.addEventListener("change", () => syncSubmitLabel(practiceSelect.value));
-      }
-
-      if (ddWrap && ddTrigger && ddPanel) {
-        const setOpen = (open) => {
-          ddPanel.hidden = !open;
-          ddTrigger.setAttribute("aria-expanded", open ? "true" : "false");
-          ddWrap.classList.toggle("is-open", open);
-        };
-        ddTrigger.addEventListener("click", (e) => {
-          e.stopPropagation();
-          setOpen(ddPanel.hidden);
+      ringRadios.forEach((radio) => {
+        radio.addEventListener("change", () => {
+          if (radio.checked) setPractice(radio.value);
         });
-        document.addEventListener("click", (e) => {
-          if (!ddWrap.contains(e.target)) setOpen(false);
+      });
+      practiceRadios.forEach((radio) => {
+        radio.addEventListener("change", () => {
+          if (radio.checked) setPractice(radio.value);
         });
-        document.addEventListener("keydown", (e) => {
-          if (e.key === "Escape") setOpen(false);
-        });
-        ddItems.forEach((item) => {
-          const preview = () => {
-            ddItems.forEach((i) => i.classList.toggle("is-active", i === item));
-            if (ddImg && item.dataset.img) ddImg.src = item.dataset.img;
-            if (ddNote && item.dataset.note) ddNote.textContent = item.dataset.note;
-          };
-          item.addEventListener("mouseenter", preview);
-          item.addEventListener("focus", preview);
-          item.addEventListener("click", () => {
-            const id = item.dataset.practiceTarget;
-            if (id) {
-              activatePractice(id);
-              if (practiceSelect) {
-                practiceSelect.value = id;
-                practiceSelect.dispatchEvent(new Event("change", { bubbles: true }));
-                syncSubmitLabel(id);
-              }
-            }
-            setOpen(false);
-          });
+      });
+      if (typeSelect) {
+        typeSelect.addEventListener("change", () => {
+          if (typeSelect.value !== state.type) setType(typeSelect.value);
         });
       }
+      $$("[data-ld-pick]").forEach((link) => {
+        link.addEventListener("click", () => setPractice(link.dataset.ldPick));
+      });
 
-      const form = document.querySelector("[data-ld-form]");
-      const statusEl = document.querySelector("[data-ld-status]");
+      render();
+
       if (form) {
         form.addEventListener("submit", (e) => {
           e.preventDefault();
           if (!form.reportValidity()) return;
           const fd = new FormData(form);
-          const practiceId = String(fd.get("practice") || "ballynahinch");
-          const practice = LAWSON_PRACTICES.find((p) => p.id === practiceId) || LAWSON_PRACTICES[0];
+          const practice = practiceById(String(fd.get("practice") || state.practice));
           const name = String(fd.get("name") || "").trim();
-          const careType = String(fd.get("careType") || "Dental appointment");
+          const careType = String(fd.get("careType") || state.type);
           const subject = `${practice.town} appointment summary: ${name}`;
           const body = [
             `Practice: Lawson Dental ${practice.town} (${practice.address})`,
             `Patient name: ${name}`,
-            `Telephone: ${fd.get("phone") || ""}`,
+            `Telephone: ${String(fd.get("phone") || "").trim()}`,
             `Appointment type: ${careType}`,
-            `Notes: ${fd.get("notes") || "None"}`,
+            `Notes: ${String(fd.get("notes") || "").trim() || "None"}`,
           ].join("\n");
 
           const ev = new CustomEvent("mm:enquiry", {

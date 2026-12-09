@@ -1,16 +1,45 @@
 ---
 import ConceptLayout from "../_shell/ConceptLayout.astro";
 import LocalAreaMap from "../_shell/LocalAreaMap.astro";
-import SpecimenSheet from "../_shell/SpecimenSheet.astro";
 import {
   brandFilters,
-  departmentLedger,
+  departments,
   donnellyDetails,
   donnellyMapMarkers,
+  enquiryDepartments,
+  hireModes,
+  partyRoles,
+  shopWeek,
   stockedBrands,
-  weddingAndBrandGuideGroups,
+  styleDirections,
+  waysIn,
 } from "./content";
 import "./styles.css";
+
+const startTotal = partyRoles.reduce((sum, role) => sum + role.start, 0);
+const startBreakdown = partyRoles
+  .filter((role) => role.start > 0)
+  .map((role) => `${role.start} ${role.start === 1 ? role.singular : role.plural}`)
+  .join(", ");
+const startMode = hireModes[hireModes.length - 1];
+const startStyle = styleDirections[styleDirections.length - 1];
+
+const plannerData = {
+  roles: partyRoles.map(({ id, singular, plural, min, max, small, lead }) => ({
+    id,
+    singular,
+    plural,
+    min,
+    max,
+    small: !!small,
+    lead: !!lead,
+  })),
+  modes: hireModes,
+  styles: styleDirections.map(({ id, label }) => ({ id, label })),
+  week: shopWeek.map(({ index, name, hours }) => ({ index, name, hours })),
+  email: donnellyDetails.email,
+  phone: donnellyDetails.phone,
+};
 ---
 
 <ConceptLayout
@@ -19,17 +48,21 @@ import "./styles.css";
   bodyClass="concept-page concept-jjdonnelly"
   businessName="J.J. Donnelly Menswear"
   town="Ballynahinch"
-  bannerNote="The menswear salon and formal wedding hire plates are indicative retail visualisations. Fitting and suit hire enquiries prepare an email for info@jjdonnelly.co.uk."
+  bannerNote="The menswear salon and formal wedding hire plates are indicative retail visualisations. The wedding party planner and fitting enquiry only prepare an email for info@jjdonnelly.co.uk."
 >
   <header class="jd-header">
     <div class="jd-header-inner">
-      <a class="jd-brand" href="#top">J.J. Donnelly Menswear</a>
+      <a class="jd-brand" href="#top">
+        <span class="jd-brand-name">J.J. Donnelly</span>
+        <span class="jd-brand-sub">Menswear</span>
+      </a>
 
       <nav class="jd-nav" aria-label="Primary">
-        <a href="#brands">Stocked brands</a>
-        <a href="#hire">Wedding hire</a>
-        <a href="#enquire">Hours &amp; fittings</a>
-        <a href="#location">Ballynahinch</a>
+        <a href="#hire">Wedding party</a>
+        <a href="#brands">Labels</a>
+        <a href="#departments">Departments</a>
+        <a href="#shop">Hours &amp; contact</a>
+        <a href="#location">Find us</a>
       </nav>
 
       <div class="jd-header-actions">
@@ -41,114 +74,299 @@ import "./styles.css";
 
   <main id="top">
     <section class="jd-hero" aria-labelledby="jd-hero-title">
-      <div class="jd-wrap">
-        <div class="jd-hero-top">
-          <h1 id="jd-hero-title">Tailored menswear and formal hire in Ballynahinch.</h1>
+      <figure class="jd-hero-photo">
+        <picture>
+          <source
+            srcset="/media/concepts/jj-donnelly/jj-donnelly-tailoring-hero-640.webp 640w, /media/concepts/jj-donnelly/jj-donnelly-tailoring-hero-1265.webp 1265w"
+            sizes="(max-width: 860px) 100vw, 50vw"
+            type="image/webp"
+          />
+          <img
+            src="/media/concepts/jj-donnelly/jj-donnelly-tailoring-hero.jpg"
+            alt="Independent menswear tailoring salon with navy and tweed suits arranged beside warm timber shelving and crisp folded shirts"
+            width="1376"
+            height="768"
+            loading="eager"
+          />
+        </picture>
+        <figcaption>Indicative Ballynahinch menswear tailoring salon visualisation.</figcaption>
+      </figure>
+
+      <div class="jd-hero-panel">
+        <p class="jd-kicker">
+          <span>53 High Street, Ballynahinch</span>
+          <span class="jd-kicker-dot" aria-hidden="true">·</span>
+          <span>Over forty years</span>
+        </p>
+        <h1 id="jd-hero-title">Menswear for the big day,<br /><em>and every day after.</em></h1>
+        <p class="jd-hero-lead">
+          Tailored suits for men and boys, wedding and formal hire, casual wear and footwear,
+          serving Ballynahinch and Downpatrick for over 40 years.
+        </p>
+
+        <div class="jd-hero-actions">
+          <a class="jd-btn" href="#hire">Plan a wedding party</a>
+          <a class="jd-btn jd-btn-ghost" href={donnellyDetails.phoneHref}>
+            <svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><use href="#jd-ic-phone" /></svg>
+            <span>Call {donnellyDetails.phone}</span>
+          </a>
         </div>
 
-        <div class="jd-hero-spread">
-          <div class="jd-hero-media-col">
-            <div class="jd-hero-plate">
-              <picture>
-                <source
-                  srcset="/media/concepts/jj-donnelly/jj-donnelly-tailoring-hero-640.webp 640w, /media/concepts/jj-donnelly/jj-donnelly-tailoring-hero-1265.webp 1265w"
-                  sizes="(max-width: 960px) 100vw, 66vw"
-                  type="image/webp"
-                />
-                <img
-                  src="/media/concepts/jj-donnelly/jj-donnelly-tailoring-hero.jpg"
-                  alt="Independent menswear tailoring salon with navy and tweed suits arranged beside warm timber shelving and crisp folded shirts"
-                  width="1376"
-                  height="768"
-                  loading="eager"
-                />
-              </picture>
-            </div>
-            <p class="jd-hero-caption">
-              Indicative Ballynahinch menswear tailoring salon visualisation.
-            </p>
-          </div>
+        <ol class="jd-ways" aria-label="Three ways in">
+          {waysIn.map((way, idx) => (
+            <li>
+              <a href={way.href}>
+                <span class="jd-ways-no" aria-hidden="true">{idx + 1}</span>
+                <span class="jd-ways-title">{way.title}</span>
+                <span class="jd-ways-note">{way.note}</span>
+                <svg class="jd-ways-arrow" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><use href="#jd-ic-arrow" /></svg>
+              </a>
+            </li>
+          ))}
+        </ol>
 
-          <div class="jd-hero-copy-col">
-            <p class="jd-hero-lead">
-              Established for over 40 years serving Downpatrick and Ballynahinch with men's and
-              boys' suits, wedding suit hire, smart casual wear and footwear.
-            </p>
-            <a class="jd-btn" href="#enquire">Arrange a store fitting</a>
+        <p class="jd-hero-today">
+          <span class="jd-hero-today-dot" aria-hidden="true"></span>
+          <span data-jd-today>Tuesday to Friday 10:00 to 17:00, Saturday 09:00 to 17:00</span>
+        </p>
+      </div>
+    </section>
+
+    <section class="jd-section jd-light jd-party" id="hire" aria-labelledby="jd-party-title">
+      <div class="jd-wrap">
+        <div class="jd-head">
+          <div>
+            <p class="jd-kicker">Wedding &amp; formal hire</p>
+            <h2 id="jd-party-title">Line up the wedding party, <em>then bring them in.</em></h2>
           </div>
+          <p class="jd-head-lead">
+            Count who needs a suit, tell us whether you are thinking of hiring or buying, and
+            send the fitting brief ahead of you. We will take it from there in the shop.
+          </p>
+        </div>
+
+        <div class="jd-party-grid">
+          <form class="jd-builder" data-jd-planner novalidate>
+            <div class="jd-step" role="group" aria-labelledby="jd-step-1">
+              <div class="jd-step-head">
+                <span class="jd-step-no" aria-hidden="true">1</span>
+                <h3 id="jd-step-1">Who is being fitted?</h3>
+              </div>
+              <ul class="jd-roles">
+                {partyRoles.map((role) => (
+                  <li class="jd-role" data-jd-role={role.id}>
+                    <div class="jd-role-text">
+                      <span class="jd-role-label" id={`jd-role-${role.id}`}>{role.label}</span>
+                      <span class="jd-role-hint">{role.hint}</span>
+                    </div>
+                    <div class="jd-stepper" role="group" aria-labelledby={`jd-role-${role.id}`}>
+                      <button
+                        type="button"
+                        class="jd-stepper-btn"
+                        data-jd-step="-1"
+                        aria-label={`One fewer: ${role.label}`}
+                        disabled={role.start <= role.min}
+                      >
+                        <svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><use href="#jd-ic-minus" /></svg>
+                      </button>
+                      <span class="jd-stepper-count" data-jd-count>{role.start}</span>
+                      <button
+                        type="button"
+                        class="jd-stepper-btn"
+                        data-jd-step="1"
+                        aria-label={`One more: ${role.label}`}
+                        disabled={role.start >= role.max}
+                      >
+                        <svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><use href="#jd-ic-plus" /></svg>
+                      </button>
+                    </div>
+                  </li>
+                ))}
+              </ul>
+            </div>
+
+            <div class="jd-step" role="radiogroup" aria-labelledby="jd-step-2">
+              <div class="jd-step-head">
+                <span class="jd-step-no" aria-hidden="true">2</span>
+                <h3 id="jd-step-2">Hire or buy?</h3>
+              </div>
+              <div class="jd-choice jd-choice-three">
+                {hireModes.map((mode) => (
+                  <label class="jd-choice-item">
+                    <input
+                      type="radio"
+                      name="jd-mode"
+                      value={mode.id}
+                      checked={mode.id === startMode.id}
+                    />
+                    <span>{mode.label}</span>
+                  </label>
+                ))}
+              </div>
+            </div>
+
+            <div class="jd-step" role="radiogroup" aria-labelledby="jd-step-3" aria-describedby="jd-step-3-hint">
+              <div class="jd-step-head">
+                <span class="jd-step-no" aria-hidden="true">3</span>
+                <h3 id="jd-step-3">What are you picturing?</h3>
+                <p class="jd-step-hint" id="jd-step-3-hint">
+                  A starting point to talk through. Nothing is settled until it has been tried on.
+                </p>
+              </div>
+              <div class="jd-choice jd-choice-style">
+                {styleDirections.map((style) => (
+                  <label class="jd-choice-item jd-choice-card">
+                    <input
+                      type="radio"
+                      name="jd-style"
+                      value={style.id}
+                      checked={style.id === startStyle.id}
+                    />
+                    <span>
+                      <svg width="40" height="40" viewBox="0 0 48 48" aria-hidden="true"><use href={`#jd-ic-${style.icon}`} /></svg>
+                      <b>{style.label}</b>
+                    </span>
+                  </label>
+                ))}
+              </div>
+            </div>
+
+            <div class="jd-step" role="group" aria-labelledby="jd-step-4">
+              <div class="jd-step-head">
+                <span class="jd-step-no" aria-hidden="true">4</span>
+                <h3 id="jd-step-4">When is the wedding?</h3>
+                <p class="jd-step-hint">Leave it blank if the date is not set yet.</p>
+              </div>
+              <div class="jd-date">
+                <label class="jd-date-field">
+                  <span>Wedding date</span>
+                  <input type="date" name="jd-wedding-date" data-jd-date />
+                </label>
+                <p class="jd-date-out" data-jd-date-out>No date yet is fine. Tell us when you ring.</p>
+              </div>
+            </div>
+          </form>
+
+          <aside class="jd-brief" aria-labelledby="jd-brief-title">
+            <div class="jd-brief-top">
+              <h3 id="jd-brief-title">Fitting brief</h3>
+              <span>53 High Street</span>
+            </div>
+
+            <div class="jd-brief-live" aria-live="polite">
+              <p class="jd-brief-total">
+                <strong data-jd-total>{startTotal}</strong>
+                <span data-jd-total-label>to fit</span>
+              </p>
+              <p class="jd-brief-break" data-jd-break>{startBreakdown}</p>
+
+              <div class="jd-rail" aria-hidden="true" data-jd-rail>
+                {partyRoles.flatMap((role) =>
+                  Array.from({ length: role.start }, () => (
+                    <svg
+                      class:list={["jd-hanger", role.lead && "is-lead", role.small && "is-small"]}
+                      viewBox="0 0 24 34"
+                    >
+                      <use href="#jd-ic-hanger" />
+                    </svg>
+                  )),
+                )}
+              </div>
+
+              <ul class="jd-brief-lines">
+                <li data-jd-line-mode>{startMode.sentence}</li>
+                <li data-jd-line-style>Open to ideas on style.</li>
+                <li data-jd-line-date>No wedding date set yet.</li>
+              </ul>
+            </div>
+
+            <button type="button" class="jd-btn jd-brief-send" data-jd-send>
+              Send this brief to the shop
+            </button>
+            <p class="jd-brief-foot">
+              Then ring <a href={donnellyDetails.phoneHref}>{donnellyDetails.phone}</a> or call in
+              to 53 High Street and we will arrange fittings for the party.
+            </p>
+          </aside>
         </div>
       </div>
     </section>
 
-    <section class="jd-section jd-brands" id="brands" aria-labelledby="jd-brands-title">
+    <section class="jd-section jd-labels" id="brands" aria-labelledby="jd-labels-title">
       <div class="jd-wrap">
-        <div class="jd-brands-head">
-          <h2 id="jd-brands-title">Fourteen menswear and footwear labels on High Street.</h2>
-          <p class="jd-body-dark">
-            Filter our stocked labels by occasion or department below, or open the full Wedding
-            Party &amp; Brand Guide before visiting 53 High Street.
-          </p>
+        <div class="jd-labels-head">
+          <div>
+            <p class="jd-kicker">Sewn into the collar</p>
+            <h2 id="jd-labels-title">Fourteen labels on the rail.</h2>
+          </div>
 
-          <div class="jd-filter-bar">
-            <div class="jd-tabs" role="tablist" aria-label="Filter stocked menswear brands">
+          <div class="jd-filter">
+            <div class="jd-chips" role="group" aria-label="Show labels by department">
               {brandFilters.map((filter, idx) => (
                 <button
                   type="button"
-                  role="tab"
-                  id={`jd-tab-${filter.id}`}
-                  aria-selected={idx === 0 ? "true" : "false"}
-                  class:list={["jd-tab", idx === 0 && "is-active"]}
+                  class="jd-chip"
+                  aria-pressed={idx === 0 ? "true" : "false"}
                   data-jd-filter={filter.id}
                 >
                   {filter.label}
                 </button>
               ))}
             </div>
-
-            <p class="jd-filter-count" role="status" aria-live="polite" data-jd-count>
-              Showing {stockedBrands.length} stocked labels
+            <p class="jd-filter-count" role="status" aria-live="polite" data-jd-filter-count>
+              All {stockedBrands.length} labels
             </p>
           </div>
         </div>
 
-        <ul class="jd-brand-ledger" data-jd-brand-list>
+        <ul class="jd-wall" data-jd-wall>
           {stockedBrands.map((brand) => (
-            <li class="jd-brand-row" data-jd-category={brand.category}>
-              <strong class="jd-brand-name">{brand.name}</strong>
-              <div class="jd-brand-meta">
-                <span class="jd-brand-dept">{brand.department}</span>
-                <p class="jd-brand-focus">{brand.focus}</p>
-              </div>
+            <li style={`--jd-span: ${brand.span}`}>
+              <button
+                type="button"
+                class={`jd-label jd-label-${brand.category}`}
+                aria-pressed="false"
+                data-jd-brand={brand.name}
+                data-jd-category={brand.category}
+                data-jd-tag={brand.tag}
+                data-jd-focus={brand.focus}
+              >
+                <span class="jd-label-name">{brand.name}</span>
+                <span class="jd-label-tag">{brand.tag}</span>
+                <span class="jd-sr">. {brand.focus}</span>
+                <svg class="jd-label-tick" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><use href="#jd-ic-check" /></svg>
+              </button>
             </li>
           ))}
         </ul>
 
-        <div class="jd-sheet-action">
-          <SpecimenSheet
-            id="jd-brand-guide"
-            triggerLabel="Open Wedding Party & Brand Guide"
-            kicker="53 High Street, Ballynahinch"
-            title="Wedding Party & Brand Guide"
-            subtitle="Groom and groomsmen hire, men's and boys' suits, casual labels, footwear and Ballynahinch store fitting hours."
-            groups={weddingAndBrandGuideGroups}
-            ctaLabel="Arrange a fitting enquiry"
-            ctaHref="#enquire"
-            secondaryLabel={`Call ${donnellyDetails.phone}`}
-            secondaryHref={donnellyDetails.phoneHref}
-            buttonClass="jd-sheet-trigger"
-          />
+        <div class="jd-inhand">
+          <p class="jd-inhand-text" data-jd-inhand>
+            <strong>Pick up a label.</strong>
+            <span>Choose any you would like to ask us about before you call in.</span>
+          </p>
+          <button type="button" class="jd-btn" data-jd-ask disabled>Choose a label to ask about</button>
         </div>
       </div>
     </section>
 
-    <section class="jd-section jd-hire" id="hire" aria-labelledby="jd-hire-title">
-      <div class="jd-wrap jd-hire-grid">
-        <div class="jd-hire-media">
+    <section class="jd-section jd-light jd-depts" id="departments" aria-labelledby="jd-depts-title">
+      <div class="jd-wrap">
+        <div class="jd-depts-top">
+          <div class="jd-depts-intro">
+            <p class="jd-kicker">Three departments</p>
+            <h2 id="jd-depts-title">Suits, hire and everyday wear under one roof.</h2>
+            <p class="jd-head-lead">
+              Whether fitting a full wedding party, choosing a first communion or formal suit, or
+              updating everyday knitwear and footwear, visit our High Street store in Ballynahinch.
+            </p>
+          </div>
+
           <figure class="jd-plate">
             <picture>
               <source
                 srcset="/media/concepts/jj-donnelly/jj-donnelly-wedding-hire-640.webp 640w, /media/concepts/jj-donnelly/jj-donnelly-wedding-hire-1265.webp 1265w"
-                sizes="(max-width: 960px) 100vw, 45vw"
+                sizes="(max-width: 860px) 100vw, 62vw"
                 type="image/webp"
               />
               <img
@@ -163,55 +381,86 @@ import "./styles.css";
           </figure>
         </div>
 
-        <div class="jd-hire-copy">
-          <h2 id="jd-hire-title">Wedding hire, men's and boys' suits and everyday wear.</h2>
-          <p class="jd-body-light">
-            Whether fitting a full wedding party, choosing a first communion or formal suit, or
-            updating everyday knitwear and footwear, visit our High Street store in Ballynahinch
-            or enjoy free UK &amp; Ireland shipping over £75 and free click &amp; collect.
-          </p>
-
-          <dl class="jd-dark-ledger">
-            {departmentLedger.map((item) => (
-              <div>
-                <dt>{item.term}</dt>
-                <dd>{item.detail}</dd>
-              </div>
-            ))}
-          </dl>
-        </div>
+        <ol class="jd-triptych">
+          {departments.map((dept, idx) => (
+            <li class="jd-dept">
+              <span class="jd-dept-no" aria-hidden="true">{idx + 1}</span>
+              <h3>{dept.title}</h3>
+              <p>{dept.detail}</p>
+              <ul class="jd-dept-points" aria-label={`${dept.title}: what we fit`}>
+                {dept.points.map((point) => (
+                  <li>{point}</li>
+                ))}
+              </ul>
+              <a class="jd-link" href={dept.actionHref} data-jd-dept-pick={dept.enquiry}>
+                <span>{dept.actionLabel}</span>
+                <svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><use href="#jd-ic-arrow" /></svg>
+              </a>
+            </li>
+          ))}
+        </ol>
       </div>
     </section>
 
-    <section class="jd-section jd-enquire" id="enquire" aria-labelledby="jd-enquire-title">
-      <div class="jd-wrap jd-enquire-grid">
-        <div class="jd-enquire-info">
-          <h2 id="jd-enquire-title">Visit 53 High Street or request a fitting.</h2>
-          <p class="jd-body-light">
-            Over 40 years serving Downpatrick and Ballynahinch. Check our store opening hours
-            below or send a fitting, wedding hire or brand availability enquiry directly to{" "}
-            {donnellyDetails.email}.
-          </p>
+    <section class="jd-section jd-shop" id="shop" aria-labelledby="jd-shop-title">
+      <div class="jd-wrap">
+        <div class="jd-week">
+          <div class="jd-week-head">
+            <p class="jd-kicker">Opening hours</p>
+            <h2 id="jd-shop-title">Call in, Tuesday to Saturday.</h2>
+          </div>
 
-          <dl class="jd-hours-list" aria-label="Ballynahinch store opening hours">
-            <div>
-              <dt>Tuesday to Friday</dt>
-              <dd>10:00 to 17:00</dd>
-            </div>
-            <div>
-              <dt>Saturday</dt>
-              <dd>09:00 to 17:00</dd>
-            </div>
-            <div>
-              <dt>Sunday &amp; Monday</dt>
-              <dd>Closed</dd>
-            </div>
-          </dl>
+          <ol class="jd-hours-list" aria-label="Ballynahinch store opening hours">
+            {shopWeek.map((day) => (
+              <li class:list={["jd-day", !day.hours && "is-closed"]} data-jd-day={day.index}>
+                <span class="jd-day-name">
+                  <span class="jd-day-long">{day.name}</span>
+                  <span class="jd-day-today" hidden>Today</span>
+                </span>
+                {day.hours ? (
+                  <span class="jd-day-hours">
+                    <b>{day.hours[0]}</b>
+                    <span>to {day.hours[1]}</span>
+                  </span>
+                ) : (
+                  <span class="jd-day-hours">
+                    <i>Closed</i>
+                  </span>
+                )}
+              </li>
+            ))}
+          </ol>
+        </div>
+
+        <div class="jd-shop-grid">
+          <div class="jd-service">
+            <p class="jd-kicker">If you cannot call in</p>
+            <ul class="jd-service-list">
+              <li>
+                <svg width="30" height="30" viewBox="0 0 24 24" aria-hidden="true"><use href="#jd-ic-parcel" /></svg>
+                <p>
+                  <strong>Free UK &amp; Ireland shipping</strong>
+                  <span>on orders over £75</span>
+                </p>
+              </li>
+              <li>
+                <svg width="30" height="30" viewBox="0 0 24 24" aria-hidden="true"><use href="#jd-ic-bag" /></svg>
+                <p>
+                  <strong>Free click &amp; collect</strong>
+                  <span>from 53 High Street, Ballynahinch</span>
+                </p>
+              </li>
+            </ul>
+          </div>
 
           <dl class="jd-contact-ledger" aria-label="Store contact details">
             <div>
-              <dt>Ballynahinch store</dt>
-              <dd>{donnellyDetails.address}</dd>
+              <dt>Shop</dt>
+              <dd>
+                <span class="jd-ledger-line">53 High Street, Ballynahinch,</span>
+                <span class="jd-ledger-line">Co. Down, BT24 8AB</span>
+                <a class="jd-ledger-link" href={donnellyDetails.mapsHref} target="_blank" rel="noopener noreferrer">Directions</a>
+              </dd>
             </div>
             <div>
               <dt>Telephone</dt>
@@ -225,15 +474,28 @@ import "./styles.css";
               <dt>Email</dt>
               <dd><a href={`mailto:${donnellyDetails.email}`}>{donnellyDetails.email}</a></dd>
             </div>
-            <div>
-              <dt>Delivery &amp; collection</dt>
-              <dd>Free UK &amp; Ireland shipping over £75 · Free click &amp; collect</dd>
-            </div>
           </dl>
+        </div>
+      </div>
+    </section>
+
+    <section class="jd-section jd-light jd-enquire" id="enquire" aria-labelledby="jd-enquire-title">
+      <div class="jd-wrap">
+        <div class="jd-head">
+          <div>
+            <p class="jd-kicker">Fittings</p>
+            <h2 id="jd-enquire-title">Book a fitting, <em>or just ask.</em></h2>
+          </div>
+          <p class="jd-head-lead">
+            Tell us the occasion, the date and who it is for. Mention any labels you like and the
+            sizes you usually wear, and we will pick it up from there.
+          </p>
         </div>
 
         <form class="jd-form" data-jd-form novalidate>
-          <div class="jd-form-row">
+          <p class="jd-form-note" role="status" aria-live="polite" data-jd-form-note hidden></p>
+
+          <div class="jd-form-grid">
             <label class="jd-field">
               <span>Your name</span>
               <input type="text" name="name" required autocomplete="name" placeholder="Full name" />
@@ -242,47 +504,46 @@ import "./styles.css";
               <span>Telephone or email</span>
               <input type="text" name="contact" required placeholder="028, 07 or email" />
             </label>
-          </div>
-
-          <div class="jd-form-row">
             <label class="jd-field">
               <span>Department or service</span>
               <select name="department" data-jd-dept>
-                <option value="Wedding & Formal Suit Hire">Wedding &amp; formal suit hire</option>
-                <option value="Tuxedo & Black-Tie Hire">Tuxedo &amp; black-tie hire</option>
-                <option value="Men's Tailored Suit">Men's tailored suit</option>
-                <option value="Boys' Suit Fitting">Boys' suit fitting</option>
-                <option value="Casual Wear & Footwear">Casual wear &amp; footwear</option>
-                <option value="Click & Collect or Brand Enquiry">
-                  Click &amp; collect or brand enquiry
-                </option>
+                {enquiryDepartments.map((dept) => (
+                  <option value={dept}>{dept}</option>
+                ))}
               </select>
             </label>
             <label class="jd-field">
               <span>Occasion or preferred visit date</span>
-              <input type="date" name="date" />
+              <input type="date" name="date" data-jd-form-date />
+            </label>
+            <label class="jd-field jd-field-wide">
+              <span>Party size, preferred labels or sizing notes</span>
+              <textarea
+                name="notes"
+                rows="5"
+                data-jd-notes
+                placeholder="Who is being fitted, the labels you like and the sizes you usually wear."
+              ></textarea>
             </label>
           </div>
 
-          <label class="jd-field">
-            <span>Party size, preferred brands or sizing notes</span>
-            <textarea
-              name="notes"
-              rows="3"
-              placeholder="Let us know groom party numbers, preferred labels (such as Benetti, Cavani or Marc Darcy) or preferred fitting day."
-            ></textarea>
-          </label>
-
           <div class="jd-form-foot">
             <button type="submit" class="jd-btn">Prepare fitting enquiry</button>
+            <p class="jd-form-aside">
+              Or ring the shop on <a href={donnellyDetails.phoneHref}>{donnellyDetails.phone}</a>
+            </p>
             <p class="jd-form-status" role="status" aria-live="polite" data-jd-status></p>
           </div>
         </form>
       </div>
     </section>
 
-    <section class="jd-section jd-map-band" id="location" aria-label="J.J. Donnelly Menswear Ballynahinch map">
+    <section class="jd-section jd-map-band" id="location" aria-labelledby="jd-map-title">
       <div class="jd-wrap">
+        <div class="jd-map-head">
+          <p class="jd-kicker">Find us</p>
+          <h2 id="jd-map-title">On High Street, in Ballynahinch.</h2>
+        </div>
         <LocalAreaMap
           id="jd-map"
           kicker=""
@@ -291,7 +552,7 @@ import "./styles.css";
           lat={donnellyDetails.coords.lat}
           lon={donnellyDetails.coords.lon}
           tone="dark"
-          spanKm={16}
+          spanKm={27}
           mapHref={donnellyDetails.mapsHref}
           markers={donnellyMapMarkers}
         />
@@ -303,9 +564,7 @@ import "./styles.css";
     <div class="jd-wrap jd-footer-inner">
       <div>
         <strong class="jd-footer-brand">{donnellyDetails.businessName}</strong>
-        <p class="jd-footer-addr">
-          Established over 40 years · {donnellyDetails.address}
-        </p>
+        <p class="jd-footer-addr">Established over 40 years · {donnellyDetails.address}</p>
       </div>
       <div class="jd-footer-links">
         <a href={donnellyDetails.phoneHref}>{donnellyDetails.phone}</a>
@@ -316,38 +575,488 @@ import "./styles.css";
     </div>
   </footer>
 
-  <script is:inline>
-    (() => {
-      const filterTabs = Array.from(document.querySelectorAll("[data-jd-filter]"));
-      const brandRows = Array.from(document.querySelectorAll("[data-jd-category]"));
-      const countEl = document.querySelector("[data-jd-count]");
+  <svg class="jd-sprite" width="0" height="0" aria-hidden="true" focusable="false">
+    <symbol id="jd-ic-phone" viewBox="0 0 24 24">
+      <path d="M6.6 3.5h3l1.5 4.2-2 1.5a11.5 11.5 0 0 0 5.7 5.7l1.5-2 4.2 1.5v3a2 2 0 0 1-2.2 2A16.5 16.5 0 0 1 4.6 5.700a2 2 0 0 1 2-2.200Z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" />
+    </symbol>
+    <symbol id="jd-ic-arrow" viewBox="0 0 24 24">
+      <path d="M4 12h15M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" />
+    </symbol>
+    <symbol id="jd-ic-minus" viewBox="0 0 24 24">
+      <path d="M5 12h14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
+    </symbol>
+    <symbol id="jd-ic-plus" viewBox="0 0 24 24">
+      <path d="M5 12h14M12 5v14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
+    </symbol>
+    <symbol id="jd-ic-check" viewBox="0 0 24 24">
+      <path d="M5 12.500l4.500 4.500L19 7.500" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" />
+    </symbol>
+    <symbol id="jd-ic-hanger" viewBox="0 0 24 34">
+      <path d="M12 8.400V6.300c0-1.100 1.900-1.300 1.900-2.800a1.900 1.900 0 0 0-3.800 0" fill="none" stroke="currentColor" stroke-width="1.300" stroke-linecap="round" />
+      <path d="M12 7.900 21.700 12.300V28.200H18.700V32.800H5.300V28.200H2.300V12.300Z" fill="currentColor" />
+      <path d="M8.700 9.500 12 19l3.300-9.500M12 19v13.800M5.300 15.500v12.700M18.700 15.500v12.700" class="jd-hanger-cut" fill="none" stroke-width="1.100" stroke-linejoin="round" />
+    </symbol>
+    <symbol id="jd-ic-notch" viewBox="0 0 48 48">
+      <g fill="none" stroke="currentColor" stroke-width="1.600" stroke-linejoin="round" stroke-linecap="round">
+        <path d="M17 6l7 10 7-10" />
+        <path d="M15 6 8 24l5 2-2 4 13 14" />
+        <path d="M33 6l7 18-5 2 2 4-13 14" />
+        <path d="M24 16l-2.500 4L24 36l2.500-16Z" />
+      </g>
+    </symbol>
+    <symbol id="jd-ic-shawl" viewBox="0 0 48 48">
+      <g fill="none" stroke="currentColor" stroke-width="1.600" stroke-linejoin="round" stroke-linecap="round">
+        <path d="M15 6C5 20 12 34 24 44" />
+        <path d="M33 6c10 14 3 28-9 38" />
+        <path d="M24 13l-7-3.500v7Z" fill="currentColor" />
+        <path d="M24 13l7-3.500v7Z" fill="currentColor" />
+      </g>
+      <circle cx="24" cy="23" r="1.200" fill="currentColor" />
+      <circle cx="24" cy="29" r="1.200" fill="currentColor" />
+    </symbol>
+    <symbol id="jd-ic-waistcoat" viewBox="0 0 48 48">
+      <g fill="none" stroke="currentColor" stroke-width="1.600" stroke-linejoin="round" stroke-linecap="round">
+        <path d="M16 5c-4 4-5 10-6 17v18l8 4 6-4 6 4 8-4V22c-1-7-2-13-6-17" />
+        <path d="M16 5l8 16 8-16" />
+        <path d="M24 21v19" />
+      </g>
+      <circle cx="27" cy="26" r="1.200" fill="currentColor" />
+      <circle cx="27" cy="31" r="1.200" fill="currentColor" />
+      <circle cx="27" cy="36" r="1.200" fill="currentColor" />
+    </symbol>
+    <symbol id="jd-ic-tape" viewBox="0 0 48 48">
+      <g fill="none" stroke="currentColor" stroke-width="1.600" stroke-linejoin="round" stroke-linecap="round">
+        <circle cx="18" cy="22" r="11" />
+        <circle cx="18" cy="22" r="4" />
+        <path d="M18 33h25v6H18" />
+        <path d="M24 33v3M29 33v2M34 33v3M39 33v2" />
+      </g>
+    </symbol>
+    <symbol id="jd-ic-parcel" viewBox="0 0 24 24">
+      <path d="M3 7.500 12 3l9 4.500v9L12 21l-9-4.500ZM3 7.500 12 12l9-4.500M12 12v9M7.500 5.200l9 4.500" fill="none" stroke="currentColor" stroke-width="1.400" stroke-linejoin="round" stroke-linecap="round" />
+    </symbol>
+    <symbol id="jd-ic-bag" viewBox="0 0 24 24">
+      <path d="M5 8h14l-1 13H6ZM9 10.500V6.500a3 3 0 0 1 6 0v4" fill="none" stroke="currentColor" stroke-width="1.400" stroke-linejoin="round" stroke-linecap="round" />
+    </symbol>
+  </svg>
 
-      const applyFilter = (cat) => {
-        let visible = 0;
-        filterTabs.forEach((tab) => {
-          const active = tab.getAttribute("data-jd-filter") === cat;
-          tab.classList.toggle("is-active", active);
-          tab.setAttribute("aria-selected", active ? "true" : "false");
-        });
-        brandRows.forEach((row) => {
-          const match = cat === "all" || row.getAttribute("data-jd-category") === cat;
-          row.hidden = !match;
-          if (match) visible += 1;
-        });
-        if (countEl) {
-          countEl.textContent = `Showing ${visible} stocked ${visible === 1 ? "label" : "labels"}`;
+  <script is:inline define:vars={{ plannerData }}>
+    (() => {
+      const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      const $ = (sel, root) => (root || document).querySelector(sel);
+      const $$ = (sel, root) => Array.from((root || document).querySelectorAll(sel));
+      const setText = (el, text) => {
+        if (el && el.textContent !== text) el.textContent = text;
+      };
+      const joinNames = (names) =>
+        names.length <= 1
+          ? names.join("")
+          : `${names.slice(0, -1).join(", ")} & ${names[names.length - 1]}`;
+
+      /* ---------- Opening hours: hero line and week strip (Europe/London) ---------- */
+      const londonNow = () => {
+        try {
+          const parts = new Intl.DateTimeFormat("en-GB", {
+            timeZone: "Europe/London",
+            weekday: "short",
+            hour: "2-digit",
+            minute: "2-digit",
+            hour12: false,
+          }).formatToParts(new Date());
+          const pick = (type) => (parts.find((p) => p.type === type) || {}).value || "";
+          const day = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"].indexOf(pick("weekday"));
+          return { day: day < 0 ? new Date().getDay() : day, mins: (Number(pick("hour")) % 24) * 60 + Number(pick("minute")) };
+        } catch (err) {
+          const now = new Date();
+          return { day: now.getDay(), mins: now.getHours() * 60 + now.getMinutes() };
         }
       };
+      const toMins = (clock) => {
+        const [h, m] = clock.split(":").map(Number);
+        return h * 60 + m;
+      };
+      const dayFor = (index) => plannerData.week.find((d) => d.index === index);
+      const now = londonNow();
+      const today = dayFor(now.day);
 
-      filterTabs.forEach((tab) => {
-        tab.addEventListener("click", () => {
-          const cat = tab.getAttribute("data-jd-filter");
-          if (cat) applyFilter(cat);
+      $$("[data-jd-day]").forEach((cell) => {
+        if (Number(cell.getAttribute("data-jd-day")) !== now.day) return;
+        cell.classList.add("is-today");
+        cell.setAttribute("aria-current", "date");
+        const flag = $(".jd-day-today", cell);
+        if (flag) flag.hidden = false;
+      });
+
+      const todayLine = $("[data-jd-today]");
+      if (todayLine && today) {
+        let line = "";
+        if (today.hours && now.mins < toMins(today.hours[1])) {
+          line = `Open today, ${today.hours[0]} to ${today.hours[1]}`;
+        } else {
+          for (let offset = 1; offset <= 7; offset += 1) {
+            const next = dayFor((now.day + offset) % 7);
+            if (next && next.hours) {
+              const when = offset === 1 ? "tomorrow" : next.name;
+              line = `${today.hours ? "Closed for today" : "Closed today"}, open ${when} from ${next.hours[0]}`;
+              break;
+            }
+          }
+        }
+        if (line) {
+          todayLine.textContent = line;
+          const dot = $(".jd-hero-today-dot");
+          if (dot && today.hours && now.mins >= toMins(today.hours[0]) && now.mins < toMins(today.hours[1])) {
+            dot.classList.add("is-open");
+          }
+        }
+      }
+
+      const DAYS = ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"];
+      const MONTHS = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
+      const parseIso = (raw) => {
+        const match = /^(\d{4})-(\d{2})-(\d{2})$/.exec(raw || "");
+        return match ? new Date(Number(match[1]), Number(match[2]) - 1, Number(match[3])) : null;
+      };
+      const longDate = (raw) => {
+        const date = parseIso(raw);
+        return date ? `${DAYS[date.getDay()]} ${date.getDate()} ${MONTHS[date.getMonth()]} ${date.getFullYear()}` : "";
+      };
+
+      /* ---------- Enquiry form helpers ---------- */
+      const form = $("[data-jd-form]");
+      const deptSelect = $("[data-jd-dept]");
+      const formDate = $("[data-jd-form-date]");
+      const notes = $("[data-jd-notes]");
+      const formNote = $("[data-jd-form-note]");
+      const statusEl = $("[data-jd-status]");
+      const blocks = { brief: "", labels: "" };
+
+      const setField = (field, value) => {
+        if (!field) return;
+        field.value = value;
+        /* The shell's branded pickers mirror native controls on "change" */
+        field.dispatchEvent(new Event("change", { bubbles: true }));
+      };
+
+      /* Grow the notes box so a pre-filled brief is never hidden below the fold of the field */
+      const fitNotes = () => {
+        if (!notes) return;
+        notes.style.height = "auto";
+        notes.style.height = `${Math.min(notes.scrollHeight + 2, 420)}px`;
+      };
+      if (notes) notes.addEventListener("input", fitNotes);
+
+      const setBlock = (key, text) => {
+        if (!notes) return;
+        let value = notes.value;
+        const previous = blocks[key];
+        if (previous && value.includes(previous)) {
+          value = value.replace(previous, text);
+        } else {
+          value = value.trim() ? `${value.replace(/\s+$/, "")}\n\n${text}` : text;
+        }
+        notes.value = value;
+        blocks[key] = text;
+        fitNotes();
+      };
+
+      const goToForm = (message) => {
+        if (formNote && message) {
+          formNote.hidden = false;
+          formNote.textContent = message;
+        }
+        const target = document.getElementById("enquire");
+        if (target) target.scrollIntoView({ behavior: reduceMotion ? "auto" : "smooth", block: "start" });
+        const first = form && form.querySelector('input[name="name"]');
+        if (first) window.setTimeout(() => first.focus({ preventScroll: true }), reduceMotion ? 0 : 500);
+      };
+
+      /* ---------- Wedding party planner ---------- */
+      const planner = $("[data-jd-planner]");
+      if (planner) {
+        const counts = {};
+        const roleEls = {};
+        plannerData.roles.forEach((role) => {
+          const el = $(`[data-jd-role="${role.id}"]`, planner);
+          if (!el) return;
+          roleEls[role.id] = el;
+          counts[role.id] = Number($("[data-jd-count]", el).textContent) || 0;
+        });
+
+        const totalEl = $("[data-jd-total]");
+        const totalLabel = $("[data-jd-total-label]");
+        const breakEl = $("[data-jd-break]");
+        const railEl = $("[data-jd-rail]");
+        const lineMode = $("[data-jd-line-mode]");
+        const lineStyle = $("[data-jd-line-style]");
+        const lineDate = $("[data-jd-line-date]");
+        const dateInput = $("[data-jd-date]", planner);
+        const dateOut = $("[data-jd-date-out]", planner);
+        const sendBtn = $("[data-jd-send]");
+
+        const pad = (n) => String(n).padStart(2, "0");
+        const startOfToday = () => {
+          const d = new Date();
+          return new Date(d.getFullYear(), d.getMonth(), d.getDate());
+        };
+        if (dateInput) {
+          const t = startOfToday();
+          dateInput.min = `${t.getFullYear()}-${pad(t.getMonth() + 1)}-${pad(t.getDate())}`;
+        }
+
+        /* Returns { state: "empty" | "past" | "ok", long, away } */
+        const readDate = () => {
+          const raw = dateInput ? dateInput.value : "";
+          const date = parseIso(raw);
+          if (!date) return { state: "empty", raw: "" };
+          const days = Math.round((date - startOfToday()) / 86400000);
+          if (Number.isNaN(days) || days < 0) return { state: "past", raw: "" };
+          const long = longDate(raw);
+          let away;
+          if (days === 0) away = "today";
+          else if (days === 1) away = "tomorrow";
+          else if (days < 14) away = `${days} days away`;
+          else if (days <= 728) away = `${Math.floor(days / 7)} weeks away`;
+          else away = "more than two years away";
+          return { state: "ok", raw, long, away };
+        };
+
+        const selected = (name) => {
+          const input = planner.querySelector(`input[name="${name}"]:checked`);
+          return input ? input.value : "";
+        };
+
+        const breakdown = () =>
+          plannerData.roles
+            .filter((role) => counts[role.id] > 0)
+            .map((role) => `${counts[role.id]} ${counts[role.id] === 1 ? role.singular : role.plural}`)
+            .join(", ");
+
+        const drawRail = () => {
+          if (!railEl) return;
+          const wanted = [];
+          plannerData.roles.forEach((role) => {
+            for (let i = 0; i < counts[role.id]; i += 1) {
+              wanted.push(`jd-hanger${role.lead ? " is-lead" : ""}${role.small ? " is-small" : ""}`);
+            }
+          });
+          const signature = wanted.join("|");
+          if (railEl.getAttribute("data-sig") === signature) return;
+          railEl.setAttribute("data-sig", signature);
+          const NS = "http://www.w3.org/2000/svg";
+          const frag = document.createDocumentFragment();
+          wanted.forEach((cls) => {
+            const svg = document.createElementNS(NS, "svg");
+            svg.setAttribute("class", cls);
+            svg.setAttribute("viewBox", "0 0 24 34");
+            const use = document.createElementNS(NS, "use");
+            use.setAttribute("href", "#jd-ic-hanger");
+            svg.appendChild(use);
+            frag.appendChild(svg);
+          });
+          railEl.replaceChildren(frag);
+        };
+
+        const render = () => {
+          const total = plannerData.roles.reduce((sum, role) => sum + counts[role.id], 0);
+          plannerData.roles.forEach((role) => {
+            const el = roleEls[role.id];
+            if (!el) return;
+            setText($("[data-jd-count]", el), String(counts[role.id]));
+            $('[data-jd-step="-1"]', el).disabled = counts[role.id] <= role.min;
+            $('[data-jd-step="1"]', el).disabled = counts[role.id] >= role.max;
+          });
+
+          setText(totalEl, total ? String(total) : "0");
+          setText(totalLabel, "to fit");
+          setText(breakEl, total ? breakdown() : "Add the groom to start the brief.");
+          drawRail();
+
+          const mode = plannerData.modes.find((m) => m.id === selected("jd-mode"));
+          setText(lineMode, mode ? mode.sentence : "");
+          const style = plannerData.styles.find((s) => s.id === selected("jd-style"));
+          setText(
+            lineStyle,
+            !style || style.id === "open"
+              ? "Open to ideas on style."
+              : `Style to talk through: ${style.label.toLowerCase()}.`,
+          );
+
+          const date = readDate();
+          if (date.state === "ok") {
+            setText(dateOut, `${date.long} · ${date.away}`);
+            setText(lineDate, `Wedding on ${date.long}, ${date.away}.`);
+          } else if (date.state === "past") {
+            setText(dateOut, "That date has already passed. Check the year and try again.");
+            setText(lineDate, "Wedding date still to confirm.");
+          } else {
+            setText(dateOut, "No date yet is fine. Tell us when you ring.");
+            setText(lineDate, "No wedding date set yet.");
+          }
+          if (dateOut) dateOut.classList.toggle("is-set", date.state === "ok");
+          if (dateOut) dateOut.classList.toggle("is-warn", date.state === "past");
+
+          if (sendBtn) sendBtn.disabled = total === 0;
+          return { total, mode, style, date };
+        };
+
+        planner.addEventListener("click", (event) => {
+          const btn = event.target.closest("[data-jd-step]");
+          if (!btn || btn.disabled) return;
+          const roleEl = btn.closest("[data-jd-role]");
+          const role = plannerData.roles.find((r) => r.id === roleEl.getAttribute("data-jd-role"));
+          if (!role) return;
+          const next = counts[role.id] + Number(btn.getAttribute("data-jd-step"));
+          counts[role.id] = Math.max(role.min, Math.min(role.max, next));
+          render();
+          /* Keep keyboard focus on the stepper when a button reaches its limit */
+          if (btn.disabled) {
+            const other = $(`[data-jd-step="${btn.getAttribute("data-jd-step") === "1" ? "-1" : "1"}"]`, roleEl);
+            if (other) other.focus();
+          }
+        });
+        planner.addEventListener("submit", (event) => event.preventDefault());
+        planner.addEventListener("change", render);
+        planner.addEventListener("input", (event) => {
+          if (event.target === dateInput) render();
+        });
+
+        if (sendBtn) {
+          sendBtn.addEventListener("click", () => {
+            const state = render();
+            if (!state.total) return;
+            const lines = [
+              "Wedding party fitting brief",
+              `${state.total} to fit: ${breakdown()}`,
+              `Hire or buy: ${state.mode ? state.mode.label : "Not sure yet"}`,
+              `Style to talk through: ${state.style ? state.style.label : "Open to ideas"}`,
+              `Wedding date: ${state.date.state === "ok" ? `${state.date.long} (${state.date.away})` : "Not set yet"}`,
+            ];
+            setBlock("brief", lines.join("\n"));
+            setField(
+              deptSelect,
+              state.mode && state.mode.id === "buy" ? "Men's tailored suit" : "Wedding & formal suit hire",
+            );
+            if (state.date.state === "ok") setField(formDate, state.date.raw);
+            goToForm(
+              `Fitting brief added for ${state.total} to fit. Add your name and how to reach you, then send it to the shop.`,
+            );
+          });
+        }
+
+        render();
+      }
+
+      /* ---------- The label wall ---------- */
+      const wall = $("[data-jd-wall]");
+      if (wall) {
+        const labels = $$("[data-jd-brand]", wall);
+        const chips = $$("[data-jd-filter]");
+        const countEl = $("[data-jd-filter-count]");
+        const inhand = $("[data-jd-inhand]");
+        const askBtn = $("[data-jd-ask]");
+        const restingHtml = inhand ? inhand.innerHTML : "";
+        let lastPicked = null;
+
+        const show = (label) => {
+          if (!inhand) return;
+          if (!label) {
+            if (lastPicked && lastPicked.getAttribute("aria-pressed") === "true") return show(lastPicked);
+            inhand.innerHTML = restingHtml;
+            return;
+          }
+          const strong = document.createElement("strong");
+          strong.textContent = `${label.getAttribute("data-jd-brand")} · ${label.getAttribute("data-jd-tag")}`;
+          const span = document.createElement("span");
+          span.textContent = label.getAttribute("data-jd-focus") || "";
+          inhand.replaceChildren(strong, span);
+        };
+
+        const chosen = () =>
+          labels.filter((l) => l.getAttribute("aria-pressed") === "true").map((l) => l.getAttribute("data-jd-brand"));
+
+        const syncAsk = () => {
+          if (!askBtn) return;
+          const names = chosen();
+          askBtn.disabled = names.length === 0;
+          askBtn.textContent =
+            names.length === 0
+              ? "Choose a label to ask about"
+              : names.length <= 2
+                ? `Ask about ${joinNames(names)}`
+                : `Ask about ${names.length} labels`;
+        };
+
+        labels.forEach((label) => {
+          label.addEventListener("click", () => {
+            const on = label.getAttribute("aria-pressed") !== "true";
+            label.setAttribute("aria-pressed", on ? "true" : "false");
+            lastPicked = on ? label : labels.find((l) => l.getAttribute("aria-pressed") === "true") || null;
+            show(on ? label : lastPicked);
+            syncAsk();
+          });
+          label.addEventListener("mouseenter", () => show(label));
+          label.addEventListener("focus", () => show(label));
+          label.addEventListener("mouseleave", () => show(null));
+          label.addEventListener("blur", () => show(null));
+        });
+
+        const applyFilter = (cat) => {
+          let shown = 0;
+          chips.forEach((chip) => {
+            chip.setAttribute("aria-pressed", chip.getAttribute("data-jd-filter") === cat ? "true" : "false");
+          });
+          labels.forEach((label) => {
+            const match = cat === "all" || label.getAttribute("data-jd-category") === cat;
+            label.classList.toggle("is-receded", !match);
+            if (match) shown += 1;
+          });
+          const active = chips.find((chip) => chip.getAttribute("data-jd-filter") === cat);
+          if (countEl) {
+            countEl.textContent =
+              cat === "all"
+                ? `All ${labels.length} labels`
+                : `${shown} of ${labels.length} labels · ${active ? active.textContent.trim() : ""}`;
+          }
+        };
+        chips.forEach((chip) => {
+          chip.addEventListener("click", () => applyFilter(chip.getAttribute("data-jd-filter") || "all"));
+        });
+
+        if (askBtn) {
+          askBtn.addEventListener("click", () => {
+            const names = chosen();
+            if (!names.length) return;
+            setBlock("labels", `Labels I would like to ask about: ${names.join(", ")}`);
+            const cats = new Set(
+              labels.filter((l) => l.getAttribute("aria-pressed") === "true").map((l) => l.getAttribute("data-jd-category")),
+            );
+            if (!blocks.brief) {
+              setField(
+                deptSelect,
+                cats.size === 1 && cats.has("tailoring")
+                  ? "Men's tailored suit"
+                  : cats.has("tailoring")
+                    ? "Click & collect or brand enquiry"
+                    : "Casual wear & footwear",
+              );
+            }
+            goToForm(
+              `${joinNames(names)} added to your enquiry. Add your name and how to reach you, then send it to the shop.`,
+            );
+          });
+        }
+      }
+
+      /* ---------- Department links that pre-select the enquiry ---------- */
+      $$("[data-jd-dept-pick]").forEach((link) => {
+        link.addEventListener("click", () => {
+          const pick = link.getAttribute("data-jd-dept-pick");
+          if (pick) setField(deptSelect, pick);
         });
       });
 
-      const form = document.querySelector("[data-jd-form]");
-      const statusEl = document.querySelector("[data-jd-status]");
+      /* ---------- Fitting enquiry ---------- */
       if (form) {
         form.addEventListener("submit", (e) => {
           e.preventDefault();
@@ -360,23 +1069,19 @@ import "./styles.css";
             `Name: ${name}`,
             `Contact: ${fd.get("contact") || ""}`,
             `Department or service: ${department}`,
-            `Preferred date: ${fd.get("date") || "Flexible"}`,
-            `Notes: ${fd.get("notes") || "None"}`,
+            `Occasion or preferred date: ${longDate(String(fd.get("date") || "")) || "Flexible"}`,
+            "",
+            String(fd.get("notes") || "").trim() || "Notes: none",
           ].join("\n");
-          const url = `mailto:info@jjdonnelly.co.uk?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+          const to = plannerData.email;
+          const url = `mailto:${to}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
 
           const ev = new CustomEvent("mm:enquiry", {
             cancelable: true,
-            detail: {
-              to: "info@jjdonnelly.co.uk",
-              subject,
-              body,
-              url,
-            },
+            detail: { to, subject, body, url },
           });
           if (window.dispatchEvent(ev) && statusEl) {
-            statusEl.textContent =
-              "Fitting enquiry prepared for info@jjdonnelly.co.uk. Or call 028 9756 3478.";
+            statusEl.textContent = `Fitting enquiry prepared for ${to}. Or call ${plannerData.phone}.`;
           }
         });
       }
