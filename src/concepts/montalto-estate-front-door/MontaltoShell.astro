@@ -2,12 +2,18 @@
 import ConceptLayout from "../_shell/ConceptLayout.astro";
 import {
   BASE_ROUTE,
+  ENQUIRY_ROUTES,
+  ENQUIRY_TEAMS,
   ESTATE_CONTACT,
   GROUNDS_TODAY,
   NAV_PAGES,
   PAGE_ACTIONS,
   SUMMER_SEASON,
 } from "./estate-data";
+import { ESTATE_NOTICES } from "./notices";
+import MfStructuredData from "./MfStructuredData.astro";
+import whatsOn from "./whats-on.json";
+import { londonDate } from "./whats-on-view";
 import "./styles.css";
 
 interface Props {
@@ -36,6 +42,12 @@ const fontHref =
    in-page anchor. */
 const action = PAGE_ACTIONS[activePage];
 const actionHref = action.href.includes("#") ? action.href.slice(action.href.indexOf("#")) : action.href;
+
+/* Notices in force on the day of the build show without scripting; the script
+   beside them corrects for the day the page is actually read. */
+const builtOn = londonDate();
+const dayTickets = whatsOn.dayTickets;
+const journeyPages = NAV_PAGES.map((page) => ({ id: page.id, href: page.href }));
 ---
 
 <ConceptLayout
@@ -48,6 +60,38 @@ const actionHref = action.href.includes("#") ? action.href.slice(action.href.ind
   bannerNote={bannerNote}
 >
   <a class="mf-skip" href="#top">Skip to main content</a>
+
+  {ESTATE_NOTICES.length > 0 && (
+    <div class="mf-notices" role="region" aria-label="Estate notices" data-mf-surface="notice">
+      {ESTATE_NOTICES.map((notice) => (
+        <p
+          class="mf-notice"
+          data-from={notice.from}
+          data-until={notice.until}
+          hidden={!(notice.from <= builtOn && builtOn <= notice.until)}
+        >
+          <span>{notice.text}</span>
+          {notice.link && <a href={notice.link.href}>{notice.link.label}</a>}
+        </p>
+      ))}
+      {/* Runs before first paint, so a notice never pops in or lingers past its last day. */}
+      <script is:inline>
+        (() => {
+          const parts = new Intl.DateTimeFormat("en-GB", {
+            timeZone: "Europe/London",
+            year: "numeric",
+            month: "2-digit",
+            day: "2-digit",
+          }).formatToParts(new Date());
+          const get = (type) => parts.find((part) => part.type === type)?.value ?? "";
+          const today = `${get("year")}-${get("month")}-${get("day")}`;
+          document.currentScript.parentElement.querySelectorAll("[data-from]").forEach((notice) => {
+            notice.hidden = !(notice.dataset.from <= today && today <= notice.dataset.until);
+          });
+        })();
+      </script>
+    </div>
+  )}
 
   <header
     class="mf-header"
@@ -65,7 +109,7 @@ const actionHref = action.href.includes("#") ? action.href.slice(action.href.ind
     <div class="mf-header-inner">
       <a class="mf-brand" href={`${BASE_ROUTE}/`}>Montalto Estate</a>
 
-      <nav class="mf-nav" aria-label="Primary estate pages">
+      <nav class="mf-nav" aria-label="Primary estate pages" data-mf-surface="nav">
         {NAV_PAGES.map((item) => (
           <a
             href={item.href}
@@ -100,7 +144,7 @@ const actionHref = action.href.includes("#") ? action.href.slice(action.href.ind
       </div>
     </div>
 
-    <div class="mf-menu" id="mf-mobile-menu" hidden>
+    <div class="mf-menu" id="mf-mobile-menu" data-mf-surface="menu" hidden>
       <nav class="mf-menu-nav" aria-label="Estate pages">
         {NAV_PAGES.map((item) => (
           <a
@@ -223,7 +267,7 @@ const actionHref = action.href.includes("#") ? action.href.slice(action.href.ind
     </div>
     <div class="mf-dialog-body">
       <p class="mf-dialog-lead">
-        Share your preferred date, experience, and approximate guest count. Our estate team responds within 24 hours.
+        Share your preferred date, experience, and approximate guest count, and it goes straight to the team who look after it.
       </p>
       <form class="mf-form" data-mf-enquiry-form novalidate>
         <div class="mf-form-row">
@@ -241,10 +285,12 @@ const actionHref = action.href.includes("#") ? action.href.slice(action.href.ind
           <label class="mf-field">
             <span>Enquiry area</span>
             <select name="topic" data-mf-topic-select>
-              <option value="Weddings & Montalto House">Weddings &amp; Montalto House</option>
-              <option value="The Carriage Rooms">The Carriage Rooms</option>
+              <option value="Wedding at The Carriage Rooms">Weddings at The Carriage Rooms</option>
+              <option value="Conference at The Carriage Rooms">Conferences at The Carriage Rooms</option>
               <option value="Private & Corporate Events">Private &amp; Corporate Events</option>
-              <option value="Groups & Schools">Groups &amp; Schools</option>
+              <option value="Montalto House Accommodation">Montalto House Accommodation</option>
+              <option value="Groups & Schools">Groups &amp; Coach Tours</option>
+              <option value="School & Nursery Visit">School or Nursery Visit</option>
               <option value="Montalto House Afternoon Tea">Luxury Afternoon Tea in Montalto House</option>
               <option value="Film & TV Location Hire">Film &amp; TV Location Hire</option>
               <option value="Café & Shop Gift Vouchers">Café &amp; Shop Gift Vouchers</option>
@@ -271,16 +317,71 @@ const actionHref = action.href.includes("#") ? action.href.slice(action.href.ind
           <button type="submit" class="mf-btn-solid" style="--btn-bg: #264966;">
             Prepare estate enquiry
           </button>
+          <p class="mf-form-route" data-mf-route-note></p>
           <p class="mf-form-status" role="status" aria-live="polite" data-mf-form-status></p>
         </div>
       </form>
     </div>
   </dialog>
 
-  <script is:inline define:vars={{ groundsToday: GROUNDS_TODAY, summerSeason: SUMMER_SEASON }}>
+  <MfStructuredData />
+
+  <script
+    is:inline
+    define:vars={{
+      groundsToday: GROUNDS_TODAY,
+      summerSeason: SUMMER_SEASON,
+      dayTickets,
+      enquiryRoutes: ENQUIRY_ROUTES,
+      enquiryTeams: ENQUIRY_TEAMS,
+      journeyPages,
+      activePage,
+    }}
+  >
     (() => {
       const prefersReduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
       const isCoarse = window.matchMedia("(pointer: coarse)").matches;
+
+      /* 0. Journeys. Which of the five audiences a visitor is following, where
+         on the page they chose it, and whether they reached a booking or an
+         enquiry. Nothing is sent anywhere from here: each step is pushed to
+         `dataLayer` and raised as an `mf:journey` event for whichever
+         analytics the estate runs to pick up. No name, number or message text
+         is ever included. */
+      const emitJourney = (step, detail) => {
+        const payload = { event: `mf_journey_${step}`, page: activePage, ...detail };
+        (window.dataLayer = window.dataLayer || []).push(payload);
+        window.dispatchEvent(new CustomEvent("mf:journey", { detail: payload }));
+      };
+      emitJourney("view", { audience: activePage });
+
+      document.addEventListener("click", (e) => {
+        const el = e.target instanceof Element ? e.target.closest("a, button") : null;
+        if (!el) return;
+        const surface =
+          el.closest("[data-mf-surface]")?.getAttribute("data-mf-surface") ||
+          (el.closest("header") ? "header" : el.closest("footer") ? "footer" : "page");
+        const audience = el.closest("[data-mf-journey]")?.getAttribute("data-mf-journey") || activePage;
+        const href = el.getAttribute("href") || "";
+
+        if (el.hasAttribute("data-mf-open-enquiry")) {
+          emitJourney("action", { action: "enquiry_start", surface, audience, topic: el.getAttribute("data-mf-open-enquiry") });
+        } else if (href.startsWith("tel:")) {
+          emitJourney("action", { action: "call", surface, audience });
+        } else if (href.startsWith("mailto:")) {
+          emitJourney("action", { action: "email", surface, audience });
+        } else if (href.includes("ticketsolve.com")) {
+          emitJourney("action", { action: "book", surface, audience });
+        } else if (href.includes("google.com/maps")) {
+          emitJourney("action", { action: "directions", surface, audience });
+        } else if (href.includes("thecarriagerooms.com")) {
+          emitJourney("action", { action: "carriage_rooms_site", surface, audience: "weddings" });
+        } else if (href.startsWith("/")) {
+          const path = href.split("#")[0];
+          const target = journeyPages.find((item) => item.href === path);
+          if (target && target.id !== activePage) emitJourney("select", { surface, audience: target.id });
+        }
+      });
 
       /* 1. Header: transparent over the homepage cover, solid once past it */
       const header = document.querySelector("[data-mf-header]");
@@ -332,6 +433,7 @@ const actionHref = action.href.includes("#") ? action.href.slice(action.href.ind
       const londonParts = (date) => {
         const parts = new Intl.DateTimeFormat("en-GB", {
           timeZone: "Europe/London",
+          year: "numeric",
           month: "numeric",
           day: "numeric",
           hour: "numeric",
@@ -339,7 +441,21 @@ const actionHref = action.href.includes("#") ? action.href.slice(action.href.ind
           hourCycle: "h23",
         }).formatToParts(date);
         const get = (type) => Number(parts.find((part) => part.type === type)?.value ?? 0);
-        return { month: get("month"), day: get("day"), minutes: get("hour") * 60 + get("minute") };
+        const pad = (value) => String(value).padStart(2, "0");
+        return {
+          month: get("month"),
+          day: get("day"),
+          minutes: get("hour") * 60 + get("minute"),
+          iso: `${get("year")}-${pad(get("month"))}-${pad(get("day"))}`,
+        };
+      };
+      /* What the box office lists for one day, where it departs from the
+         season's hours: no tickets at all, or a shorter entry window. */
+      const exceptionFor = (iso) => {
+        if (!dayTickets || iso < dayTickets.from || iso > dayTickets.to) return null;
+        if (dayTickets.noSale.includes(iso)) return { closed: true };
+        const entry = dayTickets.entryExceptions.find((item) => item.date === iso)?.entry;
+        return entry ? { entry } : null;
       };
       const seasonOf = ({ month, day }) => {
         const [startMonth, startDay] = summerSeason.start;
@@ -354,10 +470,18 @@ const actionHref = action.href.includes("#") ? action.href.slice(action.href.ind
         const season = seasonOf(today);
         const hours = groundsToday[season];
         const stillOpenToday = today.minutes < hours.closesAt;
-        const tomorrow = groundsToday[seasonOf(londonParts(new Date(now.getTime() + 86400000)))];
-        const line = stillOpenToday
-          ? `Open today ${hours.opens} to ${hours.closes}. Last admission ${hours.lastEntry}.`
-          : `Open tomorrow ${tomorrow.opens} to ${tomorrow.closes}.`;
+        const nextDay = londonParts(new Date(now.getTime() + 86400000));
+        const tomorrow = groundsToday[seasonOf(nextDay)];
+        const day = stillOpenToday ? today : nextDay;
+        const word = stillOpenToday ? "today" : "tomorrow";
+        const exception = exceptionFor(day.iso);
+        const line = exception?.closed
+          ? `No Trails & Gardens tickets are on sale for ${word}.`
+          : exception?.entry
+            ? `Open ${word}. Entry to Trails & Gardens ${exception.entry}.`
+            : stillOpenToday
+              ? `Open today ${hours.opens} to ${hours.closes}. Last admission ${hours.lastEntry}.`
+              : `Open tomorrow ${tomorrow.opens} to ${tomorrow.closes}.`;
         document.querySelectorAll("[data-mf-today]").forEach((el) => {
           el.textContent = line;
         });
@@ -424,7 +548,10 @@ const actionHref = action.href.includes("#") ? action.href.slice(action.href.ind
       document.querySelectorAll("[data-mf-open-enquiry]").forEach((btn) => {
         btn.addEventListener("click", () => {
           const topic = btn.getAttribute("data-mf-open-enquiry");
-          if (topicSelect && topic) topicSelect.value = topic;
+          if (topicSelect && topic) {
+            topicSelect.value = topic;
+            topicSelect.form?.dispatchEvent(new Event("mf:topic"));
+          }
           setMenu(false);
           if (enquiryDialog && typeof enquiryDialog.showModal === "function" && !enquiryDialog.open) {
             enquiryDialog.showModal();
@@ -449,32 +576,47 @@ const actionHref = action.href.includes("#") ? action.href.slice(action.href.ind
         });
       }
 
+      /* Each enquiry type has one team behind it. The form says which before
+         anything is sent, and the message is addressed to that team alone. */
+      const teamFor = (topic) => enquiryTeams[enquiryRoutes[topic]] || enquiryTeams.estate;
+
       document.querySelectorAll("[data-mf-enquiry-form]").forEach((form) => {
         const statusEl = form.querySelector("[data-mf-form-status]");
+        const routeNote = form.querySelector("[data-mf-route-note]");
+        const topicField = form.querySelector('[name="topic"]');
+        const showRoute = () => {
+          if (routeNote && topicField) routeNote.textContent = `Goes to ${teamFor(topicField.value).name}.`;
+        };
+        showRoute();
+        topicField?.addEventListener("change", showRoute);
+        form.addEventListener("mf:topic", showRoute);
+
         form.addEventListener("submit", (e) => {
           e.preventDefault();
           if (!form.reportValidity()) return;
           const fd = new FormData(form);
           const topic = String(fd.get("topic") || "Estate enquiry");
+          const team = teamFor(topic);
           const name = String(fd.get("name") || "").trim();
           const subject = `${topic} enquiry: ${name}`;
           const body = [
             `Name: ${name}`,
             `Telephone: ${fd.get("phone") || ""}`,
-            `Enquiry area: ${topic}`,
+            `Enquiry: ${topic}`,
             `Preferred date: ${fd.get("date") || "Flexible"}`,
-            `Estimated guests: ${fd.get("guests") || "30"}`,
+            `Estimated guests: ${fd.get("guests") || "Not given"}`,
             `Notes: ${fd.get("notes") || "None"}`,
           ].join("\n");
-          const url = `mailto:info@montaltoestate.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+          const url = `mailto:${team.email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
           const ev = new CustomEvent("mm:enquiry", {
             cancelable: true,
-            detail: { to: "info@montaltoestate.com", subject, body, url },
+            detail: { to: team.email, subject, body, url },
           });
-          const notHandled = window.dispatchEvent(ev);
-          if (notHandled && statusEl) {
-            statusEl.textContent = "Enquiry prepared. Email info@montaltoestate.com or call 028 9756 6100.";
+          window.dispatchEvent(ev);
+          if (statusEl) {
+            statusEl.textContent = `Ready for ${team.name}: ${team.email}, or call 028 9756 6100.`;
           }
+          emitJourney("action", { action: "enquiry_submit", team: enquiryRoutes[topic] || "estate", topic });
         });
       });
 

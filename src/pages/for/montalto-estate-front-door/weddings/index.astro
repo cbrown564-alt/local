@@ -2,7 +2,11 @@
 import MontaltoShell from "../../../../concepts/montalto-estate-front-door/MontaltoShell.astro";
 import MfBand from "../../../../concepts/montalto-estate-front-door/MfBand.astro";
 import MfOnward from "../../../../concepts/montalto-estate-front-door/MfOnward.astro";
-import { BASE_ROUTE, ESTATE_CONTACT } from "../../../../concepts/montalto-estate-front-door/estate-data";
+import {
+  ESTATE_CONTACT,
+  WEDDING_DAY,
+  WEDDING_FACTS,
+} from "../../../../concepts/montalto-estate-front-door/estate-data";
 ---
 
 <MontaltoShell
@@ -25,93 +29,127 @@ import { BASE_ROUTE, ESTATE_CONTACT } from "../../../../concepts/montalto-estate
       Celebrate across 18th-century Georgian Montalto House, The Carriage Rooms stone courtyard, and the private walled gardens reserved solely for your guests.
     </p>
     <div class="mf-band-actions">
-      <a
-        class="mf-btn-solid"
-        href={ESTATE_CONTACT.carriageHref}
-        target="_blank"
-        rel="noopener noreferrer"
-        style="--btn-bg: #7A2E3F;"
-      >
-        Explore The Carriage Rooms
-      </a>
-      <a class="mf-btn-outline-light" href="#wedding-enquiry">
+      <a class="mf-btn-solid" href="#wedding-enquiry" style="--btn-bg: #7A2E3F;">
         Arrange a private viewing
+      </a>
+      <a class="mf-btn-outline-light" href="#the-day">
+        See how the day unfolds
       </a>
     </div>
   </MfBand>
 
-  <!-- Two Signature Wedding Spaces, One Estate -->
-  <section class="mf-section" aria-labelledby="wedding-spaces-title">
+  <nav class="mf-subnav" aria-label="On this page">
+    <ul class="mf-subnav-list">
+      {WEDDING_DAY.map((part) => (
+        <li><a href={`#${part.id}`}>{part.label}</a></li>
+      ))}
+      <li><a href="#good-to-know">Good to know</a></li>
+      <li><a href="#wedding-enquiry">Arrange a viewing</a></li>
+    </ul>
+  </nav>
+
+  <!-- The whole day on one page: ceremony, reception, evening and stay -->
+  <section class="mf-section" id="the-day" aria-labelledby="the-day-title">
     <div class="mf-wrap">
       <div class="mf-section-head">
-        <h2 id="wedding-spaces-title">Two historic settings, one private estate</h2>
+        <h2 id="the-day-title">Your day, from the vows to breakfast the next morning</h2>
         <p>
-          Couples celebrating at Montalto enjoy private access to our restored stone courtyard venue, Georgian reception rooms, estate accommodation, and walled gardens.
+          The Carriage Rooms host one celebration a day, so every room, garden and member of the team here is yours from the first arrival to the last dance.
         </p>
       </div>
 
-      <div class="mf-grid-3">
-        <article class="mf-item-block" style="--item-accent: #7A2E3F;">
-          <h3>The Carriage Rooms</h3>
-          <p class="mf-item-meta">Dedicated wedding courtyard · thecarriagerooms.com</p>
-          <p>
-            Restored historic stone courtyard venue with vaulted ceilings, walled garden access, and a dedicated wedding team guiding every step from ceremony to evening reception.
-          </p>
-        </article>
-
-        <article class="mf-item-block" style="--item-accent: #7A2E3F;">
-          <h3>Montalto House &amp; Accommodation</h3>
-          <p class="mf-item-meta">18th-century Georgian manor · Private stays</p>
-          <p>
-            Host intimate pre-wedding dinners, morning preparations, and private overnight stays for close family and friends overlooking the lake and parkland lawns.
-          </p>
-        </article>
-
-        <article class="mf-item-block" style="--item-accent: #8E681E;">
-          <h3>Engagement Packages</h3>
-          <p class="mf-item-meta">Private estate moments · Tailored hospitality</p>
-          <p>
-            Plan a private proposal across the walled gardens, lakeside walks, or Georgian house rooms with bespoke seasonal dining arranged by our estate hospitality team.
-          </p>
-        </article>
-      </div>
+      <ol class="mf-day">
+        {WEDDING_DAY.map((part, index) => (
+          <li class="mf-day-part" id={part.id}>
+            <p class="mf-day-step">
+              <span aria-hidden="true">{String(index + 1).padStart(2, "0")}</span>
+              {part.label}
+            </p>
+            <div class="mf-day-body">
+              <h3>{part.title}</h3>
+              <p class="mf-day-lead">{part.lead}</p>
+              <ul class="mf-day-places">
+                {part.places.map((place) => (
+                  <li>
+                    <p class="mf-day-place">{place.name}</p>
+                    <p class="mf-day-fact">{place.fact}</p>
+                    <p class="mf-day-detail">{place.detail}</p>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          </li>
+        ))}
+      </ol>
     </div>
   </section>
 
-  <!-- Verified Guest Quote + Structured Viewing Form -->
-  <section class="mf-section mf-section-linen" id="wedding-enquiry" aria-labelledby="wedding-enquiry-title">
+  <!-- The practical answers couples ask for first -->
+  <section class="mf-section mf-section-linen" id="good-to-know" aria-labelledby="good-to-know-title">
     <div class="mf-wrap mf-grid-2">
       <div>
+        <div class="mf-section-head">
+          <h2 id="good-to-know-title">Good to know before you visit</h2>
+          <p>No two weddings here are the same, so there are no set packages: your day is priced and planned around you.</p>
+        </div>
+
         <blockquote class="mf-quote">
           <p>"It felt like 10-star service. Would highly recommend."</p>
           <footer>Mr and Mrs Hewitt-Brown</footer>
         </blockquote>
 
-        <p style="margin: 24px 0 20px; color: var(--ink-muted);">
-          Whether you are looking to book a private viewing of The Carriage Rooms, check Montalto House accommodation availability, or enquire about an engagement package, our team responds within 24 hours.
-        </p>
-
-        <div class="mf-band-actions">
+        <div class="mf-band-actions" style="margin-top: 28px;">
           <a
-            class="mf-btn-solid"
+            class="mf-btn-outline-dark"
             href={ESTATE_CONTACT.carriageHref}
             target="_blank"
             rel="noopener noreferrer"
-            style="--btn-bg: #7A2E3F;"
           >
-            Visit The Carriage Rooms site
+            Real weddings at The Carriage Rooms
           </a>
-          <a class="mf-btn-outline-dark" href={`${BASE_ROUTE}/private-and-corporate/`}>
-            Private celebrations &amp; accommodation
-          </a>
+          <button type="button" class="mf-btn-outline-dark" data-mf-open-enquiry="Engagement Package">
+            Planning a proposal?
+          </button>
         </div>
       </div>
 
+      <dl class="mf-ledger">
+        {WEDDING_FACTS.map((fact) => (
+          <div class="mf-ledger-row">
+            <dt>{fact.term}</dt>
+            <dd>{fact.detail}</dd>
+          </div>
+        ))}
+      </dl>
+    </div>
+  </section>
+
+  <!-- Viewing enquiry, addressed to the weddings and events team -->
+  <section class="mf-section" id="wedding-enquiry" aria-labelledby="wedding-enquiry-title">
+    <div class="mf-wrap mf-grid-2">
+      <div>
+        <div class="mf-section-head">
+          <h2 id="wedding-enquiry-title">Arrange a private viewing</h2>
+          <p>
+            Viewings are by appointment, so the venue is yours to walk through. Tell us a little about your day and the weddings and events team will arrange a time with you.
+          </p>
+        </div>
+        <dl class="mf-ledger">
+          <div class="mf-ledger-row">
+            <dt>Weddings &amp; events team</dt>
+            <dd>
+              <a href="mailto:info@thecarriagerooms.com">info@thecarriagerooms.com</a> · <a href={ESTATE_CONTACT.phoneHref}>{ESTATE_CONTACT.phone}</a>
+            </dd>
+          </div>
+          <div class="mf-ledger-row">
+            <dt>Where to find us</dt>
+            <dd>The Carriage Rooms, Montalto Estate, Spa Road, Ballynahinch, BT24 8PT</dd>
+          </div>
+        </dl>
+      </div>
+
       <div class="mf-enquiry-panel">
-        <h2 id="wedding-enquiry-title">Arrange a private viewing</h2>
-        <p>
-          Share your preferred season, venue interest, and estimated guest count. We reply within 24 hours.
-        </p>
+        <h3 class="mf-enquiry-title">Tell us about your day</h3>
         <form class="mf-form" data-mf-enquiry-form novalidate>
           <div class="mf-form-row">
             <label class="mf-field">
@@ -125,11 +163,11 @@ import { BASE_ROUTE, ESTATE_CONTACT } from "../../../../concepts/montalto-estate
           </div>
           <div class="mf-form-row">
             <label class="mf-field">
-              <span>Venue interest</span>
+              <span>I am asking about</span>
               <select name="topic">
-                <option value="The Carriage Rooms">The Carriage Rooms</option>
-                <option value="Weddings & Montalto House">Montalto House &amp; Accommodation</option>
-                <option value="Engagement Package">Engagement Package</option>
+                <option value="Wedding at The Carriage Rooms">A wedding at The Carriage Rooms</option>
+                <option value="Wedding stay at Montalto House">Staying at Montalto House</option>
+                <option value="Engagement Package">An engagement package</option>
               </select>
             </label>
             <label class="mf-field">
@@ -140,7 +178,7 @@ import { BASE_ROUTE, ESTATE_CONTACT } from "../../../../concepts/montalto-estate
           <div class="mf-form-row">
             <label class="mf-field">
               <span>Estimated guests</span>
-              <input type="number" name="guests" min="2" max="250" value="110" />
+              <input type="number" name="guests" min="2" max="180" value="110" />
             </label>
             <label class="mf-field">
               <span>Notes</span>
@@ -151,6 +189,7 @@ import { BASE_ROUTE, ESTATE_CONTACT } from "../../../../concepts/montalto-estate
             <button type="submit" class="mf-btn-solid" style="--btn-bg: #7A2E3F;">
               Prepare wedding enquiry
             </button>
+            <p class="mf-form-route" data-mf-route-note></p>
             <p class="mf-form-status" role="status" aria-live="polite" data-mf-form-status></p>
           </div>
         </form>

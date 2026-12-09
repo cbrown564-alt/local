@@ -1,0 +1,82 @@
+---
+/* The estate described for search engines: where it is, how to reach it, and
+   the hours of each season with the dates that season runs between, so a
+   result shows winter hours in winter without anyone editing a listing.
+
+   Built from the same constants the pages read, so the visible hours and the
+   machine-readable ones cannot drift apart. Events are added by MfWhatsOn on
+   the pages that list them. One-off days (Christmas Eve's shorter entry, the
+   days with no tickets on sale) are left out until the estate confirms the
+   gate times for them: a wrong "closed" in a search result costs more than a
+   missing one. */
+import { ESTATE_CONTACT, GROUNDS_TODAY, SUMMER_SEASON } from "./estate-data";
+import { londonDate } from "./whats-on-view";
+
+const today = londonDate();
+const year = Number(today.slice(0, 4));
+const pad = (value: number) => String(value).padStart(2, "0");
+const [startMonth, startDay] = SUMMER_SEASON.start;
+const [endMonth, endDay] = SUMMER_SEASON.end;
+
+const summerStart = (y: number) => `${y}-${pad(startMonth)}-${pad(startDay)}`;
+const summerEnd = (y: number) => `${y}-${pad(endMonth)}-${pad(endDay)}`;
+const dayAfter = (iso: string) => {
+  const date = new Date(`${iso}T12:00:00Z`);
+  date.setUTCDate(date.getUTCDate() + 1);
+  return date.toISOString().slice(0, 10);
+};
+const dayBefore = (iso: string) => {
+  const date = new Date(`${iso}T12:00:00Z`);
+  date.setUTCDate(date.getUTCDate() - 1);
+  return date.toISOString().slice(0, 10);
+};
+
+/* The season in force today, then the one after it. */
+const beforeSummer = today < summerStart(year);
+const inSummer = !beforeSummer && today <= summerEnd(year);
+const seasons = inSummer
+  ? [
+      { key: "summer" as const, from: summerStart(year), through: summerEnd(year) },
+      { key: "winter" as const, from: dayAfter(summerEnd(year)), through: dayBefore(summerStart(year + 1)) },
+    ]
+  : beforeSummer
+    ? [
+        { key: "winter" as const, from: dayAfter(summerEnd(year - 1)), through: dayBefore(summerStart(year)) },
+        { key: "summer" as const, from: summerStart(year), through: summerEnd(year) },
+      ]
+    : [
+        { key: "winter" as const, from: dayAfter(summerEnd(year)), through: dayBefore(summerStart(year + 1)) },
+        { key: "summer" as const, from: summerStart(year + 1), through: summerEnd(year + 1) },
+      ];
+
+const clock24 = (minutes: number) => `${pad(Math.floor(minutes / 60))}:${pad(minutes % 60)}`;
+
+const estate = {
+  "@context": "https://schema.org",
+  "@type": "TouristAttraction",
+  "@id": `${ESTATE_CONTACT.estateHref}#estate`,
+  name: "Montalto Estate",
+  url: ESTATE_CONTACT.estateHref,
+  telephone: ESTATE_CONTACT.phoneHref.replace("tel:", ""),
+  email: ESTATE_CONTACT.email,
+  address: {
+    "@type": "PostalAddress",
+    streetAddress: "Spa Road",
+    addressLocality: "Ballynahinch",
+    addressRegion: "County Down",
+    postalCode: "BT24 8PT",
+    addressCountry: "GB",
+  },
+  isAccessibleForFree: false,
+  openingHoursSpecification: seasons.map((season) => ({
+    "@type": "OpeningHoursSpecification",
+    dayOfWeek: ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"],
+    opens: "09:30",
+    closes: clock24(GROUNDS_TODAY[season.key].closesAt),
+    validFrom: season.from,
+    validThrough: season.through,
+  })),
+};
+---
+
+<script type="application/ld+json" is:inline set:html={JSON.stringify(estate)} />

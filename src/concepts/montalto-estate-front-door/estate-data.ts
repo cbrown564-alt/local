@@ -208,7 +208,7 @@ export const MAP_EXPERIENCES: MapExperience[] = [
     actionLabel: "Visit The Carriage Rooms",
     actionHref: ESTATE_CONTACT.carriageHref,
     actionExternal: true,
-    enquiryTopic: "Weddings & Montalto House",
+    enquiryTopic: "Wedding at The Carriage Rooms",
   },
   {
     id: "corporate",
@@ -377,3 +377,104 @@ export const SEASONAL_HOURS = {
     shop: "Monday to Sunday, 9:30am to 4:30pm",
   },
 };
+
+/* ---------------------------------------------------------------------------
+   Who answers what.
+
+   The estate publishes an inbox for each team, and each enquiry type belongs to one of
+   them: weddings and anything held in The Carriage Rooms go to the weddings
+   and events team (thecarriagerooms.com/contact), school and nursery visits to
+   the ticket office (montaltoestate.com/plan-your-visit/groups), and house
+   hire, groups, film and everything else to the estate office
+   (montaltoestate.com/contact), with gift vouchers to the shop. Keys are the
+   `value`s the enquiry forms send.
+   --------------------------------------------------------------------------- */
+
+export interface EnquiryTeam {
+  /** How the form names the team, after "Goes to". */
+  name: string;
+  email: string;
+}
+
+export const ENQUIRY_TEAMS = {
+  weddings: { name: "the weddings and events team at The Carriage Rooms", email: "info@thecarriagerooms.com" },
+  estate: { name: "the Montalto Estate office", email: ESTATE_CONTACT.email },
+  tickets: { name: "the Montalto ticket office", email: ESTATE_CONTACT.ticketsEmail },
+  shop: { name: "The Shop at Montalto", email: ESTATE_CONTACT.shopEmail },
+} as const satisfies Record<string, EnquiryTeam>;
+
+export const ENQUIRY_ROUTES: Record<string, keyof typeof ENQUIRY_TEAMS> = {
+  "Wedding at The Carriage Rooms": "weddings",
+  "Wedding stay at Montalto House": "weddings",
+  "The Carriage Rooms": "weddings",
+  "Conference at The Carriage Rooms": "weddings",
+  "Engagement Package": "estate",
+  "Private & Corporate Events": "estate",
+  "Montalto House Accommodation": "estate",
+  "Montalto House Afternoon Tea": "estate",
+  "Groups & Schools": "estate",
+  "Film & TV Location Hire": "estate",
+  "Café & Shop Gift Vouchers": "shop",
+  "School & Nursery Visit": "tickets",
+};
+
+/* ---------------------------------------------------------------------------
+   The wedding day, in the order a couple lives it. Every capacity, room name
+   and policy is as published on thecarriagerooms.com (ceremony, reception,
+   evening party, accommodation, food and drink, and wedding FAQs pages).
+   --------------------------------------------------------------------------- */
+
+export const WEDDING_DAY = [
+  {
+    id: "ceremony",
+    label: "Ceremony",
+    title: "Three settings for your vows",
+    lead: "Licensed for religious weddings, civil marriages, civil partnerships and humanist weddings.",
+    places: [
+      { name: "The Banquet Hall", fact: "Up to 180 guests", detail: "Stone walls and exposed beams inside the listed Carriage Rooms." },
+      { name: "The Walled Garden", fact: "Outdoors in the warmer months", detail: "A flowering arch, fountain and glasshouse, with an indoor option if the weather turns." },
+      { name: "The Boathouse", fact: "Up to 12 people", detail: "Beside the lake with Montalto House behind you. Weather dependent." },
+    ],
+  },
+  {
+    id: "reception",
+    label: "Reception",
+    title: "Drinks in The Orangery, dinner in the hall",
+    lead: "Guests are welcomed in The Orangery and drift through The Garden Room and Walled Garden before the wedding breakfast.",
+    places: [
+      { name: "The Orangery & Garden Room", fact: "Drinks reception", detail: "Bright rooms opening onto the Walled Garden and the meadow beyond." },
+      { name: "The Banquet Hall", fact: "Up to 180 guests", detail: "Original stone walls, sculpted arches and wooden beams of an 18th-century mill." },
+      { name: "Your caterer", fact: "No set packages", detail: "Menus are written with you by Yellow Door, Posh Nosh, Olive & Vine, Top Nosh or Arbutus." },
+    ],
+  },
+  {
+    id: "evening",
+    label: "Evening",
+    title: "Downstairs to The Sawmill",
+    lead: "After the wedding breakfast you walk straight into your first dance.",
+    places: [
+      { name: "The Sawmill", fact: "Sprung dance floor", detail: "Lighting and sound tailored to your band or DJ, with generous seating." },
+      { name: "The Bar", fact: "Just off the main room", detail: "Standing room only, so the party stays together." },
+      { name: "Evening guests", fact: "Welcome", detail: "Invite additional guests to join you for the evening." },
+    ],
+  },
+  {
+    id: "stay",
+    label: "Stay",
+    title: "Wake up in Montalto House",
+    lead: "The Georgian house by the lake is an optional extra for the night of your wedding.",
+    places: [
+      { name: "Nine ensuite bedrooms", fact: "Up to 18 guests", detail: "Each double room is finished differently." },
+      { name: "The library", fact: "A nightcap after the party", detail: "Somewhere quiet to go over the day." },
+      { name: "The family kitchen", fact: "Breakfast together", detail: "Home-cooked or continental, then a stroll around the lake and gardens." },
+    ],
+  },
+] as const;
+
+export const WEDDING_FACTS = [
+  { term: "Yours alone", detail: "One celebration a day. The Carriage Rooms and all their grounds are exclusively yours for the whole day." },
+  { term: "Guest numbers", detail: "Up to 180 guests including the wedding party, and generally from around 50. Smaller days are welcome to ask." },
+  { term: "Holding a date", detail: "A date is held provisionally for two weeks." },
+  { term: "Viewings", detail: "By appointment, so the venue is yours to walk through." },
+  { term: "Catering", detail: "Venue hire does not include catering. Our approved caterers quote for a menu written around you." },
+] as const;

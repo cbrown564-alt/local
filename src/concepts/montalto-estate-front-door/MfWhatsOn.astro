@@ -1,0 +1,237 @@
+---
+/* What's on, from the box office snapshot that
+   tools/pipeline/sync-montalto-whats-on.mjs writes.
+
+   The list is complete as built. The script at the foot then re-reads each
+   listing against today's date at the estate, so a date that has passed since
+   the last sync drops away and "sold out" never trails a day behind. */
+import snapshot from "./whats-on.json";
+import { ESTATE_CONTACT } from "./estate-data";
+import {
+  describeDayTickets,
+  describeShow,
+  londonDate,
+  plainDay,
+  type DayTickets,
+  type Show,
+} from "./whats-on-view";
+
+interface Props {
+  id?: string;
+  heading?: string;
+  /** Show this many listings; the rest stay behind the box office link. */
+  limit?: number;
+  linen?: boolean;
+}
+
+const { id = "whats-on", heading = "What's on at Montalto", limit, linen = false } = Astro.props;
+
+const today = londonDate();
+const dayTickets = snapshot.dayTickets as DayTickets | null;
+const listings = (snapshot.shows as Show[])
+  .map((show) => ({ show, view: describeShow(show, today) }))
+  .filter((listing) => listing.view !== null)
+  .map((listing) => ({ show: listing.show, view: listing.view! }))
+  /* What can still be booked comes first; what has sold out stays listed
+     below it, so nobody goes hunting for a ticket that is not there. */
+  .sort(
+    (a, b) =>
+      Number(a.view.state === "sold-out") - Number(b.view.state === "sold-out") ||
+      a.view.first.localeCompare(b.view.first),
+  );
+
+/* The box office names its venues in full; beside an event title only the
+   room matters, and not at all when it repeats the title. */
+const venueLabel = (show: Show) => {
+  const venue = show.venue.replace(/\s+at Montalto$/i, "").trim();
+  return venue === "Montalto Estate" || show.name.startsWith(venue) ? "" : venue;
+};
+
+const updated = plainDay(snapshot.fetchedAt.slice(0, 10));
+const dayTicketLine = dayTickets ? describeDayTickets(dayTickets, today, "today") : "";
+
+const place = {
+  "@type": "Place",
+  name: "Montalto Estate",
+  address: {
+    "@type": "PostalAddress",
+    streetAddress: "Spa Road",
+    addressLocality: "Ballynahinch",
+    addressRegion: "County Down",
+    postalCode: "BT24 8PT",
+    addressCountry: "GB",
+  },
+};
+
+const eventData = {
+  "@context": "https://schema.org",
+  "@graph": listings.map(({ show, view }) => {
+    const days = show.days.filter((day) => day.date >= today);
+    return {
+      "@type": "Event",
+      name: show.name,
+      description: show.summary,
+      startDate: `${view.first}T${days[0].times[0]}`,
+      endDate: view.last,
+      eventStatus: "https://schema.org/EventScheduled",
+      eventAttendanceMode: "https://schema.org/OfflineEventAttendanceMode",
+      location: place,
+      organizer: { "@type": "Organization", name: "Montalto Estate", url: ESTATE_CONTACT.estateHref },
+      offers: {
+        "@type": "Offer",
+        url: show.url,
+        availability:
+          view.state === "sold-out" ? "https://schema.org/SoldOut" : "https://schema.org/InStock",
+      },
+    };
+  }),
+};
+---
+
+<section
+  class:list={["mf-section", linen && "mf-section-linen"]}
+  id={id}
+  aria-labelledby={`${id}-title`}
+  data-mf-whatson
+  data-limit={limit}
+>
+  <div class="mf-wrap">
+    <div class="mf-section-head mf-whatson-head">
+      <h2 id={`${id}-title`}>{heading}</h2>
+      <p>Dates and availability from our box office, updated {updated}.</p>
+    </div>
+
+    {dayTickets && (
+      <div class="mf-daytickets" data-mf-journey="trails" data-mf-surface="whats-on">
+        <p>
+          <strong>Trails &amp; Gardens day tickets</strong>
+          <span data-mf-daytickets data-tickets={JSON.stringify(dayTickets)}>
+            {dayTicketLine || "Pre-booking is not required."}
+          </span>
+        </p>
+        <a class="mf-btn-solid" href={dayTickets.url} target="_blank" rel="noopener noreferrer">
+          Book day tickets
+        </a>
+      </div>
+    )}
+
+    <ol class="mf-event-list" data-mf-surface="whats-on">
+      {listings.map(({ show, view }, index) => (
+        <li
+          class="mf-event"
+          data-mf-event
+          data-state={view.state}
+          data-days={JSON.stringify(show.days)}
+          hidden={limit !== undefined && index >= limit}
+        >
+          <p class="mf-event-date" aria-hidden="true">
+            <span data-ev="badge-top">{view.badge.top}</span>
+            <span data-ev="badge-bottom">{view.badge.bottom}</span>
+          </p>
+          <div class="mf-event-body">
+            <h3>{show.name}</h3>
+            <p class="mf-event-when">
+              <span data-ev="when">{view.when}</span>
+              {venueLabel(show) && <span class="mf-event-venue">{venueLabel(show)}</span>}
+            </p>
+            <p class="mf-event-summary">{show.summary}</p>
+          </div>
+          <div class="mf-event-side">
+            <p class="mf-event-state" data-ev="state">{view.stateLabel}</p>
+            <p class="mf-event-next" data-ev="next" hidden={!view.next}>{view.next}</p>
+            <a
+              class="mf-btn-outline-dark mf-event-cta"
+              href={show.url}
+              target="_blank"
+              rel="noopener noreferrer"
+              data-ev="cta"
+              hidden={view.state === "sold-out"}
+            >
+              Book<span class="mf-visually-hidden"> {show.name}</span>
+            </a>
+          </div>
+        </li>
+      ))}
+    </ol>
+
+    <p class="mf-event-empty" data-ev-empty hidden={listings.length > 0}>
+      Nothing further is listed at the moment. New dates are added to the box office through the year.
+    </p>
+
+    <p class="mf-whatson-foot">
+      <a href={ESTATE_CONTACT.ticketsHref} target="_blank" rel="noopener noreferrer" data-mf-surface="whats-on">
+        See everything at the box office
+      </a>
+    </p>
+  </div>
+
+  <script type="application/ld+json" is:inline set:html={JSON.stringify(eventData)} />
+</section>
+
+<script>
+  import {
+    describeDayTickets,
+    describeShow,
+    londonDate,
+    type DayTickets,
+    type Show,
+    type ShowDay,
+  } from "./whats-on-view";
+
+  const now = new Date();
+  const today = londonDate(now);
+  const tomorrow = londonDate(new Date(now.getTime() + 86_400_000));
+  const londonHour = Number(
+    new Intl.DateTimeFormat("en-GB", { timeZone: "Europe/London", hour: "numeric", hourCycle: "h23" }).format(now),
+  );
+
+  document.querySelectorAll<HTMLElement>("[data-mf-whatson]").forEach((root) => {
+    const limit = Number(root.dataset.limit) || Infinity;
+    let shown = 0;
+
+    root.querySelectorAll<HTMLElement>("[data-mf-event]").forEach((item) => {
+      const set = (key: string) => item.querySelector<HTMLElement>(`[data-ev="${key}"]`);
+      let days: ShowDay[] = [];
+      try {
+        days = JSON.parse(item.dataset.days ?? "[]");
+      } catch {
+        return;
+      }
+      const view = describeShow({ days } as Show, today);
+      if (!view || shown >= limit) {
+        item.hidden = true;
+        return;
+      }
+      shown += 1;
+      item.hidden = false;
+      item.dataset.state = view.state;
+      set("badge-top")!.textContent = view.badge.top;
+      set("badge-bottom")!.textContent = view.badge.bottom;
+      set("when")!.textContent = view.when;
+      set("state")!.textContent = view.stateLabel;
+      const next = set("next")!;
+      next.textContent = view.next;
+      next.hidden = !view.next;
+      set("cta")!.hidden = view.state === "sold-out";
+    });
+
+    const empty = root.querySelector<HTMLElement>("[data-ev-empty]");
+    if (empty) empty.hidden = shown > 0;
+
+    /* After last admission the useful answer is tomorrow's. */
+    const line = root.querySelector<HTMLElement>("[data-mf-daytickets]");
+    if (line?.dataset.tickets) {
+      try {
+        const tickets: DayTickets = JSON.parse(line.dataset.tickets);
+        const text =
+          londonHour >= 15
+            ? describeDayTickets(tickets, tomorrow, "tomorrow")
+            : describeDayTickets(tickets, today, "today");
+        /* Past the last day the snapshot covers, say only what always holds. */
+        line.textContent = text || "Pre-booking is not required.";
+      } catch {
+        /* The built line stands. */
+      }
+    }
+  });
+</script>
