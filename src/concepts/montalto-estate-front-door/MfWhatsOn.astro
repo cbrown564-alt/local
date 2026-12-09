@@ -7,6 +7,8 @@
    the last sync drops away and "sold out" never trails a day behind. */
 import snapshot from "./whats-on.json";
 import { ESTATE_CONTACT } from "./estate-data";
+import MfGlyph from "./MfGlyph.astro";
+import type { GlyphName } from "./glyphs";
 import {
   describeDayTickets,
   describeShow,
@@ -45,6 +47,17 @@ const listings = (snapshot.shows as Show[])
 const venueLabel = (show: Show) => {
   const venue = show.venue.replace(/\s+at Montalto$/i, "").trim();
   return venue === "Montalto Estate" || show.name.startsWith(venue) ? "" : venue;
+};
+
+/* A glyph for the kind of event, read from how the box office words it. Tea
+   comes first: a festive tea is still a tea. */
+const eventGlyph = (show: Show): GlyphName => {
+  const words = `${show.name} ${show.venue}`;
+  if (/\btea\b|luncheon|\bbites\b|supper|dinner/i.test(words)) return "teastand";
+  if (/\btour\b/i.test(words)) return "corporate";
+  if (/\btrail\b|\bwalk\b/i.test(words)) return "route";
+  if (/christmas|festive|santa|carol|wreath/i.test(words)) return "holly";
+  return "ticket";
 };
 
 const updated = plainDay(snapshot.fetchedAt.slice(0, 10));
@@ -103,12 +116,15 @@ const eventData = {
 
     {dayTickets && (
       <div class="mf-daytickets" data-mf-journey="trails" data-mf-surface="whats-on">
-        <p>
-          <strong>Trails &amp; Gardens day tickets</strong>
-          <span data-mf-daytickets data-tickets={JSON.stringify(dayTickets)}>
-            {dayTicketLine || "Pre-booking is not required."}
-          </span>
-        </p>
+        <div class="mf-daytickets-lead">
+          <MfGlyph name="ticket" size={44} />
+          <p>
+            <strong>Trails &amp; Gardens day tickets</strong>
+            <span data-mf-daytickets data-tickets={JSON.stringify(dayTickets)}>
+              {dayTicketLine || "Pre-booking is not required."}
+            </span>
+          </p>
+        </div>
         <a class="mf-btn-solid" href={dayTickets.url} target="_blank" rel="noopener noreferrer">
           Book day tickets
         </a>
@@ -131,6 +147,7 @@ const eventData = {
           <div class="mf-event-body">
             <h3>{show.name}</h3>
             <p class="mf-event-when">
+              <MfGlyph name={eventGlyph(show)} size={20} />
               <span data-ev="when">{view.when}</span>
               {venueLabel(show) && <span class="mf-event-venue">{venueLabel(show)}</span>}
             </p>

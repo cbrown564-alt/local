@@ -11,6 +11,8 @@ import {
   SUMMER_SEASON,
 } from "./estate-data";
 import { ESTATE_NOTICES } from "./notices";
+import MfGlyph from "./MfGlyph.astro";
+import MfOrnament from "./MfOrnament.astro";
 import MfStructuredData from "./MfStructuredData.astro";
 import whatsOn from "./whats-on.json";
 import { londonDate } from "./whats-on-view";
@@ -70,6 +72,7 @@ const journeyPages = NAV_PAGES.map((page) => ({ id: page.id, href: page.href }))
           data-until={notice.until}
           hidden={!(notice.from <= builtOn && builtOn <= notice.until)}
         >
+          <MfGlyph name="notice" size={20} />
           <span>{notice.text}</span>
           {notice.link && <a href={notice.link.href}>{notice.link.label}</a>}
         </p>
@@ -153,6 +156,7 @@ const journeyPages = NAV_PAGES.map((page) => ({ id: page.id, href: page.href }))
             aria-current={activePage === item.id ? "page" : undefined}
             style={`--nav-accent: ${item.accent};`}
           >
+            <MfGlyph name={item.glyph} size={28} />
             <span class="mf-menu-label">{item.label}</span>
             <span class="mf-menu-fact">{item.fact}</span>
           </a>
@@ -162,6 +166,7 @@ const journeyPages = NAV_PAGES.map((page) => ({ id: page.id, href: page.href }))
           class:list={["mf-menu-link mf-menu-home", activePage === "home" && "is-active"]}
           aria-current={activePage === "home" ? "page" : undefined}
         >
+          <MfGlyph name="estate" size={28} />
           <span class="mf-menu-label">Estate home</span>
         </a>
       </nav>
@@ -198,25 +203,40 @@ const journeyPages = NAV_PAGES.map((page) => ({ id: page.id, href: page.href }))
   </main>
 
   <footer class="mf-footer">
+    <MfOrnament name="fern" class="mf-fern mf-fern-hang" />
     <div class="mf-wrap mf-footer-grid">
       <div class="mf-footer-brand-col">
         <a class="mf-footer-wordmark" href={`${BASE_ROUTE}/`}>Montalto Estate</a>
-        <p class="mf-footer-addr">{ESTATE_CONTACT.address}</p>
+        <p class="mf-footer-addr">
+          <MfGlyph name="pin" size={20} />
+          <span>{ESTATE_CONTACT.address}</span>
+        </p>
         <p class="mf-footer-contact">
-          <a href={ESTATE_CONTACT.phoneHref}>{ESTATE_CONTACT.phone}</a>
-          <span> · </span>
-          <a href={`mailto:${ESTATE_CONTACT.email}`}>{ESTATE_CONTACT.email}</a>
+          <MfGlyph name="phone" size={20} />
+          <span>
+            <a href={ESTATE_CONTACT.phoneHref}>{ESTATE_CONTACT.phone}</a>
+            <span> · </span>
+            <a href={`mailto:${ESTATE_CONTACT.email}`}>{ESTATE_CONTACT.email}</a>
+          </span>
         </p>
         <p class="mf-footer-hours">
-          <span data-mf-today>Open 7 days a week from 9:30am.</span> Free on-site parking. No entrance fee for The Café or Shop.
+          <MfGlyph name="clock" size={20} />
+          <span>
+            <span data-mf-today>Open 7 days a week from 9:30am.</span> Free on-site parking. No entrance fee for The Café or Shop.
+          </span>
         </p>
       </div>
 
-      <div class="mf-footer-col">
+      <div class="mf-footer-col mf-footer-legend">
         <h3>Experiences</h3>
         <ul>
           {NAV_PAGES.map((item) => (
-            <li><a href={item.href}>{item.label}</a></li>
+            <li>
+              <a href={item.href} style={`--nav-accent: ${item.accent};`}>
+                <MfGlyph name={item.glyph} size={22} />
+                {item.label}
+              </a>
+            </li>
           ))}
         </ul>
       </div>
@@ -251,6 +271,10 @@ const journeyPages = NAV_PAGES.map((page) => ({ id: page.id, href: page.href }))
           </li>
         </ul>
       </div>
+    </div>
+
+    <div class="mf-wrap mf-sprig-rule">
+      <MfOrnament name="sprig" />
     </div>
 
     <div class="mf-wrap mf-footer-bottom">

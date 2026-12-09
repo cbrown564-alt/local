@@ -4,6 +4,8 @@
    with carved colour-coded trail signposts, animated walking/driving SVG routes
    from the Spa Road Car Park, and direct links to each dedicated experience page. */
 import { MAP_EXPERIENCES } from "./estate-data";
+import MfGlyph from "./MfGlyph.astro";
+import MfNiche from "./MfNiche.astro";
 import MfPlate from "./MfPlate.astro";
 
 interface Props {
@@ -48,9 +50,9 @@ const activeDefault =
               style={`--post-accent: ${exp.accent}; --post-soft: ${exp.accentBg};`}
               data-mf-map-select={exp.id}
             >
-              <span class="mf-trail-swatch" aria-hidden="true"></span>
+              <MfGlyph name={exp.glyph} size={24} />
               <span class="mf-trail-name">{exp.signpost}</span>
-              <span class="mf-trail-arrow" aria-hidden="true">→</span>
+              <MfGlyph name="arrow" size={18} class="mf-trail-arrow" />
             </button>
           );
         })}
@@ -142,10 +144,15 @@ const activeDefault =
                 hidden={!isActive}
                 style={`--card-accent: ${exp.accent}; --card-soft: ${exp.accentBg};`}
               >
-                <div class="mf-wayfinder-accent-rule" aria-hidden="true"></div>
-                <p class="mf-wayfinder-loc">{exp.landmark}</p>
+                <div class="mf-wayfinder-head">
+                  <MfNiche name={exp.glyph} accent={exp.accent} />
+                  <p class="mf-wayfinder-loc">{exp.landmark}</p>
+                </div>
                 <h3 class="mf-wayfinder-title">{exp.headline}</h3>
-                <p class="mf-wayfinder-walk">{exp.walkNote}</p>
+                <p class="mf-wayfinder-walk">
+                  <MfGlyph name="route" size={20} />
+                  <span>{exp.walkNote}</span>
+                </p>
                 <p class="mf-wayfinder-body">{exp.summary}</p>
                 <p class="mf-wayfinder-essential">{exp.essential}</p>
 

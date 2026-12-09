@@ -2,6 +2,8 @@
    Every route, trail distance, opening hour, ticket price, supplier, and contact detail
    below is grounded in montaltoestate.com. */
 
+import type { GlyphName } from "./glyphs";
+
 export const BASE_ROUTE = "/for/montalto-estate-front-door";
 export const MEDIA_BASE = "/media/concepts/montalto-estate-front-door";
 
@@ -25,6 +27,9 @@ export interface NavPage {
   href: string;
   accent: string;
   accentSoft: string;
+  /* The area's emblem from the glyph library, shown wherever it is offered
+     as a choice. */
+  glyph: GlyphName;
   /* One line a first-time visitor can act on, shown wherever the five areas
      are offered as a choice rather than as a bare list of names. */
   fact: string;
@@ -37,6 +42,7 @@ export const NAV_PAGES: NavPage[] = [
     href: `${BASE_ROUTE}/trails-and-gardens/`,
     accent: "#1E5638",
     accentSoft: "#E6EFE9",
+    glyph: "trails",
     fact: "Five trails and three gardens. Adults £9.10.",
   },
   {
@@ -45,6 +51,7 @@ export const NAV_PAGES: NavPage[] = [
     href: `${BASE_ROUTE}/the-cafe/`,
     accent: "#964B22",
     accentSoft: "#F5EAE2",
+    glyph: "cafe",
     fact: "Walk in daily. No entrance fee.",
   },
   {
@@ -53,6 +60,7 @@ export const NAV_PAGES: NavPage[] = [
     href: `${BASE_ROUTE}/weddings/`,
     accent: "#7A2E3F",
     accentSoft: "#F4E6E9",
+    glyph: "weddings",
     fact: "Exclusive use of the house and courtyard.",
   },
   {
@@ -61,6 +69,7 @@ export const NAV_PAGES: NavPage[] = [
     href: `${BASE_ROUTE}/private-and-corporate/`,
     accent: "#264966",
     accentSoft: "#E5EDF4",
+    glyph: "corporate",
     fact: "Meetings, private stays and group days.",
   },
   {
@@ -69,6 +78,7 @@ export const NAV_PAGES: NavPage[] = [
     href: `${BASE_ROUTE}/plan-your-visit/`,
     accent: "#8E681E",
     accentSoft: "#F4EFE1",
+    glyph: "visit",
     fact: "Opening times, prices, parking and access.",
   },
 ];
@@ -102,6 +112,7 @@ export interface MapExperience {
      the Carriage Rooms and Montalto House labels do not collide. */
   pin: string;
   pinSide: "left" | "right" | "top" | "bottom";
+  glyph: GlyphName;
   accent: string;
   accentBg: string;
   x: number;
@@ -127,6 +138,7 @@ export const MAP_EXPERIENCES: MapExperience[] = [
     landmark: "Lake Loop, Footbridge & Five Named Trails",
     pin: "Lake & trails",
     pinSide: "left",
+    glyph: "trails",
     accent: "#1E5638",
     accentBg: "rgba(30, 86, 56, 0.14)",
     x: 432,
@@ -149,6 +161,7 @@ export const MAP_EXPERIENCES: MapExperience[] = [
     landmark: "Walled Garden, Alpine & Winter Gardens",
     pin: "Walled Garden",
     pinSide: "top",
+    glyph: "gardens",
     accent: "#2D6B48",
     accentBg: "rgba(45, 107, 72, 0.14)",
     x: 758,
@@ -171,6 +184,7 @@ export const MAP_EXPERIENCES: MapExperience[] = [
     landmark: "Courtyard Café, Deli & Local Makers Shop",
     pin: "Café & Shop",
     pinSide: "right",
+    glyph: "cafe",
     accent: "#964B22",
     accentBg: "rgba(150, 75, 34, 0.14)",
     x: 1006,
@@ -193,6 +207,7 @@ export const MAP_EXPERIENCES: MapExperience[] = [
     landmark: "The Carriage Rooms Courtyard & Parterre",
     pin: "Carriage Rooms",
     pinSide: "top",
+    glyph: "weddings",
     accent: "#7A2E3F",
     accentBg: "rgba(122, 46, 63, 0.14)",
     x: 1034,
@@ -216,6 +231,7 @@ export const MAP_EXPERIENCES: MapExperience[] = [
     landmark: "18th-Century Georgian Manor House",
     pin: "Montalto House",
     pinSide: "right",
+    glyph: "corporate",
     accent: "#264966",
     accentBg: "rgba(38, 73, 102, 0.14)",
     x: 1208,
@@ -239,6 +255,7 @@ export const MAP_EXPERIENCES: MapExperience[] = [
     landmark: "Spa Road Entrance, Free Parking & Ticket Office",
     pin: "Visitor Centre",
     pinSide: "bottom",
+    glyph: "visit",
     accent: "#8E681E",
     accentBg: "rgba(142, 104, 30, 0.14)",
     x: 794,
@@ -257,10 +274,24 @@ export const MAP_EXPERIENCES: MapExperience[] = [
   },
 ];
 
-export const NAMED_TRAILS = [
+export interface NamedTrail {
+  id: string;
+  name: string;
+  glyph: GlyphName;
+  distance: string;
+  duration: string;
+  minutes: number;
+  accessLevel: "full" | "easy" | "part" | "partial";
+  accessibility: string;
+  category: "accessible" | "gardens" | "woodland";
+  summary: string;
+}
+
+export const NAMED_TRAILS: NamedTrail[] = [
   {
     id: "garden-walk",
     name: "The Garden Walk",
+    glyph: "azalea",
     distance: "0.9 km (0.56 miles)",
     duration: "20 to 25 mins",
     minutes: 25,
@@ -273,6 +304,7 @@ export const NAMED_TRAILS = [
   {
     id: "lake-trail",
     name: "The Lake Trail",
+    glyph: "lake",
     distance: "Lakeside loop",
     duration: "30 to 40 mins",
     minutes: 40,
@@ -285,6 +317,7 @@ export const NAMED_TRAILS = [
   {
     id: "lost-garden",
     name: "The Lost Garden Trail",
+    glyph: "glasshouse",
     distance: "1.9 km (1.19 miles)",
     duration: "40 to 45 mins",
     minutes: 45,
@@ -297,6 +330,7 @@ export const NAMED_TRAILS = [
   {
     id: "woodland-trail",
     name: "The Woodland Trail",
+    glyph: "woodland",
     distance: "2.2 km (1.38 miles)",
     duration: "60 mins",
     minutes: 60,
@@ -309,6 +343,7 @@ export const NAMED_TRAILS = [
   {
     id: "history-trail",
     name: "The History Trail",
+    glyph: "parkland",
     distance: "2.7 km (1.69 miles)",
     duration: "60 mins",
     minutes: 60,
@@ -320,9 +355,18 @@ export const NAMED_TRAILS = [
   },
 ];
 
-export const NAMED_GARDENS = [
+export interface NamedGarden {
+  name: string;
+  glyph: GlyphName;
+  highlight: string;
+  season: string;
+  summary: string;
+}
+
+export const NAMED_GARDENS: NamedGarden[] = [
   {
     name: "The Alpine Garden",
+    glyph: "alpine",
     highlight: "245 varieties of alpine plants",
     season: "Best in spring and autumn",
     summary:
@@ -330,6 +374,7 @@ export const NAMED_GARDENS = [
   },
   {
     name: "The Winter Garden",
+    glyph: "hellebore",
     highlight: "Nine collections of Christmas roses",
     season: "Best in winter",
     summary:
@@ -337,6 +382,7 @@ export const NAMED_GARDENS = [
   },
   {
     name: "The Lost Garden",
+    glyph: "fernpath",
     highlight: "Restored to its 1912 layout",
     season: "Open year round",
     summary:
@@ -428,6 +474,7 @@ export const WEDDING_DAY = [
   {
     id: "ceremony",
     label: "Ceremony",
+    glyph: "rings",
     title: "Three settings for your vows",
     lead: "Licensed for religious weddings, civil marriages, civil partnerships and humanist weddings.",
     places: [
@@ -439,6 +486,7 @@ export const WEDDING_DAY = [
   {
     id: "reception",
     label: "Reception",
+    glyph: "coupes",
     title: "Drinks in The Orangery, dinner in the hall",
     lead: "Guests are welcomed in The Orangery and drift through The Garden Room and Walled Garden before the wedding breakfast.",
     places: [
@@ -450,6 +498,7 @@ export const WEDDING_DAY = [
   {
     id: "evening",
     label: "Evening",
+    glyph: "dance",
     title: "Downstairs to The Sawmill",
     lead: "After the wedding breakfast you walk straight into your first dance.",
     places: [
@@ -461,6 +510,7 @@ export const WEDDING_DAY = [
   {
     id: "stay",
     label: "Stay",
+    glyph: "key",
     title: "Wake up in Montalto House",
     lead: "The Georgian house by the lake is an optional extra for the night of your wedding.",
     places: [
@@ -469,12 +519,12 @@ export const WEDDING_DAY = [
       { name: "The family kitchen", fact: "Breakfast together", detail: "Home-cooked or continental, then a stroll around the lake and gardens." },
     ],
   },
-] as const;
+] as const satisfies readonly { glyph: GlyphName; [key: string]: unknown }[];
 
 export const WEDDING_FACTS = [
-  { term: "Yours alone", detail: "One celebration a day. The Carriage Rooms and all their grounds are exclusively yours for the whole day." },
-  { term: "Guest numbers", detail: "Up to 180 guests including the wedding party, and generally from around 50. Smaller days are welcome to ask." },
-  { term: "Holding a date", detail: "A date is held provisionally for two weeks." },
-  { term: "Viewings", detail: "By appointment, so the venue is yours to walk through." },
-  { term: "Catering", detail: "Venue hire does not include catering. Our approved caterers quote for a menu written around you." },
-] as const;
+  { term: "Yours alone", glyph: "key", detail: "One celebration a day. The Carriage Rooms and all their grounds are exclusively yours for the whole day." },
+  { term: "Guest numbers", glyph: "guests", detail: "Up to 180 guests including the wedding party, and generally from around 50. Smaller days are welcome to ask." },
+  { term: "Holding a date", glyph: "calendar", detail: "A date is held provisionally for two weeks." },
+  { term: "Viewings", glyph: "door", detail: "By appointment, so the venue is yours to walk through." },
+  { term: "Catering", glyph: "cloche", detail: "Venue hire does not include catering. Our approved caterers quote for a menu written around you." },
+] as const satisfies readonly { glyph: GlyphName; [key: string]: unknown }[];

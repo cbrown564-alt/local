@@ -290,25 +290,30 @@ body.concept-montalto-fd > header .mf-header-cta {
 
 .mf-menu-link {
   display: grid;
-  grid-template-columns: 4px minmax(0, 1fr);
+  grid-template-columns: 28px minmax(0, 1fr);
   column-gap: 14px;
   row-gap: 1px;
+  align-items: center;
   padding: 10px 0;
   border-bottom: 1px solid rgba(246, 241, 231, 0.1);
   color: var(--ink-ivory);
   text-decoration: none;
 }
 
-.mf-menu-link::before {
-  content: "";
+/* Each area's glyph, its seed in the area's own colour, lifted to read on the
+   dark panel. The page you are on is the one drawn in brass. */
+.mf-menu-link > .mf-glyph {
   grid-row: 1 / span 2;
-  border-radius: 2px;
-  background: color-mix(in srgb, var(--nav-accent, #c8a253) 55%, #f6f1e7);
-  opacity: 0.55;
+  --mf-seed: color-mix(in srgb, var(--nav-accent, #c8a253) 55%, #f6f1e7);
+  color: var(--ink-ivory-muted);
 }
 
-.mf-menu-link.is-active::before {
-  opacity: 1;
+.mf-menu-link.is-active > .mf-glyph {
+  color: var(--seed-brass-lit);
+}
+
+.mf-menu-home > .mf-glyph {
+  grid-row: auto;
 }
 
 .mf-menu-label {
@@ -614,6 +619,14 @@ body.concept-montalto-fd > header .mf-header-cta {
   transform: scaleX(1);
 }
 
+.mf-door > .mf-glyph {
+  display: block;
+  margin-bottom: 10px;
+  --mf-seed: color-mix(in srgb, var(--door-accent) 60%, #f6f1e7);
+  color: var(--ink-ivory);
+  opacity: 0.92;
+}
+
 .mf-door-label {
   display: block;
   font-family: var(--font-display);
@@ -695,12 +708,8 @@ body.concept-montalto-fd > header .mf-header-cta {
     transform 180ms cubic-bezier(0.22, 1, 0.36, 1);
 }
 
-.mf-trail-swatch {
-  width: 11px;
-  height: 11px;
-  border-radius: 3px;
-  background: var(--post-accent);
-  flex-shrink: 0;
+.mf-trail-post {
+  --mf-seed: var(--post-accent);
 }
 
 .mf-trail-name {
@@ -725,8 +734,8 @@ body.concept-montalto-fd > header .mf-header-cta {
   color: var(--ink-ivory);
 }
 
-.mf-trail-post.is-active .mf-trail-swatch {
-  background: var(--ink-ivory);
+.mf-trail-post.is-active {
+  --mf-seed: var(--seed-brass-lit);
 }
 
 .mf-trail-post.is-active .mf-trail-arrow {
@@ -895,18 +904,20 @@ body.concept-montalto-fd > header .mf-header-cta {
   display: none;
 }
 
-.mf-wayfinder-accent-rule {
-  width: 48px;
-  height: 4px;
-  border-radius: 2px;
-  background: var(--card-accent);
-  margin-bottom: 16px;
+/* The place's glyph in its niche, standing on a rule in the place's colour. */
+.mf-wayfinder-head {
+  display: flex;
+  align-items: flex-end;
+  gap: 16px;
+  margin-bottom: 18px;
+  border-bottom: 2px solid var(--card-accent);
 }
 
 .mf-wayfinder-loc {
-  margin: 0 0 6px;
+  margin: 0 0 10px;
   font-size: var(--text-sm);
   font-weight: 700;
+  line-height: 1.35;
   color: var(--card-accent);
 }
 
@@ -920,6 +931,9 @@ body.concept-montalto-fd > header .mf-header-cta {
 }
 
 .mf-wayfinder-walk {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
   margin: 0 0 14px;
   padding: 8px 12px;
   border-radius: 6px;
@@ -928,6 +942,7 @@ body.concept-montalto-fd > header .mf-header-cta {
   font-weight: 600;
   color: var(--ink-pine);
   font-variant-numeric: tabular-nums;
+  --mf-seed: var(--card-accent);
 }
 
 .mf-wayfinder-body {
@@ -1132,6 +1147,12 @@ body.concept-montalto-fd > header .mf-header-cta {
 .mf-seg-btn.is-active {
   background: var(--page-accent, var(--exp-estate));
   color: var(--ink-ivory);
+  --mf-seed: var(--seed-brass-lit);
+}
+
+.mf-seg-btn > .mf-glyph {
+  margin-right: 8px;
+  vertical-align: -0.24em;
 }
 
 /* Clean editorial grid rows (no nested card-in-card cages) */
@@ -1154,6 +1175,25 @@ body.concept-montalto-fd > header .mf-header-cta {
 
 .mf-section-dark .mf-item-block {
   border-top-color: var(--item-accent, rgba(246, 241, 231, 0.28));
+}
+
+/* A block that opens with its glyph: the niche stands on the block's rule, a
+   door on its threshold, and any status tag rests on the same line. */
+.mf-item-block.has-niche {
+  padding-top: 0;
+  border-top: 0;
+}
+
+.mf-item-head {
+  display: flex;
+  align-items: flex-end;
+  gap: 14px;
+  margin-bottom: 18px;
+  border-bottom: 2px solid var(--item-accent, rgba(19, 37, 27, 0.22));
+}
+
+.mf-item-head > .mf-tag {
+  margin: 0 0 12px auto;
 }
 
 .mf-item-block h3 {
@@ -1214,6 +1254,17 @@ body.concept-montalto-fd > header .mf-header-cta {
   font-size: var(--text-sm);
   font-weight: 700;
   color: var(--ink-pine);
+}
+
+.mf-ledger-row dt > .mf-glyph {
+  margin-right: 11px;
+  vertical-align: -0.38em;
+  --mf-seed: var(--page-accent);
+}
+
+.mf-section-dark .mf-ledger-row dt > .mf-glyph {
+  color: var(--ink-ivory);
+  --mf-seed: var(--seed-brass-lit);
 }
 
 .mf-section-dark .mf-ledger-row dt {
@@ -1288,17 +1339,19 @@ body.concept-montalto-fd > header .mf-header-cta {
    ========================================================================== */
 
 .mf-footer {
+  position: relative;
+  overflow: hidden;
   background: #0f1b15;
   color: var(--ink-ivory);
   padding: clamp(48px, 6vw, 76px) 0 32px;
 }
 
 .mf-footer-grid {
+  position: relative;
   display: grid;
   grid-template-columns: minmax(0, 1.4fr) minmax(0, 0.8fr) minmax(0, 1fr);
   gap: 32px 48px;
-  padding-bottom: 36px;
-  border-bottom: 1px solid rgba(246, 241, 231, 0.14);
+  padding-bottom: 30px;
 }
 
 .mf-footer-wordmark {
@@ -1314,10 +1367,25 @@ body.concept-montalto-fd > header .mf-header-cta {
 .mf-footer-addr,
 .mf-footer-contact,
 .mf-footer-hours {
-  margin: 0 0 8px;
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  margin: 0 0 10px;
+  max-width: 34rem;
   font-size: var(--text-sm);
   color: var(--ink-ivory-muted);
   font-variant-numeric: tabular-nums;
+}
+
+.mf-footer-legend a {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.mf-footer-legend .mf-glyph {
+  --mf-seed: color-mix(in srgb, var(--nav-accent) 55%, #f6f1e7);
+  color: var(--ink-ivory-muted);
 }
 
 .mf-footer-contact a {
@@ -1361,7 +1429,8 @@ body.concept-montalto-fd > header .mf-header-cta {
 }
 
 .mf-footer-bottom {
-  padding-top: 22px;
+  position: relative;
+  padding-top: 20px;
   display: flex;
   justify-content: space-between;
   flex-wrap: wrap;
@@ -1581,6 +1650,17 @@ body.concept-montalto-fd [id] {
   margin-bottom: 12px;
 }
 
+/* A glyph in place of the dot: an open door, a date, a letter. */
+.mf-tag-glyph {
+  gap: 8px;
+  padding: 5px 13px 5px 9px;
+  --mf-seed: var(--tag-accent, var(--page-accent));
+}
+
+.mf-tag-glyph::before {
+  content: none;
+}
+
 /* Trail comparison: one row per trail, time drawn to scale so the five can be
    weighed at a glance. */
 .mf-trail-count {
@@ -1599,7 +1679,7 @@ body.concept-montalto-fd [id] {
 
 .mf-trail-row {
   display: grid;
-  grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.05fr) minmax(0, 1.6fr) minmax(0, 0.95fr);
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 1.3fr) minmax(0, 1.3fr) minmax(0, 0.9fr);
   gap: 10px clamp(18px, 2.6vw, 36px);
   align-items: center;
   padding: 20px 0;
@@ -1608,6 +1688,13 @@ body.concept-montalto-fd [id] {
 
 .mf-trail-row[hidden] {
   display: none;
+}
+
+.mf-trail-head {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  --mf-seed: var(--exp-trails);
 }
 
 .mf-trail-row h3 {
@@ -1620,26 +1707,59 @@ body.concept-montalto-fd [id] {
 }
 
 .mf-trail-stats {
-  margin: 0 0 8px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 16px;
+  margin: 0 0 10px;
   font-size: var(--text-sm);
   font-weight: 600;
   color: var(--ink-pine);
   font-variant-numeric: tabular-nums;
+  --mf-seed: var(--exp-trails);
 }
 
+.mf-trail-stats > span {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  white-space: nowrap;
+}
+
+/* The time bar is a length of the map's dashed route, ending at its marker,
+   laid over a hairline the length of the longest walk. */
 .mf-trail-meter {
-  height: 6px;
-  border-radius: 3px;
-  background: rgba(19, 37, 27, 0.1);
-  overflow: hidden;
+  position: relative;
+  height: 11px;
+}
+
+.mf-trail-meter::before {
+  content: "";
+  position: absolute;
+  inset: 5px 0 auto;
+  height: 1px;
+  background: rgba(19, 37, 27, 0.16);
 }
 
 .mf-trail-meter > span {
-  display: block;
+  position: absolute;
+  top: 4px;
+  left: 0;
   width: var(--meter);
-  height: 100%;
-  border-radius: 3px;
+  height: 3px;
+  background: repeating-linear-gradient(90deg, var(--exp-trails) 0 9px, transparent 9px 14px);
+}
+
+.mf-trail-meter > span::after {
+  content: "";
+  position: absolute;
+  top: 50%;
+  right: -1px;
+  width: 11px;
+  height: 11px;
+  margin-top: -5.5px;
+  border-radius: 50%;
   background: var(--exp-trails);
+  box-shadow: 0 0 0 3px var(--bg-limestone);
 }
 
 .mf-trail-summary {
@@ -1651,9 +1771,11 @@ body.concept-montalto-fd [id] {
    a column read as buttons. */
 .mf-trail-access {
   justify-self: start;
-  align-items: baseline;
+  align-items: center;
+  gap: 9px;
   padding: 0;
   background: none;
+  line-height: 1.3;
 }
 
 /* Onward links: no page is a dead end */
@@ -1684,33 +1806,42 @@ body.concept-montalto-fd [id] {
 .mf-onward-link {
   display: block;
   height: 100%;
-  padding: 16px 0 4px;
-  border-top: 2px solid var(--onward-accent);
+  padding: 0 0 4px;
   color: var(--ink-pine);
   text-decoration: none;
 }
 
-.mf-onward-label {
+/* Each area's door standing on a rule in its colour, the way through beside it. */
+.mf-onward-plate {
   display: flex;
-  align-items: baseline;
+  align-items: flex-end;
   justify-content: space-between;
-  gap: 10px;
+  margin-bottom: 14px;
+  border-bottom: 2px solid var(--onward-accent);
+  --mf-seed: var(--onward-accent);
+}
+
+.mf-onward-arrow {
+  margin-bottom: 12px;
+  transition: transform 200ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.mf-onward-link:hover .mf-onward-arrow,
+.mf-onward-link:focus-visible .mf-onward-arrow {
+  transform: translateX(5px);
+}
+
+.mf-onward-link:hover .mf-niche,
+.mf-onward-link:focus-visible .mf-niche {
+  background: color-mix(in srgb, var(--niche-accent) 18%, var(--bg-limestone));
+}
+
+.mf-onward-label {
+  display: block;
   font-family: var(--font-display);
   font-size: var(--text-wordmark);
   font-weight: 600;
   line-height: 1.1;
-}
-
-.mf-onward-label::after {
-  content: "→";
-  font-family: var(--font-sans);
-  font-size: var(--text-body);
-  color: var(--onward-accent);
-  transition: transform 200ms cubic-bezier(0.22, 1, 0.36, 1);
-}
-
-.mf-onward-link:hover .mf-onward-label::after {
-  transform: translateX(4px);
 }
 
 .mf-onward-fact {
@@ -1885,6 +2016,11 @@ body.concept-montalto-fd [id] {
     font-size: var(--text-sm);
     line-height: 1.25;
   }
+
+  /* The doors are two tight rows here; the names alone fit. */
+  .mf-door > .mf-glyph {
+    display: none;
+  }
 }
 
 @media (max-width: 600px) {
@@ -1966,7 +2102,8 @@ body.concept-montalto-fd [id] {
   .mf-pin-label,
   .mf-door,
   .mf-door::before,
-  .mf-onward-label::after,
+  .mf-onward-arrow,
+  .mf-niche,
   .mf-btn-solid,
   .mf-btn-outline-dark,
   .mf-btn-outline-light {
@@ -2007,6 +2144,12 @@ body.concept-montalto-fd [id] {
   border-top: 1px solid rgba(19, 37, 27, 0.16);
 }
 
+.mf-notice > .mf-glyph {
+  margin-right: 10px;
+  vertical-align: -0.34em;
+  --mf-seed: var(--exp-cafe);
+}
+
 .mf-notice a {
   margin-left: 10px;
   color: inherit;
@@ -2027,6 +2170,13 @@ body.concept-montalto-fd [id] {
   border-radius: 12px;
   background: color-mix(in srgb, var(--exp-trails) 11%, transparent);
   border: 1px solid color-mix(in srgb, var(--exp-trails) 26%, transparent);
+}
+
+.mf-daytickets-lead {
+  display: flex;
+  align-items: center;
+  gap: clamp(14px, 1.8vw, 22px);
+  --mf-seed: var(--exp-trails);
 }
 
 .mf-daytickets p {
@@ -2107,6 +2257,16 @@ body.concept-montalto-fd [id] {
   margin: 0 0 6px;
   font-size: var(--text-sm);
   font-weight: 600;
+}
+
+.mf-event-when > .mf-glyph {
+  margin-right: 8px;
+  vertical-align: -0.34em;
+}
+
+.mf-event[data-state="sold-out"] .mf-event-when > .mf-glyph {
+  color: var(--ink-muted);
+  --mf-seed: var(--ink-muted);
 }
 
 .mf-event-venue::before {
@@ -2198,6 +2358,7 @@ body.concept-montalto-fd [id] {
 /* The wedding day: four parts in the order they happen, each with the rooms
    it uses and the one fact a couple asks first. */
 .mf-day {
+  --day-pad: clamp(26px, 3.4vw, 44px);
   list-style: none;
   margin: 0;
   padding: 0;
@@ -2207,9 +2368,35 @@ body.concept-montalto-fd [id] {
   display: grid;
   grid-template-columns: minmax(150px, 0.26fr) minmax(0, 1fr);
   gap: 16px clamp(24px, 4vw, 64px);
-  padding: clamp(26px, 3.4vw, 44px) 0;
+  padding: var(--day-pad) 0;
   border-top: 1px solid var(--border-light);
   scroll-margin-top: calc(var(--mf-header-h) + 16px);
+}
+
+/* Each part of the day is a stop on one route: its glyph in a niche, then the
+   map's dashed path running on down to the next. */
+.mf-day-mark {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 14px;
+}
+
+.mf-day-mark::after {
+  content: "";
+  flex: 1 1 auto;
+  width: 2px;
+  min-height: 12px;
+  margin: 2px 0 calc(-2 * var(--day-pad) + 6px) 37px;
+  background: repeating-linear-gradient(
+    180deg,
+    color-mix(in srgb, var(--page-accent) 50%, transparent) 0 8px,
+    transparent 8px 14px
+  );
+}
+
+.mf-day-part:last-child .mf-day-mark::after {
+  content: none;
 }
 
 .mf-day-step {
@@ -2285,6 +2472,20 @@ body.concept-montalto-fd [id] {
     grid-template-columns: minmax(0, 1fr);
   }
 
+  .mf-day-mark {
+    flex-direction: row;
+    align-items: flex-end;
+    gap: 16px;
+  }
+
+  .mf-day-mark::after {
+    content: none;
+  }
+
+  .mf-day-step {
+    padding-bottom: 6px;
+  }
+
   .mf-day-places {
     grid-template-columns: minmax(0, 1fr);
     gap: 14px;
@@ -2337,5 +2538,164 @@ body.concept-montalto-fd [id] {
 
   .mf-notice a {
     margin-left: 6px;
+  }
+}
+
+
+/* ==========================================================================
+   The glyph library: marks, niches and ornaments
+
+   The drawings and their grammar live in glyphs.ts. One line weight at every
+   size, one filled seed per glyph, and the seed takes the colour of the
+   experience it stands in.
+   ========================================================================== */
+
+body.concept-montalto-fd {
+  /* The seed where no experience colour is in force: the estate's brass, in
+     the weight that reads on limestone and the weight that reads on pine. */
+  --seed-brass: #a97a22;
+  --seed-brass-lit: #dfc078;
+}
+
+.mf-glyph {
+  flex: none;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  overflow: visible;
+}
+
+.mf-glyph * {
+  vector-effect: non-scaling-stroke;
+}
+
+.mf-glyph .s {
+  fill: var(--mf-seed, var(--seed-brass));
+  stroke: none;
+}
+
+/* On the dark surfaces a seed is brass unless an experience colours it. */
+.mf-header,
+.mf-doors,
+.mf-section-dark,
+.mf-enquiry-panel,
+.mf-dialog,
+.mf-footer {
+  --mf-seed: var(--seed-brass-lit);
+}
+
+.mf-item-block {
+  --mf-seed: var(--item-accent, var(--page-accent));
+}
+
+/* The niche: a round-headed plate, the shape of the arch in every scene on
+   the site and of the five doors the homepage offers. Square at the foot, so
+   it stands flush on the rule beneath it. */
+.mf-niche {
+  --niche-accent: var(--item-accent, var(--page-accent, var(--exp-estate)));
+  --mf-seed: var(--niche-accent);
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 60px;
+  height: 68px;
+  padding-top: 5px;
+  border-radius: 30px 30px 0 0;
+  background: color-mix(in srgb, var(--niche-accent) 9%, var(--bg-limestone));
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--niche-accent) 24%, transparent);
+  color: var(--ink-pine);
+  transition: background-color 200ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.mf-niche-lg {
+  width: 76px;
+  height: 86px;
+  padding-top: 6px;
+  border-radius: 38px 38px 0 0;
+}
+
+.mf-section-dark .mf-niche {
+  background: color-mix(in srgb, var(--niche-accent) 14%, transparent);
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--niche-accent) 46%, transparent);
+  color: var(--ink-ivory);
+}
+
+/* The sprig rule: a hairline with a beech sprig at its middle. */
+.mf-sprig-rule {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  color: rgba(246, 241, 231, 0.5);
+}
+
+.mf-sprig-rule::before,
+.mf-sprig-rule::after {
+  content: "";
+  flex: 1 1 0;
+  height: 1px;
+  background: rgba(246, 241, 231, 0.16);
+}
+
+/* The fern: a frond leaning in from the corner of a dark band, as one leans
+   into the edge of every scene. Small and faint, and kept to corners the
+   words do not reach. */
+.mf-has-fern {
+  position: relative;
+  overflow: hidden;
+}
+
+.mf-has-fern > .mf-wrap {
+  position: relative;
+}
+
+.mf-fern {
+  position: absolute;
+  bottom: -16px;
+  width: clamp(112px, 11.5vw, 168px);
+  height: auto;
+  color: var(--ink-ivory);
+  opacity: 0.17;
+  pointer-events: none;
+  stroke-width: 1.25;
+}
+
+.mf-fern .s {
+  display: none;
+}
+
+.mf-fern-left {
+  left: clamp(-30px, -1.5vw, -8px);
+}
+
+/* Hanging in from the top corner instead, where the foot of the band is
+   spoken for. */
+.mf-fern-hang {
+  top: -16px;
+  bottom: auto;
+  right: clamp(-30px, -1.5vw, -8px);
+  transform: scale(-1, -1);
+}
+
+@media (max-width: 700px) {
+  .mf-niche-lg {
+    width: 66px;
+    height: 76px;
+    border-radius: 33px 33px 0 0;
+  }
+
+  .mf-niche-lg > .mf-glyph {
+    width: 46px;
+    height: 46px;
+  }
+
+  .mf-fern {
+    opacity: 0.13;
+  }
+
+  .mf-section .mf-fern-hang {
+    display: none;
   }
 }

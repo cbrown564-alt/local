@@ -2,24 +2,37 @@
 import MontaltoShell from "../../../../concepts/montalto-estate-front-door/MontaltoShell.astro";
 import MfBand from "../../../../concepts/montalto-estate-front-door/MfBand.astro";
 import MfOnward from "../../../../concepts/montalto-estate-front-door/MfOnward.astro";
+import MfGlyph from "../../../../concepts/montalto-estate-front-door/MfGlyph.astro";
+import MfNiche from "../../../../concepts/montalto-estate-front-door/MfNiche.astro";
+import MfOrnament from "../../../../concepts/montalto-estate-front-door/MfOrnament.astro";
 import MfEstateMap from "../../../../concepts/montalto-estate-front-door/MfEstateMap.astro";
 import {
   BASE_ROUTE,
   ESTATE_CONTACT,
   NAMED_GARDENS,
   NAMED_TRAILS,
+  type NamedTrail,
 } from "../../../../concepts/montalto-estate-front-door/estate-data";
+import type { GlyphName } from "../../../../concepts/montalto-estate-front-door/glyphs";
 
 /* The time bar is drawn against the longest walk, so the five compare by eye. */
 const LONGEST_WALK = Math.max(...NAMED_TRAILS.map((trail) => trail.minutes));
 
 /* Green for step-free and easy going, amber and terracotta where a route has
    steps or steep ground. The wording beside each marker carries the meaning. */
-const ACCESS_ACCENT: Record<string, string> = {
+const ACCESS_ACCENT: Record<NamedTrail["accessLevel"], string> = {
   full: "#1E5638",
   easy: "#2D6B48",
   part: "#8E681E",
   partial: "#964B22",
+};
+
+/* The going underfoot, drawn: wheels all the way, a gentle rise, or steps. */
+const ACCESS_GLYPH: Record<NamedTrail["accessLevel"], GlyphName> = {
+  full: "stepfree",
+  easy: "slope",
+  part: "slope",
+  partial: "steps",
 };
 ---
 
@@ -96,17 +109,22 @@ const ACCESS_ACCENT: Record<string, string> = {
       <ol class="mf-trail-list" data-trail-grid>
         {NAMED_TRAILS.map((trail) => (
           <li class="mf-trail-row" data-trail-cat={trail.category}>
-            <h3>{trail.name}</h3>
+            <div class="mf-trail-head">
+              <MfGlyph name={trail.glyph} size={46} />
+              <h3>{trail.name}</h3>
+            </div>
             <div>
               <p class="mf-trail-stats">
-                {trail.distance} · {trail.duration}
+                <span><MfGlyph name="route" size={18} />{trail.distance}</span>
+                <span><MfGlyph name="clock" size={18} />{trail.duration}</span>
               </p>
               <div class="mf-trail-meter" style={`--meter: ${Math.round((trail.minutes / LONGEST_WALK) * 100)}%;`} aria-hidden="true">
                 <span></span>
               </div>
             </div>
             <p class="mf-trail-summary">{trail.summary}</p>
-            <p class="mf-tag mf-trail-access" style={`--tag-accent: ${ACCESS_ACCENT[trail.accessLevel]};`}>
+            <p class="mf-tag mf-tag-glyph mf-trail-access" style={`--tag-accent: ${ACCESS_ACCENT[trail.accessLevel]};`}>
+              <MfGlyph name={ACCESS_GLYPH[trail.accessLevel]} size={22} />
               {trail.accessibility}
             </p>
           </li>
@@ -127,7 +145,8 @@ const ACCESS_ACCENT: Record<string, string> = {
 
       <div class="mf-grid-3">
         {NAMED_GARDENS.map((garden) => (
-          <article class="mf-item-block" style="--item-accent: #2D6B48;">
+          <article class="mf-item-block has-niche" style="--item-accent: #2D6B48;">
+            <div class="mf-item-head"><MfNiche name={garden.glyph} size="lg" /></div>
             <h3>{garden.name}</h3>
             <p class="mf-item-meta">{garden.highlight} · {garden.season}</p>
             <p>{garden.summary}</p>
@@ -138,7 +157,8 @@ const ACCESS_ACCENT: Record<string, string> = {
   </section>
 
   <!-- Ticket & Membership Summary -->
-  <section class="mf-section mf-section-dark" id="tickets" aria-labelledby="trails-tickets-title">
+  <section class="mf-section mf-section-dark mf-has-fern" id="tickets" aria-labelledby="trails-tickets-title">
+    <MfOrnament name="fern" class="mf-fern mf-fern-left" />
     <div class="mf-wrap mf-grid-2">
       <div>
         <div class="mf-section-head">
@@ -165,19 +185,19 @@ const ACCESS_ACCENT: Record<string, string> = {
 
       <dl class="mf-ledger">
         <div class="mf-ledger-row">
-          <dt>Adult day admission</dt>
+          <dt><MfGlyph name="adult" />Adult day admission</dt>
           <dd>£9.10 (Annual Membership £46)</dd>
         </div>
         <div class="mf-ledger-row">
-          <dt>Child (Age 5 to 16)</dt>
+          <dt><MfGlyph name="child" />Child (Age 5 to 16)</dt>
           <dd>£6.10 (Annual Membership £30)</dd>
         </div>
         <div class="mf-ledger-row">
-          <dt>The Café &amp; Shop</dt>
+          <dt><MfGlyph name="cup" />The Café &amp; Shop</dt>
           <dd>No entrance fee required to visit The Café, Shop, or Ice-Cream Parlour</dd>
         </div>
         <div class="mf-ledger-row">
-          <dt>Dogs on trails</dt>
+          <dt><MfGlyph name="paw" />Dogs on trails</dt>
           <dd>Well-behaved dogs on leads welcome throughout Trails &amp; Gardens</dd>
         </div>
       </dl>
