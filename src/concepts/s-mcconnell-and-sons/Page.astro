@@ -1,0 +1,635 @@
+---
+import ConceptLayout from "../_shell/ConceptLayout.astro";
+import LocalAreaMap from "../_shell/LocalAreaMap.astro";
+import StateMorphStage from "../_shell/StateMorphStage.astro";
+import {
+  SMC_CONTACT,
+  SMC_DIVISIONS,
+  SMC_FINISHES,
+  SMC_GRANITE_FINISHES,
+  SMC_MAP_MARKERS,
+  SMC_PROCESS,
+  SMC_SPEC_PROJECTS,
+} from "./content";
+import "./styles.css";
+
+const initialProject = SMC_SPEC_PROJECTS[0];
+const initialFinish = SMC_FINISHES[0];
+---
+
+<ConceptLayout
+  title="S. McConnell & Sons — Natural Mourne Granite Quarried in Kilkeel since 1960"
+  slug="s-mcconnell-and-sons"
+  bodyClass="concept-page smc-page"
+  businessName={SMC_CONTACT.businessName}
+  town="Kilkeel"
+  bannerNote="Mourne granite finish plates and quarry workshop views are architectural visualisations. Enquiries prepare a specification summary for info@smcconnellandsons.com."
+>
+  <header class="smc-header">
+    <div class="smc-header-inner">
+      <a class="smc-brand" href="#top">
+        <span class="smc-brand-name">S. McConnell &amp; Sons</span>
+        <span class="smc-brand-sub">Mourne Granite · Est. 1960</span>
+      </a>
+
+      <nav class="smc-nav" aria-label="Primary">
+        <a href="#divisions">Divisions</a>
+        <a href="#process">4-step process</a>
+        <a href="#finalit">Finalit care</a>
+        <a href="#spec-tool">Stone estimator</a>
+        <a href="#location">Kilkeel quarry</a>
+      </nav>
+
+      <div class="smc-header-actions">
+        <a class="smc-tel" href={SMC_CONTACT.phoneHref}>{SMC_CONTACT.phone}</a>
+        <a class="smc-btn smc-btn-primary" href="#enquiry">Request quote</a>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="smc-hero" aria-labelledby="smc-hero-title">
+      <div class="smc-wrap smc-hero-grid">
+        <div>
+          <p class="smc-kicker">Carrigenagh Road · Kilkeel, Co. Down</p>
+          <h1 id="smc-hero-title">
+            Mourne granite,<br />quarried <mark>since 1960.</mark>
+          </h1>
+          <p class="smc-lead">
+            Quarrying, cutting, and dressing natural Mourne Granite for churches, new builds,
+            heritage restoration, civic monuments, and architectural features — alongside sole UK
+            and Ireland supply of Finalit stone care systems.
+          </p>
+          <div class="smc-hero-ctas">
+            <a class="smc-btn smc-btn-primary" href="#spec-tool">Estimate stone specification</a>
+            <a class="smc-btn smc-btn-ghost" href="#divisions">Explore six divisions</a>
+          </div>
+
+          <dl class="smc-metrics">
+            <div>
+              <dt>Since 1960</dt>
+              <dd>Direct extraction in the Mourne foothills</dd>
+            </div>
+            <div>
+              <dt>4 Stages</dt>
+              <dd>Design, manufacture, install &amp; maintenance</dd>
+            </div>
+            <div>
+              <dt>UK &amp; Ireland</dt>
+              <dd>Sole supplier of Finalit stone care</dd>
+            </div>
+          </dl>
+        </div>
+
+        <div class="smc-stage-card">
+          <StateMorphStage
+            states={SMC_GRANITE_FINISHES}
+            mode="swatches"
+            enableSplit={true}
+            accentHex="#b68c4c"
+            aspect="16 / 10"
+            alt="Natural Mourne granite ashlar wall shown in split-faced, bush-hammered silver, and honed dark stone finishes"
+            caption="Mourne granite finish plate — compare surface dressings or drag Split Compare"
+          />
+        </div>
+      </div>
+    </section>
+
+    <section class="smc-section" id="divisions" aria-labelledby="smc-divisions-title">
+      <div class="smc-wrap">
+        <div class="smc-head">
+          <div>
+            <p class="smc-kicker">Six Stoneworking Divisions</p>
+            <h2 id="smc-divisions-title">From quarry face to finished stonework.</h2>
+          </div>
+          <p>
+            Select a division to inspect masonry deliverables, surface dressing options, and
+            project scope from our Kilkeel works.
+          </p>
+        </div>
+
+        <div class="smc-div-tabs" role="tablist" aria-label="Stoneworking divisions">
+          {SMC_DIVISIONS.map((div, idx) => (
+            <button
+              type="button"
+              role="tab"
+              id={`smc-tab-${div.id}`}
+              aria-selected={idx === 0 ? "true" : "false"}
+              aria-controls={`smc-panel-${div.id}`}
+              class:list={["smc-tab", idx === 0 && "is-active"]}
+              data-smc-tab={div.id}
+            >
+              {div.label}
+            </button>
+          ))}
+        </div>
+
+        {SMC_DIVISIONS.map((div, idx) => (
+          <div
+            id={`smc-panel-${div.id}`}
+            role="tabpanel"
+            aria-labelledby={`smc-tab-${div.id}`}
+            class="smc-div-panel"
+            hidden={idx !== 0}
+            data-smc-panel={div.id}
+          >
+            <div>
+              <h3>{div.heading}</h3>
+              <p>{div.summary}</p>
+              <ul class="smc-checklist">
+                {div.deliverables.map((item) => (
+                  <li>{item}</li>
+                ))}
+              </ul>
+            </div>
+
+            <dl class="smc-div-spec">
+              <div>
+                <dt>Recommended finish</dt>
+                <dd>{div.recommendedFinish}</dd>
+              </div>
+              <div>
+                <dt>Typical commission</dt>
+                <dd>{div.typicalScope}</dd>
+              </div>
+              <div>
+                <dt>Direct quarry desk</dt>
+                <dd>
+                  <a href={SMC_CONTACT.phoneHref}>{SMC_CONTACT.phone}</a> ·{" "}
+                  <a href="#enquiry">Send drawings</a>
+                </dd>
+              </div>
+            </dl>
+          </div>
+        ))}
+      </div>
+    </section>
+
+    <section class="smc-section smc-section-tint" id="process" aria-labelledby="smc-process-title">
+      <div class="smc-wrap">
+        <div class="smc-head">
+          <div>
+            <p class="smc-kicker">End-to-End Stewardship</p>
+            <h2 id="smc-process-title">Design, manufacture, install, and maintain.</h2>
+          </div>
+          <p>
+            One Kilkeel workshop oversees block selection, cutting schedules, on-site fixing, and
+            long-term protection.
+          </p>
+        </div>
+
+        <div class="smc-process-grid">
+          <div>
+            <figure class="smc-plate">
+              <img
+                src="/media/concepts/s-mcconnell-and-sons/quarry-craft.webp"
+                alt="Kilkeel masonry workshop with sawn and hand-dressed Mourne granite architectural blocks"
+                width="1408"
+                height="880"
+                loading="lazy"
+              />
+              <figcaption>
+                Visualisation of Mourne granite masonry and stone dressing workshop.
+              </figcaption>
+            </figure>
+
+            <div class="smc-finalit-box" id="finalit">
+              <span class="smc-finalit-tag">Sole UK &amp; Ireland Distributor</span>
+              <h3>Finalit Professional Stone Care</h3>
+              <p>
+                S. McConnell &amp; Sons is the sole UK and Ireland supplier of Finalit stone care
+                products — breathable impregnation, deep cleaning, and stain protection for natural
+                granite, limestone, marble, and architectural masonry.
+              </p>
+            </div>
+          </div>
+
+          <ol class="smc-steps">
+            {SMC_PROCESS.map((stage) => (
+              <li>
+                <span class="smc-step-num">{stage.step}</span>
+                <div>
+                  <h3>{stage.title}</h3>
+                  <p>{stage.detail}</p>
+                </div>
+              </li>
+            ))}
+          </ol>
+        </div>
+      </div>
+    </section>
+
+    <section class="smc-section smc-section-dark" id="spec-tool" aria-labelledby="smc-tool-title">
+      <div class="smc-wrap">
+        <div class="smc-head">
+          <div>
+            <p class="smc-kicker">Specification Tool</p>
+            <h2 id="smc-tool-title">Project Scope &amp; Stone Specification Estimator.</h2>
+          </div>
+          <p>
+            Outline your project type, surface dressing, and approximate scale to prepare a stone
+            and Finalit care brief for our Kilkeel desk.
+          </p>
+        </div>
+
+        <div class="smc-tool-grid">
+          <div class="smc-tool-controls">
+            <div>
+              <span class="smc-field-label" id="smc-proj-label">1. Project type</span>
+              <div class="smc-choice-grid" role="radiogroup" aria-labelledby="smc-proj-label">
+                {SMC_SPEC_PROJECTS.map((proj, idx) => (
+                  <button
+                    type="button"
+                    role="radio"
+                    aria-checked={idx === 0 ? "true" : "false"}
+                    class:list={["smc-chip", idx === 0 && "is-active"]}
+                    data-smc-project={proj.id}
+                  >
+                    {proj.label}
+                  </button>
+                ))}
+              </div>
+            </div>
+
+            <div>
+              <span class="smc-field-label" id="smc-finish-label">2. Granite surface finish</span>
+              <div class="smc-choice-grid" role="radiogroup" aria-labelledby="smc-finish-label">
+                {SMC_FINISHES.map((fin, idx) => (
+                  <button
+                    type="button"
+                    role="radio"
+                    aria-checked={idx === 0 ? "true" : "false"}
+                    class:list={["smc-chip", idx === 0 && "is-active"]}
+                    data-smc-finish={fin.id}
+                  >
+                    {fin.label}
+                  </button>
+                ))}
+              </div>
+            </div>
+
+            <div>
+              <label class="smc-field-label" for="smc-scope-range">
+                3. Approximate scale:{" "}
+                <strong data-smc-scope-val>
+                  {initialProject.defaultVal} {initialProject.unitLabel}
+                </strong>
+              </label>
+              <div class="smc-range-row">
+                <button
+                  type="button"
+                  class="smc-step-btn"
+                  aria-label="Decrease approximate scope"
+                  data-smc-step="-1"
+                >
+                  −
+                </button>
+                <input
+                  id="smc-scope-range"
+                  class="smc-range"
+                  type="range"
+                  min={String(initialProject.min)}
+                  max={String(initialProject.max)}
+                  step={String(initialProject.step)}
+                  value={String(initialProject.defaultVal)}
+                  data-smc-range
+                />
+                <button
+                  type="button"
+                  class="smc-step-btn"
+                  aria-label="Increase approximate scope"
+                  data-smc-step="1"
+                >
+                  +
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <div class="smc-tool-output">
+            <dl class="smc-spec-ledger" aria-live="polite">
+              <div>
+                <dt>Prepared specification</dt>
+                <dd class="smc-spec-headline" data-smc-out-title>
+                  {initialProject.label} · {initialProject.defaultVal} {initialProject.unitLabel}
+                </dd>
+              </div>
+              <div>
+                <dt>Masonry &amp; bed guidance</dt>
+                <dd data-smc-out-bed>{initialProject.bedSpec}</dd>
+              </div>
+              <div>
+                <dt>Selected surface dressing</dt>
+                <dd data-smc-out-finish>
+                  {initialFinish.label} — {initialFinish.textureNote}
+                </dd>
+              </div>
+              <div>
+                <dt>Quarry &amp; workshop scheduling</dt>
+                <dd data-smc-out-lead>{initialProject.leadGuidance}</dd>
+              </div>
+              <div>
+                <dt>Finalit care pairing</dt>
+                <dd data-smc-out-finalit>{initialProject.finalitPairing}</dd>
+              </div>
+            </dl>
+
+            <button type="button" class="smc-btn smc-btn-primary" data-smc-prefill>
+              Load specification into quarry enquiry
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="smc-section" id="enquiry" aria-labelledby="smc-enquiry-title">
+      <div class="smc-wrap smc-enquiry-grid">
+        <div>
+          <p class="smc-kicker">Kilkeel Quarry &amp; Works</p>
+          <h2 id="smc-enquiry-title">Discuss drawings, samples, or Finalit supply.</h2>
+          <p>
+            Share architectural elevations, restoration notes, or stone care coverage. Our Kilkeel
+            team advises on Mourne granite availability, sample blocks, and UK &amp; Ireland
+            delivery.
+          </p>
+
+          <dl class="smc-contact-list">
+            <div>
+              <dt>Address</dt>
+              <dd>{SMC_CONTACT.address}</dd>
+            </div>
+            <div>
+              <dt>Telephone</dt>
+              <dd><a href={SMC_CONTACT.phoneHref}>{SMC_CONTACT.phone}</a></dd>
+            </div>
+            <div>
+              <dt>Email</dt>
+              <dd><a href={SMC_CONTACT.emailHref}>{SMC_CONTACT.email}</a></dd>
+            </div>
+            <div>
+              <dt>Finalit Stone Care</dt>
+              <dd>Sole UK &amp; Ireland supplier — trade and homeowner enquiries welcome</dd>
+            </div>
+          </dl>
+        </div>
+
+        <form class="smc-form" data-smc-form novalidate>
+          <div class="smc-form-row">
+            <label class="smc-field">
+              <span>Your name</span>
+              <input type="text" name="name" required autocomplete="name" placeholder="Full name" />
+            </label>
+            <label class="smc-field">
+              <span>Telephone or email</span>
+              <input
+                type="text"
+                name="contact"
+                required
+                placeholder="028 / 07... or email address"
+              />
+            </label>
+          </div>
+
+          <div class="smc-form-row">
+            <label class="smc-field">
+              <span>Division</span>
+              <select name="division" data-smc-division-select>
+                <option value="New Build Cladding">New Build Cladding</option>
+                <option value="Quarrying">Quarrying &amp; Bulk Supply</option>
+                <option value="Churches">Churches &amp; Ecclesiastical</option>
+                <option value="Restoration">Restoration &amp; Conservation</option>
+                <option value="Monument">Monuments &amp; Memorials</option>
+                <option value="Feature">Architectural Features</option>
+                <option value="Finalit Care">Finalit Stone Care</option>
+              </select>
+            </label>
+            <label class="smc-field">
+              <span>Site town / county</span>
+              <input type="text" name="location" placeholder="e.g. Kilkeel, Newry, Belfast" />
+            </label>
+          </div>
+
+          <label class="smc-field">
+            <span>Project specification &amp; stone notes</span>
+            <textarea
+              name="notes"
+              rows="5"
+              data-smc-notes
+              placeholder="Include approximate wall area, finish preference, drawings status, or Finalit surface type."
+            ></textarea>
+          </label>
+
+          <div class="smc-form-foot">
+            <button type="submit" class="smc-btn smc-btn-dark">Prepare quarry enquiry</button>
+            <p class="smc-status" role="status" aria-live="polite" data-smc-status></p>
+          </div>
+        </form>
+      </div>
+    </section>
+
+    <section class="smc-section smc-map-band" id="location" aria-label="S. McConnell & Sons location">
+      <div class="smc-wrap">
+        <LocalAreaMap
+          id="smc-map"
+          kicker="Carrigenagh Quarry"
+          businessName={SMC_CONTACT.businessName}
+          address={SMC_CONTACT.shortAddress}
+          lat={SMC_CONTACT.lat}
+          lon={SMC_CONTACT.lon}
+          tone="light"
+          spanKm={18}
+          mapHref={SMC_CONTACT.mapsHref}
+          markers={SMC_MAP_MARKERS}
+        />
+      </div>
+    </section>
+  </main>
+
+  <footer class="smc-footer">
+    <div class="smc-wrap smc-footer-inner">
+      <div>
+        <strong class="smc-footer-brand">{SMC_CONTACT.businessName}</strong>
+        <p class="smc-footer-addr">{SMC_CONTACT.address}</p>
+      </div>
+      <div class="smc-footer-links">
+        <a href={SMC_CONTACT.phoneHref}>{SMC_CONTACT.phone}</a>
+        <a href={SMC_CONTACT.emailHref}>{SMC_CONTACT.email}</a>
+        <a href="#spec-tool">Stone estimator</a>
+        <a href={SMC_CONTACT.mapsHref} target="_blank" rel="noopener noreferrer">Directions ↗</a>
+      </div>
+    </div>
+  </footer>
+
+  <script
+    is:inline
+    define:vars={{
+      SMC_SPEC_PROJECTS,
+      SMC_FINISHES,
+      SMC_EMAIL: SMC_CONTACT.email,
+      SMC_PHONE: SMC_CONTACT.phone,
+    }}
+  >
+    (() => {
+      /* Divisions tabs */
+      const tabs = [...document.querySelectorAll("[data-smc-tab]")];
+      const panels = [...document.querySelectorAll("[data-smc-panel]")];
+      tabs.forEach((tab) => {
+        tab.addEventListener("click", () => {
+          const target = tab.dataset.smcTab;
+          tabs.forEach((t) => {
+            const on = t === tab;
+            t.classList.toggle("is-active", on);
+            t.setAttribute("aria-selected", on ? "true" : "false");
+          });
+          panels.forEach((p) => {
+            p.hidden = p.dataset.smcPanel !== target;
+          });
+        });
+      });
+
+      /* Project Scope & Stone Specification Estimator */
+      const projBtns = [...document.querySelectorAll("[data-smc-project]")];
+      const finBtns = [...document.querySelectorAll("[data-smc-finish]")];
+      const rangeEl = document.querySelector("[data-smc-range]");
+      const stepBtns = [...document.querySelectorAll("[data-smc-step]")];
+      const valEl = document.querySelector("[data-smc-scope-val]");
+      const outTitle = document.querySelector("[data-smc-out-title]");
+      const outBed = document.querySelector("[data-smc-out-bed]");
+      const outFinish = document.querySelector("[data-smc-out-finish]");
+      const outLead = document.querySelector("[data-smc-out-lead]");
+      const outFinalit = document.querySelector("[data-smc-out-finalit]");
+      const prefillBtn = document.querySelector("[data-smc-prefill]");
+      const divisionSelect = document.querySelector("[data-smc-division-select]");
+      const notesEl = document.querySelector("[data-smc-notes]");
+
+      let activeProject = SMC_SPEC_PROJECTS[0];
+      let activeFinish = SMC_FINISHES[0];
+      let scopeVal = activeProject.defaultVal;
+
+      const syncFinishButtons = () => {
+        finBtns.forEach((b) => {
+          const on = b.dataset.smcFinish === activeFinish.id;
+          b.classList.toggle("is-active", on);
+          b.setAttribute("aria-checked", on ? "true" : "false");
+        });
+      };
+
+      const renderSpec = () => {
+        if (valEl) valEl.textContent = `${scopeVal} ${activeProject.unitLabel}`;
+        if (outTitle) {
+          outTitle.textContent = `${activeProject.label} · ${scopeVal} ${activeProject.unitLabel}`;
+        }
+        if (outBed) outBed.textContent = activeProject.bedSpec;
+        if (outFinish) outFinish.textContent = `${activeFinish.label} — ${activeFinish.textureNote}`;
+        if (outLead) outLead.textContent = activeProject.leadGuidance;
+        if (outFinalit) outFinalit.textContent = activeProject.finalitPairing;
+      };
+
+      projBtns.forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const found = SMC_SPEC_PROJECTS.find((p) => p.id === btn.dataset.smcProject);
+          if (!found) return;
+          activeProject = found;
+          scopeVal = found.defaultVal;
+          const defFin = SMC_FINISHES.find((f) => f.id === found.defaultFinish);
+          if (defFin) activeFinish = defFin;
+
+          projBtns.forEach((b) => {
+            const on = b === btn;
+            b.classList.toggle("is-active", on);
+            b.setAttribute("aria-checked", on ? "true" : "false");
+          });
+          syncFinishButtons();
+
+          if (rangeEl) {
+            rangeEl.min = String(found.min);
+            rangeEl.max = String(found.max);
+            rangeEl.step = String(found.step);
+            rangeEl.value = String(found.defaultVal);
+          }
+          renderSpec();
+        });
+      });
+
+      finBtns.forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const found = SMC_FINISHES.find((f) => f.id === btn.dataset.smcFinish);
+          if (!found) return;
+          activeFinish = found;
+          syncFinishButtons();
+          renderSpec();
+        });
+      });
+
+      rangeEl?.addEventListener("input", () => {
+        scopeVal = Number(rangeEl.value) || activeProject.defaultVal;
+        renderSpec();
+      });
+
+      stepBtns.forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const dir = Number(btn.dataset.smcStep) || 0;
+          scopeVal = Math.min(
+            activeProject.max,
+            Math.max(activeProject.min, scopeVal + dir * activeProject.step),
+          );
+          if (rangeEl) rangeEl.value = String(scopeVal);
+          renderSpec();
+        });
+      });
+
+      prefillBtn?.addEventListener("click", () => {
+        if (divisionSelect) {
+          divisionSelect.value = activeProject.label;
+          divisionSelect.dispatchEvent(new Event("change", { bubbles: true }));
+        }
+        if (notesEl) {
+          notesEl.value = [
+            `Project type: ${activeProject.label}`,
+            `Approximate scale: ${scopeVal} ${activeProject.unitLabel}`,
+            `Preferred finish: ${activeFinish.label}`,
+            `Suggested masonry spec: ${activeProject.bedSpec}`,
+            `Finalit care pairing: ${activeProject.finalitPairing}`,
+          ].join("\n");
+        }
+        document.getElementById("enquiry")?.scrollIntoView({ behavior: "smooth" });
+      });
+
+      renderSpec();
+
+      /* Enquiry submission */
+      const form = document.querySelector("[data-smc-form]");
+      const statusEl = document.querySelector("[data-smc-status]");
+      form?.addEventListener("submit", (e) => {
+        e.preventDefault();
+        if (!form.reportValidity()) return;
+        const fd = new FormData(form);
+        const name = String(fd.get("name") || "").trim();
+        const division = String(fd.get("division") || "Mourne Granite");
+        const subject = `${division} enquiry — ${name}`;
+        const body = [
+          `Name: ${name}`,
+          `Contact: ${fd.get("contact") || ""}`,
+          `Division: ${division}`,
+          `Site location: ${fd.get("location") || "Not stated"}`,
+          "",
+          String(fd.get("notes") || "No additional notes."),
+        ].join("\n");
+
+        const ev = new CustomEvent("mm:enquiry", {
+          cancelable: true,
+          detail: {
+            to: SMC_EMAIL,
+            subject,
+            body,
+            url: `mailto:${SMC_EMAIL}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`,
+          },
+        });
+        const notHandled = window.dispatchEvent(ev);
+        if (notHandled && statusEl) {
+          statusEl.textContent = `Specification ready for ${SMC_EMAIL} — or call ${SMC_PHONE}.`;
+        }
+      });
+    })();
+  </script>
+</ConceptLayout>

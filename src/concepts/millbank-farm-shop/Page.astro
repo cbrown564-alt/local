@@ -1,0 +1,422 @@
+---
+import ConceptLayout from "../_shell/ConceptLayout.astro";
+import LocalAreaMap from "../_shell/LocalAreaMap.astro";
+import {
+  MBF_CONTACT,
+  MBF_FARM_STORIES,
+  MBF_HOURS,
+  MBF_MAP_MARKERS,
+  MBF_PANTRY_ITEMS,
+  MBF_SPECIMENS,
+} from "./content";
+import "./styles.css";
+---
+
+<ConceptLayout
+  title="Millbank Farm Shop & Pantry — Saintfield Main Street & Killinchy Family Farm"
+  slug="millbank-farm-shop"
+  bodyClass="concept-page mbf-page"
+  businessName={MBF_CONTACT.businessName}
+  town="Saintfield"
+  bannerNote="Hero produce table and floating seasonal pantry specimens are visualisations. Click & Collect requests prepare an order enquiry for sales@millbankfarm.com."
+>
+  <header class="mbf-header">
+    <div class="mbf-header-inner">
+      <a class="mbf-brand" href="#top">
+        <span class="mbf-brand-name">Millbank Farm Shop</span>
+        <span class="mbf-brand-sub">Killinchy &amp; Saintfield · Since {MBF_CONTACT.since}</span>
+      </a>
+
+      <nav class="mbf-nav" aria-label="Primary">
+        <a href="#basket-bench">Seasonal Basket</a>
+        <a href="#pantry">The Pantry</a>
+        <a href="#killinchy">Our Farm</a>
+        <a href="#collect">Click &amp; Collect</a>
+      </nav>
+
+      <div class="mbf-header-actions">
+        <a class="mbf-tel" href={MBF_CONTACT.phoneHref}>{MBF_CONTACT.phone}</a>
+        <a class="mbf-btn mbf-btn--green" href="#basket-bench">Build Basket</a>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="mbf-hero" aria-labelledby="mbf-hero-title">
+      <div class="mbf-wrap mbf-hero-grid">
+        <div class="mbf-hero-copy">
+          <p class="mbf-eyebrow">28–30 Main Street, Saintfield · Family Farmed Since 1889</p>
+          <h1 id="mbf-hero-title">
+            Six generations of <em>County Down</em> farming, brought straight to Saintfield Main Street.
+          </h1>
+          <p class="mbf-hero-lead">
+            From our sixth-generation family farm at 11 Mill Road in Killinchy to our farm shop and Pantry
+            in Saintfield — seasonal produce, local bakery and dairy, home-grown flowers, and freshly made
+            coffee, toasties, and smoothies.
+          </p>
+          <div class="mbf-hero-actions">
+            <a class="mbf-btn mbf-btn--green" href="#basket-bench">Build a Saintfield Basket</a>
+            <a class="mbf-btn mbf-btn--outline" href="#pantry">Explore The Pantry</a>
+          </div>
+
+          <div class="mbf-hours-ribbon">
+            {MBF_HOURS.map((h) => (
+              <div class="mbf-ribbon-cell">
+                <strong>{h.place}</strong>
+                <span>{h.days} · {h.hours}</span>
+              </div>
+            ))}
+          </div>
+        </div>
+
+        <figure class="mbf-hero-figure">
+          <img
+            src="/media/concepts/millbank-farm-shop/farm-hero.webp"
+            alt="Sunlit farm shop table arranged with County Down vegetables, crusty wheaten bread, preserves, and fresh cut flowers"
+            width="1600"
+            height="1066"
+            loading="eager"
+          />
+          <figcaption>Seasonal harvest table — Saintfield farm shop visualisation</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <!-- Box-Free Native-Alpha RGBA Cutout Specimen Bench & Basket Builder -->
+    <section class="mbf-bench" id="basket-bench" aria-labelledby="mbf-bench-title">
+      <div class="mbf-wrap">
+        <div class="mbf-bench-head">
+          <div>
+            <p class="mbf-kicker">Seasonal Specimen Table · Click &amp; Collect</p>
+            <h2 id="mbf-bench-title">Tap produce off the linen table to fill your Saintfield basket.</h2>
+          </div>
+          <p class="mbf-bench-intro">
+            Pick the staples you want set aside at 28–30 Main Street. Your selection flows straight into
+            a Click &amp; Collect enquiry for our shop team.
+          </p>
+        </div>
+
+        <div class="mbf-specimen-grid" role="group" aria-label="Seasonal produce cutouts">
+          {MBF_SPECIMENS.map((item) => (
+            <button
+              type="button"
+              class:list={["mbf-specimen", item.defaultSelected && "is-selected"]}
+              aria-pressed={item.defaultSelected ? "true" : "false"}
+              data-mbf-item={item.id}
+              data-mbf-name={item.name}
+              data-mbf-unit={item.unit}
+            >
+              <span class="mbf-specimen-art">
+                <img
+                  src={item.img}
+                  alt={item.alt}
+                  loading="lazy"
+                  decoding="async"
+                />
+              </span>
+              <span class="mbf-specimen-meta">
+                <span class="mbf-specimen-counter">{item.counter}</span>
+                <strong>{item.name}</strong>
+                <span class="mbf-specimen-note">{item.note}</span>
+                <span class="mbf-specimen-pill" data-mbf-pill>
+                  {item.defaultSelected ? "In Basket ✓" : "+ Add to Basket"}
+                </span>
+              </span>
+            </button>
+          ))}
+        </div>
+
+        <p class="mbf-bench-caption">
+          Seasonal produce visualisations — tap any item to add or remove it from your Click &amp; Collect Saintfield basket.
+        </p>
+
+        <div class="mbf-basket-bar" aria-live="polite">
+          <div class="mbf-basket-summary">
+            <span class="mbf-basket-kicker">Click &amp; Collect Saintfield Basket</span>
+            <p class="mbf-basket-list" data-mbf-basket-list>
+              Fresh Wheaten Loaf, Farmhouse Cheddar Wedge, Bunched County Down Carrots
+            </p>
+            <div class="mbf-basket-options">
+              <label class="mbf-mini-opt">
+                <span>Collection day</span>
+                <select data-mbf-day>
+                  <option value="Monday (09:00–17:30)">Monday (09:00–17:30)</option>
+                  <option value="Tuesday (09:00–17:30)">Tuesday (09:00–17:30)</option>
+                  <option value="Wednesday (09:00–17:30)">Wednesday (09:00–17:30)</option>
+                  <option value="Thursday (09:00–17:30)">Thursday (09:00–17:30)</option>
+                  <option value="Friday (09:00–17:30)">Friday (09:00–17:30)</option>
+                  <option value="Saturday (09:00–17:30)" selected>Saturday (09:00–17:30)</option>
+                </select>
+              </label>
+              <label class="mbf-mini-check">
+                <input type="checkbox" data-mbf-pantry-addon />
+                <span>Add Pantry takeaway coffee &amp; toastie (Tue–Sat 09:00–16:30)</span>
+              </label>
+            </div>
+          </div>
+
+          <div class="mbf-basket-cta">
+            <span class="mbf-basket-count" data-mbf-count>3 items selected</span>
+            <button type="button" class="mbf-btn mbf-btn--ochre" data-mbf-prefill>
+              Send Basket to Order Form →
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="mbf-pantry" id="pantry" aria-labelledby="mbf-pantry-title">
+      <div class="mbf-wrap mbf-pantry-grid">
+        <div class="mbf-pantry-lead">
+          <p class="mbf-kicker mbf-kicker--light">The Pantry · Tue–Sat 09:00–16:30</p>
+          <h2 id="mbf-pantry-title">Takeaway coffee, toasties, and smoothies made from our own shelves.</h2>
+          <p>
+            Step inside 28–30 Main Street for something warm or freshly blended. Everything served at The
+            Pantry starts with ingredients stocked a few feet away in the farm shop.
+          </p>
+          <p class="mbf-pantry-hours">
+            Open Tuesday to Saturday, 09:00–16:30 · Farm Shop open Monday to Saturday, 09:00–17:30.
+          </p>
+        </div>
+
+        <div class="mbf-pantry-cards">
+          {MBF_PANTRY_ITEMS.map((item) => (
+            <article class="mbf-pantry-card">
+              <h3>{item.title}</h3>
+              <p>{item.desc}</p>
+            </article>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <section class="mbf-section mbf-farm" id="killinchy" aria-labelledby="mbf-farm-title">
+      <div class="mbf-wrap">
+        <div class="mbf-farm-head">
+          <p class="mbf-kicker">From 11 Mill Road, Killinchy</p>
+          <h2 id="mbf-farm-title">Rooted in one County Down family farm since 1889.</h2>
+        </div>
+
+        <div class="mbf-farm-grid">
+          {MBF_FARM_STORIES.map((story) => (
+            <article class="mbf-farm-card">
+              <span class="mbf-farm-tag">{story.label}</span>
+              <h3>{story.title}</h3>
+              <p>{story.body}</p>
+            </article>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <section class="mbf-section mbf-collect" id="collect" aria-labelledby="mbf-collect-title">
+      <div class="mbf-wrap mbf-collect-grid">
+        <div class="mbf-collect-info">
+          <p class="mbf-kicker">Saintfield Main Street</p>
+          <h2 id="mbf-collect-title">Reserve a seasonal basket or gift hamper.</h2>
+          <p class="mbf-collect-lead">
+            Place a Click &amp; Collect request for our Saintfield counter or get in touch regarding seasonal
+            flowers, farm produce availability, or gift hampers.
+          </p>
+
+          <dl class="mbf-details-list">
+            <div>
+              <dt>Farm Shop &amp; Pantry</dt>
+              <dd>{MBF_CONTACT.shopAddress}</dd>
+            </div>
+            <div>
+              <dt>Family Farm</dt>
+              <dd>{MBF_CONTACT.farmAddress}</dd>
+            </div>
+            <div>
+              <dt>Telephone</dt>
+              <dd><a href={MBF_CONTACT.phoneHref}>{MBF_CONTACT.phone}</a></dd>
+            </div>
+            <div>
+              <dt>Email</dt>
+              <dd><a href={MBF_CONTACT.emailHref}>{MBF_CONTACT.email}</a></dd>
+            </div>
+          </dl>
+        </div>
+
+        <form class="mbf-form" data-mbf-form novalidate>
+          <h3>Saintfield Click &amp; Collect Enquiry</h3>
+          <div class="mbf-field-row">
+            <label class="mbf-field">
+              <span>Your name</span>
+              <input type="text" name="name" required placeholder="e.g. Claire McAllister" autocomplete="name" />
+            </label>
+            <label class="mbf-field">
+              <span>Telephone</span>
+              <input type="tel" name="phone" required placeholder="028 / 07..." autocomplete="tel" />
+            </label>
+          </div>
+          <label class="mbf-field">
+            <span>Email address</span>
+            <input type="email" name="email" placeholder="you@example.com" autocomplete="email" />
+          </label>
+          <label class="mbf-field">
+            <span>Basket items &amp; collection notes</span>
+            <textarea
+              name="notes"
+              rows="4"
+              data-mbf-notes
+              placeholder="Seasonal produce, wheaten bread, cheeses, seasonal flower bunch, or Pantry add-ons..."
+            ></textarea>
+          </label>
+          <button type="submit" class="mbf-btn mbf-btn--green mbf-btn--full">
+            Prepare Click &amp; Collect Enquiry
+          </button>
+          <p class="mbf-form-status" role="status" aria-live="polite" data-mbf-status></p>
+        </form>
+      </div>
+    </section>
+
+    <section class="mbf-section mbf-map-band" aria-label="Saintfield and Killinchy location map">
+      <div class="mbf-wrap">
+        <LocalAreaMap
+          id="mbf-map"
+          businessName={MBF_CONTACT.businessName}
+          address={MBF_CONTACT.shopAddress}
+          lat={MBF_CONTACT.lat}
+          lon={MBF_CONTACT.lon}
+          spanKm={16}
+          kicker="Saintfield & Killinchy, County Down"
+          caption="Right on Saintfield Main Street — twelve minutes west of our sixth-generation family farm at 11 Mill Road, Killinchy."
+          tone="light"
+          mapHref={MBF_CONTACT.mapsHref}
+          markers={MBF_MAP_MARKERS}
+        />
+      </div>
+    </section>
+  </main>
+
+  <footer class="mbf-footer">
+    <div class="mbf-wrap mbf-footer-inner">
+      <div>
+        <strong class="mbf-footer-brand">{MBF_CONTACT.businessName}</strong>
+        <p class="mbf-footer-addr">
+          Shop &amp; Pantry: {MBF_CONTACT.shortShopAddress} · Farm: {MBF_CONTACT.farmAddress}
+        </p>
+      </div>
+      <div class="mbf-footer-links">
+        <a href={MBF_CONTACT.phoneHref}>{MBF_CONTACT.phone}</a>
+        <a href={MBF_CONTACT.emailHref}>{MBF_CONTACT.email}</a>
+        <a href="#basket-bench">Seasonal Basket</a>
+        <a href={MBF_CONTACT.mapsHref} target="_blank" rel="noopener noreferrer">Directions ↗</a>
+      </div>
+    </div>
+  </footer>
+
+  <script is:inline define:vars={{ ENQUIRY_TO: MBF_CONTACT.enquiryTo, EMAIL: MBF_CONTACT.email }}>
+    (() => {
+      const specimenBtns = [...document.querySelectorAll("[data-mbf-item]")];
+      const listEl = document.querySelector("[data-mbf-basket-list]");
+      const countEl = document.querySelector("[data-mbf-count]");
+      const daySelect = document.querySelector("[data-mbf-day]");
+      const pantryCheck = document.querySelector("[data-mbf-pantry-addon]");
+      const prefillBtn = document.querySelector("[data-mbf-prefill]");
+      const notesField = document.querySelector("[data-mbf-notes]");
+
+      const selected = new Map();
+      specimenBtns.forEach((btn) => {
+        if (btn.classList.contains("is-selected")) {
+          selected.set(btn.dataset.mbfItem, {
+            name: btn.dataset.mbfName || "",
+            unit: btn.dataset.mbfUnit || "",
+          });
+        }
+      });
+
+      const renderBasket = () => {
+        const items = [...selected.values()];
+        const count = items.length;
+        if (countEl) {
+          countEl.textContent = count === 1 ? "1 item selected" : `${count} items selected`;
+        }
+        if (listEl) {
+          listEl.textContent = count
+            ? items.map((i) => i.name).join(" · ")
+            : "Tap any item above to start building your Saintfield basket.";
+        }
+      };
+
+      specimenBtns.forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const id = btn.dataset.mbfItem || "";
+          if (!id) return;
+          const pill = btn.querySelector("[data-mbf-pill]");
+          if (selected.has(id)) {
+            selected.delete(id);
+            btn.classList.remove("is-selected");
+            btn.setAttribute("aria-pressed", "false");
+            if (pill) pill.textContent = "+ Add to Basket";
+          } else {
+            selected.set(id, {
+              name: btn.dataset.mbfName || "",
+              unit: btn.dataset.mbfUnit || "",
+            });
+            btn.classList.add("is-selected");
+            btn.setAttribute("aria-pressed", "true");
+            if (pill) pill.textContent = "In Basket ✓";
+          }
+          renderBasket();
+        });
+      });
+
+      if (prefillBtn) {
+        prefillBtn.addEventListener("click", () => {
+          const items = [...selected.values()];
+          const day = daySelect ? daySelect.value : "Saturday";
+          const includePantry = pantryCheck && pantryCheck.checked;
+          const lines = [
+            `Click & Collect Saintfield Basket (${day}):`,
+            items.length
+              ? items.map((i) => `- ${i.name} (${i.unit})`).join("\n")
+              : "- Seasonal shop selection (please advise on availability)",
+          ];
+          if (includePantry) {
+            lines.push("Pantry add-on: Takeaway coffee & farm shop toastie on arrival.");
+          }
+          if (notesField) notesField.value = lines.join("\n");
+          const target = document.getElementById("collect");
+          if (target) target.scrollIntoView({ behavior: "smooth" });
+        });
+      }
+
+      renderBasket();
+
+      const form = document.querySelector("[data-mbf-form]");
+      const statusEl = document.querySelector("[data-mbf-status]");
+      if (form) {
+        form.addEventListener("submit", (e) => {
+          e.preventDefault();
+          if (!form.reportValidity()) return;
+          const fd = new FormData(form);
+          const name = String(fd.get("name") || "").trim();
+          const subject = `Saintfield Basket Enquiry: ${name}`;
+          const body = [
+            `Name: ${name}`,
+            `Telephone: ${fd.get("phone") || ""}`,
+            `Email: ${fd.get("email") || "Not supplied"}`,
+            `Order details:\n${fd.get("notes") || "General farm shop enquiry"}`,
+          ].join("\n\n");
+
+          const ev = new CustomEvent("mm:enquiry", {
+            cancelable: true,
+            detail: {
+              to: ENQUIRY_TO,
+              subject,
+              body,
+              url: `mailto:${EMAIL}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`,
+            },
+          });
+          const notHandled = window.dispatchEvent(ev);
+          if (notHandled && statusEl) {
+            statusEl.textContent = `Order summary ready for ${EMAIL} or call 028 9751 2692.`;
+          }
+        });
+      }
+    })();
+  </script>
+</ConceptLayout>
