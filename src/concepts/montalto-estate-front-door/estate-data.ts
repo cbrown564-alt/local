@@ -1,0 +1,313 @@
+/* Verified facts for Montalto Estate (Spa Road, Ballynahinch, County Down BT24 8PT).
+   Every route, trail distance, opening hour, ticket price, supplier, and contact detail
+   below is grounded in montaltoestate.com. */
+
+export const BASE_ROUTE = "/for/montalto-estate-front-door";
+export const MEDIA_BASE = "/media/concepts/montalto-estate-front-door";
+
+export const ESTATE_CONTACT = {
+  phone: "028 9756 6100",
+  phoneHref: "tel:+442897566100",
+  email: "info@montaltoestate.com",
+  shopEmail: "shop@montaltoestate.com",
+  ticketsEmail: "tickets@montaltoestate.com",
+  address: "Spa Road, Ballynahinch, County Down, BT24 8PT",
+  ticketsHref: "https://montaltoestate.ticketsolve.com/ticketbooth/shows",
+  carriageHref: "https://thecarriagerooms.com/",
+  estateHref: "https://montaltoestate.com/",
+  mapsHref:
+    "https://www.google.com/maps/search/?api=1&query=Montalto+Estate+Spa+Road+Ballynahinch+BT24+8PT",
+};
+
+export interface NavPage {
+  id: "home" | "trails" | "cafe" | "weddings" | "corporate" | "visit";
+  label: string;
+  href: string;
+  accent: string;
+  accentSoft: string;
+}
+
+export const NAV_PAGES: NavPage[] = [
+  {
+    id: "trails",
+    label: "Trails & Gardens",
+    href: `${BASE_ROUTE}/trails-and-gardens/`,
+    accent: "#1E5638",
+    accentSoft: "#E6EFE9",
+  },
+  {
+    id: "cafe",
+    label: "The Café",
+    href: `${BASE_ROUTE}/the-cafe/`,
+    accent: "#964B22",
+    accentSoft: "#F5EAE2",
+  },
+  {
+    id: "weddings",
+    label: "Weddings",
+    href: `${BASE_ROUTE}/weddings/`,
+    accent: "#7A2E3F",
+    accentSoft: "#F4E6E9",
+  },
+  {
+    id: "corporate",
+    label: "Private & Corporate",
+    href: `${BASE_ROUTE}/private-and-corporate/`,
+    accent: "#264966",
+    accentSoft: "#E5EDF4",
+  },
+  {
+    id: "visit",
+    label: "Plan Your Visit",
+    href: `${BASE_ROUTE}/plan-your-visit/`,
+    accent: "#8E681E",
+    accentSoft: "#F4EFE1",
+  },
+];
+
+export interface MapExperience {
+  id: string;
+  signpost: string;
+  landmark: string;
+  accent: string;
+  accentBg: string;
+  x: number;
+  y: number;
+  /* Path on 1600x900 viewBox leading from the Spa Road Car Park (756, 756) */
+  routePath: string;
+  walkNote: string;
+  headline: string;
+  summary: string;
+  essential: string;
+  pageHref: string;
+  pageLabel: string;
+  actionLabel: string;
+  actionHref: string;
+  actionExternal: boolean;
+  enquiryTopic?: string;
+}
+
+export const MAP_EXPERIENCES: MapExperience[] = [
+  {
+    id: "trails",
+    signpost: "Trails & Gardens",
+    landmark: "Lake Loop, Footbridge & Five Named Trails",
+    accent: "#1E5638",
+    accentBg: "rgba(30, 86, 56, 0.14)",
+    x: 432,
+    y: 360,
+    routePath: "M 756 756 L 732 690 C 660 688, 520 676, 442 624 C 314 538, 286 430, 432 360",
+    walkNote: "5 trails from 0.9 km to 2.7 km · Dogs on leads welcome",
+    headline: "Walk 400 acres of woodland trails and restored gardens",
+    summary:
+      "Cross the timber footbridge across the estate lake, wander the restored 1912 Lost Garden, and explore 245 alpine plant varieties across five marked routes.",
+    essential: "Adult £9.10, Child £6.10. Pre-booking is not required; last admission is 1 hour before grounds close.",
+    pageHref: `${BASE_ROUTE}/trails-and-gardens/`,
+    pageLabel: "Explore Trails & Gardens",
+    actionLabel: "Book day tickets",
+    actionHref: ESTATE_CONTACT.ticketsHref,
+    actionExternal: true,
+  },
+  {
+    id: "gardens",
+    signpost: "Walled & Lost Gardens",
+    landmark: "Walled Garden, Alpine & Winter Gardens",
+    accent: "#2D6B48",
+    accentBg: "rgba(45, 107, 72, 0.14)",
+    x: 758,
+    y: 356,
+    routePath: "M 756 756 L 732 690 C 788 648, 836 598, 836 534 C 836 476, 804 426, 758 356",
+    walkNote: "5 mins from Car Park · Fully accessible Garden Walk (0.9 km)",
+    headline: "Four seasons of planting inside the historic walls",
+    summary:
+      "From spring azaleas and rhododendrons on the fully accessible Garden Walk to nine collections of winter Hellebores and the restored 1912 glasshouse remains.",
+    essential: "Included with Trails & Gardens admission or Annual Membership (£46 adult, £30 child).",
+    pageHref: `${BASE_ROUTE}/trails-and-gardens/#gardens`,
+    pageLabel: "View the gardens",
+    actionLabel: "See ticket prices",
+    actionHref: `${BASE_ROUTE}/plan-your-visit/#tickets`,
+    actionExternal: false,
+  },
+  {
+    id: "cafe",
+    signpost: "The Café & Shop",
+    landmark: "Courtyard Café, Deli & Local Makers Shop",
+    accent: "#964B22",
+    accentBg: "rgba(150, 75, 34, 0.14)",
+    x: 1006,
+    y: 594,
+    routePath: "M 756 756 L 842 746 C 912 722, 976 664, 1006 594",
+    walkNote: "2 mins flat path (37m from Shop) · No entrance fee",
+    headline: "Walk-in County Down dining and bookable Afternoon Tea",
+    summary:
+      "Drop in seven days a week for breakfast, seasonal lunches, deli counter plates, and estate bakes featuring Springmount Farm, Ewing's Seafoods, and Draynes Farm.",
+    essential: "No estate admission fee for The Café or Shop. Pre-book Friday and Saturday Afternoon Tea online (£35).",
+    pageHref: `${BASE_ROUTE}/the-cafe/`,
+    pageLabel: "Explore The Café",
+    actionLabel: "Book Afternoon Tea",
+    actionHref: ESTATE_CONTACT.ticketsHref,
+    actionExternal: true,
+  },
+  {
+    id: "weddings",
+    signpost: "Weddings & Carriage Rooms",
+    landmark: "The Carriage Rooms Courtyard & Parterre",
+    accent: "#7A2E3F",
+    accentBg: "rgba(122, 46, 63, 0.14)",
+    x: 1034,
+    y: 266,
+    routePath: "M 756 756 L 876 768 C 1036 742, 1226 632, 1244 494 C 1252 432, 1188 378, 1034 266",
+    walkNote: "Private estate drive · Exclusive-use celebrations",
+    headline: "Exclusive-use weddings in The Carriage Rooms and House",
+    summary:
+      "Celebrate across restored stone courtyard rooms, private formal gardens, and Georgian Montalto House reserved solely for you and your wedding guests.",
+    essential: "Private viewings and engagement packages arranged directly with our wedding specialists.",
+    pageHref: `${BASE_ROUTE}/weddings/`,
+    pageLabel: "Explore Weddings",
+    actionLabel: "Visit The Carriage Rooms",
+    actionHref: ESTATE_CONTACT.carriageHref,
+    actionExternal: true,
+    enquiryTopic: "Weddings & Montalto House",
+  },
+  {
+    id: "corporate",
+    signpost: "Montalto House & Corporate",
+    landmark: "18th-Century Georgian Manor House",
+    accent: "#264966",
+    accentBg: "rgba(38, 73, 102, 0.14)",
+    x: 1208,
+    y: 306,
+    routePath: "M 756 756 L 876 768 C 1036 742, 1226 632, 1244 494 C 1254 418, 1236 356, 1208 306",
+    walkNote: "Private drive · Conferences, private stays & Film/TV",
+    headline: "Executive retreats, private dining and historic house tours",
+    summary:
+      "Host board meetings, private accommodation stays, group guided tours, or Luxury Afternoon Tea beneath original 1758 Robert West plastered ceilings.",
+    essential: "Our events team responds to venue hire and group enquiries within 24 hours.",
+    pageHref: `${BASE_ROUTE}/private-and-corporate/`,
+    pageLabel: "Explore Private & Corporate",
+    actionLabel: "Start an enquiry",
+    actionHref: "#enquire",
+    actionExternal: false,
+    enquiryTopic: "Private & Corporate Events",
+  },
+  {
+    id: "visit",
+    signpost: "Visitor Centre & Seasonal",
+    landmark: "Spa Road Entrance, Free Parking & Ticket Office",
+    accent: "#8E681E",
+    accentBg: "rgba(142, 104, 30, 0.14)",
+    x: 794,
+    y: 676,
+    routePath: "M 756 756 L 794 676",
+    walkNote: "5 accessible spaces (24m flat path) · Open 7 days",
+    headline: "Opening times, accessibility, seasonal events and vouchers",
+    summary:
+      "Free on-site parking off Spa Road with lift access to The Shop, accessible toilets across the grounds, seasonal events, and both Trails and Café gift vouchers.",
+    essential: "Autumn/Winter grounds open 9:30am to 4pm (last entry 3pm). Spring/Summer 9:30am to 5pm.",
+    pageHref: `${BASE_ROUTE}/plan-your-visit/`,
+    pageLabel: "Plan Your Visit",
+    actionLabel: "Get directions",
+    actionHref: ESTATE_CONTACT.mapsHref,
+    actionExternal: true,
+  },
+];
+
+export const NAMED_TRAILS = [
+  {
+    id: "garden-walk",
+    name: "The Garden Walk",
+    distance: "0.9 km (0.56 miles)",
+    duration: "20 to 25 mins",
+    accessibility: "Fully accessible",
+    category: "accessible",
+    summary:
+      "An easy, level circuit at its finest in spring when deciduous azaleas and colourful rhododendrons come into full bloom.",
+  },
+  {
+    id: "lake-trail",
+    name: "The Lake Trail",
+    distance: "Lakeside loop",
+    duration: "30 to 40 mins",
+    accessibility: "Widely accessible, easy gradient",
+    category: "accessible",
+    summary:
+      "Follows the mirror-calm estate water with broad views back toward Montalto House, the woodland bank, and wildfowl.",
+  },
+  {
+    id: "lost-garden",
+    name: "The Lost Garden Trail",
+    distance: "1.9 km (1.19 miles)",
+    duration: "40 to 45 mins",
+    accessibility: "Partial (steep incline on exit)",
+    category: "gardens",
+    summary:
+      "Leads past the historic glasshouse remains, the replica original rose arbour, and the stream bridge to the restored 1912 garden.",
+  },
+  {
+    id: "woodland-trail",
+    name: "The Woodland Trail",
+    distance: "2.2 km (1.38 miles)",
+    duration: "60 mins",
+    accessibility: "Accessible to Natural Play Area",
+    category: "woodland",
+    summary:
+      "Winds through mature native and naturalised birch, beech, Douglas fir, and sycamore trees, passing the Natural Play Area and accessible facilities.",
+  },
+  {
+    id: "history-trail",
+    name: "The History Trail",
+    distance: "2.7 km (1.69 miles)",
+    duration: "60 mins",
+    accessibility: "Partial (steps and steep inclines)",
+    category: "woodland",
+    summary:
+      "Our longest loop across the 400-acre estate, linking historic estate landmarks, rolling parkland, and elevated County Down views.",
+  },
+];
+
+export const NAMED_GARDENS = [
+  {
+    name: "The Alpine Garden",
+    highlight: "245 varieties of alpine plants",
+    season: "Best in spring and autumn",
+    summary:
+      "Planted over two years with local specialist alpine growers and recognised by the Alpine Garden Society (Ulster Group) for its remarkable scale.",
+  },
+  {
+    name: "The Winter Garden",
+    highlight: "Nine collections of Christmas roses",
+    season: "Best in winter",
+    summary:
+      "A rare Northern Ireland winter garden pairing vibrant dogwood and willow stems with ornamental birch, cherry bark, and flowering Hellebores.",
+  },
+  {
+    name: "The Lost Garden",
+    highlight: "Restored to its 1912 layout",
+    season: "Open year round",
+    summary:
+      "Once overgrown and forgotten, now unearthed with winding gravel paths, restored stonework, and interpretative signage along the walk.",
+  },
+];
+
+export const SEASONAL_HOURS = {
+  winter: {
+    label: "Autumn & Winter",
+    dates: "1 September to 5 April",
+    grounds: "Monday to Sunday, 9:30am to 4:00pm (last admission 3:00pm)",
+    cafeBreakfast: "9:30am to 12:00pm",
+    cafeLunch: "12:00pm to 3:00pm",
+    cafeDeli: "9:30am to 3:30pm",
+    cafeDrinks: "9:30am to 4:00pm",
+    shop: "Monday to Sunday, 10:30am to 4:30pm (Christmas Shop 10:30am to 4:00pm)",
+  },
+  summer: {
+    label: "Spring & Summer",
+    dates: "6 April to 31 August",
+    grounds: "Monday to Sunday, 9:30am to 5:00pm (last admission 4:00pm)",
+    cafeBreakfast: "9:30am to 12:00pm",
+    cafeLunch: "12:00pm to 3:00pm",
+    cafeDeli: "9:30am to 4:00pm",
+    cafeDrinks: "9:30am to 4:30pm",
+    shop: "Monday to Sunday, 9:30am to 4:30pm",
+  },
+};

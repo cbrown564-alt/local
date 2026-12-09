@@ -2910,10 +2910,9 @@ Generated via `gemini-nano-banana-3` (`@google/genai` `v1beta` Interactions API,
 - `public/media/concepts/montalto-estate-front-door/s4-near-3840.webp` — Weddings & Montalto House 4K RGBA near-lens framing: white garden rose and eucalyptus floral arch bough along right edge.
 - `public/media/concepts/montalto-estate-front-door/s5-scene-3840.webp` — Estate Overview Finale 4K base plate: panoramic twilight view from elevated garden balustrade overlooking the estate lake, woodland, valley house lights, and distant Mourne hills.
 - `public/media/concepts/montalto-estate-front-door/s5-near-3840.webp` — Estate Overview Finale 4K RGBA near-lens framing: silhouetted dusk pine and beech boughs along far outer left/right borders.
-- `public/media/concepts/montalto-estate-front-door/w-pier-3840.webp` — Lateral transition 4K RGBA wipe: full-height weathered Georgian cut-stone garden gate pier.
-- `public/media/concepts/montalto-estate-front-door/w-ledge-3840.webp` — Vertical rise transition 4K RGBA wipe: full-width horizontal weathered Mourne granite terrace parapet coping slab.
-- `public/media/concepts/montalto-estate-front-door/w-doors-left-3840.webp` — Symmetrical parting transition 4K RGBA wipe (left half): Georgian panelled oak carriage house door.
-- `public/media/concepts/montalto-estate-front-door/w-doors-right-3840.webp` — Symmetrical parting transition 4K RGBA wipe (right half): Georgian panelled oak carriage house door.
+- `public/media/concepts/montalto-estate-front-door/s6-corporate-3840.webp` — Private & Corporate 4K base plate: Georgian manor boardroom and private dining interior with decorative plaster ceiling and tall parkland sash windows.
+- `public/media/concepts/montalto-estate-front-door/estate-map-3840.webp` — Interactive Estate Map 4K base illustration: hand-painted watercolor and gouache botanical bird's-eye map of Montalto Estate's lake, walled garden, woodland trails, cafe courtyard, Carriage Rooms, Montalto House, and Spa Road parking (zero baked-in text; interactive colour-coded signposts and SVG routes layered in code).
+
 
 ## Waves 9 & 10 — 4K Multi-Plane 2.5D Parallax Hero Stacks (9 December 2026)
 
