@@ -1,0 +1,280 @@
+---
+/* Montalto Estate: Interactive colour-coded Estate Experience Map & Wayfinder.
+   Each core visitor offering carries its own semantic colour and trail signpost
+   so first-time visitors can locate and book the right experience in one click. */
+interface Props {
+  instanceId: string;
+  compact?: boolean;
+}
+
+const { instanceId, compact = false } = Astro.props;
+
+const ticketsHref = "https://montaltoestate.ticketsolve.com/ticketbooth/shows";
+const carriageHref = "https://thecarriagerooms.com/";
+
+const experiences = [
+  {
+    id: "trails",
+    name: "Trails & Gardens",
+    accent: "#2E6A47",
+    accentBg: "rgba(46, 106, 71, 0.22)",
+    x: 248,
+    y: 162,
+    area: "Walled Garden, Lake Loop & Woodland Paths",
+    headline: "Walk 400 acres of walled gardens and lakeside trails",
+    summary:
+      "Gravel garden paths, lakeside loops, and sheltered woodland walks open seven days a week, with seasonal planting from spring bulbs to autumn colour.",
+    essential: "Day admission tickets can be reserved online before you travel. Free on-site parking off Spa Road.",
+    ctaLabel: "Book trails & gardens",
+    ctaHref: ticketsHref,
+    external: true,
+    enquiryTopic: null,
+  },
+  {
+    id: "cafe",
+    name: "The Café & Afternoon Tea",
+    accent: "#B86634",
+    accentBg: "rgba(184, 102, 52, 0.22)",
+    x: 368,
+    y: 236,
+    area: "Courtyard Café & Estate Dining",
+    headline: "Drop in to The Café or reserve Afternoon Tea",
+    summary:
+      "Morning pastries, seasonal County Down lunches, and estate bakes welcome walk-in visitors daily. Afternoon Tea sittings are pre-booked online.",
+    essential: "Open daily beside the estate courtyard and shop. Pre-booking recommended for Afternoon Tea.",
+    ctaLabel: "Book Afternoon Tea",
+    ctaHref: ticketsHref,
+    external: true,
+    enquiryTopic: null,
+  },
+  {
+    id: "weddings",
+    name: "Weddings & House",
+    accent: "#A44658",
+    accentBg: "rgba(164, 70, 88, 0.24)",
+    x: 472,
+    y: 138,
+    area: "Montalto House & The Carriage Rooms",
+    headline: "Exclusive-use weddings across the house and courtyard",
+    summary:
+      "Private celebrations hosted in Georgian Montalto House, the restored stone Carriage Rooms, and the private walled gardens, reserved solely for your guests.",
+    essential: "Private viewings arranged directly with our wedding team via The Carriage Rooms or estate enquiry.",
+    ctaLabel: "Visit The Carriage Rooms",
+    ctaHref: carriageHref,
+    external: true,
+    enquiryTopic: "Weddings & Montalto House",
+  },
+  {
+    id: "corporate",
+    name: "Private & Corporate",
+    accent: "#4B7DA3",
+    accentBg: "rgba(75, 125, 163, 0.24)",
+    x: 422,
+    y: 102,
+    area: "Montalto House, Boardrooms & Group Dining",
+    headline: "Executive retreats, conferences and group days",
+    summary:
+      "Tailored meeting spaces, private house hospitality, guided garden tours, and school or coach group itineraries coordinated by one estate team.",
+    essential: "Share your preferred date and party size for a tailored venue and catering proposal.",
+    ctaLabel: "Enquire about events",
+    ctaHref: "#enquire",
+    external: false,
+    enquiryTopic: "Private & Corporate Events",
+  },
+  {
+    id: "seasonal",
+    name: "Seasonal & What's On",
+    accent: "#C99E46",
+    accentBg: "rgba(201, 158, 70, 0.22)",
+    x: 298,
+    y: 258,
+    area: "Estate Shop, Courtyard & Event Calendar",
+    headline: "Seasonal events, festive shopping and gift vouchers",
+    summary:
+      "From spring garden openings and classic car gatherings to festive markets and seasonal dining, view upcoming dates and reserve directly in the box office.",
+    essential: "Seasonal event tickets and estate gift vouchers are released directly through Ticketsolve.",
+    ctaLabel: "See what's on",
+    ctaHref: ticketsHref,
+    external: true,
+    enquiryTopic: null,
+  },
+];
+---
+
+<div class:list={["mf-map-widget", compact && "mf-map-compact"]} data-mf-map-widget={instanceId}>
+  <div class="mf-map-signposts" role="tablist" aria-label="Montalto Estate experiences">
+    {experiences.map((exp, idx) => (
+      <button
+        type="button"
+        role="tab"
+        id={`${instanceId}-tab-${exp.id}`}
+        aria-controls={`${instanceId}-panel-${exp.id}`}
+        aria-selected={idx === 0 ? "true" : "false"}
+        class:list={["mf-signpost", idx === 0 && "is-active"]}
+        style={`--exp-accent: ${exp.accent}; --exp-bg: ${exp.accentBg};`}
+        data-mf-exp={exp.id}
+      >
+        <span class="mf-signpost-bar" aria-hidden="true"></span>
+        <span class="mf-signpost-label">{exp.name}</span>
+      </button>
+    ))}
+  </div>
+
+  <div class="mf-map-grid">
+    <div class="mf-map-canvas" aria-label="Interactive Montalto Estate map">
+      <svg
+        viewBox="0 0 640 340"
+        class="mf-map-svg"
+        role="img"
+        aria-label="Schematic map of Montalto Estate showing the lake, walled gardens, trails, cafe courtyard, Montalto House and The Carriage Rooms"
+      >
+        <defs>
+          <radialGradient id={`${instanceId}-ground`} cx="50%" cy="48%" r="62%">
+            <stop offset="0%" stop-color="#1E3029" />
+            <stop offset="100%" stop-color="#121D1B" />
+          </radialGradient>
+          <linearGradient id={`${instanceId}-lake`} x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" stop-color="#254252" />
+            <stop offset="100%" stop-color="#1A303E" />
+          </linearGradient>
+        </defs>
+
+        <!-- Estate terrain base -->
+        <rect x="0" y="0" width="640" height="340" rx="10" fill={`url(#${instanceId}-ground)`} />
+
+        <!-- Topographic contour lines -->
+        <g fill="none" stroke="rgba(244, 238, 226, 0.08)" stroke-width="1">
+          <path d="M 18 90 Q 170 42 330 74 T 622 68" />
+          <path d="M 12 152 Q 185 110 340 132 T 628 122" />
+          <path d="M 20 228 Q 210 198 370 218 T 624 192" />
+          <path d="M 30 296 Q 225 278 415 288 T 618 268" />
+        </g>
+
+        <!-- Woodland canopy clusters -->
+        <g fill="rgba(46, 106, 71, 0.24)" stroke="rgba(143, 194, 158, 0.16)" stroke-width="1">
+          <ellipse cx="114" cy="116" rx="76" ry="48" />
+          <ellipse cx="176" cy="236" rx="68" ry="42" />
+          <ellipse cx="548" cy="226" rx="66" ry="50" />
+          <ellipse cx="520" cy="76" rx="74" ry="34" />
+        </g>
+
+        <!-- Estate Lake -->
+        <path
+          d="M 118 168 C 148 134, 232 128, 274 152 C 308 172, 292 212, 240 222 C 186 232, 106 202, 118 168 Z"
+          fill={`url(#${instanceId}-lake)`}
+          stroke="rgba(166, 206, 224, 0.34)"
+          stroke-width="1.5"
+        />
+        <text x="196" y="183" text-anchor="middle" fill="rgba(224, 236, 242, 0.78)" font-size="11" font-family="DM Sans, sans-serif">
+          Estate Lake
+        </text>
+
+        <!-- Trail loops & estate drive -->
+        <path
+          d="M 294 328 L 328 272 C 352 246, 378 232, 412 198 C 438 172, 456 156, 472 138"
+          fill="none"
+          stroke="rgba(244, 238, 226, 0.34)"
+          stroke-width="2.5"
+          stroke-linecap="round"
+        />
+        <path
+          d="M 328 272 C 292 252, 258 242, 212 232 C 138 218, 96 176, 128 132 C 166 84, 258 98, 294 142 C 318 170, 336 210, 368 236"
+          fill="none"
+          stroke="rgba(130, 200, 155, 0.58)"
+          stroke-width="2"
+          stroke-dasharray="5 5"
+          stroke-linecap="round"
+        />
+
+        <!-- Walled Garden rectangle -->
+        <rect
+          x="234"
+          y="134"
+          width="68"
+          height="46"
+          rx="4"
+          fill="rgba(46, 106, 71, 0.28)"
+          stroke="rgba(216, 198, 158, 0.5)"
+          stroke-width="1.5"
+        />
+        <text x="268" y="125" text-anchor="middle" fill="rgba(244, 238, 226, 0.78)" font-size="10.5" font-family="DM Sans, sans-serif">
+          Walled Garden
+        </text>
+
+        <!-- Montalto House & Carriage Rooms footprints -->
+        <rect x="448" y="114" width="48" height="22" rx="2" fill="rgba(244, 238, 226, 0.2)" stroke="rgba(244, 238, 226, 0.55)" stroke-width="1.2" />
+        <rect x="394" y="88" width="42" height="16" rx="2" fill="rgba(244, 238, 226, 0.16)" stroke="rgba(244, 238, 226, 0.45)" stroke-width="1.2" />
+        <rect x="348" y="224" width="38" height="18" rx="2" fill="rgba(244, 238, 226, 0.18)" stroke="rgba(244, 238, 226, 0.5)" stroke-width="1.2" />
+
+        <!-- Spa Road Entrance label -->
+        <text x="294" y="320" text-anchor="middle" fill="rgba(244, 238, 226, 0.74)" font-size="10.5" font-family="DM Sans, sans-serif">
+          Spa Road Entrance &amp; Free Parking
+        </text>
+
+        <!-- Interactive colour-coded pins -->
+        {experiences.map((exp, idx) => (
+          <g
+            class:list={["mf-map-pin", idx === 0 && "is-active"]}
+            data-mf-pin={exp.id}
+            tabindex="0"
+            role="button"
+            aria-label={`Select ${exp.name} on the estate map`}
+          >
+            <circle cx={exp.x} cy={exp.y} r="18" fill={exp.accent} fill-opacity="0.22" class="mf-pin-halo" />
+            <circle cx={exp.x} cy={exp.y} r="8.5" fill={exp.accent} stroke="#F6F1E7" stroke-width="2.2" class="mf-pin-core" />
+          </g>
+        ))}
+      </svg>
+    </div>
+
+    <div class="mf-map-details">
+      {experiences.map((exp, idx) => (
+        <div
+          class="mf-map-panel"
+          role="tabpanel"
+          id={`${instanceId}-panel-${exp.id}`}
+          aria-labelledby={`${instanceId}-tab-${exp.id}`}
+          data-mf-exp-panel={exp.id}
+          hidden={idx !== 0}
+          style={`--exp-accent: ${exp.accent};`}
+        >
+          <p class="mf-exp-area">{exp.area}</p>
+          <h3 class="mf-exp-title">{exp.headline}</h3>
+          <p class="mf-exp-body">{exp.summary}</p>
+          <p class="mf-exp-essential">{exp.essential}</p>
+          <div class="mf-exp-actions">
+            {exp.external ? (
+              <a
+                class="mf-btn-primary"
+                href={exp.ctaHref}
+                target="_blank"
+                rel="noopener noreferrer"
+                style={`--btn-accent: ${exp.accent};`}
+              >
+                {exp.ctaLabel}
+              </a>
+            ) : (
+              <button
+                type="button"
+                class="mf-btn-primary"
+                style={`--btn-accent: ${exp.accent};`}
+                data-mf-open-enquiry={exp.enquiryTopic || "Private & Corporate Events"}
+              >
+                {exp.ctaLabel}
+              </button>
+            )}
+            {exp.external && exp.enquiryTopic && (
+              <button
+                type="button"
+                class="mf-btn-ghost"
+                data-mf-open-enquiry={exp.enquiryTopic}
+              >
+                Arrange a private viewing
+              </button>
+            )}
+          </div>
+        </div>
+      ))}
+    </div>
+  </div>
+</div>
