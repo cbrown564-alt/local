@@ -40,6 +40,10 @@ const devOnlyWorkbench = {
           pattern: "/workbench/og/[slug]",
           entrypoint: "./src/workbench/og/[slug].astro",
         });
+        injectRoute({
+          pattern: "/workbench/montalto-imagery",
+          entrypoint: "./src/workbench/montalto-imagery/index.astro",
+        });
       }
     },
   },

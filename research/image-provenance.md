@@ -461,7 +461,7 @@ of these businesses supplied one.
   for the Enniskeen concept: an "E" beneath the conical turret roofline and
   weathervane finial taken from the building's own silhouette. Used as the
   concept's favicon, header lockup, section ornament and footer seal; the
-  drawing lives in `src/concepts/hotel-enniskeen/components/EnkMark.astro` and this file is
+  drawing formerly lived in `EnkMark.astro` (retired and deleted with this file) and this file was
   the favicon copy of it, kept in step by hand. **This is not Enniskeen's
   logo.** The hotel publishes no mark of its own; nothing on the concept
   presents this as the hotel's existing identity, and the concept's header
@@ -2943,3 +2943,33 @@ Generated via `nano-banana-parallax` (`layer_pipeline.mjs`, `gemini-nano-banana-
 - `public/media/concepts/killyleagh-yacht-club/hero-mid-3840.webp` — 4K native-alpha RGBA heeled white racing keelboat & blank mainsail layer (left wake softly feathered)
 - `public/media/concepts/killyleagh-yacht-club/hero-near-3840.webp` — 4K native-alpha RGBA weathered oak slipway post, stainless cleat & coiled regatta-red halyard layer
 - Limits: Indicative 4K multi-plane Strangford Lough keelboat racing visualisation; disclosed in visible caption and `ConceptLayout` bannerNote.
+
+
+## Montalto Estate — Below-the-Fold Editorial Art & Photography (9 December 2026)
+
+Generated via built-in `image-generator` on 9 December 2026 to complement Montalto's 4K multi-plane hero plates, painted estate map, and custom SVG glyph library across all five inner pages (`/for/montalto-estate-front-door/`). Disclosed visibly in `ConceptLayout` `bannerNote`, the shared footer disclosure line, and image `alt` descriptions.
+
+Source masters (also used by the dev-only workbench study at `/workbench/montalto-imagery/`, excluded from production builds):
+- `src/workbench/montalto-imagery/assets/art-alpine-garden.jpg` — Hand-painted sepia-ink and watercolour botanical vignette: spring gentians, blush saxifrage, and mossy Mourne granite (white-point normalised for multiply blending).
+- `src/workbench/montalto-imagery/assets/art-winter-garden.jpg` — Hand-painted sepia-ink and watercolour botanical vignette: nodding cream and plum hellebores, crimson dogwood twigs, and woodland fern fronds (white-point normalised).
+- `src/workbench/montalto-imagery/assets/art-walled-garden.jpg` — Hand-painted sepia-ink and watercolour architectural vignette: weathered red-brick 1912 walled garden archway, Victorian glasshouse gable, terracotta pots, and climbing white roses (white-point normalised).
+- `src/workbench/montalto-imagery/assets/art-carriage-etching.jpg` — Monochrome estate-pine dip-pen architectural elevation vignette: Georgian stone carriage-house arched gateway with fanlight and climbing rose stems (white-point normalised).
+- `src/workbench/montalto-imagery/assets/art-house-etching.jpg` — Monochrome estate-pine dip-pen architectural front elevation: symmetrical 18th-century Georgian country manor facade, pedimented portico, fanlight doorway, and flanking copper beech boughs (white-point normalised).
+- `src/workbench/montalto-imagery/assets/art-botanical-dark.jpg` — Symmetrical antique bookplate botanical engraving in muted gold and ivory lines on deep pine (`#13211a`); retained in the internal workbench study only (not shipped in `public/`).
+- `src/workbench/montalto-imagery/assets/photo-afternoon-tea.jpg` — Indicative medium-format editorial photograph: Afternoon Tea with speckled stoneware teapot, warm scones, clotted cream, berry jam, and finger sandwiches on an oak courtyard table beside a Mourne stone wall.
+- `src/workbench/montalto-imagery/assets/photo-chinese-room.jpg` — Indicative editorial architectural interior photograph: Georgian manor drawing room ("The Chinese Room") with 1758-style decorative plasterwork ceiling, chinoiserie panels, sash window overlooking parkland, and bone china tea setting.
+- `src/workbench/montalto-imagery/assets/photo-wedding-ceremony.jpg` — Indicative medium-format editorial photograph: restored stone carriage-house wedding ceremony room with rubble stone walls, arched oak doors, bentwood chairs, white garden rose urn, and glowing candles.
+- `src/workbench/montalto-imagery/assets/photo-sawmill-evening.jpg` — Indicative warm medium-format editorial photograph: The Sawmill evening reception room with polished timber dance floor, honey-grey rubble stone walls, exposed ceiling beams with warm fairy lights, candlelit tables, and glowing dark-oak bar.
+- `src/workbench/montalto-imagery/assets/photo-estate-shop.jpg` — Indicative editorial still-life photograph: country estate artisan shop dark oak shelves with beeswax taper candles, folded Irish linen, stoneware jugs, ceramic mugs, dried lavender, and freshly harvested garden herbs.
+
+Shipped responsive derivatives (produced by `tools/media/derive-montalto-figures.mjs` from the masters above via `sharp`, served through `src/concepts/montalto-estate-front-door/MfFigure.astro` and indexed in `src/concepts/montalto-estate-front-door/figures.json`):
+- `public/media/concepts/montalto-estate-front-door/fig-art-alpine-garden.webp` (plus `-640.avif`, `-1152.avif`) — Trails & Gardens (`#gardens`)
+- `public/media/concepts/montalto-estate-front-door/fig-art-winter-garden.webp` (plus `-640.avif`, `-1152.avif`) — Trails & Gardens (`#gardens`)
+- `public/media/concepts/montalto-estate-front-door/fig-art-walled-garden.webp` (plus `-640.avif`, `-1152.avif`) — Trails & Gardens (`#gardens`)
+- `public/media/concepts/montalto-estate-front-door/fig-art-carriage-etching.webp` (plus `-640.avif`, `-1152.avif`) — Weddings (`#reception`)
+- `public/media/concepts/montalto-estate-front-door/fig-art-house-etching.webp` (plus `-640.avif`, `-1152.avif`) — Private & Corporate diptych
+- `public/media/concepts/montalto-estate-front-door/fig-photo-afternoon-tea.webp` (plus `-640.avif`, `-1152.avif`) — The Café (`#dining-options`)
+- `public/media/concepts/montalto-estate-front-door/fig-photo-chinese-room.webp` (plus `-640.avif`, `-1152.avif`) — The Café (`#dining-options`), Weddings (`#stay`), Private & Corporate diptych
+- `public/media/concepts/montalto-estate-front-door/fig-photo-wedding-ceremony.webp` (plus `-640.avif`, `-1152.avif`) — Weddings (`#ceremony`)
+- `public/media/concepts/montalto-estate-front-door/fig-photo-sawmill-evening.webp` (plus `-640.avif`, `-1152.avif`) — Weddings (`#evening`)
+- `public/media/concepts/montalto-estate-front-door/fig-photo-estate-shop.webp` (plus `-540.avif`, `-864.avif`) — The Café provenance spread & Plan Your Visit (`#vouchers`)

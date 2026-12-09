@@ -1,0 +1,50 @@
+---
+/* Below-the-fold editorial photographs, watercolour botanical vignettes and
+   pine-ink architectural elevations for Montalto Estate Front Door.
+
+   Derivatives and dimensions live in figures.json, written by
+   tools/media/derive-montalto-figures.mjs. Reading from that manifest keeps
+   srcset filenames and the orphan-media scan in lockstep. */
+import { MEDIA_BASE } from "./estate-data";
+import figures from "./figures.json";
+
+export type FigureStem = keyof typeof figures;
+
+interface Props {
+  stem: FigureStem;
+  alt: string;
+  kind?: "photo" | "portrait" | "vignette" | "etching";
+  caption?: string;
+  sizes?: string;
+  class?: string;
+}
+
+const {
+  stem,
+  alt,
+  kind = "photo",
+  caption,
+  sizes = "(max-width: 960px) 100vw, 440px",
+  class: className,
+} = Astro.props;
+
+const fig = figures[stem];
+const srcset = fig.avif.map((f) => `${MEDIA_BASE}/${f.file} ${f.width}w`).join(", ");
+---
+
+<figure class:list={["mf-figure", `mf-figure-${kind}`, className]}>
+  <div class="mf-figure-frame">
+    <picture>
+      <source type="image/avif" srcset={srcset} sizes={sizes} width={fig.width} height={fig.height} />
+      <img
+        src={`${MEDIA_BASE}/${fig.fallback}`}
+        alt={alt}
+        width={fig.width}
+        height={fig.height}
+        loading="lazy"
+        decoding="async"
+      />
+    </picture>
+  </div>
+  {caption && <figcaption class="mf-figure-caption">{caption}</figcaption>}
+</figure>

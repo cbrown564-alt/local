@@ -1,0 +1,1276 @@
+---
+/* Dev-only workbench study: prototyping four below-the-fold art and photography
+   directions built DIRECTLY on top of Montalto's live custom glyph library
+   (MfGlyph, MfNiche, MfOrnament from commit 0dbb393). Never ships to production
+   (mounted in astro.config.mjs only when command === "dev"). */
+import "../../concepts/montalto-estate-front-door/styles.css";
+import MfGlyph from "../../concepts/montalto-estate-front-door/MfGlyph.astro";
+import MfNiche from "../../concepts/montalto-estate-front-door/MfNiche.astro";
+import MfOrnament from "../../concepts/montalto-estate-front-door/MfOrnament.astro";
+import {
+  BASE_ROUTE,
+  ESTATE_CONTACT,
+  NAMED_GARDENS,
+  WEDDING_DAY,
+} from "../../concepts/montalto-estate-front-door/estate-data";
+
+import artAlpine from "./assets/art-alpine-garden.jpg";
+import artWinter from "./assets/art-winter-garden.jpg";
+import artWalled from "./assets/art-walled-garden.jpg";
+import artCarriageEtching from "./assets/art-carriage-etching.jpg";
+import artBotanicalDark from "./assets/art-botanical-dark.jpg";
+import photoAfternoonTea from "./assets/photo-afternoon-tea.jpg";
+import photoChineseRoom from "./assets/photo-chinese-room.jpg";
+import photoWeddingCeremony from "./assets/photo-wedding-ceremony.jpg";
+import photoEstateShop from "./assets/photo-estate-shop.jpg";
+
+const fontHref =
+  "https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=DM+Sans:wght@400;500;600;700&display=swap";
+
+const gardenArt = [
+  {
+    ...NAMED_GARDENS[0],
+    img: artAlpine,
+    alt: "Indicative ink-and-watercolor botanical vignette of blue spring gentians, pink saxifrage, and mossy Mourne granite",
+    plateNo: "Plate I · Alpine",
+  },
+  {
+    ...NAMED_GARDENS[1],
+    img: artWinter,
+    alt: "Indicative ink-and-watercolor botanical vignette of nodding cream and plum hellebores, crimson dogwood stems, and fern fronds",
+    plateNo: "Plate II · Winter",
+  },
+  {
+    ...NAMED_GARDENS[2],
+    img: artWalled,
+    alt: "Indicative ink-and-watercolor vignette of a weathered red-brick walled garden archway, Victorian glasshouse gable, and climbing white roses",
+    plateNo: "Plate III · 1912 Garden",
+  },
+];
+
+const weddingCeremony = WEDDING_DAY[0];
+const weddingReception = WEDDING_DAY[1];
+const weddingStay = WEDDING_DAY[3];
+---
+
+<!doctype html>
+<html lang="en-GB">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="robots" content="noindex, nofollow" />
+    <title>Montalto Estate — Art, Photography &amp; Glyphs Study (Workbench)</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link rel="stylesheet" href={fontHref} />
+  </head>
+  <body
+    class="concept-page concept-montalto-fd wb-body"
+    data-vignette-style="floating"
+    data-niche-mode="paired"
+    data-dark-ornament="fern"
+  >
+    <!-- Sticky Workbench Controls -->
+    <aside class="wb-bar" aria-label="Prototype study controls">
+      <div class="wb-bar-inner">
+        <div class="wb-bar-title">
+          <span class="wb-pill">Workbench Study</span>
+          <strong>Montalto Art + Photos + Live Glyphs</strong>
+        </div>
+
+        <nav class="wb-jump" aria-label="Jump to direction">
+          <a href="#dir-a">A · Botanical Folio</a>
+          <a href="#dir-b">B · Editorial Photos</a>
+          <a href="#dir-c">C · Weddings Route + Art</a>
+          <a href="#dir-d">D · Dark Band &amp; Diptych</a>
+          <a href="#summary-matrix">System Map</a>
+        </nav>
+
+        <div class="wb-toggles">
+          <button type="button" class="wb-toggle is-on" data-wb-toggle="niche" aria-pressed="true">
+            Card niches: <span>Paired</span>
+          </button>
+          <button type="button" class="wb-toggle" data-wb-toggle="baseline" aria-pressed="false">
+            Compare glyphs-only (live): <span>Off</span>
+          </button>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Study Introduction -->
+    <header class="wb-intro">
+      <div class="mf-wrap">
+        <p class="wb-eyebrow">Built on live commit 0dbb393 · 57 custom SVG glyphs, niches &amp; ornaments</p>
+        <h1>Pairing art &amp; photography with Montalto's new glyph library</h1>
+        <p class="wb-lead">
+          The new glyph library (<code>MfGlyph</code>, arched <code>MfNiche</code> plates, <code>MfOrnament</code> ferns, and the dashed route line)
+          already gives the inner pages crisp structure and a unified line-and-seed grammar. Now the key design question is
+          {" "}<strong>how illustrated plates and quiet editorial photography sit alongside those glyphs without crowding them</strong>.
+        </p>
+        <p class="wb-disclosure">
+          <strong>Try the two toggles above:</strong>{" "}
+          <em>Compare glyphs-only (live)</em> flips every section back to the exact current post-<code>0dbb393</code> markup;{" "}
+          <em>Card niches: Paired / Replaced</em> tests whether an editorial plate sits alongside a compact arched <code>MfNiche</code> or replaces the niche on illustrated cards.
+          All nine art/photo plates are indicative visualisations stored under <code>src/workbench/</code> (excluded from production builds; logged in <code>research/image-provenance.md</code>).
+        </p>
+      </div>
+    </header>
+
+    <main>
+      <!-- ====================================================================
+           DIRECTION A — BOTANICAL WATERCOLOUR FOLIO PLATES + REAL GLYPHS
+           ==================================================================== -->
+      <div class="wb-chapter-head" id="dir-a">
+        <div class="mf-wrap wb-chapter-head-inner">
+          <div>
+            <p class="wb-dir-kicker">Direction A · Trails &amp; Gardens ("Three restored estate gardens")</p>
+            <h2>Botanical Watercolour Vignettes + Arched <code>MfNiche</code></h2>
+            <p class="wb-dir-desc">
+              Matches the hand-painted estate map directly. Toggle <strong>Card niches</strong> above to compare keeping the live <code>MfNiche</code> arch as a small botanical seal beside the heading versus letting the watercolour plate replace the niche on this section.
+            </p>
+          </div>
+          <div class="wb-subtoggle" role="group" aria-label="Vignette framing style">
+            <button type="button" class="wb-sub-btn is-active" data-vignette-mode="floating">Floating on linen</button>
+            <button type="button" class="wb-sub-btn" data-vignette-mode="folio">Herbarium frame</button>
+          </div>
+        </div>
+      </div>
+
+      <section class="mf-section mf-section-linen wb-study-section" style="--page-accent: #1E5638;" aria-labelledby="dir-a-gardens">
+        <div class="mf-wrap">
+          <div class="mf-section-head">
+            <h2 id="dir-a-gardens">Three restored estate gardens</h2>
+            <p>
+              Planted for year-round colour across County Down seasons, from spring alpine blooms to winter hellebores and dogwood stems.
+            </p>
+          </div>
+
+          <div class="mf-grid-3 wb-garden-grid">
+            {gardenArt.map((garden) => (
+              <article class="mf-item-block has-niche wb-garden-card" style="--item-accent: #2D6B48;">
+                <figure class="wb-vignette-frame wb-media-layer">
+                  <img src={garden.img.src} alt={garden.alt} width="1152" height="864" loading="lazy" />
+                  <figcaption class="wb-plate-caption">{garden.plateNo}</figcaption>
+                </figure>
+                <div class="mf-item-head wb-card-niche-head">
+                  <span class="wb-paired-niche"><MfNiche name={garden.glyph} size="md" /></span>
+                  <div class="wb-head-text">
+                    <h3>{garden.name}</h3>
+                    <p class="mf-item-meta">{garden.highlight} · {garden.season}</p>
+                  </div>
+                </div>
+                <div class="wb-baseline-only">
+                  <div class="mf-item-head"><MfNiche name={garden.glyph} size="lg" /></div>
+                  <h3>{garden.name}</h3>
+                  <p class="mf-item-meta">{garden.highlight} · {garden.season}</p>
+                </div>
+                <p>{garden.summary}</p>
+              </article>
+            ))}
+          </div>
+
+          <p class="wb-footnote">
+            <strong>Takeaway with the live glyphs:</strong> When <em>Card niches: Replaced</em> is selected, the watercolour blooms breathe cleanly above the 2px green rule while inline <code>MfGlyph</code> marks keep working on the trail rows right above this section. With <em>Paired</em>, the smaller <code>md</code> niche acts as a recurring estate crest tying gardens back to the rest of the site.
+          </p>
+        </div>
+      </section>
+
+      <!-- ====================================================================
+           DIRECTION B — EDITORIAL PHOTOGRAPHY + LIVE CAFÉ GLYPHS & LEDGER
+           ==================================================================== -->
+      <div class="wb-chapter-head" id="dir-b">
+        <div class="mf-wrap wb-chapter-head-inner">
+          <div>
+            <p class="wb-dir-kicker">Direction B · The Café ("Three ways to dine" + "Grown on the estate")</p>
+            <h2>Medium-Format Dining Plates + Live <code>MfGlyph</code> Tags &amp; Ledger</h2>
+            <p class="wb-dir-desc">
+              The live Café page already has crisp booking tags (<code>door</code>, <code>calendar</code>, <code>letter</code>) and a full glyph ledger (<code>cup</code>, <code>cloche</code>, <code>deli</code>, <code>bake</code>, <code>holly</code>).
+              Adding real <code>4:3</code> food &amp; room plates plus a <code>3:4</code> larder still life turns an informative page into one that actually makes visitors hungry and want to book The Chinese Room.
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <section class="mf-section wb-study-section" style="--page-accent: #964B22;" aria-labelledby="dir-b-dining">
+        <div class="mf-wrap">
+          <div class="mf-section-head">
+            <h2 id="dir-b-dining">Three ways to dine at Montalto</h2>
+            <p>
+              Whether you are calling in for morning coffee after a walk or celebrating with a private tour of the Georgian house, each option is clearly signposted below.
+            </p>
+          </div>
+
+          <div class="mf-grid-3 wb-photo-grid">
+            <article class="mf-item-block has-niche wb-photo-card" style="--item-accent: #964B22;">
+              <figure class="wb-photo-plate wb-media-layer">
+                <img
+                  src="/media/concepts/montalto-estate-front-door/s3-scene-1600.avif"
+                  alt="Indicative sunlit stone courtyard outside The Café at Montalto with climbing white roses and arched oak doorway"
+                  width="1600"
+                  height="900"
+                  loading="lazy"
+                />
+              </figure>
+              <div class="mf-item-head wb-photo-head">
+                <span class="wb-paired-niche"><MfNiche name="cup" size="md" /></span>
+                <span class="wb-baseline-only"><MfNiche name="cup" size="lg" /></span>
+                <p class="mf-tag mf-tag-glyph" style="--tag-accent: #1E5638;"><MfGlyph name="door" size={20} />Walk in</p>
+              </div>
+              <h3>The Café at Montalto</h3>
+              <p class="mf-item-meta">Daily · No pre-booking or admission fee</p>
+              <p>
+                Breakfast from 9:30am to 12:00pm, hot lunches from 12:00pm to 3:00pm, Deli Counter plates, and freshly baked traybakes and coffee beside the courtyard.
+              </p>
+            </article>
+
+            <article class="mf-item-block has-niche wb-photo-card" style="--item-accent: #964B22;">
+              <figure class="wb-photo-plate wb-media-layer">
+                <img
+                  src={photoAfternoonTea.src}
+                  alt="Indicative editorial photograph of traditional Afternoon Tea with stoneware teapot, warm scones, clotted cream, and sandwiches on a weathered oak courtyard table"
+                  width="1152"
+                  height="864"
+                  loading="lazy"
+                />
+              </figure>
+              <div class="mf-item-head wb-photo-head">
+                <span class="wb-paired-niche"><MfNiche name="teastand" size="md" /></span>
+                <span class="wb-baseline-only"><MfNiche name="teastand" size="lg" /></span>
+                <p class="mf-tag mf-tag-glyph" style="--tag-accent: #964B22;"><MfGlyph name="calendar" size={20} />Pre-book online</p>
+              </div>
+              <h3>Afternoon Tea in The Café</h3>
+              <p class="mf-item-meta">Friday &amp; Saturday sittings</p>
+              <p>
+                Finger sandwiches, savoury bites, warm scones, and sweet patisserie at 12:00pm, 12:30pm, 1:00pm, 1:30pm, or 2:00pm. £35 standard, £40 Sparkling, £16 children (12 &amp; under).
+              </p>
+            </article>
+
+            <article class="mf-item-block has-niche wb-photo-card" style="--item-accent: #7A2E3F;">
+              <figure class="wb-photo-plate wb-media-layer">
+                <img
+                  src={photoChineseRoom.src}
+                  alt="Indicative editorial interior photograph of The Chinese Room inside Georgian Montalto House with 1758 plasterwork ceiling, chinoiserie panels, and afternoon tea table"
+                  width="1152"
+                  height="864"
+                  loading="lazy"
+                />
+              </figure>
+              <div class="mf-item-head wb-photo-head">
+                <span class="wb-paired-niche"><MfNiche name="rose" size="md" /></span>
+                <span class="wb-baseline-only"><MfNiche name="rose" size="lg" /></span>
+                <p class="mf-tag mf-tag-glyph" style="--tag-accent: #7A2E3F;"><MfGlyph name="letter" size={20} />Enquire ahead</p>
+              </div>
+              <h3>Luxury Afternoon Tea in Montalto House</h3>
+              <p class="mf-item-meta">Guided 18th-century house tour + The Chinese Room</p>
+              <p>
+                Begin with a private guided tour of Montalto House, including the original 1758 Robert West plastered ceilings, finishing with traditional Afternoon Tea in The Chinese Room.
+              </p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- Editorial Provenance Spread (Photo + Copy + Live Glyph Ledger) -->
+      <section class="mf-section mf-section-linen wb-study-section" style="--page-accent: #964B22;" aria-labelledby="dir-b-larder">
+        <div class="mf-wrap wb-larder-grid">
+          <figure class="wb-tall-plate wb-media-layer">
+            <img
+              src={photoEstateShop.src}
+              alt="Indicative editorial photograph of beeswax candles, folded Irish linen, ceramic mugs, stoneware jugs, dried lavender, and freshly harvested estate herbs on dark oak shelves"
+              width="864"
+              height="1152"
+              loading="lazy"
+            />
+            <figcaption>Estate kitchen herbs, beeswax tapers, and Northern Irish makers in The Shop &amp; Café.</figcaption>
+          </figure>
+
+          <div class="wb-larder-content">
+            <div class="mf-section-head">
+              <h2 id="dir-b-larder">Grown on the estate and sourced across Northern Ireland</h2>
+              <p>
+                Our gardening team grows seasonal kitchen produce right on the 400-acre estate, paired with trusted local suppliers including Springmount Farm, Ewing's Seafoods, and Draynes Farm across our weekly specials.
+              </p>
+            </div>
+
+            <dl class="mf-ledger">
+              <div class="mf-ledger-row">
+                <dt><MfGlyph name="cup" />Breakfast</dt>
+                <dd>Monday to Sunday, 9:30am to 12:00pm</dd>
+              </div>
+              <div class="mf-ledger-row">
+                <dt><MfGlyph name="cloche" />Lunch</dt>
+                <dd>Monday to Sunday, 12:00pm to 3:00pm</dd>
+              </div>
+              <div class="mf-ledger-row">
+                <dt><MfGlyph name="deli" />Deli Counter</dt>
+                <dd>9:30am to 3:30pm (autumn/winter) · 4:00pm (spring/summer)</dd>
+              </div>
+              <div class="mf-ledger-row">
+                <dt><MfGlyph name="bake" />Drinks &amp; Traybakes</dt>
+                <dd>9:30am to 4:00pm (autumn/winter) · 4:30pm (spring/summer)</dd>
+              </div>
+              <div class="mf-ledger-row">
+                <dt><MfGlyph name="holly" />Festive &amp; Group Tea</dt>
+                <dd>Festive Afternoon Tea £40 (£45 Sparkling). Group bookings via {ESTATE_CONTACT.phone}</dd>
+              </div>
+            </dl>
+          </div>
+        </div>
+      </section>
+
+      <!-- ====================================================================
+           DIRECTION C — WEDDINGS LIVE DASHED ROUTE + NICHE + PHOTO & INK ETCHING
+           ==================================================================== -->
+      <div class="wb-chapter-head" id="dir-c">
+        <div class="mf-wrap wb-chapter-head-inner">
+          <div>
+            <p class="wb-dir-kicker">Direction C · Weddings ("Your day, from the vows to breakfast")</p>
+            <h2>Keeping the Live Dashed Route &amp; <code>MfNiche</code> — Adding Paired Chapter Media</h2>
+            <p class="wb-dir-desc">
+              The live Weddings page now runs a beautiful vertical dashed trail connecting the four <code>MfNiche</code> arches (<code>rings</code>, <code>coupes</code>, <code>dance</code>, <code>key</code>).
+              Rather than breaking that left rail, we keep <code>.mf-day-mark</code> completely intact and tuck an editorial plate into each chapter header — alternating <strong>ceremony &amp; house photography</strong> with a <strong>pine-ink Carriage Rooms arch elevation</strong> that mirrors the exact arch geometry of <code>MfNiche</code>.
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <section class="mf-section wb-study-section" style="--page-accent: #7A2E3F;" aria-labelledby="dir-c-weddings">
+        <div class="mf-wrap">
+          <div class="mf-section-head">
+            <h2 id="dir-c-weddings">Your day, from the vows to breakfast the next morning</h2>
+            <p>
+              The Carriage Rooms host one celebration a day, so every room, garden and member of the team here is yours from the first arrival to the last dance.
+            </p>
+          </div>
+
+          <ol class="mf-day">
+            <!-- Step 01: Live Niche + Dashed Route + Ceremony Photograph -->
+            <li class="mf-day-part">
+              <div class="mf-day-mark">
+                <MfNiche name={weddingCeremony.glyph} size="lg" />
+                <p class="mf-day-step">
+                  <span aria-hidden="true">01</span>
+                  {weddingCeremony.label}
+                </p>
+              </div>
+              <div class="mf-day-body">
+                <div class="wb-day-intro-split">
+                  <div>
+                    <h3>{weddingCeremony.title}</h3>
+                    <p class="mf-day-lead">{weddingCeremony.lead}</p>
+                  </div>
+                  <figure class="wb-day-media wb-day-photo wb-media-layer">
+                    <img
+                      src={photoWeddingCeremony.src}
+                      alt="Indicative editorial photograph of The Banquet Hall stone ceremony room with arched timber doors, floral urn, and glowing candles"
+                      width="1152"
+                      height="864"
+                      loading="lazy"
+                    />
+                    <figcaption>The Banquet Hall · Listed stone &amp; exposed beams</figcaption>
+                  </figure>
+                </div>
+                <ul class="mf-day-places">
+                  {weddingCeremony.places.map((place) => (
+                    <li>
+                      <p class="mf-day-place">{place.name}</p>
+                      <p class="mf-day-fact">{place.fact}</p>
+                      <p class="mf-day-detail">{place.detail}</p>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            </li>
+
+            <!-- Step 02: Live Niche + Dashed Route + Pine-Ink Architectural Elevation -->
+            <li class="mf-day-part">
+              <div class="mf-day-mark">
+                <MfNiche name={weddingReception.glyph} size="lg" />
+                <p class="mf-day-step">
+                  <span aria-hidden="true">02</span>
+                  {weddingReception.label}
+                </p>
+              </div>
+              <div class="mf-day-body">
+                <div class="wb-day-intro-split">
+                  <div>
+                    <h3>{weddingReception.title}</h3>
+                    <p class="mf-day-lead">{weddingReception.lead}</p>
+                  </div>
+                  <figure class="wb-day-media wb-day-etching wb-media-layer">
+                    <img
+                      src={artCarriageEtching.src}
+                      alt="Indicative monochrome pine-green dip-pen architectural drawing of the arched Carriage Rooms stone courtyard gateway with climbing roses"
+                      width="1152"
+                      height="864"
+                      loading="lazy"
+                    />
+                    <figcaption>The Carriage Rooms arch · Pine-ink elevation</figcaption>
+                  </figure>
+                </div>
+                <ul class="mf-day-places">
+                  {weddingReception.places.map((place) => (
+                    <li>
+                      <p class="mf-day-place">{place.name}</p>
+                      <p class="mf-day-fact">{place.fact}</p>
+                      <p class="mf-day-detail">{place.detail}</p>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            </li>
+
+            <!-- Step 04: Live Niche + Montalto House Photograph -->
+            <li class="mf-day-part">
+              <div class="mf-day-mark">
+                <MfNiche name={weddingStay.glyph} size="lg" />
+                <p class="mf-day-step">
+                  <span aria-hidden="true">04</span>
+                  {weddingStay.label}
+                </p>
+              </div>
+              <div class="mf-day-body">
+                <div class="wb-day-intro-split">
+                  <div>
+                    <h3>{weddingStay.title}</h3>
+                    <p class="mf-day-lead">{weddingStay.lead}</p>
+                  </div>
+                  <figure class="wb-day-media wb-day-photo wb-media-layer">
+                    <img
+                      src={photoChineseRoom.src}
+                      alt="Indicative Georgian interior inside Montalto House looking out across parkland"
+                      width="1152"
+                      height="864"
+                      loading="lazy"
+                    />
+                    <figcaption>Montalto House · Nine ensuite bedrooms by the lake</figcaption>
+                  </figure>
+                </div>
+                <ul class="mf-day-places">
+                  {weddingStay.places.map((place) => (
+                    <li>
+                      <p class="mf-day-place">{place.name}</p>
+                      <p class="mf-day-fact">{place.fact}</p>
+                      <p class="mf-day-detail">{place.detail}</p>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            </li>
+          </ol>
+
+          <p class="wb-footnote">
+            <strong>Notice how cleanly this works:</strong> The developer's dashed route connector and <code>MfNiche</code> arches remain untouched on the left, while the right-hand plates give couples real visual proof of the stone Banquet Hall, the Georgian Carriage Rooms arch, and Montalto House.
+          </p>
+        </div>
+      </section>
+
+      <!-- ====================================================================
+           DIRECTION D — DARK-BAND LIVE FERN + SHOP PHOTO (VS GILDED CREST) + DIPTYCH
+           ==================================================================== -->
+      <div class="wb-chapter-head" id="dir-d">
+        <div class="mf-wrap wb-chapter-head-inner">
+          <div>
+            <p class="wb-dir-kicker">Direction D · Plan Your Visit ("The Shop &amp; Gift Vouchers" + Scenic Breather)</p>
+            <h2>Live <code>MfOrnament</code> Fern + Inset Shop Photo (or Gilded Crest)</h2>
+            <p class="wb-dir-desc">
+              The live dark bands already have the subtle <code>MfOrnament name="fern"</code> leaning into the corner and two <code>MfNiche</code> arches (<code>ticket</code> and <code>gift</code>).
+              Compare pairing the live fern with an inset <code>3:4</code> photograph of The Shop, versus swapping the fern for the gilded botanical engraving crest.
+            </p>
+          </div>
+          <div class="wb-subtoggle" role="group" aria-label="Dark band ornament comparison">
+            <button type="button" class="wb-sub-btn is-active" data-dark-mode="fern">Live fern + Shop photo</button>
+            <button type="button" class="wb-sub-btn" data-dark-mode="crest">Gilded crest + Shop photo</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Dark-surface Gift Vouchers Band -->
+      <section class="mf-section mf-section-dark mf-has-fern wb-study-section wb-dark-band" style="--page-accent: #8E681E;" aria-labelledby="dir-d-vouchers">
+        <span class="wb-live-fern-wrap"><MfOrnament name="fern" class="mf-fern mf-fern-hang" /></span>
+        <div class="mf-wrap">
+          <div class="wb-dark-header">
+            <div class="mf-section-head" style="margin-bottom: 0;">
+              <h2 id="dir-d-vouchers">The Shop &amp; Gift Vouchers</h2>
+              <p>
+                The Shop at Montalto showcases seasonal homeware, artisan candles, textiles, books, and Northern Irish makers. Two clear gift voucher types are available, each valid for 12 months.
+              </p>
+            </div>
+            <figure class="wb-dark-crest wb-media-layer" aria-hidden="true">
+              <img src={artBotanicalDark.src} alt="" width="1280" height="720" loading="lazy" />
+            </figure>
+          </div>
+
+          <div class="wb-dark-layout">
+            <div class="wb-dark-vouchers">
+              <article class="mf-item-block has-niche" style="--item-accent: #52a475;">
+                <div class="mf-item-head"><MfNiche name="ticket" size="lg" /></div>
+                <h3>Trails, Membership &amp; Event Vouchers</h3>
+                <p class="mf-item-meta">Buy online via Ticketsolve or at the ticket office</p>
+                <p>
+                  Redeemable for Trails &amp; Gardens admission, seasonal events, or Annual Membership. Recipients have 12 months to activate a membership voucher before their year begins.
+                </p>
+              </article>
+
+              <article class="mf-item-block has-niche" style="--item-accent: #dfc078;">
+                <div class="mf-item-head"><MfNiche name="gift" size="lg" /></div>
+                <h3>Café &amp; Shop Vouchers</h3>
+                <p class="mf-item-meta">Valid 12 months · Unused balance issued as a new voucher</p>
+                <p>
+                  Purchase in person at The Shop, call {ESTATE_CONTACT.phone} between 9:30am and 4:30pm, or email {ESTATE_CONTACT.shopEmail} and our team will be in touch.
+                </p>
+              </article>
+            </div>
+
+            <figure class="wb-dark-inset wb-media-layer">
+              <img
+                src={photoEstateShop.src}
+                alt="Indicative still life of beeswax candles, folded linen throws, handmade mugs, and dried lavender in The Shop at Montalto"
+                width="864"
+                height="1152"
+                loading="lazy"
+              />
+              <figcaption>Seasonal Northern Irish makers inside The Shop at Montalto.</figcaption>
+            </figure>
+          </div>
+        </div>
+      </section>
+
+      <!-- Compact 65/35 Editorial Diptych Strip -->
+      <section class="mf-section mf-section-linen wb-study-section wb-diptych-band" aria-labelledby="dir-d-diptych">
+        <div class="mf-wrap">
+          <p class="wb-eyebrow" id="dir-d-diptych">Optional between-ledger breather · 65 / 35 photo + watercolour diptych</p>
+          <div class="wb-diptych wb-media-layer">
+            <figure class="wb-diptych-wide">
+              <img
+                src={photoAfternoonTea.src}
+                alt="Indicative Afternoon Tea laid on an oak courtyard table beside a Mourne stone wall"
+                width="1152"
+                height="864"
+                loading="lazy"
+              />
+              <figcaption>Courtyard dining — walk in daily, no estate ticket required.</figcaption>
+            </figure>
+            <figure class="wb-diptych-art">
+              <img
+                src={artWalled.src}
+                alt="Indicative watercolour vignette of the red-brick Walled Garden arch and glasshouse"
+                width="1152"
+                height="864"
+                loading="lazy"
+              />
+              <figcaption>The 1912 Walled Garden archway, five minutes from the Visitor Centre.</figcaption>
+            </figure>
+          </div>
+        </div>
+      </section>
+
+      <!-- ====================================================================
+           UNIFIED VISUAL SYSTEM MAP (GLYPHS + ART + PHOTOS)
+           ==================================================================== -->
+      <section class="mf-section" id="summary-matrix" aria-labelledby="matrix-title">
+        <div class="mf-wrap">
+          <div class="mf-section-head">
+            <h2 id="matrix-title">How all three layers divide the work across Montalto's six pages</h2>
+            <p>
+              With <code>0dbb393</code> in place, Montalto now has a sharp three-tier visual hierarchy — each medium owns one job and never competes with the others.
+            </p>
+          </div>
+
+          <div class="wb-matrix-wrap">
+            <table class="wb-matrix">
+              <thead>
+                <tr>
+                  <th>Page / Section</th>
+                  <th>Already handled by live glyphs (<code>0dbb393</code>)</th>
+                  <th>Best art / photo addition to build next</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><strong>Trails &amp; Gardens</strong></td>
+                  <td>Trail icons, dashed time meters, access tags, garden niches, fern ornament on Tickets</td>
+                  <td><strong>Botanical watercolour vignettes (Dir A)</strong> on the three gardens — matching the estate map</td>
+                </tr>
+                <tr>
+                  <td><strong>The Café</strong></td>
+                  <td>Dining niches, walk-in / pre-book / enquire tags, full serving-times glyph ledger</td>
+                  <td><strong>3 dining photographs + 3:4 larder still life (Dir B)</strong> — highest booking impact on the site</td>
+                </tr>
+                <tr>
+                  <td><strong>Weddings</strong></td>
+                  <td>Vertical dashed route + <code>MfNiche</code> arches (<code>rings</code>, <code>coupes</code>, <code>dance</code>, <code>key</code>), facts ledger</td>
+                  <td><strong>Chapter intro plates (Dir C)</strong> — alternating Banquet Hall / House photos with pine-ink Carriage Rooms elevation</td>
+                </tr>
+                <tr>
+                  <td><strong>Private &amp; Corporate</strong></td>
+                  <td>Stream niches (<code>boardroom</code>, <code>candelabra</code>, <code>coach</code>, <code>acorn</code>, <code>clapper</code>), desk ledger</td>
+                  <td><strong>2 editorial plates</strong> (Montalto House private dining / parkland coach arrival) beside the four streams</td>
+                </tr>
+                <tr>
+                  <td><strong>Plan Your Visit</strong></td>
+                  <td>Seasonal tabs, hours/tickets/access glyph ledgers, fern + voucher niches, What's On</td>
+                  <td><strong>Inset Shop photo on dark Vouchers band (Dir D)</strong> — keeps the live fern, adds tactile warmth</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div class="wb-rec-box">
+            <h3>Inspect the live pages with the newly pulled glyph library</h3>
+            <p style="margin: 0 0 14px; color: var(--ink-muted);">
+              Open any of the live pages below in another tab to compare how <code>0dbb393</code> looks today against the art &amp; photo treatments above:
+            </p>
+            <div class="mf-band-actions">
+              <a class="mf-btn-outline-dark" href={`${BASE_ROUTE}/`}>Live Home</a>
+              <a class="mf-btn-outline-dark" href={`${BASE_ROUTE}/trails-and-gardens/`}>Live Trails &amp; Gardens</a>
+              <a class="mf-btn-outline-dark" href={`${BASE_ROUTE}/the-cafe/`}>Live The Café</a>
+              <a class="mf-btn-outline-dark" href={`${BASE_ROUTE}/weddings/`}>Live Weddings</a>
+              <a class="mf-btn-outline-dark" href={`${BASE_ROUTE}/private-and-corporate/`}>Live Corporate</a>
+              <a class="mf-btn-outline-dark" href={`${BASE_ROUTE}/plan-your-visit/`}>Live Plan Your Visit</a>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <script is:inline>
+      (() => {
+        const body = document.body;
+        const nicheBtn = document.querySelector('[data-wb-toggle="niche"]');
+        const baselineBtn = document.querySelector('[data-wb-toggle="baseline"]');
+        const vignetteBtns = [...document.querySelectorAll("[data-vignette-mode]")];
+        const darkBtns = [...document.querySelectorAll("[data-dark-mode]")];
+
+        if (nicheBtn) {
+          nicheBtn.addEventListener("click", () => {
+            const paired = body.getAttribute("data-niche-mode") === "paired";
+            body.setAttribute("data-niche-mode", paired ? "replaced" : "paired");
+            nicheBtn.classList.toggle("is-on", !paired);
+            nicheBtn.setAttribute("aria-pressed", !paired ? "true" : "false");
+            nicheBtn.querySelector("span").textContent = !paired ? "Paired" : "Replaced by plate";
+          });
+        }
+
+        if (baselineBtn) {
+          baselineBtn.addEventListener("click", () => {
+            const on = body.classList.toggle("wb-baseline-mode");
+            baselineBtn.classList.toggle("is-on", on);
+            baselineBtn.setAttribute("aria-pressed", on ? "true" : "false");
+            baselineBtn.querySelector("span").textContent = on ? "On (live site)" : "Off";
+          });
+        }
+
+        vignetteBtns.forEach((btn) => {
+          btn.addEventListener("click", () => {
+            const mode = btn.getAttribute("data-vignette-mode");
+            body.setAttribute("data-vignette-style", mode);
+            vignetteBtns.forEach((b) => b.classList.toggle("is-active", b === btn));
+          });
+        });
+
+        darkBtns.forEach((btn) => {
+          btn.addEventListener("click", () => {
+            const mode = btn.getAttribute("data-dark-mode");
+            body.setAttribute("data-dark-ornament", mode);
+            darkBtns.forEach((b) => b.classList.toggle("is-active", b === btn));
+          });
+        });
+      })();
+    </script>
+
+    <style>
+      /* Workbench bar */
+      .wb-bar {
+        position: sticky;
+        top: 0;
+        z-index: 800;
+        background: #0f1b15;
+        color: var(--ink-ivory);
+        border-bottom: 1px solid rgba(246, 241, 231, 0.16);
+      }
+
+      .wb-bar-inner {
+        width: min(1280px, calc(100% - clamp(32px, 6vw, 96px)));
+        margin-inline: auto;
+        min-height: 60px;
+        padding: 10px 0;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        flex-wrap: wrap;
+        gap: 12px 20px;
+      }
+
+      .wb-bar-title {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        font-size: var(--text-sm);
+      }
+
+      .wb-pill {
+        display: inline-block;
+        padding: 3px 9px;
+        border-radius: 999px;
+        background: rgba(223, 192, 120, 0.2);
+        color: #dfc078;
+        font-size: 0.75rem;
+        font-weight: 700;
+        letter-spacing: 0.04em;
+        text-transform: uppercase;
+      }
+
+      .wb-jump {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 6px 16px;
+      }
+
+      .wb-jump a {
+        color: var(--ink-ivory-muted);
+        text-decoration: none;
+        font-size: var(--text-sm);
+        font-weight: 500;
+      }
+
+      .wb-jump a:hover {
+        color: #dfc078;
+      }
+
+      .wb-toggles {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+      }
+
+      .wb-toggle {
+        appearance: none;
+        border: 1px solid rgba(246, 241, 231, 0.28);
+        background: transparent;
+        color: var(--ink-ivory);
+        border-radius: 999px;
+        padding: 6px 13px;
+        font-family: var(--font-sans);
+        font-size: 0.8125rem;
+        font-weight: 600;
+        cursor: pointer;
+      }
+
+      .wb-toggle.is-on {
+        background: #dfc078;
+        border-color: #dfc078;
+        color: #13251b;
+      }
+
+      .wb-intro {
+        padding: clamp(40px, 5vw, 64px) 0 clamp(32px, 4vw, 48px);
+        background: var(--bg-deep);
+        color: var(--ink-ivory);
+        border-bottom: 1px solid var(--border-dark);
+      }
+
+      .wb-eyebrow {
+        margin: 0 0 10px;
+        font-size: 0.8125rem;
+        font-weight: 700;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+        color: #dfc078;
+      }
+
+      .wb-diptych-band .wb-eyebrow {
+        color: var(--ink-muted);
+      }
+
+      .wb-intro h1 {
+        margin: 0 0 14px;
+        font-family: var(--font-display);
+        font-size: clamp(2.1rem, 4vw, 3.25rem);
+        font-weight: 600;
+        line-height: 1.04;
+        letter-spacing: -0.02em;
+        max-width: 26ch;
+      }
+
+      .wb-lead {
+        margin: 0 0 18px;
+        max-width: 70ch;
+        color: var(--ink-ivory-muted);
+      }
+
+      .wb-lead code,
+      .wb-disclosure code {
+        color: #dfc078;
+        font-size: 0.85em;
+      }
+
+      .wb-disclosure {
+        margin: 0;
+        padding: 12px 16px;
+        border-radius: 10px;
+        background: rgba(246, 241, 231, 0.07);
+        border: 1px solid rgba(246, 241, 231, 0.14);
+        font-size: var(--text-sm);
+        color: var(--ink-ivory-muted);
+        max-width: 82ch;
+      }
+
+      /* Direction dividers */
+      .wb-chapter-head {
+        background: #e5decb;
+        border-top: 2px solid rgba(19, 37, 27, 0.16);
+        border-bottom: 1px solid var(--border-light);
+        padding: 24px 0;
+        scroll-margin-top: 68px;
+      }
+
+      .wb-chapter-head-inner {
+        display: flex;
+        align-items: flex-end;
+        justify-content: space-between;
+        flex-wrap: wrap;
+        gap: 16px 32px;
+      }
+
+      .wb-dir-kicker {
+        margin: 0 0 6px;
+        font-size: 0.8125rem;
+        font-weight: 700;
+        letter-spacing: 0.07em;
+        text-transform: uppercase;
+        color: var(--exp-estate);
+      }
+
+      .wb-chapter-head h2 {
+        margin: 0 0 8px;
+        font-family: var(--font-display);
+        font-size: clamp(1.5rem, 2.3vw, 2.1rem);
+        font-weight: 600;
+        line-height: 1.08;
+      }
+
+      .wb-dir-desc {
+        margin: 0;
+        max-width: 76ch;
+        font-size: var(--text-sm);
+        color: var(--ink-muted);
+      }
+
+      .wb-subtoggle {
+        display: inline-flex;
+        gap: 4px;
+        padding: 4px;
+        border-radius: 999px;
+        background: rgba(19, 37, 27, 0.1);
+      }
+
+      .wb-sub-btn {
+        appearance: none;
+        border: 0;
+        background: transparent;
+        color: var(--ink-pine);
+        padding: 6px 14px;
+        border-radius: 999px;
+        font-family: var(--font-sans);
+        font-size: 0.8125rem;
+        font-weight: 600;
+        cursor: pointer;
+      }
+
+      .wb-sub-btn.is-active {
+        background: var(--ink-pine);
+        color: var(--ink-ivory);
+      }
+
+      /* Toggle states: Baseline (live post-0dbb393) vs Enhanced */
+      .wb-baseline-only {
+        display: none;
+      }
+
+      body.wb-baseline-mode .wb-media-layer,
+      body.wb-baseline-mode .wb-card-niche-head,
+      body.wb-baseline-mode .wb-paired-niche {
+        display: none !important;
+      }
+
+      body.wb-baseline-mode .wb-baseline-only {
+        display: block;
+      }
+
+      body.wb-baseline-mode .wb-larder-grid,
+      body.wb-baseline-mode .wb-dark-layout,
+      body.wb-baseline-mode .wb-day-intro-split {
+        grid-template-columns: 1fr !important;
+      }
+
+      body.wb-baseline-mode .wb-dark-vouchers {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+
+      /* Toggle states: Card niches Paired vs Replaced */
+      body[data-niche-mode="replaced"] .wb-card-niche-head .mf-niche,
+      body[data-niche-mode="replaced"] .wb-paired-niche {
+        display: none;
+      }
+
+      /* ======================================================================
+         Direction A — Botanical Folio Plates + Live Niches
+         ====================================================================== */
+      .wb-garden-card {
+        padding-top: 0 !important;
+        border-top: 0 !important;
+      }
+
+      .wb-vignette-frame {
+        margin: 0 0 14px;
+        position: relative;
+        transition: padding 220ms ease, border-color 220ms ease, background-color 220ms ease;
+      }
+
+      .wb-vignette-frame img {
+        display: block;
+        width: 100%;
+        height: auto;
+        aspect-ratio: 4 / 3;
+        object-fit: contain;
+        mix-blend-mode: multiply;
+      }
+
+      .wb-plate-caption {
+        margin-top: 4px;
+        font-family: var(--font-display);
+        font-style: italic;
+        font-size: 0.95rem;
+        color: var(--ink-muted);
+        text-align: center;
+      }
+
+      body[data-vignette-style="folio"] .wb-vignette-frame {
+        padding: 14px 14px 10px;
+        background: var(--bg-limestone);
+        border: 1px solid rgba(19, 37, 27, 0.16);
+        border-radius: 6px;
+        box-shadow: inset 0 0 0 4px var(--bg-limestone), inset 0 0 0 5px rgba(19, 37, 27, 0.08);
+      }
+
+      .wb-card-niche-head {
+        display: flex;
+        align-items: flex-end;
+        gap: 14px;
+        padding-bottom: 12px;
+        margin-bottom: 12px;
+        border-bottom: 2px solid var(--item-accent, rgba(19, 37, 27, 0.22));
+      }
+
+      .wb-head-text h3 {
+        margin: 0 0 4px !important;
+      }
+
+      .wb-head-text .mf-item-meta {
+        margin: 0 !important;
+      }
+
+      /* ======================================================================
+         Direction B — Editorial Photography Plates + Live Café Glyphs
+         ====================================================================== */
+      .wb-photo-card {
+        padding-top: 0 !important;
+        border-top: 0 !important;
+      }
+
+      .wb-photo-plate {
+        margin: 0 0 16px;
+        overflow: hidden;
+        border-radius: 8px;
+        border-bottom: 3px solid var(--item-accent, var(--page-accent));
+        background: #dfd8c8;
+      }
+
+      .wb-photo-plate img {
+        display: block;
+        width: 100%;
+        height: auto;
+        aspect-ratio: 4 / 3;
+        object-fit: cover;
+        transition: transform 420ms cubic-bezier(0.22, 1, 0.36, 1);
+      }
+
+      .wb-photo-card:hover .wb-photo-plate img {
+        transform: scale(1.025);
+      }
+
+      .wb-photo-head {
+        display: flex;
+        align-items: flex-end;
+        justify-content: space-between;
+        gap: 12px;
+        margin-bottom: 12px;
+      }
+
+      .wb-larder-grid {
+        display: grid;
+        grid-template-columns: minmax(280px, 0.72fr) minmax(0, 1.28fr);
+        gap: clamp(28px, 4.2vw, 60px);
+        align-items: start;
+      }
+
+      .wb-tall-plate {
+        margin: 0;
+      }
+
+      .wb-tall-plate img {
+        display: block;
+        width: 100%;
+        height: auto;
+        aspect-ratio: 3 / 4;
+        object-fit: cover;
+        border-radius: 10px;
+      }
+
+      .wb-tall-plate figcaption {
+        margin-top: 10px;
+        font-size: var(--text-sm);
+        color: var(--ink-muted);
+      }
+
+      /* ======================================================================
+         Direction C — Weddings Live Dashed Route + Chapter Intro Media
+         ====================================================================== */
+      .wb-day-intro-split {
+        display: grid;
+        grid-template-columns: minmax(0, 1.15fr) minmax(240px, 0.85fr);
+        gap: 18px clamp(20px, 3vw, 36px);
+        align-items: start;
+        margin-bottom: 22px;
+      }
+
+      .wb-day-intro-split .mf-day-lead {
+        margin-bottom: 0;
+      }
+
+      .wb-day-media {
+        margin: 0;
+      }
+
+      .wb-day-photo img {
+        display: block;
+        width: 100%;
+        height: auto;
+        aspect-ratio: 4 / 3;
+        object-fit: cover;
+        border-radius: 8px;
+      }
+
+      .wb-day-etching {
+        padding: 10px 12px 8px;
+        background: var(--bg-linen);
+        border-radius: 8px;
+        border: 1px solid rgba(19, 37, 27, 0.1);
+      }
+
+      .wb-day-etching img {
+        display: block;
+        width: 100%;
+        height: auto;
+        aspect-ratio: 4 / 3;
+        object-fit: contain;
+        mix-blend-mode: multiply;
+      }
+
+      .wb-day-media figcaption {
+        margin-top: 8px;
+        font-size: 0.8125rem;
+        color: var(--ink-muted);
+      }
+
+      /* ======================================================================
+         Direction D — Dark Band (Live Fern vs Gilded Crest + Shop Photo)
+         ====================================================================== */
+      .wb-dark-header {
+        display: grid;
+        grid-template-columns: minmax(0, 1.25fr) minmax(220px, 0.75fr);
+        gap: 24px 40px;
+        align-items: center;
+        margin-bottom: clamp(28px, 3.6vw, 44px);
+      }
+
+      body[data-dark-ornament="fern"] .wb-dark-crest {
+        display: none;
+      }
+
+      body[data-dark-ornament="fern"] .wb-dark-header {
+        grid-template-columns: 1fr;
+      }
+
+      body[data-dark-ornament="crest"] .wb-live-fern-wrap {
+        display: none;
+      }
+
+      .wb-dark-crest {
+        margin: 0;
+      }
+
+      .wb-dark-crest img {
+        display: block;
+        width: 100%;
+        max-width: 360px;
+        margin-left: auto;
+        height: auto;
+        mix-blend-mode: lighten;
+        opacity: 0.92;
+      }
+
+      .wb-dark-layout {
+        display: grid;
+        grid-template-columns: minmax(0, 1.35fr) minmax(260px, 0.65fr);
+        gap: clamp(26px, 3.8vw, 52px);
+        align-items: start;
+      }
+
+      .wb-dark-vouchers {
+        display: grid;
+        gap: 28px;
+      }
+
+      .wb-dark-inset {
+        margin: 0;
+      }
+
+      .wb-dark-inset img {
+        display: block;
+        width: 100%;
+        height: auto;
+        aspect-ratio: 3 / 4;
+        object-fit: cover;
+        border-radius: 10px;
+        border: 1px solid rgba(246, 241, 231, 0.16);
+      }
+
+      .wb-dark-inset figcaption {
+        margin-top: 10px;
+        font-size: 0.8125rem;
+        color: var(--ink-ivory-muted);
+      }
+
+      /* 65/35 Editorial Diptych */
+      .wb-diptych {
+        display: grid;
+        grid-template-columns: minmax(0, 1.65fr) minmax(0, 1fr);
+        gap: clamp(18px, 2.6vw, 32px);
+        align-items: stretch;
+      }
+
+      .wb-diptych figure {
+        margin: 0;
+        display: flex;
+        flex-direction: column;
+      }
+
+      .wb-diptych-wide img {
+        display: block;
+        width: 100%;
+        height: 100%;
+        min-height: 260px;
+        max-height: 380px;
+        object-fit: cover;
+        border-radius: 10px;
+      }
+
+      .wb-diptych-art {
+        padding: 18px 20px 14px;
+        background: var(--bg-limestone);
+        border: 1px solid var(--border-light);
+        border-radius: 10px;
+        justify-content: center;
+      }
+
+      .wb-diptych-art img {
+        display: block;
+        width: 100%;
+        height: auto;
+        max-height: 310px;
+        object-fit: contain;
+        mix-blend-mode: multiply;
+        margin: auto;
+      }
+
+      .wb-diptych figcaption {
+        margin-top: 10px;
+        font-size: var(--text-sm);
+        color: var(--ink-muted);
+      }
+
+      /* Footnotes & Decision Matrix */
+      .wb-footnote {
+        margin: 28px 0 0;
+        padding-top: 16px;
+        border-top: 1px dashed rgba(19, 37, 27, 0.18);
+        font-size: var(--text-sm);
+        color: var(--ink-muted);
+      }
+
+      .wb-matrix-wrap {
+        overflow-x: auto;
+        margin-bottom: 32px;
+      }
+
+      .wb-matrix {
+        width: 100%;
+        border-collapse: collapse;
+        font-size: var(--text-sm);
+      }
+
+      .wb-matrix th,
+      .wb-matrix td {
+        padding: 14px 16px;
+        text-align: left;
+        vertical-align: top;
+        border-bottom: 1px solid var(--border-light);
+      }
+
+      .wb-matrix th {
+        font-weight: 700;
+        color: var(--ink-pine);
+        background: var(--bg-linen);
+      }
+
+      .wb-matrix td {
+        color: var(--ink-muted);
+      }
+
+      .wb-matrix td strong {
+        color: var(--ink-pine);
+      }
+
+      .wb-rec-box {
+        padding: clamp(22px, 3vw, 34px);
+        background: var(--bg-linen);
+        border: 1px solid var(--border-light);
+        border-left: 4px solid var(--exp-estate);
+        border-radius: 10px;
+      }
+
+      .wb-rec-box h3 {
+        margin: 0 0 10px;
+        font-family: var(--font-display);
+        font-size: 1.55rem;
+        font-weight: 600;
+      }
+
+      @media (max-width: 960px) {
+        .wb-larder-grid,
+        .wb-day-intro-split,
+        .wb-dark-header,
+        .wb-dark-layout,
+        .wb-diptych {
+          grid-template-columns: 1fr;
+        }
+
+        .wb-dark-crest img {
+          margin-left: 0;
+        }
+      }
+    </style>
+  </body>
+</html>

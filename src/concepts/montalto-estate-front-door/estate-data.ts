@@ -358,6 +358,9 @@ export const NAMED_TRAILS: NamedTrail[] = [
 export interface NamedGarden {
   name: string;
   glyph: GlyphName;
+  figure: "art-alpine-garden" | "art-winter-garden" | "art-walled-garden";
+  plateLabel: string;
+  alt: string;
   highlight: string;
   season: string;
   summary: string;
@@ -367,6 +370,9 @@ export const NAMED_GARDENS: NamedGarden[] = [
   {
     name: "The Alpine Garden",
     glyph: "alpine",
+    figure: "art-alpine-garden",
+    plateLabel: "Plate I · Alpine",
+    alt: "Indicative ink-and-watercolour botanical study of blue spring gentians, blush saxifrage, and mossy Mourne granite",
     highlight: "245 varieties of alpine plants",
     season: "Best in spring and autumn",
     summary:
@@ -375,6 +381,9 @@ export const NAMED_GARDENS: NamedGarden[] = [
   {
     name: "The Winter Garden",
     glyph: "hellebore",
+    figure: "art-winter-garden",
+    plateLabel: "Plate II · Winter",
+    alt: "Indicative ink-and-watercolour botanical study of nodding cream and plum hellebores, crimson dogwood stems, and woodland ferns",
     highlight: "Nine collections of Christmas roses",
     season: "Best in winter",
     summary:
@@ -383,6 +392,9 @@ export const NAMED_GARDENS: NamedGarden[] = [
   {
     name: "The Lost Garden",
     glyph: "fernpath",
+    figure: "art-walled-garden",
+    plateLabel: "Plate III · 1912 Garden",
+    alt: "Indicative ink-and-watercolour study of the red-brick 1912 walled garden archway, Victorian glasshouse gable, and climbing white roses",
     highlight: "Restored to its 1912 layout",
     season: "Open year round",
     summary:
@@ -475,6 +487,10 @@ export const WEDDING_DAY = [
     id: "ceremony",
     label: "Ceremony",
     glyph: "rings",
+    figure: "photo-wedding-ceremony",
+    figureKind: "photo",
+    figureCaption: "The Banquet Hall · Listed stone walls and timber beams",
+    figureAlt: "Indicative view inside The Banquet Hall stone ceremony room with arched oak doors, floral urn, and glowing candles",
     title: "Three settings for your vows",
     lead: "Licensed for religious weddings, civil marriages, civil partnerships and humanist weddings.",
     places: [
@@ -487,6 +503,10 @@ export const WEDDING_DAY = [
     id: "reception",
     label: "Reception",
     glyph: "coupes",
+    figure: "art-carriage-etching",
+    figureKind: "etching",
+    figureCaption: "The Carriage Rooms courtyard arch · Pine-ink elevation",
+    figureAlt: "Indicative pine-ink architectural elevation of the arched stone courtyard entrance at The Carriage Rooms with climbing roses",
     title: "Drinks in The Orangery, dinner in the hall",
     lead: "Guests are welcomed in The Orangery and drift through The Garden Room and Walled Garden before the wedding breakfast.",
     places: [
@@ -499,6 +519,10 @@ export const WEDDING_DAY = [
     id: "evening",
     label: "Evening",
     glyph: "dance",
+    figure: "photo-sawmill-evening",
+    figureKind: "photo",
+    figureCaption: "The Sawmill · Sprung timber dance floor and bar",
+    figureAlt: "Indicative warm evening view of The Sawmill reception room with polished timber dance floor, stone walls, fairy lights, and dark-oak bar",
     title: "Downstairs to The Sawmill",
     lead: "After the wedding breakfast you walk straight into your first dance.",
     places: [
@@ -511,6 +535,10 @@ export const WEDDING_DAY = [
     id: "stay",
     label: "Stay",
     glyph: "key",
+    figure: "photo-chinese-room",
+    figureKind: "photo",
+    figureCaption: "Montalto House · Nine ensuite bedrooms by the lake",
+    figureAlt: "Indicative Georgian interior inside Montalto House looking out across rolling County Down parkland",
     title: "Wake up in Montalto House",
     lead: "The Georgian house by the lake is an optional extra for the night of your wedding.",
     places: [
