@@ -2913,6 +2913,8 @@ Generated via `gemini-nano-banana-3` (`@google/genai` `v1beta` Interactions API,
 - `public/media/concepts/montalto-estate-front-door/s6-corporate-3840.webp` — Private & Corporate 4K base plate: Georgian manor boardroom and private dining interior with decorative plaster ceiling and tall parkland sash windows.
 - `public/media/concepts/montalto-estate-front-door/estate-map-3840.webp` — Interactive Estate Map 4K base illustration: hand-painted watercolor and gouache botanical bird's-eye map of Montalto Estate's lake, walled garden, woodland trails, cafe courtyard, Carriage Rooms, Montalto House, and Spa Road parking (zero baked-in text; interactive colour-coded signposts and SVG routes layered in code).
 
+Responsive derivatives (added December 2026): each master above also ships as resized AVIF copies made by `tools/media/derive-montalto-plates.mjs` (sharp, quality 52), named `<stem>-<width>.avif` at 960, 1600 and 2560 wide, plus 3:4 upright crops named `<stem>-p810.avif`, `<stem>-p1215.avif` and `<stem>-p1620.avif` for the scene, mid and selected near plates. They are pixel-for-pixel resizes and crops of the generated masters with no new generation, so the entries and disclosure above cover them. The pages serve the derivatives through `src/concepts/montalto-estate-front-door/MfPlate.astro` and keep the 3840 WebP master as the fallback `src`.
+
 
 ## Waves 9 & 10 — 4K Multi-Plane 2.5D Parallax Hero Stacks (9 December 2026)
 

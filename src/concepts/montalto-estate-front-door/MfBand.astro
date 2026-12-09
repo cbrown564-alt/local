@@ -1,0 +1,80 @@
+---
+/* A full-bleed layered scene with a pocket of copy over it: the homepage
+   chapters and every inner page's hero. Each scene set is a base plate plus
+   optional mid and near planes that drift at different rates on scroll. */
+import MfPlate from "./MfPlate.astro";
+import type plates from "./plates.json";
+
+type PlateStem = keyof typeof plates;
+
+interface Props {
+  /** Stem of the base plate, e.g. "s2-scene" or "s6-corporate". */
+  scene: PlateStem;
+  alt: string;
+  /** Stem of the midground plane, if the set has one. */
+  mid?: PlateStem;
+  /** Stem of the near-lens plane, if the set has one. */
+  near?: PlateStem;
+  /** Near planes that only frame the far edges are left out on phones, where
+      those edges are out of frame. */
+  nearOnPhones?: boolean;
+  tone: "light" | "dark";
+  align?: "left" | "right";
+  /** A page hero: fetched first, never lazy, slightly shorter. */
+  hero?: boolean;
+  labelledby: string;
+}
+
+const {
+  scene,
+  alt,
+  mid,
+  near,
+  nearOnPhones = false,
+  tone,
+  align = "left",
+  hero = false,
+  labelledby,
+} = Astro.props;
+---
+
+<section
+  class:list={["mf-parallax-band", hero && "mf-parallax-hero"]}
+  data-mf-parallax-stage
+  aria-labelledby={labelledby}
+>
+  <div class="mf-parallax-media">
+    <MfPlate
+      stem={scene}
+      class="mf-parallax-layer layer-scene"
+      data-p-layer="scene"
+      alt={alt}
+      upright="crop"
+      priority={hero}
+      lazy={!hero}
+    />
+    {mid && (
+      <MfPlate
+        stem={mid}
+        class="mf-parallax-layer layer-mid"
+        data-p-layer="mid"
+        upright="crop"
+        lazy={!hero}
+      />
+    )}
+    {near && (
+      <MfPlate
+        stem={near}
+        class="mf-parallax-layer layer-near"
+        data-p-layer="near"
+        upright={nearOnPhones ? "crop" : "hide"}
+        lazy={!hero}
+      />
+    )}
+  </div>
+  <div class:list={["mf-band-content", align === "right" && "align-right"]}>
+    <div class:list={["mf-band-pocket", `tone-${tone}`]}>
+      <slot />
+    </div>
+  </div>
+</section>

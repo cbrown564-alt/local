@@ -1,0 +1,97 @@
+---
+/* One plate of a layered scene, served at the size the viewport needs.
+
+   The 3840px master stays as the <img> fallback; every current browser takes
+   an AVIF derivative from the <source> elements instead. Derivatives and the
+   plates.json list of them are written by
+   tools/media/derive-montalto-plates.mjs, which also holds the portrait focus
+   points. Reading file names from that list, rather than assembling them here,
+   means a plate can only ask for a file that exists. */
+import { MEDIA_BASE } from "./estate-data";
+import plates from "./plates.json";
+
+type PlateStem = keyof typeof plates;
+type PlateFile = { width: number; file: string };
+
+interface Props {
+  /** File stem without the width suffix, e.g. "s1-scene". */
+  stem: PlateStem;
+  alt?: string;
+  class?: string;
+  /** "crop" serves the 3:4 art-directed crop in upright viewports. "hide"
+      serves nothing there, for edge-framing foliage with no edge left to
+      frame. "none" keeps the landscape plate everywhere. */
+  upright?: "crop" | "hide" | "none";
+  /** When the upright treatment applies. The cover fills the viewport, so it
+      follows aspect ratio; bands are short, so they follow width. */
+  uprightMedia?: string;
+  sizes?: string;
+  uprightSizes?: string;
+  /** The largest-contentful-paint plate: fetched first, never lazy. */
+  priority?: boolean;
+  lazy?: boolean;
+  [key: `data-${string}`]: string | undefined;
+}
+
+const {
+  stem,
+  alt = "",
+  class: className,
+  upright = "none",
+  uprightMedia = "(max-width: 700px)",
+  sizes = "max(100vw, 140vh)",
+  uprightSizes = "max(100vw, 62vh)",
+  priority = false,
+  lazy = false,
+  ...rest
+} = Astro.props;
+
+const plate = plates[stem];
+const landscape: PlateFile[] = plate.landscape;
+const portrait: PlateFile[] = plate.portrait;
+const toSrcset = (files: PlateFile[]) => files.map((f) => `${MEDIA_BASE}/${f.file} ${f.width}w`).join(", ");
+
+if (upright === "crop" && portrait.length === 0) {
+  throw new Error(`MfPlate: "${stem}" has no portrait crop. Give it a focus in derive-montalto-plates.mjs.`);
+}
+
+const PHONE_CAP_WIDTH = 1215;
+const srcset = toSrcset(landscape);
+/* The phone-ceiling crop is served by its own <source> below, so the general
+   upright srcset offers only the sizes either side of it. */
+const uprightSrcset = toSrcset(portrait.filter((f) => f.width !== PHONE_CAP_WIDTH));
+const phoneCap = portrait.find((f) => f.width === PHONE_CAP_WIDTH);
+/* Phones with a 3x screen would take the 1620 crop by the arithmetic of
+   srcset alone. On soft scenery that density buys nothing, so they are capped
+   at the 1215 crop: still about 1.7 image pixels per CSS pixel. */
+const PHONE_CAP = "(max-width: 520px)";
+const phoneCapMedia = [
+  `${uprightMedia} and ${PHONE_CAP} and (min-resolution: 2.5dppx)`,
+  `${uprightMedia} and ${PHONE_CAP} and (-webkit-min-device-pixel-ratio: 2.5)`,
+].join(", ");
+/* A transparent pixel: the cheapest way to tell an upright viewport there is
+   nothing to fetch for a plate it would only crop out of frame. */
+const BLANK = "data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==";
+---
+
+<picture>
+  {upright === "crop" && phoneCap && (
+    <source media={phoneCapMedia} type="image/avif" srcset={`${MEDIA_BASE}/${phoneCap.file}`} width="1215" height="1620" />
+  )}
+  {upright === "crop" && (
+    <source media={uprightMedia} type="image/avif" srcset={uprightSrcset} sizes={uprightSizes} width="1620" height="2160" />
+  )}
+  {upright === "hide" && <source media={uprightMedia} srcset={BLANK} />}
+  <source type="image/avif" srcset={srcset} sizes={sizes} width="3840" height="2160" />
+  <img
+    class={className}
+    src={`${MEDIA_BASE}/${plate.master}`}
+    alt={alt}
+    width="3840"
+    height="2160"
+    loading={lazy ? "lazy" : undefined}
+    decoding={priority ? "sync" : "async"}
+    fetchpriority={priority ? "high" : undefined}
+    {...rest}
+  />
+</picture>

@@ -1,0 +1,29 @@
+---
+/* The other four areas of the estate, offered at the foot of every inner
+   page so no visit ends at a footer. */
+import { NAV_PAGES, type NavPage } from "./estate-data";
+
+interface Props {
+  current: NavPage["id"];
+  heading?: string;
+}
+
+const { current, heading = "More of the estate" } = Astro.props;
+const others = NAV_PAGES.filter((page) => page.id !== current);
+---
+
+<section class="mf-onward" aria-labelledby="mf-onward-title">
+  <div class="mf-wrap">
+    <h2 id="mf-onward-title">{heading}</h2>
+    <ul class="mf-onward-list">
+      {others.map((page) => (
+        <li>
+          <a class="mf-onward-link" href={page.href} style={`--onward-accent: ${page.accent};`}>
+            <span class="mf-onward-label">{page.label}</span>
+            <span class="mf-onward-fact">{page.fact}</span>
+          </a>
+        </li>
+      ))}
+    </ul>
+  </div>
+</section>

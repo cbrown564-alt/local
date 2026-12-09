@@ -25,6 +25,9 @@ export interface NavPage {
   href: string;
   accent: string;
   accentSoft: string;
+  /* One line a first-time visitor can act on, shown wherever the five areas
+     are offered as a choice rather than as a bare list of names. */
+  fact: string;
 }
 
 export const NAV_PAGES: NavPage[] = [
@@ -34,6 +37,7 @@ export const NAV_PAGES: NavPage[] = [
     href: `${BASE_ROUTE}/trails-and-gardens/`,
     accent: "#1E5638",
     accentSoft: "#E6EFE9",
+    fact: "Five trails and three gardens. Adults £9.10.",
   },
   {
     id: "cafe",
@@ -41,6 +45,7 @@ export const NAV_PAGES: NavPage[] = [
     href: `${BASE_ROUTE}/the-cafe/`,
     accent: "#964B22",
     accentSoft: "#F5EAE2",
+    fact: "Walk in daily. No entrance fee.",
   },
   {
     id: "weddings",
@@ -48,6 +53,7 @@ export const NAV_PAGES: NavPage[] = [
     href: `${BASE_ROUTE}/weddings/`,
     accent: "#7A2E3F",
     accentSoft: "#F4E6E9",
+    fact: "Exclusive use of the house and courtyard.",
   },
   {
     id: "corporate",
@@ -55,6 +61,7 @@ export const NAV_PAGES: NavPage[] = [
     href: `${BASE_ROUTE}/private-and-corporate/`,
     accent: "#264966",
     accentSoft: "#E5EDF4",
+    fact: "Meetings, private stays and group days.",
   },
   {
     id: "visit",
@@ -62,13 +69,39 @@ export const NAV_PAGES: NavPage[] = [
     href: `${BASE_ROUTE}/plan-your-visit/`,
     accent: "#8E681E",
     accentSoft: "#F4EFE1",
+    fact: "Opening times, prices, parking and access.",
   },
 ];
+
+/* The one action that stays in the header on each page. A couple planning a
+   wedding has no use for "Book tickets"; a walker has no use for "Arrange a
+   viewing". */
+export interface PageAction {
+  label: string;
+  /* Phone-width wording: the wordmark, this action and the menu button share
+     one 390px row. */
+  short: string;
+  href: string;
+  external: boolean;
+}
+
+export const PAGE_ACTIONS: Record<NavPage["id"], PageAction> = {
+  home: { label: "Book tickets", short: "Book tickets", href: ESTATE_CONTACT.ticketsHref, external: true },
+  trails: { label: "Book tickets", short: "Book tickets", href: ESTATE_CONTACT.ticketsHref, external: true },
+  cafe: { label: "Book Afternoon Tea", short: "Book tea", href: ESTATE_CONTACT.ticketsHref, external: true },
+  weddings: { label: "Arrange a viewing", short: "Book a viewing", href: `${BASE_ROUTE}/weddings/#wedding-enquiry`, external: false },
+  corporate: { label: "Start an enquiry", short: "Enquire", href: `${BASE_ROUTE}/private-and-corporate/#corporate-enquiry`, external: false },
+  visit: { label: "Book tickets", short: "Book tickets", href: ESTATE_CONTACT.ticketsHref, external: true },
+};
 
 export interface MapExperience {
   id: string;
   signpost: string;
   landmark: string;
+  /* Short name printed beside the pin, and the side of the pin it sits on so
+     the Carriage Rooms and Montalto House labels do not collide. */
+  pin: string;
+  pinSide: "left" | "right" | "top" | "bottom";
   accent: string;
   accentBg: string;
   x: number;
@@ -92,6 +125,8 @@ export const MAP_EXPERIENCES: MapExperience[] = [
     id: "trails",
     signpost: "Trails & Gardens",
     landmark: "Lake Loop, Footbridge & Five Named Trails",
+    pin: "Lake & trails",
+    pinSide: "left",
     accent: "#1E5638",
     accentBg: "rgba(30, 86, 56, 0.14)",
     x: 432,
@@ -112,6 +147,8 @@ export const MAP_EXPERIENCES: MapExperience[] = [
     id: "gardens",
     signpost: "Walled & Lost Gardens",
     landmark: "Walled Garden, Alpine & Winter Gardens",
+    pin: "Walled Garden",
+    pinSide: "top",
     accent: "#2D6B48",
     accentBg: "rgba(45, 107, 72, 0.14)",
     x: 758,
@@ -132,6 +169,8 @@ export const MAP_EXPERIENCES: MapExperience[] = [
     id: "cafe",
     signpost: "The Café & Shop",
     landmark: "Courtyard Café, Deli & Local Makers Shop",
+    pin: "Café & Shop",
+    pinSide: "right",
     accent: "#964B22",
     accentBg: "rgba(150, 75, 34, 0.14)",
     x: 1006,
@@ -152,6 +191,8 @@ export const MAP_EXPERIENCES: MapExperience[] = [
     id: "weddings",
     signpost: "Weddings & Carriage Rooms",
     landmark: "The Carriage Rooms Courtyard & Parterre",
+    pin: "Carriage Rooms",
+    pinSide: "top",
     accent: "#7A2E3F",
     accentBg: "rgba(122, 46, 63, 0.14)",
     x: 1034,
@@ -173,6 +214,8 @@ export const MAP_EXPERIENCES: MapExperience[] = [
     id: "corporate",
     signpost: "Montalto House & Corporate",
     landmark: "18th-Century Georgian Manor House",
+    pin: "Montalto House",
+    pinSide: "right",
     accent: "#264966",
     accentBg: "rgba(38, 73, 102, 0.14)",
     x: 1208,
@@ -194,6 +237,8 @@ export const MAP_EXPERIENCES: MapExperience[] = [
     id: "visit",
     signpost: "Visitor Centre & Seasonal",
     landmark: "Spa Road Entrance, Free Parking & Ticket Office",
+    pin: "Visitor Centre",
+    pinSide: "bottom",
     accent: "#8E681E",
     accentBg: "rgba(142, 104, 30, 0.14)",
     x: 794,
@@ -218,6 +263,8 @@ export const NAMED_TRAILS = [
     name: "The Garden Walk",
     distance: "0.9 km (0.56 miles)",
     duration: "20 to 25 mins",
+    minutes: 25,
+    accessLevel: "full",
     accessibility: "Fully accessible",
     category: "accessible",
     summary:
@@ -228,6 +275,8 @@ export const NAMED_TRAILS = [
     name: "The Lake Trail",
     distance: "Lakeside loop",
     duration: "30 to 40 mins",
+    minutes: 40,
+    accessLevel: "easy",
     accessibility: "Widely accessible, easy gradient",
     category: "accessible",
     summary:
@@ -238,6 +287,8 @@ export const NAMED_TRAILS = [
     name: "The Lost Garden Trail",
     distance: "1.9 km (1.19 miles)",
     duration: "40 to 45 mins",
+    minutes: 45,
+    accessLevel: "partial",
     accessibility: "Partial (steep incline on exit)",
     category: "gardens",
     summary:
@@ -248,6 +299,8 @@ export const NAMED_TRAILS = [
     name: "The Woodland Trail",
     distance: "2.2 km (1.38 miles)",
     duration: "60 mins",
+    minutes: 60,
+    accessLevel: "part",
     accessibility: "Accessible to Natural Play Area",
     category: "woodland",
     summary:
@@ -258,6 +311,8 @@ export const NAMED_TRAILS = [
     name: "The History Trail",
     distance: "2.7 km (1.69 miles)",
     duration: "60 mins",
+    minutes: 60,
+    accessLevel: "partial",
     accessibility: "Partial (steps and steep inclines)",
     category: "woodland",
     summary:
@@ -288,6 +343,17 @@ export const NAMED_GARDENS = [
       "Once overgrown and forgotten, now unearthed with winding gravel paths, restored stonework, and interpretative signage along the walk.",
   },
 ];
+
+/* Spring & Summer runs 6 April to 31 August inclusive; every other day is
+   Autumn & Winter. Month and day only, so the same data serves any year. */
+export const SUMMER_SEASON = { start: [4, 6], end: [8, 31] } as const;
+
+/* Grounds hours in the form the "today" line needs: when the gates open, when
+   they close, and the last admission an hour before. Minutes past midnight. */
+export const GROUNDS_TODAY = {
+  winter: { opens: "9:30am", closes: "4:00pm", lastEntry: "3:00pm", closesAt: 16 * 60 },
+  summer: { opens: "9:30am", closes: "5:00pm", lastEntry: "4:00pm", closesAt: 17 * 60 },
+} as const;
 
 export const SEASONAL_HOURS = {
   winter: {

@@ -3,7 +3,8 @@
    Pairs a bespoke 4K hand-painted botanical watercolor cartographic base
    with carved colour-coded trail signposts, animated walking/driving SVG routes
    from the Spa Road Car Park, and direct links to each dedicated experience page. */
-import { MAP_EXPERIENCES, MEDIA_BASE } from "./estate-data";
+import { MAP_EXPERIENCES } from "./estate-data";
+import MfPlate from "./MfPlate.astro";
 
 interface Props {
   instanceId: string;
@@ -42,6 +43,7 @@ const activeDefault =
               id={`${instanceId}-tab-${exp.id}`}
               aria-controls={`${instanceId}-card-${exp.id}`}
               aria-selected={isActive ? "true" : "false"}
+              tabindex={isActive ? 0 : -1}
               class:list={["mf-trail-post", isActive && "is-active"]}
               style={`--post-accent: ${exp.accent}; --post-soft: ${exp.accentBg};`}
               data-mf-map-select={exp.id}
@@ -58,23 +60,17 @@ const activeDefault =
         <!-- Bespoke 4K hand-painted estate map with interactive brass pins & animated routes -->
         <div class="mf-painted-frame">
           <div class="mf-painted-stage">
-            <img
-              src={`${MEDIA_BASE}/estate-map-3840.webp`}
-              alt="Indicative hand-painted botanical map of Montalto Estate showing the estate lake, walled garden, woodland trails, cafe courtyard, The Carriage Rooms, Montalto House and Spa Road parking"
-              width="3840"
-              height="2160"
-              loading="lazy"
+            <MfPlate
+              stem="estate-map"
               class="mf-painted-img"
+              alt="Indicative hand-painted botanical map of Montalto Estate showing the estate lake, walled garden, woodland trails, cafe courtyard, The Carriage Rooms, Montalto House and Spa Road parking"
+              sizes="(max-width: 1080px) 94vw, 60vw"
+              lazy
             />
 
-            <svg
-              viewBox="0 0 1600 900"
-              class="mf-map-overlay-svg"
-              role="group"
-              aria-label="Interactive Montalto Estate map landmarks and routes"
-            >
+            <svg viewBox="0 0 1600 900" class="mf-map-overlay-svg" aria-hidden="true">
               <!-- Subtle Car Park origin marker -->
-              <g class="mf-origin-marker" aria-hidden="true">
+              <g class="mf-origin-marker">
                 <circle cx="756" cy="756" r="14" fill="#182720" stroke="#F6F1E7" stroke-width="3" />
                 <circle cx="756" cy="756" r="5" fill="#DFC078" />
               </g>
@@ -107,30 +103,27 @@ const activeDefault =
                   </g>
                 );
               })}
-
-              <!-- Interactive brass-rimmed enamel experience markers -->
-              {MAP_EXPERIENCES.map((exp) => {
-                const isActive = exp.id === activeDefault;
-                return (
-                  <g
-                    class:list={["mf-estate-pin", isActive && "is-active"]}
-                    data-mf-map-pin={exp.id}
-                    tabindex="0"
-                    role="button"
-                    aria-label={`${exp.signpost}: ${exp.landmark}`}
-                    style={`--pin-accent: ${exp.accent};`}
-                  >
-                    <circle cx={exp.x} cy={exp.y} r="36" fill={exp.accent} class="mf-pin-ring" />
-                    <circle cx={exp.x} cy={exp.y} r="19" fill={exp.accent} stroke="#F7F2E8" stroke-width="5" class="mf-pin-dot" />
-                    <circle cx={exp.x} cy={exp.y} r="5.5" fill="#F7F2E8" />
-                  </g>
-                );
-              })}
             </svg>
+
+            <!-- Named pins: the signpost rail's six choices, made by pointing at the map -->
+            {MAP_EXPERIENCES.map((exp) => (
+              <button
+                type="button"
+                class:list={["mf-pin", exp.id === activeDefault && "is-active"]}
+                data-mf-map-pin={exp.id}
+                data-side={exp.pinSide}
+                tabindex="-1"
+                aria-hidden="true"
+                style={`--pin-accent: ${exp.accent}; --pin-x: ${(exp.x / 16).toFixed(2)}; --pin-y: ${(exp.y / 9).toFixed(2)};`}
+              >
+                <span class="mf-pin-dot"></span>
+                <span class="mf-pin-label">{exp.pin}</span>
+              </button>
+            ))}
           </div>
 
           <p class="mf-map-caption">
-            Indicative illustrated estate map · Select any marker to trace the path from Spa Road parking.
+            Indicative illustrated estate map. Choose a place to trace the path from Spa Road parking.
           </p>
         </div>
 

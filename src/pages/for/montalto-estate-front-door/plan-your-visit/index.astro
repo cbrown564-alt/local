@@ -1,9 +1,10 @@
 ---
 import MontaltoShell from "../../../../concepts/montalto-estate-front-door/MontaltoShell.astro";
+import MfBand from "../../../../concepts/montalto-estate-front-door/MfBand.astro";
+import MfOnward from "../../../../concepts/montalto-estate-front-door/MfOnward.astro";
 import MfEstateMap from "../../../../concepts/montalto-estate-front-door/MfEstateMap.astro";
 import {
   ESTATE_CONTACT,
-  MEDIA_BASE,
   SEASONAL_HOURS,
 } from "../../../../concepts/montalto-estate-front-door/estate-data";
 ---
@@ -13,54 +14,48 @@ import {
   activePage="visit"
   pageAccent="#8E681E"
 >
-  <section class="mf-parallax-band mf-parallax-hero" data-mf-parallax-stage aria-labelledby="visit-h1">
-    <div class="mf-parallax-media">
-      <img
-        class="mf-parallax-layer layer-scene"
-        data-p-layer="scene"
-        src={`${MEDIA_BASE}/s5-scene-3840.webp`}
-        alt="Indicative twilight panorama across the 400-acre Montalto Estate lake, woodland and distant County Down hills"
-        width="3840"
-        height="2160"
-        fetchpriority="high"
-      />
-      <img
-        class="mf-parallax-layer layer-near"
-        data-p-layer="near"
-        src={`${MEDIA_BASE}/s5-near-3840.webp`}
-        alt=""
-        width="3840"
-        height="2160"
-      />
+  <MfBand
+    scene="s5-scene"
+    near="s5-near"
+    tone="dark"
+    hero
+    labelledby="visit-h1"
+    alt="Indicative twilight panorama across the 400-acre Montalto Estate lake, woodland and distant County Down hills"
+  >
+    <h1 id="visit-h1">Plan your visit to Montalto Estate</h1>
+    <p>
+      Seasonal opening hours, 2026 admission and membership prices, accessible parking and paths, dog guidance, and both gift voucher options in one place.
+    </p>
+    <div class="mf-band-actions">
+      <a
+        class="mf-btn-solid"
+        href={ESTATE_CONTACT.ticketsHref}
+        target="_blank"
+        rel="noopener noreferrer"
+        style="--btn-bg: #8E681E;"
+      >
+        Book tickets &amp; seasonal events
+      </a>
+      <a
+        class="mf-btn-outline-light"
+        href={ESTATE_CONTACT.mapsHref}
+        target="_blank"
+        rel="noopener noreferrer"
+      >
+        Directions to Spa Road (BT24 8PT)
+      </a>
     </div>
-    <div class="mf-band-content">
-      <div class="mf-band-pocket tone-dark">
-        <h1 id="visit-h1">Plan your visit to Montalto Estate</h1>
-        <p>
-          Seasonal opening hours, 2026 admission and membership prices, accessible parking and paths, dog guidance, and both gift voucher options in one place.
-        </p>
-        <div class="mf-band-actions">
-          <a
-            class="mf-btn-solid"
-            href={ESTATE_CONTACT.ticketsHref}
-            target="_blank"
-            rel="noopener noreferrer"
-            style="--btn-bg: #8E681E;"
-          >
-            Book tickets &amp; seasonal events
-          </a>
-          <a
-            class="mf-btn-outline-light"
-            href={ESTATE_CONTACT.mapsHref}
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Directions to Spa Road (BT24 8PT)
-          </a>
-        </div>
-      </div>
-    </div>
-  </section>
+  </MfBand>
+
+  <nav class="mf-subnav" aria-label="On this page">
+    <ul class="mf-subnav-list">
+      <li><a href="#opening-times">Opening times</a></li>
+      <li><a href="#tickets">Tickets &amp; membership</a></li>
+      <li><a href="#accessibility">Access, parking &amp; dogs</a></li>
+      <li><a href="#vouchers">Gift vouchers</a></li>
+      <li><a href="#estate-map">Estate map</a></li>
+    </ul>
+  </nav>
 
   <!-- Interactive Seasonal Opening Hours Switcher -->
   <section class="mf-section" id="opening-times" aria-labelledby="hours-title">
@@ -68,15 +63,15 @@ import {
       <div class="mf-section-head">
         <h2 id="hours-title">Opening times (Open 7 days a week)</h2>
         <p>
-          Switch between our Autumn/Winter and Spring/Summer schedules. Last admission to Trails &amp; Gardens is always one hour before grounds close.
+          <strong data-mf-today>Open 7 days a week from 9:30am.</strong> Last admission to Trails &amp; Gardens is always one hour before grounds close.
         </p>
       </div>
 
-      <div class="mf-segmented" role="tablist" aria-label="Seasonal opening times" data-season-tabs>
-        <button type="button" role="tab" aria-selected="true" class="mf-seg-btn is-active" data-season="winter">
+      <div class="mf-segmented" role="group" aria-label="Seasonal opening times" data-season-tabs>
+        <button type="button" aria-pressed="true" class="mf-seg-btn is-active" data-season="winter">
           Autumn &amp; Winter (1 Sep to 5 Apr)
         </button>
-        <button type="button" role="tab" aria-selected="false" class="mf-seg-btn" data-season="summer">
+        <button type="button" aria-pressed="false" class="mf-seg-btn" data-season="summer">
           Spring &amp; Summer (6 Apr to 31 Aug)
         </button>
       </div>
@@ -152,7 +147,7 @@ import {
         </dl>
       </div>
 
-      <div>
+      <div id="accessibility">
         <div class="mf-section-head">
           <h2>Accessibility, parking &amp; dogs</h2>
           <p>
@@ -235,6 +230,8 @@ import {
     intro="Trace the flat paths from Spa Road parking to the Visitor Centre, The Shop, The Café, and all five trails."
   />
 
+  <MfOnward current="visit" />
+
   <script is:inline>
     (() => {
       const tabWrap = document.querySelector("[data-season-tabs]");
@@ -247,7 +244,7 @@ import {
           btns.forEach((b) => {
             const active = b === btn;
             b.classList.toggle("is-active", active);
-            b.setAttribute("aria-selected", active ? "true" : "false");
+            b.setAttribute("aria-pressed", active ? "true" : "false");
           });
           panels.forEach((p) => {
             p.hidden = p.getAttribute("data-season-panel") !== target;

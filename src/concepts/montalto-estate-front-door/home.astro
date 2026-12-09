@@ -1,48 +1,57 @@
 ---
 import MontaltoShell from "./MontaltoShell.astro";
+import MfBand from "./MfBand.astro";
 import MfEstateMap from "./MfEstateMap.astro";
-import { BASE_ROUTE, ESTATE_CONTACT, MEDIA_BASE, SEASONAL_HOURS } from "./estate-data";
+import MfPlate from "./MfPlate.astro";
+import { BASE_ROUTE, ESTATE_CONTACT, NAV_PAGES, SEASONAL_HOURS } from "./estate-data";
+
+/* The cover canvas is drawn 8% oversize and fitted to the taller of the two
+   viewport dimensions; these tell the browser how wide a plate that makes. */
+const COVER_SIZES = "max(108vw, 192vh)";
+const COVER_UPRIGHT = "(max-aspect-ratio: 4/5)";
+const COVER_UPRIGHT_SIZES = "max(108vw, 81vh)";
 ---
 
 <MontaltoShell
   title="Montalto Estate: Gardens, Trails, Café and Weddings, Ballynahinch"
   activePage="home"
   pageAccent="#1B3D2D"
-  hideHeaderAtTop={true}
+  overlayHeader={true}
 >
-  <!-- Act 1: Pinned 2.5D Multi-Plane Parallax Cover (Only 2 key actions above the fold) -->
+  <!-- Act 1: Pinned 2.5D multi-plane cover, with every audience's way in at its foot -->
   <section class="mf-cover-wrap" data-mf-cover-wrap aria-labelledby="mf-home-h1">
     <div class="mf-cover-sticky">
       <div class="mf-cover-canvas">
-        <img
+        <MfPlate
+          stem="s1-scene"
           class="mf-cover-img mf-cover-scene"
           data-cover="scene"
-          src={`${MEDIA_BASE}/s1-scene-3840.webp`}
           alt="Indicative golden-morning view across the estate lake toward Georgian Montalto House in County Down"
-          width="3840"
-          height="2160"
-          fetchpriority="high"
+          upright="crop"
+          uprightMedia={COVER_UPRIGHT}
+          sizes={COVER_SIZES}
+          uprightSizes={COVER_UPRIGHT_SIZES}
+          priority
         />
         <div class="mf-cover-title-stage" data-cover="title">
           <h1 class="mf-cover-h1" id="mf-home-h1">Montalto</h1>
         </div>
-        <img
+        <MfPlate
+          stem="s1-mid"
           class="mf-cover-img mf-cover-mid"
           data-cover="mid"
-          src={`${MEDIA_BASE}/s1-mid-3840.webp`}
-          alt=""
-          width="3840"
-          height="2160"
-          fetchpriority="high"
+          upright="crop"
+          uprightMedia={COVER_UPRIGHT}
+          sizes={COVER_SIZES}
+          uprightSizes={COVER_UPRIGHT_SIZES}
         />
-        <img
+        <MfPlate
+          stem="s1-near"
           class="mf-cover-img mf-cover-near"
           data-cover="near"
-          src={`${MEDIA_BASE}/s1-near-3840.webp`}
-          alt=""
-          width="3840"
-          height="2160"
-          fetchpriority="high"
+          upright="hide"
+          uprightMedia={COVER_UPRIGHT}
+          sizes={COVER_SIZES}
         />
       </div>
 
@@ -64,8 +73,22 @@ import { BASE_ROUTE, ESTATE_CONTACT, MEDIA_BASE, SEASONAL_HOURS } from "./estate
             Explore the estate map
           </a>
         </div>
+        <p class="mf-cover-today" data-mf-today>Open 7 days a week from 9:30am.</p>
       </div>
     </div>
+
+    <nav class="mf-doors" aria-label="Choose your visit">
+      <ul class="mf-doors-list">
+        {NAV_PAGES.map((page) => (
+          <li>
+            <a class="mf-door" href={page.href} style={`--door-accent: ${page.accent};`}>
+              <span class="mf-door-label">{page.label}</span>
+              <span class="mf-door-fact">{page.fact}</span>
+            </a>
+          </li>
+        ))}
+      </ul>
+    </nav>
   </section>
 
   <!-- Act 2: Directly below the fold — Showstopping 4K Painted Botanical & Interactive Estate Map -->
@@ -73,218 +96,98 @@ import { BASE_ROUTE, ESTATE_CONTACT, MEDIA_BASE, SEASONAL_HOURS } from "./estate
     instanceId="home-estate-map"
     initialExperience="trails"
     heading="Explore all 400 acres before you arrive"
-    intro="Choose a colour-coded trail signpost or select any landmark on our painted estate map to trace the route from Spa Road parking, check pre-booking details, or open that experience."
+    intro="Choose a signpost or any place on our painted estate map to trace the route from Spa Road parking, check what needs booking, and step through to that part of the estate."
   />
 
   <!-- Act 3: Four Multi-Plane Parallax Experience Chapters linking directly to dedicated pages -->
-  <section class="mf-parallax-band" data-mf-parallax-stage aria-labelledby="home-trails-title">
-    <div class="mf-parallax-media">
-      <img
-        class="mf-parallax-layer layer-scene"
-        data-p-layer="scene"
-        src={`${MEDIA_BASE}/s2-scene-3840.webp`}
-        alt="Indicative County Down walled garden gravel path leading toward a timber footbridge and lakeside woodland"
-        width="3840"
-        height="2160"
-        loading="lazy"
-      />
-      <img
-        class="mf-parallax-layer layer-mid"
-        data-p-layer="mid"
-        src={`${MEDIA_BASE}/s2-mid-3840.webp`}
-        alt=""
-        width="3840"
-        height="2160"
-        loading="lazy"
-      />
-      <img
-        class="mf-parallax-layer layer-near"
-        data-p-layer="near"
-        src={`${MEDIA_BASE}/s2-near-3840.webp`}
-        alt=""
-        width="3840"
-        height="2160"
-        loading="lazy"
-      />
+  <MfBand
+    scene="s2-scene"
+    mid="s2-mid"
+    near="s2-near"
+    nearOnPhones
+    tone="light"
+    labelledby="home-trails-title"
+    alt="Indicative County Down walled garden gravel path leading toward a timber footbridge and lakeside woodland"
+  >
+    <h2 id="home-trails-title">Five marked trails and three restored gardens</h2>
+    <p>
+      Walk the fully accessible 0.9 km Garden Walk, cross the timber bridge on the Lost Garden Trail, or take the 2.7 km History Trail with dogs on leads welcome throughout.
+    </p>
+    <div class="mf-band-actions">
+      <a class="mf-btn-solid" href={`${BASE_ROUTE}/trails-and-gardens/`} style="--btn-bg: #1E5638;">
+        Explore Trails &amp; Gardens
+      </a>
+      <a class="mf-btn-outline-dark" href={ESTATE_CONTACT.ticketsHref} target="_blank" rel="noopener noreferrer">
+        Day tickets from £6.10
+      </a>
     </div>
-    <div class="mf-band-content">
-      <div class="mf-band-pocket tone-light">
-        <h2 id="home-trails-title">Five marked trails and three restored gardens</h2>
-        <p>
-          Walk the fully accessible 0.9 km Garden Walk, cross the timber bridge on the Lost Garden Trail, or take the 2.7 km History Trail with dogs on leads welcome throughout.
-        </p>
-        <div class="mf-band-actions">
-          <a
-            class="mf-btn-solid"
-            href={`${BASE_ROUTE}/trails-and-gardens/`}
-            style="--btn-bg: #1E5638;"
-          >
-            Explore Trails &amp; Gardens
-          </a>
-          <a
-            class="mf-btn-outline-dark"
-            href={ESTATE_CONTACT.ticketsHref}
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Day tickets from £6.10
-          </a>
-        </div>
-      </div>
-    </div>
-  </section>
+  </MfBand>
 
-  <section class="mf-parallax-band" data-mf-parallax-stage aria-labelledby="home-cafe-title">
-    <div class="mf-parallax-media">
-      <img
-        class="mf-parallax-layer layer-scene"
-        data-p-layer="scene"
-        src={`${MEDIA_BASE}/s3-scene-3840.webp`}
-        alt="Indicative sunlit stone courtyard outside The Cafe at Montalto with climbing white roses and arched oak doorway"
-        width="3840"
-        height="2160"
-        loading="lazy"
-      />
-      <img
-        class="mf-parallax-layer layer-mid"
-        data-p-layer="mid"
-        src={`${MEDIA_BASE}/s3-mid-3840.webp`}
-        alt=""
-        width="3840"
-        height="2160"
-        loading="lazy"
-      />
-      <img
-        class="mf-parallax-layer layer-near"
-        data-p-layer="near"
-        src={`${MEDIA_BASE}/s3-near-3840.webp`}
-        alt=""
-        width="3840"
-        height="2160"
-        loading="lazy"
-      />
+  <MfBand
+    scene="s3-scene"
+    mid="s3-mid"
+    near="s3-near"
+    tone="light"
+    align="right"
+    labelledby="home-cafe-title"
+    alt="Indicative sunlit stone courtyard outside The Cafe at Montalto with climbing white roses and arched oak doorway"
+  >
+    <h2 id="home-cafe-title">Walk-in courtyard dining and bookable Afternoon Tea</h2>
+    <p>
+      No estate entrance fee and no pre-booking needed for The Café. Drop in daily for breakfast, lunch, and local produce, or reserve Afternoon Tea in The Café or Montalto House.
+    </p>
+    <div class="mf-band-actions">
+      <a class="mf-btn-solid" href={`${BASE_ROUTE}/the-cafe/`} style="--btn-bg: #964B22;">
+        Explore The Café &amp; Afternoon Tea
+      </a>
+      <a class="mf-btn-outline-dark" href={ESTATE_CONTACT.ticketsHref} target="_blank" rel="noopener noreferrer">
+        Book Afternoon Tea
+      </a>
     </div>
-    <div class="mf-band-content align-right">
-      <div class="mf-band-pocket tone-light">
-        <h2 id="home-cafe-title">Walk-in courtyard dining and bookable Afternoon Tea</h2>
-        <p>
-          No estate entrance fee and no pre-booking needed for The Café. Drop in daily for breakfast, lunch, and local produce, or reserve Afternoon Tea in The Café or Montalto House.
-        </p>
-        <div class="mf-band-actions">
-          <a
-            class="mf-btn-solid"
-            href={`${BASE_ROUTE}/the-cafe/`}
-            style="--btn-bg: #964B22;"
-          >
-            Explore The Café &amp; Afternoon Tea
-          </a>
-          <a
-            class="mf-btn-outline-dark"
-            href={ESTATE_CONTACT.ticketsHref}
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Book Afternoon Tea
-          </a>
-        </div>
-      </div>
-    </div>
-  </section>
+  </MfBand>
 
-  <section class="mf-parallax-band" data-mf-parallax-stage aria-labelledby="home-weddings-title">
-    <div class="mf-parallax-media">
-      <img
-        class="mf-parallax-layer layer-scene"
-        data-p-layer="scene"
-        src={`${MEDIA_BASE}/s4-scene-3840.webp`}
-        alt="Indicative twilight view of Georgian Montalto House with candlelit sash windows and stone courtyard lights"
-        width="3840"
-        height="2160"
-        loading="lazy"
-      />
-      <img
-        class="mf-parallax-layer layer-mid"
-        data-p-layer="mid"
-        src={`${MEDIA_BASE}/s4-mid-3840.webp`}
-        alt=""
-        width="3840"
-        height="2160"
-        loading="lazy"
-      />
-      <img
-        class="mf-parallax-layer layer-near"
-        data-p-layer="near"
-        src={`${MEDIA_BASE}/s4-near-3840.webp`}
-        alt=""
-        width="3840"
-        height="2160"
-        loading="lazy"
-      />
+  <MfBand
+    scene="s4-scene"
+    mid="s4-mid"
+    near="s4-near"
+    nearOnPhones
+    tone="dark"
+    labelledby="home-weddings-title"
+    alt="Indicative twilight view of Georgian Montalto House with candlelit sash windows and stone courtyard lights"
+  >
+    <h2 id="home-weddings-title">Exclusive-use weddings in Montalto House</h2>
+    <p>
+      Reserve the 18th-century Georgian manor house, The Carriage Rooms stone courtyard, and the private walled gardens solely for you and your wedding guests.
+    </p>
+    <div class="mf-band-actions">
+      <a class="mf-btn-solid" href={`${BASE_ROUTE}/weddings/`} style="--btn-bg: #7A2E3F;">
+        Explore Weddings
+      </a>
+      <a class="mf-btn-outline-light" href={ESTATE_CONTACT.carriageHref} target="_blank" rel="noopener noreferrer">
+        Visit The Carriage Rooms
+      </a>
     </div>
-    <div class="mf-band-content">
-      <div class="mf-band-pocket tone-dark">
-        <h2 id="home-weddings-title">Exclusive-use weddings in Montalto House</h2>
-        <p>
-          Reserve the 18th-century Georgian manor house, The Carriage Rooms stone courtyard, and the private walled gardens solely for you and your wedding guests.
-        </p>
-        <div class="mf-band-actions">
-          <a
-            class="mf-btn-solid"
-            href={`${BASE_ROUTE}/weddings/`}
-            style="--btn-bg: #7A2E3F;"
-          >
-            Explore Weddings
-          </a>
-          <a
-            class="mf-btn-outline-light"
-            href={ESTATE_CONTACT.carriageHref}
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Visit The Carriage Rooms
-          </a>
-        </div>
-      </div>
-    </div>
-  </section>
+  </MfBand>
 
-  <section class="mf-parallax-band" data-mf-parallax-stage aria-labelledby="home-corporate-title">
-    <div class="mf-parallax-media">
-      <img
-        class="mf-parallax-layer layer-scene"
-        data-p-layer="scene"
-        src={`${MEDIA_BASE}/s6-corporate-3840.webp`}
-        alt="Indicative Georgian boardroom and private dining room inside Montalto House looking out across parkland"
-        width="3840"
-        height="2160"
-        loading="lazy"
-      />
+  <MfBand
+    scene="s6-corporate"
+    tone="dark"
+    labelledby="home-corporate-title"
+    alt="Indicative Georgian boardroom and private dining room inside Montalto House looking out across parkland"
+  >
+    <h2 id="home-corporate-title">Private dining, corporate retreats and group days</h2>
+    <p>
+      Host executive meetings, private house stays, Film and TV productions, coach tours, or guided heritage visits with dedicated catering and a 24-hour enquiry response.
+    </p>
+    <div class="mf-band-actions">
+      <a class="mf-btn-solid" href={`${BASE_ROUTE}/private-and-corporate/`} style="--btn-bg: #264966;">
+        Explore Private &amp; Corporate
+      </a>
+      <button type="button" class="mf-btn-outline-light" data-mf-open-enquiry="Private & Corporate Events">
+        Start an enquiry
+      </button>
     </div>
-    <div class="mf-band-content">
-      <div class="mf-band-pocket tone-dark">
-        <h2 id="home-corporate-title">Private dining, corporate retreats and group days</h2>
-        <p>
-          Host executive meetings, private house stays, Film and TV productions, coach tours, or guided heritage visits with dedicated catering and a 24-hour enquiry response.
-        </p>
-        <div class="mf-band-actions">
-          <a
-            class="mf-btn-solid"
-            href={`${BASE_ROUTE}/private-and-corporate/`}
-            style="--btn-bg: #264966;"
-          >
-            Explore Private &amp; Corporate
-          </a>
-          <button
-            type="button"
-            class="mf-btn-outline-light"
-            data-mf-open-enquiry="Private & Corporate Events"
-          >
-            Start an enquiry
-          </button>
-        </div>
-      </div>
-    </div>
-  </section>
+  </MfBand>
 
   <!-- Act 4: Essential Visitor Information & Plan Your Visit Summary -->
   <section class="mf-section mf-section-linen" aria-labelledby="home-essentials-title">
@@ -292,14 +195,14 @@ import { BASE_ROUTE, ESTATE_CONTACT, MEDIA_BASE, SEASONAL_HOURS } from "./estate
       <div class="mf-section-head">
         <h2 id="home-essentials-title">Essential details before you travel</h2>
         <p>
-          Everything first-time visitors need in one place: opening hours, free parking, ticket guidance, and both gift voucher options.
+          Opening hours, free parking, ticket prices and step-free access, gathered for a first visit.
         </p>
       </div>
 
       <div class="mf-grid-3">
         <div class="mf-item-block" style="--item-accent: #1E5638;">
           <h3>Open 7 days a week</h3>
-          <p class="mf-item-meta">{SEASONAL_HOURS.winter.dates}</p>
+          <p class="mf-item-meta" data-mf-today>{SEASONAL_HOURS.winter.dates}</p>
           <p>
             Grounds open 9:30am to 4:00pm (last admission 3:00pm) in autumn and winter, extending to 5:00pm from 6 April to 31 August.
           </p>
@@ -323,19 +226,10 @@ import { BASE_ROUTE, ESTATE_CONTACT, MEDIA_BASE, SEASONAL_HOURS } from "./estate
       </div>
 
       <div class="mf-band-actions" style="margin-top: 28px;">
-        <a
-          class="mf-btn-solid"
-          href={`${BASE_ROUTE}/plan-your-visit/`}
-          style="--btn-bg: #8E681E;"
-        >
+        <a class="mf-btn-solid" href={`${BASE_ROUTE}/plan-your-visit/`} style="--btn-bg: #8E681E;">
           Full opening times, accessibility &amp; gift vouchers
         </a>
-        <a
-          class="mf-btn-outline-dark"
-          href={ESTATE_CONTACT.mapsHref}
-          target="_blank"
-          rel="noopener noreferrer"
-        >
+        <a class="mf-btn-outline-dark" href={ESTATE_CONTACT.mapsHref} target="_blank" rel="noopener noreferrer">
           Get directions
         </a>
       </div>

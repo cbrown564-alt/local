@@ -1,13 +1,26 @@
 ---
 import MontaltoShell from "../../../../concepts/montalto-estate-front-door/MontaltoShell.astro";
+import MfBand from "../../../../concepts/montalto-estate-front-door/MfBand.astro";
+import MfOnward from "../../../../concepts/montalto-estate-front-door/MfOnward.astro";
 import MfEstateMap from "../../../../concepts/montalto-estate-front-door/MfEstateMap.astro";
 import {
   BASE_ROUTE,
   ESTATE_CONTACT,
-  MEDIA_BASE,
   NAMED_GARDENS,
   NAMED_TRAILS,
 } from "../../../../concepts/montalto-estate-front-door/estate-data";
+
+/* The time bar is drawn against the longest walk, so the five compare by eye. */
+const LONGEST_WALK = Math.max(...NAMED_TRAILS.map((trail) => trail.minutes));
+
+/* Green for step-free and easy going, amber and terracotta where a route has
+   steps or steep ground. The wording beside each marker carries the meaning. */
+const ACCESS_ACCENT: Record<string, string> = {
+  full: "#1E5638",
+  easy: "#2D6B48",
+  part: "#8E681E",
+  partial: "#964B22",
+};
 ---
 
 <MontaltoShell
@@ -15,59 +28,46 @@ import {
   activePage="trails"
   pageAccent="#1E5638"
 >
-  <section class="mf-parallax-band mf-parallax-hero" data-mf-parallax-stage aria-labelledby="trails-h1">
-    <div class="mf-parallax-media">
-      <img
-        class="mf-parallax-layer layer-scene"
-        data-p-layer="scene"
-        src={`${MEDIA_BASE}/s2-scene-3840.webp`}
-        alt="Indicative County Down walled garden gravel path leading toward a timber footbridge and lakeside woodland"
-        width="3840"
-        height="2160"
-        fetchpriority="high"
-      />
-      <img
-        class="mf-parallax-layer layer-mid"
-        data-p-layer="mid"
-        src={`${MEDIA_BASE}/s2-mid-3840.webp`}
-        alt=""
-        width="3840"
-        height="2160"
-      />
-      <img
-        class="mf-parallax-layer layer-near"
-        data-p-layer="near"
-        src={`${MEDIA_BASE}/s2-near-3840.webp`}
-        alt=""
-        width="3840"
-        height="2160"
-      />
+  <MfBand
+    scene="s2-scene"
+    mid="s2-mid"
+    near="s2-near"
+    nearOnPhones
+    tone="light"
+    hero
+    labelledby="trails-h1"
+    alt="Indicative County Down walled garden gravel path leading toward a timber footbridge and lakeside woodland"
+  >
+    <h1 id="trails-h1">Trails &amp; Gardens across 400 acres</h1>
+    <p>
+      Five waymarked walks from a 20-minute fully accessible garden loop to a 2.7 km woodland and history circuit, paired with three specialist seasonal gardens.
+    </p>
+    <div class="mf-band-actions">
+      <a
+        class="mf-btn-solid"
+        href={ESTATE_CONTACT.ticketsHref}
+        target="_blank"
+        rel="noopener noreferrer"
+        style="--btn-bg: #1E5638;"
+      >
+        Book day tickets or membership
+      </a>
+      <a class="mf-btn-outline-dark" href="#named-trails">
+        Compare all five trails
+      </a>
     </div>
-    <div class="mf-band-content">
-      <div class="mf-band-pocket tone-light">
-        <h1 id="trails-h1">Trails &amp; Gardens across 400 acres</h1>
-        <p>
-          Five waymarked walks from a 20-minute fully accessible garden loop to a 2.7 km woodland and history circuit, paired with three specialist seasonal gardens.
-        </p>
-        <div class="mf-band-actions">
-          <a
-            class="mf-btn-solid"
-            href={ESTATE_CONTACT.ticketsHref}
-            target="_blank"
-            rel="noopener noreferrer"
-            style="--btn-bg: #1E5638;"
-          >
-            Book day tickets or membership
-          </a>
-          <a class="mf-btn-outline-dark" href="#named-trails">
-            Compare all five trails
-          </a>
-        </div>
-      </div>
-    </div>
-  </section>
+  </MfBand>
 
-  <!-- Interactive 5-Trail Filter -->
+  <nav class="mf-subnav" aria-label="On this page">
+    <ul class="mf-subnav-list">
+      <li><a href="#named-trails">Five trails</a></li>
+      <li><a href="#gardens">Three gardens</a></li>
+      <li><a href="#tickets">Tickets &amp; membership</a></li>
+      <li><a href="#estate-map">Estate map</a></li>
+    </ul>
+  </nav>
+
+  <!-- Five trails compared side by side, with time drawn to scale -->
   <section class="mf-section" id="named-trails" aria-labelledby="trails-list-title">
     <div class="mf-wrap">
       <div class="mf-section-head">
@@ -77,33 +77,41 @@ import {
         </p>
       </div>
 
-      <div class="mf-segmented" role="tablist" aria-label="Filter trails by accessibility or terrain" data-trail-filters>
-        <button type="button" role="tab" aria-selected="true" class="mf-seg-btn is-active" data-filter="all">
+      <div class="mf-segmented" role="group" aria-label="Show trails by accessibility or terrain" data-trail-filters>
+        <button type="button" aria-pressed="true" class="mf-seg-btn is-active" data-filter="all">
           All five trails
         </button>
-        <button type="button" role="tab" aria-selected="false" class="mf-seg-btn" data-filter="accessible">
+        <button type="button" aria-pressed="false" class="mf-seg-btn" data-filter="accessible">
           Step-free &amp; easy gradient
         </button>
-        <button type="button" role="tab" aria-selected="false" class="mf-seg-btn" data-filter="gardens">
+        <button type="button" aria-pressed="false" class="mf-seg-btn" data-filter="gardens">
           Historic gardens
         </button>
-        <button type="button" role="tab" aria-selected="false" class="mf-seg-btn" data-filter="woodland">
+        <button type="button" aria-pressed="false" class="mf-seg-btn" data-filter="woodland">
           Longer woodland loops
         </button>
       </div>
+      <p class="mf-trail-count" role="status" aria-live="polite" data-trail-count>Showing all 5 trails, shortest first</p>
 
-      <div class="mf-grid-3" data-trail-grid>
+      <ol class="mf-trail-list" data-trail-grid>
         {NAMED_TRAILS.map((trail) => (
-          <article class="mf-item-block" data-trail-cat={trail.category} style="--item-accent: #1E5638;">
+          <li class="mf-trail-row" data-trail-cat={trail.category}>
             <h3>{trail.name}</h3>
-            <p class="mf-item-meta">
-              {trail.distance} · {trail.duration}
+            <div>
+              <p class="mf-trail-stats">
+                {trail.distance} · {trail.duration}
+              </p>
+              <div class="mf-trail-meter" style={`--meter: ${Math.round((trail.minutes / LONGEST_WALK) * 100)}%;`} aria-hidden="true">
+                <span></span>
+              </div>
+            </div>
+            <p class="mf-trail-summary">{trail.summary}</p>
+            <p class="mf-tag mf-trail-access" style={`--tag-accent: ${ACCESS_ACCENT[trail.accessLevel]};`}>
+              {trail.accessibility}
             </p>
-            <p>{trail.summary}</p>
-            <p class="mf-item-meta">Accessibility: {trail.accessibility}</p>
-          </article>
+          </li>
         ))}
-      </div>
+      </ol>
     </div>
   </section>
 
@@ -130,7 +138,7 @@ import {
   </section>
 
   <!-- Ticket & Membership Summary -->
-  <section class="mf-section mf-section-dark" aria-labelledby="trails-tickets-title">
+  <section class="mf-section mf-section-dark" id="tickets" aria-labelledby="trails-tickets-title">
     <div class="mf-wrap mf-grid-2">
       <div>
         <div class="mf-section-head">
@@ -183,13 +191,16 @@ import {
     intro="See how the Lake Trail, Walled Garden, and woodland loops connect directly back to the Visitor Centre and Spa Road car park."
   />
 
+  <MfOnward current="trails" />
+
   <script is:inline>
     (() => {
       const filters = document.querySelector("[data-trail-filters]");
       const grid = document.querySelector("[data-trail-grid]");
       if (!filters || !grid) return;
       const btns = [...filters.querySelectorAll("[data-filter]")];
-      const cards = [...grid.querySelectorAll("[data-trail-cat]")];
+      const rows = [...grid.querySelectorAll("[data-trail-cat]")];
+      const count = document.querySelector("[data-trail-count]");
 
       btns.forEach((btn) => {
         btn.addEventListener("click", () => {
@@ -197,12 +208,20 @@ import {
           btns.forEach((b) => {
             const active = b === btn;
             b.classList.toggle("is-active", active);
-            b.setAttribute("aria-selected", active ? "true" : "false");
+            b.setAttribute("aria-pressed", active ? "true" : "false");
           });
-          cards.forEach((card) => {
-            const match = mode === "all" || card.getAttribute("data-trail-cat") === mode;
-            card.hidden = !match;
+          let shown = 0;
+          rows.forEach((row) => {
+            const match = mode === "all" || row.getAttribute("data-trail-cat") === mode;
+            row.hidden = !match;
+            if (match) shown += 1;
           });
+          if (count) {
+            count.textContent =
+              mode === "all"
+                ? "Showing all 5 trails, shortest first"
+                : `Showing ${shown} of 5 trails`;
+          }
         });
       });
     })();
