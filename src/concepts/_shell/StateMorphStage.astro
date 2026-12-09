@@ -1,0 +1,379 @@
+---
+/**
+ * Pixel-locked multi-turn state & HEX-finish morph stage for Nano Banana 3.
+ * Supports three modes:
+ *   - "scrub": continuous slider smoothly blending across ordered lighting/hearth states
+ *   - "swatches": exact HEX swatch buttons switching pixel-identical finishes + optional split-curtain compare
+ *   - "toggle": crisp 2-state or 3-state atmosphere switcher
+ */
+export interface MorphState {
+  id: string;
+  label: string;
+  sublabel?: string;
+  src: string;
+  hex?: string;
+}
+
+interface Props {
+  states: MorphState[];
+  mode?: "scrub" | "swatches" | "toggle";
+  alt: string;
+  aspect?: string;
+  caption?: string;
+  accentHex?: string;
+  scrubLabel?: string;
+  enableSplit?: boolean;
+  class?: string;
+}
+
+const {
+  states,
+  mode = "swatches",
+  alt,
+  aspect = "16 / 9",
+  caption,
+  accentHex = "#b87a3b",
+  scrubLabel = "Atmosphere",
+  enableSplit = false,
+  class: className = "",
+} = Astro.props;
+
+const uid = `nb-sm-${Math.random().toString(36).slice(2, 9)}`;
+const initial = states[0];
+---
+
+<figure
+  class:list={["mm-nb-morph", className]}
+  id={uid}
+  data-nb-morph
+  data-mode={mode}
+  style={`--nb-accent: ${accentHex};`}
+>
+  <div class="mm-nb-morph-frame" style={`aspect-ratio: ${aspect};`}>
+    {states.map((st, idx) => (
+      <img
+        src={st.src}
+        alt={idx === 0 ? alt : ""}
+        aria-hidden={idx === 0 ? undefined : "true"}
+        class:list={["mm-nb-morph-layer", idx === 0 && "is-base"]}
+        data-nb-layer={st.id}
+        data-nb-index={String(idx)}
+        loading={idx === 0 ? "eager" : "lazy"}
+        decoding="async"
+        style={`opacity: ${idx === 0 ? 1 : 0}; z-index: ${idx + 1};`}
+      />
+    ))}
+    {enableSplit && (
+      <div class="mm-nb-split-line" data-nb-split-line hidden aria-hidden="true"></div>
+    )}
+    <div class="mm-nb-morph-badge" data-nb-badge>
+      {initial?.hex && <span class="mm-nb-dot" style={`background:${initial.hex}`}></span>}
+      <span data-nb-badge-text>{initial?.label}</span>
+    </div>
+  </div>
+
+  <div class="mm-nb-morph-controls">
+    {mode === "scrub" ? (
+      <div class="mm-nb-scrub-wrap">
+        <label class="mm-nb-scrub-label" for={`${uid}-range`}>{scrubLabel}</label>
+        <input
+          id={`${uid}-range`}
+          type="range"
+          min="0"
+          max={String((states.length - 1) * 100)}
+          value="0"
+          class="mm-nb-range"
+          data-nb-range
+        />
+        <div class="mm-nb-scrub-stops">
+          {states.map((st, idx) => (
+            <button
+              type="button"
+              class:list={["mm-nb-sbtn", idx === 0 && "is-active"]}
+              data-nb-jump={String(idx)}
+            >
+              {st.label}
+            </button>
+          ))}
+        </div>
+      </div>
+    ) : (
+      <div class="mm-nb-swatch-row" role="toolbar" aria-label="Finish and state controls">
+        <div class="mm-nb-swatches">
+          {states.map((st, idx) => (
+            <button
+              type="button"
+              class:list={["mm-nb-sbtn", idx === 0 && "is-active"]}
+              data-nb-pick={st.id}
+              data-nb-index={String(idx)}
+              data-nb-label={st.label}
+              data-nb-sublabel={st.sublabel ?? ""}
+              data-nb-hex={st.hex ?? ""}
+              aria-pressed={idx === 0 ? "true" : "false"}
+            >
+              {st.hex && <span class="mm-nb-swatch-chip" style={`background:${st.hex}`}></span>}
+              <span>{st.label}</span>
+            </button>
+          ))}
+        </div>
+        {enableSplit && (
+          <button type="button" class="mm-nb-sbtn" data-nb-split-toggle aria-pressed="false">
+            Split Compare
+          </button>
+        )}
+      </div>
+    )}
+  </div>
+
+  {caption && (
+    <figcaption class="mm-nb-morph-caption">
+      <span>{caption}</span>
+      <span class="mm-nb-morph-sub" data-nb-sub>{initial?.sublabel ?? initial?.label}</span>
+    </figcaption>
+  )}
+</figure>
+
+<style>
+  .mm-nb-morph {
+    margin: 0;
+    display: grid;
+    gap: 12px;
+  }
+  .mm-nb-morph-frame {
+    position: relative;
+    width: 100%;
+    overflow: hidden;
+    border-radius: 6px;
+    background: #141414;
+  }
+  .mm-nb-morph-layer {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    transition: opacity 0.42s ease;
+    pointer-events: none;
+  }
+  .mm-nb-morph[data-mode="scrub"] .mm-nb-morph-layer {
+    transition: none;
+  }
+  .mm-nb-morph-badge {
+    position: absolute;
+    left: 12px;
+    bottom: 12px;
+    z-index: 12;
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    padding: 6px 11px;
+    border-radius: 999px;
+    background: rgba(15, 16, 18, 0.78);
+    color: #f6f4ef;
+    border: 1px solid rgba(255, 255, 255, 0.16);
+    font-size: 12px;
+    font-weight: 600;
+    backdrop-filter: blur(6px);
+  }
+  .mm-nb-dot {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    border: 1px solid rgba(255, 255, 255, 0.45);
+  }
+  .mm-nb-split-line {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    left: 50%;
+    width: 2px;
+    background: #fff;
+    box-shadow: 0 0 10px rgba(0, 0, 0, 0.5);
+    z-index: 11;
+    pointer-events: none;
+  }
+  .mm-nb-scrub-wrap {
+    display: grid;
+    gap: 8px;
+  }
+  .mm-nb-scrub-label {
+    font-size: 13px;
+    font-weight: 600;
+  }
+  .mm-nb-range {
+    width: 100%;
+    accent-color: var(--nb-accent);
+    cursor: pointer;
+  }
+  .mm-nb-scrub-stops,
+  .mm-nb-swatch-row,
+  .mm-nb-swatches {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 6px;
+  }
+  .mm-nb-swatch-row {
+    justify-content: space-between;
+  }
+  .mm-nb-sbtn {
+    appearance: none;
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    border: 1px solid color-mix(in srgb, currentColor 22%, transparent);
+    background: transparent;
+    color: inherit;
+    font: inherit;
+    font-size: 13px;
+    font-weight: 500;
+    padding: 7px 12px;
+    border-radius: 999px;
+    cursor: pointer;
+    transition: background 0.18s ease, border-color 0.18s ease, color 0.18s ease;
+  }
+  .mm-nb-sbtn:hover {
+    border-color: var(--nb-accent);
+  }
+  .mm-nb-sbtn.is-active {
+    background: var(--nb-accent);
+    border-color: var(--nb-accent);
+    color: #fff;
+  }
+  .mm-nb-swatch-chip {
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    border: 1px solid rgba(255, 255, 255, 0.55);
+    box-shadow: inset 0 0 0 1px rgba(0, 0, 0, 0.18);
+  }
+  .mm-nb-morph-caption {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 8px;
+    font-size: 13px;
+    opacity: 0.78;
+    line-height: 1.45;
+  }
+  .mm-nb-morph-sub {
+    font-weight: 600;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .mm-nb-morph-layer {
+      transition: none;
+    }
+  }
+</style>
+
+<script>
+  function initMorph(root: HTMLElement) {
+    if (root.dataset.nbInit === "1") return;
+    root.dataset.nbInit = "1";
+
+    const mode = root.dataset.mode || "swatches";
+    const layers = Array.from(root.querySelectorAll<HTMLImageElement>("[data-nb-layer]"));
+    const badgeText = root.querySelector<HTMLElement>("[data-nb-badge-text]");
+    const badgeDot = root.querySelector<HTMLElement>(".mm-nb-dot");
+    const subEl = root.querySelector<HTMLElement>("[data-nb-sub]");
+    const frame = root.querySelector<HTMLElement>(".mm-nb-morph-frame");
+    const splitLine = root.querySelector<HTMLElement>("[data-nb-split-line]");
+
+    if (mode === "scrub") {
+      const range = root.querySelector<HTMLInputElement>("[data-nb-range]");
+      const jumps = Array.from(root.querySelectorAll<HTMLButtonElement>("[data-nb-jump]"));
+      if (!range) return;
+
+      const applyScrub = (val: number) => {
+        const pos = val / 100;
+        const idx = Math.min(layers.length - 1, Math.floor(pos));
+        const frac = pos - idx;
+        layers.forEach((img, i) => {
+          if (i === 0) img.style.opacity = "1";
+          else if (i <= idx) img.style.opacity = "1";
+          else if (i === idx + 1) img.style.opacity = String(frac);
+          else img.style.opacity = "0";
+        });
+        const nearest = Math.round(pos);
+        jumps.forEach((b, i) => b.classList.toggle("is-active", i === nearest));
+        if (badgeText && jumps[nearest]) badgeText.textContent = jumps[nearest].textContent || "";
+        if (subEl && jumps[nearest]) subEl.textContent = jumps[nearest].textContent || "";
+      };
+
+      range.addEventListener("input", () => applyScrub(Number(range.value)));
+      jumps.forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const i = Number(btn.dataset.nbJump || "0");
+          range.value = String(i * 100);
+          applyScrub(i * 100);
+        });
+      });
+      return;
+    }
+
+    const picks = Array.from(root.querySelectorAll<HTMLButtonElement>("[data-nb-pick]"));
+    const splitToggle = root.querySelector<HTMLButtonElement>("[data-nb-split-toggle]");
+    let activeIdx = 0;
+    let splitOn = false;
+    let splitPct = 50;
+
+    const applyPick = () => {
+      layers.forEach((img, i) => {
+        if (splitOn && activeIdx > 0) {
+          if (i === 0) {
+            img.style.opacity = "1";
+            img.style.clipPath = "none";
+          } else if (i === activeIdx) {
+            img.style.opacity = "1";
+            img.style.clipPath = `inset(0 0 0 ${splitPct}%)`;
+          } else {
+            img.style.opacity = "0";
+            img.style.clipPath = "none";
+          }
+        } else {
+          img.style.clipPath = "none";
+          img.style.opacity = i === activeIdx ? "1" : "0";
+        }
+      });
+      if (splitLine) {
+        splitLine.hidden = !(splitOn && activeIdx > 0);
+        splitLine.style.left = `${splitPct}%`;
+      }
+    };
+
+    picks.forEach((btn) => {
+      btn.addEventListener("click", () => {
+        activeIdx = Number(btn.dataset.nbIndex || "0");
+        picks.forEach((b) => {
+          const on = b === btn;
+          b.classList.toggle("is-active", on);
+          b.setAttribute("aria-pressed", String(on));
+        });
+        if (badgeText) badgeText.textContent = btn.dataset.nbLabel || "";
+        if (subEl) subEl.textContent = btn.dataset.nbSublabel || btn.dataset.nbLabel || "";
+        if (badgeDot && btn.dataset.nbHex) badgeDot.style.background = btn.dataset.nbHex;
+        applyPick();
+      });
+    });
+
+    splitToggle?.addEventListener("click", () => {
+      splitOn = !splitOn;
+      if (splitOn && activeIdx === 0 && picks.length > 1) {
+        picks[1].click();
+      }
+      splitToggle.classList.toggle("is-active", splitOn);
+      splitToggle.setAttribute("aria-pressed", String(splitOn));
+      applyPick();
+    });
+
+    frame?.addEventListener("pointermove", (e) => {
+      if (!splitOn || activeIdx === 0) return;
+      const rect = frame.getBoundingClientRect();
+      splitPct = Math.max(8, Math.min(92, ((e.clientX - rect.left) / rect.width) * 100));
+      applyPick();
+    });
+  }
+
+  document.querySelectorAll<HTMLElement>("[data-nb-morph]").forEach(initMorph);
+</script>
