@@ -52,18 +52,40 @@ out of the repo). The facts the prototypes use are in
   3D-printed orthotics, and Swiss DolorClast radial shockwave.
 - Booking is by phone or an enquiry form. There is no online booking.
 
-**Third-party, not verified** (search snippets only)
+**Their own brand and photographs** (fetched from their image host, kept
+out of the repo)
 
-- Birdeye lists 4.8 from 39 reviews. Facebook around 1,300 followers,
-  Instagram around 585. Listed as a Newry Chamber member.
+- **The logo is two footprints forming a heart**, one green (about
+  `#84c03c`), one lilac, beside a grey serif wordmark. The banner image it
+  sits in reads "Let us look after your feet". The footprint that runs
+  through all three directions is already their mark.
+- A 2025 photograph of the shopfront: a charcoal fascia **shared with
+  Seraphic Holistic Therapies**, with the clinic's phone number between the
+  two names. Who Seraphic is to the clinic is not known.
+- Real portraits of all three podiatrists, but only at 216 to 234px wide.
+- Three clinic-room photographs at 300px wide, visibly dated.
+- **A real Footscan export** (left and right pressure maps on the rainbow
+  scale) sits on their gait analysis page. Direction A draws the same thing;
+  the real one could replace the model.
+- Site colours: a pale lime accent, a peach, black and white. Typeface
+  Aktiv Grotesk.
+
+**Third-party**
+
+- Birdeye lists **4.8 from 56 reviews, all 56 sourced from Google** (page
+  read 9 December 2026; the profile is unclaimed). The Google profile itself
+  was not read.
+- Birdeye shows Thursday opening to 6.30pm. The clinic's own site says 5pm
+  every weekday. One of them is stale.
+- Facebook around 1,300 followers, Instagram around 585, Newry Chamber
+  member: search snippets only, not verified.
 - A search index mentioned home visits; the live site does not. Excluded
   from the prototypes until the clinic says otherwise.
 
 **Not found**
 
 - Opening year, ownership, Companies House entry, which booking or practice
-  software they run, their own photography at usable size. Brand colours and
-  logo could not be inspected (the image host was not reachable from here).
+  software they run, who Andrew is.
 
 ### What is wrong with the current site
 
@@ -86,41 +108,52 @@ rebuild is a repair as well as a restyle, said carefully.
 
 ## 3. Competitors
 
-**Caveat: competitor sites could not be fetched from this environment.**
-Everything below comes from search results and directory snippets. Check
-each site by eye before quoting any of it to the clinic.
+Sites read directly on 9 December 2026 unless marked otherwise.
 
-| Who | Where | What they appear to do well | Gap |
+| Who | Where | What their site does | Gap |
 |---|---|---|---|
-| Feet First | Newry | Team profiles, sports focus, ultrasound, verruca treatment, blog, online booking | No prices found |
-| New Feet (Roisin Connell) | Newry, Kilkeel | Home and care-home visits | Thin web presence |
-| Cathrina's Foot Clinic | Patrick Street, Newry | Local following | Facebook only |
-| Podiatry Clinic Newry (Joanne McParland) | Camlough, Mayobridge pharmacies | Prices shown: routine from £40, nail surgery from £300, gait £80 | Phone only |
-| Newry Podiatry / Dundalk Foot Clinic | Newry, Dundalk | Online booking, free phone consultation | Generic group site |
-| South Down Foot Clinic | Warrenpoint | Same Footscan and 3D-printed orthotics, laser, an evening session | — |
-| Justin Blake Podiatry | Dundalk | Sharp musculoskeletal positioning, hour-long gait assessment, "getting here" page | Higher price point |
-| Blackrock Podiatry | Co. Louth | Real-time booking with a full priced menu | — |
-| NHS Southern Trust podiatry | John Mitchel Place, opposite | Free | Risk-based access; excludes verrucae; self-referrals may not get an appointment |
+| **Feet First** | Newry, temporarily at 7 Moor Hill Road during building work | Online booking through Cliniko; about twenty condition pages; four named staff including a sports medicine podiatrist; verruca microwave therapy, diagnostic ultrasound, guided injections; Google reviews shown on the site; a blog | No prices on the pages read. Same hours as the clinic, Monday to Friday 9 to 5 |
+| **Joanne McParland Podiatry** (podiatryclinicnewry.com) | Camlough Pharmacy | Published fees: routine from £40, nail surgery with two follow-ups from £300, gait analysis £80, insoles from £50. Home visits. A postgraduate certificate in children's feet | Phone only, a mobile number. Thin pages |
+| **Justin Blake Podiatry** | Dundalk | The sharpest site in the area. Home page asks "Where and when does your foot hurt?" as a list of symptoms. A Footscan page. Cliniko booking on every fee. Pages for "foot problems after 60", getting here, what to expect, common questions | Euro prices well above Newry's: initial assessment €150, gait assessment €195, chiropody €75, orthotics from €395, nail surgery €375 |
+| **Dundalk Foot Clinic** (podiatry.ie) | Roden Place, Dundalk | Condition and sport pages, a first-visit page, children's feet, insurer rebate guidance | A Covid "Level 5" notice still heads the home page. No Newry clinic on the pages read, so the "Newry Podiatry Clinic" link from search results is **not confirmed** |
+| South Down Foot Clinic | Warrenpoint | *Not verified: the address from search results did not resolve.* Snippets say Footscan and 3D-printed orthotics, laser, an evening session | — |
+| Blackrock Podiatry | Co. Louth | *Not verified: the site refused automated reading.* Snippets say real-time booking with a priced menu | — |
+| New Feet (Roisin Connell); Cathrina's Foot Clinic | Newry, Kilkeel; Patrick Street | *Not read.* No site of their own was found; Facebook only | — |
+| NHS Southern Trust podiatry | Southern Trust area | Service page read: biomechanics, wound care, diabetes, rheumatology | That page does not state the access rules. "Risk-based, excludes verrucae, self-referrers may not be seen" is from search snippets and **not confirmed** |
 
-Further out: Banbridge (Banbridge Footcare, The Chiropody Room) and Armagh
-(Summers Podiatry at £38 / £30, Sole Podiatry).
+Further out and not read: Banbridge (Banbridge Footcare, The Chiropody
+Room) and Armagh (Summers Podiatry, Sole Podiatry).
 
 **Reading of the field**
 
-- Nobody local combines **published prices, real-time booking and
-  condition-led content**. Each competitor has one or two of the three.
-- The clinic's prices sit low-to-middle for Northern Ireland (Belfast
-  comparators: £53 routine, £98 to £140 gait analysis, orthotics from £420).
-  Price is a strength it already publishes but does not use.
-- Its pressure plate and 3D-printed orthotics are matched locally only by
-  South Down Foot Clinic. That story is currently told in supplier
-  boilerplate.
-- Feet First is the one to beat on presentation.
+- **Nobody in Newry combines published prices, online booking and
+  condition-led content.** Feet First has booking and conditions but no
+  prices. Joanne McParland has prices but no booking. Newry Foot Clinic has
+  prices and neither of the others.
+- **Feet First is the one to beat**, and it is beatable: its condition pages
+  are a long alphabetical list, and it shows no fees.
+- **The clinic is cheap next to Dundalk.** Gait analysis £70 against €195,
+  routine care £45 against €75, orthotics from £295 against from €395.
+  Appointment lengths and what is included differ, so do not quote these as
+  like for like, but a cross-border page has a real argument behind it.
+- **"Where does it hurt" is not a new idea.** Justin Blake does it as a list
+  and Lower Limb Belfast as a triage. Nobody in Newry does it, and nobody
+  read here draws it on a foot. Sell it as the best version, not the first.
+- **Feet First treats verrucae and the clinic's pages do not mention them.**
+  Worth asking about (section 9).
 
-**References worth showing the clinic:** Lower Limb Clinic Belfast (booking,
-all-inclusive nail surgery price), Spectrum Dublin (conditions hub), Achilles
-Foot Clinic Cork (appointment-type triage), Health First Southam (total cost
-of care).
+**References, read directly**
+
+- **Lower Limb Clinic, Belfast.** Home page triage: "What brings you in?"
+  then "Where does it hurt?", ending in who you will see, how long and what
+  it costs (a 30-minute injury assessment at £98). A prices page, online
+  booking, "800+ five-star reviews" claimed. The closest model for Direction
+  B's flow.
+- **Achilles Foot Clinic, Cork.** "What brings you in?", "I need help
+  with…", Cliniko booking around the clock, its Google rating in a heading.
+- **Spectrum Health, Dublin.** Home page only. Too large a group to be a
+  useful comparison.
+- Health First Southam and Feet By Pody were not read.
 
 ## 4. What patients need
 
@@ -199,8 +232,10 @@ In order of value for effort.
    a photograph each. Fix the name inconsistency.
 9. **Larger-text switch.** Built in Stride. Cheap, and their routine-care
    patients skew older.
-10. **Reviews.** Link to the Google profile rather than copying text across.
-    Check the Google rating first; we only hold a Birdeye figure.
+10. **Reviews.** Birdeye reports 4.8 from 56 Google reviews. Feet First
+    already shows its Google reviews on its site; the clinic shows none.
+    Display the live rating and link to the profile rather than copying
+    review text across.
 
 Housekeeping that goes with any option: the clinic owning its domain and
 accounts, one consistent name and address across Google, Facebook and
@@ -220,8 +255,9 @@ requests.
 - **No prices are proposed here.** `PRODUCT.md` treats the scopes as service
   boundaries, not price bands. The price for phase 1 is the studio's call and
   is the thing Andrew is waiting on.
-- Real photography is the largest gap in all three directions. An hour in the
-  clinic with a camera is part of phase 1, not an extra.
+- Real photography is the largest gap in all three directions. Their own
+  photographs exist but are too small and too old to carry a modern page. An
+  hour in the clinic with a camera is part of phase 1, not an extra.
 
 ## 8. The three design directions
 
@@ -249,6 +285,13 @@ for reduced motion. What does not carry over is the painted imagery: there
 was no image-generation access in this environment, and for a clinic,
 code-drawn diagrams are the more honest material anyway.
 
+**Their brand, now that it has been seen.** The logo is a pair of
+footprints in green and lilac. None of the three palettes was drawn from
+it, because it could not be inspected when they were built. Direction A's
+lime sits close to their green by accident. Before any direction goes to
+the clinic, decide whether it keeps their green and lilac or proposes a new
+palette, and say which.
+
 **Recommendation: build B, and take A's gait section into it.** The Atlas
 answers the question most patients arrive with and suits a five-page first
 phase. The Plate's scroll-driven gait sequence is the strongest single
@@ -265,13 +308,20 @@ and "who is it for" question should carry into whichever is chosen.
    phone most often?
 5. Do you do home visits? Treat verrucae? See children?
 6. Which appointments do you most want more of?
-7. Do you have a logo file, brand colours and any photographs of the clinic
-   and team?
+7. Do you have the logo as a vector file and the team photographs at full
+   size? Are you attached to the green and lilac?
 8. Who controls the domain and the Squarespace account?
+9. Is it 5pm or 6.30pm on a Thursday?
+10. Would you let us use one of your own Footscan readings on the site?
 
 ## 10. Limits of this work
 
-- Competitor findings are from search snippets, not their sites.
+- Four competitor sites and three reference sites were read directly. South
+  Down Foot Clinic, Blackrock Podiatry and the Banbridge and Armagh clinics
+  were not, and the table says so.
+- Competitor pricing was read from fee pages on one day and not checked
+  against what is charged.
+- The Google review count comes through Birdeye, not from Google.
 - Patient needs are inferred, not observed.
 - Clinical wording in the finder is drawn from the clinic's pages but has
   not been read by a podiatrist for this use.
