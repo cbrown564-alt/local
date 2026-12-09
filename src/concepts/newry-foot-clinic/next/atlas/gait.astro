@@ -1,0 +1,250 @@
+---
+/* The Atlas — gait analysis and orthotics. The clinic's Footscan® plate is
+   set into the paper page as a dark instrument: scrolling takes one step
+   apart, then the reading becomes a printed insole. The moving plate is
+   decorative and aria-hidden; the three stages beside it carry the meaning. */
+import AtlasShell from "./AtlasShell.astro";
+import { ATLAS_ROUTE, GAIT_STEPS, PHITS_FACTS, TEAM, fee } from "../clinic-data";
+import { FOOT_LENGTH, contourPath, fieldAt, insoleAt, silhouetteAt } from "../foot-field";
+import "./atlas-gait.css";
+
+const L = FOOT_LENGTH * 100;
+const insole = contourPath(insoleAt, 0.5);
+/* An insole is reinforced under the ball and heel, not under each toe. */
+const underfoot = (x: number, y: number) => (y > 0.45 ? fieldAt(x, y) : 0);
+const loaded = contourPath(underfoot, 0.47);
+const peak = contourPath(underfoot, 0.86);
+
+/* Printed-lattice hatch: two families of lines, clipped to the insole. */
+const hatch = (gap: number) => {
+  let d = "";
+  for (let c = -L; c < L + 140; c += gap) {
+    d += `M${-14} ${c.toFixed(1)}L${114} ${(c + 128 * 0.72).toFixed(1)}`;
+    d += `M${-14} ${(c + 128 * 0.72).toFixed(1)}L${114} ${c.toFixed(1)}`;
+  }
+  return d;
+};
+
+const stance = [
+  {
+    at: "0 to 20%",
+    title: "Landing",
+    body: "Heel strike. A heavy or uneven landing is where heel pain and plantar fasciitis often begin.",
+    fee: fee("shockwave"),
+    cta: "Shockwave therapy",
+  },
+  {
+    at: "20 to 60%",
+    title: "Carrying",
+    body: "Mid-stance. Your arch takes your full weight. We read how far it drops and how long it stays loaded.",
+    fee: fee("gait"),
+    cta: "Gait analysis",
+  },
+  {
+    at: "60 to 100%",
+    title: "Pushing off",
+    body: "Toe-off. Pressure moves to the ball of the foot and the big toe. Where it stays high, hard skin and corns keep coming back.",
+    fee: fee("routine"),
+    cta: "Routine podiatry",
+  },
+];
+
+const seamus = TEAM.find((t) => t.name.startsWith("Seamus"))!;
+---
+
+<AtlasShell
+  title="Gait analysis and Footscan® | Newry Foot Clinic"
+  activePage="gait"
+  bannerNote="The moving pressure reading is a drawn illustration of a Footscan plate, not a patient recording. Fees and treatment details are as published by the clinic on 9 December 2026."
+  requestHeading="Book your gait analysis."
+>
+  <section class="na-page-head ng-head" aria-labelledby="na-h1">
+    <div class="na-wrap ng-head-grid">
+      <div>
+        <h1 class="na-h1 na-h1-page" id="na-h1">See how you<br />really <mark>walk.</mark></h1>
+        <p class="na-lead">
+          Our Footscan® plate reads the pressure under every part of your foot, through every
+          step. Your podiatrist turns that reading into a plan.
+        </p>
+        <p class="na-head-actions">
+          <a class="na-btn" href="#request" data-request={fee("gait").option}>Request gait analysis · £70</a>
+          <a class="na-btn na-btn-line" href="#orthotics">Orthotics from £295</a>
+        </p>
+      </div>
+      <dl class="ng-head-facts">
+        <div><dt>£70</dt><dd>Gait analysis and Footscan®</dd></div>
+        <div><dt>3 parts</dt><dd>History, examination and your reading</dd></div>
+        <div><dt>One visit</dt><dd>Orthotics, if prescribed, are fitted a couple of weeks later</dd></div>
+      </dl>
+    </div>
+  </section>
+
+  <section class="ng-stance" id="reading" data-ng-stance aria-labelledby="ng-stance-h">
+    <div class="ng-stance-sticky">
+      <div class="na-wrap ng-stance-head">
+        <h2 class="ng-h2" id="ng-stance-h">One step, read three ways.</h2>
+        <p>
+          A gait analysis takes a detailed history, a clinical examination and a Footscan®
+          reading of how you stand, balance and walk.
+        </p>
+      </div>
+      <div class="ng-stance-stage" aria-hidden="true">
+        <canvas class="ng-canvas" data-ng-scrub></canvas>
+        <svg class="ng-fallback" viewBox={`-20 -20 140 ${L + 40}`} focusable="false">
+          <path d={contourPath(silhouetteAt, 0.13)}></path>
+        </svg>
+      </div>
+      <ol class="na-wrap ng-stance-list">
+        {stance.map((s, i) => (
+          <li class:list={["ng-stance-item", i === 0 && "is-on"]} data-ng-step={i}>
+            <span class="ng-label">{s.at} of stance</span>
+            <h3>{s.title}</h3>
+            <p>{s.body}</p>
+            <a href="#request" data-request={s.fee.option}>{s.cta} · {s.fee.price}</a>
+          </li>
+        ))}
+      </ol>
+    </div>
+  </section>
+
+  <section class="na-section ng-insole" id="orthotics" aria-labelledby="ng-insole-h">
+    <div class="na-wrap ng-insole-grid">
+      <div class="ng-insole-art" aria-hidden="true">
+        <svg viewBox={`-14 -14 128 ${L + 28}`} focusable="false">
+          <defs>
+            <clipPath id="ng-clip-sil"><path d={insole}></path></clipPath>
+            <clipPath id="ng-clip-load"><path d={loaded}></path></clipPath>
+            <clipPath id="ng-clip-peak"><path d={peak}></path></clipPath>
+          </defs>
+          <path class="ng-insole-base" d={insole}></path>
+          <path class="ng-lat ng-lat-1" d={hatch(9)} clip-path="url(#ng-clip-sil)"></path>
+          <g clip-path="url(#ng-clip-sil)">
+            <path class="ng-lat ng-lat-2" d={hatch(4.5)} clip-path="url(#ng-clip-load)"></path>
+            <path class="ng-lat ng-lat-3" d={hatch(2.25)} clip-path="url(#ng-clip-peak)"></path>
+          </g>
+          <path class="ng-lat-edge" d={insole}></path>
+        </svg>
+      </div>
+      <div>
+        <h2 class="na-h2" id="ng-insole-h">From your reading to an insole printed for you.</h2>
+        <p class="na-sub">
+          Phits orthotics are 3D-printed from the dynamic data in your own Footscan®, with
+          support and cushioning placed where your reading says you need it.
+        </p>
+        <dl class="ng-facts">
+          {PHITS_FACTS.map((f) => (
+            <div>
+              <dt>{f.figure}</dt>
+              <dd>{f.label}</dd>
+            </div>
+          ))}
+        </dl>
+        <a class="na-btn" href="#request" data-request={fee("phits").option}>
+          Ask about Phits orthotics · from £295
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <section class="na-section na-fees" aria-labelledby="ng-steps-h">
+    <div class="na-wrap na-fees-grid">
+      <div class="na-fees-head">
+        <h2 class="na-h2" id="ng-steps-h">What happens, in order.</h2>
+        <p class="na-sub">
+          The analysis is one appointment. If orthotics are prescribed, you come back a couple of
+          weeks later to have them fitted.
+        </p>
+      </div>
+      <ol class="ng-steps">
+        {GAIT_STEPS.map((s, i) => (
+          <li>
+            <span aria-hidden="true">{i + 1}</span>
+            <div>
+              <h3>{s.title}</h3>
+              <p>{s.detail}</p>
+            </div>
+          </li>
+        ))}
+      </ol>
+    </div>
+  </section>
+
+  <section class="na-section" aria-labelledby="ng-who-h">
+    <div class="na-wrap na-letters-grid">
+      <div>
+        <h2 class="na-h2" id="ng-who-h">Who you will see.</h2>
+        <p class="na-sub">
+          Gait analysis is used for lower limb problems such as plantar fasciitis and
+          sports-related injuries.
+        </p>
+      </div>
+      <div class="na-card ng-who">
+        <h3>{seamus.name}</h3>
+        <p class="na-role">{seamus.role} · {seamus.letters}</p>
+        <p>{seamus.bio}</p>
+        <ul class="na-focus">
+          {seamus.focus.map((f) => <li>{f}</li>)}
+        </ul>
+        <a class="na-link" href={`${ATLAS_ROUTE}/team/`}>Meet all three podiatrists</a>
+      </div>
+    </div>
+  </section>
+</AtlasShell>
+
+<script>
+  import { mountPressurePlate, type PlateHandle } from "../../../../site/scripts/pressure-plate";
+
+  const scrub = document.querySelector<HTMLCanvasElement>("[data-ng-scrub]");
+  const section = document.querySelector<HTMLElement>("[data-ng-stance]");
+  const steps = [...document.querySelectorAll<HTMLElement>("[data-ng-step]")];
+  const narrow = window.matchMedia("(max-width: 900px)");
+  const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  let plate: PlateHandle | null = null;
+  let queued = false;
+
+  /* Without motion the band stays a plain section: one settled print and all
+     three stages readable at once. */
+  const live = !reduced && !!section;
+  if (live) section!.classList.add("is-live");
+
+  function onScroll() {
+    queued = false;
+    if (!section || !live) return;
+    const r = section.getBoundingClientRect();
+    const travel = Math.max(1, r.height - window.innerHeight);
+    const p = Math.max(0, Math.min(1, -r.top / travel));
+    const phase = 0.06 + p * 0.82;
+    plate?.setPhase(0, phase);
+    const active = phase < 0.24 ? 0 : phase < 0.58 ? 1 : 2;
+    steps.forEach((el, i) => el.classList.toggle("is-on", i === active));
+  }
+
+  const mount = () => {
+    plate?.destroy();
+    if (!scrub) return;
+    plate = mountPressurePlate(scrub, {
+      mode: "scrub",
+      cell: 12,
+      feet:
+        narrow.matches && live
+          ? [{ x: 0.5, y: 0.5, size: 2.2, sizeBy: "width" }]
+          : narrow.matches
+            ? [{ x: 0.5, y: 0.5, size: 0.9, sizeBy: "height" }]
+            : [{ x: 0.5, y: 0.5, size: 0.78, sizeBy: "width", turn: 90 }],
+    });
+    onScroll();
+  };
+
+  window.addEventListener(
+    "scroll",
+    () => {
+      if (!queued) {
+        queued = true;
+        requestAnimationFrame(onScroll);
+      }
+    },
+    { passive: true },
+  );
+  mount();
+  narrow.addEventListener("change", mount);
+</script>

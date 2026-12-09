@@ -1,0 +1,76 @@
+---
+/* The Atlas — the podiatrists. Who you will see, what each is known for, and
+   what the letters after their names mean. */
+import AtlasShell from "./AtlasShell.astro";
+import { TEAM, WHY_US } from "../clinic-data";
+
+const initials = (name: string) =>
+  name
+    .split(" ")
+    .map((w) => w[0])
+    .join("");
+---
+
+<AtlasShell
+  title="Your podiatrists | Newry Foot Clinic"
+  activePage="team"
+  bannerNote="Team details are as published by the clinic on 9 December 2026. Portraits are left out until the clinic supplies them."
+  requestHeading="Ask for an appointment."
+>
+  <section class="na-page-head" aria-labelledby="na-h1">
+    <div class="na-wrap">
+      <h1 class="na-h1 na-h1-page" id="na-h1">Three podiatrists.<br />All <mark>registered.</mark></h1>
+      <p class="na-lead">
+        Newry Foot Clinic is a family-owned practice in the heart of Newry. Everyone who treats
+        you holds an honours degree in podiatry.
+      </p>
+    </div>
+  </section>
+
+  <section class="na-people" aria-label="The team">
+    <div class="na-wrap">
+      <ul class="na-people-list">
+        {TEAM.map((t) => (
+          <li class="na-person">
+            <span class="na-monogram" aria-hidden="true">{initials(t.name)}</span>
+            <div class="na-person-body">
+              <h2>{t.name}</h2>
+              <p class="na-role">{t.role} · {t.letters}</p>
+              <p>{t.line}</p>
+              <p>{t.bio}</p>
+              <ul class="na-focus">
+                {t.focus.map((f) => <li>{f}</li>)}
+              </ul>
+            </div>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <section class="na-section na-letters" aria-labelledby="na-letters-h">
+    <div class="na-wrap na-letters-grid">
+      <h2 class="na-h2" id="na-letters-h">What the letters mean.</h2>
+      <dl class="na-qa">
+        <div>
+          <dt>BSc (Hons) Pod</dt>
+          <dd>An honours degree in podiatry. Every podiatrist here holds one.</dd>
+        </div>
+        <div>
+          <dt>HCPC Reg</dt>
+          <dd>Registered with the Health and Care Professions Council, the regulator for podiatrists in the UK.</dd>
+        </div>
+        <div>
+          <dt>MRCPod</dt>
+          <dd>A member of the Royal College of Podiatry.</dd>
+        </div>
+      </dl>
+    </div>
+  </section>
+
+  <section class="na-band" aria-label="About the clinic">
+    <ul class="na-wrap na-why">
+      {WHY_US.map((w) => <li>{w}</li>)}
+    </ul>
+  </section>
+</AtlasShell>

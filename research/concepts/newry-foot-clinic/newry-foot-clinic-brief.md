@@ -167,11 +167,12 @@ from this clinic's own data. Each line is a question to test with them.
 | Heel or arch pain | What is this? Do I need insoles or shockwave? | Start from where it hurts, then the appointment that fits |
 | People with diabetes | Am I meant to be checked? Is this instead of the NHS? | An honest NHS-and-private explainer; the £50 assessment |
 | Runners, footballers, walkers | Do they understand sport? | The gait analysis page, shown not described |
-| Parents | Do you see children? | **Unknown. Ask the clinic.** |
+| Parents | Do you see children? | Yes: their About page says "Patients Of All Ages Welcome". Say so plainly, and offer "my child" on the request form |
 
 Anxieties common to all of them: is this person qualified (HCPC is the
-answer and is already true), do I need a referral (no), what is the total
-cost, where do I park.
+answer and is already true), do I need a referral (the clinic's site does
+not say, so the prototypes do not claim it either; question 5), what is the
+total cost, where do I park.
 
 ## 5. Sitemap options
 
@@ -300,6 +301,29 @@ phase. The Plate's scroll-driven gait sequence is the strongest single
 visual and belongs on the gait analysis page. Stride's larger-text switch
 and "who is it for" question should carry into whichever is chosen.
 
+### B, built out (9 December 2026)
+
+The recommendation was taken. The Atlas is now the five-page site from
+sitemap option 1, on one shared shell (`next/atlas/AtlasShell.astro`):
+
+| Page | Route under `/next/atlas/` | What it does |
+|---|---|---|
+| Home | `/` | The "where does it hurt" foot, first-visit steps, a gait teaser with the plate walking, five headline fees, the team in brief |
+| Treatments and fees | `/treatments/` | All nine treatments on one anchored page with a priced index that stays in view. Each restates the clinic's own page and ends on a request button that pre-fills the form |
+| Gait analysis | `/gait-analysis/` | Direction A's scroll sequence, set into the paper pages as a dark band: one step taken apart into landing, carrying and pushing off. Then the printed insole, the five steps of the appointment, and who does it |
+| Podiatrists | `/team/` | Three full profiles from the About page, and what the letters after their names mean |
+| Find us | `/visit/` | Address, hours table, access facts, first-visit steps |
+
+Every page ends on the same request band, so "request this" never leaves
+the page. On phones the shell's drawer and call/enquire dock carry the
+navigation. Under reduced motion the gait band stops being a scroll
+sequence: one settled print with all three stages readable at once.
+
+Left out on purpose: portraits and clinic photographs (theirs are small and
+we have no permission; the team page uses initials until they send
+originals), a map embed, and reviews. The request form does not send
+anything yet.
+
 ## 9. Questions for the clinic
 
 1. Who decides, and what is Andrew's role?
@@ -308,7 +332,8 @@ and "who is it for" question should carry into whichever is chosen.
 3. What practice software do you use, and does it offer online booking?
 4. Roughly how do new patients find you now, and what do they ask on the
    phone most often?
-5. Do you do home visits? Treat verrucae? See children?
+5. Do you do home visits? Treat verrucae? Can people book without a
+   referral? (Children are answered: "patients of all ages".)
 6. Which appointments do you most want more of?
 7. Do you have the logo as a vector file and the team photographs at full
    size? Are you attached to the green and lilac?
@@ -328,5 +353,5 @@ and "who is it for" question should carry into whichever is chosen.
 - Clinical wording in the finder is drawn from the clinic's pages but has
   not been read by a podiatrist for this use.
 - The pressure animation is a model, not a recording from their plate.
-- The three directions were checked in headless Chromium at desktop and
-  phone widths, not on physical devices.
+- The three directions and the five Atlas pages were checked in headless
+  Chromium from 360 to 1440 pixels wide, not on physical devices.

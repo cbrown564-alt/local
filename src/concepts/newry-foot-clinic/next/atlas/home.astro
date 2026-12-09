@@ -1,0 +1,140 @@
+---
+/* The Atlas — home. The foot is the way in: a cut-paper relief of the sole
+   sits where a hero photograph would, and choosing a part of it is the first
+   thing a visitor does. Everything after it points to one of four pages. */
+import AtlasShell from "./AtlasShell.astro";
+import FootFinder from "../FootFinder.astro";
+import { ATLAS_ROUTE, FIRST_VISIT, TEAM, fee } from "../clinic-data";
+import { contourPath, silhouetteAt } from "../foot-field";
+import "./atlas-gait.css";
+
+const headline = ["initial", "routine", "gait", "surgery", "diabetic"].map(fee);
+const sil = contourPath(silhouetteAt, 0.13);
+---
+
+<AtlasShell title="Newry Foot Clinic: Podiatrists on John Mitchel Place, Newry" activePage="home">
+  <section class="na-hero" aria-labelledby="na-h1">
+    <div class="na-wrap">
+      <FootFinder id="na-finder" caption="Right foot, seen from below">
+        <div slot="intro" class="na-hero-intro">
+          <h1 class="na-h1" id="na-h1">Where does<br />it <mark>hurt?</mark></h1>
+          <p class="na-lead">
+            Choose the spot. You'll see what it often is, what we do about it and what it costs.
+          </p>
+        </div>
+      </FootFinder>
+    </div>
+  </section>
+
+  <section class="na-band" aria-label="At a glance">
+    <dl class="na-wrap na-glance">
+      <div><dt>Three podiatrists</dt><dd>All HCPC registered</dd></div>
+      <div><dt>First visit</dt><dd>£50</dd></div>
+      <div><dt>Open</dt><dd>Monday to Friday, 9 to 5</dd></div>
+      <div><dt>Ground floor</dt><dd>On-street parking outside</dd></div>
+    </dl>
+  </section>
+
+  <section class="na-section" id="first-visit" aria-labelledby="na-first-h">
+    <div class="na-wrap na-first">
+      <h2 class="na-h2" id="na-first-h">What happens at your first visit.</h2>
+      <ol class="na-first-list">
+        {FIRST_VISIT.map((s) => (
+          <li>
+            <h3>{s.title}</h3>
+            <p>{s.body}</p>
+          </li>
+        ))}
+      </ol>
+      <p class="na-first-foot">
+        An initial assessment is £50.{" "}
+        <a href="#request" data-request={fee("initial").option}>Request yours</a>
+      </p>
+    </div>
+  </section>
+
+  <section class="ng-teaser" aria-labelledby="ng-teaser-h">
+    <div class="na-wrap ng-teaser-grid">
+      <div class="ng-teaser-copy">
+        <p class="ng-kicker">Gait analysis and Footscan® · £70</p>
+        <h2 class="na-h2" id="ng-teaser-h">See how you really walk.</h2>
+        <p>
+          Our Footscan® plate reads the pressure under every part of your foot, through every
+          step. Your podiatrist turns that reading into a plan.
+        </p>
+        <a class="ng-btn" href={`${ATLAS_ROUTE}/gait-analysis/`}>How gait analysis works</a>
+      </div>
+      <div class="ng-teaser-plate" aria-hidden="true">
+        <canvas class="ng-canvas" data-ng-walk></canvas>
+        <svg class="ng-fallback" viewBox="-80 -20 260 310" focusable="false">
+          <path d={contourPath(silhouetteAt, 0.13, { mirror: true, ox: -60, oy: 24 })}></path>
+          <path d={sil} transform="translate(60 0)"></path>
+        </svg>
+      </div>
+    </div>
+  </section>
+
+  <section class="na-section na-fees" id="fees" aria-labelledby="na-fees-h">
+    <div class="na-wrap na-fees-grid">
+      <div class="na-fees-head">
+        <h2 class="na-h2" id="na-fees-h">What it costs.</h2>
+        <p class="na-sub">
+          The appointments people ask for most. Every treatment and every 2026 fee is on one page.
+        </p>
+        <a class="na-btn na-btn-line" href={`${ATLAS_ROUTE}/treatments/`}>All treatments and fees</a>
+      </div>
+      <ul class="na-menu">
+        {headline.map((f) => (
+          <li>
+            <div class="na-menu-line">
+              <h3><a href={`${ATLAS_ROUTE}/treatments/#${f.id}`}>{f.name}</a></h3>
+              <i aria-hidden="true"></i>
+              <span>{f.from ? "from " : ""}{f.price}</span>
+            </div>
+            <p>{f.note}</p>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <section class="na-section" id="team" aria-labelledby="na-team-h">
+    <div class="na-wrap">
+      <h2 class="na-h2" id="na-team-h">Your podiatrists.</h2>
+      <ul class="na-team">
+        {TEAM.map((t) => (
+          <li>
+            <h3>{t.name}</h3>
+            <p class="na-role">{t.role}</p>
+            <ul class="na-focus">
+              {t.focus.map((f) => <li>{f}</li>)}
+            </ul>
+          </li>
+        ))}
+      </ul>
+      <p class="na-first-foot">
+        All three hold a BSc (Hons) in podiatry and are HCPC registered.{" "}
+        <a href={`${ATLAS_ROUTE}/team/`}>Meet the team</a>
+      </p>
+    </div>
+  </section>
+</AtlasShell>
+
+<script>
+  import { mountPressurePlate, type PlateHandle } from "../../../../site/scripts/pressure-plate";
+
+  const canvas = document.querySelector<HTMLCanvasElement>("[data-ng-walk]");
+  let plate: PlateHandle | null = null;
+  if (canvas) {
+    plate = mountPressurePlate(canvas, {
+      mode: "walk",
+      pointer: true,
+      stride: 3.6,
+      feet: [
+        { x: 0.32, y: 0.55, size: 0.78, mirror: true, turn: -7, offset: 0 },
+        { x: 0.68, y: 0.45, size: 0.78, turn: 7, offset: 0.5 },
+      ],
+    });
+  }
+  window.addEventListener("pagehide", () => plate?.destroy());
+</script>

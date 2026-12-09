@@ -12,7 +12,19 @@ const sil = contourPath(silhouetteAt, 0.13);
 const bands = [0.14, 0.3, 0.48, 0.68, 0.88, 1.08].map((l) => contourPath((x, y) => fieldAt(x, y), l));
 const print = contourPath((x, y) => fieldAt(x, y), 0.17, { cols: 56 });
 
-const directions = [
+type Direction = {
+  id: string;
+  letter: string;
+  name: string;
+  idea: string;
+  leads: string;
+  best: string;
+  effort: string;
+  /** Set once a direction has been built past its first page. */
+  pages?: { label: string; path: string }[];
+};
+
+const directions: Direction[] = [
   {
     id: "plate",
     letter: "A",
@@ -30,6 +42,13 @@ const directions = [
     leads: "The question people arrive with",
     best: "New patients who do not know which appointment they need",
     effort: "Middle",
+    pages: [
+      { label: "Home", path: "" },
+      { label: "Treatments and fees", path: "treatments/" },
+      { label: "Gait analysis", path: "gait-analysis/" },
+      { label: "Podiatrists", path: "team/" },
+      { label: "Find us", path: "visit/" },
+    ],
   },
   {
     id: "stride",
@@ -56,7 +75,8 @@ const directions = [
       <p class="nb-intro">
         Each one is a working first page built on the same facts: your 2026 prices, your hours,
         your three podiatrists and your own descriptions of each treatment. They differ in what
-        a visitor meets first. Open each on a phone as well as a laptop.
+        a visitor meets first. Direction B has been built out into five pages. Open each on a
+        phone as well as a laptop.
       </p>
     </header>
 
@@ -86,6 +106,19 @@ const directions = [
               <div><dt>Leads with</dt><dd>{d.leads}</dd></div>
               <div><dt>Best for</dt><dd>{d.best}</dd></div>
               <div><dt>Build</dt><dd>{d.effort}</dd></div>
+              {d.pages && (
+                <div class="nb-pages">
+                  <dt>Built out</dt>
+                  <dd>
+                    {d.pages.length} pages, with direction A's step sequence as the gait analysis page:
+                    <ul>
+                      {d.pages.map((pg) => (
+                        <li><a href={`${BASE_ROUTE}/${d.id}/${pg.path}`}>{pg.label}</a></li>
+                      ))}
+                    </ul>
+                  </dd>
+                </div>
+              )}
             </dl>
             <a class="nb-open" href={`${BASE_ROUTE}/${d.id}/`}>Open {d.name}</a>
           </div>
