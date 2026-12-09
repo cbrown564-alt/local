@@ -1,0 +1,628 @@
+---
+import ConceptLayout from "../_shell/ConceptLayout.astro";
+import LocalAreaMap from "../_shell/LocalAreaMap.astro";
+import StateMorphStage from "../_shell/StateMorphStage.astro";
+import {
+  RWM_COLOUR_STATES,
+  RWM_CONTACT,
+  RWM_DEPARTMENTS,
+  RWM_MAP_MARKERS,
+  RWM_SURFACES,
+} from "./content";
+import "./styles.css";
+---
+
+<ConceptLayout
+  title="R.W. Massey & Son | Paint, Wallpaper & Decorating Merchant, Saintfield"
+  slug="rw-massey-saintfield"
+  bodyClass="concept-page rwm-page"
+  businessName={RWM_CONTACT.businessName}
+  town={RWM_CONTACT.town}
+  bannerNote="Room colour swatches are architectural visualisations created to compare paint tones. Opening hours are confirmed directly by telephone on 028 9751 0243; enquiries prepare an email summary for rw.massey@btconnect.com."
+>
+  <header class="rwm-header">
+    <div class="rwm-header-inner">
+      <a class="rwm-brand" href="#top">
+        <span class="rwm-brand-mark" aria-hidden="true">RM</span>
+        <span class="rwm-brand-copy">
+          <strong>{RWM_CONTACT.businessName}</strong>
+          <span>Saintfield · Est. {RWM_CONTACT.established}</span>
+        </span>
+      </a>
+
+      <nav class="rwm-nav" aria-label="Primary">
+        <a href="#colour-studio">Colour Studio</a>
+        <a href="#estimator">Paint Estimator</a>
+        <a href="#brands">Stocked Brands</a>
+        <a href="#counter">Main Street Counter</a>
+      </nav>
+
+      <div class="rwm-header-actions">
+        <a class="rwm-tel" href={RWM_CONTACT.phoneHref}>{RWM_CONTACT.phone}</a>
+        <a class="rwm-btn rwm-btn--primary rwm-btn--compact" href="#counter">Counter Enquiry</a>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="rwm-hero" aria-labelledby="rwm-hero-heading">
+      <div class="rwm-wrap">
+        <div class="rwm-hero-top">
+          <div>
+            <p class="rwm-eyebrow">12 Main Street, Saintfield · Independent Decorating Merchant</p>
+            <h1 id="rwm-hero-heading">
+              Paint, paper and trade advice<br /><mark class="rwm-mark">since 1935.</mark>
+            </h1>
+          </div>
+
+          <div class="rwm-hero-aside">
+            <p class="rwm-hero-lead">
+              An independent family-run decorating counter in the heart of Saintfield, stocking trade and
+              retail paints, specialist primers, woodcare, masonry coatings, and over one hundred wallpaper
+              pattern books.
+            </p>
+            <div class="rwm-hero-actions">
+              <a class="rwm-btn rwm-btn--primary" href="#estimator">Estimate Your Room</a>
+              <a class="rwm-btn rwm-btn--ghost" href="#brands">Browse Stocked Brands</a>
+            </div>
+          </div>
+        </div>
+
+        <div class="rwm-hero-stage-shell" id="colour-studio">
+          <div class="rwm-stage-bar">
+            <span class="rwm-stage-title">Room Colour Comparator</span>
+            <span class="rwm-stage-hint">Pick a shade below or toggle Split Compare</span>
+          </div>
+
+          <StateMorphStage
+            states={RWM_COLOUR_STATES}
+            mode="swatches"
+            enableSplit={true}
+            accentHex="#2D4C3E"
+            aspect="16 / 9"
+            alt="Daylight sitting room painted in four interior tones with matching timber trim and architectural plasterwork"
+            caption="Architectural room visualisation — switch colour swatches or drag Split Compare"
+          />
+
+          <dl class="rwm-hero-strip">
+            <div>
+              <dt>Established</dt>
+              <dd>Family-run since 1935</dd>
+            </div>
+            <div>
+              <dt>Wallpaper Counter</dt>
+              <dd>100+ Pattern Books</dd>
+            </div>
+            <div>
+              <dt>Saintfield Shop</dt>
+              <dd>12 Main Street, BT24 7AA</dd>
+            </div>
+            <div>
+              <dt>Direct Desk</dt>
+              <dd><a href={RWM_CONTACT.phoneHref}>{RWM_CONTACT.phone}</a></dd>
+            </div>
+          </dl>
+        </div>
+      </div>
+    </section>
+
+    <section class="rwm-section rwm-section--tinted" id="estimator" aria-labelledby="rwm-estimator-title">
+      <div class="rwm-wrap">
+        <div class="rwm-section-head">
+          <div>
+            <p class="rwm-kicker">Room Paint, Primer &amp; Coat Estimator</p>
+            <h2 id="rwm-estimator-title">Calculate litres, tin sizes and primer before you visit.</h2>
+          </div>
+          <p class="rwm-section-intro">
+            Enter your surface, room perimeter, ceiling height and number of coats to build a practical
+            counter list with our stocked primers and paint ranges.
+          </p>
+        </div>
+
+        <div class="rwm-estimator-grid">
+          <div class="rwm-controls-card">
+            <div class="rwm-control-block">
+              <span class="rwm-control-label" id="rwm-surface-label">
+                <span>1. Surface &amp; Substrate</span>
+                <span class="rwm-control-val" data-rwm-surface-label>{RWM_SURFACES[0].shortLabel}</span>
+              </span>
+              <div class="rwm-surface-grid" role="radiogroup" aria-labelledby="rwm-surface-label">
+                {RWM_SURFACES.map((surf, idx) => (
+                  <button
+                    type="button"
+                    role="radio"
+                    class:list={["rwm-chip", idx === 0 && "is-active"]}
+                    aria-checked={idx === 0 ? "true" : "false"}
+                    data-rwm-surface={surf.id}
+                  >
+                    {surf.label}
+                  </button>
+                ))}
+              </div>
+            </div>
+
+            <div class="rwm-sliders-row">
+              <div class="rwm-control-block">
+                <label class="rwm-control-label" for="rwm-perimeter">
+                  <span>2. Room Perimeter</span>
+                  <span class="rwm-control-val" data-rwm-perimeter-val>16 m</span>
+                </label>
+                <input
+                  id="rwm-perimeter"
+                  class="rwm-range"
+                  type="range"
+                  min="6"
+                  max="36"
+                  step="1"
+                  value="16"
+                  data-rwm-perimeter
+                />
+                <div class="rwm-range-hints">
+                  <span>6 m (hall / WC)</span>
+                  <span>36 m (open plan)</span>
+                </div>
+              </div>
+
+              <div class="rwm-control-block">
+                <label class="rwm-control-label" for="rwm-height">
+                  <span>3. Wall / Ceiling Height</span>
+                  <span class="rwm-control-val" data-rwm-height-val>2.5 m</span>
+                </label>
+                <input
+                  id="rwm-height"
+                  class="rwm-range"
+                  type="range"
+                  min="2.0"
+                  max="4.2"
+                  step="0.1"
+                  value="2.5"
+                  data-rwm-height
+                />
+                <div class="rwm-range-hints">
+                  <span>2.0 m</span>
+                  <span>4.2 m (period ceiling)</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="rwm-toggle-row">
+              <div class="rwm-control-block">
+                <span class="rwm-control-label" id="rwm-coats-label">
+                  <span>4. Number of Coats</span>
+                </span>
+                <div class="rwm-seg" role="radiogroup" aria-labelledby="rwm-coats-label">
+                  <button
+                    type="button"
+                    role="radio"
+                    class="rwm-seg-btn is-active"
+                    aria-checked="true"
+                    data-rwm-coats="2"
+                  >
+                    2 Coats
+                  </button>
+                  <button
+                    type="button"
+                    role="radio"
+                    class="rwm-seg-btn"
+                    aria-checked="false"
+                    data-rwm-coats="3"
+                  >
+                    3 Coats
+                  </button>
+                </div>
+              </div>
+
+              <div class="rwm-control-block">
+                <span class="rwm-control-label" id="rwm-openings-label">
+                  <span>5. Doors &amp; Windows</span>
+                </span>
+                <div class="rwm-seg" role="radiogroup" aria-labelledby="rwm-openings-label">
+                  <button
+                    type="button"
+                    role="radio"
+                    class="rwm-seg-btn is-active"
+                    aria-checked="true"
+                    data-rwm-openings="standard"
+                  >
+                    Standard (−15%)
+                  </button>
+                  <button
+                    type="button"
+                    role="radio"
+                    class="rwm-seg-btn"
+                    aria-checked="false"
+                    data-rwm-openings="none"
+                  >
+                    Full Wall (0%)
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <aside class="rwm-spec-card" aria-live="polite">
+            <div class="rwm-spec-top">
+              <span class="rwm-spec-tag">Saintfield Counter Specification</span>
+              <span class="rwm-spec-badge" data-rwm-out-badge>2 Coats</span>
+            </div>
+
+            <div class="rwm-spec-metrics">
+              <div class="rwm-metric-box">
+                <span>Paintable Area</span>
+                <strong data-rwm-out-area>34.0 m²</strong>
+              </div>
+              <div class="rwm-metric-box">
+                <span>Recommended Finish</span>
+                <strong data-rwm-out-litres>6.0 L</strong>
+              </div>
+            </div>
+
+            <dl class="rwm-spec-ledger">
+              <div>
+                <dt>Suggested Tin Combination</dt>
+                <dd data-rwm-out-tins>1 × 5L + 1 × 2.5L (7.5L total with spare for touch-ups)</dd>
+              </div>
+              <div>
+                <dt>Recommended Stocked Primer &amp; Prep</dt>
+                <dd data-rwm-out-primer>{RWM_SURFACES[0].primerRec}</dd>
+              </div>
+              <div>
+                <dt>Stocked Finish Brands</dt>
+                <dd data-rwm-out-brands>{RWM_SURFACES[0].brandLines}</dd>
+              </div>
+            </dl>
+
+            <p class="rwm-spec-note" data-rwm-out-note>{RWM_SURFACES[0].prepNote}</p>
+
+            <button type="button" class="rwm-btn rwm-btn--ochre rwm-btn--full" data-rwm-prefill>
+              Send Estimate to Saintfield Counter →
+            </button>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <section class="rwm-section" id="brands" aria-labelledby="rwm-brands-title">
+      <div class="rwm-wrap">
+        <div class="rwm-section-head">
+          <div>
+            <p class="rwm-kicker">Stocked Departments &amp; Brands</p>
+            <h2 id="rwm-brands-title">Four decorating departments under one Saintfield roof.</h2>
+          </div>
+          <p class="rwm-section-intro">
+            From everyday trade emulsions to specialist problem-solvers and more than one hundred
+            wallpaper pattern books, everything is backed by practical counter advice.
+          </p>
+        </div>
+
+        <div class="rwm-dept-grid">
+          {RWM_DEPARTMENTS.map((dept) => (
+            <article class="rwm-dept-card">
+              <div class="rwm-dept-head">
+                <span class="rwm-dept-num">{dept.index}</span>
+                <span class="rwm-dept-kicker">{dept.kicker}</span>
+              </div>
+              <h3>{dept.title}</h3>
+              <p>{dept.summary}</p>
+              <ul class="rwm-brand-list" aria-label={`${dept.title} stocked lines`}>
+                {dept.brands.map((brand) => (
+                  <li>{brand}</li>
+                ))}
+              </ul>
+            </article>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <section class="rwm-section rwm-section--tinted" id="counter" aria-labelledby="rwm-counter-title">
+      <div class="rwm-wrap rwm-counter-grid">
+        <div>
+          <p class="rwm-kicker">12 Main Street, Saintfield</p>
+          <h2 id="rwm-counter-title">Speak with the counter or call in to Main Street.</h2>
+          <p class="rwm-section-intro" style="margin-top: 14px;">
+            Whether you need a tin of Crown or Dulux matched, Zinsser advice for a difficult wall, or time
+            at the bench with our wallpaper books, call ahead or drop into 12 Main Street.
+          </p>
+
+          <dl class="rwm-visit-ledger">
+            <div>
+              <dt>Address</dt>
+              <dd>{RWM_CONTACT.address}</dd>
+            </div>
+            <div>
+              <dt>Telephone</dt>
+              <dd><a href={RWM_CONTACT.phoneHref}>{RWM_CONTACT.phone}</a></dd>
+            </div>
+            <div>
+              <dt>Email</dt>
+              <dd><a href={RWM_CONTACT.emailHref}>{RWM_CONTACT.email}</a></dd>
+            </div>
+            <div>
+              <dt>Visiting</dt>
+              <dd>
+                Call <a href={RWM_CONTACT.phoneHref}>{RWM_CONTACT.phone}</a> before travelling to confirm
+                today&apos;s counter hours and current stock availability.
+              </dd>
+            </div>
+          </dl>
+        </div>
+
+        <form class="rwm-form-card" data-rwm-form novalidate>
+          <h3>Send a Counter &amp; Stock Enquiry</h3>
+          <p class="rwm-form-intro">
+            Share your room estimate, paint brand, or wallpaper pattern book enquiry and we will reply
+            from the Saintfield shop.
+          </p>
+
+          <div class="rwm-field-row">
+            <label class="rwm-field">
+              <span>Your name</span>
+              <input type="text" name="name" required autocomplete="name" placeholder="Full name" />
+            </label>
+            <label class="rwm-field">
+              <span>Telephone</span>
+              <input type="tel" name="phone" required autocomplete="tel" placeholder="028 / 07..." />
+            </label>
+          </div>
+
+          <div class="rwm-field-row">
+            <label class="rwm-field">
+              <span>Email address</span>
+              <input type="email" name="email" autocomplete="email" placeholder="you@example.com" />
+            </label>
+            <label class="rwm-field">
+              <span>Department</span>
+              <select name="department" data-rwm-dept-select>
+                <option value="Paint & Trade Mixing">Paint &amp; Trade Mixing</option>
+                <option value="Wallpaper Pattern Books">Wallpaper Pattern Books</option>
+                <option value="Primers, Woodcare & Metal Protection">
+                  Primers, Woodcare &amp; Metal Protection
+                </option>
+                <option value="Exterior Masonry & Tools">Exterior Masonry &amp; Tools</option>
+              </select>
+            </label>
+          </div>
+
+          <label class="rwm-field">
+            <span>Project notes, colour shade or room estimate</span>
+            <textarea
+              name="notes"
+              rows="5"
+              data-rwm-notes
+              placeholder="Tell us the surface, room size, colour or brand you are looking for..."
+            ></textarea>
+          </label>
+
+          <button type="submit" class="rwm-btn rwm-btn--primary rwm-btn--full">
+            Prepare Counter Enquiry
+          </button>
+          <p class="rwm-form-status" role="status" aria-live="polite" data-rwm-status></p>
+        </form>
+      </div>
+    </section>
+
+    <section class="rwm-section rwm-map-band" id="location" aria-label="Saintfield shop location map">
+      <div class="rwm-wrap">
+        <LocalAreaMap
+          id="rwm-map"
+          kicker="Main Street, Saintfield"
+          businessName={RWM_CONTACT.businessName}
+          address={RWM_CONTACT.address}
+          lat={RWM_CONTACT.lat}
+          lon={RWM_CONTACT.lon}
+          spanKm={16}
+          tone="light"
+          mapHref={RWM_CONTACT.mapsHref}
+          markers={RWM_MAP_MARKERS}
+          caption="Located on Main Street in Saintfield, ten minutes from Ballynahinch, Crossgar and Carryduff along the A7."
+        />
+      </div>
+    </section>
+  </main>
+
+  <footer class="rwm-footer">
+    <div class="rwm-wrap rwm-footer-inner">
+      <div>
+        <strong class="rwm-footer-brand">{RWM_CONTACT.businessName}</strong>
+        <p class="rwm-footer-addr">
+          {RWM_CONTACT.address} · Independent Decorating Merchant Est. {RWM_CONTACT.established}
+        </p>
+      </div>
+      <div class="rwm-footer-links">
+        <a href={RWM_CONTACT.phoneHref}>{RWM_CONTACT.phone}</a>
+        <a href={RWM_CONTACT.emailHref}>{RWM_CONTACT.email}</a>
+        <a href="#estimator">Paint Estimator</a>
+        <a href="#brands">Stocked Brands</a>
+        <a href={RWM_CONTACT.mapsHref} target="_blank" rel="noopener noreferrer">Directions ↗</a>
+      </div>
+    </div>
+  </footer>
+
+  <script
+    is:inline
+    define:vars={{
+      RWM_SURFACES,
+      ENQUIRY_TO: RWM_CONTACT.enquiryTo,
+      EMAIL: RWM_CONTACT.email,
+      PHONE: RWM_CONTACT.phone,
+    }}
+  >
+    (() => {
+      const surfaceBtns = [...document.querySelectorAll("[data-rwm-surface]")];
+      const perimeterInput = document.querySelector("[data-rwm-perimeter]");
+      const heightInput = document.querySelector("[data-rwm-height]");
+      const coatBtns = [...document.querySelectorAll("[data-rwm-coats]")];
+      const openingBtns = [...document.querySelectorAll("[data-rwm-openings]")];
+
+      const surfaceLabelEl = document.querySelector("[data-rwm-surface-label]");
+      const perimeterValEl = document.querySelector("[data-rwm-perimeter-val]");
+      const heightValEl = document.querySelector("[data-rwm-height-val]");
+
+      const outBadge = document.querySelector("[data-rwm-out-badge]");
+      const outArea = document.querySelector("[data-rwm-out-area]");
+      const outLitres = document.querySelector("[data-rwm-out-litres]");
+      const outTins = document.querySelector("[data-rwm-out-tins]");
+      const outPrimer = document.querySelector("[data-rwm-out-primer]");
+      const outBrands = document.querySelector("[data-rwm-out-brands]");
+      const outNote = document.querySelector("[data-rwm-out-note]");
+      const prefillBtn = document.querySelector("[data-rwm-prefill]");
+      const deptSelect = document.querySelector("[data-rwm-dept-select]");
+      const notesField = document.querySelector("[data-rwm-notes]");
+
+      let activeSurface = RWM_SURFACES[0];
+      let perimeter = 16;
+      let height = 2.5;
+      let coats = 2;
+      let deductOpenings = true;
+
+      const formatTinCombo = (litresNeeded) => {
+        const target = Math.max(1, litresNeeded);
+        if (target <= 1) return "1 × 1L tin";
+        if (target <= 2.5) return "1 × 2.5L tin";
+        if (target <= 3.5) return "1 × 2.5L + 1 × 1L (3.5L total)";
+        if (target <= 5) return "1 × 5L tin";
+        if (target <= 7.5) return "1 × 5L + 1 × 2.5L (7.5L total)";
+        if (target <= 10) return "1 × 10L trade tub (or 2 × 5L)";
+        const tens = Math.floor(target / 10);
+        const rem = target - tens * 10;
+        const parts = [`${tens} × 10L`];
+        if (rem > 5) {
+          parts.push("1 × 5L + 1 × 2.5L");
+        } else if (rem > 2.5) {
+          parts.push("1 × 5L");
+        } else if (rem > 0.2) {
+          parts.push("1 × 2.5L");
+        }
+        return parts.join(" + ");
+      };
+
+      const compute = () => {
+        const rawArea = perimeter * height;
+        const netArea = deductOpenings ? rawArea * 0.85 : rawArea;
+        const exactLitres = (netArea * coats) / activeSurface.coveragePerLitre;
+        const roundedLitres = Math.max(1, Math.ceil(exactLitres * 2) / 2);
+        const tinCombo = formatTinCombo(roundedLitres);
+
+        if (surfaceLabelEl) surfaceLabelEl.textContent = activeSurface.shortLabel;
+        if (perimeterValEl) perimeterValEl.textContent = `${perimeter} m`;
+        if (heightValEl) heightValEl.textContent = `${height.toFixed(1)} m`;
+        if (outBadge) outBadge.textContent = `${coats} Coats · ${activeSurface.shortLabel}`;
+        if (outArea) outArea.textContent = `${netArea.toFixed(1)} m²`;
+        if (outLitres) outLitres.textContent = `${roundedLitres.toFixed(1)} L`;
+        if (outTins) outTins.textContent = `${tinCombo} (${activeSurface.finishType})`;
+        if (outPrimer) outPrimer.textContent = activeSurface.primerRec;
+        if (outBrands) outBrands.textContent = activeSurface.brandLines;
+        if (outNote) outNote.textContent = activeSurface.prepNote;
+
+        return { netArea, roundedLitres, tinCombo };
+      };
+
+      const setRadio = (btns, activeBtn) => {
+        btns.forEach((b) => {
+          const on = b === activeBtn;
+          b.classList.toggle("is-active", on);
+          b.setAttribute("aria-checked", on ? "true" : "false");
+        });
+      };
+
+      surfaceBtns.forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const match = RWM_SURFACES.find((s) => s.id === btn.dataset.rwmSurface);
+          if (!match) return;
+          activeSurface = match;
+          setRadio(surfaceBtns, btn);
+          compute();
+        });
+      });
+
+      perimeterInput?.addEventListener("input", () => {
+        perimeter = Number(perimeterInput.value) || 16;
+        compute();
+      });
+
+      heightInput?.addEventListener("input", () => {
+        height = Number(heightInput.value) || 2.5;
+        compute();
+      });
+
+      coatBtns.forEach((btn) => {
+        btn.addEventListener("click", () => {
+          coats = Number(btn.dataset.rwmCoats) || 2;
+          setRadio(coatBtns, btn);
+          compute();
+        });
+      });
+
+      openingBtns.forEach((btn) => {
+        btn.addEventListener("click", () => {
+          deductOpenings = btn.dataset.rwmOpenings !== "none";
+          setRadio(openingBtns, btn);
+          compute();
+        });
+      });
+
+      prefillBtn?.addEventListener("click", () => {
+        const { netArea, roundedLitres, tinCombo } = compute();
+        const activeSwatch =
+          document.querySelector("[data-nb-pick].is-active")?.getAttribute("data-nb-label") ||
+          "Lecale Moss";
+        if (deptSelect) {
+          if (activeSurface.id === "masonry") {
+            deptSelect.value = "Exterior Masonry & Tools";
+          } else if (activeSurface.id === "woodwork" || activeSurface.id === "metal") {
+            deptSelect.value = "Primers, Woodcare & Metal Protection";
+          } else {
+            deptSelect.value = "Paint & Trade Mixing";
+          }
+        }
+        if (notesField) {
+          notesField.value = [
+            `Surface: ${activeSurface.label}`,
+            `Room dimensions: ${perimeter} m perimeter × ${height.toFixed(1)} m height (${netArea.toFixed(1)} m² paintable, ${coats} coats)`,
+            `Estimated quantity: ${roundedLitres.toFixed(1)} L (${tinCombo})`,
+            `Primer / prep note: ${activeSurface.primerRec}`,
+            `Colour direction viewed: ${activeSwatch}`,
+          ].join("\n");
+        }
+        document.getElementById("counter")?.scrollIntoView({ behavior: "smooth" });
+      });
+
+      compute();
+
+      const form = document.querySelector("[data-rwm-form]");
+      const statusEl = document.querySelector("[data-rwm-status]");
+      if (form) {
+        form.addEventListener("submit", (e) => {
+          e.preventDefault();
+          if (!form.reportValidity()) return;
+          const fd = new FormData(form);
+          const name = String(fd.get("name") || "").trim();
+          const dept = String(fd.get("department") || "Counter enquiry");
+          const subject = `${dept} — ${name}`;
+          const body = [
+            `Name: ${name}`,
+            `Telephone: ${fd.get("phone") || ""}`,
+            `Email: ${fd.get("email") || "Not supplied"}`,
+            `Department: ${dept}`,
+            `Project details:\n${fd.get("notes") || "General counter enquiry"}`,
+          ].join("\n\n");
+
+          const ev = new CustomEvent("mm:enquiry", {
+            cancelable: true,
+            detail: {
+              to: ENQUIRY_TO,
+              subject,
+              body,
+              url: `mailto:${EMAIL}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`,
+            },
+          });
+          const notHandled = window.dispatchEvent(ev);
+          if (notHandled && statusEl) {
+            statusEl.textContent = `Counter enquiry prepared for ${EMAIL}. You can also telephone the Saintfield shop on ${PHONE}.`;
+          }
+        });
+      }
+    })();
+  </script>
+</ConceptLayout>

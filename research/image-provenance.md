@@ -3037,3 +3037,64 @@ All Wave 11 assets were generated via `tools/media/generate-wave11-nb3.mjs` call
 - `public/media/concepts/kilhorne-bay-seafoods/cutout-scallop.webp` — Native 4-channel RGBA transparent cutout of an open King Scallop on the half-shell.
 - `public/media/concepts/kilhorne-bay-seafoods/cutout-scampi.webp` — Native 4-channel RGBA transparent cutout of hand-peeled langoustine scampi tails.
 - `public/media/concepts/kilhorne-bay-seafoods/cutout-panko.webp` — Native 4-channel RGBA transparent cutout of golden whole-tail panko-breaded scampi with lemon.
+
+
+## Wave 12 — NMDDC Studio Concept Wave (9 December 2026)
+
+All Wave 12 assets were generated via `tools/media/generate-wave12-nb3.mjs` calling `models/gemini-nano-banana-3` (`generateContent`) on 9 December 2026, using the three commercially proven Nano Banana 3 patterns — pixel-locked multi-turn HEX/patina/timber/atmosphere edits, native 4-channel RGBA transparent cutouts (`background: "transparent"`), and `task: "SVG_LAYERING"` vector diagrams with extracted WebP wash — plus art-directed editorial salon photography. Disclosed visibly on every concept in `ConceptLayout` `bannerNote` and on-page captions.
+
+### R.W. Massey & Son (`rw-massey-saintfield`, Saintfield)
+- `public/media/concepts/rw-massey-saintfield/room-moss.webp` — Indicative sunlit County Down drawing room painted in Lecale Moss (`#3E5649`).
+- `public/media/concepts/rw-massey-saintfield/room-linen.webp` — Pixel-locked HEX edit of `room-moss.webp` repainted in Chalk Linen Stone (`#C9B9A6`).
+- `public/media/concepts/rw-massey-saintfield/room-navy.webp` — Pixel-locked HEX edit of `room-moss.webp` repainted in Strangford Navy (`#2B3B4B`).
+- `public/media/concepts/rw-massey-saintfield/room-ochre.webp` — Pixel-locked HEX edit of `room-moss.webp` repainted in Terracotta Ochre (`#9B5642`).
+
+### SOAK Seaweed Baths (`soak-seaweed-baths`, Newcastle)
+- `public/media/concepts/soak-seaweed-baths/bath-morning.webp` — Indicative coastal seaweed bathhouse suite with roll-top bath and personal steam cabinet in silvery morning sea light.
+- `public/media/concepts/soak-seaweed-baths/bath-steam.webp` — Pixel-locked multi-turn edit of `bath-morning.webp` showing freshly drawn hot amber seaweed infusion with rising steam.
+- `public/media/concepts/soak-seaweed-baths/bath-evening.webp` — Pixel-locked multi-turn edit of `bath-morning.webp` in candlelit dusk sanctuary lighting.
+
+### Ballinliss Forge (`ballinliss-forge`, Killeavy / Newry)
+- `public/media/concepts/ballinliss-forge/gate-black.webp` — Indicative hand-forged wrought-iron estate gates hung on Mourne granite piers in Forged Black (`#1E2022`).
+- `public/media/concepts/ballinliss-forge/gate-graphite.webp` — Pixel-locked HEX finish edit of `gate-black.webp` in Burnished Graphite Pewter (`#4A5056`).
+- `public/media/concepts/ballinliss-forge/gate-verdigris.webp` — Pixel-locked HEX finish edit of `gate-black.webp` in Heritage Verdigris Bronze (`#3D5A50`).
+- `public/media/concepts/ballinliss-forge/forge-anvil.webp` — Indicative documentary plate of a traditional Irish blacksmith's anvil, hearth, and forged scrollwork.
+
+### McKernan Joinery Works (`mckernan-joinery`, Newry)
+- `public/media/concepts/mckernan-joinery/stair-oak.webp` — Indicative handcrafted sweeping timber staircase in satin-oiled Prime European White Oak.
+- `public/media/concepts/mckernan-joinery/stair-walnut.webp` — Pixel-locked multi-turn edit of `stair-oak.webp` refinished in Smoked American Black Walnut.
+- `public/media/concepts/mckernan-joinery/stair-painted.webp` — Pixel-locked multi-turn edit of `stair-oak.webp` with Heritage Painted Slate-Grey strings/spindles (`#6B7278`) and natural White Oak treads.
+
+### The White Gallery (`the-white-gallery`, Burren / Warrenpoint)
+- `public/media/concepts/the-white-gallery/salon-hero.webp` — Indicative sunlit luxury bridal couture boutique gallery with sculptural ivory gowns on a brushed-brass rail.
+- `public/media/concepts/the-white-gallery/silk-detail.webp` — Indicative atelier still-life of hand-draped ivory silk satin and Chantilly lace bridal tailoring.
+
+### Colours Paint Your Own Pottery Studio (`colours-pottery-studio`, Ballynahinch)
+- `public/media/concepts/colours-pottery-studio/studio-hero.webp` — Indicative sunlit paint-your-own pottery studio workbench with bisque ware, brushes, and colourful underglaze palettes.
+- `public/media/concepts/colours-pottery-studio/cutout-mug.webp` — Native 4-channel RGBA transparent cutout of a hand-painted stoneware mug.
+- `public/media/concepts/colours-pottery-studio/cutout-bowl.webp` — Native 4-channel RGBA transparent cutout of a hand-painted ceramic bowl.
+- `public/media/concepts/colours-pottery-studio/cutout-jug.webp` — Native 4-channel RGBA transparent cutout of a hand-painted floral ceramic milk jug.
+- `public/media/concepts/colours-pottery-studio/cutout-plate.webp` — Native 4-channel RGBA transparent cutout of a cobalt-and-coral painted ceramic dinner plate.
+- `public/media/concepts/colours-pottery-studio/cutout-keepsake.webp` — Native 4-channel RGBA transparent cutout of a wildflower ceramic keepsake plaque tile.
+
+### Maggie's Wine Bar & Café (`maggies-wine-bar`, Crossgar)
+- `public/media/concepts/maggies-wine-bar/room-morning.webp` — Indicative Crossgar village café and wine bar room in 9am daylight with espresso cups, pastries, and wine shelving.
+- `public/media/concepts/maggies-wine-bar/room-evening.webp` — Pixel-locked multi-turn edit of `room-morning.webp` transformed into a candlelit evening wine bar with ruby pours and sharing boards.
+
+### Hardy's of Kilkeel (`hardys-of-kilkeel`, Kilkeel)
+- `public/media/concepts/hardys-of-kilkeel/showroom-hero.webp` — Indicative contemporary kitchen appliance showroom featuring range cookers, built-in ovens, and refrigeration.
+- `public/media/concepts/hardys-of-kilkeel/cutout-range.webp` — Native 4-channel RGBA transparent cutout of a 110cm marine-navy dual-fuel range cooker.
+- `public/media/concepts/hardys-of-kilkeel/cutout-washer.webp` — Native 4-channel RGBA transparent cutout of a graphite front-loading washing machine.
+- `public/media/concepts/hardys-of-kilkeel/cutout-fridge.webp` — Native 4-channel RGBA transparent cutout of a brushed stainless-steel French-door fridge-freezer.
+- `public/media/concepts/hardys-of-kilkeel/cutout-oled.webp` — Native 4-channel RGBA transparent cutout of a 65-inch frameless OLED television.
+
+### Lakeview Furniture (`lakeview-furniture`, Killyleagh)
+- `public/media/concepts/lakeview-furniture/sofa-emerald.webp` — Indicative lakeside living room sofa upholstered in Lough Emerald Green velvet (`#39534B`).
+- `public/media/concepts/lakeview-furniture/sofa-boucle.webp` — Pixel-locked HEX upholstery edit of `sofa-emerald.webp` in Warm Oat Bouclé (`#C4B6A4`).
+- `public/media/concepts/lakeview-furniture/sofa-cognac.webp` — Pixel-locked HEX upholstery edit of `sofa-emerald.webp` in Cognac Saddle Leather (`#7D4D3A`).
+- `public/media/concepts/lakeview-furniture/sofa-slate.webp` — Pixel-locked HEX upholstery edit of `sofa-emerald.webp` in Strangford Slate Linen (`#313F52`).
+
+### Down Hire Centre (`down-hire-centre`, Downpatrick)
+- `public/media/concepts/down-hire-centre/depot-hero.webp` — Indicative County Down plant and tool hire depot yard with compact mini excavator and site dumper.
+- `public/media/concepts/down-hire-centre/site-diagram.svg` — Layered isometric build-site equipment diagram generated via `task: "SVG_LAYERING"` (21 KB), with semantic clickable zone groups (`layer-zone-excavation`, `layer-zone-access-lift`, `layer-zone-concrete-pad`, `layer-zone-landscaping`) wired inline.
+- `public/media/concepts/down-hire-centre/site-diagram-backdrop.webp` — 2 KB WebP backdrop wash extracted from `site-diagram.svg`.

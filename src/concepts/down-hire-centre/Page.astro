@@ -1,0 +1,542 @@
+---
+import fs from "node:fs";
+import path from "node:path";
+import ConceptLayout from "../_shell/ConceptLayout.astro";
+import LocalAreaMap from "../_shell/LocalAreaMap.astro";
+import {
+  DHC_CONTACT,
+  DHC_DURATIONS,
+  DHC_HOURS,
+  DHC_MAP_MARKERS,
+  DHC_ZONES,
+} from "./content";
+import "./styles.css";
+
+const svgPath = path.resolve(
+  process.cwd(),
+  "public/media/concepts/down-hire-centre/site-diagram.svg",
+);
+const inlineSiteSvg = fs
+  .readFileSync(svgPath, "utf8")
+  .replace(/^<\?xml[^>]*>\s*/i, "")
+  .replace(/<svg\b/, '<svg class="dhc-site-svg" role="group" aria-label="Interactive four-zone build site equipment diagram"');
+
+const initialZone = DHC_ZONES[0];
+const initialDuration = DHC_DURATIONS[2];
+---
+
+<ConceptLayout
+  title="Down Hire Centre — Plant, Tool & Machinery Hire in Downpatrick"
+  slug="down-hire-centre"
+  bodyClass="concept-page dhc-page"
+  businessName={DHC_CONTACT.businessName}
+  town="Downpatrick"
+  bannerNote="Yard photography and the isometric build-site diagram are visualisations. Quote requests prepare a hire brief for kenturley@btinternet.com."
+>
+  <header class="dhc-header">
+    <div class="dhc-header-inner">
+      <a class="dhc-brand" href="#top">
+        <span class="dhc-brand-badge" aria-hidden="true">DHC</span>
+        <span class="dhc-brand-text">
+          <strong>Down Hire Centre</strong>
+          <span>Downpatrick · 25+ Years Plant &amp; Tool Hire</span>
+        </span>
+      </a>
+
+      <nav class="dhc-nav" aria-label="Primary">
+        <a href="#site-map">Site Equipment Map</a>
+        <a href="#planner">Hire Planner</a>
+        <a href="#quote">Hours &amp; Quote</a>
+        <a href="#location">Cloonagh Road</a>
+      </nav>
+
+      <div class="dhc-header-actions">
+        <a class="dhc-tel" href={DHC_CONTACT.phoneHref}>{DHC_CONTACT.phone}</a>
+        <a class="dhc-btn dhc-btn-ochre" href="#quote">Request a quote</a>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="dhc-hero" aria-labelledby="dhc-hero-title">
+      <div class="dhc-wrap">
+        <div class="dhc-hero-top">
+          <h1 id="dhc-hero-title">
+            Plant, tools and access hire<br /><mark>across County Down.</mark>
+          </h1>
+          <div class="dhc-hero-aside">
+            <p>
+              Established by Ken Turley with over 25 years in machinery hire. Excavators from 1t to
+              8t, site dumpers up to 9t, cherry pickers, scaffolding, power tools, and storage
+              containers dispatched from Downpatrick.
+            </p>
+            <a class="dhc-btn dhc-btn-ochre" href="#site-map">Match machines to your site</a>
+          </div>
+        </div>
+
+        <figure class="dhc-hero-figure">
+          <img
+            src="/media/concepts/down-hire-centre/depot-hero.webp"
+            alt="Compact mini excavator and site dumper lined up at a County Down plant hire depot yard"
+            width="1600"
+            height="900"
+            loading="eager"
+            decoding="async"
+          />
+          <figcaption>Plant yard visualisation — 1t–8t excavators, dumpers, and access equipment dispatched from 8 Cloonagh Road, Downpatrick</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section class="dhc-section dhc-section-white" id="site-map" aria-labelledby="dhc-map-title">
+      <div class="dhc-wrap">
+        <div class="dhc-section-head">
+          <h2 id="dhc-map-title">Select a site zone to inspect the hire fleet.</h2>
+          <p>
+            Click any quadrant directly on the build-site diagram or choose a tab below to review
+            excavators, access lifts, concrete tools, and storage containers for that stage of work.
+          </p>
+        </div>
+
+        <div class="dhc-diagram-layout">
+          <figure class="dhc-diagram-card">
+            <div class="dhc-svg-stage" data-dhc-svg-stage set:html={inlineSiteSvg} />
+            <figcaption>Isometric site plan visualisation — click Excavation, Access Lift, Concrete Pad, or Landscaping directly on the drawing</figcaption>
+          </figure>
+
+          <div class="dhc-zone-panel">
+            <div class="dhc-zone-tabs" role="tablist" aria-label="Build site equipment zones">
+              {DHC_ZONES.map((z, idx) => (
+                <button
+                  type="button"
+                  role="tab"
+                  aria-selected={idx === 0 ? "true" : "false"}
+                  class:list={["dhc-zone-tab", idx === 0 && "is-active"]}
+                  data-dhc-zone={z.id}
+                >
+                  {z.title.split("&")[0].trim()}
+                </button>
+              ))}
+            </div>
+
+            <div class="dhc-zone-detail" aria-live="polite">
+              <h3 data-dhc-z-title>{initialZone.title}</h3>
+              <p data-dhc-z-summary>{initialZone.summary}</p>
+              <ul class="dhc-fleet-list" data-dhc-z-fleet>
+                {initialZone.fleet.map((item) => (
+                  <li>{item}</li>
+                ))}
+              </ul>
+              <span class="dhc-zone-note" data-dhc-z-note>{initialZone.deliveryNote}</span>
+              <button type="button" class="dhc-btn dhc-btn-ochre" data-dhc-use-zone>
+                Plan hire for this zone →
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="dhc-section" id="planner" aria-labelledby="dhc-plan-title">
+      <div class="dhc-wrap">
+        <div class="dhc-section-head">
+          <h2 id="dhc-plan-title">Hire Duration &amp; Site Delivery Planner.</h2>
+          <p>
+            Outline the job stage, hire period, and whether you need Downpatrick yard collection or
+            County Down site delivery for a fast, no-obligation quote.
+          </p>
+        </div>
+
+        <div class="dhc-planner-grid">
+          <div class="dhc-planner-controls">
+            <div>
+              <span class="dhc-ctrl-label" id="dhc-cat-lbl">1. Primary hire category</span>
+              <div class="dhc-choice-grid" role="radiogroup" aria-labelledby="dhc-cat-lbl">
+                {DHC_ZONES.map((z, idx) => (
+                  <button
+                    type="button"
+                    role="radio"
+                    aria-checked={idx === 0 ? "true" : "false"}
+                    class:list={["dhc-choice-btn", idx === 0 && "is-active"]}
+                    data-dhc-plan-zone={z.id}
+                  >
+                    {z.tag}
+                  </button>
+                ))}
+              </div>
+            </div>
+
+            <div>
+              <span class="dhc-ctrl-label" id="dhc-dur-lbl">2. Expected hire duration</span>
+              <div class="dhc-choice-grid" role="radiogroup" aria-labelledby="dhc-dur-lbl">
+                {DHC_DURATIONS.map((d, idx) => (
+                  <button
+                    type="button"
+                    role="radio"
+                    aria-checked={idx === 2 ? "true" : "false"}
+                    class:list={["dhc-choice-btn", idx === 2 && "is-active"]}
+                    data-dhc-dur={d.id}
+                  >
+                    {d.label}
+                  </button>
+                ))}
+              </div>
+            </div>
+
+            <div>
+              <span class="dhc-ctrl-label">3. Logistics &amp; extras</span>
+              <div class="dhc-check-row">
+                <label class="dhc-check-label">
+                  <input type="checkbox" checked data-dhc-opt="delivery" />
+                  <span>Site delivery &amp; collection</span>
+                </label>
+                <label class="dhc-check-label">
+                  <input type="checkbox" data-dhc-opt="attachments" />
+                  <span>Extra buckets / accessories</span>
+                </label>
+                <label class="dhc-check-label">
+                  <input type="checkbox" data-dhc-opt="container" />
+                  <span>Add steel storage container</span>
+                </label>
+              </div>
+            </div>
+          </div>
+
+          <div class="dhc-summary-box" aria-live="polite">
+            <h3 data-dhc-out-head>{initialZone.title}</h3>
+            <dl class="dhc-ledger">
+              <div>
+                <dt>Selected hire period</dt>
+                <dd data-dhc-out-dur>{initialDuration.label} — {initialDuration.note}</dd>
+              </div>
+              <div>
+                <dt>Core machinery &amp; tools</dt>
+                <dd data-dhc-out-fleet>{initialZone.fleet.join(" · ")}</dd>
+              </div>
+              <div>
+                <dt>Dispatch &amp; extras</dt>
+                <dd data-dhc-out-opts>Site delivery &amp; collection across County Down</dd>
+              </div>
+              <div>
+                <dt>Yard desk hours</dt>
+                <dd>Mon–Fri 08:00–17:30 · Tel {DHC_CONTACT.phone}</dd>
+              </div>
+            </dl>
+            <button type="button" class="dhc-btn dhc-btn-steel" data-dhc-prefill>
+              Send this equipment brief to the quote form
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="dhc-section dhc-section-white" id="quote" aria-labelledby="dhc-quote-title">
+      <div class="dhc-wrap dhc-contact-grid">
+        <div>
+          <h2 id="dhc-quote-title">Straightforward quotes from Cloonagh Road.</h2>
+          <p>
+            Serving construction, agricultural, waterborne, and domestic DIY projects throughout
+            Downpatrick and County Down. Call our desk for same-week availability or send your job
+            list below.
+          </p>
+
+          <dl class="dhc-hours-table">
+            {DHC_HOURS.map((row) => (
+              <div class="dhc-hours-row">
+                <dt>{row.days}</dt>
+                <dd>{row.hours}</dd>
+              </div>
+            ))}
+            <div class="dhc-hours-row">
+              <dt>Depot address</dt>
+              <dd>{DHC_CONTACT.shortAddress}</dd>
+            </div>
+            <div class="dhc-hours-row">
+              <dt>Telephone</dt>
+              <dd><a href={DHC_CONTACT.phoneHref}>{DHC_CONTACT.phone}</a></dd>
+            </div>
+          </dl>
+        </div>
+
+        <form class="dhc-form" data-dhc-form novalidate>
+          <div class="dhc-form-row">
+            <label class="dhc-field">
+              <span>Your name or firm</span>
+              <input type="text" name="name" required autocomplete="name" placeholder="Name or company" />
+            </label>
+            <label class="dhc-field">
+              <span>Telephone or email</span>
+              <input type="text" name="contact" required placeholder="028 / 07... or email" />
+            </label>
+          </div>
+
+          <div class="dhc-form-row">
+            <label class="dhc-field">
+              <span>Site location / town</span>
+              <input type="text" name="site" placeholder="e.g. Downpatrick, Ardglass, Crossgar" />
+            </label>
+            <label class="dhc-field">
+              <span>Hire type</span>
+              <select name="hireType" data-dhc-select>
+                <option value="Plant Hire (Excavators, Dumpers, Teleporters)">Plant Hire (Excavators &amp; Dumpers)</option>
+                <option value="Access Hire (Cherry Pickers, Scissor Lifts, Scaffolding)">Access &amp; Scaffolding</option>
+                <option value="Power Tools, Mixers & Compressors">Power Tools &amp; Mixers</option>
+                <option value="Garden Equipment, Trailers & Storage Containers">Garden, Trailers &amp; Containers</option>
+              </select>
+            </label>
+          </div>
+
+          <label class="dhc-field">
+            <span>Equipment needed, start date, and site access notes</span>
+            <textarea
+              name="notes"
+              rows="5"
+              data-dhc-notes
+              placeholder="List machine size (e.g. 3t digger + 1t high-lift dumper), hire dates, and whether delivery is required."
+            ></textarea>
+          </label>
+
+          <button type="submit" class="dhc-btn dhc-btn-ochre">
+            Prepare hire quote request
+          </button>
+          <p class="dhc-status" role="status" aria-live="polite" data-dhc-status></p>
+        </form>
+      </div>
+    </section>
+
+    <section class="dhc-section" id="location" aria-label="Down Hire Centre Downpatrick map">
+      <div class="dhc-wrap">
+        <LocalAreaMap
+          id="dhc-map"
+          kicker="Downpatrick Depot"
+          businessName={DHC_CONTACT.businessName}
+          address={DHC_CONTACT.shortAddress}
+          lat={DHC_CONTACT.lat}
+          lon={DHC_CONTACT.lon}
+          tone="light"
+          spanKm={16}
+          mapHref={DHC_CONTACT.mapsHref}
+          markers={DHC_MAP_MARKERS}
+        />
+      </div>
+    </section>
+  </main>
+
+  <footer class="dhc-footer">
+    <div class="dhc-wrap dhc-footer-inner">
+      <div>
+        <strong class="dhc-footer-brand">{DHC_CONTACT.businessName}</strong>
+        <p class="dhc-footer-addr">{DHC_CONTACT.address} · Company No. {DHC_CONTACT.companyNumber}</p>
+      </div>
+      <div class="dhc-footer-links">
+        <a href={DHC_CONTACT.phoneHref}>{DHC_CONTACT.phone}</a>
+        <a href={DHC_CONTACT.emailHref}>{DHC_CONTACT.email}</a>
+        <a href="#site-map">Site Equipment Map</a>
+        <a href={DHC_CONTACT.mapsHref} target="_blank" rel="noopener noreferrer">Directions ↗</a>
+      </div>
+    </div>
+  </footer>
+
+  <script
+    is:inline
+    define:vars={{
+      DHC_ZONES,
+      DHC_DURATIONS,
+      DHC_EMAIL: DHC_CONTACT.email,
+      DHC_PHONE: DHC_CONTACT.phone,
+    }}
+  >
+    (() => {
+      const svgStage = document.querySelector("[data-dhc-svg-stage]");
+      const zoneTabs = [...document.querySelectorAll("[data-dhc-zone]")];
+      const zTitle = document.querySelector("[data-dhc-z-title]");
+      const zSummary = document.querySelector("[data-dhc-z-summary]");
+      const zFleet = document.querySelector("[data-dhc-z-fleet]");
+      const zNote = document.querySelector("[data-dhc-z-note]");
+      const useZoneBtn = document.querySelector("[data-dhc-use-zone]");
+
+      const planZoneBtns = [...document.querySelectorAll("[data-dhc-plan-zone]")];
+      const durBtns = [...document.querySelectorAll("[data-dhc-dur]")];
+      const optChecks = [...document.querySelectorAll("[data-dhc-opt]")];
+      const outHead = document.querySelector("[data-dhc-out-head]");
+      const outDur = document.querySelector("[data-dhc-out-dur]");
+      const outFleet = document.querySelector("[data-dhc-out-fleet]");
+      const outOpts = document.querySelector("[data-dhc-out-opts]");
+      const prefillBtn = document.querySelector("[data-dhc-prefill]");
+      const hireSelect = document.querySelector("[data-dhc-select]");
+      const notesField = document.querySelector("[data-dhc-notes]");
+
+      let activeZone = DHC_ZONES[0];
+      let activeDur = DHC_DURATIONS[2];
+
+      const applyZoneHighlight = (zone) => {
+        activeZone = zone;
+        zoneTabs.forEach((t) => {
+          const on = t.dataset.dhcZone === zone.id;
+          t.classList.toggle("is-active", on);
+          t.setAttribute("aria-selected", on ? "true" : "false");
+        });
+        planZoneBtns.forEach((b) => {
+          const on = b.dataset.dhcPlanZone === zone.id;
+          b.classList.toggle("is-active", on);
+          b.setAttribute("aria-checked", on ? "true" : "false");
+        });
+
+        if (zTitle) zTitle.textContent = zone.title;
+        if (zSummary) zSummary.textContent = zone.summary;
+        if (zNote) zNote.textContent = zone.deliveryNote;
+        if (zFleet) {
+          zFleet.innerHTML = "";
+          zone.fleet.forEach((line) => {
+            const li = document.createElement("li");
+            li.textContent = line;
+            zFleet.appendChild(li);
+          });
+        }
+
+        if (svgStage) {
+          DHC_ZONES.forEach((z) => {
+            const on = z.id === zone.id;
+            [z.svgZoneId, z.svgCalloutId].forEach((gid) => {
+              const el = svgStage.querySelector(`#${gid}`);
+              if (!el) return;
+              el.classList.toggle("dhc-zone-hot", on);
+              el.classList.toggle("dhc-zone-dim", !on);
+            });
+          });
+        }
+
+        renderPlanner();
+      };
+
+      const renderPlanner = () => {
+        if (outHead) outHead.textContent = activeZone.title;
+        if (outDur) outDur.textContent = `${activeDur.label} — ${activeDur.note}`;
+        if (outFleet) outFleet.textContent = activeZone.fleet.join(" · ");
+
+        const picked = [];
+        optChecks.forEach((cb) => {
+          if (!cb.checked) return;
+          if (cb.dataset.dhcOpt === "delivery") picked.push("Site delivery & collection");
+          if (cb.dataset.dhcOpt === "attachments") picked.push("Extra buckets & attachments");
+          if (cb.dataset.dhcOpt === "container") picked.push("Steel storage container");
+        });
+        if (outOpts) {
+          outOpts.textContent = picked.length
+            ? picked.join(" + ")
+            : "Customer collection from 8 Cloonagh Road, Downpatrick";
+        }
+      };
+
+      if (svgStage) {
+        DHC_ZONES.forEach((z) => {
+          [z.svgZoneId, z.svgCalloutId].forEach((gid) => {
+            const el = svgStage.querySelector(`#${gid}`);
+            if (!el) return;
+            el.setAttribute("tabindex", "0");
+            el.setAttribute("role", "button");
+            el.setAttribute("aria-label", `Inspect ${z.title}`);
+            el.addEventListener("click", () => applyZoneHighlight(z));
+            el.addEventListener("keydown", (ev) => {
+              if (ev.key === "Enter" || ev.key === " ") {
+                ev.preventDefault();
+                applyZoneHighlight(z);
+              }
+            });
+          });
+        });
+      }
+
+      zoneTabs.forEach((tab) => {
+        tab.addEventListener("click", () => {
+          const found = DHC_ZONES.find((z) => z.id === tab.dataset.dhcZone);
+          if (found) applyZoneHighlight(found);
+        });
+      });
+
+      planZoneBtns.forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const found = DHC_ZONES.find((z) => z.id === btn.dataset.dhcPlanZone);
+          if (found) applyZoneHighlight(found);
+        });
+      });
+
+      durBtns.forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const found = DHC_DURATIONS.find((d) => d.id === btn.dataset.dhcDur);
+          if (!found) return;
+          activeDur = found;
+          durBtns.forEach((b) => {
+            const on = b === btn;
+            b.classList.toggle("is-active", on);
+            b.setAttribute("aria-checked", on ? "true" : "false");
+          });
+          renderPlanner();
+        });
+      });
+
+      optChecks.forEach((cb) => cb.addEventListener("change", renderPlanner));
+
+      useZoneBtn?.addEventListener("click", () => {
+        document.getElementById("planner")?.scrollIntoView({ behavior: "smooth" });
+      });
+
+      prefillBtn?.addEventListener("click", () => {
+        if (hireSelect) {
+          const map = {
+            excavation: "Plant Hire (Excavators, Dumpers, Teleporters)",
+            access: "Access Hire (Cherry Pickers, Scissor Lifts, Scaffolding)",
+            concrete: "Power Tools, Mixers & Compressors",
+            landscaping: "Garden Equipment, Trailers & Storage Containers",
+          };
+          hireSelect.value = map[activeZone.id] || hireSelect.value;
+        }
+        if (notesField) {
+          notesField.value = [
+            `Job stage: ${activeZone.title}`,
+            `Expected duration: ${activeDur.label}`,
+            `Fleet interest: ${activeZone.fleet.join(", ")}`,
+            `Logistics: ${outOpts?.textContent || ""}`,
+          ].join("\n");
+        }
+        document.getElementById("quote")?.scrollIntoView({ behavior: "smooth" });
+      });
+
+      applyZoneHighlight(DHC_ZONES[0]);
+
+      /* Quote enquiry form */
+      const form = document.querySelector("[data-dhc-form]");
+      const statusEl = document.querySelector("[data-dhc-status]");
+      form?.addEventListener("submit", (e) => {
+        e.preventDefault();
+        if (!form.reportValidity()) return;
+        const fd = new FormData(form);
+        const name = String(fd.get("name") || "").trim();
+        const hireType = String(fd.get("hireType") || "Plant & Tool Hire");
+        const subject = `Down Hire Centre quote request — ${hireType} (${name})`;
+        const body = [
+          `Name / Firm: ${name}`,
+          `Contact: ${fd.get("contact") || ""}`,
+          `Site location: ${fd.get("site") || "Not stated"}`,
+          `Hire type: ${hireType}`,
+          "",
+          String(fd.get("notes") || "No additional notes."),
+        ].join("\n");
+
+        const ev = new CustomEvent("mm:enquiry", {
+          cancelable: true,
+          detail: {
+            to: DHC_EMAIL,
+            subject,
+            body,
+            url: `mailto:${DHC_EMAIL}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`,
+          },
+        });
+        const notHandled = window.dispatchEvent(ev);
+        if (notHandled && statusEl) {
+          statusEl.textContent = `Hire brief ready for ${DHC_EMAIL} — or call the Downpatrick desk on ${DHC_PHONE}.`;
+        }
+      });
+    })();
+  </script>
+</ConceptLayout>

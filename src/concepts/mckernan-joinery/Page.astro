@@ -1,0 +1,655 @@
+---
+import ConceptLayout from "../_shell/ConceptLayout.astro";
+import LocalAreaMap from "../_shell/LocalAreaMap.astro";
+import StateMorphStage from "../_shell/StateMorphStage.astro";
+import {
+  MJW_CONTACT,
+  MJW_MAP_MARKERS,
+  MJW_SCOPES,
+  MJW_SERVICES,
+  MJW_STAIR_FINISHES,
+  MJW_STAIR_LAYOUTS,
+  MJW_TIMBER_FINISHES,
+} from "./content";
+import "./styles.css";
+
+const initialScope = MJW_SCOPES[0];
+const initialLayout = MJW_STAIR_LAYOUTS[0];
+const initialFinish = MJW_TIMBER_FINISHES[0];
+const initialRisers = Math.ceil(initialScope.defaultUnits / 205);
+const initialIndRise = Math.round(initialScope.defaultUnits / initialRisers);
+---
+
+<ConceptLayout
+  title="McKernan Joinery Works — Bespoke Timber Staircases & Workshop Joinery, Newry"
+  slug="mckernan-joinery"
+  bodyClass="concept-page mjw-page"
+  businessName={MJW_CONTACT.businessName}
+  town="Newry"
+  bannerNote="Staircase timber finish plates are architectural visualisations. Enquiries prepare a workshop measurement brief for mckernanjoineryworks@hotmail.co.uk."
+>
+  <header class="mjw-header">
+    <div class="mjw-header-inner">
+      <a class="mjw-brand" href="#top">
+        <span class="mjw-brand-name">McKernan Joinery Works</span>
+        <span class="mjw-brand-sub">Ryanstown Road · Newry</span>
+      </a>
+
+      <nav class="mjw-nav" aria-label="Primary">
+        <a href="#services">Workshop Ledger</a>
+        <a href="#specifier">Stair Specifier</a>
+        <a href="#heritage">30+ Years</a>
+        <a href="#enquiry">Site Measure</a>
+        <a href="#location">Newry</a>
+      </nav>
+
+      <div class="mjw-header-actions">
+        <a class="mjw-tel" href={MJW_CONTACT.phoneHref}>{MJW_CONTACT.phone}</a>
+        <a class="mjw-btn mjw-btn-walnut" href="#enquiry">Book site measure</a>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="mjw-hero" aria-labelledby="mjw-hero-title">
+      <div class="mjw-wrap">
+        <div class="mjw-draft-sheet">
+          <div class="mjw-sheet-meta">
+            <span><strong>McKernan Joinery Works</strong> · 5 Ryanstown Road, Newry</span>
+            <span>Established by Seamus McKernan over 30 years ago</span>
+          </div>
+
+          <div class="mjw-hero-head">
+            <div>
+              <h1 id="mjw-hero-title">
+                Bespoke timber staircases<br /><mark>built in Newry.</mark>
+              </h1>
+            </div>
+
+            <div class="mjw-hero-copy">
+              <p class="mjw-lead">
+                Purpose-made timber staircases, wooden windows, internal and external doors, and
+                fitted carpentry crafted at Ryanstown Road for residential and commercial buildings
+                across Newry and County Down.
+              </p>
+              <div class="mjw-hero-ctas">
+                <a class="mjw-btn mjw-btn-walnut" href="#specifier">Specify a staircase or joinery job</a>
+                <a class="mjw-btn mjw-btn-outline" href="#services">View workshop ledger</a>
+              </div>
+            </div>
+          </div>
+
+          <div class="mjw-stage-wrap">
+            <StateMorphStage
+              states={MJW_STAIR_FINISHES}
+              mode="swatches"
+              enableSplit={true}
+              accentHex="#8C532B"
+              aspect="16 / 9"
+              alt="Bespoke curved timber staircase with turned spindles and swept handrail in a bright hallway, shown in Prime White Oak, Smoked Walnut, and Painted Ash & Oak finishes"
+              caption="Architectural visualisation of a bespoke timber staircase in three finishes — compare swatches or toggle Split Compare"
+            />
+          </div>
+
+          <dl class="mjw-sheet-foot">
+            <div>
+              <dt>Over 30 Years' Joinery</dt>
+              <dd>Founded by Seamus McKernan on Ryanstown Road, Newry</dd>
+            </div>
+            <div>
+              <dt>Residential &amp; Commercial</dt>
+              <dd>Staircases, wooden windows, doors, and fitted carpentry</dd>
+            </div>
+            <div>
+              <dt>Measured &amp; Fitted</dt>
+              <dd>Call {MJW_CONTACT.phone} to arrange a workshop chat or site measure</dd>
+            </div>
+          </dl>
+        </div>
+      </div>
+    </section>
+
+    <section class="mjw-section mjw-section-white" id="services" aria-labelledby="mjw-services-title">
+      <div class="mjw-wrap">
+        <div class="mjw-head">
+          <div>
+            <p class="mjw-kicker">Workshop Services Ledger</p>
+            <h2 id="mjw-services-title">Four joinery disciplines made to measure on site.</h2>
+          </div>
+          <p>
+            Every flight, window frame, timber door, and fitted unit is machined in our Newry
+            workshop to exact site dimensions rather than adapted from off-the-shelf sizes.
+          </p>
+        </div>
+
+        <div class="mjw-ledger">
+          {MJW_SERVICES.map((svc) => (
+            <article class="mjw-ledger-row">
+              <span class="mjw-ledger-code">{svc.code}</span>
+              <div class="mjw-ledger-title">
+                <h3>{svc.title}</h3>
+                <span class="mjw-ledger-tag">{svc.scopeTag}</span>
+              </div>
+              <div class="mjw-ledger-body">
+                <p>{svc.description}</p>
+                <ul class="mjw-ledger-points">
+                  {svc.details.map((pt) => (
+                    <li>{pt}</li>
+                  ))}
+                </ul>
+              </div>
+              <div class="mjw-ledger-action">
+                <button
+                  type="button"
+                  class="mjw-row-btn"
+                  data-mjw-jump-scope={svc.specScopeId}
+                >
+                  Specify scope →
+                </button>
+              </div>
+            </article>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <section class="mjw-section mjw-section-oak" id="specifier" aria-labelledby="mjw-spec-title">
+      <div class="mjw-wrap">
+        <div class="mjw-head">
+          <div>
+            <p class="mjw-kicker">Staircase &amp; Joinery Workshop Specifier</p>
+            <h2 id="mjw-spec-title">Calculate rise geometry and prepare your measure brief.</h2>
+          </div>
+          <p>
+            Select your joinery scope, staircase layout, floor-to-floor rise, and preferred timber
+            finish to estimate riser count and going guidance before booking a site measure.
+          </p>
+        </div>
+
+        <div class="mjw-spec-grid">
+          <div class="mjw-spec-controls">
+            <div class="mjw-ctrl-block">
+              <span class="mjw-ctrl-label" id="mjw-scope-label">1. Joinery scope</span>
+              <div class="mjw-chip-row" role="radiogroup" aria-labelledby="mjw-scope-label">
+                {MJW_SCOPES.map((sc, idx) => (
+                  <button
+                    type="button"
+                    role="radio"
+                    aria-checked={idx === 0 ? "true" : "false"}
+                    class:list={["mjw-chip", idx === 0 && "is-active"]}
+                    data-mjw-scope={sc.id}
+                  >
+                    {sc.label}
+                  </button>
+                ))}
+              </div>
+            </div>
+
+            <div class="mjw-ctrl-block" data-mjw-stair-only>
+              <span class="mjw-ctrl-label" id="mjw-layout-label">2. Staircase layout</span>
+              <div class="mjw-chip-row" role="radiogroup" aria-labelledby="mjw-layout-label">
+                {MJW_STAIR_LAYOUTS.map((lay, idx) => (
+                  <button
+                    type="button"
+                    role="radio"
+                    aria-checked={idx === 0 ? "true" : "false"}
+                    class:list={["mjw-chip", idx === 0 && "is-active"]}
+                    data-mjw-layout={lay.id}
+                  >
+                    {lay.label}
+                  </button>
+                ))}
+              </div>
+            </div>
+
+            <div class="mjw-ctrl-block">
+              <label class="mjw-ctrl-label" for="mjw-measure-range">
+                <span data-mjw-measure-caption>3. Floor-to-floor rise:</span>{" "}
+                <strong data-mjw-measure-val>
+                  {initialScope.defaultUnits} {initialScope.unitLabel}
+                </strong>
+              </label>
+              <div class="mjw-range-row">
+                <button
+                  type="button"
+                  class="mjw-step-btn"
+                  aria-label="Decrease measurement"
+                  data-mjw-step="-1"
+                >
+                  −
+                </button>
+                <input
+                  id="mjw-measure-range"
+                  class="mjw-range"
+                  type="range"
+                  min={String(initialScope.minUnits)}
+                  max={String(initialScope.maxUnits)}
+                  step={String(initialScope.stepUnits)}
+                  value={String(initialScope.defaultUnits)}
+                  data-mjw-range
+                />
+                <button
+                  type="button"
+                  class="mjw-step-btn"
+                  aria-label="Increase measurement"
+                  data-mjw-step="1"
+                >
+                  +
+                </button>
+              </div>
+            </div>
+
+            <div class="mjw-ctrl-block">
+              <span class="mjw-ctrl-label" id="mjw-timber-label">4. Timber &amp; finish preference</span>
+              <div class="mjw-chip-row" role="radiogroup" aria-labelledby="mjw-timber-label">
+                {MJW_TIMBER_FINISHES.map((fin, idx) => (
+                  <button
+                    type="button"
+                    role="radio"
+                    aria-checked={idx === 0 ? "true" : "false"}
+                    class:list={["mjw-chip", idx === 0 && "is-active"]}
+                    data-mjw-timber={fin.id}
+                  >
+                    {fin.label}
+                  </button>
+                ))}
+              </div>
+            </div>
+          </div>
+
+          <div class="mjw-spec-card">
+            <div class="mjw-spec-card-head">
+              <span>Prepared workshop measurement brief</span>
+              <strong data-mjw-out-title>
+                {initialScope.label} · {initialLayout.label}
+              </strong>
+            </div>
+
+            <div class="mjw-geom-strip" data-mjw-geom-strip aria-live="polite">
+              <div>
+                <span>Estimated risers</span>
+                <strong data-mjw-out-risers>{initialRisers} risers</strong>
+              </div>
+              <div>
+                <span>Individual rise</span>
+                <strong data-mjw-out-indrise>{initialIndRise} mm</strong>
+              </div>
+              <div>
+                <span>Going guidance</span>
+                <strong data-mjw-out-going>240–255 mm</strong>
+              </div>
+            </div>
+
+            <dl class="mjw-spec-dl" aria-live="polite">
+              <div>
+                <dt>Layout &amp; workshop construction</dt>
+                <dd data-mjw-out-layout>
+                  {initialLayout.footprintNote} {initialScope.workshopNote}
+                </dd>
+              </div>
+              <div>
+                <dt>Timber &amp; finish selection</dt>
+                <dd data-mjw-out-timber>
+                  {initialFinish.label} — {initialFinish.note}
+                </dd>
+              </div>
+              <div>
+                <dt>Site measure checklist</dt>
+                <dd data-mjw-out-site>{initialScope.siteMeasureNote}</dd>
+              </div>
+            </dl>
+
+            <button type="button" class="mjw-btn mjw-btn-walnut" data-mjw-prefill>
+              Transfer workshop brief into quote form
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="mjw-ethos-band" id="heritage" aria-labelledby="mjw-ethos-title">
+      <div class="mjw-wrap mjw-ethos-grid">
+        <div>
+          <p class="mjw-kicker">Ryanstown Road Workshop</p>
+          <h2 id="mjw-ethos-title">Founded by Seamus McKernan over 30 years ago.</h2>
+        </div>
+        <p>
+          McKernan Joinery Works combines traditional bench joinery with careful site measurement so
+          staircases, timber windows, external doors, and bespoke fitted furniture arrive ready to
+          fit cleanly without compromise. Speak directly with the workshop on{" "}
+          <a href={MJW_CONTACT.phoneHref}>{MJW_CONTACT.phone}</a> to talk through drawings or
+          arrange a site visit.
+        </p>
+      </div>
+    </section>
+
+    <section class="mjw-section" id="enquiry" aria-labelledby="mjw-enquiry-title">
+      <div class="mjw-wrap mjw-enquiry-grid">
+        <div>
+          <p class="mjw-kicker">Quotes &amp; Site Measure</p>
+          <h2 id="mjw-enquiry-title">Arrange a workshop discussion or site measurement.</h2>
+          <p class="mjw-lead">
+            Send house plans, stairwell rise figures, window schedules, or door measurements, or
+            call {MJW_CONTACT.phone} directly to arrange a workshop discussion at Ryanstown Road or
+            an on-site measure.
+          </p>
+
+          <dl class="mjw-contact-card">
+            <div>
+              <dt>Workshop address</dt>
+              <dd>{MJW_CONTACT.address}</dd>
+            </div>
+            <div>
+              <dt>Telephone</dt>
+              <dd><a href={MJW_CONTACT.phoneHref}>{MJW_CONTACT.phone}</a></dd>
+            </div>
+            <div>
+              <dt>Email</dt>
+              <dd><a href={MJW_CONTACT.emailHref}>{MJW_CONTACT.email}</a></dd>
+            </div>
+            <div>
+              <dt>Arranging a visit</dt>
+              <dd>Call {MJW_CONTACT.phone} to arrange a workshop discussion or site measure</dd>
+            </div>
+          </dl>
+        </div>
+
+        <form class="mjw-form" data-mjw-form novalidate>
+          <div class="mjw-form-row">
+            <label class="mjw-field">
+              <span>Your name</span>
+              <input type="text" name="name" required autocomplete="name" placeholder="Full name" />
+            </label>
+            <label class="mjw-field">
+              <span>Telephone or email</span>
+              <input
+                type="text"
+                name="contact"
+                required
+                placeholder="028 / 07... or email address"
+              />
+            </label>
+          </div>
+
+          <div class="mjw-form-row">
+            <label class="mjw-field">
+              <span>Joinery scope</span>
+              <select name="scope" data-mjw-scope-select>
+                {MJW_SCOPES.map((sc) => (
+                  <option value={sc.selectValue}>{sc.selectValue}</option>
+                ))}
+              </select>
+            </label>
+            <label class="mjw-field">
+              <span>Site town / postcode</span>
+              <input type="text" name="location" placeholder="e.g. Newry, Warrenpoint, BT34" />
+            </label>
+          </div>
+
+          <label class="mjw-field">
+            <span>Measurements, drawings, or timber preferences</span>
+            <textarea
+              name="notes"
+              rows="5"
+              data-mjw-notes
+              placeholder="Include floor-to-floor rise, staircase layout, window or door count, and preferred timber finish."
+            ></textarea>
+          </label>
+
+          <div class="mjw-form-foot">
+            <button type="submit" class="mjw-btn mjw-btn-oak">Prepare quote &amp; measure brief</button>
+            <p class="mjw-status" role="status" aria-live="polite" data-mjw-status></p>
+          </div>
+        </form>
+      </div>
+    </section>
+
+    <section class="mjw-section mjw-map-band" id="location" aria-label="McKernan Joinery Works location">
+      <div class="mjw-wrap">
+        <LocalAreaMap
+          id="mjw-map"
+          kicker="Ryanstown Road · Newry"
+          businessName={MJW_CONTACT.businessName}
+          address={MJW_CONTACT.shortAddress}
+          lat={MJW_CONTACT.lat}
+          lon={MJW_CONTACT.lon}
+          tone="light"
+          spanKm={16}
+          mapHref={MJW_CONTACT.mapsHref}
+          markers={MJW_MAP_MARKERS}
+          caption="Call 028 3026 4242 to arrange a workshop discussion or site measure across Newry, Warrenpoint, Mayobridge, Rathfriland, and surrounding areas."
+        />
+      </div>
+    </section>
+  </main>
+
+  <footer class="mjw-footer">
+    <div class="mjw-wrap mjw-footer-inner">
+      <div>
+        <strong class="mjw-footer-brand">{MJW_CONTACT.businessName}</strong>
+        <p class="mjw-footer-addr">{MJW_CONTACT.address}</p>
+      </div>
+      <div class="mjw-footer-links">
+        <a href={MJW_CONTACT.phoneHref}>{MJW_CONTACT.phone}</a>
+        <a href={MJW_CONTACT.emailHref}>{MJW_CONTACT.email}</a>
+        <a href="#specifier">Stair specifier</a>
+        <a href={MJW_CONTACT.mapsHref} target="_blank" rel="noopener noreferrer">Directions ↗</a>
+      </div>
+    </div>
+  </footer>
+
+  <script
+    is:inline
+    define:vars={{
+      MJW_SCOPES,
+      MJW_STAIR_LAYOUTS,
+      MJW_TIMBER_FINISHES,
+      MJW_EMAIL: MJW_CONTACT.email,
+      MJW_PHONE: MJW_CONTACT.phone,
+    }}
+  >
+    (() => {
+      const scopeBtns = [...document.querySelectorAll("[data-mjw-scope]")];
+      const layoutBtns = [...document.querySelectorAll("[data-mjw-layout]")];
+      const timberBtns = [...document.querySelectorAll("[data-mjw-timber]")];
+      const stairOnlyBlock = document.querySelector("[data-mjw-stair-only]");
+      const geomStrip = document.querySelector("[data-mjw-geom-strip]");
+      const rangeEl = document.querySelector("[data-mjw-range]");
+      const stepBtns = [...document.querySelectorAll("[data-mjw-step]")];
+      const measureCaption = document.querySelector("[data-mjw-measure-caption]");
+      const measureValEl = document.querySelector("[data-mjw-measure-val]");
+      const outTitle = document.querySelector("[data-mjw-out-title]");
+      const outRisers = document.querySelector("[data-mjw-out-risers]");
+      const outIndRise = document.querySelector("[data-mjw-out-indrise]");
+      const outGoing = document.querySelector("[data-mjw-out-going]");
+      const outLayout = document.querySelector("[data-mjw-out-layout]");
+      const outTimber = document.querySelector("[data-mjw-out-timber]");
+      const outSite = document.querySelector("[data-mjw-out-site]");
+      const prefillBtn = document.querySelector("[data-mjw-prefill]");
+      const scopeSelect = document.querySelector("[data-mjw-scope-select]");
+      const notesEl = document.querySelector("[data-mjw-notes]");
+
+      let activeScope = MJW_SCOPES[0];
+      let activeLayout = MJW_STAIR_LAYOUTS[0];
+      let activeTimber = MJW_TIMBER_FINISHES[0];
+      let measureVal = activeScope.defaultUnits;
+
+      const computeStairGeometry = (riseMm) => {
+        const risers = Math.max(12, Math.ceil(riseMm / 205));
+        const individualRise = Math.round(riseMm / risers);
+        const targetGoing = individualRise >= 200 ? "230–245 mm" : "240–255 mm";
+        return { risers, individualRise, targetGoing };
+      };
+
+      const formatVal = (val, step) => (step < 1 ? val.toFixed(1) : String(Math.round(val)));
+
+      const renderSpec = () => {
+        const valText = `${formatVal(measureVal, activeScope.stepUnits)} ${activeScope.unitLabel}`;
+        if (stairOnlyBlock) stairOnlyBlock.hidden = !activeScope.isStair;
+        if (geomStrip) geomStrip.hidden = !activeScope.isStair;
+
+        if (measureCaption) {
+          measureCaption.textContent = activeScope.isStair
+            ? "3. Floor-to-floor rise:"
+            : "2. Approximate quantity / length:";
+        }
+        if (measureValEl) measureValEl.textContent = valText;
+
+        if (activeScope.isStair) {
+          const { risers, individualRise, targetGoing } = computeStairGeometry(measureVal);
+          if (outTitle) outTitle.textContent = `${activeScope.label} · ${activeLayout.label}`;
+          if (outRisers) outRisers.textContent = `${risers} risers`;
+          if (outIndRise) outIndRise.textContent = `${individualRise} mm`;
+          if (outGoing) outGoing.textContent = targetGoing;
+          if (outLayout) {
+            outLayout.textContent = `${activeLayout.footprintNote} ${activeLayout.detailNote}`;
+          }
+        } else {
+          if (outTitle) outTitle.textContent = `${activeScope.label} · ${valText}`;
+          if (outLayout) outLayout.textContent = activeScope.workshopNote;
+        }
+
+        if (outTimber) outTimber.textContent = `${activeTimber.label} — ${activeTimber.note}`;
+        if (outSite) outSite.textContent = activeScope.siteMeasureNote;
+      };
+
+      const selectScope = (found) => {
+        activeScope = found;
+        measureVal = found.defaultUnits;
+        scopeBtns.forEach((b) => {
+          const on = b.dataset.mjwScope === found.id;
+          b.classList.toggle("is-active", on);
+          b.setAttribute("aria-checked", on ? "true" : "false");
+        });
+        if (rangeEl) {
+          rangeEl.min = String(found.minUnits);
+          rangeEl.max = String(found.maxUnits);
+          rangeEl.step = String(found.stepUnits);
+          rangeEl.value = String(found.defaultUnits);
+        }
+        renderSpec();
+      };
+
+      scopeBtns.forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const found = MJW_SCOPES.find((s) => s.id === btn.dataset.mjwScope);
+          if (found) selectScope(found);
+        });
+      });
+
+      document.querySelectorAll("[data-mjw-jump-scope]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const found = MJW_SCOPES.find((s) => s.id === btn.dataset.mjwJumpScope);
+          if (found) selectScope(found);
+          document.getElementById("specifier")?.scrollIntoView({ behavior: "smooth" });
+        });
+      });
+
+      layoutBtns.forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const found = MJW_STAIR_LAYOUTS.find((l) => l.id === btn.dataset.mjwLayout);
+          if (!found) return;
+          activeLayout = found;
+          layoutBtns.forEach((b) => {
+            const on = b === btn;
+            b.classList.toggle("is-active", on);
+            b.setAttribute("aria-checked", on ? "true" : "false");
+          });
+          renderSpec();
+        });
+      });
+
+      timberBtns.forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const found = MJW_TIMBER_FINISHES.find((t) => t.id === btn.dataset.mjwTimber);
+          if (!found) return;
+          activeTimber = found;
+          timberBtns.forEach((b) => {
+            const on = b === btn;
+            b.classList.toggle("is-active", on);
+            b.setAttribute("aria-checked", on ? "true" : "false");
+          });
+          renderSpec();
+        });
+      });
+
+      rangeEl?.addEventListener("input", () => {
+        measureVal = Number(rangeEl.value) || activeScope.defaultUnits;
+        renderSpec();
+      });
+
+      stepBtns.forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const dir = Number(btn.dataset.mjwStep) || 0;
+          measureVal = Math.min(
+            activeScope.maxUnits,
+            Math.max(activeScope.minUnits, +(measureVal + dir * activeScope.stepUnits).toFixed(2)),
+          );
+          if (rangeEl) rangeEl.value = String(measureVal);
+          renderSpec();
+        });
+      });
+
+      prefillBtn?.addEventListener("click", () => {
+        if (scopeSelect) {
+          scopeSelect.value = activeScope.selectValue;
+          scopeSelect.dispatchEvent(new Event("change", { bubbles: true }));
+        }
+        if (notesEl) {
+          const lines = [`Joinery scope: ${activeScope.selectValue}`];
+          if (activeScope.isStair) {
+            const { risers, individualRise, targetGoing } = computeStairGeometry(measureVal);
+            lines.push(`Staircase layout: ${activeLayout.label}`);
+            lines.push(`Floor-to-floor rise: ${measureVal} mm`);
+            lines.push(
+              `Estimated geometry: ${risers} risers (~${individualRise} mm rise, ${targetGoing} going guidance)`,
+            );
+          } else {
+            lines.push(
+              `Approximate quantity / length: ${formatVal(measureVal, activeScope.stepUnits)} ${activeScope.unitLabel}`,
+            );
+          }
+          lines.push(`Preferred timber finish: ${activeTimber.label}`);
+          lines.push("Requesting workshop discussion / site measurement.");
+          notesEl.value = lines.join("\n");
+        }
+        document.getElementById("enquiry")?.scrollIntoView({ behavior: "smooth" });
+      });
+
+      renderSpec();
+
+      const form = document.querySelector("[data-mjw-form]");
+      const statusEl = document.querySelector("[data-mjw-status]");
+      form?.addEventListener("submit", (e) => {
+        e.preventDefault();
+        if (!form.reportValidity()) return;
+        const fd = new FormData(form);
+        const name = String(fd.get("name") || "").trim();
+        const scope = String(fd.get("scope") || "Joinery quote");
+        const subject = `McKernan Joinery Works ${scope} enquiry — ${name}`;
+        const body = [
+          `Name: ${name}`,
+          `Contact: ${fd.get("contact") || ""}`,
+          `Scope: ${scope}`,
+          `Site location: ${fd.get("location") || "Not stated"}`,
+          "",
+          String(fd.get("notes") || "No additional notes."),
+        ].join("\n");
+
+        const ev = new CustomEvent("mm:enquiry", {
+          cancelable: true,
+          detail: {
+            to: MJW_EMAIL,
+            subject,
+            body,
+            url: `mailto:${MJW_EMAIL}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`,
+          },
+        });
+        const notHandled = window.dispatchEvent(ev);
+        if (notHandled && statusEl) {
+          statusEl.textContent = `Workshop brief prepared for ${MJW_EMAIL} — or call ${MJW_PHONE} to book a site measure.`;
+        }
+      });
+    })();
+  </script>
+</ConceptLayout>

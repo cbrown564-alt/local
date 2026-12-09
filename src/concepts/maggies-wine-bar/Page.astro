@@ -1,0 +1,667 @@
+---
+import ConceptLayout from "../_shell/ConceptLayout.astro";
+import LocalAreaMap from "../_shell/LocalAreaMap.astro";
+import StateMorphStage from "../_shell/StateMorphStage.astro";
+import {
+  MWB_CONTACT,
+  MWB_DAYS,
+  MWB_EVENTS,
+  MWB_HOURS,
+  MWB_MAP_MARKERS,
+  MWB_OFFERINGS,
+  MWB_PARTY_SIZES,
+  MWB_ROOM_STATES,
+  MWB_SEATING_PREFS,
+  MWB_SITTINGS,
+} from "./content";
+import "./styles.css";
+
+const initialSitting = MWB_SITTINGS[2];
+const initialSeating = MWB_SEATING_PREFS[0];
+---
+
+<ConceptLayout
+  title="Maggie's Wine Bar & Café — Coffee, Small Plates & Wine on Downpatrick Street, Crossgar"
+  slug="maggies-wine-bar"
+  bodyClass="concept-page mwb-page"
+  businessName={MWB_CONTACT.businessName}
+  town="Crossgar"
+  bannerNote="Morning and evening Crossgar dining room plates are architectural interior visualisations. Table, workshop and voucher enquiries prepare a summary for maggieswinebar@gmail.com."
+>
+  <header class="mwb-header">
+    <div class="mwb-header-inner">
+      <a class="mwb-brand" href="#top">
+        <span class="mwb-brand-seal" aria-hidden="true">M</span>
+        <span class="mwb-brand-text">
+          <strong>Maggie's</strong>
+          <span>Wine Bar &amp; Café · Crossgar</span>
+        </span>
+      </a>
+
+      <nav class="mwb-nav" aria-label="Primary">
+        <a class="mwb-nav-link" href="#offerings">Kitchen &amp; Cellar</a>
+        <a class="mwb-nav-link" href="#visit-planner">Plan a Visit</a>
+        <a class="mwb-nav-link" href="#events">Events &amp; Vouchers</a>
+        <a class="mwb-nav-link" href="#enquiry">Hours &amp; Tables</a>
+        <a class="mwb-nav-link" href="#location">Crossgar</a>
+      </nav>
+
+      <div class="mwb-header-actions">
+        <a class="mwb-tel" href={MWB_CONTACT.phoneHref}>{MWB_CONTACT.phone}</a>
+        <a class="mwb-btn mwb-btn-brass" href="#enquiry">Book a Table</a>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="mwb-hero" aria-labelledby="mwb-hero-title">
+      <div class="mwb-wrap">
+        <div class="mwb-hero-top">
+          <div>
+            <p class="mwb-kicker">66 Downpatrick Street · Crossgar · Beside Magee's Wine</p>
+            <h1 id="mwb-hero-title">
+              Morning coffee, small plates and evening pours on Downpatrick Street.
+            </h1>
+          </div>
+
+          <div class="mwb-hero-aside">
+            <p>
+              Café, bar and kitchen in the heart of Crossgar. Speciality coffee from Groupwork
+              Coffee Roasters and morning bakes by day; sharing boards, small plates, curated wines,
+              pints and cocktails from midday into the evening.
+            </p>
+            <div class="mwb-hero-ctas">
+              <a class="mwb-btn mwb-btn-brass" href="#visit-planner">Plan your visit</a>
+              <a class="mwb-btn mwb-btn-outline" href="#offerings">Explore food &amp; wine</a>
+            </div>
+          </div>
+        </div>
+
+        <div class="mwb-stage-shell">
+          <StateMorphStage
+            states={MWB_ROOM_STATES}
+            mode="toggle"
+            enableSplit={true}
+            alt="Crossgar café and wine bar interior shifting from morning coffee light to candlelit evening wine service"
+            aspect="16 / 9"
+            accentHex="#C99D4C"
+            caption="Visualisation of our Crossgar dining room from morning coffee to candlelit evening service"
+          />
+        </div>
+
+        <div class="mwb-rhythm-strip" aria-label="Service rhythm at a glance">
+          <div class="mwb-rhythm-cell">
+            <strong>Thu – Sat · 09:00 – late</strong>
+            <span>Coffee &amp; bakes from 09:00 · Small plates 12:00 – 20:30</span>
+          </div>
+          <div class="mwb-rhythm-cell">
+            <strong>Sunday · 10:00 – late</strong>
+            <span>Coffee from 10:00 · Dedicated Sunday Menu</span>
+          </div>
+          <div class="mwb-rhythm-cell">
+            <strong>Walk-ins welcome</strong>
+            <span>Drop in for wine, pints &amp; cocktails till late</span>
+          </div>
+          <div class="mwb-rhythm-cell">
+            <strong>Mon – Wed · Closed</strong>
+            <span>Reopening Thursday morning at 09:00</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="mwb-section" id="offerings" aria-labelledby="mwb-offerings-title">
+      <div class="mwb-wrap">
+        <div class="mwb-section-head">
+          <div>
+            <p class="mwb-kicker">Café, Bar &amp; Kitchen</p>
+            <h2 id="mwb-offerings-title">One room that turns gently from morning espresso to last pours.</h2>
+          </div>
+          <p>
+            Built on family hospitality right beside Magee's Wine, Maggie's welcomes morning coffee
+            regulars, long lunches over sharing boards, and unhurried evening tables.
+          </p>
+        </div>
+
+        <div class="mwb-offer-grid">
+          {MWB_OFFERINGS.map((item) => (
+            <article class="mwb-offer-card">
+              <span class="mwb-offer-tag">{item.tag}</span>
+              <h3>{item.title}</h3>
+              <p class="mwb-offer-window">{item.window}</p>
+              <p>{item.summary}</p>
+              <ul class="mwb-pill-list">
+                {item.highlights.map((h) => (
+                  <li>{h}</li>
+                ))}
+              </ul>
+              <button
+                type="button"
+                class="mwb-text-btn"
+                data-mwb-pick-sitting={item.plannerSittingId}
+              >
+                {item.ctaLabel} →
+              </button>
+            </article>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <section class="mwb-section mwb-section-claret" id="visit-planner" aria-labelledby="mwb-planner-title">
+      <div class="mwb-wrap">
+        <div class="mwb-section-head">
+          <div>
+            <p class="mwb-kicker">Interactive Service Guide</p>
+            <h2 id="mwb-planner-title">Visit &amp; Table Rhythm Planner.</h2>
+          </div>
+          <p>
+            Choose your sitting, preferred open day, party size and seating style to check kitchen
+            service times or walk-in bar availability, then pre-fill your table request.
+          </p>
+        </div>
+
+        <div class="mwb-planner-grid">
+          <div class="mwb-planner-controls">
+            <div class="mwb-ctrl-block">
+              <span class="mwb-ctrl-label" id="mwb-sitting-label">1. Choose your sitting</span>
+              <div class="mwb-chip-row" role="radiogroup" aria-labelledby="mwb-sitting-label">
+                {MWB_SITTINGS.map((s) => (
+                  <button
+                    type="button"
+                    role="radio"
+                    aria-checked={s.id === initialSitting.id ? "true" : "false"}
+                    class:list={["mwb-chip", s.id === initialSitting.id && "is-active"]}
+                    data-mwb-sitting={s.id}
+                  >
+                    {s.label}
+                  </button>
+                ))}
+              </div>
+            </div>
+
+            <div class="mwb-ctrl-block">
+              <span class="mwb-ctrl-label" id="mwb-day-label">2. Preferred open day</span>
+              <div class="mwb-chip-row" role="radiogroup" aria-labelledby="mwb-day-label">
+                {MWB_DAYS.map((day) => (
+                  <button
+                    type="button"
+                    role="radio"
+                    aria-checked={day === "Friday" ? "true" : "false"}
+                    class:list={["mwb-chip", day === "Friday" && "is-active"]}
+                    data-mwb-day={day}
+                  >
+                    {day}
+                  </button>
+                ))}
+              </div>
+              <p class="mwb-closed-note">Maggie's is closed Monday to Wednesday.</p>
+            </div>
+
+            <div class="mwb-ctrl-block">
+              <span class="mwb-ctrl-label" id="mwb-party-label">3. Party size</span>
+              <div class="mwb-chip-row" role="radiogroup" aria-labelledby="mwb-party-label">
+                {MWB_PARTY_SIZES.map((size, idx) => (
+                  <button
+                    type="button"
+                    role="radio"
+                    aria-checked={idx === 1 ? "true" : "false"}
+                    class:list={["mwb-chip", idx === 1 && "is-active"]}
+                    data-mwb-party={size}
+                  >
+                    {size}
+                  </button>
+                ))}
+              </div>
+            </div>
+
+            <div class="mwb-ctrl-block">
+              <span class="mwb-ctrl-label" id="mwb-seating-label">4. Seating preference</span>
+              <div class="mwb-chip-row" role="radiogroup" aria-labelledby="mwb-seating-label">
+                {MWB_SEATING_PREFS.map((pref) => (
+                  <button
+                    type="button"
+                    role="radio"
+                    aria-checked={pref.id === initialSeating.id ? "true" : "false"}
+                    class:list={["mwb-chip", pref.id === initialSeating.id && "is-active"]}
+                    data-mwb-seating={pref.id}
+                  >
+                    {pref.label}
+                  </button>
+                ))}
+              </div>
+            </div>
+          </div>
+
+          <div class="mwb-planner-readout" aria-live="polite">
+            <div class="mwb-readout-top">
+              <span class="mwb-status-pill" data-mwb-out-badge>{initialSitting.kitchenBadge}</span>
+              <h3 class="mwb-readout-title" data-mwb-out-title>
+                Friday · {initialSitting.label}
+              </h3>
+              <p class="mwb-readout-sub" data-mwb-out-sub>
+                3–4 guests · {initialSeating.label} · {initialSitting.timeWindow}
+              </p>
+            </div>
+
+            <dl class="mwb-ledger">
+              <div>
+                <dt>Kitchen &amp; service window</dt>
+                <dd data-mwb-out-kitchen>{initialSitting.kitchenNote}</dd>
+              </div>
+              <div>
+                <dt>Walk-ins &amp; seating note</dt>
+                <dd data-mwb-out-walkin>{initialSitting.walkInNote}</dd>
+              </div>
+              <div>
+                <dt>On the table</dt>
+                <dd data-mwb-out-menu>{initialSitting.menuFocus}</dd>
+              </div>
+              <div>
+                <dt>Group &amp; booking advice</dt>
+                <dd data-mwb-out-advice>{initialSitting.bookingGuidance}</dd>
+              </div>
+            </dl>
+
+            <button type="button" class="mwb-btn mwb-btn-brass" data-mwb-prefill>
+              Use this sitting in table enquiry
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="mwb-section mwb-section-bone" id="events" aria-labelledby="mwb-events-title">
+      <div class="mwb-wrap">
+        <div class="mwb-section-head">
+          <div>
+            <p class="mwb-kicker mwb-kicker-dark">Gatherings, Vouchers &amp; Heritage</p>
+            <h2 id="mwb-events-title">Seasonal evenings, gift vouchers and family wine roots.</h2>
+          </div>
+          <p>
+            Whether you are booking seats for an upcoming seasonal workshop, picking up a Maggie's
+            Gift Voucher, or gathering friends beside Magee's Wine, talk directly to our Crossgar
+            team.
+          </p>
+        </div>
+
+        <div class="mwb-events-grid">
+          {MWB_EVENTS.map((ev) => (
+            <article class="mwb-event-card">
+              <span class="mwb-event-eyebrow">{ev.eyebrow}</span>
+              <h3>{ev.title}</h3>
+              <p>{ev.summary}</p>
+              <button
+                type="button"
+                class="mwb-event-btn"
+                data-mwb-event-topic={ev.enquiryTopic}
+              >
+                {ev.ctaLabel} →
+              </button>
+            </article>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <section class="mwb-section" id="enquiry" aria-labelledby="mwb-enquiry-title">
+      <div class="mwb-wrap mwb-visit-grid">
+        <div class="mwb-visit-copy">
+          <p class="mwb-kicker">66 Downpatrick Street · Crossgar</p>
+          <h2 id="mwb-enquiry-title">Book a table, plan a group evening, or arrange a voucher.</h2>
+          <p>
+            Call us on <a href={MWB_CONTACT.phoneHref} style="color: var(--mwb-bone);">{MWB_CONTACT.phone}</a>{" "}
+            during opening hours or prepare your table note below. Walk-ins are always welcome for
+            drinks till late.
+          </p>
+
+          <div class="mwb-hours-card">
+            <h3>Opening &amp; Kitchen Hours</h3>
+            <dl class="mwb-hours-list">
+              {MWB_HOURS.map((row) => (
+                <div class="mwb-hours-row">
+                  <div class="mwb-hours-head">
+                    <dt>{row.days}</dt>
+                    <dd>{row.hours}</dd>
+                  </div>
+                  <p class="mwb-hours-detail">{row.detail}</p>
+                </div>
+              ))}
+            </dl>
+          </div>
+
+          <div class="mwb-contact-strip">
+            <span>{MWB_CONTACT.address}</span>
+            <span>
+              Telephone: <a href={MWB_CONTACT.phoneHref}>{MWB_CONTACT.phone}</a> · Email:{" "}
+              <a href={MWB_CONTACT.emailHref}>{MWB_CONTACT.email}</a>
+            </span>
+          </div>
+        </div>
+
+        <form class="mwb-form" data-mwb-form novalidate>
+          <div class="mwb-form-row">
+            <label class="mwb-field">
+              <span>Your name</span>
+              <input type="text" name="name" required autocomplete="name" placeholder="Full name" />
+            </label>
+            <label class="mwb-field">
+              <span>Telephone or email</span>
+              <input
+                type="text"
+                name="contact"
+                required
+                placeholder="028 / 07... or email address"
+              />
+            </label>
+          </div>
+
+          <div class="mwb-form-row">
+            <label class="mwb-field">
+              <span>Enquiry type</span>
+              <select name="enquiryType" data-mwb-type-select>
+                <option value="Evening Wine & Small Plates table">Evening Wine &amp; Small Plates table</option>
+                <option value="Lunch & Sharing Boards table">Lunch &amp; Sharing Boards table</option>
+                <option value="Morning Coffee & Bakes group">Morning Coffee &amp; Bakes group</option>
+                <option value="Sunday Menu table">Sunday Menu table</option>
+                <option value="Seasonal workshop or supper evening">Seasonal workshop or supper evening</option>
+                <option value="Gift voucher enquiry">Gift voucher enquiry</option>
+                <option value="Group drinks & wine table">Group drinks &amp; wine table</option>
+              </select>
+            </label>
+            <label class="mwb-field">
+              <span>Preferred open day &amp; time</span>
+              <input
+                type="text"
+                name="when"
+                data-mwb-when
+                placeholder="e.g. Friday around 18:30 (Thu–Sun)"
+              />
+            </label>
+          </div>
+
+          <label class="mwb-field">
+            <span>Party size, seating preference, or dietary notes</span>
+            <textarea
+              name="notes"
+              rows="5"
+              data-mwb-notes
+              placeholder="Let us know how many guests are joining, whether you are eating from the small plates or Sunday Menu, or any workshop / voucher details."
+            ></textarea>
+          </label>
+
+          <div class="mwb-form-foot">
+            <button type="submit" class="mwb-btn mwb-btn-brass">Prepare table enquiry</button>
+            <p class="mwb-status" role="status" aria-live="polite" data-mwb-status></p>
+          </div>
+        </form>
+      </div>
+    </section>
+
+    <section class="mwb-section mwb-map-section" id="location" aria-label="Maggie's Wine Bar Crossgar map">
+      <div class="mwb-wrap">
+        <LocalAreaMap
+          id="mwb-map"
+          kicker="Crossgar · County Down"
+          businessName={MWB_CONTACT.businessName}
+          address={MWB_CONTACT.shortAddress}
+          lat={MWB_CONTACT.lat}
+          lon={MWB_CONTACT.lon}
+          tone="dark"
+          spanKm={16}
+          mapHref={MWB_CONTACT.mapsHref}
+          markers={MWB_MAP_MARKERS}
+        />
+      </div>
+    </section>
+  </main>
+
+  <footer class="mwb-footer">
+    <div class="mwb-wrap mwb-footer-inner">
+      <div>
+        <strong class="mwb-footer-brand">{MWB_CONTACT.businessName}</strong>
+        <p class="mwb-footer-addr">{MWB_CONTACT.address}</p>
+      </div>
+      <div class="mwb-footer-links">
+        <a href={MWB_CONTACT.phoneHref}>{MWB_CONTACT.phone}</a>
+        <a href={MWB_CONTACT.emailHref}>{MWB_CONTACT.email}</a>
+        <a href="#visit-planner">Plan a visit</a>
+        <a href={MWB_CONTACT.mapsHref} target="_blank" rel="noopener noreferrer">Directions ↗</a>
+      </div>
+    </div>
+  </footer>
+
+  <script
+    is:inline
+    define:vars={{
+      MWB_SITTINGS,
+      MWB_SEATING_PREFS,
+      MWB_EMAIL: MWB_CONTACT.email,
+      MWB_PHONE: MWB_CONTACT.phone,
+    }}
+  >
+    (() => {
+      const sittingBtns = [...document.querySelectorAll("[data-mwb-sitting]")];
+      const dayBtns = [...document.querySelectorAll("[data-mwb-day]")];
+      const partyBtns = [...document.querySelectorAll("[data-mwb-party]")];
+      const seatingBtns = [...document.querySelectorAll("[data-mwb-seating]")];
+
+      const outBadge = document.querySelector("[data-mwb-out-badge]");
+      const outTitle = document.querySelector("[data-mwb-out-title]");
+      const outSub = document.querySelector("[data-mwb-out-sub]");
+      const outKitchen = document.querySelector("[data-mwb-out-kitchen]");
+      const outWalkin = document.querySelector("[data-mwb-out-walkin]");
+      const outMenu = document.querySelector("[data-mwb-out-menu]");
+      const outAdvice = document.querySelector("[data-mwb-out-advice]");
+
+      const prefillBtn = document.querySelector("[data-mwb-prefill]");
+      const typeSelect = document.querySelector("[data-mwb-type-select]");
+      const whenInput = document.querySelector("[data-mwb-when]");
+      const notesField = document.querySelector("[data-mwb-notes]");
+
+      let activeSitting = MWB_SITTINGS[2];
+      let activeDay = "Friday";
+      let activeParty = "3–4 guests";
+      let activeSeating = MWB_SEATING_PREFS[0];
+
+      const syncGroup = (buttons, matchFn) => {
+        buttons.forEach((btn) => {
+          const on = matchFn(btn);
+          btn.classList.toggle("is-active", on);
+          btn.setAttribute("aria-checked", on ? "true" : "false");
+        });
+      };
+
+      const renderPlanner = () => {
+        let badge = activeSitting.kitchenBadge;
+        let kitchenText = activeSitting.kitchenNote;
+        let walkInText = activeSitting.walkInNote;
+        let adviceText = activeSitting.bookingGuidance;
+
+        if (activeSeating.id === "drinks") {
+          badge = "Walk-In Drinks Welcome Till Late";
+          walkInText =
+            "Walk-ins are welcome for wine, pints and cocktails without a booking. Arrive whenever suits you on " +
+            activeDay +
+            ".";
+        } else if (activeSeating.id === "private") {
+          badge = "Private Group, Workshop or Voucher";
+          adviceText =
+            "Share your preferred date, guest count and whether you are enquiring about a group table, workshop or gift voucher.";
+        }
+
+        if (activeDay === "Sunday" && (activeSitting.id === "lunch" || activeSitting.id === "evening")) {
+          badge = "Sunday Menu · Coffee From 10:00";
+          kitchenText =
+            "On Sunday we open at 10:00 for Groupwork coffee and serve our Sunday Menu (Thursday–Saturday small plates run 12:00–20:30). Walk-ins remain welcome for drinks till late.";
+        } else if (activeDay !== "Sunday" && activeSitting.id === "sunday") {
+          badge = "Sunday Menu Runs Sundays Only";
+          kitchenText =
+            "Our Sunday Menu is served on Sunday (from 10:00 for coffee). On " +
+            activeDay +
+            ", coffee and bakes begin at 09:00 and small plates & sharing boards run 12:00–20:30.";
+        }
+
+        if (activeParty === "7 guests" || activeParty === "8+ guests") {
+          adviceText =
+            "For " +
+            activeParty +
+            ", booking ahead is strongly recommended so we can set a single table together (or arrange a group wine & sharing-board sitting).";
+        }
+
+        if (outBadge) outBadge.textContent = badge;
+        if (outTitle) outTitle.textContent = `${activeDay} · ${activeSitting.label}`;
+        if (outSub) outSub.textContent = `${activeParty} · ${activeSeating.label} · ${activeSitting.timeWindow}`;
+        if (outKitchen) outKitchen.textContent = kitchenText;
+        if (outWalkin) outWalkin.textContent = walkInText;
+        if (outMenu) outMenu.textContent = activeSitting.menuFocus;
+        if (outAdvice) outAdvice.textContent = adviceText;
+      };
+
+      const selectSittingById = (sittingId) => {
+        const found = MWB_SITTINGS.find((s) => s.id === sittingId);
+        if (!found) return;
+        activeSitting = found;
+        if (found.id === "sunday") {
+          activeDay = "Sunday";
+          syncGroup(dayBtns, (b) => b.dataset.mwbDay === activeDay);
+        } else if (activeDay === "Sunday" && (found.id === "lunch" || found.id === "evening")) {
+          activeDay = "Friday";
+          syncGroup(dayBtns, (b) => b.dataset.mwbDay === activeDay);
+        }
+        syncGroup(sittingBtns, (b) => b.dataset.mwbSitting === found.id);
+        renderPlanner();
+      };
+
+      sittingBtns.forEach((btn) => {
+        btn.addEventListener("click", () => {
+          if (btn.dataset.mwbSitting) selectSittingById(btn.dataset.mwbSitting);
+        });
+      });
+
+      document.querySelectorAll("[data-mwb-pick-sitting]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const sid = btn.dataset.mwbPickSitting;
+          if (sid) selectSittingById(sid);
+          document.getElementById("visit-planner")?.scrollIntoView({ behavior: "smooth" });
+        });
+      });
+
+      dayBtns.forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const day = btn.dataset.mwbDay;
+          if (!day) return;
+          activeDay = day;
+          if (day === "Sunday" && (activeSitting.id === "lunch" || activeSitting.id === "evening")) {
+            const sun = MWB_SITTINGS.find((s) => s.id === "sunday");
+            if (sun) {
+              activeSitting = sun;
+              syncGroup(sittingBtns, (b) => b.dataset.mwbSitting === sun.id);
+            }
+          }
+          syncGroup(dayBtns, (b) => b.dataset.mwbDay === day);
+          renderPlanner();
+        });
+      });
+
+      partyBtns.forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const p = btn.dataset.mwbParty;
+          if (!p) return;
+          activeParty = p;
+          syncGroup(partyBtns, (b) => b.dataset.mwbParty === p);
+          renderPlanner();
+        });
+      });
+
+      seatingBtns.forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const found = MWB_SEATING_PREFS.find((s) => s.id === btn.dataset.mwbSeating);
+          if (!found) return;
+          activeSeating = found;
+          syncGroup(seatingBtns, (b) => b.dataset.mwbSeating === found.id);
+          renderPlanner();
+        });
+      });
+
+      prefillBtn?.addEventListener("click", () => {
+        if (typeSelect) {
+          if (activeSeating.id === "private") {
+            typeSelect.value = "Group drinks & wine table";
+          } else if (activeSitting.id === "morning") {
+            typeSelect.value = "Morning Coffee & Bakes group";
+          } else if (activeSitting.id === "lunch") {
+            typeSelect.value = "Lunch & Sharing Boards table";
+          } else if (activeSitting.id === "sunday" || activeDay === "Sunday") {
+            typeSelect.value = "Sunday Menu table";
+          } else {
+            typeSelect.value = "Evening Wine & Small Plates table";
+          }
+          typeSelect.dispatchEvent(new Event("change", { bubbles: true }));
+        }
+        if (whenInput) {
+          whenInput.value = `${activeDay} — ${activeSitting.shortLabel}`;
+        }
+        if (notesField) {
+          notesField.value = [
+            `Preferred day: ${activeDay}`,
+            `Sitting: ${activeSitting.label} (${activeSitting.timeWindow})`,
+            `Party size: ${activeParty}`,
+            `Seating preference: ${activeSeating.label}`,
+          ].join("\n");
+        }
+        document.getElementById("enquiry")?.scrollIntoView({ behavior: "smooth" });
+      });
+
+      document.querySelectorAll("[data-mwb-event-topic]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const topic = btn.dataset.mwbEventTopic || "";
+          if (typeSelect && topic) {
+            typeSelect.value = topic;
+            typeSelect.dispatchEvent(new Event("change", { bubbles: true }));
+          }
+          if (notesField) {
+            notesField.value = `Enquiry regarding: ${topic}\nPlease share upcoming availability or voucher details.`;
+          }
+          document.getElementById("enquiry")?.scrollIntoView({ behavior: "smooth" });
+        });
+      });
+
+      renderPlanner();
+
+      /* Table, group & voucher enquiry submission */
+      const form = document.querySelector("[data-mwb-form]");
+      const statusEl = document.querySelector("[data-mwb-status]");
+      form?.addEventListener("submit", (e) => {
+        e.preventDefault();
+        if (!form.reportValidity()) return;
+        const fd = new FormData(form);
+        const name = String(fd.get("name") || "").trim();
+        const enquiryType = String(fd.get("enquiryType") || "Table enquiry");
+        const subject = `Maggie's Wine Bar & Café — ${enquiryType} (${name})`;
+        const body = [
+          `Name: ${name}`,
+          `Contact: ${fd.get("contact") || ""}`,
+          `Enquiry type: ${enquiryType}`,
+          `Preferred day & time: ${fd.get("when") || "Flexible (Thu–Sun)"}`,
+          "",
+          String(fd.get("notes") || "No additional notes."),
+        ].join("\n");
+
+        const ev = new CustomEvent("mm:enquiry", {
+          cancelable: true,
+          detail: {
+            to: MWB_EMAIL,
+            subject,
+            body,
+            url: `mailto:${MWB_EMAIL}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`,
+          },
+        });
+        const notHandled = window.dispatchEvent(ev);
+        if (notHandled && statusEl) {
+          statusEl.textContent = `Table enquiry ready for ${MWB_EMAIL} — or call ${MWB_PHONE}.`;
+        }
+      });
+    })();
+  </script>
+</ConceptLayout>

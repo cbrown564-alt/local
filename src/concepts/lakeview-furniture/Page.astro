@@ -1,0 +1,544 @@
+---
+import ConceptLayout from "../_shell/ConceptLayout.astro";
+import LocalAreaMap from "../_shell/LocalAreaMap.astro";
+import StateMorphStage from "../_shell/StateMorphStage.astro";
+import {
+  LVF_COLLECTIONS,
+  LVF_CONTACT,
+  LVF_FIT_PRESETS,
+  LVF_MAP_MARKERS,
+  LVF_UPHOLSTERY_STATES,
+} from "./content";
+import "./styles.css";
+
+const initialPreset = LVF_FIT_PRESETS[0];
+---
+
+<ConceptLayout
+  title="Lakeview Furniture — Sofas, Beds & Fitted Bedrooms in Killyleagh"
+  slug="lakeview-furniture"
+  bodyClass="concept-page lvf-page"
+  businessName={LVF_CONTACT.businessName}
+  town="Killyleagh"
+  bannerNote="Upholstery fabric visualisations are architectural previews. Enquiries prepare a showroom brief for sharine.lakeviewfurniture@outlook.com."
+>
+  <header class="lvf-header">
+    <div class="lvf-header-inner">
+      <a class="lvf-brand" href="#top">
+        <span class="lvf-brand-mark" aria-hidden="true">LF</span>
+        <span class="lvf-brand-text">
+          <strong>Lakeview Furniture</strong>
+          <span>Killyleagh · Since {LVF_CONTACT.founded}</span>
+        </span>
+      </a>
+
+      <nav class="lvf-nav" aria-label="Primary">
+        <a href="#collections">Showroom Collections</a>
+        <a href="#room-fit">Room Fit Checker</a>
+        <a href="#showroom">Visit Catherine Street</a>
+        <a href="#location">Directions</a>
+      </nav>
+
+      <div class="lvf-header-actions">
+        <a class="lvf-tel" href={LVF_CONTACT.phoneHref}>{LVF_CONTACT.phone}</a>
+        <a class="lvf-btn lvf-btn-primary" href="#showroom">Enquire now</a>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="lvf-hero" aria-labelledby="lvf-hero-title">
+      <div class="lvf-wrap">
+        <div class="lvf-hero-head">
+          <h1 id="lvf-hero-title">
+            Sofas, beds and fitted bedrooms<br /><mark>for Killyleagh homes.</mark>
+          </h1>
+          <div class="lvf-hero-copy">
+            <p>
+              Family-run on Catherine Street since 1974. Compare upholstery tones in daylight, test
+              your room clearance below, and arrange local County Down delivery.
+            </p>
+            <a class="lvf-btn lvf-btn-primary" href="#room-fit">Check your room fit</a>
+          </div>
+        </div>
+
+        <div class="lvf-stage-frame">
+          <StateMorphStage
+            states={LVF_UPHOLSTERY_STATES}
+            mode="swatches"
+            enableSplit={true}
+            alt="Three-seater lakeside living room sofa previewed across velvet, bouclé, leather, and slate linen upholstery finishes"
+            aspect="16 / 9"
+            accentHex="#24483F"
+            caption="Showroom upholstery visualisation — switch finishes or use Split Compare"
+          />
+        </div>
+      </div>
+    </section>
+
+    <section class="lvf-section lvf-section-white" id="collections" aria-labelledby="lvf-col-title">
+      <div class="lvf-wrap">
+        <div class="lvf-section-head">
+          <h2 id="lvf-col-title">Furniture selected for every room in the house.</h2>
+          <p>
+            From pocket-sprung mattresses and wall-to-wall fitted wardrobes to extending oak dining
+            sets, see fabrics and finishes in person at our Killyleagh showroom.
+          </p>
+        </div>
+
+        <div class="lvf-filter-bar" role="tablist" aria-label="Filter collections by room">
+          <button
+            type="button"
+            role="tab"
+            aria-selected="true"
+            class="lvf-filter-tab is-active"
+            data-lvf-filter="all"
+          >
+            All rooms
+          </button>
+          <button
+            type="button"
+            role="tab"
+            aria-selected="false"
+            class="lvf-filter-tab"
+            data-lvf-filter="lounge"
+          >
+            Lounge
+          </button>
+          <button
+            type="button"
+            role="tab"
+            aria-selected="false"
+            class="lvf-filter-tab"
+            data-lvf-filter="bedroom"
+          >
+            Bedroom
+          </button>
+          <button
+            type="button"
+            role="tab"
+            aria-selected="false"
+            class="lvf-filter-tab"
+            data-lvf-filter="dining"
+          >
+            Kitchen &amp; Dining
+          </button>
+        </div>
+
+        <div class="lvf-collections-grid">
+          {LVF_COLLECTIONS.map((item) => (
+            <article class="lvf-col-item" data-lvf-card data-room={item.room}>
+              <span class="lvf-col-room">{item.roomLabel}</span>
+              <h3>{item.title}</h3>
+              <p>{item.summary}</p>
+              <ul class="lvf-col-list">
+                {item.highlights.map((h) => (
+                  <li>{h}</li>
+                ))}
+              </ul>
+              <button
+                type="button"
+                class="lvf-col-action"
+                data-lvf-jump-fit={item.plannerId}
+              >
+                Size this for your room →
+              </button>
+            </article>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <section class="lvf-section lvf-section-emerald" id="room-fit" aria-labelledby="lvf-fit-title">
+      <div class="lvf-wrap">
+        <div class="lvf-section-head">
+          <h2 id="lvf-fit-title">Room Fit &amp; Delivery Access Checker.</h2>
+          <p>
+            Dial in your floor measurements and narrowest doorway width before visiting Killyleagh
+            so we can point you straight to suites, beds, or wardrobes that fit comfortably.
+          </p>
+        </div>
+
+        <div class="lvf-planner-grid">
+          <div class="lvf-controls">
+            <div>
+              <span class="lvf-ctrl-label" id="lvf-piece-lbl">Furniture type</span>
+              <div class="lvf-segmented" role="radiogroup" aria-labelledby="lvf-piece-lbl">
+                {LVF_FIT_PRESETS.map((p, idx) => (
+                  <button
+                    type="button"
+                    role="radio"
+                    aria-checked={idx === 0 ? "true" : "false"}
+                    class:list={["lvf-seg-btn", idx === 0 && "is-active"]}
+                    data-lvf-preset={p.id}
+                  >
+                    {p.label}
+                  </button>
+                ))}
+              </div>
+            </div>
+
+            <div>
+              <label class="lvf-ctrl-label" for="lvf-room-w">
+                <span>Room width</span>
+                <strong data-lvf-w-val>{(initialPreset.defaultW / 100).toFixed(1)} m</strong>
+              </label>
+              <input
+                id="lvf-room-w"
+                class="lvf-range"
+                type="range"
+                min="240"
+                max="700"
+                step="10"
+                value={String(initialPreset.defaultW)}
+                data-lvf-w
+              />
+            </div>
+
+            <div>
+              <label class="lvf-ctrl-label" for="lvf-room-d">
+                <span>Room depth</span>
+                <strong data-lvf-d-val>{(initialPreset.defaultD / 100).toFixed(1)} m</strong>
+              </label>
+              <input
+                id="lvf-room-d"
+                class="lvf-range"
+                type="range"
+                min="220"
+                max="650"
+                step="10"
+                value={String(initialPreset.defaultD)}
+                data-lvf-d
+              />
+            </div>
+
+            <div>
+              <label class="lvf-ctrl-label" for="lvf-door">
+                <span>Narrowest doorway or stair turn</span>
+                <strong data-lvf-door-val>80 cm</strong>
+              </label>
+              <input
+                id="lvf-door"
+                class="lvf-range"
+                type="range"
+                min="64"
+                max="100"
+                step="2"
+                value="80"
+                data-lvf-door
+              />
+            </div>
+          </div>
+
+          <div class="lvf-output-panel" aria-live="polite">
+            <div class="lvf-output-head">
+              <strong data-lvf-area>15.1 m² room footprint</strong>
+              <span data-lvf-summary>Sofa or Corner Suite · 4.2 m × 3.6 m</span>
+            </div>
+
+            <dl class="lvf-ledger">
+              <div>
+                <dt>Suggested scale</dt>
+                <dd data-lvf-rec>{initialPreset.scaleRules[1].recommendation}</dd>
+              </div>
+              <div>
+                <dt>Target dimensions</dt>
+                <dd data-lvf-foot>{initialPreset.scaleRules[1].footprint}</dd>
+              </div>
+              <div>
+                <dt>Delivery access check</dt>
+                <dd data-lvf-access>Standard doorway clearance — full-frame delivery suitable.</dd>
+              </div>
+              <div>
+                <dt>Walkway &amp; layout note</dt>
+                <dd data-lvf-note>{initialPreset.clearanceNote}</dd>
+              </div>
+            </dl>
+
+            <button type="button" class="lvf-btn lvf-btn-light" data-lvf-prefill>
+              Attach room measurements to showroom enquiry
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="lvf-section" id="showroom" aria-labelledby="lvf-visit-title">
+      <div class="lvf-wrap lvf-visit-grid">
+        <div class="lvf-visit-details">
+          <h2 id="lvf-visit-title">Visit our Catherine Street showroom in Killyleagh.</h2>
+          <p>
+            Bring paint cards, room measurements, or floor photos. Our family team has helped
+            households across Killyleagh, Downpatrick, Crossgar, and Saintfield choose lasting
+            furniture since 1974.
+          </p>
+
+          <ul class="lvf-facts-list">
+            <li>
+              <strong>Showroom</strong>
+              <span>{LVF_CONTACT.shortAddress}</span>
+            </li>
+            <li>
+              <strong>Telephone</strong>
+              <a href={LVF_CONTACT.phoneHref}>{LVF_CONTACT.phone}</a>
+            </li>
+            <li>
+              <strong>Email</strong>
+              <a href={LVF_CONTACT.emailHref}>{LVF_CONTACT.email}</a>
+            </li>
+            <li>
+              <strong>Local delivery</strong>
+              <span>Prompt delivery across County Down</span>
+            </li>
+          </ul>
+        </div>
+
+        <form class="lvf-form" data-lvf-form novalidate>
+          <div class="lvf-form-row">
+            <label class="lvf-field">
+              <span>Your name</span>
+              <input type="text" name="name" required autocomplete="name" placeholder="Full name" />
+            </label>
+            <label class="lvf-field">
+              <span>Phone or email</span>
+              <input type="text" name="contact" required placeholder="028 / 07... or email" />
+            </label>
+          </div>
+
+          <div class="lvf-form-row">
+            <label class="lvf-field">
+              <span>Room or collection</span>
+              <select name="department" data-lvf-dept>
+                <option value="Sofas, Corner Suites & Recliners">Sofas, Corner Suites &amp; Recliners</option>
+                <option value="Beds & Mattresses">Beds &amp; Mattresses</option>
+                <option value="Fitted & Freestanding Wardrobes">Fitted &amp; Freestanding Wardrobes</option>
+                <option value="Dining Tables & Chairs">Dining Tables &amp; Chairs</option>
+                <option value="Coffee Tables, Consoles & Storage">Coffee Tables, Consoles &amp; Storage</option>
+              </select>
+            </label>
+            <label class="lvf-field">
+              <span>Delivery town or postcode</span>
+              <input type="text" name="town" placeholder="e.g. Killyleagh, Downpatrick, Crossgar" />
+            </label>
+          </div>
+
+          <label class="lvf-field">
+            <span>Measurements, fabric preference, or showroom question</span>
+            <textarea
+              name="notes"
+              rows="5"
+              data-lvf-notes
+              placeholder="Share room dimensions, preferred upholstery tones, or pieces you would like to view."
+            ></textarea>
+          </label>
+
+          <div class="lvf-form-foot">
+            <button type="submit" class="lvf-btn lvf-btn-primary">
+              Prepare showroom enquiry
+            </button>
+            <p class="lvf-status" role="status" aria-live="polite" data-lvf-status></p>
+          </div>
+        </form>
+      </div>
+    </section>
+
+    <section class="lvf-section lvf-section-white" id="location" aria-label="Lakeview Furniture Killyleagh map">
+      <div class="lvf-wrap">
+        <LocalAreaMap
+          id="lvf-map"
+          kicker="Killyleagh Showroom"
+          businessName={LVF_CONTACT.businessName}
+          address={LVF_CONTACT.shortAddress}
+          lat={LVF_CONTACT.lat}
+          lon={LVF_CONTACT.lon}
+          tone="light"
+          spanKm={16}
+          mapHref={LVF_CONTACT.mapsHref}
+          markers={LVF_MAP_MARKERS}
+        />
+      </div>
+    </section>
+  </main>
+
+  <footer class="lvf-footer">
+    <div class="lvf-wrap lvf-footer-inner">
+      <div>
+        <strong class="lvf-footer-brand">{LVF_CONTACT.businessName}</strong>
+        <p class="lvf-footer-addr">{LVF_CONTACT.address}</p>
+      </div>
+      <div class="lvf-footer-links">
+        <a href={LVF_CONTACT.phoneHref}>{LVF_CONTACT.phone}</a>
+        <a href={LVF_CONTACT.emailHref}>{LVF_CONTACT.email}</a>
+        <a href="#room-fit">Room Fit Checker</a>
+        <a href={LVF_CONTACT.mapsHref} target="_blank" rel="noopener noreferrer">Directions ↗</a>
+      </div>
+    </div>
+  </footer>
+
+  <script
+    is:inline
+    define:vars={{
+      LVF_FIT_PRESETS,
+      LVF_EMAIL: LVF_CONTACT.email,
+      LVF_PHONE: LVF_CONTACT.phone,
+    }}
+  >
+    (() => {
+      /* Room filter tabs */
+      const tabs = [...document.querySelectorAll("[data-lvf-filter]")];
+      const cards = [...document.querySelectorAll("[data-lvf-card]")];
+      tabs.forEach((tab) => {
+        tab.addEventListener("click", () => {
+          const room = tab.dataset.lvfFilter;
+          tabs.forEach((t) => {
+            const on = t === tab;
+            t.classList.toggle("is-active", on);
+            t.setAttribute("aria-selected", on ? "true" : "false");
+          });
+          cards.forEach((card) => {
+            card.hidden = room !== "all" && card.dataset.room !== room;
+          });
+        });
+      });
+
+      /* Room Fit & Delivery Access Checker */
+      const presetBtns = [...document.querySelectorAll("[data-lvf-preset]")];
+      const wInput = document.querySelector("[data-lvf-w]");
+      const dInput = document.querySelector("[data-lvf-d]");
+      const doorInput = document.querySelector("[data-lvf-door]");
+      const wVal = document.querySelector("[data-lvf-w-val]");
+      const dVal = document.querySelector("[data-lvf-d-val]");
+      const doorVal = document.querySelector("[data-lvf-door-val]");
+      const areaOut = document.querySelector("[data-lvf-area]");
+      const summaryOut = document.querySelector("[data-lvf-summary]");
+      const recOut = document.querySelector("[data-lvf-rec]");
+      const footOut = document.querySelector("[data-lvf-foot]");
+      const accessOut = document.querySelector("[data-lvf-access]");
+      const noteOut = document.querySelector("[data-lvf-note]");
+      const prefillBtn = document.querySelector("[data-lvf-prefill]");
+      const deptSelect = document.querySelector("[data-lvf-dept]");
+      const notesField = document.querySelector("[data-lvf-notes]");
+
+      let activePreset = LVF_FIT_PRESETS[0];
+
+      const renderFit = () => {
+        const wCm = Number(wInput?.value || activePreset.defaultW);
+        const dCm = Number(dInput?.value || activePreset.defaultD);
+        const doorCm = Number(doorInput?.value || 80);
+        const wM = wCm / 100;
+        const dM = dCm / 100;
+        const area = wM * dM;
+
+        if (wVal) wVal.textContent = `${wM.toFixed(1)} m`;
+        if (dVal) dVal.textContent = `${dM.toFixed(1)} m`;
+        if (doorVal) doorVal.textContent = `${doorCm} cm`;
+        if (areaOut) areaOut.textContent = `${area.toFixed(1)} m² room footprint`;
+        if (summaryOut) summaryOut.textContent = `${activePreset.label} · ${wM.toFixed(1)} m × ${dM.toFixed(1)} m`;
+
+        const rule =
+          activePreset.scaleRules.find((r) => area <= r.maxArea) ||
+          activePreset.scaleRules[activePreset.scaleRules.length - 1];
+        if (recOut) recOut.textContent = rule.recommendation;
+        if (footOut) footOut.textContent = rule.footprint;
+        if (noteOut) noteOut.textContent = activePreset.clearanceNote;
+
+        if (accessOut) {
+          if (doorCm < activePreset.minDoor) {
+            accessOut.textContent = `Tight access (${doorCm} cm): ask us about split-frame sofas, zip-and-link bases, or flat-pack wardrobe assembly.`;
+          } else {
+            accessOut.textContent = `Good doorway clearance (${doorCm} cm) for standard County Down room-of-choice delivery.`;
+          }
+        }
+      };
+
+      const pickPreset = (id) => {
+        const found = LVF_FIT_PRESETS.find((p) => p.id === id);
+        if (!found) return;
+        activePreset = found;
+        if (wInput) wInput.value = String(found.defaultW);
+        if (dInput) dInput.value = String(found.defaultD);
+        presetBtns.forEach((b) => {
+          const on = b.dataset.lvfPreset === id;
+          b.classList.toggle("is-active", on);
+          b.setAttribute("aria-checked", on ? "true" : "false");
+        });
+        renderFit();
+      };
+
+      presetBtns.forEach((btn) => {
+        btn.addEventListener("click", () => {
+          if (btn.dataset.lvfPreset) pickPreset(btn.dataset.lvfPreset);
+        });
+      });
+
+      document.querySelectorAll("[data-lvf-jump-fit]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          if (btn.dataset.lvfJumpFit) pickPreset(btn.dataset.lvfJumpFit);
+          document.getElementById("room-fit")?.scrollIntoView({ behavior: "smooth" });
+        });
+      });
+
+      [wInput, dInput, doorInput].forEach((el) => el?.addEventListener("input", renderFit));
+
+      prefillBtn?.addEventListener("click", () => {
+        const wM = (Number(wInput?.value || activePreset.defaultW) / 100).toFixed(1);
+        const dM = (Number(dInput?.value || activePreset.defaultD) / 100).toFixed(1);
+        const doorCm = Number(doorInput?.value || 80);
+        if (deptSelect) {
+          const map = {
+            sofa: "Sofas, Corner Suites & Recliners",
+            bed: "Beds & Mattresses",
+            wardrobe: "Fitted & Freestanding Wardrobes",
+            dining: "Dining Tables & Chairs",
+          };
+          deptSelect.value = map[activePreset.id] || deptSelect.value;
+        }
+        if (notesField) {
+          notesField.value = [
+            `Room fit plan: ${activePreset.label}`,
+            `Room dimensions: ${wM} m × ${dM} m`,
+            `Narrowest doorway / turn: ${doorCm} cm`,
+            `Suggested scale: ${recOut?.textContent || ""}`,
+          ].join("\n");
+        }
+        document.getElementById("showroom")?.scrollIntoView({ behavior: "smooth" });
+      });
+
+      renderFit();
+
+      /* Showroom enquiry form */
+      const form = document.querySelector("[data-lvf-form]");
+      const statusEl = document.querySelector("[data-lvf-status]");
+      form?.addEventListener("submit", (e) => {
+        e.preventDefault();
+        if (!form.reportValidity()) return;
+        const fd = new FormData(form);
+        const name = String(fd.get("name") || "").trim();
+        const dept = String(fd.get("department") || "Furniture enquiry");
+        const subject = `Lakeview Furniture enquiry — ${dept} (${name})`;
+        const body = [
+          `Name: ${name}`,
+          `Contact: ${fd.get("contact") || ""}`,
+          `Collection: ${dept}`,
+          `Town / Postcode: ${fd.get("town") || "Not stated"}`,
+          "",
+          String(fd.get("notes") || "No additional notes."),
+        ].join("\n");
+
+        const ev = new CustomEvent("mm:enquiry", {
+          cancelable: true,
+          detail: {
+            to: LVF_EMAIL,
+            subject,
+            body,
+            url: `mailto:${LVF_EMAIL}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`,
+          },
+        });
+        const notHandled = window.dispatchEvent(ev);
+        if (notHandled && statusEl) {
+          statusEl.textContent = `Showroom brief prepared for ${LVF_EMAIL} — or call ${LVF_PHONE}.`;
+        }
+      });
+    })();
+  </script>
+</ConceptLayout>

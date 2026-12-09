@@ -1,0 +1,627 @@
+---
+import ConceptLayout from "../_shell/ConceptLayout.astro";
+import LocalAreaMap from "../_shell/LocalAreaMap.astro";
+import {
+  TWG_CONTACT,
+  TWG_DESIGNERS,
+  TWG_EXPERIENCE_PILLARS,
+  TWG_HOURS,
+  TWG_MAP_MARKERS,
+  TWG_MOOD_FILTERS,
+  TWG_SEASONS,
+  TWG_WINDOWS,
+} from "./content";
+import "./styles.css";
+---
+
+<ConceptLayout
+  title="The White Gallery — Luxury Bridal Boutique, Burren, Co. Down"
+  slug="the-white-gallery"
+  bodyClass="concept-page twg-page"
+  businessName={TWG_CONTACT.businessName}
+  town={TWG_CONTACT.town}
+  bannerNote="Salon interior and couture silk plates are gallery visualisations. Appointment requests prepare a private fitting enquiry for hello@thewhitegalleryboutique.co.uk."
+>
+  <header class="twg-header">
+    <div class="twg-header-inner">
+      <a class="twg-brand" href="#top">
+        <strong>The White Gallery</strong>
+        <span>Burren · Co. Down</span>
+      </a>
+
+      <nav class="twg-nav" aria-label="Primary">
+        <a href="#designers">Designers</a>
+        <a href="#concierge">Shortlist</a>
+        <a href="#experience">The Salon</a>
+        <a href="#appointments">Appointments</a>
+        <a href="#location">Burren</a>
+      </nav>
+
+      <div class="twg-header-actions">
+        <a class="twg-tel" href={TWG_CONTACT.phoneHref}>{TWG_CONTACT.phone}</a>
+        <a class="twg-btn twg-btn--ink twg-btn--sm twg-header-cta" href="#appointments">
+          Book Fitting
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="twg-hero" aria-labelledby="twg-hero-title">
+      <div class="twg-wrap">
+        <div class="twg-hero-head">
+          <p class="twg-eyebrow">Burren · County Down · Private Bridal Salon</p>
+          <h1 id="twg-hero-title">Where modern fashion meets Irish bridal couture.</h1>
+          <p class="twg-hero-lead">
+            An intimate destination bridal gallery set in the County Down countryside, exclusive Irish
+            stockist of Vivienne Westwood, Danielle Frankel, Halfpenny London, and five directional
+            international houses.
+          </p>
+          <div class="twg-hero-actions">
+            <a class="twg-btn twg-btn--ink" href="#designers">Curate your fitting shortlist</a>
+            <a class="twg-btn twg-btn--outline" href="#appointments">Request private appointment</a>
+          </div>
+        </div>
+
+        <figure class="twg-hero-plate">
+          <img
+            src="/media/concepts/the-white-gallery/salon-hero.webp"
+            alt="Sunlit gallery-style bridal boutique with sculptural ivory gowns draped on minimal brass rails and warm plaster walls"
+            width="1600"
+            height="900"
+            loading="eager"
+          />
+          <figcaption>Bridal salon gallery visualisation, Burren, Co. Down.</figcaption>
+        </figure>
+
+        <div class="twg-monograph-strip">
+          <div class="twg-strip-cell">
+            <span>Exclusive Irish Edit</span>
+            <strong>8 International Houses</strong>
+            <small>Plus four curated accessory edits</small>
+          </div>
+          <div class="twg-strip-cell">
+            <span>Collection Guide</span>
+            <strong>{TWG_CONTACT.priceGuide}</strong>
+            <small>Across the designer gown roster</small>
+          </div>
+          <div class="twg-strip-cell">
+            <span>Vivienne Westwood</span>
+            <strong>{TWG_CONTACT.westwoodGuide}</strong>
+            <small>Made-to-order London semi-couture</small>
+          </div>
+          <div class="twg-strip-cell">
+            <span>Location</span>
+            <strong>Burren, Co. Down</strong>
+            <small>55 mins Belfast · Approx. 1 hr Dublin Airport</small>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="twg-section twg-section--silk" id="designers" aria-labelledby="twg-designers-title">
+      <div class="twg-wrap">
+        <div class="twg-section-head">
+          <div>
+            <p class="twg-kicker">Exclusive Designer Roster &amp; Styling Edits</p>
+            <h2 id="twg-designers-title">Filter the houses and build your private fitting edit.</h2>
+          </div>
+          <p>
+            Browse by silhouette mood and tap any bridal house or accessory edit below to add it to
+            your personal appointment shortlist.
+          </p>
+        </div>
+
+        <div class="twg-filter-bar">
+          <div class="twg-filter-pills" role="group" aria-label="Filter designers by aesthetic mood">
+            {TWG_MOOD_FILTERS.map((filter, idx) => (
+              <button
+                type="button"
+                class:list={["twg-filter-btn", idx === 0 && "is-active"]}
+                aria-pressed={idx === 0 ? "true" : "false"}
+                data-twg-filter={filter.id}
+              >
+                {filter.label}
+              </button>
+            ))}
+          </div>
+          <span class="twg-roster-meta" data-twg-visible-count>
+            Showing all {TWG_DESIGNERS.length} houses &amp; styling edits
+          </span>
+        </div>
+
+        <div class="twg-roster-grid" data-twg-roster>
+          {TWG_DESIGNERS.map((house) => (
+            <button
+              type="button"
+              class:list={["twg-house-card", house.defaultSelected && "is-selected"]}
+              aria-pressed={house.defaultSelected ? "true" : "false"}
+              data-twg-house={house.id}
+              data-twg-name={house.name}
+              data-twg-mood={house.mood}
+              data-twg-guide={house.guide}
+            >
+              <div>
+                <div class="twg-house-top">
+                  <span class="twg-house-num">{house.index}</span>
+                  <span class="twg-house-badge">{house.badge}</span>
+                </div>
+                <strong class="twg-house-name">{house.name}</strong>
+                <span class="twg-house-summary">{house.summary}</span>
+              </div>
+
+              <div class="twg-house-foot">
+                <span class="twg-house-guide">{house.guide}</span>
+                <span class="twg-house-action" data-twg-action>
+                  {house.defaultSelected ? "In Shortlist ✓" : "+ Add"}
+                </span>
+              </div>
+            </button>
+          ))}
+        </div>
+
+        <div class="twg-concierge" id="concierge">
+          <div>
+            <p class="twg-kicker twg-kicker--light">Private Styling Concierge</p>
+            <h3>Your Burren Fitting Shortlist</h3>
+            <p class="twg-concierge-copy">
+              Select the bridal houses and finishing edits you would love to try during your private
+              one-on-one salon session.
+            </p>
+
+            <div class="twg-shortlist-head">
+              <span class="twg-shortlist-count" data-twg-count>2 houses selected</span>
+              <button type="button" class="twg-clear-btn" data-twg-clear>Clear shortlist</button>
+            </div>
+
+            <div class="twg-shortlist-tags" aria-live="polite" data-twg-tags></div>
+          </div>
+
+          <div class="twg-concierge-controls">
+            <div class="twg-ctrl-group">
+              <span class="twg-ctrl-label" id="twg-season-label">Wedding Season</span>
+              <div class="twg-choice-wrap" role="radiogroup" aria-labelledby="twg-season-label">
+                {TWG_SEASONS.map((season, idx) => (
+                  <button
+                    type="button"
+                    role="radio"
+                    aria-checked={idx === 1 ? "true" : "false"}
+                    class:list={["twg-choice-chip", idx === 1 && "is-active"]}
+                    data-twg-season={season}
+                  >
+                    {season}
+                  </button>
+                ))}
+              </div>
+            </div>
+
+            <div class="twg-ctrl-group">
+              <span class="twg-ctrl-label" id="twg-window-label">Preferred Appointment Window</span>
+              <div class="twg-choice-wrap" role="radiogroup" aria-labelledby="twg-window-label">
+                {TWG_WINDOWS.map((win, idx) => (
+                  <button
+                    type="button"
+                    role="radio"
+                    aria-checked={idx === 1 ? "true" : "false"}
+                    class:list={["twg-choice-chip", idx === 1 && "is-active"]}
+                    data-twg-window={win}
+                  >
+                    {win}
+                  </button>
+                ))}
+              </div>
+            </div>
+
+            <button type="button" class="twg-btn twg-btn--alabaster twg-btn--full" data-twg-send>
+              Send Shortlist to Appointment Request →
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="twg-section" id="experience" aria-labelledby="twg-experience-title">
+      <div class="twg-wrap twg-feature-grid">
+        <figure class="twg-portrait-figure">
+          <img
+            src="/media/concepts/the-white-gallery/silk-detail.webp"
+            alt="Close editorial study of draped ivory silk satin couture bodice folds in soft natural daylight"
+            width="895"
+            height="1120"
+            loading="lazy"
+          />
+          <figcaption>Draped bridal silk couture detail visualisation.</figcaption>
+        </figure>
+
+        <div class="twg-feature-copy">
+          <p class="twg-kicker">The Private Burren Experience</p>
+          <h2 id="twg-experience-title">Unhurried one-on-one styling in County Down.</h2>
+          <p class="twg-feature-lead">
+            Set quietly on Upper Burren Road near Carlingford Lough, The White Gallery welcomes brides
+            from across Ireland and beyond for private appointments dedicated solely to one bride at a
+            time. Our designer gown collection ranges from {TWG_CONTACT.priceGuide}, with made-to-order
+            Vivienne Westwood semi-couture tailored in London from {TWG_CONTACT.westwoodGuide}.
+          </p>
+
+          <div class="twg-pillars">
+            {TWG_EXPERIENCE_PILLARS.map((pillar) => (
+              <article class="twg-pillar">
+                <span class="twg-pillar-num">{pillar.num}</span>
+                <div>
+                  <h3>{pillar.title}</h3>
+                  <p>{pillar.body}</p>
+                </div>
+              </article>
+            ))}
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="twg-section twg-section--silk" id="appointments" aria-labelledby="twg-appt-title">
+      <div class="twg-wrap twg-appt-grid">
+        <div class="twg-appt-info">
+          <p class="twg-kicker">Private Appointments</p>
+          <h2 id="twg-appt-title">Reserve the Burren salon for your fitting.</h2>
+          <p class="twg-appt-lead">
+            Share your wedding season, preferred day, and shortlisted houses. We will confirm
+            availability for your private appointment at 14a Upper Burren Road.
+          </p>
+
+          <div class="twg-hours-card">
+            <h3>Boutique Hours</h3>
+            <dl class="twg-hours-list">
+              {TWG_HOURS.map((row) => (
+                <div class="twg-hours-row">
+                  <dt>{row.days}</dt>
+                  <dd>{row.hours}</dd>
+                </div>
+              ))}
+            </dl>
+          </div>
+
+          <dl class="twg-contact-ledger">
+            <div>
+              <dt>Salon Address</dt>
+              <dd>{TWG_CONTACT.address}</dd>
+            </div>
+            <div>
+              <dt>Journey Times</dt>
+              <dd>{TWG_CONTACT.travelNote}</dd>
+            </div>
+            <div>
+              <dt>Telephone</dt>
+              <dd><a href={TWG_CONTACT.phoneHref}>{TWG_CONTACT.phone}</a></dd>
+            </div>
+            <div>
+              <dt>Email</dt>
+              <dd><a href={TWG_CONTACT.emailHref}>{TWG_CONTACT.email}</a></dd>
+            </div>
+          </dl>
+        </div>
+
+        <form class="twg-form" data-twg-form novalidate>
+          <h3>Private Appointment Request</h3>
+          <p class="twg-form-sub">
+            Every appointment is private and one-on-one. Our designer collection guide is{" "}
+            {TWG_CONTACT.priceGuide} (Vivienne Westwood {TWG_CONTACT.westwoodGuide}).
+          </p>
+
+          <div class="twg-field-row">
+            <label class="twg-field">
+              <span>Your Name</span>
+              <input type="text" name="name" required autocomplete="name" placeholder="Full name" />
+            </label>
+            <label class="twg-field">
+              <span>Email Address</span>
+              <input
+                type="email"
+                name="email"
+                required
+                autocomplete="email"
+                placeholder="you@example.com"
+              />
+            </label>
+          </div>
+
+          <div class="twg-field-row">
+            <label class="twg-field">
+              <span>Telephone</span>
+              <input
+                type="tel"
+                name="phone"
+                required
+                autocomplete="tel"
+                placeholder="+44 / 07..."
+              />
+            </label>
+            <label class="twg-field">
+              <span>Wedding Season / Date</span>
+              <input
+                type="text"
+                name="season"
+                value={TWG_SEASONS[1]}
+                data-twg-season-input
+                placeholder="e.g. Summer 2027"
+              />
+            </label>
+          </div>
+
+          <label class="twg-field">
+            <span>Preferred Appointment Window</span>
+            <select name="window" data-twg-window-select>
+              {TWG_WINDOWS.map((win, idx) => (
+                <option value={win} selected={idx === 1}>{win}</option>
+              ))}
+            </select>
+          </label>
+
+          <label class="twg-field">
+            <span>Shortlisted Houses &amp; Styling Notes</span>
+            <textarea
+              name="notes"
+              rows="5"
+              data-twg-notes
+              placeholder="List the designers, silhouettes, or accessories you would like to try during your private appointment..."
+            ></textarea>
+          </label>
+
+          <button type="submit" class="twg-btn twg-btn--ink twg-btn--full">
+            Prepare Private Appointment Request
+          </button>
+          <p class="twg-form-status" role="status" aria-live="polite" data-twg-status></p>
+        </form>
+      </div>
+    </section>
+
+    <section class="twg-section twg-map-band" id="location" aria-label="The White Gallery Burren map">
+      <div class="twg-wrap">
+        <LocalAreaMap
+          id="twg-map"
+          kicker="Burren, County Down"
+          businessName={TWG_CONTACT.businessName}
+          address={TWG_CONTACT.shortAddress}
+          lat={TWG_CONTACT.lat}
+          lon={TWG_CONTACT.lon}
+          spanKm={16}
+          tone="light"
+          mapHref={TWG_CONTACT.mapsHref}
+          markers={[...TWG_MAP_MARKERS]}
+          caption="14a Upper Burren Road — 55 minutes south of Belfast via the A1 and approximately 1 hour north of Dublin Airport."
+        />
+      </div>
+    </section>
+  </main>
+
+  <footer class="twg-footer">
+    <div class="twg-wrap twg-footer-inner">
+      <div>
+        <strong class="twg-footer-brand">{TWG_CONTACT.businessName}</strong>
+        <p class="twg-footer-addr">{TWG_CONTACT.address}</p>
+      </div>
+      <div class="twg-footer-links">
+        <a href={TWG_CONTACT.phoneHref}>{TWG_CONTACT.phone}</a>
+        <a href={TWG_CONTACT.emailHref}>{TWG_CONTACT.email}</a>
+        <a href="#designers">Designers</a>
+        <a href={TWG_CONTACT.mapsHref} target="_blank" rel="noopener noreferrer">Directions ↗</a>
+      </div>
+    </div>
+  </footer>
+
+  <script
+    is:inline
+    define:vars={{
+      TWG_EMAIL: TWG_CONTACT.email,
+      TWG_PHONE: TWG_CONTACT.phone,
+      TWG_TOTAL: TWG_DESIGNERS.length,
+    }}
+  >
+    (() => {
+      const filterBtns = [...document.querySelectorAll("[data-twg-filter]")];
+      const houseCards = [...document.querySelectorAll("[data-twg-house]")];
+      const visibleCountEl = document.querySelector("[data-twg-visible-count]");
+      const countEl = document.querySelector("[data-twg-count]");
+      const tagsEl = document.querySelector("[data-twg-tags]");
+      const clearBtn = document.querySelector("[data-twg-clear]");
+      const seasonBtns = [...document.querySelectorAll("[data-twg-season]")];
+      const windowBtns = [...document.querySelectorAll("[data-twg-window]")];
+      const sendBtn = document.querySelector("[data-twg-send]");
+      const seasonInput = document.querySelector("[data-twg-season-input]");
+      const windowSelect = document.querySelector("[data-twg-window-select]");
+      const notesField = document.querySelector("[data-twg-notes]");
+
+      let activeSeason =
+        seasonBtns.find((b) => b.classList.contains("is-active"))?.dataset.twgSeason ||
+        "Spring / Summer 2027";
+      let activeWindow =
+        windowBtns.find((b) => b.classList.contains("is-active"))?.dataset.twgWindow ||
+        "Saturday (09:00–17:30)";
+
+      const shortlist = new Map();
+      houseCards.forEach((card) => {
+        if (card.classList.contains("is-selected")) {
+          shortlist.set(card.dataset.twgHouse, {
+            name: card.dataset.twgName || "",
+            guide: card.dataset.twgGuide || "",
+          });
+        }
+      });
+
+      const syncCardState = (id, isSelected) => {
+        const card = houseCards.find((c) => c.dataset.twgHouse === id);
+        if (!card) return;
+        card.classList.toggle("is-selected", isSelected);
+        card.setAttribute("aria-pressed", isSelected ? "true" : "false");
+        const action = card.querySelector("[data-twg-action]");
+        if (action) action.textContent = isSelected ? "In Shortlist ✓" : "+ Add";
+      };
+
+      const renderShortlist = () => {
+        const entries = [...shortlist.entries()];
+        if (countEl) {
+          countEl.textContent =
+            entries.length === 1
+              ? "1 house selected"
+              : `${entries.length} houses selected`;
+        }
+        if (!tagsEl) return;
+        tagsEl.innerHTML = "";
+        if (entries.length === 0) {
+          const p = document.createElement("p");
+          p.className = "twg-shortlist-empty";
+          p.textContent = "Tap any bridal house or styling edit above to curate your appointment.";
+          tagsEl.appendChild(p);
+          return;
+        }
+        entries.forEach(([id, item]) => {
+          const chip = document.createElement("span");
+          chip.className = "twg-shortlist-tag";
+          const label = document.createElement("span");
+          label.textContent = item.name;
+          const remove = document.createElement("button");
+          remove.type = "button";
+          remove.setAttribute("aria-label", `Remove ${item.name} from shortlist`);
+          remove.textContent = "×";
+          remove.addEventListener("click", () => {
+            shortlist.delete(id);
+            syncCardState(id, false);
+            renderShortlist();
+          });
+          chip.append(label, remove);
+          tagsEl.appendChild(chip);
+        });
+      };
+
+      filterBtns.forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const mood = btn.dataset.twgFilter || "all";
+          filterBtns.forEach((b) => {
+            const on = b === btn;
+            b.classList.toggle("is-active", on);
+            b.setAttribute("aria-pressed", on ? "true" : "false");
+          });
+          let shown = 0;
+          houseCards.forEach((card) => {
+            const match = mood === "all" || card.dataset.twgMood === mood;
+            card.hidden = !match;
+            if (match) shown++;
+          });
+          if (visibleCountEl) {
+            visibleCountEl.textContent =
+              mood === "all"
+                ? `Showing all ${TWG_TOTAL} houses & styling edits`
+                : `Showing ${shown} of ${TWG_TOTAL} houses & styling edits`;
+          }
+        });
+      });
+
+      houseCards.forEach((card) => {
+        card.addEventListener("click", () => {
+          const id = card.dataset.twgHouse || "";
+          if (!id) return;
+          if (shortlist.has(id)) {
+            shortlist.delete(id);
+            syncCardState(id, false);
+          } else {
+            shortlist.set(id, {
+              name: card.dataset.twgName || "",
+              guide: card.dataset.twgGuide || "",
+            });
+            syncCardState(id, true);
+          }
+          renderShortlist();
+        });
+      });
+
+      clearBtn?.addEventListener("click", () => {
+        [...shortlist.keys()].forEach((id) => syncCardState(id, false));
+        shortlist.clear();
+        renderShortlist();
+      });
+
+      seasonBtns.forEach((btn) => {
+        btn.addEventListener("click", () => {
+          activeSeason = btn.dataset.twgSeason || activeSeason;
+          seasonBtns.forEach((b) => {
+            const on = b === btn;
+            b.classList.toggle("is-active", on);
+            b.setAttribute("aria-checked", on ? "true" : "false");
+          });
+          if (seasonInput) seasonInput.value = activeSeason;
+        });
+      });
+
+      windowBtns.forEach((btn) => {
+        btn.addEventListener("click", () => {
+          activeWindow = btn.dataset.twgWindow || activeWindow;
+          windowBtns.forEach((b) => {
+            const on = b === btn;
+            b.classList.toggle("is-active", on);
+            b.setAttribute("aria-checked", on ? "true" : "false");
+          });
+          if (windowSelect) {
+            windowSelect.value = activeWindow;
+            windowSelect.dispatchEvent(new Event("change", { bubbles: true }));
+          }
+        });
+      });
+
+      sendBtn?.addEventListener("click", () => {
+        if (seasonInput) seasonInput.value = activeSeason;
+        if (windowSelect) {
+          windowSelect.value = activeWindow;
+          windowSelect.dispatchEvent(new Event("change", { bubbles: true }));
+        }
+        const items = [...shortlist.values()];
+        if (notesField) {
+          const lines = [
+            `Private Fitting Shortlist (${activeSeason} · ${activeWindow}):`,
+            items.length
+              ? items.map((i) => `- ${i.name} (${i.guide})`).join("\n")
+              : "- Open to private stylist recommendations across the Burren collection",
+          ];
+          notesField.value = lines.join("\n");
+        }
+        document.getElementById("appointments")?.scrollIntoView({ behavior: "smooth" });
+      });
+
+      renderShortlist();
+
+      /* Private Appointment Request Form */
+      const form = document.querySelector("[data-twg-form]");
+      const statusEl = document.querySelector("[data-twg-status]");
+      form?.addEventListener("submit", (e) => {
+        e.preventDefault();
+        if (!form.reportValidity()) return;
+        const fd = new FormData(form);
+        const name = String(fd.get("name") || "").trim();
+        const season = String(fd.get("season") || activeSeason).trim();
+        const windowPref = String(fd.get("window") || activeWindow).trim();
+        const subject = `Private Bridal Appointment Request — ${name}`;
+        const body = [
+          `Bride Name: ${name}`,
+          `Email: ${fd.get("email") || ""}`,
+          `Telephone: ${fd.get("phone") || ""}`,
+          `Wedding Season / Date: ${season}`,
+          `Preferred Appointment Window: ${windowPref}`,
+          "",
+          String(fd.get("notes") || "No specific designer shortlist noted."),
+        ].join("\n");
+
+        const ev = new CustomEvent("mm:enquiry", {
+          cancelable: true,
+          detail: {
+            to: TWG_EMAIL,
+            subject,
+            body,
+            url: `mailto:${TWG_EMAIL}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`,
+          },
+        });
+        const notHandled = window.dispatchEvent(ev);
+        if (notHandled && statusEl) {
+          statusEl.textContent = `Private appointment request ready for ${TWG_EMAIL} — or call ${TWG_PHONE}.`;
+        }
+      });
+    })();
+  </script>
+</ConceptLayout>

@@ -1,0 +1,744 @@
+---
+import ConceptLayout from "../_shell/ConceptLayout.astro";
+import LocalAreaMap from "../_shell/LocalAreaMap.astro";
+import {
+  CPS_CERAMIC_PIECES,
+  CPS_CONTACT,
+  CPS_HOLIDAY_DAYS,
+  CPS_HOURS,
+  CPS_MAP_MARKERS,
+  CPS_MOBILE_GROUPS,
+  CPS_OFFERINGS,
+  CPS_SESSION_TYPES,
+  CPS_TERM_DAYS,
+} from "./content";
+import "./styles.css";
+
+const initialSession = CPS_SESSION_TYPES[0];
+---
+
+<ConceptLayout
+  title="Colours Paint Your Own Pottery Studio — Creative Studio, Ballynahinch"
+  slug="colours-pottery-studio"
+  bodyClass="concept-page cps-page"
+  businessName={CPS_CONTACT.businessName}
+  town={CPS_CONTACT.town}
+  bannerNote="Studio workbench scene and floating ceramic pieces are studio visualisations. Enquiries prepare a booking summary to confirm by calling 028 9722 8692 or visiting 16 Main Street, Ballynahinch."
+>
+  <header class="cps-header">
+    <div class="cps-header-inner">
+      <a class="cps-brand" href="#top">
+        <span class="cps-glaze-dots" aria-hidden="true">
+          <i></i><i></i><i></i>
+        </span>
+        <span class="cps-brand-text">
+          <strong>Colours Pottery Studio</strong>
+          <span>16 Main Street · Ballynahinch</span>
+        </span>
+      </a>
+
+      <nav class="cps-nav" aria-label="Primary">
+        <a href="#ceramic-shelf">Ceramic Shelf</a>
+        <a href="#sessions">Studio &amp; Mobile</a>
+        <a href="#hours">Opening Hours</a>
+        <a href="#book">Plan a Visit</a>
+        <a href="#location">Find Us</a>
+      </nav>
+
+      <div class="cps-header-actions">
+        <a class="cps-tel" href={CPS_CONTACT.phoneHref}>{CPS_CONTACT.phone}</a>
+        <a class="cps-btn cps-btn--cobalt cps-btn--sm cps-header-cta" href="#book">
+          Plan a Session
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="cps-hero" aria-labelledby="cps-hero-title">
+      <div class="cps-wrap">
+        <div class="cps-hero-top">
+          <div>
+            <p class="cps-kicker">16 Main Street, Ballynahinch · Award-Winning Creative Studio</p>
+            <h1 id="cps-hero-title">
+              Pick a piece, grab a brush,<br /><mark>fire a keepsake.</mark>
+            </h1>
+          </div>
+
+          <div class="cps-hero-aside">
+            <p>
+              Welcome to our open-plan paint-your-own pottery studio in the heart of Ballynahinch.
+              Join us for relaxed ceramic painting, canvas painting, baby hand and footprints,
+              Jumping Clay, Paint At Home Kits, birthday parties, and mobile workshops.
+            </p>
+            <div class="cps-hero-ctas">
+              <a class="cps-btn cps-btn--coral" href="#ceramic-shelf">Pick pieces from the shelf</a>
+              <a class="cps-btn cps-btn--outline" href={CPS_CONTACT.phoneHref}>
+                Call {CPS_CONTACT.phone}
+              </a>
+            </div>
+          </div>
+        </div>
+
+        <figure class="cps-hero-figure">
+          <img
+            src="/media/concepts/colours-pottery-studio/studio-hero.webp"
+            alt="Sunlit open-plan pottery painting studio workbench arranged with bisque mugs, glaze palettes, brushes, and hand-painted ceramics"
+            width="1600"
+            height="900"
+            loading="eager"
+          />
+          <figcaption>Open-plan pottery painting workbench visualisation, Ballynahinch.</figcaption>
+        </figure>
+
+        <div class="cps-proof-strip">
+          <div class="cps-proof-tile">
+            <strong>All Ages &amp; Abilities</strong>
+            <span>Relaxed open-plan Ballynahinch studio</span>
+          </div>
+          <div class="cps-proof-tile">
+            <strong>Thu, Fri &amp; Sat</strong>
+            <span>Open 10:00 – 16:30 every week</span>
+          </div>
+          <div class="cps-proof-tile">
+            <strong>Sunday Afternoons</strong>
+            <span>Open 12:00 – 16:30</span>
+          </div>
+          <div class="cps-proof-tile">
+            <strong>School Holidays</strong>
+            <span>Extra Tue &amp; Wed hours 10:00 – 16:30</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Box-Free Native 4-Channel RGBA Ceramic Cutout Shelf & Studio Table Planner -->
+    <section class="cps-shelf-section" id="ceramic-shelf" aria-labelledby="cps-shelf-title">
+      <div class="cps-wrap">
+        <div class="cps-section-head">
+          <div>
+            <p class="cps-kicker">Interactive Ceramic Shelf &amp; Table Planner</p>
+            <h2 id="cps-shelf-title">Tap pieces off the shelf to plan your studio table or kit.</h2>
+          </div>
+          <p>
+            Add mugs, bowls, pitchers, plates, or keepsake plaques below, choose your session type
+            and opening day, and prepare a clear note to confirm with our Ballynahinch team.
+          </p>
+        </div>
+
+        <div class="cps-cutout-shelf" role="group" aria-label="Hand-painted ceramic piece selector">
+          {CPS_CERAMIC_PIECES.map((piece) => (
+            <div
+              class:list={["cps-piece", piece.defaultQty > 0 && "has-qty"]}
+              data-cps-piece={piece.id}
+              data-cps-name={piece.name}
+            >
+              <div class="cps-piece-art">
+                <img
+                  src={piece.img}
+                  alt={piece.alt}
+                  width="720"
+                  height="720"
+                  loading="lazy"
+                  decoding="async"
+                />
+              </div>
+              <div class="cps-piece-copy">
+                <strong>{piece.name}</strong>
+                <span>{piece.note}</span>
+              </div>
+              <div class="cps-stepper" aria-label={`${piece.name} quantity`}>
+                <button
+                  type="button"
+                  class="cps-step-btn"
+                  aria-label={`Remove one ${piece.name}`}
+                  data-cps-dec={piece.id}
+                >
+                  −
+                </button>
+                <span class="cps-step-qty" data-cps-qty={piece.id}>
+                  {piece.defaultQty}
+                </span>
+                <button
+                  type="button"
+                  class="cps-step-btn"
+                  aria-label={`Add one ${piece.name}`}
+                  data-cps-inc={piece.id}
+                >
+                  +
+                </button>
+              </div>
+            </div>
+          ))}
+        </div>
+
+        <p class="cps-shelf-caption">
+          Hand-painted ceramic piece visualisations. Tap + or − to build your table or Paint At Home
+          Kit plan; bisque shelf selection varies daily in-studio.
+        </p>
+
+        <div class="cps-planner">
+          <div class="cps-planner-controls">
+            <div>
+              <span class="cps-ctrl-label" id="cps-session-label">1. Session or workshop type</span>
+              <div class="cps-chip-row" role="radiogroup" aria-labelledby="cps-session-label">
+                {CPS_SESSION_TYPES.map((session, idx) => (
+                  <button
+                    type="button"
+                    role="radio"
+                    aria-checked={idx === 0 ? "true" : "false"}
+                    class:list={["cps-chip", idx === 0 && "is-active"]}
+                    data-cps-session={session.id}
+                  >
+                    {session.label}
+                  </button>
+                ))}
+              </div>
+            </div>
+
+            <div class="cps-inline-row">
+              <div>
+                <span class="cps-ctrl-label">2. Group size</span>
+                <div class="cps-group-ctrl">
+                  <button
+                    type="button"
+                    class="cps-step-btn"
+                    aria-label="Decrease group size"
+                    data-cps-group-step="-1"
+                  >
+                    −
+                  </button>
+                  <strong data-cps-group-val>2 painters</strong>
+                  <button
+                    type="button"
+                    class="cps-step-btn"
+                    aria-label="Increase group size"
+                    data-cps-group-step="1"
+                  >
+                    +
+                  </button>
+                </div>
+              </div>
+
+              <div>
+                <span class="cps-ctrl-label">3. Calendar window</span>
+                <div class="cps-cal-toggle" role="group" aria-label="School term or school holidays">
+                  <button
+                    type="button"
+                    class="cps-cal-btn is-active"
+                    aria-pressed="true"
+                    data-cps-calendar="term"
+                  >
+                    School Term
+                  </button>
+                  <button
+                    type="button"
+                    class="cps-cal-btn"
+                    aria-pressed="false"
+                    data-cps-calendar="holiday"
+                  >
+                    School Holidays
+                  </button>
+                </div>
+              </div>
+            </div>
+
+            <div>
+              <label class="cps-ctrl-label" for="cps-day-select">4. Preferred opening day</label>
+              <select id="cps-day-select" class="cps-day-select" data-cps-day-select>
+                {CPS_TERM_DAYS.map((d) => (
+                  <option value={d.label}>{d.label}</option>
+                ))}
+              </select>
+              <p class="cps-day-note" data-cps-day-note>
+                During school term the studio opens Thu–Sat 10:00–16:30 and Sun 12:00–16:30 (closed
+                Mon–Wed).
+              </p>
+            </div>
+          </div>
+
+          <div class="cps-plan-card" aria-live="polite">
+            <div class="cps-plan-head">
+              <h3>Studio Table &amp; Workshop Plan</h3>
+              <span class="cps-plan-badge" data-cps-piece-count>2 pieces</span>
+            </div>
+            <p class="cps-plan-sub" data-cps-session-desc>{initialSession.summary}</p>
+            <dl class="cps-plan-dl">
+              <div>
+                <dt>Session</dt>
+                <dd data-cps-out-session>{initialSession.label}</dd>
+              </div>
+              <div>
+                <dt>Party Size</dt>
+                <dd data-cps-out-group>2 painters</dd>
+              </div>
+              <div>
+                <dt>Preferred Day</dt>
+                <dd data-cps-out-day>{CPS_TERM_DAYS[0].label}</dd>
+              </div>
+              <div>
+                <dt>Selected Ceramic Pieces</dt>
+                <dd data-cps-out-pieces>1 × Stoneware Mug, 1 × Breakfast &amp; Ramen Bowl</dd>
+              </div>
+            </dl>
+            <button type="button" class="cps-btn cps-btn--coral cps-btn--full" data-cps-prefill>
+              Add Plan to Booking Summary →
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="cps-section cps-section--clay" id="sessions" aria-labelledby="cps-sessions-title">
+      <div class="cps-wrap">
+        <div class="cps-section-head">
+          <div>
+            <p class="cps-kicker">What You Can Make in Ballynahinch</p>
+            <h2 id="cps-sessions-title">Pottery, canvas, clay keepsakes, and mobile group sessions.</h2>
+          </div>
+          <p>
+            Drop into our open-plan studio on Main Street, collect a Paint At Home Kit, or invite
+            our mobile workshop team to your school, community hall, or workplace.
+          </p>
+        </div>
+
+        <div class="cps-offer-grid">
+          {CPS_OFFERINGS.map((offer) => (
+            <article class="cps-offer-card" data-accent={offer.accent}>
+              <span class="cps-offer-tag">{offer.tag}</span>
+              <h3>{offer.title}</h3>
+              <p>{offer.body}</p>
+            </article>
+          ))}
+        </div>
+
+        <div class="cps-mobile-banner">
+          <div>
+            <h3>Mobile Workshops Across County Down</h3>
+            <p>
+              We bring bisque pottery, glazes, and brushes straight to your venue and return your
+              kiln-fired pieces ready to enjoy.
+            </p>
+          </div>
+          <div class="cps-mobile-pills" aria-label="Groups hosted by mobile workshops">
+            {CPS_MOBILE_GROUPS.map((grp) => (
+              <span>{grp}</span>
+            ))}
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="cps-section" id="book" aria-labelledby="cps-book-title">
+      <div class="cps-wrap cps-book-grid">
+        <div class="cps-book-info" id="hours">
+          <p class="cps-kicker">Opening Hours &amp; Studio Contact</p>
+          <h2 id="cps-book-title">Plan your visit to 16 Main Street, Ballynahinch.</h2>
+          <p class="cps-book-lead">
+            Prepare your table, birthday party, Paint At Home Kit, or mobile workshop summary here
+            and confirm directly by calling our studio or calling into Main Street.
+          </p>
+
+          <div class="cps-hours-box">
+            <h3>Verified Studio Opening Hours</h3>
+            <dl class="cps-hours-list">
+              {CPS_HOURS.map((row) => (
+                <div class="cps-hours-row">
+                  <dt>{row.days}</dt>
+                  <dd>{row.hours}</dd>
+                </div>
+              ))}
+            </dl>
+          </div>
+
+          <div class="cps-call-strip">
+            <div>
+              <strong>{CPS_CONTACT.phone}</strong>
+              <span>{CPS_CONTACT.address}</span>
+            </div>
+            <a class="cps-btn cps-btn--cobalt cps-btn--sm" href={CPS_CONTACT.phoneHref}>
+              Call Studio
+            </a>
+          </div>
+        </div>
+
+        <form class="cps-form" data-cps-form novalidate>
+          <h3>Booking &amp; Mobile Workshop Summary</h3>
+          <p class="cps-form-sub">
+            Fill in your details to prepare a ready-to-share booking note for our studio phone line
+            on {CPS_CONTACT.phone} or in-person at 16 Main Street.
+          </p>
+
+          <div class="cps-field-row">
+            <label class="cps-field">
+              <span>Your name</span>
+              <input type="text" name="name" required autocomplete="name" placeholder="Full name" />
+            </label>
+            <label class="cps-field">
+              <span>Telephone number</span>
+              <input
+                type="tel"
+                name="phone"
+                required
+                autocomplete="tel"
+                placeholder="028 / 07..."
+              />
+            </label>
+          </div>
+
+          <div class="cps-field-row">
+            <label class="cps-field">
+              <span>Session or workshop type</span>
+              <select name="sessionType" data-cps-form-session>
+                {CPS_SESSION_TYPES.map((s) => (
+                  <option value={s.label}>{s.label}</option>
+                ))}
+              </select>
+            </label>
+            <label class="cps-field">
+              <span>Group size</span>
+              <input
+                type="number"
+                name="groupSize"
+                min="1"
+                max="60"
+                value="2"
+                data-cps-form-group
+              />
+            </label>
+          </div>
+
+          <label class="cps-field">
+            <span>Preferred day or timeframe</span>
+            <input
+              type="text"
+              name="preferredDay"
+              value={CPS_TERM_DAYS[0].label}
+              data-cps-form-day
+              placeholder="e.g. Saturday 10:00–16:30 or school holiday Tuesday"
+            />
+          </label>
+
+          <label class="cps-field">
+            <span>Ceramic pieces, baby prints, kit, or mobile group notes</span>
+            <textarea
+              name="notes"
+              rows="4"
+              data-cps-form-notes
+              placeholder="List any ceramic pieces you have in mind, birthday ages, baby print occasion, Paint At Home Kit request, or mobile group venue..."
+            ></textarea>
+          </label>
+
+          <button type="submit" class="cps-btn cps-btn--cobalt cps-btn--full">
+            Prepare Studio Booking Summary
+          </button>
+
+          <div class="cps-summary-confirm" hidden data-cps-confirm role="status" aria-live="polite">
+            <p class="cps-confirm-title">
+              Studio booking summary ready — confirm by calling {CPS_CONTACT.phone} or visiting 16
+              Main Street.
+            </p>
+            <pre class="cps-confirm-pre" data-cps-confirm-pre></pre>
+            <div class="cps-confirm-actions">
+              <a class="cps-btn cps-btn--coral cps-btn--sm" href={CPS_CONTACT.phoneHref}>
+                Call {CPS_CONTACT.phone}
+              </a>
+              <button type="button" class="cps-btn cps-btn--outline cps-btn--sm" data-cps-copy>
+                Copy booking note
+              </button>
+              <span class="cps-copy-feedback" data-cps-copy-feedback></span>
+            </div>
+          </div>
+        </form>
+      </div>
+    </section>
+
+    <section class="cps-section cps-map-band" id="location" aria-label="Colours Pottery Studio Ballynahinch map">
+      <div class="cps-wrap">
+        <LocalAreaMap
+          id="cps-map"
+          kicker="Ballynahinch, County Down"
+          businessName={CPS_CONTACT.businessName}
+          address={CPS_CONTACT.shortAddress}
+          lat={CPS_CONTACT.lat}
+          lon={CPS_CONTACT.lon}
+          spanKm={16}
+          tone="light"
+          mapHref={CPS_CONTACT.mapsHref}
+          markers={[...CPS_MAP_MARKERS]}
+          caption="Find us at 16 Main Street in the heart of Ballynahinch — an easy drive from Saintfield, Spa, Crossgar, and Downpatrick."
+        />
+      </div>
+    </section>
+  </main>
+
+  <footer class="cps-footer">
+    <div class="cps-wrap cps-footer-inner">
+      <div>
+        <strong class="cps-footer-brand">{CPS_CONTACT.businessName}</strong>
+        <p class="cps-footer-addr">{CPS_CONTACT.address}</p>
+      </div>
+      <div class="cps-footer-links">
+        <a href={CPS_CONTACT.phoneHref}>{CPS_CONTACT.phone}</a>
+        <a href="#ceramic-shelf">Ceramic Shelf</a>
+        <a href="#hours">Opening Hours</a>
+        <a href={CPS_CONTACT.mapsHref} target="_blank" rel="noopener noreferrer">Directions ↗</a>
+      </div>
+    </div>
+  </footer>
+
+  <script
+    is:inline
+    define:vars={{
+      CPS_CERAMIC_PIECES,
+      CPS_SESSION_TYPES,
+      CPS_TERM_DAYS,
+      CPS_HOLIDAY_DAYS,
+      CPS_PHONE: CPS_CONTACT.phone,
+    }}
+  >
+    (() => {
+      const quantities = new Map();
+      CPS_CERAMIC_PIECES.forEach((p) => quantities.set(p.id, p.defaultQty));
+
+      let activeSession = CPS_SESSION_TYPES[0];
+      let groupSize = activeSession.suggestedGroup;
+      let calendarMode = "term";
+
+      const sessionBtns = [...document.querySelectorAll("[data-cps-session]")];
+      const calBtns = [...document.querySelectorAll("[data-cps-calendar]")];
+      const daySelect = document.querySelector("[data-cps-day-select]");
+      const dayNote = document.querySelector("[data-cps-day-note]");
+      const groupVal = document.querySelector("[data-cps-group-val]");
+      const groupSteps = [...document.querySelectorAll("[data-cps-group-step]")];
+
+      const pieceCountBadge = document.querySelector("[data-cps-piece-count]");
+      const sessionDescEl = document.querySelector("[data-cps-session-desc]");
+      const outSession = document.querySelector("[data-cps-out-session]");
+      const outGroup = document.querySelector("[data-cps-out-group]");
+      const outDay = document.querySelector("[data-cps-out-day]");
+      const outPieces = document.querySelector("[data-cps-out-pieces]");
+      const prefillBtn = document.querySelector("[data-cps-prefill]");
+
+      const formSession = document.querySelector("[data-cps-form-session]");
+      const formGroup = document.querySelector("[data-cps-form-group]");
+      const formDay = document.querySelector("[data-cps-form-day]");
+      const formNotes = document.querySelector("[data-cps-form-notes]");
+
+      const populateDays = () => {
+        if (!daySelect) return;
+        const list = calendarMode === "holiday" ? CPS_HOLIDAY_DAYS : CPS_TERM_DAYS;
+        const prev = daySelect.value;
+        daySelect.innerHTML = "";
+        list.forEach((item) => {
+          const opt = document.createElement("option");
+          opt.value = item.label;
+          opt.textContent = item.label;
+          daySelect.appendChild(opt);
+        });
+        if (list.some((d) => d.label === prev)) {
+          daySelect.value = prev;
+        }
+        if (dayNote) {
+          if (activeSession.mobile) {
+            dayNote.textContent = `Mobile workshop dates are arranged directly with the studio on ${CPS_PHONE}.`;
+          } else if (calendarMode === "holiday") {
+            dayNote.textContent =
+              "School holiday hours include extra Tuesday & Wednesday sessions (10:00–16:30). Monday remains closed.";
+          } else {
+            dayNote.textContent =
+              "During school term the studio opens Thu–Sat 10:00–16:30 and Sun 12:00–16:30 (closed Mon–Wed).";
+          }
+        }
+      };
+
+      const selectedPiecesSummary = () => {
+        const picked = CPS_CERAMIC_PIECES.filter((p) => (quantities.get(p.id) || 0) > 0);
+        if (picked.length === 0) return "Choose bisque pieces on arrival in-studio";
+        return picked.map((p) => `${quantities.get(p.id)} × ${p.name}`).join(", ");
+      };
+
+      const totalPieceCount = () => {
+        let total = 0;
+        quantities.forEach((v) => {
+          total += v;
+        });
+        return total;
+      };
+
+      const renderPlanner = () => {
+        CPS_CERAMIC_PIECES.forEach((p) => {
+          const qty = quantities.get(p.id) || 0;
+          const qtyEl = document.querySelector(`[data-cps-qty="${p.id}"]`);
+          const cardEl = document.querySelector(`[data-cps-piece="${p.id}"]`);
+          if (qtyEl) qtyEl.textContent = String(qty);
+          if (cardEl) cardEl.classList.toggle("has-qty", qty > 0);
+        });
+
+        const total = totalPieceCount();
+        const groupLabel = groupSize === 1 ? "1 painter" : `${groupSize} painters`;
+
+        if (groupVal) groupVal.textContent = groupLabel;
+        if (pieceCountBadge) {
+          pieceCountBadge.textContent = total === 1 ? "1 piece" : `${total} pieces`;
+        }
+        if (sessionDescEl) sessionDescEl.textContent = activeSession.summary;
+        if (outSession) outSession.textContent = activeSession.label;
+        if (outGroup) outGroup.textContent = groupLabel;
+        if (outDay) {
+          outDay.textContent = activeSession.mobile
+            ? `Mobile date by arrangement (${daySelect?.value || "Flexible"})`
+            : daySelect?.value || CPS_TERM_DAYS[0].label;
+        }
+        if (outPieces) outPieces.textContent = selectedPiecesSummary();
+      };
+
+      document.querySelectorAll("[data-cps-inc]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const id = btn.dataset.cpsInc;
+          if (!id) return;
+          const next = Math.min(20, (quantities.get(id) || 0) + 1);
+          quantities.set(id, next);
+          renderPlanner();
+        });
+      });
+
+      document.querySelectorAll("[data-cps-dec]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const id = btn.dataset.cpsDec;
+          if (!id) return;
+          const next = Math.max(0, (quantities.get(id) || 0) - 1);
+          quantities.set(id, next);
+          renderPlanner();
+        });
+      });
+
+      sessionBtns.forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const found = CPS_SESSION_TYPES.find((s) => s.id === btn.dataset.cpsSession);
+          if (!found) return;
+          activeSession = found;
+          groupSize = found.suggestedGroup;
+          sessionBtns.forEach((b) => {
+            const on = b === btn;
+            b.classList.toggle("is-active", on);
+            b.setAttribute("aria-checked", on ? "true" : "false");
+          });
+          populateDays();
+          renderPlanner();
+        });
+      });
+
+      groupSteps.forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const delta = Number(btn.dataset.cpsGroupStep) || 0;
+          groupSize = Math.min(40, Math.max(1, groupSize + delta));
+          renderPlanner();
+        });
+      });
+
+      calBtns.forEach((btn) => {
+        btn.addEventListener("click", () => {
+          calendarMode = btn.dataset.cpsCalendar || "term";
+          calBtns.forEach((b) => {
+            const on = b === btn;
+            b.classList.toggle("is-active", on);
+            b.setAttribute("aria-pressed", on ? "true" : "false");
+          });
+          populateDays();
+          renderPlanner();
+        });
+      });
+
+      daySelect?.addEventListener("change", renderPlanner);
+
+      prefillBtn?.addEventListener("click", () => {
+        if (formSession) {
+          formSession.value = activeSession.label;
+          formSession.dispatchEvent(new Event("change", { bubbles: true }));
+        }
+        if (formGroup) formGroup.value = String(groupSize);
+        if (formDay) {
+          formDay.value = activeSession.mobile
+            ? `Mobile workshop (${daySelect?.value || "date to arrange"})`
+            : daySelect?.value || CPS_TERM_DAYS[0].label;
+        }
+        if (formNotes) {
+          const picked = CPS_CERAMIC_PIECES.filter((p) => (quantities.get(p.id) || 0) > 0);
+          const lines = [
+            `Planned session: ${activeSession.label} (${groupSize} ${groupSize === 1 ? "painter" : "painters"})`,
+            `Calendar window: ${calendarMode === "holiday" ? "School holidays" : "School term"}`,
+            picked.length
+              ? `Ceramic shelf selection:\n${picked.map((p) => `- ${quantities.get(p.id)} × ${p.name}`).join("\n")}`
+              : "Ceramic shelf selection: Will choose bisque pieces in-studio.",
+          ];
+          formNotes.value = lines.join("\n");
+        }
+        document.getElementById("book")?.scrollIntoView({ behavior: "smooth" });
+      });
+
+      populateDays();
+      renderPlanner();
+
+      /* Studio Booking Summary Form — routes via phone 028 9722 8692 / in-person at 16 Main Street */
+      const form = document.querySelector("[data-cps-form]");
+      const confirmBox = document.querySelector("[data-cps-confirm]");
+      const confirmPre = document.querySelector("[data-cps-confirm-pre]");
+      const copyBtn = document.querySelector("[data-cps-copy]");
+      const copyFeedback = document.querySelector("[data-cps-copy-feedback]");
+      let lastSummaryText = "";
+
+      form?.addEventListener("submit", (e) => {
+        e.preventDefault();
+        if (!form.reportValidity()) return;
+        const fd = new FormData(form);
+        const name = String(fd.get("name") || "").trim();
+        const phone = String(fd.get("phone") || "").trim();
+        const sessionType = String(fd.get("sessionType") || activeSession.label);
+        const party = String(fd.get("groupSize") || groupSize);
+        const preferredDay = String(fd.get("preferredDay") || "Flexible").trim();
+        const notes = String(fd.get("notes") || "").trim();
+
+        const subject = `Colours Pottery Studio Booking — ${sessionType} (${name})`;
+        const body = [
+          `Name: ${name}`,
+          `Telephone: ${phone}`,
+          `Session: ${sessionType}`,
+          `Group size: ${party}`,
+          `Preferred day / timeframe: ${preferredDay}`,
+          "",
+          notes || "No additional piece notes.",
+          "",
+          `Confirm by calling Colours Pottery Studio on ${CPS_PHONE} or visiting 16 Main Street, Ballynahinch.`,
+        ].join("\n");
+
+        lastSummaryText = `${subject}\n\n${body}`;
+
+        const ev = new CustomEvent("mm:enquiry", {
+          cancelable: true,
+          detail: {
+            to: "",
+            subject,
+            body,
+            phone: CPS_PHONE,
+          },
+        });
+        window.dispatchEvent(ev);
+
+        if (confirmPre) confirmPre.textContent = lastSummaryText;
+        if (confirmBox) confirmBox.hidden = false;
+        if (copyFeedback) copyFeedback.textContent = "";
+      });
+
+      copyBtn?.addEventListener("click", async () => {
+        if (!lastSummaryText) return;
+        try {
+          await navigator.clipboard.writeText(lastSummaryText);
+          if (copyFeedback) copyFeedback.textContent = "Copied booking summary.";
+        } catch {
+          if (copyFeedback) copyFeedback.textContent = "Select and copy the summary above.";
+        }
+      });
+    })();
+  </script>
+</ConceptLayout>
