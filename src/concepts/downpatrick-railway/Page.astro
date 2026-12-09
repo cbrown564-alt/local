@@ -1,0 +1,536 @@
+---
+import ConceptLayout from "../_shell/ConceptLayout.astro";
+import LocalAreaMap from "../_shell/LocalAreaMap.astro";
+import ParallaxHero from "../_shell/ParallaxHero.astro";
+import DcrRouteDiagram from "./DcrRouteDiagram.astro";
+import {
+  DCR_CONTACT,
+  DCR_EXPERIENCES,
+  DCR_MAP_MARKERS,
+  DCR_SEASONAL_EVENTS,
+  DCR_STATIONS,
+  DCR_VISIT_MODES,
+} from "./content";
+import "./styles.css";
+---
+
+<ConceptLayout
+  title="Downpatrick & County Down Railway — Ireland's Full-Size Mainline Heritage Railway"
+  slug="downpatrick-railway"
+  bodyClass="concept-page dcr-page"
+  businessName={DCR_CONTACT.businessName}
+  town="Downpatrick"
+  bannerNote="Multi-plane steam locomotive artwork and the heritage route diagram are visualisations. Visit and group requests prepare an enquiry for info@downrail.co.uk."
+>
+  <header class="dcr-header" inert>
+    <div class="dcr-header-inner">
+      <a class="dcr-brand" href="#top">
+        <span class="dcr-brand-crest" aria-hidden="true">DCDR</span>
+        <span class="dcr-brand-text">
+          <strong>Downpatrick &amp; County Down Railway</strong>
+          <span>Est. {DCR_CONTACT.founded} · {DCR_CONTACT.gauge}</span>
+        </span>
+      </a>
+
+      <nav class="dcr-nav" aria-label="Primary">
+        <a href="#route-diagram">The Line</a>
+        <a href="#events">Seasonal Events</a>
+        <a href="#planner">Plan a Visit</a>
+        <a href="#enquire">Book &amp; Groups</a>
+      </nav>
+
+      <div class="dcr-header-actions">
+        <a class="dcr-tel" href={DCR_CONTACT.phoneHref}>{DCR_CONTACT.phone}</a>
+        <a class="dcr-btn dcr-btn--crimson" href="#planner">Running Days</a>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+    <ParallaxHero
+      ariaLabel="Downpatrick and County Down Railway heritage steam locomotive opening view"
+      sceneSrc="/media/concepts/downpatrick-railway/hero-scene.webp"
+      sceneAlt="Heritage Irish broad-gauge railway line curving through the County Down drumlins beneath a golden morning sky"
+      midSrc="/media/concepts/downpatrick-railway/hero-mid.webp"
+      nearSrc="/media/concepts/downpatrick-railway/hero-near.webp"
+      coverTitle="Downpatrick"
+      storyHeading="Ireland's only full-size mainline heritage railway."
+      storyBody="Founded in 1985 on Market Street, Downpatrick. Ride full 5 ft 3 in gauge heritage steam and vintage diesel trains to Inch Abbey and Magnus Viking Halt on weekends and advertised running days."
+      primaryCtaLabel="Explore the Route"
+      primaryCtaHref="#route-diagram"
+      secondaryCtaLabel="Plan a Visit"
+      secondaryCtaHref="#planner"
+      caption="Heritage railway visualisation — scroll to move between locomotive and semaphore planes"
+      align="upper-center"
+      sceneVec="0, 0, 0.8, -1.8, 1.02, 0.06"
+      midVec="-1.5, 4, -4.5, 10.0, 1.04, 0.08"
+      nearVec="0, 0, 0, -2.5, 1.02, 0.2"
+      titleDrift="-14"
+      styleVars="--px-bg: #191b1e; --px-title-color: #f6f1e6; --px-story-ink: #f6f1e6; --px-story-muted: rgba(246, 241, 230, 0.88); --px-accent: #8e2420; --px-accent-ink: #f6f1e6; --px-title-font: 'Playfair Display', Georgia, serif; --px-body-font: 'Work Sans', sans-serif; --px-title-y: 13%; --px-title-weight: 700; --px-veil-rgb: 25, 27, 30; --px-veil-alpha: 0.56; --px-caption-color: #f6f1e6; --px-caption-bg: rgba(25, 27, 30, 0.72);"
+    />
+
+    <!-- Running-Day Notice Strip -->
+    <section class="dcr-notice-band" aria-label="Operating schedule notice">
+      <div class="dcr-wrap dcr-notice-grid">
+        <div class="dcr-notice-item">
+          <span class="dcr-brass-dot" aria-hidden="true"></span>
+          <strong>Running Schedule:</strong> Weekends &amp; advertised running days only (closed weekdays).
+        </div>
+        <div class="dcr-notice-item">
+          <strong>Irish Broad Gauge:</strong> Full-size 5 ft 3 in steam &amp; vintage diesel traction.
+        </div>
+        <div class="dcr-notice-item">
+          <strong>Station Desk:</strong> <a href={DCR_CONTACT.phoneHref}>{DCR_CONTACT.phone}</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Interactive Heritage Line Diagram Section -->
+    <section class="dcr-section dcr-line-section" id="route-diagram" aria-labelledby="dcr-route-title">
+      <div class="dcr-wrap">
+        <div class="dcr-section-head">
+          <div>
+            <p class="dcr-kicker">Multi-Destination Heritage Network</p>
+            <h2 id="dcr-route-title">Three stations along the Quoile Valley line.</h2>
+          </div>
+          <p class="dcr-section-intro">
+            Inspect our heritage route diagram and select any station below to preview platform facilities,
+            museum galleries, and riverside walks along the branch.
+          </p>
+        </div>
+
+        <figure class="dcr-diagram-plate">
+          <div class="dcr-diagram-stage">
+            <DcrRouteDiagram activeStation={DCR_STATIONS[0].id} />
+          </div>
+          <figcaption>Heritage railway route diagram — select any station on the diagram or tabs below for destination notes</figcaption>
+        </figure>
+
+        <div class="dcr-station-tabs" role="tablist" aria-label="Railway stations">
+          {DCR_STATIONS.map((st, idx) => (
+            <button
+              type="button"
+              role="tab"
+              id={`dcr-tab-${st.id}`}
+              aria-selected={idx === 0 ? "true" : "false"}
+              aria-controls={`dcr-panel-${st.id}`}
+              class:list={["dcr-station-tab", idx === 0 && "is-active"]}
+              data-dcr-tab={st.id}
+            >
+              <span class="dcr-tab-mile">{st.milepost}</span>
+              <strong>{st.name}</strong>
+            </button>
+          ))}
+        </div>
+
+        <div class="dcr-station-panels">
+          {DCR_STATIONS.map((st, idx) => (
+            <article
+              id={`dcr-panel-${st.id}`}
+              role="tabpanel"
+              aria-labelledby={`dcr-tab-${st.id}`}
+              hidden={idx !== 0}
+              class="dcr-station-panel"
+              data-dcr-panel={st.id}
+            >
+              <div class="dcr-panel-copy">
+                <span class="dcr-panel-badge">{st.badge}</span>
+                <h3>{st.heading}</h3>
+                <p>{st.body}</p>
+              </div>
+              <dl class="dcr-panel-ledger">
+                {st.highlights.map((hl) => (
+                  <div>
+                    <dt>{hl.label}</dt>
+                    <dd>{hl.value}</dd>
+                  </div>
+                ))}
+              </dl>
+            </article>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <!-- Seasonal Events Calendar Band -->
+    <section class="dcr-section dcr-events-band" id="events" aria-labelledby="dcr-events-title">
+      <div class="dcr-wrap">
+        <div class="dcr-section-head">
+          <div>
+            <p class="dcr-kicker dcr-kicker--brass">Through the Railway Year</p>
+            <h2 id="dcr-events-title">Seasonal family trains, footplate days &amp; museum openings.</h2>
+          </div>
+          <p class="dcr-section-intro dcr-section-intro--dark">
+            Run by dedicated volunteers since 1985, our calendar centres on headline family events alongside
+            weekend steam and vintage diesel running days.
+          </p>
+        </div>
+
+        <div class="dcr-events-grid">
+          {DCR_SEASONAL_EVENTS.map((ev) => (
+            <article class="dcr-event-card">
+              <span class="dcr-event-season">{ev.season}</span>
+              <h3>{ev.title}</h3>
+              <p>{ev.body}</p>
+            </article>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <!-- Running-Day & Group Visit Planner -->
+    <section class="dcr-section dcr-planner" id="planner" aria-labelledby="dcr-planner-title">
+      <div class="dcr-wrap dcr-planner-grid">
+        <div class="dcr-planner-controls">
+          <p class="dcr-kicker">Running-Day &amp; Group Visit Planner</p>
+          <h2 id="dcr-planner-title">Assemble your Downpatrick railway outing.</h2>
+          <p class="dcr-planner-sub">
+            Whether you are planning a weekend family trip, a coach group charter, or a footplate experience
+            voucher, configure your outing to prepare a booking enquiry.
+          </p>
+
+          <div class="dcr-group">
+            <span class="dcr-label" id="dcr-visit-label">1. Type of Visit</span>
+            <div class="dcr-chip-row" role="radiogroup" aria-labelledby="dcr-visit-label">
+              {DCR_VISIT_MODES.map((m, idx) => (
+                <button
+                  type="button"
+                  role="radio"
+                  class:list={["dcr-chip", idx === 0 && "is-active"]}
+                  aria-checked={idx === 0 ? "true" : "false"}
+                  data-dcr-mode={m.id}
+                >
+                  {m.label}
+                </button>
+              ))}
+            </div>
+          </div>
+
+          <div class="dcr-group">
+            <span class="dcr-label" id="dcr-exp-label">2. Experiences to Include</span>
+            <div class="dcr-chip-row" role="group" aria-labelledby="dcr-exp-label">
+              {DCR_EXPERIENCES.map((exp, idx) => (
+                <button
+                  type="button"
+                  class:list={["dcr-chip", idx < 2 && "is-active"]}
+                  aria-pressed={idx < 2 ? "true" : "false"}
+                  data-dcr-exp={exp.id}
+                  data-dcr-exp-label={exp.label}
+                >
+                  {exp.label}
+                </button>
+              ))}
+            </div>
+          </div>
+
+          <div class="dcr-group">
+            <span class="dcr-label">3. Party Size</span>
+            <div class="dcr-stepper">
+              <button type="button" class="dcr-step-btn" data-dcr-step="-1" aria-label="Decrease party size">−</button>
+              <strong data-dcr-party-val>4 visitors</strong>
+              <button type="button" class="dcr-step-btn" data-dcr-step="1" aria-label="Increase party size">+</button>
+              <button type="button" class="dcr-step-preset" data-dcr-preset="20">Group (20+)</button>
+            </div>
+          </div>
+        </div>
+
+        <aside class="dcr-ticket-card" aria-live="polite">
+          <div class="dcr-ticket-head">
+            <span>Downpatrick &amp; County Down Railway</span>
+            <span>5 ft 3 in Gauge</span>
+          </div>
+          <h3 data-dcr-out-title>{DCR_VISIT_MODES[0].label}</h3>
+          <p class="dcr-ticket-window" data-dcr-out-window>{DCR_VISIT_MODES[0].window}</p>
+          <p class="dcr-ticket-summary" data-dcr-out-summary>{DCR_VISIT_MODES[0].summary}</p>
+
+          <dl class="dcr-ticket-ledger">
+            <div>
+              <dt>Party Size</dt>
+              <dd data-dcr-out-party>4 visitors</dd>
+            </div>
+            <div>
+              <dt>Selected Highlights</dt>
+              <dd data-dcr-out-exp>Heritage Steam &amp; Vintage Diesel Return, Railway Museum &amp; Carriage Gallery</dd>
+            </div>
+            <div>
+              <dt>Operating Rule</dt>
+              <dd>Weekends &amp; advertised running days only (closed weekdays)</dd>
+            </div>
+          </dl>
+
+          <button type="button" class="dcr-btn dcr-btn--crimson dcr-btn--full" data-dcr-prefill>
+            Copy Plan to Booking Enquiry →
+          </button>
+        </aside>
+      </div>
+    </section>
+
+    <!-- Booking & Station Enquiry Section -->
+    <section class="dcr-section dcr-enquire" id="enquire" aria-labelledby="dcr-enquire-title">
+      <div class="dcr-wrap dcr-enquire-grid">
+        <div class="dcr-enquire-info">
+          <p class="dcr-kicker">Market Street Station, Downpatrick</p>
+          <h2 id="dcr-enquire-title">Enquire about running days, group visits, or gift vouchers.</h2>
+          <p class="dcr-enquire-lead">
+            Trains run on weekends and advertised event days throughout the season. Reach our volunteer
+            team for group bookings, footplate dates, or accessibility advice.
+          </p>
+
+          <dl class="dcr-station-facts">
+            <div>
+              <dt>Station Address</dt>
+              <dd>{DCR_CONTACT.address}</dd>
+            </div>
+            <div>
+              <dt>Operating Days</dt>
+              <dd>Weekends &amp; advertised running days only (closed weekdays)</dd>
+            </div>
+            <div>
+              <dt>Telephone</dt>
+              <dd><a href={DCR_CONTACT.phoneHref}>{DCR_CONTACT.phone}</a></dd>
+            </div>
+            <div>
+              <dt>Email</dt>
+              <dd><a href={DCR_CONTACT.emailHref}>{DCR_CONTACT.email}</a></dd>
+            </div>
+          </dl>
+        </div>
+
+        <form class="dcr-form" data-dcr-form novalidate>
+          <h3>Railway Visit &amp; Group Enquiry</h3>
+          <div class="dcr-field-row">
+            <label class="dcr-field">
+              <span>Your name</span>
+              <input type="text" name="name" required placeholder="e.g. Martin Fitzsimons" autocomplete="name" />
+            </label>
+            <label class="dcr-field">
+              <span>Telephone</span>
+              <input type="tel" name="phone" required placeholder="028 / 07..." autocomplete="tel" />
+            </label>
+          </div>
+          <label class="dcr-field">
+            <span>Email address</span>
+            <input type="email" name="email" placeholder="you@example.com" autocomplete="email" />
+          </label>
+          <label class="dcr-field">
+            <span>Visit plan, target weekend or group requirements</span>
+            <textarea
+              name="notes"
+              rows="4"
+              data-dcr-notes
+              placeholder="Preferred running day or seasonal event, group size, footplate experience or gift voucher request..."
+            ></textarea>
+          </label>
+          <button type="submit" class="dcr-btn dcr-btn--crimson dcr-btn--full">
+            Prepare Station Enquiry
+          </button>
+          <p class="dcr-form-status" role="status" aria-live="polite" data-dcr-status></p>
+        </form>
+      </div>
+    </section>
+
+    <section class="dcr-section dcr-map-section" aria-label="Downpatrick station location map">
+      <div class="dcr-wrap">
+        <LocalAreaMap
+          id="dcr-map"
+          businessName={DCR_CONTACT.businessName}
+          address={DCR_CONTACT.address}
+          lat={DCR_CONTACT.lat}
+          lon={DCR_CONTACT.lon}
+          spanKm={18}
+          kicker="Market Street, Downpatrick"
+          caption="Located in the centre of Downpatrick on Market Street, connecting directly along the Quoile to Inch Abbey."
+          tone="light"
+          mapHref={DCR_CONTACT.mapsHref}
+          markers={DCR_MAP_MARKERS}
+        />
+      </div>
+    </section>
+  </main>
+
+  <footer class="dcr-footer">
+    <div class="dcr-wrap dcr-footer-inner">
+      <div>
+        <strong class="dcr-footer-brand">{DCR_CONTACT.businessName}</strong>
+        <p class="dcr-footer-addr">
+          {DCR_CONTACT.address} · Founded {DCR_CONTACT.founded} · Weekends &amp; advertised running days
+        </p>
+      </div>
+      <div class="dcr-footer-links">
+        <a href={DCR_CONTACT.phoneHref}>{DCR_CONTACT.phone}</a>
+        <a href={DCR_CONTACT.emailHref}>{DCR_CONTACT.email}</a>
+        <a href="#route-diagram">Heritage Line</a>
+        <a href={DCR_CONTACT.mapsHref} target="_blank" rel="noopener noreferrer">Directions ↗</a>
+      </div>
+    </div>
+  </footer>
+
+  <script is:inline define:vars={{ DCR_VISIT_MODES, ENQUIRY_TO: DCR_CONTACT.enquiryTo, EMAIL: DCR_CONTACT.email }}>
+    (() => {
+      // Interactive SVG route stops & station tabs (bidirectional sync)
+      const tabs = [...document.querySelectorAll("[data-dcr-tab]")];
+      const panels = [...document.querySelectorAll("[data-dcr-panel]")];
+      const svgStops = [...document.querySelectorAll("[data-dcr-stop]")];
+
+      const selectStation = (id) => {
+        if (!id) return;
+        tabs.forEach((t) => {
+          const on = t.dataset.dcrTab === id;
+          t.classList.toggle("is-active", on);
+          t.setAttribute("aria-selected", String(on));
+        });
+        panels.forEach((p) => {
+          p.hidden = p.dataset.dcrPanel !== id;
+        });
+        svgStops.forEach((stop) => {
+          const on = stop.dataset.dcrStop === id;
+          stop.classList.toggle("is-active", on);
+          stop.setAttribute("aria-pressed", String(on));
+        });
+      };
+
+      tabs.forEach((tab) => {
+        tab.addEventListener("click", () => {
+          selectStation(tab.dataset.dcrTab || "");
+        });
+      });
+
+      svgStops.forEach((stop) => {
+        stop.addEventListener("click", () => {
+          selectStation(stop.dataset.dcrStop || "");
+        });
+        stop.addEventListener("keydown", (e) => {
+          if (e.key === "Enter" || e.key === " ") {
+            e.preventDefault();
+            selectStation(stop.dataset.dcrStop || "");
+          }
+        });
+      });
+
+      // Running-day & Group Visit Planner
+      const modeBtns = [...document.querySelectorAll("[data-dcr-mode]")];
+      const expBtns = [...document.querySelectorAll("[data-dcr-exp]")];
+      const stepBtns = [...document.querySelectorAll("[data-dcr-step]")];
+      const presetBtn = document.querySelector("[data-dcr-preset]");
+      const partyValEl = document.querySelector("[data-dcr-party-val]");
+      const outTitle = document.querySelector("[data-dcr-out-title]");
+      const outWindow = document.querySelector("[data-dcr-out-window]");
+      const outSummary = document.querySelector("[data-dcr-out-summary]");
+      const outParty = document.querySelector("[data-dcr-out-party]");
+      const outExp = document.querySelector("[data-dcr-out-exp]");
+      const prefillBtn = document.querySelector("[data-dcr-prefill]");
+      const notesField = document.querySelector("[data-dcr-notes]");
+
+      let activeMode = DCR_VISIT_MODES[0];
+      let partySize = 4;
+      const selectedExp = new Set(["steam-diesel", "museum-gallery"]);
+
+      const getExpLabels = () =>
+        expBtns
+          .filter((b) => selectedExp.has(b.dataset.dcrExp || ""))
+          .map((b) => b.dataset.dcrExpLabel || b.textContent?.trim() || "");
+
+      const renderPlan = () => {
+        const partyText = partySize === 1 ? "1 visitor" : `${partySize} visitors`;
+        const labels = getExpLabels();
+        if (partyValEl) partyValEl.textContent = partyText;
+        if (outTitle) outTitle.textContent = activeMode.label;
+        if (outWindow) outWindow.textContent = activeMode.window;
+        if (outSummary) outSummary.textContent = activeMode.summary;
+        if (outParty) outParty.textContent = partyText;
+        if (outExp) outExp.textContent = labels.length ? labels.join(", ") : "Standard running-day entry";
+      };
+
+      modeBtns.forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const found = DCR_VISIT_MODES.find((m) => m.id === btn.dataset.dcrMode);
+          if (!found) return;
+          activeMode = found;
+          modeBtns.forEach((b) => {
+            const on = b === btn;
+            b.classList.toggle("is-active", on);
+            b.setAttribute("aria-checked", String(on));
+          });
+          if (found.id === "group" && partySize < 15) partySize = 20;
+          renderPlan();
+        });
+      });
+
+      expBtns.forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const id = btn.dataset.dcrExp || "";
+          if (!id) return;
+          if (selectedExp.has(id)) {
+            selectedExp.delete(id);
+            btn.classList.remove("is-active");
+            btn.setAttribute("aria-pressed", "false");
+          } else {
+            selectedExp.add(id);
+            btn.classList.add("is-active");
+            btn.setAttribute("aria-pressed", "true");
+          }
+          renderPlan();
+        });
+      });
+
+      stepBtns.forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const delta = Number(btn.dataset.dcrStep) || 0;
+          partySize = Math.max(1, Math.min(80, partySize + delta));
+          renderPlan();
+        });
+      });
+
+      presetBtn?.addEventListener("click", () => {
+        partySize = 24;
+        renderPlan();
+      });
+
+      prefillBtn?.addEventListener("click", () => {
+        const labels = getExpLabels();
+        const lines = [
+          `Visit type: ${activeMode.label}`,
+          `Party size: ${partySize} ${partySize === 1 ? "visitor" : "visitors"}`,
+          `Interests: ${labels.length ? labels.join(", ") : "Standard train rides & museum"}`,
+          `Schedule note: Weekends & advertised running days`,
+        ];
+        if (notesField) notesField.value = lines.join("\n");
+        document.getElementById("enquire")?.scrollIntoView({ behavior: "smooth" });
+      });
+
+      renderPlan();
+
+      const form = document.querySelector("[data-dcr-form]");
+      const statusEl = document.querySelector("[data-dcr-status]");
+      if (form) {
+        form.addEventListener("submit", (e) => {
+          e.preventDefault();
+          if (!form.reportValidity()) return;
+          const fd = new FormData(form);
+          const name = String(fd.get("name") || "").trim();
+          const subject = `Downpatrick Railway Enquiry: ${name}`;
+          const body = [
+            `Name: ${name}`,
+            `Telephone: ${fd.get("phone") || ""}`,
+            `Email: ${fd.get("email") || "Not supplied"}`,
+            `Details:\n${fd.get("notes") || "Running-day enquiry"}`,
+          ].join("\n\n");
+
+          const ev = new CustomEvent("mm:enquiry", {
+            cancelable: true,
+            detail: {
+              to: ENQUIRY_TO,
+              subject,
+              body,
+              url: `mailto:${EMAIL}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`,
+            },
+          });
+          const notHandled = window.dispatchEvent(ev);
+          if (notHandled && statusEl) {
+            statusEl.textContent = `Station enquiry prepared for ${EMAIL} or ring 028 4461 5779.`;
+          }
+        });
+      }
+    })();
+  </script>
+</ConceptLayout>

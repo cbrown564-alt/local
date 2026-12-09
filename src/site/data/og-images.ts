@@ -17,6 +17,17 @@ export function transformationOgImage(slug: string): string {
     before-and-after transformation cards. Explicit string literals allow
     tools/check/check-public-assets.mjs to verify every asset. */
 export const conceptOgCards: Record<string, string> = {
+  // Wave 11 NMDDC concepts — Nano Banana 3 Playground (10)
+  "s-mcconnell-and-sons": "/media/og/s-mcconnell-and-sons.jpg",
+  "jr-lighting": "/media/og/jr-lighting.jpg",
+  "woodstoves-ireland": "/media/og/woodstoves-ireland.jpg",
+  "aj-elite-bathrooms": "/media/og/aj-elite-bathrooms.jpg",
+  "millbank-farm-shop": "/media/og/millbank-farm-shop.jpg",
+  "downpatrick-railway": "/media/og/downpatrick-railway.jpg",
+  "life-adventure-castlewellan": "/media/og/life-adventure-castlewellan.jpg",
+  "willowtree-retreats": "/media/og/willowtree-retreats.jpg",
+  "clark-hill-farm": "/media/og/clark-hill-farm.jpg",
+  "kilhorne-bay-seafoods": "/media/og/kilhorne-bay-seafoods.jpg",
   // Wave 10 NMDDC concepts (10)
   "jacksons-of-saintfield": "/media/og/jacksons-of-saintfield.jpg",
   "samuels-antiques": "/media/og/samuels-antiques.jpg",

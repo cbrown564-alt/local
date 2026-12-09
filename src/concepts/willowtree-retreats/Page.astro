@@ -1,0 +1,707 @@
+---
+import ConceptLayout from "../_shell/ConceptLayout.astro";
+import LocalAreaMap from "../_shell/LocalAreaMap.astro";
+import StateMorphStage from "../_shell/StateMorphStage.astro";
+import {
+  WTR_ATMOSPHERE_STATES,
+  WTR_CONTACT,
+  WTR_MAP_MARKERS,
+  WTR_RETREATS,
+} from "./content";
+import "./styles.css";
+
+const initialRetreat = WTR_RETREATS[0];
+---
+
+<ConceptLayout
+  title="Willowtree Retreats — Adults-Only Luxury Cabins & Hot Tubs, Annalong"
+  slug="willowtree-retreats"
+  bodyClass="concept-page wtr-page"
+  businessName={WTR_CONTACT.businessName}
+  town="Annalong"
+  bannerNote="Dawn Mist and Twilight Lanterns cedar deck views are atmospheric studio visualisations. Enquiries prepare a direct email summary for info@willow3.co.uk."
+>
+  <header class="wtr-header">
+    <div class="wtr-header-inner">
+      <a class="wtr-brand" href="#top">Willowtree Retreats</a>
+
+      <nav class="wtr-nav" aria-label="Primary">
+        <a class="wtr-nav-link" href="#retreats">Five Retreats</a>
+        <a class="wtr-nav-link" href="#sauna">Sweat House Sauna</a>
+        <a class="wtr-nav-link" href="#matcher">Stay Matcher</a>
+        <a class="wtr-nav-link" href="#enquire">Gift Cards</a>
+        <a class="wtr-nav-link" href="#location">Annalong</a>
+      </nav>
+
+      <div class="wtr-header-actions">
+        <a class="wtr-header-tel" href={WTR_CONTACT.phoneHref}>{WTR_CONTACT.phone}</a>
+        <a class="wtr-header-cta" href="#enquire">Check Dates</a>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="wtr-hero" aria-labelledby="wtr-hero-title">
+      <div class="wtr-wrap wtr-hero-grid">
+        <div class="wtr-hero-copy">
+          <p class="wtr-kicker">17a Mill Road · Annalong, Co. Down</p>
+          <h1 id="wtr-hero-title">
+            Adults-only retreats at the <em>foot of the Mournes.</em>
+          </h1>
+          <p class="wtr-hero-lead">
+            Five pet-friendly luxury cabins and log cabins on Mill Road in Annalong — each with a
+            private hot tub, mountain views, and access to The Sweat House Sauna.
+          </p>
+          <div class="wtr-hero-actions">
+            <a class="wtr-btn wtr-btn-primary" href="#matcher">Match your stay</a>
+            <a class="wtr-btn wtr-btn-ghost" href="#retreats">Explore five retreats</a>
+          </div>
+
+          <dl class="wtr-hero-facts">
+            <div>
+              <dt>Five Retreats</dt>
+              <dd>Named cabins &amp; log cabins</dd>
+            </div>
+            <div>
+              <dt>Adults-Only</dt>
+              <dd>Dog-friendly &amp; private hot tubs</dd>
+            </div>
+            <div>
+              <dt>Sweat House</dt>
+              <dd>Private cedar sauna ritual</dd>
+            </div>
+          </dl>
+        </div>
+
+        <div class="wtr-hero-stage">
+          <StateMorphStage
+            states={WTR_ATMOSPHERE_STATES}
+            mode="toggle"
+            enableSplit={true}
+            accentHex="#c78d4e"
+            aspect="16 / 10"
+            alt="Cedar retreat deck and steaming private hot tub overlooking the Mourne Mountains in dawn mist and warm twilight lantern light"
+            caption="Annalong cedar deck visualisation — switch Dawn Mist & Twilight Lanterns or drag Split Compare."
+          />
+        </div>
+      </div>
+    </section>
+
+    <section class="wtr-section wtr-retreats" id="retreats" aria-labelledby="wtr-retreats-title">
+      <div class="wtr-wrap">
+        <div class="wtr-section-head">
+          <div>
+            <p class="wtr-kicker">Annalong · Co. Down</p>
+            <h2 id="wtr-retreats-title">Five named retreats, private hot tubs &amp; quiet mountain air.</h2>
+          </div>
+          <p class="wtr-lead">
+            Every stay at Willowtree Retreats is adults-only and dog-friendly, designed around unhurried
+            soaks, cedar warmth, and open views to the Mourne peaks.
+          </p>
+        </div>
+
+        <div class="wtr-retreat-shell">
+          <div class="wtr-retreat-list" role="tablist" aria-label="Choose a retreat cabin">
+            {WTR_RETREATS.map((cabin, idx) => (
+              <button
+                type="button"
+                role="tab"
+                id={`wtr-tab-${cabin.id}`}
+                aria-selected={idx === 0 ? "true" : "false"}
+                aria-controls={`wtr-panel-${cabin.id}`}
+                class:list={["wtr-retreat-tab", idx === 0 && "is-active"]}
+                data-wtr-tab={cabin.id}
+              >
+                <span class="wtr-tab-num">{cabin.number}</span>
+                <span class="wtr-tab-copy">
+                  <strong>{cabin.name}</strong>
+                  <span>{cabin.style}</span>
+                </span>
+              </button>
+            ))}
+          </div>
+
+          <div class="wtr-retreat-stage">
+            {WTR_RETREATS.map((cabin, idx) => (
+              <article
+                id={`wtr-panel-${cabin.id}`}
+                role="tabpanel"
+                aria-labelledby={`wtr-tab-${cabin.id}`}
+                class="wtr-retreat-panel"
+                hidden={idx !== 0}
+                data-wtr-panel={cabin.id}
+              >
+                <div class="wtr-panel-meta">
+                  <span>{cabin.number} / 05</span>
+                  <span>{cabin.style}</span>
+                  <span>Adults-only · Dog-friendly</span>
+                </div>
+                <h3>{cabin.name}</h3>
+                <p class="wtr-panel-outlook">{cabin.outlook}</p>
+                <p class="wtr-body">{cabin.summary}</p>
+                <ul class="wtr-feature-list">
+                  {cabin.highlights.map((item) => (
+                    <li>{item}</li>
+                  ))}
+                </ul>
+                <div class="wtr-panel-actions">
+                  <button
+                    type="button"
+                    class="wtr-btn wtr-btn-primary"
+                    data-wtr-choose={cabin.id}
+                  >
+                    Plan a stay in {cabin.name}
+                  </button>
+                  <a class="wtr-btn wtr-btn-ghost" href="#enquire">
+                    Ask about dates
+                  </a>
+                </div>
+              </article>
+            ))}
+          </div>
+        </div>
+
+        <div class="wtr-extras-strip" id="sauna">
+          <div class="wtr-extra-card">
+            <p class="wtr-kicker">Thermal Ritual</p>
+            <h3>The Sweat House Sauna</h3>
+            <p>
+              Step from mountain air into gentle cedar heat in The Sweat House Sauna — bookable as a
+              private wellness add-on alongside any retreat stay.
+            </p>
+          </div>
+          <div class="wtr-extra-card">
+            <p class="wtr-kicker">Present a Pause</p>
+            <h3>Willowtree Gift Cards</h3>
+            <p>
+              Give two nights beneath the Mournes, a Sweat House Sauna session, or a flexible contribution
+              toward any of our five named retreats.
+            </p>
+            <a class="wtr-inline-link" href="#matcher" data-wtr-gift-jump>
+              Prepare a Gift Card enquiry →
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="wtr-section wtr-matcher" id="matcher" aria-labelledby="wtr-matcher-title">
+      <div class="wtr-wrap wtr-matcher-grid">
+        <div class="wtr-matcher-controls">
+          <p class="wtr-kicker">Interactive Stay Matcher</p>
+          <h2 id="wtr-matcher-title">Tailor your Retreat &amp; Sweat House Sauna stay.</h2>
+          <p class="wtr-body">
+            Choose your named retreat, tell us whether your dog is travelling with you, add The Sweat
+            House Sauna, and pick your stay length to pre-fill a ready-to-send enquiry.
+          </p>
+
+          <div class="wtr-control-group">
+            <span class="wtr-control-label" id="wtr-mode-label">Enquiry purpose</span>
+            <div class="wtr-seg" role="radiogroup" aria-labelledby="wtr-mode-label">
+              <button
+                type="button"
+                role="radio"
+                aria-checked="true"
+                class="wtr-seg-btn is-active"
+                data-wtr-purpose="stay"
+              >
+                Retreat stay
+              </button>
+              <button
+                type="button"
+                role="radio"
+                aria-checked="false"
+                class="wtr-seg-btn"
+                data-wtr-purpose="gift"
+              >
+                Gift Card
+              </button>
+            </div>
+          </div>
+
+          <div class="wtr-control-group">
+            <span class="wtr-control-label" id="wtr-cabin-label">Preferred retreat</span>
+            <div class="wtr-cabin-pills" role="radiogroup" aria-labelledby="wtr-cabin-label">
+              {WTR_RETREATS.map((cabin, idx) => (
+                <button
+                  type="button"
+                  role="radio"
+                  aria-checked={idx === 0 ? "true" : "false"}
+                  class:list={["wtr-pill-btn", idx === 0 && "is-active"]}
+                  data-wtr-cabin={cabin.id}
+                >
+                  {cabin.name}
+                </button>
+              ))}
+            </div>
+          </div>
+
+          <div class="wtr-control-split">
+            <div class="wtr-control-group">
+              <span class="wtr-control-label" id="wtr-dog-label">Bringing a dog?</span>
+              <div class="wtr-seg" role="radiogroup" aria-labelledby="wtr-dog-label">
+                <button
+                  type="button"
+                  role="radio"
+                  aria-checked="true"
+                  class="wtr-seg-btn is-active"
+                  data-wtr-dog="yes"
+                >
+                  Yes — pet-friendly
+                </button>
+                <button
+                  type="button"
+                  role="radio"
+                  aria-checked="false"
+                  class="wtr-seg-btn"
+                  data-wtr-dog="no"
+                >
+                  No dogs
+                </button>
+              </div>
+            </div>
+
+            <div class="wtr-control-group">
+              <span class="wtr-control-label" id="wtr-sauna-label">The Sweat House Sauna</span>
+              <div class="wtr-seg" role="radiogroup" aria-labelledby="wtr-sauna-label">
+                <button
+                  type="button"
+                  role="radio"
+                  aria-checked="true"
+                  class="wtr-seg-btn is-active"
+                  data-wtr-sauna="yes"
+                >
+                  Add Sauna session
+                </button>
+                <button
+                  type="button"
+                  role="radio"
+                  aria-checked="false"
+                  class="wtr-seg-btn"
+                  data-wtr-sauna="no"
+                >
+                  Hot tub only
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <div class="wtr-control-group">
+            <label class="wtr-control-label" for="wtr-nights-range">
+              Stay duration: <span class="wtr-nights-val" data-wtr-nights-val>2 nights</span>
+            </label>
+            <div class="wtr-stepper-row">
+              <button
+                type="button"
+                class="wtr-step-btn"
+                aria-label="Decrease nights"
+                data-wtr-step="-1"
+              >
+                −
+              </button>
+              <input
+                id="wtr-nights-range"
+                class="wtr-range"
+                type="range"
+                min="2"
+                max="7"
+                step="1"
+                value="2"
+                data-wtr-nights-range
+              />
+              <button
+                type="button"
+                class="wtr-step-btn"
+                aria-label="Increase nights"
+                data-wtr-step="1"
+              >
+                +
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <aside class="wtr-matcher-card" aria-live="polite">
+          <p class="wtr-kicker wtr-kicker-light">Your Curated Summary</p>
+          <h3 class="wtr-card-title" data-wtr-out-name>{initialRetreat.name}</h3>
+          <p class="wtr-card-sub" data-wtr-out-style>
+            {initialRetreat.style} · Adults-only · Private Hot Tub
+          </p>
+
+          <dl class="wtr-summary-ledger">
+            <div>
+              <dt>Enquiry type</dt>
+              <dd data-wtr-out-purpose>Retreat stay (2 nights)</dd>
+            </div>
+            <div>
+              <dt>Dog-friendly</dt>
+              <dd data-wtr-out-dog>Yes — bringing a dog</dd>
+            </div>
+            <div>
+              <dt>Thermal ritual</dt>
+              <dd data-wtr-out-sauna>Private Sweat House Sauna session included</dd>
+            </div>
+            <div>
+              <dt>Outlook</dt>
+              <dd data-wtr-out-outlook>{initialRetreat.outlook}</dd>
+            </div>
+          </dl>
+
+          <p class="wtr-summary-note" data-wtr-out-note>{initialRetreat.dogFriendlyNote}</p>
+
+          <button type="button" class="wtr-btn wtr-btn-amber" data-wtr-prefill>
+            Use stay summary in enquiry
+          </button>
+        </aside>
+      </div>
+    </section>
+
+    <section class="wtr-section wtr-enquire" id="enquire" aria-labelledby="wtr-enquire-title">
+      <div class="wtr-wrap wtr-enquire-grid">
+        <div class="wtr-enquire-info">
+          <p class="wtr-kicker">Direct Enquiries</p>
+          <h2 id="wtr-enquire-title">Ask about dates, The Sweat House Sauna or Gift Cards.</h2>
+          <p class="wtr-body">
+            Get in touch directly with Willowtree Retreats on Mill Road, Annalong. Share your preferred
+            cabin, dates, and whether your dog is joining you.
+          </p>
+
+          <dl class="wtr-contact-ledger">
+            <div>
+              <dt>Address</dt>
+              <dd>{WTR_CONTACT.address}</dd>
+            </div>
+            <div>
+              <dt>Telephone</dt>
+              <dd><a href={WTR_CONTACT.phoneHref}>{WTR_CONTACT.phone}</a></dd>
+            </div>
+            <div>
+              <dt>Email</dt>
+              <dd><a href={WTR_CONTACT.emailHref}>{WTR_CONTACT.email}</a></dd>
+            </div>
+            <div>
+              <dt>Setting</dt>
+              <dd>Adults-only · Pet-friendly · Private hot tubs · Mourne Mountain views</dd>
+            </div>
+          </dl>
+        </div>
+
+        <form class="wtr-form" data-wtr-form novalidate>
+          <div class="wtr-form-row">
+            <label class="wtr-field">
+              <span>Your name</span>
+              <input type="text" name="name" required autocomplete="name" placeholder="Full name" />
+            </label>
+            <label class="wtr-field">
+              <span>Email or telephone</span>
+              <input
+                type="text"
+                name="contact"
+                required
+                autocomplete="email"
+                placeholder="you@example.com or 07..."
+              />
+            </label>
+          </div>
+
+          <div class="wtr-form-row">
+            <label class="wtr-field">
+              <span>Retreat or Gift Card</span>
+              <select name="retreat" data-wtr-retreat-select>
+                {WTR_RETREATS.map((cabin) => (
+                  <option value={cabin.name}>{cabin.name}</option>
+                ))}
+                <option value="Willowtree Gift Card">Willowtree Gift Card</option>
+                <option value="Flexible — recommend any available retreat">
+                  Flexible — recommend any available retreat
+                </option>
+              </select>
+            </label>
+            <label class="wtr-field">
+              <span>Preferred arrival date</span>
+              <input type="date" name="arrivalDate" />
+            </label>
+          </div>
+
+          <label class="wtr-field">
+            <span>Stay details, dog &amp; Sweat House Sauna notes</span>
+            <textarea
+              name="notes"
+              rows="4"
+              data-wtr-notes
+              placeholder="Tell us your preferred dates, number of nights, if you are bringing a dog, or if you would like a Sweat House Sauna session."
+            ></textarea>
+          </label>
+
+          <div class="wtr-form-foot">
+            <button type="submit" class="wtr-btn wtr-btn-primary">Prepare stay enquiry</button>
+            <p class="wtr-form-status" role="status" aria-live="polite" data-wtr-status></p>
+          </div>
+        </form>
+      </div>
+    </section>
+
+    <section class="wtr-section wtr-map-band" id="location" aria-label="Willowtree Retreats location map">
+      <div class="wtr-wrap">
+        <LocalAreaMap
+          id="wtr-map"
+          kicker="Foot of the Mournes"
+          businessName={WTR_CONTACT.businessName}
+          address={WTR_CONTACT.shortAddress}
+          lat={WTR_CONTACT.lat}
+          lon={WTR_CONTACT.lon}
+          tone="light"
+          spanKm={16}
+          mapHref={WTR_CONTACT.mapsHref}
+          markers={WTR_MAP_MARKERS}
+          caption="Quietly tucked on Mill Road in Annalong, minutes from Carrick Little trailhead and the County Down coast."
+        />
+      </div>
+    </section>
+  </main>
+
+  <footer class="wtr-footer">
+    <div class="wtr-wrap wtr-footer-inner">
+      <div>
+        <strong class="wtr-footer-brand">{WTR_CONTACT.businessName}</strong>
+        <p class="wtr-footer-addr">{WTR_CONTACT.address}</p>
+      </div>
+      <div class="wtr-footer-links">
+        <a href={WTR_CONTACT.phoneHref}>{WTR_CONTACT.phone}</a>
+        <a href={WTR_CONTACT.emailHref}>{WTR_CONTACT.email}</a>
+        <a href="#retreats">Five Retreats</a>
+        <a href="#matcher">Stay Matcher</a>
+        <a href={WTR_CONTACT.mapsHref} target="_blank" rel="noopener noreferrer">Directions ↗</a>
+      </div>
+    </div>
+  </footer>
+
+  <script is:inline define:vars={{ WTR_RETREATS, ENQUIRY_TO: WTR_CONTACT.enquiryTo, EMAIL: WTR_CONTACT.email }}>
+    (() => {
+      /* Five retreats dossier tabs */
+      const tabs = [...document.querySelectorAll("[data-wtr-tab]")];
+      const panels = [...document.querySelectorAll("[data-wtr-panel]")];
+
+      const activateTab = (id) => {
+        tabs.forEach((tab) => {
+          const active = tab.dataset.wtrTab === id;
+          tab.classList.toggle("is-active", active);
+          tab.setAttribute("aria-selected", active ? "true" : "false");
+        });
+        panels.forEach((panel) => {
+          panel.hidden = panel.dataset.wtrPanel !== id;
+        });
+      };
+
+      tabs.forEach((tab) => {
+        tab.addEventListener("click", () => {
+          if (tab.dataset.wtrTab) activateTab(tab.dataset.wtrTab);
+        });
+      });
+
+      /* Retreat & Sweat House Sauna Stay Matcher */
+      const purposeBtns = [...document.querySelectorAll("[data-wtr-purpose]")];
+      const cabinBtns = [...document.querySelectorAll("[data-wtr-cabin]")];
+      const dogBtns = [...document.querySelectorAll("[data-wtr-dog]")];
+      const saunaBtns = [...document.querySelectorAll("[data-wtr-sauna]")];
+      const nightsRange = document.querySelector("[data-wtr-nights-range]");
+      const nightsVal = document.querySelector("[data-wtr-nights-val]");
+      const stepBtns = [...document.querySelectorAll("[data-wtr-step]")];
+
+      const outName = document.querySelector("[data-wtr-out-name]");
+      const outStyle = document.querySelector("[data-wtr-out-style]");
+      const outPurpose = document.querySelector("[data-wtr-out-purpose]");
+      const outDog = document.querySelector("[data-wtr-out-dog]");
+      const outSauna = document.querySelector("[data-wtr-out-sauna]");
+      const outOutlook = document.querySelector("[data-wtr-out-outlook]");
+      const outNote = document.querySelector("[data-wtr-out-note]");
+      const prefillBtn = document.querySelector("[data-wtr-prefill]");
+      const retreatSelect = document.querySelector("[data-wtr-retreat-select]");
+      const notesField = document.querySelector("[data-wtr-notes]");
+
+      let purpose = "stay";
+      let activeCabin = WTR_RETREATS[0];
+      let bringingDog = true;
+      let includeSauna = true;
+      let nights = 2;
+
+      const setRadioGroup = (buttons, matchFn) => {
+        buttons.forEach((btn) => {
+          const on = matchFn(btn);
+          btn.classList.toggle("is-active", on);
+          btn.setAttribute("aria-checked", on ? "true" : "false");
+        });
+      };
+
+      const renderMatcher = () => {
+        if (nightsVal) nightsVal.textContent = `${nights} ${nights === 1 ? "night" : "nights"}`;
+        if (outName) {
+          outName.textContent =
+            purpose === "gift" ? `Gift Card · ${activeCabin.name}` : activeCabin.name;
+        }
+        if (outStyle) {
+          outStyle.textContent =
+            purpose === "gift"
+              ? "Flexible Willowtree Retreats Gift Card · Adults-only sanctuary"
+              : `${activeCabin.style} · Adults-only · Private Hot Tub`;
+        }
+        if (outPurpose) {
+          outPurpose.textContent =
+            purpose === "gift"
+              ? `Gift Card (${nights}-night stay value or custom amount)`
+              : `Retreat stay (${nights} nights)`;
+        }
+        if (outDog) {
+          outDog.textContent = bringingDog
+            ? "Yes — bringing a dog (pet-friendly welcome)"
+            : "No dogs travelling";
+        }
+        if (outSauna) {
+          outSauna.textContent = includeSauna
+            ? "Private Sweat House Sauna session included"
+            : "Private cabin hot tub only";
+        }
+        if (outOutlook) outOutlook.textContent = activeCabin.outlook;
+        if (outNote) {
+          outNote.textContent = includeSauna
+            ? activeCabin.saunaPairNote
+            : bringingDog
+              ? activeCabin.dogFriendlyNote
+              : activeCabin.summary;
+        }
+      };
+
+      purposeBtns.forEach((btn) => {
+        btn.addEventListener("click", () => {
+          purpose = btn.dataset.wtrPurpose === "gift" ? "gift" : "stay";
+          setRadioGroup(purposeBtns, (b) => b === btn);
+          renderMatcher();
+        });
+      });
+
+      cabinBtns.forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const found = WTR_RETREATS.find((c) => c.id === btn.dataset.wtrCabin);
+          if (!found) return;
+          activeCabin = found;
+          setRadioGroup(cabinBtns, (b) => b === btn);
+          renderMatcher();
+        });
+      });
+
+      dogBtns.forEach((btn) => {
+        btn.addEventListener("click", () => {
+          bringingDog = btn.dataset.wtrDog === "yes";
+          setRadioGroup(dogBtns, (b) => b === btn);
+          renderMatcher();
+        });
+      });
+
+      saunaBtns.forEach((btn) => {
+        btn.addEventListener("click", () => {
+          includeSauna = btn.dataset.wtrSauna === "yes";
+          setRadioGroup(saunaBtns, (b) => b === btn);
+          renderMatcher();
+        });
+      });
+
+      if (nightsRange) {
+        nightsRange.addEventListener("input", () => {
+          nights = Number(nightsRange.value) || 2;
+          renderMatcher();
+        });
+      }
+
+      stepBtns.forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const delta = Number(btn.dataset.wtrStep) || 0;
+          nights = Math.min(7, Math.max(2, nights + delta));
+          if (nightsRange) nightsRange.value = String(nights);
+          renderMatcher();
+        });
+      });
+
+      /* Jump buttons from retreat dossier cards and Gift Card strip */
+      document.querySelectorAll("[data-wtr-choose]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const found = WTR_RETREATS.find((c) => c.id === btn.dataset.wtrChoose);
+          if (found) {
+            activeCabin = found;
+            purpose = "stay";
+            nights = found.recommendedNights;
+            if (nightsRange) nightsRange.value = String(nights);
+            setRadioGroup(purposeBtns, (b) => b.dataset.wtrPurpose === "stay");
+            setRadioGroup(cabinBtns, (b) => b.dataset.wtrCabin === found.id);
+            renderMatcher();
+          }
+          document.getElementById("matcher")?.scrollIntoView({ behavior: "smooth" });
+        });
+      });
+
+      const giftJump = document.querySelector("[data-wtr-gift-jump]");
+      giftJump?.addEventListener("click", () => {
+        purpose = "gift";
+        setRadioGroup(purposeBtns, (b) => b.dataset.wtrPurpose === "gift");
+        renderMatcher();
+      });
+
+      prefillBtn?.addEventListener("click", () => {
+        if (retreatSelect) {
+          retreatSelect.value =
+            purpose === "gift" ? "Willowtree Gift Card" : activeCabin.name;
+          retreatSelect.dispatchEvent(new Event("change", { bubbles: true }));
+        }
+        if (notesField) {
+          const parts = [
+            purpose === "gift"
+              ? `Gift Card enquiry inspired by ${activeCabin.name} (${nights} nights).`
+              : `Stay request: ${activeCabin.name} for ${nights} nights (adults-only).`,
+            bringingDog ? "Bringing a dog: Yes (pet-friendly stay)." : "Bringing a dog: No.",
+            includeSauna
+              ? "Add-on: Please include a private session in The Sweat House Sauna."
+              : "Add-on: Private cabin hot tub only.",
+          ];
+          notesField.value = parts.join(" ");
+        }
+        document.getElementById("enquire")?.scrollIntoView({ behavior: "smooth" });
+      });
+
+      renderMatcher();
+
+      /* Direct enquiry dispatch on window */
+      const form = document.querySelector("[data-wtr-form]");
+      const statusEl = document.querySelector("[data-wtr-status]");
+      if (form) {
+        form.addEventListener("submit", (e) => {
+          e.preventDefault();
+          if (!form.reportValidity()) return;
+          const fd = new FormData(form);
+          const name = String(fd.get("name") || "").trim();
+          const retreat = String(fd.get("retreat") || "Retreat stay");
+          const subject = `${retreat} enquiry — ${name}`;
+          const body = [
+            `Name: ${name}`,
+            `Contact: ${fd.get("contact") || ""}`,
+            `Retreat / Gift Card: ${retreat}`,
+            `Preferred arrival date: ${fd.get("arrivalDate") || "Flexible"}`,
+            `Notes: ${fd.get("notes") || "None"}`,
+          ].join("\n");
+
+          const ev = new CustomEvent("mm:enquiry", {
+            cancelable: true,
+            detail: {
+              to: ENQUIRY_TO,
+              subject,
+              body,
+              url: `mailto:${EMAIL}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`,
+            },
+          });
+          const notHandled = window.dispatchEvent(ev);
+          if (notHandled && statusEl) {
+            statusEl.textContent = `Stay enquiry prepared for ${EMAIL}. You can also call +44 7729 881352.`;
+          }
+        });
+      }
+    })();
+  </script>
+</ConceptLayout>

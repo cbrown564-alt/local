@@ -1,0 +1,684 @@
+---
+import ConceptLayout from "../_shell/ConceptLayout.astro";
+import LocalAreaMap from "../_shell/LocalAreaMap.astro";
+import {
+  KBS_CONTACT,
+  KBS_MAP_MARKERS,
+  KBS_PORTS,
+  KBS_SPECIMENS,
+} from "./content";
+import "./styles.css";
+
+const initialSpec = KBS_SPECIMENS[1];
+---
+
+<ConceptLayout
+  title="Kilhorne Bay Seafoods — Irish Sea Shellfish, Scampi & Scallops, Annalong"
+  slug="kilhorne-bay-seafoods"
+  bodyClass="concept-page kbs-page"
+  businessName={KBS_CONTACT.businessName}
+  town="Annalong"
+  bannerNote="The harbour shellfish presentation and floating shellfish specimens are studio visualisations. Enquiries prepare a trade summary for 028 4376 8261."
+>
+  <header class="kbs-header">
+    <div class="kbs-header-inner">
+      <a class="kbs-brand" href="#top">
+        <span class="kbs-brand-name">Kilhorne Bay Seafoods</span>
+        <span class="kbs-brand-meta">EST. 1969 · ANNALONG</span>
+      </a>
+
+      <nav class="kbs-nav" aria-label="Primary">
+        <a class="kbs-nav-link" href="#harbour-catch">Harbour Catch</a>
+        <a class="kbs-nav-link" href="#grades">Shellfish &amp; Grades</a>
+        <a class="kbs-nav-link" href="#ports">Landing Ports</a>
+        <a class="kbs-nav-link" href="#trade-desk">Trade Desk</a>
+        <a class="kbs-nav-link" href="#location">Map</a>
+      </nav>
+
+      <div class="kbs-header-actions">
+        <a class="kbs-header-tel" href={KBS_CONTACT.phoneHref}>{KBS_CONTACT.phone}</a>
+        <a class="kbs-header-cta" href="#trade-desk">Trade Quote</a>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="kbs-hero" id="harbour-catch" aria-labelledby="kbs-hero-title">
+      <div class="kbs-wrap kbs-hero-grid">
+        <div class="kbs-hero-copy">
+          <p class="kbs-eyebrow">Founded 1969 · Moneydarragh Road, Annalong</p>
+          <h1 id="kbs-hero-title">
+            Irish Sea shellfish, <mark>landed &amp; packed</mark> in Annalong.
+          </h1>
+          <p class="kbs-hero-lead">
+            Sourcing locally landed shellfish from Kilkeel, Ardglass, and Portavogie for catering,
+            wholesale, and retail trade. King Scallops processed within 8 hours with nothing added,
+            alongside graded IQF hand-peeled and whole-tail panko scampi.
+          </p>
+
+          <div class="kbs-hero-actions">
+            <a class="kbs-btn kbs-btn-coral" href="#grades">Select grades &amp; formats</a>
+            <a class="kbs-btn kbs-btn-ghost-dark" href={KBS_CONTACT.phoneHref}>
+              Call {KBS_CONTACT.phone}
+            </a>
+          </div>
+
+          <dl class="kbs-hero-metrics">
+            <div>
+              <dt>Heritage</dt>
+              <dd>Est. 1969</dd>
+            </div>
+            <div>
+              <dt>King Scallops</dt>
+              <dd>&le; 8h · Nothing added</dd>
+            </div>
+            <div>
+              <dt>IQF Scampi</dt>
+              <dd>10/20 to 40/60</dd>
+            </div>
+            <div>
+              <dt>Local Ports</dt>
+              <dd>Kilkeel · Ardglass · Portavogie</dd>
+            </div>
+          </dl>
+        </div>
+
+        <figure class="kbs-hero-plate">
+          <div class="kbs-plate-frame">
+            <img
+              src="/media/concepts/kilhorne-bay-seafoods/scallops-albedo.webp"
+              alt="Fresh Irish Sea king scallops in ribbed shells and Dublin Bay langoustines chilled on dark harbour slate"
+              width="1408"
+              height="880"
+              loading="eager"
+              decoding="async"
+            />
+            <span class="kbs-plate-badge">
+              Kilkeel · Ardglass · Portavogie · Packed within 8 hrs
+            </span>
+          </div>
+          <figcaption class="kbs-plate-caption">
+            Irish Sea King Scallops &amp; Dublin Bay langoustines — Annalong studio visualisation
+          </figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section class="kbs-section kbs-specimens" id="grades" aria-labelledby="kbs-grades-title">
+      <div class="kbs-wrap">
+        <div class="kbs-section-head">
+          <div>
+            <p class="kbs-eyebrow">Shellfish Specimens &amp; Trade Specification</p>
+            <h2 id="kbs-grades-title">Inspect each line, select grade or format &amp; build a trade quote.</h2>
+          </div>
+          <p class="kbs-dark-lead">
+            Tap any specimen below to configure grades (10/20 to 40/60 per 454g) or scallop
+            preparation (Fresh, IQF, Half-Shell, or Queen Scallops), add lines to your trade
+            schedule, and send directly to our Annalong desk.
+          </p>
+        </div>
+
+        <div class="kbs-specimen-grid">
+          {KBS_SPECIMENS.map((spec) => (
+            <article
+              class:list={["kbs-spec-card", spec.id === initialSpec.id && "is-selected"]}
+              data-kbs-card={spec.id}
+            >
+              <span class="kbs-spec-code">{spec.code}</span>
+              <figure class="kbs-spec-figure">
+                <img
+                  src={spec.cutoutSrc}
+                  alt={spec.cutoutAlt}
+                  class="kbs-spec-alpha"
+                  width="960"
+                  height="720"
+                  loading="lazy"
+                  decoding="async"
+                />
+              </figure>
+              <div class="kbs-spec-body">
+                <h3>{spec.name}</h3>
+                <p class="kbs-spec-latin">{spec.latin}</p>
+                <p class="kbs-spec-headline">{spec.headline}</p>
+                <p class="kbs-spec-copy">{spec.specSummary}</p>
+              </div>
+              <button
+                type="button"
+                class="kbs-card-select"
+                data-kbs-pick-line={spec.id}
+                aria-pressed={spec.id === initialSpec.id ? "true" : "false"}
+              >
+                {spec.id === initialSpec.id ? "Selected in builder" : `Configure ${spec.name}`}
+              </button>
+            </article>
+          ))}
+        </div>
+
+        <p class="kbs-specimen-disclosure">
+          Cutout studio visualisations of County Down King Scallops, IQF hand-peeled scampi tails,
+          and whole-tail panko breaded scampi.
+        </p>
+
+        <div class="kbs-builder">
+          <div class="kbs-builder-controls">
+            <div class="kbs-control-block">
+              <span class="kbs-control-label" id="kbs-line-label">1. Active shellfish line</span>
+              <div class="kbs-pill-row" role="radiogroup" aria-labelledby="kbs-line-label">
+                {KBS_SPECIMENS.map((spec) => (
+                  <button
+                    type="button"
+                    role="radio"
+                    aria-checked={spec.id === initialSpec.id ? "true" : "false"}
+                    class:list={["kbs-pill", spec.id === initialSpec.id && "is-active"]}
+                    data-kbs-line-btn={spec.id}
+                  >
+                    {spec.name}
+                  </button>
+                ))}
+              </div>
+            </div>
+
+            <div class="kbs-control-block">
+              <span class="kbs-control-label" data-kbs-opt-label>{initialSpec.optionsLabel}</span>
+              <div class="kbs-pill-row" role="radiogroup" data-kbs-opt-group>
+                {initialSpec.options.map((opt) => (
+                  <button
+                    type="button"
+                    role="radio"
+                    aria-checked={opt.id === initialSpec.defaultOption ? "true" : "false"}
+                    class:list={["kbs-pill", opt.id === initialSpec.defaultOption && "is-active"]}
+                    data-kbs-opt-btn={opt.id}
+                  >
+                    {opt.label}
+                  </button>
+                ))}
+              </div>
+              <p class="kbs-opt-note" data-kbs-opt-detail>
+                {initialSpec.options[1]?.detail}
+              </p>
+            </div>
+
+            <div class="kbs-control-split">
+              <div class="kbs-control-block">
+                <span class="kbs-control-label" id="kbs-channel-label">3. Trade channel</span>
+                <div class="kbs-pill-row" role="radiogroup" aria-labelledby="kbs-channel-label">
+                  <button
+                    type="button"
+                    role="radio"
+                    aria-checked="true"
+                    class="kbs-pill is-active"
+                    data-kbs-channel="Catering / Hospitality"
+                  >
+                    Catering
+                  </button>
+                  <button
+                    type="button"
+                    role="radio"
+                    aria-checked="false"
+                    class="kbs-pill"
+                    data-kbs-channel="Wholesale Distributor"
+                  >
+                    Wholesale
+                  </button>
+                  <button
+                    type="button"
+                    role="radio"
+                    aria-checked="false"
+                    class="kbs-pill"
+                    data-kbs-channel="Retail / Fishmonger"
+                  >
+                    Retail
+                  </button>
+                </div>
+              </div>
+
+              <div class="kbs-control-block">
+                <span class="kbs-control-label" id="kbs-vol-label">4. Typical weekly volume</span>
+                <div class="kbs-pill-row" role="radiogroup" aria-labelledby="kbs-vol-label">
+                  <button
+                    type="button"
+                    role="radio"
+                    aria-checked="false"
+                    class="kbs-pill"
+                    data-kbs-vol="1–5 cases / week"
+                  >
+                    1–5 cases
+                  </button>
+                  <button
+                    type="button"
+                    role="radio"
+                    aria-checked="true"
+                    class="kbs-pill is-active"
+                    data-kbs-vol="6–20 cases / week"
+                  >
+                    6–20 cases
+                  </button>
+                  <button
+                    type="button"
+                    role="radio"
+                    aria-checked="false"
+                    class="kbs-pill"
+                    data-kbs-vol="Pallet / Contract"
+                  >
+                    Pallet / Contract
+                  </button>
+                </div>
+              </div>
+            </div>
+
+            <div class="kbs-builder-btns">
+              <button type="button" class="kbs-btn kbs-btn-steel" data-kbs-add-line>
+                + Add current line to quote schedule
+              </button>
+              <button type="button" class="kbs-btn kbs-btn-text" data-kbs-clear-lines>
+                Reset schedule
+              </button>
+            </div>
+          </div>
+
+          <aside class="kbs-quote-sheet" aria-live="polite">
+            <div class="kbs-sheet-head">
+              <p class="kbs-sheet-kicker">Trade Quote Specification</p>
+              <span class="kbs-sheet-tag" data-kbs-out-channel>Catering / Hospitality</span>
+            </div>
+
+            <ul class="kbs-sheet-lines" data-kbs-sheet-lines>
+              <li>
+                <div>
+                  <strong>IQF Hand-Peeled Scampi Tails</strong>
+                  <span>20/30 grade (pieces per 454g) · 6–20 cases / week</span>
+                </div>
+              </li>
+            </ul>
+
+            <p class="kbs-sheet-meta">
+              Sourced from Kilkeel, Ardglass &amp; Portavogie landings · Packed at Moneydarragh
+              Road, Annalong.
+            </p>
+
+            <button type="button" class="kbs-btn kbs-btn-coral" data-kbs-prefill>
+              Send specification to trade desk
+            </button>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <section class="kbs-section kbs-ports" id="ports" aria-labelledby="kbs-ports-title">
+      <div class="kbs-wrap">
+        <div class="kbs-section-head">
+          <div>
+            <p class="kbs-eyebrow kbs-eyebrow-light">Three County Down Landing Ports</p>
+            <h2 id="kbs-ports-title">Direct harbour sourcing since 1969.</h2>
+          </div>
+          <p class="kbs-light-lead">
+            Sitting directly on the Mourne coast between Kilkeel and Newcastle allows Kilhorne Bay
+            Seafoods to receive daily Irish Sea shellfish landings and turn King Scallops around
+            within 8 hours — with nothing added.
+          </p>
+        </div>
+
+        <div class="kbs-ports-grid">
+          {KBS_PORTS.map((port, idx) => (
+            <article class="kbs-port-card">
+              <span class="kbs-port-index">PORT 0{idx + 1}</span>
+              <h3>{port.name}</h3>
+              <p class="kbs-port-dist">{port.distance}</p>
+              <p class="kbs-port-role">{port.role}</p>
+            </article>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <section class="kbs-section kbs-desk" id="trade-desk" aria-labelledby="kbs-desk-title">
+      <div class="kbs-wrap kbs-desk-grid">
+        <div class="kbs-desk-info">
+          <p class="kbs-eyebrow kbs-eyebrow-light">Catering · Wholesale · Retail</p>
+          <h2 id="kbs-desk-title">Speak to the Annalong trade desk.</h2>
+          <p class="kbs-light-lead">
+            For daily scallop landings, IQF scampi count availability (10/20 through 40/60), or
+            whole-tail panko trade accounts, call us directly or prepare your specification below.
+          </p>
+
+          <dl class="kbs-contact-ledger">
+            <div>
+              <dt>Telephone</dt>
+              <dd>
+                <a href={KBS_CONTACT.phoneHref}>{KBS_CONTACT.phone}</a>{" "}
+                <span class="kbs-intl">({KBS_CONTACT.phoneIntl})</span>
+              </dd>
+            </div>
+            <div>
+              <dt>Plant &amp; Desk</dt>
+              <dd>{KBS_CONTACT.address}</dd>
+            </div>
+            <div>
+              <dt>Trade Supply</dt>
+              <dd>Catering, wholesale distributors &amp; independent retail counters</dd>
+            </div>
+            <div>
+              <dt>Scallop Pledge</dt>
+              <dd>Landed daily · processed within 8 hours · nothing added</dd>
+            </div>
+          </dl>
+        </div>
+
+        <form class="kbs-form" data-kbs-form novalidate>
+          <div class="kbs-form-row">
+            <label class="kbs-field">
+              <span>Buyer / Chef name</span>
+              <input type="text" name="name" required autocomplete="name" placeholder="Full name" />
+            </label>
+            <label class="kbs-field">
+              <span>Business name</span>
+              <input
+                type="text"
+                name="company"
+                required
+                autocomplete="organization"
+                placeholder="Restaurant, wholesaler or fishmonger"
+              />
+            </label>
+          </div>
+
+          <div class="kbs-form-row">
+            <label class="kbs-field">
+              <span>Telephone</span>
+              <input type="tel" name="phone" required autocomplete="tel" placeholder="028 or 07..." />
+            </label>
+            <label class="kbs-field">
+              <span>Trade channel</span>
+              <select name="channel" data-kbs-channel-select>
+                <option value="Catering / Hospitality">Catering / Hospitality</option>
+                <option value="Wholesale Distributor">Wholesale Distributor</option>
+                <option value="Retail / Fishmonger">Retail / Fishmonger</option>
+              </select>
+            </label>
+          </div>
+
+          <label class="kbs-field">
+            <span>Shellfish specification, grades &amp; delivery schedule</span>
+            <textarea
+              name="notes"
+              rows="4"
+              data-kbs-notes
+              placeholder="Include required scampi count grades (10/20, 20/30, 30/40, 40/60), King or Queen Scallop formats, and approximate weekly cases."
+            ></textarea>
+          </label>
+
+          <div class="kbs-form-foot">
+            <button type="submit" class="kbs-btn kbs-btn-coral">Prepare trade call summary</button>
+            <p class="kbs-form-status" role="status" aria-live="polite" data-kbs-status></p>
+          </div>
+        </form>
+      </div>
+    </section>
+
+    <section class="kbs-section kbs-map-band" id="location" aria-label="Kilhorne Bay Seafoods map">
+      <div class="kbs-wrap">
+        <LocalAreaMap
+          id="kbs-map"
+          kicker="County Down Coast & Landing Ports"
+          businessName={KBS_CONTACT.businessName}
+          address={KBS_CONTACT.shortAddress}
+          lat={KBS_CONTACT.lat}
+          lon={KBS_CONTACT.lon}
+          tone="dark"
+          spanKm={34}
+          mapHref={KBS_CONTACT.mapsHref}
+          markers={KBS_MAP_MARKERS}
+          caption="Moneydarragh Road, Annalong — positioned directly along the A2 corridor between Kilkeel and Ardglass harbours."
+        />
+      </div>
+    </section>
+  </main>
+
+  <footer class="kbs-footer">
+    <div class="kbs-wrap kbs-footer-inner">
+      <div>
+        <strong class="kbs-footer-brand">{KBS_CONTACT.businessName}</strong>
+        <p class="kbs-footer-addr">{KBS_CONTACT.address} · Founded 1969</p>
+      </div>
+      <div class="kbs-footer-links">
+        <a href={KBS_CONTACT.phoneHref}>{KBS_CONTACT.phoneIntl}</a>
+        <a href="#harbour-catch">Harbour Catch</a>
+        <a href="#grades">Shellfish &amp; Grades</a>
+        <a href="#ports">Landing Ports</a>
+        <a href={KBS_CONTACT.mapsHref} target="_blank" rel="noopener noreferrer">Directions ↗</a>
+      </div>
+    </div>
+  </footer>
+
+  <script
+    is:inline
+    define:vars={{
+      KBS_SPECIMENS,
+      ENQUIRY_TO: KBS_CONTACT.enquiryTo,
+      PHONE: KBS_CONTACT.phone,
+    }}
+  >
+    (() => {
+      let activeLine = KBS_SPECIMENS[1];
+      let activeOption = activeLine.defaultOption;
+      let activeChannel = "Catering / Hospitality";
+      let activeVol = "6–20 cases / week";
+      let schedule = [
+        {
+          lineName: activeLine.name,
+          option: activeOption,
+          vol: activeVol,
+        },
+      ];
+
+      const cards = [...document.querySelectorAll("[data-kbs-card]")];
+      const pickBtns = [...document.querySelectorAll("[data-kbs-pick-line]")];
+      const lineBtns = [...document.querySelectorAll("[data-kbs-line-btn]")];
+      const optLabel = document.querySelector("[data-kbs-opt-label]");
+      const optGroup = document.querySelector("[data-kbs-opt-group]");
+      const optDetail = document.querySelector("[data-kbs-opt-detail]");
+      const channelBtns = [...document.querySelectorAll("[data-kbs-channel]")];
+      const volBtns = [...document.querySelectorAll("[data-kbs-vol]")];
+      const addLineBtn = document.querySelector("[data-kbs-add-line]");
+      const clearBtn = document.querySelector("[data-kbs-clear-lines]");
+      const outChannel = document.querySelector("[data-kbs-out-channel]");
+      const sheetLines = document.querySelector("[data-kbs-sheet-lines]");
+      const prefillBtn = document.querySelector("[data-kbs-prefill]");
+      const channelSelect = document.querySelector("[data-kbs-channel-select]");
+      const notesField = document.querySelector("[data-kbs-notes]");
+
+      const syncOptionDetail = () => {
+        const found = activeLine.options.find((o) => o.id === activeOption) || activeLine.options[0];
+        if (optDetail && found) optDetail.textContent = found.detail;
+      };
+
+      const renderOptions = () => {
+        if (optLabel) optLabel.textContent = `2. ${activeLine.optionsLabel}`;
+        if (!optGroup) return;
+        optGroup.innerHTML = "";
+        activeLine.options.forEach((opt) => {
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.setAttribute("role", "radio");
+          const on = opt.id === activeOption;
+          btn.setAttribute("aria-checked", on ? "true" : "false");
+          btn.className = on ? "kbs-pill is-active" : "kbs-pill";
+          btn.textContent = opt.label;
+          btn.addEventListener("click", () => {
+            activeOption = opt.id;
+            renderOptions();
+            syncOptionDetail();
+          });
+          optGroup.appendChild(btn);
+        });
+        syncOptionDetail();
+      };
+
+      const renderSchedule = () => {
+        if (outChannel) outChannel.textContent = activeChannel;
+        if (!sheetLines) return;
+        sheetLines.innerHTML = "";
+        schedule.forEach((row, idx) => {
+          const li = document.createElement("li");
+          const wrap = document.createElement("div");
+          const title = document.createElement("strong");
+          title.textContent = row.lineName;
+          const sub = document.createElement("span");
+          sub.textContent = `${row.option} · ${row.vol}`;
+          wrap.append(title, sub);
+
+          li.appendChild(wrap);
+          if (schedule.length > 1) {
+            const rm = document.createElement("button");
+            rm.type = "button";
+            rm.className = "kbs-rm-btn";
+            rm.setAttribute("aria-label", `Remove ${row.lineName}`);
+            rm.textContent = "×";
+            rm.addEventListener("click", () => {
+              schedule.splice(idx, 1);
+              renderSchedule();
+            });
+            li.appendChild(rm);
+          }
+          sheetLines.appendChild(li);
+        });
+      };
+
+      const selectLine = (id) => {
+        const found = KBS_SPECIMENS.find((s) => s.id === id);
+        if (!found) return;
+        activeLine = found;
+        activeOption = found.defaultOption;
+
+        cards.forEach((card) => {
+          card.classList.toggle("is-selected", card.dataset.kbsCard === id);
+        });
+        pickBtns.forEach((btn) => {
+          const on = btn.dataset.kbsPickLine === id;
+          btn.setAttribute("aria-pressed", on ? "true" : "false");
+          const spec = KBS_SPECIMENS.find((s) => s.id === btn.dataset.kbsPickLine);
+          btn.textContent = on ? "Selected in builder" : `Configure ${spec ? spec.name : ""}`;
+        });
+        lineBtns.forEach((btn) => {
+          const on = btn.dataset.kbsLineBtn === id;
+          btn.classList.toggle("is-active", on);
+          btn.setAttribute("aria-checked", on ? "true" : "false");
+        });
+
+        renderOptions();
+      };
+
+      pickBtns.forEach((btn) => {
+        btn.addEventListener("click", () => {
+          if (btn.dataset.kbsPickLine) selectLine(btn.dataset.kbsPickLine);
+        });
+      });
+
+      lineBtns.forEach((btn) => {
+        btn.addEventListener("click", () => {
+          if (btn.dataset.kbsLineBtn) selectLine(btn.dataset.kbsLineBtn);
+        });
+      });
+
+      channelBtns.forEach((btn) => {
+        btn.addEventListener("click", () => {
+          activeChannel = btn.dataset.kbsChannel || activeChannel;
+          channelBtns.forEach((b) => {
+            const on = b === btn;
+            b.classList.toggle("is-active", on);
+            b.setAttribute("aria-checked", on ? "true" : "false");
+          });
+          renderSchedule();
+        });
+      });
+
+      volBtns.forEach((btn) => {
+        btn.addEventListener("click", () => {
+          activeVol = btn.dataset.kbsVol || activeVol;
+          volBtns.forEach((b) => {
+            const on = b === btn;
+            b.classList.toggle("is-active", on);
+            b.setAttribute("aria-checked", on ? "true" : "false");
+          });
+        });
+      });
+
+      addLineBtn?.addEventListener("click", () => {
+        const key = `${activeLine.name}|${activeOption}`;
+        const existing = schedule.find((r) => `${r.lineName}|${r.option}` === key);
+        if (existing) {
+          existing.vol = activeVol;
+        } else {
+          schedule.push({
+            lineName: activeLine.name,
+            option: activeOption,
+            vol: activeVol,
+          });
+        }
+        renderSchedule();
+      });
+
+      clearBtn?.addEventListener("click", () => {
+        schedule = [
+          {
+            lineName: activeLine.name,
+            option: activeOption,
+            vol: activeVol,
+          },
+        ];
+        renderSchedule();
+      });
+
+      prefillBtn?.addEventListener("click", () => {
+        if (channelSelect) {
+          channelSelect.value = activeChannel;
+          channelSelect.dispatchEvent(new Event("change", { bubbles: true }));
+        }
+        if (notesField) {
+          const lines = schedule.map((r, i) => `${i + 1}. ${r.lineName} — ${r.option} (${r.vol})`);
+          notesField.value = `Trade specification (${activeChannel}):\n${lines.join("\n")}`;
+        }
+        document.getElementById("trade-desk")?.scrollIntoView({ behavior: "smooth" });
+      });
+
+      renderOptions();
+      renderSchedule();
+
+      /* Trade desk enquiry dispatch on window */
+      const form = document.querySelector("[data-kbs-form]");
+      const statusEl = document.querySelector("[data-kbs-status]");
+      if (form) {
+        form.addEventListener("submit", (e) => {
+          e.preventDefault();
+          if (!form.reportValidity()) return;
+          const fd = new FormData(form);
+          const name = String(fd.get("name") || "").trim();
+          const company = String(fd.get("company") || "").trim();
+          const channel = String(fd.get("channel") || "Trade");
+          const subject = `${channel} shellfish quote — ${company || name}`;
+          const body = [
+            `Contact: ${name}`,
+            `Business: ${company}`,
+            `Telephone: ${fd.get("phone") || ""}`,
+            `Channel: ${channel}`,
+            `Specification:\n${fd.get("notes") || "General trade availability enquiry"}`,
+          ].join("\n");
+
+          const ev = new CustomEvent("mm:enquiry", {
+            cancelable: true,
+            detail: {
+              to: ENQUIRY_TO,
+              subject,
+              body,
+              url: "tel:+442843768261",
+            },
+          });
+          const notHandled = window.dispatchEvent(ev);
+          if (notHandled && statusEl) {
+            statusEl.textContent = `Trade summary ready. Ring Kilhorne Bay Seafoods in Annalong on ${PHONE}.`;
+          }
+        });
+      }
+    })();
+  </script>
+</ConceptLayout>

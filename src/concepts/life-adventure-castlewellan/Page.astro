@@ -1,0 +1,574 @@
+---
+import ConceptLayout from "../_shell/ConceptLayout.astro";
+import LocalAreaMap from "../_shell/LocalAreaMap.astro";
+import {
+  LAC_ACTIVITIES,
+  LAC_BUILD_TRACKS,
+  LAC_CONTACT,
+  LAC_DURATIONS,
+  LAC_GROUP_TYPES,
+  LAC_MAP_MARKERS,
+  LAC_PARK_ZONES,
+} from "./content";
+import "./styles.css";
+
+const initialZone = LAC_PARK_ZONES[0];
+const initialTrack =
+  LAC_BUILD_TRACKS.find((t) => t.id === initialZone.builderTrack) ?? LAC_BUILD_TRACKS[0];
+---
+
+<ConceptLayout
+  title="Life Adventure Centre — Castlewellan Forest Park Bikes, Water & Mourne Adventures"
+  slug="life-adventure-castlewellan"
+  bodyClass="concept-page lac-page"
+  businessName={LAC_CONTACT.businessName}
+  town="Castlewellan"
+  bannerNote="Castlewellan Forest Park and lake scenes are visualisations. Booking requests prepare an adventure summary for iwant@onegreatadventure.com."
+>
+  <header class="lac-header">
+    <div class="lac-header-inner">
+      <a class="lac-brand" href="#top">
+        <span class="lac-brand-badge" aria-hidden="true">LIFE</span>
+        <span class="lac-brand-text">
+          <strong>Life Adventure Centre</strong>
+          <span>Castlewellan Forest Park</span>
+        </span>
+      </a>
+
+      <nav class="lac-nav" aria-label="Primary">
+        <a href="#park-vista">Park Zones</a>
+        <a href="#water-base">Lake &amp; Water</a>
+        <a href="#activities">All 15 Activities</a>
+        <a href="#day-builder">Day &amp; Hire Builder</a>
+      </nav>
+
+      <div class="lac-header-actions">
+        <a class="lac-tel" href={LAC_CONTACT.phoneHref}>{LAC_CONTACT.phone}</a>
+        <a class="lac-btn lac-btn--orange" href="#day-builder">Book or Hire</a>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- Dark Spruce Hero with Editorial Park Vista & Zone Selector -->
+    <section class="lac-hero" id="park-vista" aria-labelledby="lac-hero-heading">
+      <div class="lac-wrap">
+        <div class="lac-hero-top">
+          <div class="lac-hero-copy">
+            <p class="lac-eyebrow">Castlewellan Forest Park · BT31 9BU</p>
+            <h1 id="lac-hero-heading">
+              Trails, lake water, and Mourne granite from <mark class="lac-mark">one trailhead</mark>.
+            </h1>
+          </div>
+          <div class="lac-hero-aside">
+            <p>
+              Launch straight onto Castlewellan's mountain bike loops and calm glacial lake, or join our
+              instructors for hill walking, rock climbing, wet bouldering, coasteering, archery, and axe throwing.
+            </p>
+            <div class="lac-hero-actions">
+              <a class="lac-btn lac-btn--orange" href="#day-builder">Build Your Adventure Day</a>
+              <a class="lac-btn lac-btn--ghost-light" href="#activities">Explore 15 Activities</a>
+            </div>
+          </div>
+        </div>
+
+        <div class="lac-stage-plate">
+          <figure class="lac-hero-figure">
+            <div class="lac-hero-frame">
+              <img
+                src="/media/concepts/life-adventure-castlewellan/forest-lake-scene.webp"
+                alt="Castlewellan Forest Park vista from foreground mountain bike trailhead across Castlewellan Lake toward the Mourne Mountain ridge"
+                width="1600"
+                height="900"
+                loading="eager"
+                decoding="async"
+              />
+            </div>
+            <figcaption class="lac-hero-caption">
+              Castlewellan Forest Park — trailhead, lake and Mourne ridge visualisation
+            </figcaption>
+          </figure>
+
+          <div class="lac-zone-bar">
+            <div class="lac-zone-tabs" role="tablist" aria-label="Castlewellan Park Zones">
+              {LAC_PARK_ZONES.map((zone, idx) => (
+                <button
+                  type="button"
+                  role="tab"
+                  aria-selected={idx === 0 ? "true" : "false"}
+                  class:list={["lac-zone-tab", idx === 0 && "is-active"]}
+                  data-lac-zone-tab={zone.id}
+                >
+                  <span class="lac-zone-kicker">{zone.kicker}</span>
+                  <strong>{zone.label}</strong>
+                </button>
+              ))}
+            </div>
+
+            <div class="lac-zone-brief" aria-live="polite">
+              <dl class="lac-zone-ledger">
+                <div>
+                  <dt>Meeting Point</dt>
+                  <dd data-lac-zone-meeting>{initialZone.meetingPoint}</dd>
+                </div>
+                <div>
+                  <dt>Typical Duration</dt>
+                  <dd data-lac-zone-duration>{initialZone.duration}</dd>
+                </div>
+                <div>
+                  <dt>Gear Included</dt>
+                  <dd data-lac-zone-gear>{initialZone.gearIncluded}</dd>
+                </div>
+              </dl>
+              <a class="lac-zone-jump" href="#day-builder" data-lac-zone-jump>
+                Selected in Quick-Hire Builder ↓
+              </a>
+            </div>
+          </div>
+        </div>
+
+        <div class="lac-strip-stats">
+          <div>
+            <strong>Equipment Quick Hire</strong>
+            <span>MTB, e-MTB, Touring Bikes, Canoes, Kayaks &amp; SUP</span>
+          </div>
+          <div>
+            <strong>Family &amp; Group Packages</strong>
+            <span>Tailored half-day &amp; full-day itineraries</span>
+          </div>
+          <div>
+            <strong>Gift Vouchers</strong>
+            <span>Flexible adventure credit for land or water</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Water Activities Spotlight -->
+    <section class="lac-section lac-water" id="water-base" aria-labelledby="lac-water-title">
+      <div class="lac-wrap lac-water-grid">
+        <figure class="lac-water-figure">
+          <img
+            src="/media/concepts/life-adventure-castlewellan/lake-canoe.webp"
+            alt="Paddlers gliding in an open canoe across calm Castlewellan Lake framed by evergreen forest and Mourne peaks"
+            width="1600"
+            height="1066"
+            loading="lazy"
+          />
+          <figcaption>Castlewellan Lake paddling base — visualisation of open canoeing sessions</figcaption>
+        </figure>
+
+        <div class="lac-water-copy">
+          <p class="lac-kicker">Direct Lake Launch · Castlewellan</p>
+          <h2 id="lac-water-title">Open canoes, sit-on-top kayaks, SUP boards &amp; coastal coasteering.</h2>
+          <p>
+            Castlewellan Lake sits sheltered beneath Slievenaslat — ideal for first-time paddlers, family
+            canoe trips, and raft-building team challenges. For big coastal energy, our guides also lead
+            wet bouldering and coasteering sessions nearby.
+          </p>
+          <ul class="lac-water-list">
+            <li><strong>Open Canoeing</strong> — Tandem Canadian canoes for calm lakeside exploration.</li>
+            <li><strong>Sit-on-Top Kayaking &amp; SUP</strong> — Quick-hire craft or instructed water skills.</li>
+            <li><strong>Raft Building &amp; Coasteering</strong> — High-energy group challenges on lake and coast.</li>
+          </ul>
+          <a class="lac-btn lac-btn--teal" href="#day-builder">Plan a Water Session →</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Filterable Activity Directory -->
+    <section class="lac-section lac-activities" id="activities" aria-labelledby="lac-act-title">
+      <div class="lac-wrap">
+        <div class="lac-act-head">
+          <div>
+            <p class="lac-kicker">Full Activity Roster</p>
+            <h2 id="lac-act-title">Fifteen outdoor adventures across forest, lake &amp; mountain.</h2>
+          </div>
+          <div class="lac-filter-bar" role="tablist" aria-label="Filter activities by environment">
+            <button type="button" role="tab" aria-selected="true" class="lac-filter is-active" data-lac-filter="all">
+              All (15)
+            </button>
+            <button type="button" role="tab" aria-selected="false" class="lac-filter" data-lac-filter="trails">
+              Trails &amp; Peaks (6)
+            </button>
+            <button type="button" role="tab" aria-selected="false" class="lac-filter" data-lac-filter="water">
+              Lake &amp; Coast (5)
+            </button>
+            <button type="button" role="tab" aria-selected="false" class="lac-filter" data-lac-filter="target">
+              Forest &amp; Target (4)
+            </button>
+          </div>
+        </div>
+
+        <div class="lac-act-grid">
+          {LAC_ACTIVITIES.map((act) => (
+            <article class="lac-act-card" data-lac-zone={act.zone}>
+              <span class="lac-act-zone">{act.zoneLabel}</span>
+              <h3>{act.name}</h3>
+              <p>{act.detail}</p>
+            </article>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <!-- Castlewellan Day & Quick-Hire Builder -->
+    <section class="lac-section lac-builder" id="day-builder" aria-labelledby="lac-builder-title">
+      <div class="lac-wrap lac-builder-grid">
+        <div class="lac-builder-controls">
+          <p class="lac-kicker lac-kicker--light">Castlewellan Day &amp; Quick-Hire Builder</p>
+          <h2 id="lac-builder-title">Build your kit hire, family package, or group day.</h2>
+          <p class="lac-builder-sub">
+            Select who is coming, whether you want land trails, lake water, target sports, or quick hire,
+            and your preferred session length.
+          </p>
+
+          <div class="lac-group">
+            <span class="lac-label" id="lac-group-label">1. Who Is Visiting</span>
+            <div class="lac-chip-row" role="radiogroup" aria-labelledby="lac-group-label">
+              {LAC_GROUP_TYPES.map((g, idx) => (
+                <button
+                  type="button"
+                  role="radio"
+                  class:list={["lac-chip", idx === 0 && "is-active"]}
+                  aria-checked={idx === 0 ? "true" : "false"}
+                  data-lac-group={g.id}
+                >
+                  {g.label}
+                </button>
+              ))}
+            </div>
+          </div>
+
+          <div class="lac-group">
+            <span class="lac-label" id="lac-track-label">2. Land, Water or Quick-Hire Focus</span>
+            <div class="lac-chip-row" role="radiogroup" aria-labelledby="lac-track-label">
+              {LAC_BUILD_TRACKS.map((t) => (
+                <button
+                  type="button"
+                  role="radio"
+                  class:list={["lac-chip", t.id === initialTrack.id && "is-active"]}
+                  aria-checked={t.id === initialTrack.id ? "true" : "false"}
+                  data-lac-track={t.id}
+                >
+                  {t.label}
+                </button>
+              ))}
+            </div>
+          </div>
+
+          <div class="lac-group">
+            <span class="lac-label" id="lac-dur-label">3. Session Duration</span>
+            <div class="lac-chip-row" role="radiogroup" aria-labelledby="lac-dur-label">
+              {LAC_DURATIONS.map((d, idx) => (
+                <button
+                  type="button"
+                  role="radio"
+                  class:list={["lac-chip", idx === 1 && "is-active"]}
+                  aria-checked={idx === 1 ? "true" : "false"}
+                  data-lac-dur={d.id}
+                >
+                  {d.label}
+                </button>
+              ))}
+            </div>
+          </div>
+        </div>
+
+        <aside class="lac-plan-card" aria-live="polite">
+          <div class="lac-plan-head">
+            <span class="lac-plan-tag">Prepared Castlewellan Brief</span>
+            <span class="lac-plan-dur" data-lac-out-dur>{LAC_DURATIONS[1].label}</span>
+          </div>
+          <h3 data-lac-out-title>{LAC_GROUP_TYPES[0].label} · {initialTrack.label}</h3>
+          <p class="lac-plan-summary" data-lac-out-summary>{LAC_GROUP_TYPES[0].summary}</p>
+
+          <dl class="lac-plan-ledger">
+            <div>
+              <dt>Available Activities in This Track</dt>
+              <dd data-lac-out-activities>{initialTrack.activities}</dd>
+            </div>
+            <div>
+              <dt>Included Briefing &amp; Kit</dt>
+              <dd data-lac-out-kit>{LAC_DURATIONS[1].kit}</dd>
+            </div>
+            <div>
+              <dt>Trailhead Location</dt>
+              <dd>{LAC_CONTACT.shortAddress}</dd>
+            </div>
+          </dl>
+
+          <button type="button" class="lac-btn lac-btn--orange lac-btn--full" data-lac-prefill>
+            Pre-fill Adventure Enquiry →
+          </button>
+        </aside>
+      </div>
+    </section>
+
+    <!-- Booking Enquiry & Location -->
+    <section class="lac-section lac-booking" id="booking" aria-labelledby="lac-booking-title">
+      <div class="lac-wrap lac-booking-grid">
+        <div class="lac-booking-info">
+          <p class="lac-kicker">Book With Our Castlewellan Base</p>
+          <h2 id="lac-booking-title">Ready to ride, paddle, or climb?</h2>
+          <p class="lac-booking-lead">
+            Send your preferred dates, group size, and activities. Our Castlewellan Forest Park team handles
+            Equipment Quick Hire, Family Packages, Group Events, and Gift Vouchers directly.
+          </p>
+
+          <dl class="lac-contact-list">
+            <div>
+              <dt>Adventure Base</dt>
+              <dd>{LAC_CONTACT.address}</dd>
+            </div>
+            <div>
+              <dt>Telephone</dt>
+              <dd><a href={LAC_CONTACT.phoneHref}>{LAC_CONTACT.phone}</a></dd>
+            </div>
+            <div>
+              <dt>Email</dt>
+              <dd><a href={LAC_CONTACT.emailHref}>{LAC_CONTACT.email}</a></dd>
+            </div>
+          </dl>
+        </div>
+
+        <form class="lac-form" data-lac-form novalidate>
+          <h3>Adventure Booking &amp; Quick-Hire Enquiry</h3>
+          <div class="lac-field-row">
+            <label class="lac-field">
+              <span>Your name</span>
+              <input type="text" name="name" required placeholder="e.g. Conor Magennis" autocomplete="name" />
+            </label>
+            <label class="lac-field">
+              <span>Telephone</span>
+              <input type="tel" name="phone" required placeholder="028 / 07..." autocomplete="tel" />
+            </label>
+          </div>
+          <div class="lac-field-row">
+            <label class="lac-field">
+              <span>Email address</span>
+              <input type="email" name="email" placeholder="you@example.com" autocomplete="email" />
+            </label>
+            <label class="lac-field">
+              <span>Estimated group size</span>
+              <input type="text" name="groupSize" placeholder="e.g. Family of 4, or 16 staff" />
+            </label>
+          </div>
+          <label class="lac-field">
+            <span>Activities, bike/boat hire &amp; preferred dates</span>
+            <textarea
+              name="notes"
+              rows="4"
+              data-lac-notes
+              placeholder="Preferred date, activities (e.g. e-MTB hire, open canoeing, archery), rider heights or ages..."
+            ></textarea>
+          </label>
+          <button type="submit" class="lac-btn lac-btn--orange lac-btn--full">
+            Prepare Adventure Enquiry
+          </button>
+          <p class="lac-form-status" role="status" aria-live="polite" data-lac-status></p>
+        </form>
+      </div>
+    </section>
+
+    <section class="lac-section lac-map-band" aria-label="Castlewellan Forest Park location map">
+      <div class="lac-wrap">
+        <LocalAreaMap
+          id="lac-map"
+          businessName={LAC_CONTACT.businessName}
+          address={LAC_CONTACT.address}
+          lat={LAC_CONTACT.lat}
+          lon={LAC_CONTACT.lon}
+          spanKm={16}
+          kicker="Castlewellan Forest Park, County Down"
+          caption="Base camp inside Castlewellan Forest Park — minutes from Tollymore, Newcastle, and the Mourne Mountains."
+          tone="light"
+          mapHref={LAC_CONTACT.mapsHref}
+          markers={LAC_MAP_MARKERS}
+        />
+      </div>
+    </section>
+  </main>
+
+  <footer class="lac-footer">
+    <div class="lac-wrap lac-footer-inner">
+      <div>
+        <strong class="lac-footer-brand">{LAC_CONTACT.businessName}</strong>
+        <p class="lac-footer-addr">{LAC_CONTACT.address}</p>
+      </div>
+      <div class="lac-footer-links">
+        <a href={LAC_CONTACT.phoneHref}>{LAC_CONTACT.phone}</a>
+        <a href={LAC_CONTACT.emailHref}>{LAC_CONTACT.email}</a>
+        <a href="#activities">Activities</a>
+        <a href={LAC_CONTACT.mapsHref} target="_blank" rel="noopener noreferrer">Directions ↗</a>
+      </div>
+    </div>
+  </footer>
+
+  <script is:inline define:vars={{ LAC_PARK_ZONES, LAC_GROUP_TYPES, LAC_BUILD_TRACKS, LAC_DURATIONS, ENQUIRY_TO: LAC_CONTACT.enquiryTo, EMAIL: LAC_CONTACT.email }}>
+    (() => {
+      // Activity zone filter
+      const filterBtns = [...document.querySelectorAll("[data-lac-filter]")];
+      const actCards = [...document.querySelectorAll("[data-lac-zone]")];
+      filterBtns.forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const zone = btn.dataset.lacFilter || "all";
+          filterBtns.forEach((b) => {
+            const on = b === btn;
+            b.classList.toggle("is-active", on);
+            b.setAttribute("aria-selected", String(on));
+          });
+          actCards.forEach((card) => {
+            const show = zone === "all" || card.dataset.lacZone === zone;
+            card.hidden = !show;
+          });
+        });
+      });
+
+      // Castlewellan Day & Quick-Hire Builder
+      const groupBtns = [...document.querySelectorAll("[data-lac-group]")];
+      const trackBtns = [...document.querySelectorAll("[data-lac-track]")];
+      const durBtns = [...document.querySelectorAll("[data-lac-dur]")];
+      const outTitle = document.querySelector("[data-lac-out-title]");
+      const outDur = document.querySelector("[data-lac-out-dur]");
+      const outSummary = document.querySelector("[data-lac-out-summary]");
+      const outActivities = document.querySelector("[data-lac-out-activities]");
+      const outKit = document.querySelector("[data-lac-out-kit]");
+      const prefillBtn = document.querySelector("[data-lac-prefill]");
+      const notesField = document.querySelector("[data-lac-notes]");
+
+      let activeGroup = LAC_GROUP_TYPES[0];
+      let activeTrack =
+        LAC_BUILD_TRACKS.find((t) => t.id === LAC_PARK_ZONES[0].builderTrack) || LAC_BUILD_TRACKS[0];
+      let activeDur = LAC_DURATIONS[1];
+
+      const renderBuilder = () => {
+        if (outTitle) outTitle.textContent = `${activeGroup.label} · ${activeTrack.label}`;
+        if (outDur) outDur.textContent = activeDur.label;
+        if (outSummary) outSummary.textContent = activeGroup.summary;
+        if (outActivities) outActivities.textContent = activeTrack.activities;
+        if (outKit) outKit.textContent = activeDur.kit;
+      };
+
+      const selectTrackById = (trackId) => {
+        const found = LAC_BUILD_TRACKS.find((t) => t.id === trackId);
+        if (!found) return;
+        activeTrack = found;
+        trackBtns.forEach((b) => {
+          const on = b.dataset.lacTrack === trackId;
+          b.classList.toggle("is-active", on);
+          b.setAttribute("aria-checked", String(on));
+        });
+        renderBuilder();
+      };
+
+      // Castlewellan Park Zone Bar (hero) — updates briefing strip & pre-selects builder track
+      const zoneTabs = [...document.querySelectorAll("[data-lac-zone-tab]")];
+      const outZoneMeeting = document.querySelector("[data-lac-zone-meeting]");
+      const outZoneDuration = document.querySelector("[data-lac-zone-duration]");
+      const outZoneGear = document.querySelector("[data-lac-zone-gear]");
+
+      const selectParkZone = (zoneId, syncBuilder = true) => {
+        const zone = LAC_PARK_ZONES.find((z) => z.id === zoneId);
+        if (!zone) return;
+        zoneTabs.forEach((tab) => {
+          const on = tab.dataset.lacZoneTab === zoneId;
+          tab.classList.toggle("is-active", on);
+          tab.setAttribute("aria-selected", String(on));
+        });
+        if (outZoneMeeting) outZoneMeeting.textContent = zone.meetingPoint;
+        if (outZoneDuration) outZoneDuration.textContent = zone.duration;
+        if (outZoneGear) outZoneGear.textContent = zone.gearIncluded;
+        if (syncBuilder && zone.builderTrack) {
+          selectTrackById(zone.builderTrack);
+        }
+      };
+
+      zoneTabs.forEach((tab) => {
+        tab.addEventListener("click", () => {
+          selectParkZone(tab.dataset.lacZoneTab || "", true);
+        });
+      });
+
+      groupBtns.forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const found = LAC_GROUP_TYPES.find((g) => g.id === btn.dataset.lacGroup);
+          if (!found) return;
+          activeGroup = found;
+          groupBtns.forEach((b) => {
+            const on = b === btn;
+            b.classList.toggle("is-active", on);
+            b.setAttribute("aria-checked", String(on));
+          });
+          renderBuilder();
+        });
+      });
+
+      trackBtns.forEach((btn) => {
+        btn.addEventListener("click", () => {
+          selectTrackById(btn.dataset.lacTrack || "");
+        });
+      });
+
+      durBtns.forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const found = LAC_DURATIONS.find((d) => d.id === btn.dataset.lacDur);
+          if (!found) return;
+          activeDur = found;
+          durBtns.forEach((b) => {
+            const on = b === btn;
+            b.classList.toggle("is-active", on);
+            b.setAttribute("aria-checked", String(on));
+          });
+          renderBuilder();
+        });
+      });
+
+      prefillBtn?.addEventListener("click", () => {
+        const lines = [
+          `Booking type: ${activeGroup.label}`,
+          `Activity track: ${activeTrack.label} (${activeTrack.activities})`,
+          `Session length: ${activeDur.label}`,
+          `Location: Castlewellan Forest Park`,
+        ];
+        if (notesField) notesField.value = lines.join("\n");
+        document.getElementById("booking")?.scrollIntoView({ behavior: "smooth" });
+      });
+
+      renderBuilder();
+
+      const form = document.querySelector("[data-lac-form]");
+      const statusEl = document.querySelector("[data-lac-status]");
+      if (form) {
+        form.addEventListener("submit", (e) => {
+          e.preventDefault();
+          if (!form.reportValidity()) return;
+          const fd = new FormData(form);
+          const name = String(fd.get("name") || "").trim();
+          const subject = `Castlewellan Adventure Enquiry: ${name}`;
+          const body = [
+            `Name: ${name}`,
+            `Telephone: ${fd.get("phone") || ""}`,
+            `Email: ${fd.get("email") || "Not supplied"}`,
+            `Group size: ${fd.get("groupSize") || "Not specified"}`,
+            `Details:\n${fd.get("notes") || "General activity or quick-hire enquiry"}`,
+          ].join("\n\n");
+
+          const ev = new CustomEvent("mm:enquiry", {
+            cancelable: true,
+            detail: {
+              to: ENQUIRY_TO,
+              subject,
+              body,
+              url: `mailto:${EMAIL}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`,
+            },
+          });
+          const notHandled = window.dispatchEvent(ev);
+          if (notHandled && statusEl) {
+            statusEl.textContent = `Adventure brief prepared for ${EMAIL} or call 028 4377 0714.`;
+          }
+        });
+      }
+    })();
+  </script>
+</ConceptLayout>

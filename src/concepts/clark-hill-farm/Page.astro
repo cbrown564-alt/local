@@ -1,0 +1,591 @@
+---
+import ConceptLayout from "../_shell/ConceptLayout.astro";
+import LocalAreaMap from "../_shell/LocalAreaMap.astro";
+import {
+  CHF_BUTCHER_CUTS,
+  CHF_CONTACT,
+  CHF_FULFILMENT,
+  CHF_MAP_MARKERS,
+} from "./content";
+import "./styles.css";
+
+const initialMethod = CHF_FULFILMENT[0];
+---
+
+<ConceptLayout
+  title="Clark Hill Farm Shop — Grass-Fed Beef & Lamb, Mullaghbawn"
+  slug="clark-hill-farm"
+  bodyClass="concept-page chf-page"
+  businessName={CHF_CONTACT.businessName}
+  town="Mullaghbawn"
+  bannerNote="The Ring of Gullion pasture view and floating butcher's cuts are studio visualisations. Enquiries prepare a WhatsApp or email order summary for 07470 493990."
+>
+  <header class="chf-header">
+    <div class="chf-header-inner">
+      <a class="chf-brand" href="#top">
+        <span class="chf-brand-name">Clark Hill Farm Shop</span>
+        <span class="chf-brand-sub">Mullaghbawn · Ring of Gullion</span>
+      </a>
+
+      <nav class="chf-nav" aria-label="Primary">
+        <a class="chf-nav-link" href="#pasture">The Pasture</a>
+        <a class="chf-nav-link" href="#bench">Butcher's Bench</a>
+        <a class="chf-nav-link" href="#story">Three Generations</a>
+        <a class="chf-nav-link" href="#order">How to Order</a>
+        <a class="chf-nav-link" href="#location">Newry Road</a>
+      </nav>
+
+      <div class="chf-header-actions">
+        <a class="chf-header-tel" href={CHF_CONTACT.phoneHref}>{CHF_CONTACT.phone}</a>
+        <a
+          class="chf-header-cta"
+          href={CHF_CONTACT.whatsappHref}
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          WhatsApp Order
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="chf-hero" id="pasture" aria-labelledby="chf-hero-title">
+      <div class="chf-wrap">
+        <div class="chf-hero-masthead">
+          <div class="chf-hero-copy">
+            <p class="chf-kicker">54 Newry Road · Mullaghbawn · Ring of Gullion</p>
+            <h1 id="chf-hero-title">
+              Grass-fed beef &amp; lamb raised beneath <em>Slieve Gullion</em>.
+            </h1>
+          </div>
+          <div class="chf-hero-aside">
+            <p class="chf-hero-lead">
+              A century-old family farm run today by Colleen McCann alongside her daughter Tess —
+              rearing pasture-fed cattle and lamb for our farm shop, farmers markets, chilled postal
+              boxes, and staggered bulk orders.
+            </p>
+            <div class="chf-hero-actions">
+              <a class="chf-btn chf-btn-oxblood" href="#bench">Build a farm box</a>
+              <a class="chf-btn chf-btn-outline" href="#order">WhatsApp 07470 493990</a>
+            </div>
+          </div>
+        </div>
+
+        <figure class="chf-pasture-plate">
+          <div class="chf-pasture-frame">
+            <img
+              src="/media/concepts/clark-hill-farm/pasture-hero.webp"
+              alt="Ring of Gullion pasture looking past a County Armagh dry-stone wall across grazing cattle and lamb toward the Slieve Gullion ridge"
+              width="1600"
+              height="900"
+              loading="eager"
+              decoding="async"
+            />
+          </div>
+          <figcaption class="chf-pasture-caption">
+            Ring of Gullion pasture below Slieve Gullion — Mullaghbawn farm visualisation
+          </figcaption>
+        </figure>
+
+        <dl class="chf-ledger-bar">
+          <div>
+            <dt>Family Farm</dt>
+            <dd>Colleen &amp; Tess McCann · started by grandfather Brian</dd>
+          </div>
+          <div>
+            <dt>Weekly Supply</dt>
+            <dd>Mixed grass-fed beef &amp; lamb cuts each week</dd>
+          </div>
+          <div>
+            <dt>Bulk Orders</dt>
+            <dd>Staggered freezer packs · 3–4 week lead time</dd>
+          </div>
+          <div>
+            <dt>Preferred Contact</dt>
+            <dd><a href={CHF_CONTACT.whatsappHref} target="_blank" rel="noopener noreferrer">WhatsApp 07470 493990</a></dd>
+          </div>
+        </dl>
+      </div>
+    </section>
+
+    <section class="chf-section chf-bench" id="bench" aria-labelledby="chf-bench-title">
+      <div class="chf-wrap">
+        <div class="chf-section-head">
+          <div>
+            <p class="chf-kicker">Butcher's Cut Bench &amp; Farm Box Planner</p>
+            <h2 id="chf-bench-title">Pick your cuts straight from the butcher's table.</h2>
+          </div>
+          <p class="chf-lead">
+            Tap any cut to adjust your pack count, choose how you want to collect or receive it,
+            and send a crisp order list straight to Colleen via WhatsApp or the farm form.
+          </p>
+        </div>
+
+        <div class="chf-cuts-stage">
+          {CHF_BUTCHER_CUTS.map((cut) => (
+            <article class="chf-cut-specimen" data-chf-cut={cut.id}>
+              <figure class="chf-cut-figure">
+                <img
+                  src={cut.cutoutSrc}
+                  alt={cut.cutoutAlt}
+                  class="chf-cut-alpha"
+                  width="960"
+                  height="720"
+                  loading="lazy"
+                  decoding="async"
+                />
+              </figure>
+              <div class="chf-cut-meta">
+                <span class="chf-cut-species">{cut.species}</span>
+                <h3>{cut.name}</h3>
+                <p class="chf-cut-pack">{cut.packLabel}</p>
+                <p class="chf-cut-note">{cut.note}</p>
+              </div>
+              <div class="chf-cut-qty" aria-label={`Quantity for ${cut.name}`}>
+                <button
+                  type="button"
+                  class="chf-qty-btn"
+                  aria-label={`Remove one pack of ${cut.name}`}
+                  data-chf-delta="-1"
+                  data-chf-target={cut.id}
+                >
+                  −
+                </button>
+                <span class="chf-qty-readout" data-chf-qty={cut.id}>
+                  {cut.defaultQty} {cut.defaultQty === 1 ? "pack" : "packs"}
+                </span>
+                <button
+                  type="button"
+                  class="chf-qty-btn"
+                  aria-label={`Add one pack of ${cut.name}`}
+                  data-chf-delta="1"
+                  data-chf-target={cut.id}
+                >
+                  +
+                </button>
+              </div>
+            </article>
+          ))}
+        </div>
+
+        <p class="chf-bench-disclosure">
+          Cutout studio visualisations of typical Ring of Gullion grass-fed beef and lamb cuts.
+        </p>
+
+        <div class="chf-planner-dock">
+          <div class="chf-fulfilment-col">
+            <span class="chf-control-label" id="chf-method-label">
+              Choose collection or delivery method
+            </span>
+            <div class="chf-method-grid" role="radiogroup" aria-labelledby="chf-method-label">
+              {CHF_FULFILMENT.map((method, idx) => (
+                <button
+                  type="button"
+                  role="radio"
+                  aria-checked={idx === 0 ? "true" : "false"}
+                  class:list={["chf-method-card", idx === 0 && "is-active"]}
+                  data-chf-method={method.id}
+                >
+                  <span class="chf-method-top">
+                    <strong>{method.label}</strong>
+                    <span class="chf-method-badge">{method.badge}</span>
+                  </span>
+                  <span class="chf-method-desc">{method.detail}</span>
+                </button>
+              ))}
+            </div>
+
+            <div class="chf-extra-toggle">
+              <label class="chf-checkbox">
+                <input type="checkbox" checked data-chf-mixed />
+                <span>Include a note that I'm happy with Colleen's seasonal mixed weekly beef &amp; lamb suggestion</span>
+              </label>
+            </div>
+          </div>
+
+          <aside class="chf-docket" aria-live="polite">
+            <div class="chf-docket-head">
+              <p class="chf-docket-kicker">Butcher's Order Docket</p>
+              <span class="chf-docket-method" data-chf-out-method>{initialMethod.label}</span>
+            </div>
+
+            <ul class="chf-docket-list" data-chf-out-list>
+              <li>
+                <span>Grass-Fed Ribeye Steaks</span>
+                <strong>× 1 pack</strong>
+              </li>
+              <li>
+                <span>Mullaghbawn Lamb Chops</span>
+                <strong>× 1 pack</strong>
+              </li>
+            </ul>
+
+            <p class="chf-docket-lead" data-chf-out-lead>{initialMethod.leadTime}</p>
+
+            <div class="chf-docket-actions">
+              <button type="button" class="chf-btn chf-btn-oxblood" data-chf-prefill>
+                Pre-fill order form
+              </button>
+              <a
+                class="chf-btn chf-btn-moss"
+                href={CHF_CONTACT.whatsappHref}
+                target="_blank"
+                rel="noopener noreferrer"
+                data-chf-wa-link
+              >
+                Open in WhatsApp ↗
+              </a>
+            </div>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <section class="chf-section chf-story" id="story" aria-labelledby="chf-story-title">
+      <div class="chf-wrap chf-story-grid">
+        <div class="chf-story-copy">
+          <p class="chf-kicker chf-kicker-warm">Nearly a Century in Mullaghbawn</p>
+          <h2 id="chf-story-title">Started by grandfather Brian. Run today by Colleen &amp; Tess.</h2>
+          <p class="chf-dark-body">
+            Clark Hill has been farmed by the same family for nearly a hundred years on the Newry
+            Road in Mullaghbawn. Today Colleen McCann works the Ring of Gullion pastures alongside
+            her daughter Tess, finishing grass-fed cattle and lamb slowly on native South Armagh
+            grassland.
+          </p>
+          <p class="chf-dark-body">
+            Because animals are reared on the farm and butchered in modest, regular batches, our
+            farm shop carries a changing mixed weekly supply of beef and lamb — while larger freezer
+            bulk orders are staggered on a clear 3–4 week lead time so nothing is rushed.
+          </p>
+        </div>
+
+        <div class="chf-ways-grid">
+          <article class="chf-way-item">
+            <span class="chf-way-num">01</span>
+            <h3>Farm Shop</h3>
+            <p>
+              Call in at 54 Newry Road, Mullaghbawn for our mixed weekly grass-fed beef and lamb
+              counter.
+            </p>
+          </article>
+          <article class="chf-way-item">
+            <span class="chf-way-num">02</span>
+            <h3>Farmers Markets</h3>
+            <p>
+              Find Colleen &amp; Tess at local farmers markets — WhatsApp ahead if you want specific
+              steaks or joints held.
+            </p>
+          </article>
+          <article class="chf-way-item">
+            <span class="chf-way-num">03</span>
+            <h3>Postal Orders</h3>
+            <p>
+              Chilled farm boxes packed carefully for home delivery when you cannot make it to
+              Mullaghbawn in person.
+            </p>
+          </article>
+          <article class="chf-way-item">
+            <span class="chf-way-num">04</span>
+            <h3>Staggered Bulk Orders</h3>
+            <p>
+              Allow 3–4 weeks for freezer beef and lamb bulk packs so we can book your share on the
+              next scheduled batch.
+            </p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="chf-section chf-order" id="order" aria-labelledby="chf-order-title">
+      <div class="chf-wrap chf-order-grid">
+        <div class="chf-order-info">
+          <p class="chf-kicker">Direct Farm Contact</p>
+          <h2 id="chf-order-title">WhatsApp Colleen for this week's cuts or book a bulk box.</h2>
+          <p class="chf-body">
+            Because we are out on the farm much of the day, WhatsApp on{" "}
+            <strong>{CHF_CONTACT.phone}</strong> is the quickest way to reach us. You can also send
+            your order note by email or use the form alongside.
+          </p>
+
+          <dl class="chf-contact-ledger">
+            <div>
+              <dt>WhatsApp / Tel</dt>
+              <dd>
+                <a href={CHF_CONTACT.whatsappHref} target="_blank" rel="noopener noreferrer">
+                  {CHF_CONTACT.phone} (WhatsApp preferred)
+                </a>
+              </dd>
+            </div>
+            <div>
+              <dt>Email</dt>
+              <dd><a href={CHF_CONTACT.emailHref}>{CHF_CONTACT.email}</a></dd>
+            </div>
+            <div>
+              <dt>Farm Shop</dt>
+              <dd>{CHF_CONTACT.address}</dd>
+            </div>
+            <div>
+              <dt>Bulk Orders</dt>
+              <dd>Staggered batches — please allow 3–4 weeks lead time</dd>
+            </div>
+          </dl>
+        </div>
+
+        <form class="chf-form" data-chf-form novalidate>
+          <div class="chf-form-row">
+            <label class="chf-field">
+              <span>Your name</span>
+              <input type="text" name="name" required autocomplete="name" placeholder="Full name" />
+            </label>
+            <label class="chf-field">
+              <span>Mobile / WhatsApp number</span>
+              <input type="tel" name="phone" required autocomplete="tel" placeholder="07..." />
+            </label>
+          </div>
+
+          <div class="chf-form-row">
+            <label class="chf-field">
+              <span>Order method</span>
+              <select name="method" data-chf-method-select>
+                <option value="Farm Shop Collection (Mullaghbawn)">
+                  Farm Shop Collection (Mullaghbawn)
+                </option>
+                <option value="Farmers Market Pickup">Farmers Market Pickup</option>
+                <option value="Chilled Postal Order">Chilled Postal Order</option>
+                <option value="Staggered Bulk Order (3–4 week lead time)">
+                  Staggered Bulk Order (3–4 week lead time)
+                </option>
+              </select>
+            </label>
+            <label class="chf-field">
+              <span>Preferred week</span>
+              <input type="text" name="timing" placeholder="e.g. This weekend or next bulk batch" />
+            </label>
+          </div>
+
+          <label class="chf-field">
+            <span>Cuts &amp; box notes</span>
+            <textarea
+              name="notes"
+              rows="4"
+              data-chf-notes
+              placeholder="List the grass-fed beef or lamb cuts you would like, or ask what is in this week's mixed supply."
+            ></textarea>
+          </label>
+
+          <div class="chf-form-foot">
+            <button type="submit" class="chf-btn chf-btn-oxblood">Prepare farm order note</button>
+            <p class="chf-form-status" role="status" aria-live="polite" data-chf-status></p>
+          </div>
+        </form>
+      </div>
+    </section>
+
+    <section class="chf-section chf-map-band" id="location" aria-label="Clark Hill Farm Shop map">
+      <div class="chf-wrap">
+        <LocalAreaMap
+          id="chf-map"
+          kicker="Ring of Gullion"
+          businessName={CHF_CONTACT.businessName}
+          address={CHF_CONTACT.shortAddress}
+          lat={CHF_CONTACT.lat}
+          lon={CHF_CONTACT.lon}
+          tone="light"
+          spanKm={18}
+          mapHref={CHF_CONTACT.mapsHref}
+          markers={CHF_MAP_MARKERS}
+          caption="Located on the Newry Road in Mullaghbawn, minutes from Slieve Gullion Forest Park and Camlough."
+        />
+      </div>
+    </section>
+  </main>
+
+  <footer class="chf-footer">
+    <div class="chf-wrap chf-footer-inner">
+      <div>
+        <strong class="chf-footer-brand">{CHF_CONTACT.businessName}</strong>
+        <p class="chf-footer-addr">{CHF_CONTACT.address}</p>
+      </div>
+      <div class="chf-footer-links">
+        <a href={CHF_CONTACT.whatsappHref} target="_blank" rel="noopener noreferrer">
+          WhatsApp {CHF_CONTACT.phone}
+        </a>
+        <a href={CHF_CONTACT.emailHref}>{CHF_CONTACT.email}</a>
+        <a href="#bench">Butcher's Bench</a>
+        <a href="#story">Family Farm</a>
+        <a href={CHF_CONTACT.mapsHref} target="_blank" rel="noopener noreferrer">Directions ↗</a>
+      </div>
+    </div>
+  </footer>
+
+  <script
+    is:inline
+    define:vars={{
+      CHF_BUTCHER_CUTS,
+      CHF_FULFILMENT,
+      ENQUIRY_TO: CHF_CONTACT.enquiryTo,
+      WA_BASE: CHF_CONTACT.whatsappHref,
+    }}
+  >
+    (() => {
+      const qtys = Object.fromEntries(CHF_BUTCHER_CUTS.map((c) => [c.id, c.defaultQty]));
+      let activeMethod = CHF_FULFILMENT[0];
+      let includeMixed = true;
+
+      const deltaBtns = [...document.querySelectorAll("[data-chf-delta]")];
+      const methodBtns = [...document.querySelectorAll("[data-chf-method]")];
+      const mixedCheck = document.querySelector("[data-chf-mixed]");
+      const outMethod = document.querySelector("[data-chf-out-method]");
+      const outList = document.querySelector("[data-chf-out-list]");
+      const outLead = document.querySelector("[data-chf-out-lead]");
+      const prefillBtn = document.querySelector("[data-chf-prefill]");
+      const waLink = document.querySelector("[data-chf-wa-link]");
+      const methodSelect = document.querySelector("[data-chf-method-select]");
+      const notesField = document.querySelector("[data-chf-notes]");
+
+      const methodSelectValues = {
+        shop: "Farm Shop Collection (Mullaghbawn)",
+        market: "Farmers Market Pickup",
+        postal: "Chilled Postal Order",
+        bulk: "Staggered Bulk Order (3–4 week lead time)",
+      };
+
+      const buildSummaryText = () => {
+        const chosen = CHF_BUTCHER_CUTS.filter((c) => (qtys[c.id] || 0) > 0).map(
+          (c) => `${c.name} × ${qtys[c.id]} ${qtys[c.id] === 1 ? "pack" : "packs"}`,
+        );
+        const lines = [
+          `Order method: ${activeMethod.label} (${activeMethod.badge})`,
+          chosen.length > 0
+            ? `Cuts: ${chosen.join("; ")}`
+            : "Cuts: Please advise what grass-fed beef & lamb cuts are in this week's mixed supply.",
+        ];
+        if (includeMixed) {
+          lines.push("Open to Colleen's seasonal mixed weekly beef & lamb suggestions.");
+        }
+        if (activeMethod.id === "bulk") {
+          lines.push("Noted: 3–4 week lead time for staggered bulk orders.");
+        }
+        return lines.join("\n");
+      };
+
+      const renderBench = () => {
+        CHF_BUTCHER_CUTS.forEach((c) => {
+          const q = qtys[c.id] || 0;
+          const readout = document.querySelector(`[data-chf-qty="${c.id}"]`);
+          const card = document.querySelector(`[data-chf-cut="${c.id}"]`);
+          if (readout) readout.textContent = `${q} ${q === 1 ? "pack" : "packs"}`;
+          if (card) card.classList.toggle("has-qty", q > 0);
+        });
+
+        if (outMethod) outMethod.textContent = `${activeMethod.label} · ${activeMethod.badge}`;
+        if (outLead) outLead.textContent = activeMethod.leadTime;
+
+        if (outList) {
+          const chosen = CHF_BUTCHER_CUTS.filter((c) => (qtys[c.id] || 0) > 0);
+          outList.innerHTML = "";
+          if (chosen.length === 0) {
+            const li = document.createElement("li");
+            li.innerHTML = `<span>Mixed weekly beef &amp; lamb enquiry</span><strong>Seasonal</strong>`;
+            outList.appendChild(li);
+          } else {
+            chosen.forEach((c) => {
+              const q = qtys[c.id];
+              const li = document.createElement("li");
+              const span = document.createElement("span");
+              span.textContent = c.name;
+              const strong = document.createElement("strong");
+              strong.textContent = `× ${q} ${q === 1 ? "pack" : "packs"}`;
+              li.append(span, strong);
+              outList.appendChild(li);
+            });
+          }
+        }
+
+        if (waLink) {
+          const msg = `Hi Colleen, I'd like to enquire about a Clark Hill Farm Shop order:\n${buildSummaryText()}`;
+          waLink.setAttribute("href", `${WA_BASE}?text=${encodeURIComponent(msg)}`);
+        }
+      };
+
+      deltaBtns.forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const id = btn.dataset.chfTarget;
+          const delta = Number(btn.dataset.chfDelta) || 0;
+          if (!id || !(id in qtys)) return;
+          qtys[id] = Math.min(6, Math.max(0, qtys[id] + delta));
+          renderBench();
+        });
+      });
+
+      methodBtns.forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const found = CHF_FULFILMENT.find((m) => m.id === btn.dataset.chfMethod);
+          if (!found) return;
+          activeMethod = found;
+          methodBtns.forEach((b) => {
+            const on = b === btn;
+            b.classList.toggle("is-active", on);
+            b.setAttribute("aria-checked", on ? "true" : "false");
+          });
+          renderBench();
+        });
+      });
+
+      mixedCheck?.addEventListener("change", () => {
+        includeMixed = Boolean(mixedCheck.checked);
+        renderBench();
+      });
+
+      prefillBtn?.addEventListener("click", () => {
+        if (methodSelect) {
+          methodSelect.value = methodSelectValues[activeMethod.id] || methodSelect.value;
+          methodSelect.dispatchEvent(new Event("change", { bubbles: true }));
+        }
+        if (notesField) {
+          notesField.value = buildSummaryText();
+        }
+        document.getElementById("order")?.scrollIntoView({ behavior: "smooth" });
+      });
+
+      renderBench();
+
+      /* Form dispatch on window */
+      const form = document.querySelector("[data-chf-form]");
+      const statusEl = document.querySelector("[data-chf-status]");
+      if (form) {
+        form.addEventListener("submit", (e) => {
+          e.preventDefault();
+          if (!form.reportValidity()) return;
+          const fd = new FormData(form);
+          const name = String(fd.get("name") || "").trim();
+          const method = String(fd.get("method") || "Farm Shop Order");
+          const subject = `${method} — ${name}`;
+          const body = [
+            `Name: ${name}`,
+            `Mobile / WhatsApp: ${fd.get("phone") || ""}`,
+            `Method: ${method}`,
+            `Preferred timing: ${fd.get("timing") || "Next available"}`,
+            `Order details:\n${fd.get("notes") || "Please let me know this week's mixed beef & lamb availability."}`,
+          ].join("\n");
+
+          const ev = new CustomEvent("mm:enquiry", {
+            cancelable: true,
+            detail: {
+              to: ENQUIRY_TO,
+              subject,
+              body,
+              url: `${WA_BASE}?text=${encodeURIComponent(body)}`,
+            },
+          });
+          const notHandled = window.dispatchEvent(ev);
+          if (notHandled && statusEl) {
+            statusEl.textContent =
+              "Order summary ready. Message Colleen on WhatsApp at 07470 493990 or email cmccann813@hotmail.com.";
+          }
+        });
+      }
+    })();
+  </script>
+</ConceptLayout>

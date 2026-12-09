@@ -2973,3 +2973,67 @@ Shipped responsive derivatives (produced by `tools/media/derive-montalto-figures
 - `public/media/concepts/montalto-estate-front-door/fig-photo-wedding-ceremony.webp` (plus `-640.avif`, `-1152.avif`) — Weddings (`#ceremony`)
 - `public/media/concepts/montalto-estate-front-door/fig-photo-sawmill-evening.webp` (plus `-640.avif`, `-1152.avif`) — Weddings (`#evening`)
 - `public/media/concepts/montalto-estate-front-door/fig-photo-estate-shop.webp` (plus `-540.avif`, `-864.avif`) — The Café provenance spread & Plan Your Visit (`#vouchers`)
+
+
+## NMDDC Wave 11 — Nano Banana 3 Playground (10 concepts, 9 December 2026)
+
+All Wave 11 assets were generated via `tools/media/generate-wave11-nb3.mjs` calling `models/gemini-nano-banana-3` (`generateContent`) on 9 December 2026, focusing on the three commercially proven Nano Banana 3 patterns — pixel-locked multi-turn lighting/hearth/twilight & HEX material edits, native 4-channel RGBA transparent cutouts (`background: "transparent"`), and `task: "SVG_LAYERING"` vector diagrams — plus selective 3-plane 2.5D parallax. Experimental WebGL normal/depth shader plates were evaluated and pruned before finalising Wave 11. Disclosed visibly on every concept in `ConceptLayout` `bannerNote` and on-page captions.
+
+### S. McConnell & Sons (`s-mcconnell-and-sons`, Kilkeel)
+- `public/media/concepts/s-mcconnell-and-sons/granite-wall-albedo.webp` — Indicative architectural macro of split-faced hand-dressed Mourne Granite ashlar stonework and recessed fluted panel.
+- `public/media/concepts/s-mcconnell-and-sons/granite-wall-bush-hammered.webp` — Pixel-locked multi-turn finish edit of `granite-wall-albedo.webp` re-tooled to finely stippled bush-hammered silver Mourne Granite.
+- `public/media/concepts/s-mcconnell-and-sons/granite-wall-honed.webp` — Pixel-locked multi-turn finish edit of `granite-wall-albedo.webp` finished as smooth satin-honed dark crystalline Mourne Granite.
+- `public/media/concepts/s-mcconnell-and-sons/quarry-craft.webp` — Indicative Mourne granite masonry workshop plate.
+
+### JR Lighting (`jr-lighting`, Newry)
+- `public/media/concepts/jr-lighting/showroom-daylight.webp` — Indicative contemporary dining gallery in 5000K natural daylight with brushed-brass chandelier and fluted wall sconces.
+- `public/media/concepts/jr-lighting/showroom-warm-2700k.webp` — Pixel-locked multi-turn edit of `showroom-daylight.webp` illuminated at 2700K warm evening glow.
+- `public/media/concepts/jr-lighting/showroom-evening-2200k.webp` — Pixel-locked multi-turn edit of `showroom-daylight.webp` dimmed to 2200K candlelit twilight.
+
+### Woodstoves Ireland (`woodstoves-ireland`, Annalong)
+- `public/media/concepts/woodstoves-ireland/hearth-cold.webp` — Indicative Scandinavian matte-black (`#1E2022`) cast-iron wood-burning stove in a Mourne granite inglenook (unlit).
+- `public/media/concepts/woodstoves-ireland/hearth-embers.webp` — Pixel-locked multi-turn edit of `hearth-cold.webp` with glowing hardwood embers.
+- `public/media/concepts/woodstoves-ireland/hearth-roaring.webp` — Pixel-locked multi-turn edit of `hearth-cold.webp` with a roaring wood fire.
+- `public/media/concepts/woodstoves-ireland/hearth-pine-enamel.webp` — Pixel-locked HEX regional edit of `hearth-roaring.webp` recolouring the cast-iron casing to Heritage Pine (`#2B463C`).
+- `public/media/concepts/woodstoves-ireland/hearth-slate-enamel.webp` — Pixel-locked HEX regional edit of `hearth-roaring.webp` recolouring the cast-iron casing to Mourne Slate (`#475563`).
+
+### AJ Elite Bathrooms (`aj-elite-bathrooms`, Newry)
+- `public/media/concepts/aj-elite-bathrooms/suite-sage.webp` — Indicative architectural bathroom suite with fluted vanity and vertical tiles in Heritage Sage (`#4E6256`).
+- `public/media/concepts/aj-elite-bathrooms/suite-travertine.webp` — Pixel-locked HEX regional edit of `suite-sage.webp` in Honed Travertine Limestone (`#D9CFC0`).
+- `public/media/concepts/aj-elite-bathrooms/suite-slate.webp` — Pixel-locked HEX regional edit of `suite-sage.webp` in Architectural Charcoal Slate (`#2B343D`).
+- `public/media/concepts/aj-elite-bathrooms/suite-terracotta.webp` — Pixel-locked HEX regional edit of `suite-sage.webp` in Matte Clay Terracotta (`#9E543E`).
+
+### Millbank Farm Shop (`millbank-farm-shop`, Saintfield)
+- `public/media/concepts/millbank-farm-shop/farm-hero.webp` — Indicative sunlit County Down farm shop market table overlooking Killinchy fields.
+- `public/media/concepts/millbank-farm-shop/cutout-wheaten.webp` — Native 4-channel RGBA transparent cutout of an Irish brown wheaten loaf.
+- `public/media/concepts/millbank-farm-shop/cutout-cheese.webp` — Native 4-channel RGBA transparent cutout of a clothbound farmhouse cheddar wedge.
+- `public/media/concepts/millbank-farm-shop/cutout-carrots.webp` — Native 4-channel RGBA transparent cutout of heirloom carrots tied with twine.
+- `public/media/concepts/millbank-farm-shop/cutout-jam.webp` — Native 4-channel RGBA transparent cutout of County Down raspberry preserve jar.
+- `public/media/concepts/millbank-farm-shop/cutout-apples.webp` — Native 4-channel RGBA transparent cutout of orchard Bramley apples on a twig.
+
+### Downpatrick & County Down Railway (`downpatrick-railway`, Downpatrick)
+- `public/media/concepts/downpatrick-railway/hero-scene.webp` — Indicative County Down drumlin hills and 5ft 3in railway embankment base plate.
+- `public/media/concepts/downpatrick-railway/hero-mid.webp` — Native 4-channel RGBA transparent mid-plane of a heritage Irish black-and-crimson steam tank locomotive.
+- `public/media/concepts/downpatrick-railway/hero-near.webp` — Native 4-channel RGBA transparent near-plane of a Victorian semaphore railway signal post.
+- `public/media/concepts/downpatrick-railway/railway-diagram.svg` — Layered SVG route diagram generated via `task: "SVG_LAYERING"` (10 KB after extracting the background wash), with semantic station `<g>` groups (`stop-inch-abbey`, `stop-downpatrick`, `stop-magnus-viking`) wired inline for interactive selection.
+- `public/media/concepts/downpatrick-railway/railway-diagram-backdrop.webp` — 14 KB WebP drumlin-and-Quoile watercolour wash extracted from `railway-diagram.svg`'s `<g id="background-plate">`.
+
+### Life Adventure Centre (`life-adventure-castlewellan`, Castlewellan)
+- `public/media/concepts/life-adventure-castlewellan/forest-lake-scene.webp` — Indicative three-plane vista of Castlewellan Forest Park trailhead bike, Castlewellan Lake canoes, and Mourne Mountains ridge.
+- `public/media/concepts/life-adventure-castlewellan/lake-canoe.webp` — Indicative open Canadian canoes resting on Castlewellan Lake shore.
+
+### Willowtree Retreats (`willowtree-retreats`, Mullartown / Annalong)
+- `public/media/concepts/willowtree-retreats/cabin-dawn.webp` — Indicative cedar cabin deck and steaming wood-fired hot tub overlooking the Mournes at misty dawn.
+- `public/media/concepts/willowtree-retreats/cabin-twilight.webp` — Pixel-locked multi-turn edit of `cabin-dawn.webp` transformed to starry blue-hour twilight with warm glowing cabin windows and deck lanterns.
+
+### Clark Hill Farm Shop (`clark-hill-farm`, Mullaghbawn)
+- `public/media/concepts/clark-hill-farm/pasture-hero.webp` — Indicative Ring of Gullion dry-stone wall, grass-fed cattle pasture, and Slieve Gullion heather ridge.
+- `public/media/concepts/clark-hill-farm/cutout-ribeye.webp` — Native 4-channel RGBA transparent cutout of a dry-aged bone-in grass-fed ribeye steak.
+- `public/media/concepts/clark-hill-farm/cutout-lamb.webp` — Native 4-channel RGBA transparent cutout of a French-trimmed rack of South Armagh lamb.
+- `public/media/concepts/clark-hill-farm/cutout-roast.webp` — Native 4-channel RGBA transparent cutout of a tied sirloin beef roasting joint.
+
+### Kilhorne Bay Seafoods (`kilhorne-bay-seafoods`, Annalong)
+- `public/media/concepts/kilhorne-bay-seafoods/scallops-albedo.webp` — Indicative overhead studio macro of freshly landed Irish Sea King Scallops in half-shells and Dublin Bay langoustines on wet Mourne slate.
+- `public/media/concepts/kilhorne-bay-seafoods/cutout-scallop.webp` — Native 4-channel RGBA transparent cutout of an open King Scallop on the half-shell.
+- `public/media/concepts/kilhorne-bay-seafoods/cutout-scampi.webp` — Native 4-channel RGBA transparent cutout of hand-peeled langoustine scampi tails.
+- `public/media/concepts/kilhorne-bay-seafoods/cutout-panko.webp` — Native 4-channel RGBA transparent cutout of golden whole-tail panko-breaded scampi with lemon.
