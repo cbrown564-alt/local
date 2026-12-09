@@ -272,7 +272,7 @@ and nothing pretends to be a photograph of their clinic.
 | Route | `/next/plate/` | `/next/atlas/` | `/next/stride/` |
 | Idea | The clinic's technology is the brand | The patient's question is the homepage | Warm, bold and easy for everyone |
 | Leads with | A live pressure-plate footprint walking across the hero; a scroll-driven "one step, read three ways" | "Where does it hurt?" with a cut-paper relief of the foot as the hero itself | A three-tap appointment matcher and a larger-text switch |
-| Look | Near-black, lime and thermal colour, Geist | Paper, ink and teal, Gloock serif | Mint, indigo and coral, Gabarito |
+| Look | Violet-black with their green as the signal colour and lilac lines; the pressure scale runs lilac to green to red. Geist | Paper and ink, deep violet buttons, a lilac relief with the chosen spot hatched in green. Gloock serif | Lilac ground, indigo type, green footprints. Gabarito |
 | Best for | Gait, orthotics, sport, younger patients | Search traffic, people in pain, trust | Routine care, older patients, family bookers |
 | Risk | Could read as a sports lab to a routine-care patient | Quietest of the three on first impression | Least distinctive to this clinic |
 | Build effort | Highest | Medium | Lowest |
@@ -285,12 +285,14 @@ for reduced motion. What does not carry over is the painted imagery: there
 was no image-generation access in this environment, and for a clinic,
 code-drawn diagrams are the more honest material anyway.
 
-**Their brand, now that it has been seen.** The logo is a pair of
-footprints in green and lilac. None of the three palettes was drawn from
-it, because it could not be inspected when they were built. Direction A's
-lime sits close to their green by accident. Before any direction goes to
-the clinic, decide whether it keeps their green and lilac or proposes a new
-palette, and say which.
+**Palette: their green and lilac, as a direction and not a rule** (decided
+9 December 2026). All three were re-skinned from the logo's green
+(`#88c040`) and lilac (`#8080b8`). Each takes liberties where the page
+needs them: the lilac deepens to a violet (`#45408c`) for buttons, because
+the logo lilac fails contrast under white text; the green brightens on the
+dark direction; Direction A keeps amber and red at the top of its pressure
+scale, since a pressure map with no hot end stops reading as one. The
+earlier teal, clay, mint and coral are gone.
 
 **Recommendation: build B, and take A's gait section into it.** The Atlas
 answers the question most patients arrive with and suits a five-page first

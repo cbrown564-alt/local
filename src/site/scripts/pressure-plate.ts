@@ -54,10 +54,10 @@ uniform vec3 uPtr;
 uniform float uTime;
 
 vec3 ramp(float t){
-  vec3 c0 = vec3(0.07, 0.24, 0.42);
-  vec3 c1 = vec3(0.09, 0.52, 0.72);
-  vec3 c2 = vec3(0.16, 0.78, 0.70);
-  vec3 c3 = vec3(0.56, 0.86, 0.36);
+  vec3 c0 = vec3(0.16, 0.15, 0.40);
+  vec3 c1 = vec3(0.34, 0.31, 0.70);
+  vec3 c2 = vec3(0.57, 0.54, 0.88);
+  vec3 c3 = vec3(0.58, 0.84, 0.30);
   vec3 c4 = vec3(0.98, 0.84, 0.24);
   vec3 c5 = vec3(1.00, 0.55, 0.18);
   vec3 c6 = vec3(0.96, 0.22, 0.20);
@@ -103,9 +103,9 @@ void main(){
   live += uPtr.z * exp(-dot(pd, pd));
 
   float idle = 0.045 + 0.02 * sin(uTime * 0.6 + id.x * 0.37 + id.y * 0.23);
-  vec3 col = vec3(0.30, 0.62, 0.70) * idle;
+  vec3 col = vec3(0.52, 0.50, 0.80) * idle;
   float g1 = smoothstep(0.10, 0.2, ghost);
-  col = mix(col, vec3(0.10, 0.34, 0.46) * 0.62, g1 * 0.85);
+  col = mix(col, vec3(0.26, 0.24, 0.52) * 0.62, g1 * 0.85);
   float on = smoothstep(0.07, 0.16, live);
   float level = floor(clamp(live / 1.15, 0.0, 1.0) * 9.0) / 9.0;
   vec3 hot = ramp(level) * (0.72 + 0.4 * level);
