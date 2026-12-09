@@ -24,6 +24,12 @@ interface Props {
      scrolls; every other page opens with it solid. */
   overlayHeader?: boolean;
   bannerNote?: string;
+  /* A homepage direction restyles the shared header, footer and notices from
+     its own stylesheet, scoped to the body class this adds. */
+  direction?: "upgrade" | "minimal" | "ask";
+  /* Where the wordmark leads: each homepage direction keeps to itself. */
+  homeHref?: string;
+  fontHref?: string;
 }
 
 const {
@@ -32,10 +38,10 @@ const {
   pageAccent = "#1B3D2D",
   overlayHeader = false,
   bannerNote = "Imagery comprises indicative 4K multi-plane Montalto Estate garden, courtyard café, Georgian house and illustrated estate map visualisations.",
+  direction,
+  homeHref = `${BASE_ROUTE}/`,
+  fontHref = "https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=DM+Sans:wght@400;500;600;700&display=swap",
 } = Astro.props;
-
-const fontHref =
-  "https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=DM+Sans:wght@400;500;600;700&display=swap";
 
 /* The header keeps one action, and it is the one this page's visitor came for.
    An action that points at this page's own enquiry form becomes a plain
@@ -53,7 +59,7 @@ const journeyPages = NAV_PAGES.map((page) => ({ id: page.id, href: page.href }))
 <ConceptLayout
   title={title}
   slug="montalto-estate-front-door"
-  bodyClass={`concept-page concept-montalto-fd mf-page-${activePage}`}
+  bodyClass={`concept-page concept-montalto-fd mf-page-${activePage}${direction ? ` mf-dir-${direction}` : ""}`}
   businessName="Montalto Estate"
   town="Ballynahinch"
   fontHref={fontHref}
@@ -107,7 +113,7 @@ const journeyPages = NAV_PAGES.map((page) => ({ id: page.id, href: page.href }))
       </script>
     )}
     <div class="mf-header-inner">
-      <a class="mf-brand" href={`${BASE_ROUTE}/`}>Montalto Estate</a>
+      <a class="mf-brand" href={homeHref}>Montalto Estate</a>
 
       <nav class="mf-nav" aria-label="Primary estate pages" data-mf-surface="nav">
         {NAV_PAGES.map((item) => (
@@ -158,7 +164,7 @@ const journeyPages = NAV_PAGES.map((page) => ({ id: page.id, href: page.href }))
           </a>
         ))}
         <a
-          href={`${BASE_ROUTE}/`}
+          href={homeHref}
           class:list={["mf-menu-link mf-menu-home", activePage === "home" && "is-active"]}
           aria-current={activePage === "home" ? "page" : undefined}
         >
@@ -200,7 +206,7 @@ const journeyPages = NAV_PAGES.map((page) => ({ id: page.id, href: page.href }))
   <footer class="mf-footer">
     <div class="mf-wrap mf-footer-grid">
       <div class="mf-footer-brand-col">
-        <a class="mf-footer-wordmark" href={`${BASE_ROUTE}/`}>Montalto Estate</a>
+        <a class="mf-footer-wordmark" href={homeHref}>Montalto Estate</a>
         <p class="mf-footer-addr">{ESTATE_CONTACT.address}</p>
         <p class="mf-footer-contact">
           <a href={ESTATE_CONTACT.phoneHref}>{ESTATE_CONTACT.phone}</a>

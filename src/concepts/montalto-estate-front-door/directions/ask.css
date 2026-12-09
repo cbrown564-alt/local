@@ -1,0 +1,415 @@
+/* Homepage direction 3: led by the visitor.
+
+   A dark stage, a plain-spoken grotesque, and one highlighted word that takes
+   the colour of whichever answer is chosen. */
+
+body.concept-montalto-fd.mf-dir-ask {
+  --font-display: "Bricolage Grotesque", "DM Sans", system-ui, sans-serif;
+  --ak-ink: #0f1813;
+}
+
+.ak-rail {
+  width: min(1280px, calc(100% - clamp(32px, 6vw, 96px)));
+  margin-inline: auto;
+}
+
+/* ---- Header: the name and one action over the stage; the five answers are
+        the navigation until the visitor scrolls past them ------------------- */
+
+body.mf-dir-ask .mf-brand {
+  font-size: clamp(0.98rem, 4.9vw, 1.5rem);
+  font-weight: 700;
+  letter-spacing: -0.01em;
+}
+
+body.mf-dir-ask .mf-header.is-overlay:not(.is-menu-open) {
+  pointer-events: auto;
+}
+
+body.mf-dir-ask .mf-header.is-overlay:not(.is-menu-open) .mf-brand,
+body.mf-dir-ask .mf-header.is-overlay:not(.is-menu-open) .mf-header-cta {
+  opacity: 1;
+  visibility: visible;
+}
+
+body.mf-dir-ask .mf-header.is-overlay:not(.is-menu-open) .mf-mobile-toggle {
+  border-color: rgba(246, 241, 231, 0.5);
+  background: rgba(15, 24, 19, 0.5);
+  color: var(--ink-ivory);
+}
+
+/* ---- The stage ----------------------------------------------------------- */
+
+.ak {
+  position: relative;
+  display: flex;
+  align-items: flex-end;
+  min-height: clamp(640px, 100svh, 1020px);
+  padding: calc(var(--mf-header-h) + 40px) 0 clamp(32px, 5.5vh, 60px);
+  background: var(--ak-ink);
+  color: var(--ink-ivory);
+  overflow: hidden;
+}
+
+.ak-stage,
+.ak-plate,
+.ak-plate picture {
+  position: absolute;
+  inset: 0;
+}
+
+.ak-plate {
+  opacity: 0;
+  transition: opacity 700ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.ak-plate.is-active {
+  opacity: 1;
+}
+
+.ak-plate-img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.ak-stage::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(90deg, rgba(11, 18, 14, 0.9) 0%, rgba(11, 18, 14, 0.7) 36%, rgba(11, 18, 14, 0.12) 74%),
+    linear-gradient(0deg, rgba(11, 18, 14, 0.72) 0%, rgba(11, 18, 14, 0) 42%);
+}
+
+.ak-inner {
+  position: relative;
+  z-index: 1;
+}
+
+.ak h1 {
+  margin: 0;
+  max-width: 13ch;
+  font-family: "Bricolage Grotesque", "DM Sans", system-ui, sans-serif;
+  font-size: clamp(2.5rem, min(6.4vw, 10.5vh), 5.6rem);
+  font-weight: 700;
+  line-height: 1.14;
+  letter-spacing: -0.035em;
+  text-wrap: balance;
+}
+
+.ak h1 mark {
+  padding: 0 0.12em;
+  margin: 0 -0.04em;
+  border-radius: 0.1em;
+  background: var(--ak-accent);
+  color: var(--ak-ink);
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+  transition: background-color 420ms ease;
+}
+
+/* ---- The five answers ---------------------------------------------------- */
+
+.ak-choices {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin: clamp(22px, 3.4vh, 36px) 0 clamp(20px, 3vh, 32px);
+}
+
+.ak-choice {
+  appearance: none;
+  min-height: 48px;
+  padding: 0 22px;
+  border-radius: 999px;
+  border: 1.5px solid rgba(246, 241, 231, 0.5);
+  background: rgba(15, 24, 19, 0.46);
+  color: var(--ink-ivory);
+  font-family: var(--font-sans);
+  font-size: 1rem;
+  font-weight: 600;
+  white-space: nowrap;
+  cursor: pointer;
+  transition:
+    background-color 200ms ease,
+    border-color 200ms ease,
+    color 200ms ease;
+}
+
+.ak-choice:hover {
+  border-color: var(--ink-ivory);
+  background: rgba(246, 241, 231, 0.14);
+}
+
+.ak-choice[aria-selected="true"] {
+  border-color: var(--ak-accent);
+  background: var(--ak-accent);
+  color: var(--ak-ink);
+}
+
+.ak:not(.is-live) .ak-choices {
+  display: none;
+}
+
+/* ---- The answer ---------------------------------------------------------- */
+
+/* Every answer occupies the same cell, so the question and the choices hold
+   still while the answer beneath them changes. */
+.ak.is-live .ak-panels {
+  display: grid;
+}
+
+.ak.is-live .ak-panel {
+  grid-area: 1 / 1;
+  align-self: start;
+  transition:
+    opacity 320ms ease,
+    transform 420ms cubic-bezier(0.22, 1, 0.36, 1),
+    visibility 0s linear 0s;
+}
+
+.ak.is-live .ak-panel[data-active="false"] {
+  visibility: hidden;
+  opacity: 0;
+  transform: translateY(10px);
+  transition:
+    opacity 160ms ease,
+    transform 0s linear 160ms,
+    visibility 0s linear 160ms;
+}
+
+.ak-panel {
+  max-width: 50rem;
+}
+
+.ak:not(.is-live) .ak-panel + .ak-panel {
+  margin-top: 40px;
+}
+
+.ak-panel h2 {
+  margin: 0;
+  max-width: 34ch;
+  font-family: var(--font-display);
+  font-size: clamp(1.3rem, 2.1vw, 1.8rem);
+  font-weight: 600;
+  line-height: 1.2;
+  letter-spacing: -0.015em;
+}
+
+.ak-facts {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0 clamp(18px, 2.4vw, 36px);
+  margin: clamp(16px, 2.6vh, 26px) 0 clamp(18px, 2.8vh, 28px);
+}
+
+.ak-facts > div {
+  padding-top: 14px;
+  border-top: 1px solid rgba(246, 241, 231, 0.34);
+}
+
+.ak-facts dt {
+  font-family: var(--font-display);
+  font-size: clamp(1.25rem, 2vw, 1.75rem);
+  font-weight: 700;
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+  color: var(--ak-accent);
+  font-variant-numeric: tabular-nums;
+}
+
+.ak-facts dd {
+  margin: 6px 0 0;
+  font-size: var(--text-sm);
+  line-height: 1.5;
+  color: #e4ded1;
+}
+
+.ak-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+}
+
+.ak-btn {
+  appearance: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 48px;
+  padding: 0 24px;
+  border-radius: 999px;
+  border: 1.5px solid transparent;
+  font-family: var(--font-sans);
+  font-size: 0.95rem;
+  font-weight: 700;
+  text-decoration: none;
+  white-space: nowrap;
+  cursor: pointer;
+  transition:
+    filter 180ms ease,
+    background-color 180ms ease,
+    border-color 180ms ease;
+}
+
+.ak-btn-solid {
+  background: var(--ak-accent);
+  color: var(--ak-ink);
+}
+
+.ak-btn-solid:hover {
+  filter: brightness(1.08);
+}
+
+.ak-btn-line {
+  border-color: rgba(246, 241, 231, 0.56);
+  background: rgba(15, 24, 19, 0.4);
+  color: var(--ink-ivory);
+}
+
+.ak-btn-line:hover {
+  border-color: var(--ink-ivory);
+  background: rgba(246, 241, 231, 0.14);
+}
+
+.ak-note {
+  margin: 0 0 0 6px;
+  font-size: var(--text-sm);
+  font-weight: 500;
+  color: #e4ded1;
+  font-variant-numeric: tabular-nums;
+}
+
+/* ---- What follows the stage ---------------------------------------------- */
+
+body.mf-dir-ask .mf-section-head h2 {
+  letter-spacing: -0.03em;
+  line-height: 1.08;
+}
+
+body.mf-dir-ask .mf-event-body h3,
+body.mf-dir-ask .mf-daytickets strong,
+body.mf-dir-ask .mf-item-block h3 {
+  letter-spacing: -0.015em;
+}
+
+/* ---- Tablets ------------------------------------------------------------- */
+
+@media (max-width: 1000px) {
+  .ak-stage::after {
+    background:
+      linear-gradient(90deg, rgba(11, 18, 14, 0.86) 0%, rgba(11, 18, 14, 0.62) 60%, rgba(11, 18, 14, 0.3) 100%),
+      linear-gradient(0deg, rgba(11, 18, 14, 0.8) 0%, rgba(11, 18, 14, 0) 50%);
+  }
+}
+
+/* ---- Phones: the plate above, the question and its answer beneath -------- */
+
+@media (max-width: 760px) {
+  .ak {
+    display: block;
+    min-height: 0;
+    padding: 0 0 36px;
+  }
+
+  .ak-stage {
+    position: relative;
+    inset: auto;
+    height: clamp(240px, 40svh, 380px);
+  }
+
+  .ak-stage::after {
+    background: linear-gradient(0deg, var(--ak-ink) 0%, rgba(15, 24, 19, 0.5) 34%, rgba(15, 24, 19, 0.1) 70%, rgba(15, 24, 19, 0.42) 100%);
+  }
+
+  .ak-inner {
+    margin-top: -56px;
+  }
+
+  .ak h1 {
+    font-size: clamp(2.2rem, 10.4vw, 3rem);
+  }
+
+  .ak-choices {
+    gap: 8px;
+  }
+
+  .ak-choice {
+    min-height: 46px;
+    padding: 0 16px;
+    font-size: 0.95rem;
+  }
+
+  /* The question and its choices sit above the answer here, so nothing
+     shifts when it changes and no room need be held for the longest one. */
+  .ak.is-live .ak-panel[data-active="false"] {
+    display: none;
+  }
+
+  .ak-facts {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .ak-facts > div {
+    display: grid;
+    grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.3fr);
+    gap: 14px;
+    align-items: baseline;
+    padding: 12px 0;
+  }
+
+  .ak-facts dt {
+    font-size: 1.2rem;
+  }
+
+  .ak-facts dd {
+    margin: 0;
+  }
+
+  .ak-btn {
+    flex: 1 1 auto;
+  }
+
+  .ak-note {
+    flex-basis: 100%;
+    margin: 4px 0 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ak-plate,
+  .ak.is-live .ak-panel,
+  .ak.is-live .ak-panel[data-active="false"],
+  .ak h1 mark {
+    transition: none;
+  }
+
+  .ak.is-live .ak-panel[data-active="false"] {
+    transform: none;
+  }
+}
+
+/* The narrowest phones: name, booking and menu still share one row. */
+@media (max-width: 350px) {
+  body.mf-dir-ask .mf-brand {
+    font-size: 0.88rem;
+  }
+
+  body.mf-dir-ask > .mf-header .mf-header-inner {
+    gap: 8px;
+  }
+
+  body.mf-dir-ask .mf-header-actions {
+    gap: 6px;
+  }
+
+  body.mf-dir-ask > .mf-header .mf-header-cta,
+  body.mf-dir-ask .mf-mobile-toggle {
+    padding: 8px 10px;
+    font-size: 0.8rem;
+  }
+}
