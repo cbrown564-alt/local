@@ -1,0 +1,863 @@
+---
+import fs from "node:fs";
+import path from "node:path";
+import ConceptLayout from "../_shell/ConceptLayout.astro";
+import LocalAreaMap from "../_shell/LocalAreaMap.astro";
+import {
+  SFG_BUTTERFLIES,
+  SFG_CONTACT,
+  SFG_CREATURES,
+  SFG_ENQUIRY_TYPES,
+  SFG_MAP_MARKERS,
+  SFG_PRICE_ROWS,
+  SFG_PRICING,
+  SFG_RULES,
+  SFG_SEASON,
+  SFG_SPECIMENS,
+  SFG_STORY,
+  SFG_TICKETS,
+  SFG_ZONES,
+} from "./content";
+import "./styles.css";
+
+const planPath = path.resolve(process.cwd(), "public/media/concepts/seaforde-gardens/garden-map.svg");
+const inlinePlan = fs
+  .readFileSync(planPath, "utf8")
+  .replace(/^<\?xml[^>]*>\s*/i, "")
+  .replace(
+    /<svg\b/,
+    '<svg class="sfg-plan-svg" role="group" aria-label="Plan of our gardens. Choose a place to read about it."',
+  );
+
+const firstZone = SFG_ZONES[0];
+const media = "/media/concepts/seaforde-gardens";
+---
+
+<ConceptLayout
+  title="Seaforde Gardens & Tropical Butterfly House | Walled garden, maze and butterflies in County Down"
+  slug="seaforde-gardens"
+  bodyClass="concept-page sfg-page"
+  businessName={SFG_CONTACT.businessName}
+  town="Seaforde"
+  bannerNote="All imagery is illustration standing in until photography is supplied, and the garden plan is not to scale. Prices shown are the 2026 season's. Enquiries are prepared for info@seafordegardens.com."
+>
+  <header class="sfg-header">
+    <div class="sfg-header-inner">
+      <a class="sfg-brand" href="#top">
+        <svg class="sfg-brand-mark" viewBox="0 0 40 40" width="38" height="38" aria-hidden="true">
+          <path
+            d="M17 37H3V3h34v34H23M23 30H10V10h20v20M17 23h6v-6h-6"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="3.4"
+            stroke-linecap="square"></path>
+        </svg>
+        <span class="sfg-brand-text">
+          <strong>Seaforde Gardens</strong>
+          <span>&amp; Tropical Butterfly House</span>
+        </span>
+      </a>
+
+      <nav class="sfg-nav" aria-label="Primary">
+        <a href="#map">Garden map</a>
+        <a href="#butterflies">Butterfly house</a>
+        <a href="#tickets">Tickets</a>
+        <a href="#story">Our story</a>
+        <a href="#visit">Visit</a>
+      </nav>
+
+      <div class="sfg-header-actions">
+        <a class="sfg-header-tel" href={SFG_CONTACT.phoneHref}>{SFG_CONTACT.phone}</a>
+        <a class="sfg-btn sfg-btn-blue sfg-header-cta" href="#tickets">Plan for Easter 2027</a>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="sfg-hero" aria-labelledby="sfg-hero-title">
+      <div class="sfg-wrap sfg-hero-copy">
+        <h1 id="sfg-hero-title">Lose yourself in Ireland’s <em>oldest living maze.</em></h1>
+
+        <div class="sfg-season" role="note" aria-label="Seasonal opening">
+          <p class="sfg-season-step">
+            <span class="sfg-season-dot" aria-hidden="true"></span>
+            <span>
+              <span class="sfg-season-when">Now</span>
+              <strong>{SFG_SEASON.closed}</strong>
+            </span>
+          </p>
+          <span class="sfg-season-track" aria-hidden="true"></span>
+          <p class="sfg-season-step">
+            <span class="sfg-season-dot sfg-season-dot-next" aria-hidden="true"></span>
+            <span>
+              <span class="sfg-season-when">{SFG_SEASON.reopens}</span>
+              <strong>Gardens, butterfly house and café reopen</strong>
+            </span>
+          </p>
+          <a class="sfg-btn sfg-btn-blue" href="#tickets">Plan ahead for Easter 2027</a>
+        </div>
+      </div>
+
+      <figure class="sfg-stage">
+        <img
+          src={`${media}/garden-plan-hero.svg`}
+          alt="Our walled garden seen from above, with the square hornbeam maze at its centre, the Herb Garden and Mughal Tower beside it, the butterfly house to the west and the Pheasantry trees to the east"
+          width="1600"
+          height="720"
+          loading="eager"
+          decoding="async"
+        />
+        <figcaption class="sfg-wrap">Illustration: our walled garden and hornbeam maze from above. Not to scale.</figcaption>
+      </figure>
+    </section>
+
+    <section class="sfg-section" id="map" aria-labelledby="sfg-map-title">
+      <div class="sfg-wrap">
+        <div class="sfg-head">
+          <h2 id="sfg-map-title">Every adventure starts with a map.</h2>
+          <p>
+            Choose a place on the plan to see what is waiting for you there in spring, then add it to
+            your visit.
+          </p>
+        </div>
+
+        <div class="sfg-plan-grid">
+          <figure class="sfg-plan-figure">
+            <div class="sfg-plan-stage" data-sfg-plan>
+              <Fragment set:html={inlinePlan} />
+              {SFG_ZONES.map((z) => (
+                <span
+                  class:list={["sfg-plan-label", z.id === firstZone.id && "is-active"]}
+                  style={`left:${z.label.x}%;top:${z.label.y}%`}
+                  data-sfg-label={z.id}
+                  aria-hidden="true"
+                >
+                  {z.short}
+                </span>
+              ))}
+            </div>
+            <figcaption>Illustration: a plan of our gardens. Not to scale.</figcaption>
+          </figure>
+
+          <div class="sfg-plan-side">
+            <div class="sfg-plan-tabs" role="tablist" aria-label="Places in the gardens">
+              {SFG_ZONES.map((z, idx) => (
+                <button
+                  type="button"
+                  role="tab"
+                  id={`sfg-tab-${z.id}`}
+                  aria-controls="sfg-zone-panel"
+                  aria-selected={idx === 0 ? "true" : "false"}
+                  tabindex={idx === 0 ? 0 : -1}
+                  class:list={["sfg-plan-tab", idx === 0 && "is-active"]}
+                  data-sfg-tab={z.id}
+                >
+                  {z.short}
+                </button>
+              ))}
+            </div>
+
+            <div
+              class="sfg-zone-panel"
+              id="sfg-zone-panel"
+              role="tabpanel"
+              aria-labelledby={`sfg-tab-${firstZone.id}`}
+              aria-live="polite"
+              data-sfg-panel
+            >
+              <h3 data-sfg-z-name>{firstZone.name}</h3>
+              <p class="sfg-zone-lead" data-sfg-z-lead>{firstZone.lead}</p>
+              <p data-sfg-z-summary>{firstZone.summary}</p>
+              <ul class="sfg-ticks" data-sfg-z-facts>
+                {firstZone.facts.map((fact) => <li>{fact}</li>)}
+              </ul>
+              <p class="sfg-zone-ticket" data-sfg-z-ticket>{firstZone.ticketNote}</p>
+              <button type="button" class="sfg-btn sfg-btn-green" aria-pressed="false" data-sfg-add>
+                Add to my visit plan
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="sfg-section sfg-tropics" id="butterflies" aria-labelledby="sfg-bf-title">
+      <div class="sfg-wrap">
+        <div class="sfg-tropics-grid">
+          <div class="sfg-tropics-copy">
+            <h2 id="sfg-bf-title">Walk among free-flying butterflies.</h2>
+            <p>
+              Our Tropical Butterfly House is an atmospheric jungle home to butterflies that fly
+              freely around you. Watch them feed at the fruit tables and see the next generation
+              waiting in the pupae display.
+            </p>
+            <h3>Butterflies to look for</h3>
+            <p class="sfg-inline-list">{SFG_BUTTERFLIES.join(" · ")}</p>
+            <h3>Also living here</h3>
+            <ul class="sfg-creatures">
+              {SFG_CREATURES.map((c) => <li>{c}</li>)}
+            </ul>
+          </div>
+
+          <figure class="sfg-morpho">
+            <img
+              src={`${media}/blue-morpho.svg`}
+              alt="A Blue Morpho butterfly with its bright blue wings open"
+              width="800"
+              height="600"
+              loading="lazy"
+              decoding="async"
+            />
+            <figcaption>Illustration: the Blue Morpho, one of the butterflies flying in our tropical house.</figcaption>
+          </figure>
+        </div>
+
+        <figure class="sfg-sheet">
+          <img
+            src={`${media}/butterfly-specimens.svg`}
+            alt="Three butterflies side by side: a green and black Malachite, a white Tree Nymph with black veins, and a red and black Scarlet Peacock"
+            width="1200"
+            height="400"
+            loading="lazy"
+            decoding="async"
+          />
+          <ul class="sfg-sheet-names">
+            {SFG_SPECIMENS.map((sp) => (
+              <li>
+                <strong>{sp.name}</strong>
+                <span>{sp.note}</span>
+              </li>
+            ))}
+          </ul>
+          <figcaption>Illustration: three more of the butterflies you can meet in the house.</figcaption>
+        </figure>
+
+        <p class="sfg-tropics-rule">
+          Please do not eat or drink inside the butterfly house. Season passes are sold at the
+          Butterfly House Gift Shop.
+        </p>
+      </div>
+    </section>
+
+    <section class="sfg-section sfg-section-surface" id="tickets" aria-labelledby="sfg-ticket-title">
+      <div class="sfg-wrap">
+        <div class="sfg-head">
+          <h2 id="sfg-ticket-title">Work out your visit before the gates open.</h2>
+          <p>
+            Tell us who is coming and what you would like to see. These are our {SFG_PRICING.label}.{" "}
+            {SFG_PRICING.confirm}
+          </p>
+        </div>
+
+        <div class="sfg-planner">
+          <div class="sfg-planner-controls">
+            <fieldset class="sfg-fieldset">
+              <legend>What would you like to see?</legend>
+              <div class="sfg-seg">
+                {SFG_TICKETS.map((t) => (
+                  <label class="sfg-seg-opt">
+                    <input type="radio" name="sfg-ticket" value={t.id} checked={t.id === "both"} data-sfg-ticket />
+                    <span>{t.label}</span>
+                  </label>
+                ))}
+              </div>
+              <p class="sfg-seg-note" data-sfg-ticket-note>
+                {SFG_TICKETS[2].note}
+              </p>
+            </fieldset>
+
+            <fieldset class="sfg-fieldset">
+              <legend>Who is coming?</legend>
+              <div class="sfg-steppers">
+                <div class="sfg-stepper" data-sfg-step="adults">
+                  <span class="sfg-stepper-label" id="sfg-lbl-adults">
+                    <strong>Adults</strong>
+                    <span>Aged 17 and over</span>
+                  </span>
+                  <span class="sfg-stepper-ctl">
+                    <button type="button" aria-label="One fewer adult" data-sfg-dec>−</button>
+                    <output aria-labelledby="sfg-lbl-adults" data-sfg-count>2</output>
+                    <button type="button" aria-label="One more adult" data-sfg-inc>+</button>
+                  </span>
+                </div>
+                <div class="sfg-stepper" data-sfg-step="children">
+                  <span class="sfg-stepper-label" id="sfg-lbl-children">
+                    <strong>Children</strong>
+                    <span>Aged 3 to 16</span>
+                  </span>
+                  <span class="sfg-stepper-ctl">
+                    <button type="button" aria-label="One fewer child" data-sfg-dec>−</button>
+                    <output aria-labelledby="sfg-lbl-children" data-sfg-count>2</output>
+                    <button type="button" aria-label="One more child" data-sfg-inc>+</button>
+                  </span>
+                </div>
+                <div class="sfg-stepper" data-sfg-step="infants">
+                  <span class="sfg-stepper-label" id="sfg-lbl-infants">
+                    <strong>Under 3s</strong>
+                    <span>Come in free</span>
+                  </span>
+                  <span class="sfg-stepper-ctl">
+                    <button type="button" aria-label="One fewer under 3" data-sfg-dec>−</button>
+                    <output aria-labelledby="sfg-lbl-infants" data-sfg-count>0</output>
+                    <button type="button" aria-label="One more under 3" data-sfg-inc>+</button>
+                  </span>
+                </div>
+              </div>
+            </fieldset>
+          </div>
+
+          <div class="sfg-stub">
+            <div aria-live="polite">
+              <h3 data-sfg-out-ticket>{SFG_TICKETS[2].long}</h3>
+              <p class="sfg-stub-party" data-sfg-out-party>2 adults, 2 children</p>
+              <ul class="sfg-stub-lines" data-sfg-out-lines>
+                <li><span>1 × Family ticket</span><span>£36.70</span></li>
+              </ul>
+              <p class="sfg-stub-total">
+                <span data-sfg-out-total-label>Total at 2026 season prices</span>
+                <strong data-sfg-out-total>£36.70</strong>
+              </p>
+              <p class="sfg-stub-best" data-sfg-out-best>
+                A Family ticket is cheaper for your party: £36.70 instead of £43.00.
+              </p>
+              <p class="sfg-stub-group" data-sfg-out-group hidden></p>
+              <p class="sfg-stub-places" data-sfg-out-places hidden></p>
+            </div>
+            <button type="button" class="sfg-btn sfg-btn-blue" data-sfg-send>Send this plan</button>
+            <p class="sfg-stub-small">{SFG_PRICING.confirm}</p>
+          </div>
+        </div>
+
+        <div class="sfg-prices">
+          <table>
+            <caption>{SFG_PRICING.label}</caption>
+            <thead>
+              <tr>
+                <th scope="col"><span class="sfg-sr">Ticket</span></th>
+                <th scope="col">Gardens &amp; Maze, or Butterfly House</th>
+                <th scope="col">Both</th>
+                <th scope="col">Season Pass</th>
+              </tr>
+            </thead>
+            <tbody>
+              {SFG_PRICE_ROWS.map((row) => (
+                <tr>
+                  <th scope="row">{row.who}</th>
+                  <td>{row.single}</td>
+                  <td>{row.both}</td>
+                  <td>{row.season}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+          <p>
+            {SFG_PRICING.confirm} A Season Pass is valid for one year from the day you buy it. Coming
+            as a group of {SFG_PRICING.groupSize} or more, a school or a club? Group rates apply, so
+            please book ahead by email or phone.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <section class="sfg-section" id="story" aria-labelledby="sfg-story-title">
+      <div class="sfg-wrap">
+        <div class="sfg-story-grid">
+          <figure class="sfg-tower">
+            <img
+              src={`${media}/mughal-tower.svg`}
+              alt="The Mughal Tower rising above clipped hedges, with pointed windows, a railed viewing platform and a domed top"
+              width="600"
+              height="800"
+              loading="lazy"
+              decoding="async"
+            />
+            <figcaption>Illustration: the Mughal Tower and its viewing platform.</figcaption>
+          </figure>
+
+          <div class="sfg-story-copy">
+            <h2 id="sfg-story-title">Almost 400 years of one family’s gardening.</h2>
+            <p>
+              The Forde family has been at Seaforde for almost four centuries. Each generation has
+              left something growing for the next.
+            </p>
+            <ol class="sfg-timeline">
+              {SFG_STORY.map((entry) => (
+                <li>
+                  <span class="sfg-timeline-when">{entry.when}</span>
+                  <div>
+                    <h3>{entry.title}</h3>
+                    <p>{entry.text}</p>
+                  </div>
+                </li>
+              ))}
+            </ol>
+          </div>
+        </div>
+
+        <div class="sfg-euc">
+          <figure class="sfg-euc-figure">
+            <img
+              src={`${media}/eucryphia.svg`}
+              alt="A sprig of eucryphia with white four-petalled flowers and dark green leaves"
+              width="800"
+              height="600"
+              loading="lazy"
+              decoding="async"
+            />
+            <figcaption>Illustration: eucryphia in flower.</figcaption>
+          </figure>
+          <div class="sfg-euc-copy">
+            <h3>Eucryphias from Tasmania</h3>
+            <p>
+              Patrick Forde collected eucryphias in Tasmania, among them Eucryphia lucida ‘Pink
+              Cloud’ and ‘Ballerina’ and Eucryphia milliganii ‘Whisper’. They grow here at Seaforde
+              alongside the champion trees of the arboretum.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="sfg-section sfg-section-surface" id="visit" aria-labelledby="sfg-visit-title">
+      <div class="sfg-wrap">
+        <div class="sfg-head">
+          <h2 id="sfg-visit-title">Plan ahead for Easter 2027.</h2>
+          <p>
+            We are closed for autumn and winter 2026 and the gates open again at Easter 2027. Ask us
+            anything now and you will be ready when they do.
+          </p>
+        </div>
+
+        <ul class="sfg-rules">
+          {SFG_RULES.map((rule) => (
+            <li>
+              <strong>{rule.title}</strong>
+              <span>{rule.text}</span>
+            </li>
+          ))}
+        </ul>
+
+        <div class="sfg-visit-grid">
+          <dl class="sfg-facts">
+            <div>
+              <dt>Reopening</dt>
+              <dd>{SFG_SEASON.reopens}. Gardens, maze, butterfly house and café.</dd>
+            </div>
+            <div>
+              <dt>{SFG_SEASON.hoursLabel}</dt>
+              <dd>
+                {SFG_SEASON.hours.map((row) => (
+                  <span class="sfg-facts-row">{row.days}, {row.hours}</span>
+                ))}
+                <span class="sfg-facts-note">We confirm 2027 opening hours when we reopen.</span>
+              </dd>
+            </div>
+            <div>
+              <dt>Telephone</dt>
+              <dd>
+                <a href={SFG_CONTACT.phoneHref}>{SFG_CONTACT.phone}</a>{" or "}
+                <a href={SFG_CONTACT.phoneAltHref}>{SFG_CONTACT.phoneAlt}</a>
+                <span class="sfg-facts-note">Dial (048) in place of (028) from the Republic of Ireland.</span>
+              </dd>
+            </div>
+            <div>
+              <dt>Email</dt>
+              <dd><a href={SFG_CONTACT.emailHref}>{SFG_CONTACT.email}</a></dd>
+            </div>
+            <div>
+              <dt>Find us</dt>
+              <dd>{SFG_CONTACT.address}</dd>
+            </div>
+          </dl>
+
+          <form class="sfg-form" data-sfg-form novalidate>
+            <div class="sfg-form-row">
+              <label class="sfg-field">
+                <span>Your name</span>
+                <input type="text" name="name" required autocomplete="name" />
+              </label>
+              <label class="sfg-field">
+                <span>Email or phone</span>
+                <input type="text" name="contact" required autocomplete="email" />
+              </label>
+            </div>
+            <div class="sfg-form-row">
+              <label class="sfg-field">
+                <span>What is it about?</span>
+                <select name="topic" data-sfg-topic>
+                  {SFG_ENQUIRY_TYPES.map((t) => <option value={t}>{t}</option>)}
+                </select>
+              </label>
+              <label class="sfg-field">
+                <span>When would you like to come?</span>
+                <input type="text" name="when" placeholder="For example, Easter weekend" />
+              </label>
+            </div>
+            <label class="sfg-field">
+              <span>Your message or visit plan</span>
+              <textarea
+                name="message"
+                rows="6"
+                data-sfg-message
+                placeholder="Tell us who is coming and what you would like to see."></textarea>
+            </label>
+            <button type="submit" class="sfg-btn sfg-btn-blue">Prepare my enquiry</button>
+            <p class="sfg-status" role="status" aria-live="polite" data-sfg-status></p>
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <section class="sfg-section sfg-section-map" id="find-us" aria-label="Where to find Seaforde Gardens">
+      <div class="sfg-wrap">
+        <LocalAreaMap
+          id="sfg-map"
+          kicker="Find us"
+          businessName={SFG_CONTACT.shortName}
+          address={SFG_CONTACT.address}
+          lat={SFG_CONTACT.lat}
+          lon={SFG_CONTACT.lon}
+          tone="light"
+          spanKm={19}
+          mapHref={SFG_CONTACT.mapsHref}
+          markers={SFG_MAP_MARKERS}
+        />
+      </div>
+    </section>
+  </main>
+
+  <footer class="sfg-footer">
+    <div class="sfg-wrap sfg-footer-inner">
+      <div>
+        <strong class="sfg-footer-brand">{SFG_CONTACT.businessName}</strong>
+        <p>{SFG_CONTACT.address}</p>
+        <p>Closed for autumn and winter 2026. We reopen at Easter 2027.</p>
+      </div>
+      <div class="sfg-footer-links">
+        <a href={SFG_CONTACT.phoneHref}>{SFG_CONTACT.phone}</a>
+        <a href={SFG_CONTACT.phoneAltHref}>{SFG_CONTACT.phoneAlt}</a>
+        <a href={SFG_CONTACT.emailHref}>{SFG_CONTACT.email}</a>
+        <a href={SFG_CONTACT.mapsHref} target="_blank" rel="noopener noreferrer">Directions</a>
+      </div>
+    </div>
+  </footer>
+
+  <script
+    is:inline
+    define:vars={{
+      SFG_ZONES,
+      SFG_TICKETS,
+      SFG_GROUP: SFG_PRICING.groupSize,
+      SFG_EMAIL: SFG_CONTACT.email,
+      SFG_PHONE: SFG_CONTACT.phone,
+    }}
+  >
+    (() => {
+      const $ = (sel, root) => (root || document).querySelector(sel);
+      const $$ = (sel, root) => [...(root || document).querySelectorAll(sel)];
+      const money = (pence) => `£${(pence / 100).toFixed(2)}`;
+      const plural = (count, one, many) => `${count} ${count === 1 ? one : many}`;
+
+      /* ---------- Garden map ---------- */
+      const plan = $("[data-sfg-plan]");
+      const tabs = $$("[data-sfg-tab]");
+      const labels = $$("[data-sfg-label]");
+      const panel = $("[data-sfg-panel]");
+      const zName = $("[data-sfg-z-name]");
+      const zLead = $("[data-sfg-z-lead]");
+      const zSummary = $("[data-sfg-z-summary]");
+      const zFacts = $("[data-sfg-z-facts]");
+      const zTicket = $("[data-sfg-z-ticket]");
+      const addBtn = $("[data-sfg-add]");
+
+      let activeZone = SFG_ZONES[0];
+      const wanted = new Set();
+
+      const syncAddBtn = () => {
+        if (!addBtn) return;
+        const on = wanted.has(activeZone.id);
+        addBtn.setAttribute("aria-pressed", on ? "true" : "false");
+        addBtn.textContent = on ? "Added to my plan. Remove?" : "Add to my visit plan";
+      };
+
+      const showZone = (zone) => {
+        activeZone = zone;
+        tabs.forEach((tab) => {
+          const on = tab.dataset.sfgTab === zone.id;
+          tab.classList.toggle("is-active", on);
+          tab.setAttribute("aria-selected", on ? "true" : "false");
+          tab.setAttribute("tabindex", on ? "0" : "-1");
+        });
+        labels.forEach((label) => label.classList.toggle("is-active", label.dataset.sfgLabel === zone.id));
+        if (plan) {
+          SFG_ZONES.forEach((z) => {
+            const g = plan.querySelector(`#${z.svgId}`);
+            if (!g) return;
+            const on = z.id === zone.id;
+            g.classList.toggle("is-active", on);
+            g.setAttribute("aria-pressed", on ? "true" : "false");
+          });
+        }
+        if (panel) panel.setAttribute("aria-labelledby", `sfg-tab-${zone.id}`);
+        if (zName) zName.textContent = zone.name;
+        if (zLead) zLead.textContent = zone.lead;
+        if (zSummary) zSummary.textContent = zone.summary;
+        if (zTicket) zTicket.textContent = zone.ticketNote;
+        if (zFacts) {
+          zFacts.innerHTML = "";
+          zone.facts.forEach((fact) => {
+            const li = document.createElement("li");
+            li.textContent = fact;
+            zFacts.appendChild(li);
+          });
+        }
+        syncAddBtn();
+      };
+
+      if (plan) {
+        SFG_ZONES.forEach((z) => {
+          const g = plan.querySelector(`#${z.svgId}`);
+          if (!g) return;
+          g.setAttribute("tabindex", "0");
+          g.setAttribute("role", "button");
+          g.setAttribute("aria-label", `${z.name}: show details`);
+          g.addEventListener("click", () => showZone(z));
+          g.addEventListener("keydown", (ev) => {
+            if (ev.key === "Enter" || ev.key === " ") {
+              ev.preventDefault();
+              showZone(z);
+            }
+          });
+        });
+      }
+
+      tabs.forEach((tab) => {
+        tab.addEventListener("click", () => {
+          const found = SFG_ZONES.find((z) => z.id === tab.dataset.sfgTab);
+          if (found) showZone(found);
+        });
+      });
+
+      /* ---------- Visit and ticket planner ---------- */
+      const counts = { adults: 2, children: 2, infants: 0 };
+      const MAX = 40;
+      const ticketRadios = $$("[data-sfg-ticket]");
+      const ticketNote = $("[data-sfg-ticket-note]");
+      const outTicket = $("[data-sfg-out-ticket]");
+      const outParty = $("[data-sfg-out-party]");
+      const outLines = $("[data-sfg-out-lines]");
+      const outTotalLabel = $("[data-sfg-out-total-label]");
+      const outTotal = $("[data-sfg-out-total]");
+      const outBest = $("[data-sfg-out-best]");
+      const outGroup = $("[data-sfg-out-group]");
+      const outPlaces = $("[data-sfg-out-places]");
+      const sendBtn = $("[data-sfg-send]");
+      const topicSelect = $("[data-sfg-topic]");
+      const messageField = $("[data-sfg-message]");
+      const statusEl = $("[data-sfg-status]");
+
+      let ticketId = "both";
+      let lastPlan = null;
+
+      const partyText = () => {
+        const parts = [];
+        if (counts.adults) parts.push(plural(counts.adults, "adult", "adults"));
+        if (counts.children) parts.push(plural(counts.children, "child", "children"));
+        if (counts.infants) parts.push(plural(counts.infants, "under 3", "under 3s"));
+        return parts.length ? parts.join(", ") : "Nobody yet";
+      };
+
+      const placesText = () =>
+        SFG_ZONES.filter((z) => wanted.has(z.id))
+          .map((z) => z.short)
+          .join(", ");
+
+      /* Cheapest mix of Family tickets (2 adults + 2 children) and single tickets. */
+      const bestPrice = (ticket, adults, children) => {
+        const single = adults * ticket.adult + children * ticket.child;
+        let best = { families: 0, total: single };
+        const most = Math.max(Math.ceil(adults / 2), Math.ceil(children / 2));
+        for (let k = 1; k <= most; k++) {
+          const total =
+            k * ticket.family +
+            Math.max(0, adults - 2 * k) * ticket.adult +
+            Math.max(0, children - 2 * k) * ticket.child;
+          if (total < best.total) best = { families: k, total };
+        }
+        return { ...best, single };
+      };
+
+      const addLine = (text, amount) => {
+        if (!outLines) return;
+        const li = document.createElement("li");
+        const a = document.createElement("span");
+        const b = document.createElement("span");
+        a.textContent = text;
+        b.textContent = amount;
+        li.append(a, b);
+        outLines.appendChild(li);
+      };
+
+      const renderPlanner = () => {
+        const ticket = SFG_TICKETS.find((t) => t.id === ticketId) || SFG_TICKETS[0];
+        const { adults, children, infants } = counts;
+        const paying = adults + children;
+        const isGroup = paying >= SFG_GROUP && ticket.id !== "season";
+        const price = bestPrice(ticket, adults, children);
+
+        $$("[data-sfg-step]").forEach((row) => {
+          const key = row.dataset.sfgStep;
+          const out = row.querySelector("[data-sfg-count]");
+          const dec = row.querySelector("[data-sfg-dec]");
+          const inc = row.querySelector("[data-sfg-inc]");
+          if (out) out.textContent = String(counts[key]);
+          if (dec) dec.disabled = counts[key] <= 0;
+          if (inc) inc.disabled = counts[key] >= MAX;
+        });
+
+        if (ticketNote) ticketNote.textContent = ticket.note;
+        if (outTicket) outTicket.textContent = ticket.long;
+        if (outParty) outParty.textContent = partyText();
+        if (outLines) outLines.innerHTML = "";
+
+        let totalText = "";
+        let bestText = "";
+        let groupText = "";
+
+        if (paying === 0) {
+          totalText = "£0.00";
+          bestText = "Add at least one adult or child to see a price.";
+        } else if (isGroup) {
+          totalText = "Ask us";
+          groupText = `You are a group of ${paying}, and group rates apply to parties of ${SFG_GROUP} or more. Send us your plan and we will confirm your price before you travel.`;
+        } else {
+          const restAdults = Math.max(0, adults - 2 * price.families);
+          const restChildren = Math.max(0, children - 2 * price.families);
+          if (price.families) addLine(`${price.families} × Family ticket`, money(price.families * ticket.family));
+          if (restAdults) addLine(`${restAdults} × Adult`, money(restAdults * ticket.adult));
+          if (restChildren) addLine(`${restChildren} × Child`, money(restChildren * ticket.child));
+          totalText = money(price.total);
+          bestText = price.families
+            ? `${price.families === 1 ? "A Family ticket is" : "Family tickets are"} cheaper for your party: ${money(price.total)} instead of ${money(price.single)}.`
+            : "Single tickets are the best price for your party.";
+        }
+        if (infants && !isGroup) addLine(`${infants} × Under 3`, "Free");
+
+        if (outTotalLabel) outTotalLabel.textContent = isGroup ? "Group rate" : "Total at 2026 season prices";
+        if (outTotal) outTotal.textContent = totalText;
+        if (outBest) {
+          outBest.textContent = bestText;
+          outBest.hidden = !bestText;
+        }
+        if (outGroup) {
+          outGroup.textContent = groupText;
+          outGroup.hidden = !groupText;
+        }
+        const places = placesText();
+        if (outPlaces) {
+          outPlaces.textContent = places ? `On your list: ${places}.` : "";
+          outPlaces.hidden = !places;
+        }
+
+        lastPlan = { ticket, paying, isGroup, price, totalText, places };
+      };
+
+      $$("[data-sfg-step]").forEach((row) => {
+        const key = row.dataset.sfgStep;
+        row.querySelector("[data-sfg-dec]")?.addEventListener("click", () => {
+          counts[key] = Math.max(0, counts[key] - 1);
+          renderPlanner();
+        });
+        row.querySelector("[data-sfg-inc]")?.addEventListener("click", () => {
+          counts[key] = Math.min(MAX, counts[key] + 1);
+          renderPlanner();
+        });
+      });
+
+      const setTicket = (id) => {
+        ticketId = id;
+        ticketRadios.forEach((radio) => {
+          radio.checked = radio.value === id;
+        });
+        renderPlanner();
+      };
+
+      ticketRadios.forEach((radio) => {
+        radio.addEventListener("change", () => {
+          if (radio.checked) setTicket(radio.value);
+        });
+      });
+
+      addBtn?.addEventListener("click", () => {
+        const zone = activeZone;
+        if (wanted.has(zone.id)) {
+          wanted.delete(zone.id);
+        } else {
+          wanted.add(zone.id);
+          /* Widen the ticket when the place needs the other half of the visit. */
+          if (zone.ticket && ticketId !== "season" && ticketId !== "both" && ticketId !== zone.ticket) {
+            setTicket("both");
+          }
+        }
+        syncAddBtn();
+        renderPlanner();
+      });
+
+      sendBtn?.addEventListener("click", () => {
+        if (!lastPlan) return;
+        const { ticket, paying, isGroup, price, totalText, places } = lastPlan;
+        const lines = ["Visit plan for when you reopen at Easter 2027", `Ticket: ${ticket.long}`, `Party: ${partyText()}`];
+        if (places) lines.push(`We would like to see: ${places}`);
+        if (isGroup) {
+          lines.push(`We are a group of ${paying}. Please send us your group rates.`);
+        } else if (paying > 0) {
+          lines.push(
+            `Price at 2026 season prices: ${totalText}${price.families ? ` (${plural(price.families, "Family ticket", "Family tickets")} included)` : ""}`,
+          );
+          lines.push("Please confirm 2027 prices and opening hours when you have them.");
+        }
+        if (messageField) messageField.value = lines.join("\n");
+        if (topicSelect) topicSelect.selectedIndex = isGroup ? 1 : ticket.id === "season" ? 2 : 0;
+        if (statusEl) statusEl.textContent = "Your plan is in the message box. Add your name and how to reach you, then send it to us.";
+        const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+        $("[data-sfg-form]")?.scrollIntoView({ behavior: reduce ? "auto" : "smooth", block: "center" });
+      });
+
+      showZone(SFG_ZONES[0]);
+      renderPlanner();
+
+      /* ---------- Enquiry form ---------- */
+      const form = $("[data-sfg-form]");
+      form?.addEventListener("submit", (e) => {
+        e.preventDefault();
+        if (!form.reportValidity()) return;
+        const fd = new FormData(form);
+        const name = String(fd.get("name") || "").trim();
+        const topic = String(fd.get("topic") || "Enquiry");
+        const subject = `Seaforde Gardens enquiry: ${topic} (${name})`;
+        const body = [
+          `Name: ${name}`,
+          `Contact: ${fd.get("contact") || ""}`,
+          `About: ${topic}`,
+          `Preferred date: ${fd.get("when") || "Not decided yet"}`,
+          "",
+          String(fd.get("message") || "No message added."),
+        ].join("\n");
+
+        const ev = new CustomEvent("mm:enquiry", {
+          cancelable: true,
+          detail: {
+            to: SFG_EMAIL,
+            subject,
+            body,
+            url: `mailto:${SFG_EMAIL}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`,
+          },
+        });
+        const notHandled = window.dispatchEvent(ev);
+        if (notHandled && statusEl) {
+          statusEl.textContent = `Your enquiry is ready for ${SFG_EMAIL}. You can also ring us on ${SFG_PHONE}.`;
+        }
+      });
+    })();
+  </script>
+</ConceptLayout>

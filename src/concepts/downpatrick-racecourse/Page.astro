@@ -1,0 +1,739 @@
+---
+import fs from "node:fs";
+import path from "node:path";
+import ConceptLayout from "../_shell/ConceptLayout.astro";
+import LocalAreaMap from "../_shell/LocalAreaMap.astro";
+import {
+  DPR_CONTACT,
+  DPR_DAY_FACTS,
+  DPR_ENQUIRY_TYPES,
+  DPR_FIXTURES,
+  DPR_HISTORY,
+  DPR_MAP_MARKERS,
+  DPR_MORE,
+  DPR_PARTY_MAX,
+  DPR_PUNTERS_MIN,
+  DPR_STOPS,
+  DPR_SUITES,
+  DPR_TURNSTILES,
+  DPR_WAYS,
+} from "./content";
+import "./styles.css";
+
+const MEDIA = "/media/concepts/downpatrick-racecourse";
+
+// The suite diagram is inlined so the planner can light up the matched room.
+const inlineSuites = fs
+  .readFileSync(
+    path.resolve(process.cwd(), "public/media/concepts/downpatrick-racecourse/suite-capacity.svg"),
+    "utf8",
+  )
+  .replace(/^<\?xml[^>]*>\s*/i, "")
+  .replace(
+    /<svg\b([^>]*)>/,
+    (_m: string, attrs: string) =>
+      `<svg class="dpr-suites-svg" role="img" aria-label="Our three suites side by side: the Byerley Turk Suite is the smallest, the Brownlow Suite sits in the middle and the Dunleath Suite is the largest"${attrs.replace(/\s(width|height)="\d+"/g, "")}>`,
+  );
+
+const nextFixture = DPR_FIXTURES[0];
+const laterFixtures = DPR_FIXTURES.slice(1);
+const startParty = 4;
+---
+
+<ConceptLayout
+  title="Downpatrick Racecourse — National Hunt Racing in Northern Ireland"
+  slug="downpatrick-racecourse"
+  bodyClass="concept-page dpr-page"
+  businessName={DPR_CONTACT.businessName}
+  town="Downpatrick"
+  bannerNote="The course, map, silks and suite pictures are illustrations standing in until photography is supplied. Enquiries are prepared for info@downpatrickracecourse.co.uk."
+>
+  <header class="dpr-header">
+    <div class="dpr-header-inner">
+      <a class="dpr-brand" href="#top">
+        <span class="dpr-brand-silk" aria-hidden="true"></span>
+        <strong>Downpatrick Racecourse</strong>
+      </a>
+
+      <nav class="dpr-nav" aria-label="Primary">
+        <a href="#fixtures">Fixtures</a>
+        <a href="#planner">Planner</a>
+        <a href="#your-day">Your day</a>
+        <a href="#more">Tickets and hire</a>
+        <a href="#find-us">Find us</a>
+      </nav>
+
+      <div class="dpr-header-actions">
+        <a class="dpr-tel" href={DPR_CONTACT.phoneHref}>{DPR_CONTACT.phone}</a>
+        <a class="dpr-btn dpr-btn-yellow dpr-header-cta" href="#book">Book or enquire</a>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="dpr-card" aria-labelledby="dpr-title">
+      <div class="dpr-masthead">
+        <div class="dpr-wrap dpr-masthead-inner">
+          <h1 id="dpr-title">
+            National Hunt racing in Northern Ireland<br /><mark>since 1685.</mark>
+          </h1>
+          <p class="dpr-masthead-lead">
+            Jump racing one mile from the centre of Downpatrick, with free parking at every
+            meeting.
+          </p>
+        </div>
+      </div>
+
+      <figure class="dpr-strip">
+        <img
+          src={`${MEDIA}/course-strip.svg`}
+          alt="Four horses and jockeys in coloured silks race uphill past a fence and the running rail towards the winning post and grandstand, with green drumlins and a cathedral on the skyline"
+          width="1600"
+          height="300"
+          loading="eager"
+          decoding="async"
+        />
+        <figcaption>Illustration: the field heading for home at Downpatrick</figcaption>
+      </figure>
+
+      <div class="dpr-board dpr-on-dark" id="fixtures">
+        <div class="dpr-wrap">
+          <div class="dpr-board-head">
+            <h2>2027 fixtures announced so far</h2>
+            <p>All times are approximate. {DPR_TURNSTILES}</p>
+          </div>
+
+          <div class="dpr-board-grid">
+            <article class="dpr-next" aria-labelledby="dpr-next-name">
+              <p class="dpr-next-flag">
+                Next meeting<span data-dpr-countdown data-iso={nextFixture.iso}></span>
+              </p>
+              <p class="dpr-next-date">
+                <span class="dpr-next-day">{nextFixture.day}</span>
+                <span class="dpr-next-rest">
+                  <span>{nextFixture.weekday}</span>
+                  <span>{nextFixture.month} 2027</span>
+                </span>
+              </p>
+              <h3 id="dpr-next-name">{nextFixture.name}</h3>
+              <dl class="dpr-times">
+                <div>
+                  <dt>Gates</dt>
+                  <dd>{nextFixture.gates}</dd>
+                </div>
+                <div>
+                  <dt>First race</dt>
+                  <dd>{nextFixture.firstRace}</dd>
+                </div>
+                <div>
+                  <dt>Last race</dt>
+                  <dd>{nextFixture.lastRace ?? "To be confirmed"}</dd>
+                </div>
+              </dl>
+              <a class="dpr-btn dpr-btn-red" href="#planner" data-dpr-pick={nextFixture.id}>
+                Plan this raceday
+              </a>
+            </article>
+
+            <div class="dpr-list">
+              <div class="dpr-list-head" aria-hidden="true">
+                <span>Date</span>
+                <span>Meeting</span>
+                <span>Gates</span>
+                <span>First race</span>
+                <span>Last race</span>
+                <span></span>
+              </div>
+              <ul class="dpr-fixtures">
+                {laterFixtures.map((f) => (
+                  <li>
+                    <span class="dpr-fx-date">{f.dateShort}</span>
+                    <span class="dpr-fx-name">{f.name}</span>
+                    <span class="dpr-fx-time">
+                      <span class="dpr-fx-label">Gates </span>{f.gates}
+                    </span>
+                    <span class="dpr-fx-time">
+                      <span class="dpr-fx-label">First race </span>{f.firstRace}
+                    </span>
+                    <span class:list={["dpr-fx-time", !f.lastRace && "is-tbc"]}>
+                      <span class="dpr-fx-label">Last race </span>{f.lastRace ?? "to be confirmed"}
+                    </span>
+                    <a
+                      class="dpr-fx-plan"
+                      href="#planner"
+                      data-dpr-pick={f.id}
+                      aria-label={`Plan ${f.name}, ${f.dateLong}`}
+                    >
+                      Plan
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="dpr-planner" id="planner" aria-labelledby="dpr-planner-title">
+      <div class="dpr-wrap">
+        <div class="dpr-head">
+          <h2 id="dpr-planner-title">Plan your raceday</h2>
+          <p>
+            Pick a meeting, tell us how many are coming and choose a way to go. We match your
+            party to the right suite and line up your enquiry.
+          </p>
+        </div>
+
+        <div class="dpr-planner-grid">
+          <div class="dpr-controls">
+            <fieldset class="dpr-step">
+              <legend><span class="dpr-step-n" aria-hidden="true">1</span>Pick your meeting</legend>
+              <div class="dpr-fixture-options">
+                {DPR_FIXTURES.map((f, i) => (
+                  <label class="dpr-opt">
+                    <input type="radio" name="dpr-fixture" value={f.id} checked={i === 0} />
+                    <span class="dpr-opt-body">
+                      <span class="dpr-opt-date">{f.dateShort}</span>
+                      <span class="dpr-opt-name">{f.name}</span>
+                    </span>
+                  </label>
+                ))}
+              </div>
+            </fieldset>
+
+            <div class="dpr-step">
+              <label class="dpr-step-label" for="dpr-party">
+                <span class="dpr-step-n" aria-hidden="true">2</span>How many are coming?
+              </label>
+              <div class="dpr-stepper">
+                <button type="button" data-dpr-step="-1" aria-label="One fewer guest">−</button>
+                <input
+                  id="dpr-party"
+                  type="number"
+                  inputmode="numeric"
+                  min="1"
+                  max={DPR_PARTY_MAX}
+                  value={startParty}
+                  data-dpr-party
+                />
+                <button type="button" data-dpr-step="1" aria-label="One more guest">+</button>
+                <span class="dpr-stepper-note">guests, yourself included</span>
+              </div>
+            </div>
+
+            <fieldset class="dpr-step">
+              <legend><span class="dpr-step-n" aria-hidden="true">3</span>Choose a way to go</legend>
+              <div class="dpr-way-options">
+                {DPR_WAYS.map((w, i) => (
+                  <label class="dpr-opt dpr-opt-way">
+                    <input type="radio" name="dpr-way" value={w.id} checked={i === 0} />
+                    <span class="dpr-opt-body">
+                      <span class="dpr-silk" style={`--dpr-silk:${w.silk}`} aria-hidden="true"></span>
+                      <span class="dpr-opt-text">
+                        <span class="dpr-opt-date">{w.label}</span>
+                        <span class="dpr-opt-name">{w.hint}</span>
+                      </span>
+                    </span>
+                  </label>
+                ))}
+              </div>
+            </fieldset>
+          </div>
+
+          <div class="dpr-slip" aria-live="polite">
+            <div class="dpr-slip-top dpr-on-dark">
+              <p data-dpr-out-date>{nextFixture.dateLong}</p>
+              <h3 data-dpr-out-name>{nextFixture.name}</h3>
+            </div>
+            <div class="dpr-slip-body">
+              <dl class="dpr-times dpr-slip-times">
+                <div>
+                  <dt>Gates</dt>
+                  <dd data-dpr-out-gates>{nextFixture.gates}</dd>
+                </div>
+                <div>
+                  <dt>First race</dt>
+                  <dd data-dpr-out-first>{nextFixture.firstRace}</dd>
+                </div>
+                <div>
+                  <dt>Last race</dt>
+                  <dd data-dpr-out-last>{nextFixture.lastRace ?? "To be confirmed"}</dd>
+                </div>
+              </dl>
+              <p class="dpr-slip-note">All times are approximate. {DPR_TURNSTILES}</p>
+              <div class="dpr-slip-way">
+                <h4 data-dpr-out-way>General Admission for {startParty} guests</h4>
+                <p data-dpr-out-detail>
+                  Tickets are booked online for each fixture, or through our office. Students and
+                  OAPs book reduced rates with the office and show proof at the turnstiles.
+                </p>
+                <p class="dpr-slip-flag" data-dpr-out-flag hidden></p>
+              </div>
+              <button type="button" class="dpr-btn dpr-btn-red" data-dpr-prefill>
+                Send this plan to the enquiry form
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <div class="dpr-suites-block">
+          <h3 class="dpr-suites-title">Three suites, sized to your party</h3>
+          <figure class="dpr-suites">
+            <div class="dpr-suites-art" set:html={inlineSuites} />
+            <ul class="dpr-suites-list">
+              {DPR_SUITES.map((s) => (
+                <li data-dpr-suite={s.id}>
+                  <strong>{s.name}</strong>
+                  <span>{s.capacity}. {s.feature}</span>
+                  <em class="dpr-suite-pick" hidden>Matched to your party</em>
+                </li>
+              ))}
+            </ul>
+            <figcaption>
+              Illustration: our three suites compared by capacity, one dot for each guest (the
+              Dunleath Suite shown at 350). Hospitality tickets and Punters Packages must be
+              pre-booked.
+            </figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <section class="dpr-day" id="your-day" aria-labelledby="dpr-day-title">
+      <div class="dpr-wrap">
+        <div class="dpr-day-grid">
+          <figure class="dpr-map-figure">
+            <div class="dpr-map-stage">
+              <img
+                src={`${MEDIA}/course-map.svg`}
+                alt="Plan of our right-handed course from above, marking the gate, the parade ring, the grandstand and the winning post beside the home straight"
+                width="800"
+                height="600"
+                loading="lazy"
+                decoding="async"
+              />
+              {DPR_STOPS.map((s) => (
+                <span class="dpr-pin" style={`left:${s.left}%;top:${s.top}%`} aria-hidden="true">
+                  {s.n}
+                </span>
+              ))}
+            </div>
+            <figcaption>Illustration: our right-handed course from above, not to scale</figcaption>
+          </figure>
+
+          <div class="dpr-day-copy">
+            <h2 id="dpr-day-title">Your day, from the gate to the winning post</h2>
+            <ol class="dpr-stops">
+              {DPR_STOPS.map((s) => (
+                <li>
+                  <span class="dpr-pin dpr-pin-inline" aria-hidden="true">{s.n}</span>
+                  <div>
+                    <h3>{s.title}</h3>
+                    <p>{s.text}</p>
+                  </div>
+                </li>
+              ))}
+            </ol>
+          </div>
+        </div>
+
+        <dl class="dpr-facts">
+          {DPR_DAY_FACTS.map((fact) => (
+            <div>
+              <dt>{fact.term}</dt>
+              <dd>{fact.detail}</dd>
+            </div>
+          ))}
+        </dl>
+      </div>
+    </section>
+
+    <section class="dpr-more" id="more" aria-labelledby="dpr-more-title">
+      <div class="dpr-wrap dpr-more-grid">
+        <div>
+          <h2 id="dpr-more-title">Four ways to be part of it</h2>
+          <ul class="dpr-runners">
+            {DPR_MORE.map((m) => (
+              <li>
+                <span class="dpr-silk dpr-silk-lg" style={`--dpr-silk:${m.silk}`} aria-hidden="true"></span>
+                <div>
+                  <h3>{m.title}</h3>
+                  <p>{m.text}</p>
+                </div>
+                <a href="#book" data-dpr-ask={m.enquiry}>{m.cta}</a>
+              </li>
+            ))}
+          </ul>
+        </div>
+
+        <aside class="dpr-history dpr-on-dark" aria-labelledby="dpr-history-title">
+          <figure class="dpr-silks-row">
+            <img
+              src={`${MEDIA}/silk-tiles.svg`}
+              alt="Four racing silk patterns: yellow chevrons on red, white hoops on green, green diamonds on yellow and red cross belts on white"
+              width="480"
+              height="120"
+              loading="lazy"
+              decoding="async"
+            />
+            <figcaption>Illustration: racing silk patterns</figcaption>
+          </figure>
+          <h2 id="dpr-history-title">Racing at Downpatrick since 1685</h2>
+          <dl class="dpr-history-list">
+            {DPR_HISTORY.map((h) => (
+              <div>
+                <dt>{h.figure}</dt>
+                <dd>{h.text}</dd>
+              </div>
+            ))}
+          </dl>
+        </aside>
+      </div>
+    </section>
+
+    <section class="dpr-ticket dpr-on-dark" id="book" aria-labelledby="dpr-ticket-title">
+      <div class="dpr-wrap dpr-ticket-grid">
+        <div class="dpr-ticket-copy">
+          <h2 id="dpr-ticket-title">Book your raceday, or ask the office</h2>
+          <p>
+            General Admission is booked online for each fixture or through our office. Hospitality
+            tickets and Punters Packages must be pre-booked, so send us your plan and we will come
+            back to you.
+          </p>
+          <dl class="dpr-contact">
+            <div>
+              <dt>Phone</dt>
+              <dd><a href={DPR_CONTACT.phoneHref}>{DPR_CONTACT.phone}</a></dd>
+            </div>
+            <div>
+              <dt>Email</dt>
+              <dd><a href={DPR_CONTACT.emailHref}>{DPR_CONTACT.email}</a></dd>
+            </div>
+            <div>
+              <dt>Address</dt>
+              <dd>{DPR_CONTACT.address}</dd>
+            </div>
+          </dl>
+          <p class="dpr-ticket-small">
+            Tickets are non-refundable unless racing is abandoned before the first race.
+          </p>
+        </div>
+
+        <form class="dpr-form" data-dpr-form novalidate>
+          <div class="dpr-form-row">
+            <label class="dpr-field">
+              <span>Your name</span>
+              <input type="text" name="name" required autocomplete="name" />
+            </label>
+            <label class="dpr-field">
+              <span>Email or phone</span>
+              <input type="text" name="contact" required autocomplete="email" />
+            </label>
+          </div>
+
+          <div class="dpr-form-row">
+            <label class="dpr-field">
+              <span>Meeting</span>
+              <select name="fixture" data-dpr-form-fixture>
+                <option value="">Not sure yet</option>
+                {DPR_FIXTURES.map((f) => (
+                  <option value={f.id}>{f.dateShort} · {f.name}</option>
+                ))}
+              </select>
+            </label>
+            <label class="dpr-field dpr-field-narrow">
+              <span>Party size</span>
+              <input type="text" name="party" inputmode="numeric" pattern="[0-9]*" data-dpr-form-party />
+            </label>
+          </div>
+
+          <label class="dpr-field">
+            <span>I am asking about</span>
+            <select name="type" data-dpr-form-type>
+              {DPR_ENQUIRY_TYPES.map((t) => (
+                <option value={t}>{t}</option>
+              ))}
+            </select>
+          </label>
+
+          <label class="dpr-field">
+            <span>Anything else we should know</span>
+            <textarea name="notes" rows="5" data-dpr-form-notes></textarea>
+          </label>
+
+          <button type="submit" class="dpr-btn dpr-btn-red">Prepare my enquiry</button>
+          <p class="dpr-status" role="status" aria-live="polite" data-dpr-status></p>
+        </form>
+      </div>
+    </section>
+
+    <section class="dpr-find" id="find-us" aria-labelledby="dpr-find-title">
+      <div class="dpr-wrap">
+        <div class="dpr-head">
+          <h2 id="dpr-find-title">One mile from the centre of Downpatrick</h2>
+          <p>
+            Belfast is 23.2 miles away, about 48 minutes by the M1 (Exit 6), A24 and A25.
+            Downpatrick Bus Centre is 0.6 miles from the racecourse.
+          </p>
+        </div>
+        <LocalAreaMap
+          id="dpr-map"
+          kicker="Ballydugan Road"
+          businessName={DPR_CONTACT.businessName}
+          address={DPR_CONTACT.shortAddress}
+          lat={DPR_CONTACT.lat}
+          lon={DPR_CONTACT.lon}
+          tone="light"
+          spanKm={22}
+          mapHref={DPR_CONTACT.mapsHref}
+          markers={DPR_MAP_MARKERS}
+        />
+      </div>
+    </section>
+  </main>
+
+  <footer class="dpr-footer">
+    <div class="dpr-wrap dpr-footer-inner">
+      <div>
+        <strong class="dpr-footer-brand">{DPR_CONTACT.businessName}</strong>
+        <p>{DPR_CONTACT.address}</p>
+        <p>With thanks to our sponsors, including Randox and Sean Graham Bookmakers.</p>
+      </div>
+      <div class="dpr-footer-links">
+        <a href={DPR_CONTACT.phoneHref}>{DPR_CONTACT.phone}</a>
+        <a href={DPR_CONTACT.emailHref}>{DPR_CONTACT.email}</a>
+        <a href="#fixtures">2027 fixtures</a>
+        <a href={DPR_CONTACT.mapsHref} target="_blank" rel="noopener noreferrer">Directions</a>
+      </div>
+    </div>
+  </footer>
+
+  <script
+    is:inline
+    define:vars={{
+      FIXTURES: DPR_FIXTURES,
+      SUITES: DPR_SUITES,
+      PUNTERS_MIN: DPR_PUNTERS_MIN,
+      PARTY_MAX: DPR_PARTY_MAX,
+      EMAIL: DPR_CONTACT.email,
+      PHONE: DPR_CONTACT.phone,
+    }}
+  >
+    (() => {
+      const $ = (sel) => document.querySelector(sel);
+      const $$ = (sel) => [...document.querySelectorAll(sel)];
+
+      const fixtureRadios = $$('input[name="dpr-fixture"]');
+      const wayRadios = $$('input[name="dpr-way"]');
+      const partyInput = $("[data-dpr-party]");
+      const out = {
+        date: $("[data-dpr-out-date]"),
+        name: $("[data-dpr-out-name]"),
+        gates: $("[data-dpr-out-gates]"),
+        first: $("[data-dpr-out-first]"),
+        last: $("[data-dpr-out-last]"),
+        way: $("[data-dpr-out-way]"),
+        detail: $("[data-dpr-out-detail]"),
+        flag: $("[data-dpr-out-flag]"),
+      };
+      const formFixture = $("[data-dpr-form-fixture]");
+      const formParty = $("[data-dpr-form-party]");
+      const formType = $("[data-dpr-form-type]");
+      const formNotes = $("[data-dpr-form-notes]");
+
+      const state = { fixture: FIXTURES[0], party: Number(partyInput?.value) || 4, way: "ga" };
+
+      const clampParty = (n) => Math.min(PARTY_MAX, Math.max(1, Math.round(Number(n)) || 1));
+      const guests = (n) => (n === 1 ? "1 guest" : `${n} guests`);
+      const suiteFor = (n) => SUITES.find((s) => n <= s.upTo) || SUITES[SUITES.length - 1];
+      const lastRace = (f) => f.lastRace || "To be confirmed";
+
+      const plan = () => {
+        const n = state.party;
+        if (state.way === "punters") {
+          if (n < PUNTERS_MIN) {
+            const short = PUNTERS_MIN - n;
+            return {
+              title: `Punters Package: ${short} more to make a group`,
+              detail: `The Punters Package is for groups of ${PUNTERS_MIN} or more and you have ${guests(n)}. Bring ${short} more, or go General Admission.`,
+              flag: "Punters Packages must be pre-booked.",
+              enquiry: "Punters Package",
+              suite: null,
+            };
+          }
+          return {
+            title: `Punters Package for ${guests(n)}`,
+            detail:
+              "Admission, a racecard, a drink and food in one group booking. Ask us for this season's package.",
+            flag: "Punters Packages must be pre-booked.",
+            enquiry: "Punters Package",
+            suite: null,
+          };
+        }
+        if (state.way === "hospitality") {
+          const s = suiteFor(n);
+          return {
+            title: `${s.name} for ${guests(n)}`,
+            detail: `Matched to your party by capacity. ${s.capacity}. ${s.feature}`,
+            flag: "Hospitality tickets must be pre-booked.",
+            enquiry: s.name,
+            suite: s,
+          };
+        }
+        return {
+          title: `General Admission for ${guests(n)}`,
+          detail:
+            "Tickets are booked online for each fixture, or through our office. Students and OAPs book reduced rates with the office and show proof at the turnstiles.",
+          flag: "",
+          enquiry: "General Admission",
+          suite: null,
+        };
+      };
+
+      const render = () => {
+        const f = state.fixture;
+        const p = plan();
+        if (out.date) out.date.textContent = f.dateLong;
+        if (out.name) out.name.textContent = f.name;
+        if (out.gates) out.gates.textContent = f.gates;
+        if (out.first) out.first.textContent = f.firstRace;
+        if (out.last) out.last.textContent = lastRace(f);
+        if (out.way) out.way.textContent = p.title;
+        if (out.detail) out.detail.textContent = p.detail;
+        if (out.flag) {
+          out.flag.textContent = p.flag;
+          out.flag.hidden = !p.flag;
+        }
+        SUITES.forEach((s) => {
+          const on = !!p.suite && p.suite.id === s.id;
+          document.getElementById(s.svgId)?.classList.toggle("is-pick", on);
+          const row = $(`[data-dpr-suite="${s.id}"]`);
+          if (row) {
+            row.classList.toggle("is-pick", on);
+            const tag = row.querySelector(".dpr-suite-pick");
+            if (tag) tag.hidden = !on;
+          }
+        });
+      };
+
+      const setFixture = (id) => {
+        const found = FIXTURES.find((f) => f.id === id);
+        if (!found) return;
+        state.fixture = found;
+        fixtureRadios.forEach((r) => {
+          r.checked = r.value === id;
+        });
+        render();
+      };
+
+      fixtureRadios.forEach((r) => r.addEventListener("change", () => setFixture(r.value)));
+      wayRadios.forEach((r) =>
+        r.addEventListener("change", () => {
+          if (!r.checked) return;
+          state.way = r.value;
+          render();
+        }),
+      );
+
+      partyInput?.addEventListener("input", () => {
+        if (partyInput.value === "") return;
+        state.party = clampParty(partyInput.value);
+        render();
+      });
+      partyInput?.addEventListener("blur", () => {
+        state.party = clampParty(partyInput.value);
+        partyInput.value = String(state.party);
+        render();
+      });
+      $$("[data-dpr-step]").forEach((btn) =>
+        btn.addEventListener("click", () => {
+          state.party = clampParty(state.party + Number(btn.dataset.dprStep));
+          if (partyInput) partyInput.value = String(state.party);
+          render();
+        }),
+      );
+
+      // Fixture board: "Plan" carries the chosen meeting into the planner.
+      $$("[data-dpr-pick]").forEach((link) =>
+        link.addEventListener("click", () => setFixture(link.dataset.dprPick)),
+      );
+
+      // "Ask about..." links preselect the enquiry type.
+      $$("[data-dpr-ask]").forEach((link) =>
+        link.addEventListener("click", () => {
+          if (formType) formType.value = link.dataset.dprAsk;
+        }),
+      );
+
+      $("[data-dpr-prefill]")?.addEventListener("click", () => {
+        const f = state.fixture;
+        const p = plan();
+        if (formFixture) formFixture.value = f.id;
+        if (formParty) formParty.value = String(state.party);
+        if (formType) formType.value = p.enquiry;
+        if (formNotes) {
+          formNotes.value = [
+            `Meeting: ${f.name}, ${f.dateLong}`,
+            `Times (approx): gates ${f.gates}, first race ${f.firstRace}, last race ${lastRace(f).toLowerCase()}`,
+            `Party: ${guests(state.party)}`,
+            `Way to go: ${p.enquiry}`,
+          ].join("\n");
+        }
+        document.getElementById("book")?.scrollIntoView();
+        document.querySelector('[data-dpr-form] input[name="name"]')?.focus({ preventScroll: true });
+      });
+
+      // Days to go until the next meeting.
+      const countdown = $("[data-dpr-countdown]");
+      if (countdown) {
+        const [y, m, d] = countdown.dataset.iso.split("-").map(Number);
+        const now = new Date();
+        const today = Date.UTC(now.getFullYear(), now.getMonth(), now.getDate());
+        const days = Math.round((Date.UTC(y, m - 1, d) - today) / 86400000);
+        if (days > 1) countdown.textContent = `, ${days} days to go`;
+        else if (days === 1) countdown.textContent = ", tomorrow";
+        else if (days === 0) countdown.textContent = ", today";
+      }
+
+      render();
+
+      /* Enquiry form */
+      const form = $("[data-dpr-form]");
+      const statusEl = $("[data-dpr-status]");
+      form?.addEventListener("submit", (e) => {
+        e.preventDefault();
+        if (!form.reportValidity()) return;
+        const fd = new FormData(form);
+        const name = String(fd.get("name") || "").trim();
+        const type = String(fd.get("type") || "Raceday");
+        const fixture = FIXTURES.find((f) => f.id === fd.get("fixture"));
+        const meeting = fixture ? `${fixture.name}, ${fixture.dateLong}` : "Not decided yet";
+        const subject = `${type} enquiry: ${fixture ? fixture.dateShort : "2027 season"} (${name})`;
+        const body = [
+          `Name: ${name}`,
+          `Contact: ${fd.get("contact") || ""}`,
+          `Meeting: ${meeting}`,
+          `Party size: ${fd.get("party") || "Not stated"}`,
+          `Asking about: ${type}`,
+          "",
+          String(fd.get("notes") || "No further notes."),
+        ].join("\n");
+
+        const ev = new CustomEvent("mm:enquiry", {
+          cancelable: true,
+          detail: {
+            to: EMAIL,
+            subject,
+            body,
+            url: `mailto:${EMAIL}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`,
+          },
+        });
+        const notHandled = window.dispatchEvent(ev);
+        if (notHandled && statusEl) {
+          statusEl.textContent = `Your enquiry is ready for ${EMAIL}. You can also call our office on ${PHONE}.`;
+        }
+      });
+    })();
+  </script>
+</ConceptLayout>

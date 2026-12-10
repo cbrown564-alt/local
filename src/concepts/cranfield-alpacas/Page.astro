@@ -1,0 +1,736 @@
+---
+import ConceptLayout from "../_shell/ConceptLayout.astro";
+import LocalAreaMap from "../_shell/LocalAreaMap.astro";
+import {
+  CFA_AGE_BANDS,
+  CFA_CONTACT,
+  CFA_ENQUIRY_TOPICS,
+  CFA_EXPERIENCES,
+  CFA_HERD,
+  CFA_MAP_MARKERS,
+  CFA_SEASONAL,
+  CFA_SETTING_CHOICES,
+  CFA_VISIT_RULES,
+  CFA_VOUCHERS,
+  CFA_WHEEL_CHOICES,
+} from "./content";
+import "./styles.css";
+
+const media = "/media/concepts/cranfield-alpacas";
+const defaultAge = "adult";
+const defaultWheels = "no";
+const defaultSetting = "either";
+const defaultSize = 2;
+---
+
+<ConceptLayout
+  title="Cranfield Alpacas | Alpaca walks on the farm and Cranfield beach, Kilkeel"
+  slug="cranfield-alpacas"
+  bodyClass="concept-page cfa-page"
+  businessName={CFA_CONTACT.businessName}
+  town="Kilkeel"
+  bannerNote="Every picture is a hand-drawn illustration standing in until farm photography is supplied. Enquiries are prepared for enquiries@cranfieldalpacas.com."
+>
+  <header class="cfa-header">
+    <div class="cfa-header-inner">
+      <a class="cfa-brand" href="#top">
+        <svg class="cfa-brand-mark" viewBox="0 0 48 48" aria-hidden="true" focusable="false">
+          <rect width="48" height="48" rx="15" fill="#ff6a55"></rect>
+          <path d="M17 19c-1-6 0-11 3-14 2 3 3 7 2 12zM31 19c1-6 0-11-3-14-2 3-3 7-2 12z" fill="#14264b"></path>
+          <path d="M18 48V34h12v14z" fill="#fffdf6"></path>
+          <ellipse cx="24" cy="26" rx="10.5" ry="11.5" fill="#fffdf6"></ellipse>
+          <circle cx="19" cy="17" r="5" fill="#fffdf6"></circle>
+          <circle cx="24" cy="15" r="6" fill="#fffdf6"></circle>
+          <circle cx="29" cy="17" r="5" fill="#fffdf6"></circle>
+          <circle cx="20" cy="25" r="1.8" fill="#14264b"></circle>
+          <circle cx="28" cy="25" r="1.8" fill="#14264b"></circle>
+          <path d="M24 29v2.4m0 0c-1.4 1.3-2.8 1.2-3.8.2m3.8-.2c1.4 1.3 2.8 1.2 3.8.2" fill="none" stroke="#14264b" stroke-width="1.5" stroke-linecap="round"></path>
+        </svg>
+        <span class="cfa-brand-text">
+          <strong>Cranfield Alpacas</strong>
+          <span>Kilkeel, County Down</span>
+        </span>
+      </a>
+
+      <nav class="cfa-nav" aria-label="Primary">
+        <a href="#matcher">Find your walk</a>
+        <a href="#herd">Meet the herd</a>
+        <a href="#plan">Before you come</a>
+        <a href="#gift">Vouchers</a>
+      </nav>
+
+      <div class="cfa-header-actions">
+        <a class="cfa-tel" href={CFA_CONTACT.phoneHref}>{CFA_CONTACT.phone}</a>
+        <a class="cfa-btn cfa-btn-coral cfa-header-ask" href="#enquire">Ask about a date</a>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="cfa-hero" aria-labelledby="cfa-hero-title">
+      <div class="cfa-wrap cfa-hero-copy">
+        <h1 id="cfa-hero-title">
+          Walk <br class="cfa-br-narrow" />Cranfield beach<br /><mark>with an alpaca.</mark>
+        </h1>
+        <p class="cfa-hero-lead">
+          Guided alpaca walks on our farm and along the shore near Kilkeel, with Carlingford Lough
+          beside you and the Mournes behind.
+        </p>
+        <a class="cfa-btn cfa-btn-navy" href="#matcher">Find the walk that suits you</a>
+      </div>
+
+      <figure class="cfa-hero-scene">
+        <img
+          src={`${media}/hero-dunes.svg`}
+          alt="Three alpacas look over a sand dune, with Carlingford Lough and the Mourne Mountains behind them"
+          width="1600"
+          height="640"
+          loading="eager"
+          decoding="async"
+        />
+        <figcaption>Illustration: Wilbur, Albert and Hugo on the dunes at Cranfield</figcaption>
+      </figure>
+    </section>
+
+    <section class="cfa-matcher" id="matcher" aria-labelledby="cfa-matcher-title">
+      <div class="cfa-wrap">
+        <div class="cfa-section-head">
+          <h2 id="cfa-matcher-title">Which alpaca experience suits us?</h2>
+          <p>
+            Tell us who is coming. We'll put our five experiences in order for your group and say
+            plainly why each one fits or doesn't.
+          </p>
+        </div>
+
+        <div class="cfa-matcher-grid">
+          <div class="cfa-controls" role="group" aria-label="About your group" data-cfa-controls>
+            <fieldset class="cfa-fieldset">
+              <legend>How old is your youngest?</legend>
+              <div class="cfa-seg cfa-seg-five">
+                {CFA_AGE_BANDS.map((band) => (
+                  <label class="cfa-seg-opt">
+                    <input type="radio" name="cfa-age" value={band.id} checked={band.id === defaultAge} />
+                    <span>{band.label}</span>
+                  </label>
+                ))}
+              </div>
+            </fieldset>
+
+            <fieldset class="cfa-fieldset">
+              <legend>Bringing a wheelchair, pram or pushchair?</legend>
+              <div class="cfa-seg">
+                {CFA_WHEEL_CHOICES.map((choice) => (
+                  <label class="cfa-seg-opt">
+                    <input type="radio" name="cfa-wheels" value={choice.id} checked={choice.id === defaultWheels} />
+                    <span>{choice.label}</span>
+                  </label>
+                ))}
+              </div>
+            </fieldset>
+
+            <div class="cfa-fieldset" role="group" aria-labelledby="cfa-size-label">
+              <p class="cfa-legend" id="cfa-size-label">How many of you?</p>
+              <div class="cfa-stepper">
+                <button type="button" data-cfa-step="-1" aria-label="One fewer person">
+                  <span aria-hidden="true">−</span>
+                </button>
+                <span class="cfa-stepper-val" data-cfa-size-val>{defaultSize} people</span>
+                <button type="button" data-cfa-step="1" aria-label="One more person">
+                  <span aria-hidden="true">+</span>
+                </button>
+              </div>
+            </div>
+
+            <fieldset class="cfa-fieldset">
+              <legend>Where would you like to walk?</legend>
+              <div class="cfa-seg">
+                {CFA_SETTING_CHOICES.map((choice) => (
+                  <label class="cfa-seg-opt">
+                    <input type="radio" name="cfa-setting" value={choice.id} checked={choice.id === defaultSetting} />
+                    <span>{choice.label}</span>
+                  </label>
+                ))}
+              </div>
+            </fieldset>
+          </div>
+
+          <div class="cfa-results">
+            <p class="cfa-results-summary" role="status" aria-live="polite" data-cfa-summary>
+              Our five experiences, with the rules for each.
+            </p>
+            <ol class="cfa-result-list" data-cfa-list>
+              {CFA_EXPERIENCES.map((experience) => (
+                <li class="cfa-result" data-cfa-exp={experience.id}>
+                  <div class="cfa-result-head">
+                    <h3>{experience.name}</h3>
+                    <span class="cfa-status" data-cfa-status hidden></span>
+                  </div>
+                  <p class="cfa-result-meta">{experience.duration} · {experience.settingLabel}</p>
+                  <ul class="cfa-reasons" data-cfa-reasons>
+                    {experience.rules.map((rule) => (
+                      <li class="cfa-reason cfa-reason-note">{rule}</li>
+                    ))}
+                  </ul>
+                  <div class="cfa-result-foot">
+                    <div class="cfa-prices">
+                      <p>Prices, confirmed when you book</p>
+                      {experience.prices.length > 0 ? (
+                        <ul>
+                          {experience.prices.map((price) => (
+                            <li>{price}</li>
+                          ))}
+                        </ul>
+                      ) : (
+                        <ul>
+                          <li>Ask us for the current price</li>
+                        </ul>
+                      )}
+                    </div>
+                    <button type="button" class="cfa-btn cfa-btn-coral" data-cfa-ask={experience.id}>
+                      Ask about this one
+                    </button>
+                  </div>
+                </li>
+              ))}
+            </ol>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="cfa-herd" id="herd" aria-labelledby="cfa-herd-title">
+      <div class="cfa-wrap">
+        <div class="cfa-section-head">
+          <h2 id="cfa-herd-title">Meet three of the herd.</h2>
+          <p>Three of our characters, described the way we'd describe them ourselves.</p>
+        </div>
+
+        <div class="cfa-herd-row">
+          {CFA_HERD.map((member) => (
+            <figure class="cfa-herd-card">
+              <img src={member.image} alt={member.alt} width="480" height="520" loading="lazy" decoding="async" />
+              <figcaption>
+                <strong>{member.name}</strong>
+                <span class="cfa-herd-words">{member.inOurWords}</span>
+                <span class="cfa-herd-label">Illustration of {member.name}</span>
+              </figcaption>
+            </figure>
+          ))}
+        </div>
+
+        <div class="cfa-story">
+          <h3>We planned to adopt one alpaca. We adopted eleven.</h3>
+          <div class="cfa-story-body">
+            <p>
+              We're Pamela and Peter. In 2018 we visited a family of alpacas, and deciding to adopt
+              one was an easy decision. What we hadn't planned to do was adopt 11.
+            </p>
+            <p>
+              Peter completed alpaca husbandry courses before the herd arrived, and we opened to
+              visitors with a Christmas event at the end of 2019.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="cfa-plan" id="plan" aria-labelledby="cfa-plan-title">
+      <div class="cfa-wrap cfa-plan-grid">
+        <div class="cfa-plan-main">
+          <h2 id="cfa-plan-title">Before you come.</h2>
+          <dl class="cfa-rules">
+            {CFA_VISIT_RULES.map((rule) => (
+              <div>
+                <dt>{rule.title}</dt>
+                <dd>{rule.detail}</dd>
+              </div>
+            ))}
+          </dl>
+        </div>
+
+        <div class="cfa-plan-art">
+          <figure class="cfa-plate cfa-plate-barn">
+            <img
+              src={`${media}/white-barn.svg`}
+              alt="A white barn with big red double doors, a car parked in front and an alpaca looking round the corner"
+              width="960"
+              height="600"
+              loading="lazy"
+              decoding="async"
+            />
+            <figcaption>Illustration: park in front of the white barn with the big red doors</figcaption>
+          </figure>
+          <figure class="cfa-plate cfa-plate-kit">
+            <img
+              src={`${media}/what-to-wear.svg`}
+              alt="A hooded waterproof coat, a pair of wellies and a bottle of sunscreen"
+              width="720"
+              height="480"
+              loading="lazy"
+              decoding="async"
+            />
+            <figcaption>Illustration: waterproof, wellies and sunscreen</figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <section class="cfa-gift" id="gift" aria-labelledby="cfa-gift-title">
+      <div class="cfa-wrap cfa-gift-grid">
+        <div class="cfa-gift-main">
+          <h2 id="cfa-gift-title">Give someone a day with the alpacas.</h2>
+          <p>
+            Our gift vouchers come in three amounts and are valid for one year from the day you
+            buy them.
+          </p>
+          <ul class="cfa-vouchers" aria-label="Gift voucher amounts">
+            {CFA_VOUCHERS.map((amount) => (
+              <li>{amount}</li>
+            ))}
+          </ul>
+          <a class="cfa-btn cfa-btn-navy" href="#enquire" data-cfa-topic="Gift vouchers">Ask about a voucher</a>
+        </div>
+
+        <div class="cfa-seasons">
+          <h3>Christmasfest and the seasons</h3>
+          <p>
+            Alpaca Christmasfest is our festive event, with Santa, festive crafts, hot chocolate and
+            alpacas to meet, walk and feed. Ask us for this year's dates.
+          </p>
+          <p>Through the year we also run:</p>
+          <ul>
+            {CFA_SEASONAL.map((event) => (
+              <li>{event}</li>
+            ))}
+          </ul>
+          <a class="cfa-text-link" href="#enquire" data-cfa-topic="Alpaca Christmasfest">Ask about Christmasfest</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="cfa-enquire" id="enquire" aria-labelledby="cfa-enquire-title">
+      <div class="cfa-wrap cfa-enquire-grid">
+        <div class="cfa-enquire-copy">
+          <h2 id="cfa-enquire-title">Ask us about a date.</h2>
+          <p>
+            We open for pre-booked experiences rather than set daily hours. Tell us who is coming
+            and when suits, and we'll take it from there.
+          </p>
+          <dl class="cfa-contact">
+            <div>
+              <dt>Phone</dt>
+              <dd><a href={CFA_CONTACT.phoneHref}>{CFA_CONTACT.phone}</a></dd>
+            </div>
+            <div>
+              <dt>Email</dt>
+              <dd><a href={CFA_CONTACT.emailHref}>{CFA_CONTACT.email}</a></dd>
+            </div>
+            <div>
+              <dt>Find us</dt>
+              <dd>{CFA_CONTACT.address}</dd>
+            </div>
+            <div>
+              <dt>Opening</dt>
+              <dd>Pre-booked experiences only</dd>
+            </div>
+          </dl>
+        </div>
+
+        <form class="cfa-form" data-cfa-form novalidate>
+          <p class="cfa-form-hint" role="status" aria-live="polite" data-cfa-form-hint></p>
+          <div class="cfa-form-row">
+            <label class="cfa-field">
+              <span>Your name</span>
+              <input type="text" name="name" required autocomplete="name" data-cfa-name />
+            </label>
+            <label class="cfa-field">
+              <span>Email or phone</span>
+              <input type="text" name="contact" required autocomplete="email" />
+            </label>
+          </div>
+          <div class="cfa-form-row">
+            <label class="cfa-field">
+              <span>What it's about</span>
+              <select name="topic" data-cfa-topic-select>
+                {CFA_ENQUIRY_TOPICS.map((topic) => (
+                  <option value={topic} selected={topic === "Not sure yet"}>{topic}</option>
+                ))}
+              </select>
+            </label>
+            <label class="cfa-field">
+              <span>Dates that suit you</span>
+              <input type="text" name="dates" placeholder="A weekend in May, for example" />
+            </label>
+          </div>
+          <label class="cfa-field">
+            <span>Who is coming, and anything we should know</span>
+            <textarea name="notes" rows="6" data-cfa-notes></textarea>
+          </label>
+          <button type="submit" class="cfa-btn cfa-btn-coral">Prepare my enquiry</button>
+          <p class="cfa-form-status" role="status" aria-live="polite" data-cfa-status-line></p>
+        </form>
+      </div>
+    </section>
+
+    <section class="cfa-find" id="find" aria-labelledby="cfa-find-title">
+      <div class="cfa-wrap">
+        <div class="cfa-section-head">
+          <h2 id="cfa-find-title">Find us on Cranfield Road.</h2>
+          <p>
+            We're on the Cranfield shore south of Kilkeel, where Carlingford Lough meets the sea.
+          </p>
+        </div>
+        <LocalAreaMap
+          id="cfa-map"
+          kicker="Where we are"
+          businessName={CFA_CONTACT.businessName}
+          address={CFA_CONTACT.address}
+          lat={CFA_CONTACT.lat}
+          lon={CFA_CONTACT.lon}
+          tone="light"
+          spanKm={17}
+          mapHref={CFA_CONTACT.mapsHref}
+          markers={CFA_MAP_MARKERS}
+        />
+      </div>
+    </section>
+  </main>
+
+  <footer class="cfa-footer">
+    <div class="cfa-wrap cfa-footer-inner">
+      <div>
+        <strong class="cfa-footer-brand">{CFA_CONTACT.businessName}</strong>
+        <p>{CFA_CONTACT.address}</p>
+      </div>
+      <div class="cfa-footer-links">
+        <a href={CFA_CONTACT.phoneHref}>{CFA_CONTACT.phone}</a>
+        <a href={CFA_CONTACT.emailHref}>{CFA_CONTACT.email}</a>
+        <a href="#matcher">Find your walk</a>
+        <a href={CFA_CONTACT.mapsHref} rel="noopener noreferrer">Directions</a>
+      </div>
+    </div>
+  </footer>
+
+  <script
+    is:inline
+    define:vars={{
+      CFA_EXPERIENCES,
+      CFA_AGE_BANDS,
+      CFA_EMAIL: CFA_CONTACT.email,
+      CFA_PHONE: CFA_CONTACT.phone,
+      CFA_START: { age: defaultAge, wheels: defaultWheels, setting: defaultSetting, size: defaultSize },
+    }}
+  >
+    (() => {
+      const controls = document.querySelector("[data-cfa-controls]");
+      const list = document.querySelector("[data-cfa-list]");
+      const summary = document.querySelector("[data-cfa-summary]");
+      const sizeVal = document.querySelector("[data-cfa-size-val]");
+      const stepButtons = [...document.querySelectorAll("[data-cfa-step]")];
+      const form = document.querySelector("[data-cfa-form]");
+      const formHint = document.querySelector("[data-cfa-form-hint]");
+      const statusLine = document.querySelector("[data-cfa-status-line]");
+      const topicSelect = document.querySelector("[data-cfa-topic-select]");
+      const notesField = document.querySelector("[data-cfa-notes]");
+      const nameField = document.querySelector("[data-cfa-name]");
+      const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+      const MIN_SIZE = 1;
+      const MAX_SIZE = 20;
+      const state = { ...CFA_START };
+
+      const STATUS = {
+        fit: "Suits your group",
+        ask: "Ask us first",
+        no: "Not for this group",
+      };
+      const REASON_PREFIX = { yes: "Fits: ", ask: "Check: ", no: "Rules it out: ", note: "" };
+      const SETTING_LABEL = { beach: "The beach", farm: "The farm", either: "Either" };
+
+      const people = (n) => (n === 1 ? "1 person" : `${n} people`);
+      const alpacas = (n) => (n === 1 ? "1 alpaca" : `${n} alpacas`);
+
+      /* Line each experience up against its published rules. Nothing here is
+         a new rule: the wording restates the limits in CFA_EXPERIENCES. */
+      const evaluate = (exp, band) => {
+        const reasons = [];
+        let status = "fit";
+        let score = 0;
+        const yes = (text) => reasons.push({ kind: "yes", text });
+        const note = (text) => reasons.push({ kind: "note", text });
+        const ask = (text) => {
+          if (status !== "no") status = "ask";
+          reasons.push({ kind: "ask", text });
+        };
+        const no = (text) => {
+          status = "no";
+          reasons.push({ kind: "no", text });
+        };
+        const wheels = state.wheels === "yes";
+        const size = state.size;
+
+        if (exp.id === "beach-trek") {
+          if (band.min < 7) {
+            no("Beach trekking is for ages 7 and over, and your youngest is under 7.");
+          } else if (band.min < 12) {
+            yes("Your youngest is old enough to come along: it's ages 7 and over.");
+            note("Children need to be 12 or over to lead an alpaca, so your youngest walks with you rather than leads.");
+          } else if (band.min < 18) {
+            yes("At 12 or over, your youngest can lead an alpaca with a ticketed adult.");
+          } else {
+            yes("Everyone in an adult group can lead an alpaca.");
+          }
+          if (wheels) no("No prams or pushchairs on the beach trek, and it isn't suitable for wheelchairs.");
+          if (size === 4 && band.min >= 7 && band.min < 18 && !wheels) {
+            note("The family ticket covers 2 adults and 2 children with 2 alpacas.");
+          }
+          note("Refreshments are included.");
+        }
+
+        if (exp.id === "field-walk") {
+          if (band.min < 7) {
+            yes("This is the walk we recommend for under-7s. Children come with a paying adult.");
+            score += 25;
+          } else if (band.min < 18) {
+            yes("Children are welcome with a paying adult.");
+          } else {
+            yes("No age limits to think about for an adult group.");
+          }
+          if (wheels) ask("Ask us about wheelchairs, prams and pushchairs on the field walk before you book.");
+          if (size === 1) {
+            note("One ticket covers up to 2 guests sharing an alpaca.");
+          } else {
+            note(`Two guests share one alpaca, so ${people(size)} walk with ${alpacas(Math.ceil(size / 2))}.`);
+          }
+        }
+
+        if (exp.id === "adventure-trail") {
+          if (band.min < 2) {
+            yes("Suitable for all ages, with a baby ticket for under-2s.");
+          } else {
+            yes("Suitable for all ages.");
+          }
+          if (wheels) {
+            yes("Suitable for wheelchairs. If it's a pram or pushchair, mention it when you ask.");
+            score += 20;
+          }
+          if (size === 4) note("There's a family of 4 ticket.");
+          note("Runs in seasonal editions, such as Easter and autumn, so ask which is next.");
+        }
+
+        if (exp.id === "meet-mingle") {
+          yes("Suitable for all ages.");
+          if (wheels) {
+            yes("Suitable for wheelchairs and anyone with mobility issues.");
+            score += 20;
+          }
+          note("Our shortest visit, at about 45 minutes.");
+        }
+
+        if (exp.id === "private-trek") {
+          score -= 10;
+          if (size > 6) {
+            no(`Private treks take up to 6 guests, and there are ${size} of you.`);
+          } else if (size === 1) {
+            yes("A private trek takes up to 6 guests with 6 alpacas.");
+          } else {
+            yes(`A private trek takes up to 6 guests with 6 alpacas, so ${size === 2 ? "both" : `all ${size}`} of you fit.`);
+          }
+          if (band.min < 12) ask("Ask us about younger children on a private trek.");
+          if (wheels) ask("Ask us about wheelchairs, prams and pushchairs on a private trek.");
+          note("We arrange the date and time with you directly. Refreshments and a gift are included.");
+        }
+
+        if (state.setting !== "either") {
+          if (exp.setting === "arranged") {
+            note("Ask about the route when you get in touch.");
+          } else if (exp.setting === state.setting) {
+            yes(exp.setting === "beach" ? "This is the one that heads for the beach." : "Stays on the farm, as you asked.");
+            score += 30;
+          } else {
+            note(exp.setting === "beach" ? "This one leaves the farm for the beach." : "This one stays on the farm rather than the beach.");
+            score -= 30;
+          }
+        }
+
+        const weight = status === "fit" ? 200 : status === "ask" ? 100 : 0;
+        return { status, reasons, rank: weight + score };
+      };
+
+      const cards = {};
+      list?.querySelectorAll("[data-cfa-exp]").forEach((card) => {
+        cards[card.dataset.cfaExp] = card;
+      });
+
+      const describeGroup = (band) => {
+        const who =
+          band.id === "adult"
+            ? state.size === 1
+              ? "1 adult"
+              : `${state.size} adults`
+            : `${people(state.size)}, ${band.phrase}`;
+        const bits = [`For ${who}`];
+        if (state.wheels === "yes") bits.push("with a wheelchair, pram or pushchair");
+        if (state.setting === "beach") bits.push("keen on the beach");
+        if (state.setting === "farm") bits.push("staying on the farm");
+        return bits.join(", ");
+      };
+
+      let latest = [];
+
+      const render = (animate) => {
+        if (!list) return;
+        const band = CFA_AGE_BANDS.find((b) => b.id === state.age) || CFA_AGE_BANDS[CFA_AGE_BANDS.length - 1];
+        latest = CFA_EXPERIENCES.map((exp, index) => ({ exp, index, band, ...evaluate(exp, band) })).sort(
+          (a, b) => b.rank - a.rank || a.index - b.index,
+        );
+
+        latest.forEach((result, position) => {
+          const card = cards[result.exp.id];
+          if (!card) return;
+          card.dataset.cfaState = result.status;
+          card.classList.toggle("is-top", position === 0);
+
+          const statusEl = card.querySelector("[data-cfa-status]");
+          if (statusEl) {
+            statusEl.textContent = position === 0 && result.status === "fit" ? "Best match" : STATUS[result.status];
+            statusEl.hidden = false;
+          }
+
+          const reasonsEl = card.querySelector("[data-cfa-reasons]");
+          if (reasonsEl) {
+            reasonsEl.replaceChildren(
+              ...result.reasons.map((reason) => {
+                const li = document.createElement("li");
+                li.className = `cfa-reason cfa-reason-${reason.kind}`;
+                const prefix = REASON_PREFIX[reason.kind];
+                if (prefix) {
+                  const sr = document.createElement("span");
+                  sr.className = "cfa-sr";
+                  sr.textContent = prefix;
+                  li.appendChild(sr);
+                }
+                li.appendChild(document.createTextNode(reason.text));
+                return li;
+              }),
+            );
+          }
+
+          const askBtn = card.querySelector("[data-cfa-ask]");
+          if (askBtn) askBtn.hidden = result.status === "no";
+          list.appendChild(card);
+        });
+
+        if (animate && !reduceMotion) {
+          list.classList.remove("is-fresh");
+          void list.offsetWidth;
+          list.classList.add("is-fresh");
+        }
+
+        if (sizeVal) sizeVal.textContent = people(state.size);
+        stepButtons.forEach((btn) => {
+          const dir = Number(btn.dataset.cfaStep);
+          btn.disabled = dir < 0 ? state.size <= MIN_SIZE : state.size >= MAX_SIZE;
+        });
+
+        if (summary) {
+          const top = latest[0];
+          const fits = latest.filter((r) => r.status === "fit").length;
+          const asks = latest.filter((r) => r.status === "ask").length;
+          const outs = latest.filter((r) => r.status === "no").length;
+          const tally = [fits === latest.length ? `All ${fits} suit your group` : `${fits} of our ${latest.length} suit your group`];
+          if (asks) tally.push(`${asks} ${asks === 1 ? "needs" : "need"} a question first`);
+          if (outs) tally.push(`${outs} ${outs === 1 ? "is" : "are"} ruled out`);
+          summary.textContent = `${describeGroup(band)}: ${top.exp.name} comes out on top. ${tally.join(", ")}.`;
+        }
+      };
+
+      controls?.addEventListener("change", (event) => {
+        const input = event.target;
+        if (!(input instanceof HTMLInputElement) || input.type !== "radio") return;
+        if (input.name === "cfa-age") state.age = input.value;
+        if (input.name === "cfa-wheels") state.wheels = input.value;
+        if (input.name === "cfa-setting") state.setting = input.value;
+        render(true);
+      });
+
+      stepButtons.forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const next = Math.max(MIN_SIZE, Math.min(MAX_SIZE, state.size + Number(btn.dataset.cfaStep)));
+          if (next === state.size) return;
+          state.size = next;
+          render(true);
+        });
+      });
+
+      /* Keep the checked radios and the state in step if the browser restores a form. */
+      controls?.querySelectorAll('input[type="radio"]:checked').forEach((input) => {
+        if (input.name === "cfa-age") state.age = input.value;
+        if (input.name === "cfa-wheels") state.wheels = input.value;
+        if (input.name === "cfa-setting") state.setting = input.value;
+      });
+      render(false);
+
+      const goToForm = () => {
+        document.getElementById("enquire")?.scrollIntoView({ behavior: reduceMotion ? "auto" : "smooth" });
+        nameField?.focus({ preventScroll: true });
+      };
+
+      list?.addEventListener("click", (event) => {
+        const btn = event.target instanceof Element ? event.target.closest("[data-cfa-ask]") : null;
+        if (!btn) return;
+        const result = latest.find((r) => r.exp.id === btn.dataset.cfaAsk);
+        if (!result) return;
+        if (topicSelect) topicSelect.value = result.exp.name;
+        if (notesField) {
+          notesField.value = [
+            `Experience: ${result.exp.name}`,
+            `Group: ${people(state.size)}, ${result.band.phrase}`,
+            `Wheelchair, pram or pushchair: ${state.wheels === "yes" ? "Yes" : "No"}`,
+            `Beach or farm: ${SETTING_LABEL[state.setting]}`,
+            ...result.reasons.filter((r) => r.kind === "ask").map((r) => `To check: ${r.text}`),
+          ].join("\n");
+        }
+        if (formHint) formHint.textContent = `${result.exp.name} and your group details are filled in below. Add your name and some dates.`;
+        goToForm();
+      });
+
+      document.querySelectorAll("a[data-cfa-topic]").forEach((link) => {
+        link.addEventListener("click", () => {
+          if (topicSelect) topicSelect.value = link.dataset.cfaTopic;
+        });
+      });
+
+      form?.addEventListener("submit", (event) => {
+        event.preventDefault();
+        if (!form.reportValidity()) return;
+        const fd = new FormData(form);
+        const name = String(fd.get("name") || "").trim();
+        const topic = String(fd.get("topic") || "Not sure yet");
+        const subject = `Enquiry: ${topic} (${name})`;
+        const body = [
+          `Name: ${name}`,
+          `Reply to: ${String(fd.get("contact") || "").trim()}`,
+          `About: ${topic}`,
+          `Dates that suit: ${String(fd.get("dates") || "").trim() || "Not given"}`,
+          "",
+          String(fd.get("notes") || "").trim() || "No further details.",
+        ].join("\n");
+
+        const ev = new CustomEvent("mm:enquiry", {
+          cancelable: true,
+          detail: {
+            to: CFA_EMAIL,
+            subject,
+            body,
+            url: `mailto:${CFA_EMAIL}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`,
+          },
+        });
+        const notHandled = window.dispatchEvent(ev);
+        if (notHandled && statusLine) {
+          statusLine.textContent = `Your enquiry is ready for ${CFA_EMAIL}. You can also ring us on ${CFA_PHONE}.`;
+        }
+      });
+    })();
+  </script>
+</ConceptLayout>

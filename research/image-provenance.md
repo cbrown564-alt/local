@@ -3682,3 +3682,38 @@ All Wave 12 assets were generated via `tools/media/generate-wave12-nb3.mjs` call
   - Subject: Full-width dark marble and inlaid-brass banquet pass horizontal slab
   - Usage: Transition 2 (p=0.58..0.68) 4K RGBA vertical tilt wipe band (z-wipe) on `/concepts/guru-indian-newry/`
   - Limits: Indicative multi-plane visualisation; disclosed in visible editorial caption below hero track and `ConceptLayout` bannerNote.
+
+## Wave 13 — NMDDC Illustrated Concept Wave (10 December 2026)
+
+Wave 13 ships no generated raster imagery, no photography and no image-model output. Every asset below is a hand-authored SVG illustration written as markup in the coding session on 10 December 2026 (some with a small scratch script to repeat shapes consistently). No image model, tracing source or third-party artwork was used. They are placeholders standing in until each business supplies photography, and layouts and likenesses are stylised, not surveyed or drawn from life. Disclosed visibly on every concept in the `ConceptLayout` `bannerNote` and in on-page "Illustration: …" captions.
+
+### Seaforde Gardens & Tropical Butterfly House (`seaforde-gardens`, Seaforde)
+
+- `public/media/concepts/seaforde-gardens/garden-plan-hero.svg` — top-down walled garden with hornbeam maze, tower, glasshouse and butterflies; hero stage. Not to scale; the maze is a generated spanning-tree pattern, not the real maze's plan.
+- `public/media/concepts/seaforde-gardens/garden-map.svg` — six-zone garden plan inlined for the clickable map. Zone positions are schematic.
+- `public/media/concepts/seaforde-gardens/blue-morpho.svg` — single blue butterfly motif; butterfly house band.
+- `public/media/concepts/seaforde-gardens/butterfly-specimens.svg` — specimen-sheet of stylised butterflies; butterfly house band. Not species-accurate.
+- `public/media/concepts/seaforde-gardens/mughal-tower.svg` — stylised domed garden tower; family story band.
+- `public/media/concepts/seaforde-gardens/eucryphia.svg` — white eucryphia blossom sprig; planting note.
+
+### Cranfield Alpacas (`cranfield-alpacas`, Kilkeel)
+
+- `public/media/concepts/cranfield-alpacas/hero-dunes.svg` — three cartoon alpacas on dunes with lough, hills and a lighthouse; hero. Fleece colours are palette choices, not likenesses of the real animals.
+- `public/media/concepts/cranfield-alpacas/albert.svg` — cartoon alpaca roundel; herd band.
+- `public/media/concepts/cranfield-alpacas/wilbur.svg` — cartoon alpaca roundel; herd band.
+- `public/media/concepts/cranfield-alpacas/hugo.svg` — cartoon alpaca roundel; herd band.
+- `public/media/concepts/cranfield-alpacas/what-to-wear.svg` — boots, coat and sunscreen pictogram; before-you-come band.
+- `public/media/concepts/cranfield-alpacas/white-barn.svg` — white barn with red doors; parking note. Drawn from the business's own written description, not from a photograph.
+
+### Charles Digney & Sons (`charles-digney-and-sons`, Newry)
+
+- `public/media/concepts/charles-digney-and-sons/canal-quay.svg` — line drawing of a canal quay terrace and bridge; inlined below the hero. A generic Newry quay scene, not a survey of Sugar House Quay.
+- `public/media/concepts/charles-digney-and-sons/funeral-home-door.svg` — line drawing of a panelled door with fanlight and lantern; inlined in the funeral home band. Not a drawing of the real premises.
+- `public/media/concepts/charles-digney-and-sons/sprig.svg` — small leaf sprig divider; decorative, empty alt.
+
+### Downpatrick Racecourse (`downpatrick-racecourse`, Downpatrick)
+
+- `public/media/concepts/downpatrick-racecourse/course-strip.svg` — jump racers on a rolling course with grandstand and skyline; hero strip. Silks are invented colours, not real owners' silks.
+- `public/media/concepts/downpatrick-racecourse/course-map.svg` — top-down course schematic; your-day band. Not to scale; gate, parade ring, stand and winning post positions are schematic.
+- `public/media/concepts/downpatrick-racecourse/silk-tiles.svg` — four invented racing-silk tiles; decorative.
+- `public/media/concepts/downpatrick-racecourse/suite-capacity.svg` — one-dot-per-guest capacity diagram for the three suites; inlined in the planner.

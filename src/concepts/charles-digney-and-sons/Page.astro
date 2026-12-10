@@ -1,0 +1,720 @@
+---
+import fs from "node:fs";
+import path from "node:path";
+import ConceptLayout from "../_shell/ConceptLayout.astro";
+import LocalAreaMap from "../_shell/LocalAreaMap.astro";
+import {
+  CDS_CONTACT,
+  CDS_ENQUIRY_TOPICS,
+  CDS_FACILITIES,
+  CDS_MAP_MARKERS,
+  CDS_NOTE_REQUESTS,
+  CDS_NOTE_STEPS,
+  CDS_OFFICES,
+} from "./content";
+import "./styles.css";
+
+/* The two line drawings are inlined so they take the page's fine line weight
+   at every width and can be cropped to a taller frame on small screens. */
+const inlineArt = (file: string, className: string, label: string, attrs = ""): string =>
+  fs
+    .readFileSync(path.resolve(process.cwd(), file), "utf8")
+    .replace(/^<\?xml[^>]*>\s*/i, "")
+    .replace(/<title>[\s\S]*?<\/title>\s*/i, "")
+    .replace(/(<svg\b[^>]*?)\swidth="\d+"\sheight="\d+"/, "$1")
+    .replace(/<svg\b/, `<svg class="${className}" role="img" aria-label="${label}"${attrs}`);
+
+const quayArt = inlineArt(
+  "public/media/concepts/charles-digney-and-sons/canal-quay.svg",
+  "cds-quay-art",
+  "A canal quay with a row of three-storey buildings and a footbridge over the water",
+  ' preserveAspectRatio="xMidYMid slice"',
+);
+
+const doorArt = inlineArt(
+  "public/media/concepts/charles-digney-and-sons/funeral-home-door.svg",
+  "cds-door-art",
+  "A panelled door with a fanlight above, two steps and a lit lamp on the wall beside it",
+);
+
+const choiceSteps = CDS_NOTE_STEPS.filter((step) => step.id !== "extras");
+const extrasStep = CDS_NOTE_STEPS.find((step) => step.id === "extras");
+const stepTotal = CDS_NOTE_STEPS.length;
+---
+
+<ConceptLayout
+  title="Charles Digney & Sons Funeral Directors, Newry"
+  slug="charles-digney-and-sons"
+  bodyClass="concept-page cds-page"
+  businessName={CDS_CONTACT.businessName}
+  town="Newry"
+  bannerNote="The line drawings are illustrations standing in until photography is supplied. Enquiries are prepared for info@charlesdigneyandsons.com."
+>
+  <header class="cds-header">
+    <div class="cds-header-inner">
+      <a class="cds-brand" href="#top">
+        <strong>Charles Digney &amp; Sons</strong>
+        <span>Funeral Directors, Newry</span>
+      </a>
+
+      <nav class="cds-nav" aria-label="Primary">
+        <a href="#notes">Arrangement notes</a>
+        <a href="#funeral-home">Our funeral home</a>
+        <a href="#planning">Planning ahead</a>
+        <a href="#enquire">Contact us</a>
+      </nav>
+
+      <p class="cds-header-tel">
+        <span>24 hours</span>
+        <a href={CDS_CONTACT.phoneHref}>{CDS_CONTACT.phone}</a>
+      </p>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="cds-hero" aria-labelledby="cds-hero-title">
+      <div class="cds-wrap cds-hero-inner">
+        <h1 id="cds-hero-title">
+          Charles Digney &amp; Sons <span>Funeral Directors</span>
+        </h1>
+        <p class="cds-hero-lead">
+          A family owned and run independent business, established in Newry in {CDS_CONTACT.established}.
+        </p>
+
+        <div class="cds-call">
+          <p class="cds-call-label"><em>In the event of a death</em></p>
+          <a class="cds-call-number" href={CDS_CONTACT.phoneHref}>{CDS_CONTACT.phone}</a>
+          <p class="cds-call-note">
+            This number is available 24 hours a day, and is the first number you should call.
+          </p>
+        </div>
+
+        <p class="cds-hero-more">
+          <a href="#notes">Gather your thoughts before you call or visit</a>
+        </p>
+      </div>
+    </section>
+
+    <section class="cds-quay" aria-labelledby="cds-about-title">
+      <div class="cds-wrap">
+        <figure class="cds-quay-figure">
+          <div class="cds-quay-frame" set:html={quayArt} />
+          <figcaption>Illustration: the canal quay in Newry</figcaption>
+        </figure>
+
+        <div class="cds-about">
+          <h2 id="cds-about-title">A family business in Newry since {CDS_CONTACT.established}</h2>
+          <div class="cds-about-body">
+            <p>
+              We are a family owned and run independent business. We began on Sugar Island in
+              Newry in {CDS_CONTACT.established}, and our funeral home is at Sugar House Quay.
+            </p>
+            <p>
+              Since 2003 we have also served Banbridge and surrounding areas from our office in
+              Old Kenlis Street.
+            </p>
+            <p>
+              We arrange funeral services of all faiths and cultures, and we are a member of the
+              N.A.F.D.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="cds-section" id="notes" aria-labelledby="cds-notes-title">
+      <div class="cds-wrap">
+        <div class="cds-section-head">
+          <h2 id="cds-notes-title">Arrangement notes</h2>
+          <p>
+            If it helps, use these five short steps to gather what you would like to talk about
+            before you call or visit. Answer as much or as little as you wish. Nothing here is
+            binding, and you can always telephone us instead.
+          </p>
+        </div>
+
+        <div class="cds-notes-grid">
+          <form class="cds-notes" data-cds-notes novalidate aria-labelledby="cds-notes-title">
+            <ol class="cds-steps" data-cds-steps hidden>
+              {CDS_NOTE_STEPS.map((step, idx) => (
+                <li>
+                  <button
+                    type="button"
+                    class="cds-steps-btn"
+                    data-cds-goto={idx}
+                    aria-current={idx === 0 ? "step" : undefined}
+                  >
+                    <span class="cds-steps-num">{idx + 1}</span>
+                    <span class="cds-steps-name">{step.short}</span>
+                    <span class="cds-sr" data-cds-state></span>
+                  </button>
+                </li>
+              ))}
+            </ol>
+
+            {choiceSteps.map((step, idx) => (
+              <fieldset class="cds-step" data-cds-step={step.id}>
+                <legend tabindex="-1">
+                  <span class="cds-step-count">Step {idx + 1} of {stepTotal}</span>
+                  <span class="cds-step-q">{step.question}</span>
+                </legend>
+                <p class="cds-step-help">{step.help}</p>
+                <div class="cds-options">
+                  {step.options.map((opt) => (
+                    <label class="cds-opt">
+                      <input
+                        type="radio"
+                        name={step.id}
+                        value={opt.id}
+                        data-noted={opt.noted ?? opt.label}
+                      />
+                      <span>{opt.label}</span>
+                    </label>
+                  ))}
+                </div>
+                {step.id === "service" && (
+                  <label class="cds-field cds-step-extra">
+                    <span>Faith, church or person to lead the service, if you wish to say</span>
+                    <input type="text" name="serviceDetail" autocomplete="off" data-cds-text />
+                  </label>
+                )}
+              </fieldset>
+            ))}
+
+            {extrasStep && (
+              <fieldset class="cds-step" data-cds-step={extrasStep.id}>
+                <legend tabindex="-1">
+                  <span class="cds-step-count">Step {stepTotal} of {stepTotal}</span>
+                  <span class="cds-step-q">{extrasStep.question}</span>
+                </legend>
+                <p class="cds-step-help">{extrasStep.help}</p>
+                <div class="cds-options">
+                  {extrasStep.options.map((opt) => (
+                    <label class="cds-opt">
+                      <input
+                        type="checkbox"
+                        name="extras"
+                        value={opt.id}
+                        data-noted={opt.noted ?? opt.label}
+                      />
+                      <span>{opt.label}</span>
+                    </label>
+                  ))}
+                </div>
+                <div class="cds-options cds-options-gap">
+                  {CDS_NOTE_REQUESTS.map((opt) => (
+                    <label class="cds-opt">
+                      <input
+                        type="checkbox"
+                        name="requests"
+                        value={opt.id}
+                        data-noted={opt.noted ?? opt.label}
+                      />
+                      <span>
+                        {opt.label}
+                        {opt.detail && <small>{opt.detail}</small>}
+                      </span>
+                    </label>
+                  ))}
+                </div>
+                <label class="cds-field cds-step-extra">
+                  <span>Anything else you want to remember to ask</span>
+                  <textarea name="otherNotes" rows="3" data-cds-text></textarea>
+                </label>
+              </fieldset>
+            )}
+
+            <div class="cds-step-actions" data-cds-actions hidden>
+              <button type="button" class="cds-btn cds-btn-quiet" data-cds-back>Back</button>
+              <button type="button" class="cds-btn" data-cds-next>Continue</button>
+            </div>
+          </form>
+
+          <aside class="cds-sheet" aria-labelledby="cds-sheet-title">
+            <h3 id="cds-sheet-title" tabindex="-1">Your notes</h3>
+            <div class="cds-sheet-body" aria-live="polite" data-cds-summary>
+              <p class="cds-sheet-empty">
+                Nothing noted yet. Your answers will appear here as you go.
+              </p>
+            </div>
+            <div class="cds-sheet-actions">
+              <button type="button" class="cds-btn" data-cds-use>Add these notes to my message</button>
+              <button type="button" class="cds-text-btn" data-cds-clear>Clear my notes</button>
+            </div>
+            <p class="cds-sheet-foot">
+              These notes stay with you until you choose to send them. If you would rather talk
+              it through, call us on{" "}
+              <a href={CDS_CONTACT.phoneHref}>{CDS_CONTACT.phone}</a> at any time.
+            </p>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <section class="cds-section cds-section-stone" id="funeral-home" aria-labelledby="cds-home-title">
+      <div class="cds-wrap cds-home-grid">
+        <figure class="cds-door-figure">
+          <div class="cds-door-frame" set:html={doorArt} />
+          <figcaption>Illustration: a lit lamp at the door</figcaption>
+        </figure>
+
+        <div class="cds-home-copy">
+          <h2 id="cds-home-title">Our funeral home at Sugar House Quay</h2>
+          <p>
+            Families are welcome to spend time with their loved one at our funeral home in Newry,
+            and to sit down with us in private to make arrangements.
+          </p>
+          <ul class="cds-facilities">
+            {CDS_FACILITIES.map((item) => (
+              <li>
+                <strong>{item.title}</strong>
+                {item.detail && <span>{item.detail}</span>}
+              </li>
+            ))}
+          </ul>
+          <p class="cds-home-address">
+            {CDS_CONTACT.address}. Our office is open Monday to Friday, 9am to 5pm, or by
+            arrangement.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <section class="cds-section" id="planning" aria-labelledby="cds-planning-title">
+      <div class="cds-wrap">
+        <img
+          class="cds-sprig"
+          src="/media/concepts/charles-digney-and-sons/sprig.svg"
+          alt=""
+          width="240"
+          height="40"
+          loading="eager"
+          decoding="async"
+        />
+        <div class="cds-section-head">
+          <h2 id="cds-planning-title">Other things we can help with</h2>
+        </div>
+
+        <div class="cds-trio">
+          <article>
+            <h3>Extra services</h3>
+            <p>
+              We can also arrange catering, musicians, memorial cards or traffic management signs
+              at the wake house.
+            </p>
+          </article>
+          <article>
+            <h3>Our price list</h3>
+            <p>
+              Our Standardised Price List is available on request. Ask at either office, by
+              telephone, or in a message to us.
+            </p>
+            <a class="cds-link" href="#enquire" data-cds-topic-link="price-list">
+              Ask for our current price list
+            </a>
+          </article>
+          <article>
+            <h3>Pre-paid funeral plans</h3>
+            <p>
+              Our pre-paid funeral plans are arranged through Golden Leaves, with your money held
+              in a secure independent trust.
+            </p>
+            <a class="cds-link" href="#enquire" data-cds-topic-link="prepaid-plan">
+              Ask about a pre-paid funeral plan
+            </a>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="cds-section cds-section-rule" id="enquire" aria-labelledby="cds-enquire-title">
+      <div class="cds-wrap cds-contact-grid">
+        <div class="cds-contact-copy">
+          <h2 id="cds-enquire-title">Contact us</h2>
+          <p>
+            In the event of a death, you can contact us directly on{" "}
+            <a class="cds-inline-tel" href={CDS_CONTACT.phoneHref}>{CDS_CONTACT.phone}</a>. This
+            number is available 24 hours a day, and is the first number you should call.
+          </p>
+
+          <div class="cds-offices">
+            {CDS_OFFICES.map((office) => (
+              <address class="cds-office">
+                <h3>{office.town}</h3>
+                <p>
+                  {office.lines.map((ln, i) => (
+                    <>
+                      {i > 0 && <br />}
+                      {ln}
+                    </>
+                  ))}
+                </p>
+                <p><a href={office.phoneHref}>{office.phone}</a></p>
+                <p class="cds-office-hours">{office.hours}</p>
+              </address>
+            ))}
+          </div>
+        </div>
+
+        <form class="cds-form" data-cds-form novalidate aria-labelledby="cds-form-title">
+          <h3 id="cds-form-title">Write to us</h3>
+          <p class="cds-form-intro">
+            For anything that can wait until office hours. We only need your name and a way to
+            reply.
+          </p>
+
+          <label class="cds-field">
+            <span>Your name</span>
+            <input type="text" name="name" required autocomplete="name" data-cds-name />
+          </label>
+          <label class="cds-field">
+            <span>Telephone number or email address</span>
+            <input type="text" name="contact" required autocomplete="off" data-cds-contact />
+          </label>
+          <label class="cds-field">
+            <span>How can we help?</span>
+            <select name="topic" data-cds-topic>
+              {CDS_ENQUIRY_TOPICS.map((topic) => (
+                <option value={topic.id}>{topic.label}</option>
+              ))}
+            </select>
+          </label>
+          <label class="cds-field">
+            <span>Your message or notes, if you wish</span>
+            <textarea name="message" rows="8" data-cds-message></textarea>
+          </label>
+
+          <button type="submit" class="cds-btn">Prepare my message</button>
+          <p class="cds-status" role="status" aria-live="polite" data-cds-status></p>
+        </form>
+      </div>
+    </section>
+
+    <section class="cds-section cds-section-map" id="find-us" aria-labelledby="cds-find-title">
+      <div class="cds-wrap">
+        <div class="cds-section-head">
+          <h2 id="cds-find-title">Finding us in Newry</h2>
+        </div>
+        <LocalAreaMap
+          id="cds-map"
+          kicker="Sugar House Quay"
+          businessName={CDS_CONTACT.businessName}
+          address={CDS_CONTACT.shortAddress}
+          lat={CDS_CONTACT.lat}
+          lon={CDS_CONTACT.lon}
+          tone="light"
+          spanKm={17}
+          mapHref={CDS_CONTACT.mapsHref}
+          markers={CDS_MAP_MARKERS}
+          caption="Ample car parking is available at our funeral home, with 2 public car parks close by."
+        />
+      </div>
+    </section>
+  </main>
+
+  <footer class="cds-footer">
+    <div class="cds-wrap cds-footer-inner">
+      <div class="cds-footer-brand">
+        <strong>{CDS_CONTACT.businessName}</strong>
+        <p>
+          Funeral Directors. A family owned and run independent business, established in
+          Newry in {CDS_CONTACT.established}. Member of the N.A.F.D.
+        </p>
+      </div>
+      {CDS_OFFICES.map((office) => (
+        <div class="cds-footer-office">
+          <p class="cds-footer-town">{office.town}</p>
+          <p>{office.lines.join(", ")}</p>
+          <p><a href={office.phoneHref}>{office.phone}</a></p>
+        </div>
+      ))}
+      <div class="cds-footer-links">
+        <a href="#notes">Arrangement notes</a>
+        <a href="#funeral-home">Our funeral home</a>
+        <a href="#enquire">Contact us</a>
+      </div>
+    </div>
+    <div class="cds-wrap cds-footer-base">
+      <p>
+        In the event of a death, call {CDS_CONTACT.phone}. This number is available 24 hours a
+        day.
+      </p>
+    </div>
+  </footer>
+
+  <script
+    is:inline
+    define:vars={{
+      CDS_EMAIL: CDS_CONTACT.email,
+      CDS_PHONE: CDS_CONTACT.phone,
+      CDS_NAME: CDS_CONTACT.businessName,
+    }}
+  >
+    (() => {
+      const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      const scrollToEl = (el) => {
+        if (el) el.scrollIntoView({ behavior: reduceMotion ? "auto" : "smooth", block: "start" });
+      };
+
+      /* ---------- Arrangement notes ---------- */
+      const notes = document.querySelector("[data-cds-notes]");
+      const stepList = document.querySelector("[data-cds-steps]");
+      const steps = [...document.querySelectorAll("[data-cds-step]")];
+      const gotoBtns = [...document.querySelectorAll("[data-cds-goto]")];
+      const actions = document.querySelector("[data-cds-actions]");
+      const backBtn = document.querySelector("[data-cds-back]");
+      const nextBtn = document.querySelector("[data-cds-next]");
+      const summary = document.querySelector("[data-cds-summary]");
+      const sheetTitle = document.getElementById("cds-sheet-title");
+      const useBtn = document.querySelector("[data-cds-use]");
+      const clearBtn = document.querySelector("[data-cds-clear]");
+
+      const form = document.querySelector("[data-cds-form]");
+      const nameField = document.querySelector("[data-cds-name]");
+      const contactField = document.querySelector("[data-cds-contact]");
+      const topicSelect = document.querySelector("[data-cds-topic]");
+      const messageField = document.querySelector("[data-cds-message]");
+      const statusEl = document.querySelector("[data-cds-status]");
+
+      const EMPTY_TEXT = "Nothing noted yet. Your answers will appear here as you go.";
+      let current = 0;
+      let lastPrefill = "";
+
+      const setTopic = (value) => {
+        if (!topicSelect) return;
+        topicSelect.value = value;
+        topicSelect.dispatchEvent(new Event("change", { bubbles: true }));
+      };
+
+      const one = (name) => {
+        const el = notes ? notes.querySelector(`input[name="${name}"]:checked`) : null;
+        return el ? el.dataset.noted || "" : "";
+      };
+      const many = (name) =>
+        notes
+          ? [...notes.querySelectorAll(`input[name="${name}"]:checked`)].map((el) => el.dataset.noted || "")
+          : [];
+      const text = (name) => {
+        const el = notes ? notes.querySelector(`[name="${name}"]`) : null;
+        return el ? el.value.trim().replace(/\s+/g, " ") : "";
+      };
+
+      const collect = () => {
+        const rows = [];
+        const type = one("type");
+        if (type) rows.push({ step: "type", label: "Type of funeral", value: type });
+        const committal = one("committal");
+        if (committal) rows.push({ step: "committal", label: "Burial or cremation", value: committal });
+        const service = one("service");
+        const serviceDetail = text("serviceDetail");
+        if (service || serviceDetail) {
+          rows.push({
+            step: "service",
+            label: "The service",
+            value: [service, serviceDetail].filter(Boolean).join(". "),
+          });
+        }
+        const wake = one("wake");
+        if (wake) rows.push({ step: "wake", label: "The wake", value: wake });
+        const extras = many("extras");
+        if (extras.length) rows.push({ step: "extras", label: "To ask about", value: extras.join(", ") });
+        const requests = many("requests");
+        if (requests.length) rows.push({ step: "extras", label: "Also", value: requests.join(". ") });
+        const other = text("otherNotes");
+        if (other) rows.push({ step: "extras", label: "To remember", value: other });
+        return rows;
+      };
+
+      const render = () => {
+        if (!summary) return;
+        const rows = collect();
+        summary.textContent = "";
+        if (!rows.length) {
+          const p = document.createElement("p");
+          p.className = "cds-sheet-empty";
+          p.textContent = EMPTY_TEXT;
+          summary.appendChild(p);
+        } else {
+          const dl = document.createElement("dl");
+          dl.className = "cds-sheet-list";
+          rows.forEach((row) => {
+            const wrap = document.createElement("div");
+            const dt = document.createElement("dt");
+            const dd = document.createElement("dd");
+            dt.textContent = row.label;
+            dd.textContent = row.value;
+            wrap.append(dt, dd);
+            dl.appendChild(wrap);
+          });
+          summary.appendChild(dl);
+        }
+        const answered = new Set(rows.map((row) => row.step));
+        gotoBtns.forEach((btn, idx) => {
+          const done = steps[idx] ? answered.has(steps[idx].dataset.cdsStep) : false;
+          btn.toggleAttribute("data-done", done);
+          const state = btn.querySelector("[data-cds-state]");
+          if (state) state.textContent = done ? " (noted)" : "";
+        });
+        if (useBtn) useBtn.disabled = rows.length === 0;
+        if (clearBtn) clearBtn.hidden = rows.length === 0;
+      };
+
+      const showStep = (idx, moveFocus) => {
+        current = Math.max(0, Math.min(steps.length - 1, idx));
+        steps.forEach((step, i) => {
+          step.hidden = i !== current;
+        });
+        gotoBtns.forEach((btn, i) => {
+          if (i === current) btn.setAttribute("aria-current", "step");
+          else btn.removeAttribute("aria-current");
+        });
+        if (backBtn) backBtn.hidden = current === 0;
+        if (nextBtn) nextBtn.textContent = current === steps.length - 1 ? "Read my notes" : "Continue";
+        if (moveFocus) {
+          const legend = steps[current].querySelector("legend");
+          if (legend) legend.focus({ preventScroll: false });
+        }
+      };
+
+      if (notes && steps.length) {
+        notes.classList.add("is-stepped");
+        if (stepList) stepList.hidden = false;
+        if (actions) actions.hidden = false;
+
+        notes.addEventListener("submit", (e) => e.preventDefault());
+
+        notes.addEventListener("change", (e) => {
+          const target = e.target;
+          /* An unattended burial or cremation settles the next question, so note it too. */
+          if (target && target.name === "type") {
+            const follow =
+              target.value === "unattended-burial"
+                ? "burial"
+                : target.value === "unattended-cremation"
+                  ? "cremation"
+                  : "";
+            if (follow) {
+              const match = notes.querySelector(`input[name="committal"][value="${follow}"]`);
+              if (match) match.checked = true;
+            }
+          }
+          render();
+        });
+
+        gotoBtns.forEach((btn, idx) => {
+          btn.addEventListener("click", () => showStep(idx, true));
+        });
+        backBtn?.addEventListener("click", () => showStep(current - 1, true));
+        nextBtn?.addEventListener("click", () => {
+          if (current < steps.length - 1) {
+            showStep(current + 1, true);
+            return;
+          }
+          render();
+          if (sheetTitle) {
+            sheetTitle.focus({ preventScroll: true });
+            scrollToEl(sheetTitle.closest(".cds-sheet"));
+          }
+        });
+
+        clearBtn?.addEventListener("click", () => {
+          notes.reset();
+          render();
+          showStep(0, true);
+        });
+
+        useBtn?.addEventListener("click", () => {
+          const rows = collect();
+          if (!rows.length) return;
+          const block = [
+            "Notes for our conversation. Nothing here is decided.",
+            "",
+            ...rows.map((row) => `${row.label}: ${row.value}`),
+          ].join("\n");
+
+          if (messageField) {
+            const existing = messageField.value;
+            if (lastPrefill && existing.includes(lastPrefill)) {
+              messageField.value = existing.replace(lastPrefill, block);
+            } else if (existing.trim()) {
+              messageField.value = `${block}\n\n${existing.trim()}`;
+            } else {
+              messageField.value = block;
+            }
+            lastPrefill = block;
+          }
+
+          const requests = notes
+            ? [...notes.querySelectorAll('input[name="requests"]:checked')].map((el) => el.value)
+            : [];
+          const onlyRequests = rows.every((row) => row.label === "Also");
+          if (onlyRequests && requests.length === 1) setTopic(requests[0]);
+          else setTopic("funeral");
+
+          if (statusEl) {
+            statusEl.textContent =
+              "Your notes have been added to the message. Add your name and a way to reply when you are ready.";
+          }
+          scrollToEl(document.getElementById("enquire"));
+          if (nameField) nameField.focus({ preventScroll: true });
+        });
+
+        render();
+        showStep(0, false);
+      }
+
+      /* ---------- Links that set the subject of the message ---------- */
+      document.querySelectorAll("[data-cds-topic-link]").forEach((link) => {
+        link.addEventListener("click", () => setTopic(link.dataset.cdsTopicLink));
+      });
+
+      /* ---------- Message form ---------- */
+      form?.addEventListener("submit", (e) => {
+        e.preventDefault();
+        const fd = new FormData(form);
+        const name = String(fd.get("name") || "").trim();
+        const contact = String(fd.get("contact") || "").trim();
+
+        [[nameField, name], [contactField, contact]].forEach(([field, value]) => {
+          if (!field) return;
+          if (value) field.removeAttribute("aria-invalid");
+          else field.setAttribute("aria-invalid", "true");
+        });
+        if (!name || !contact) {
+          if (statusEl) {
+            statusEl.textContent =
+              "Please add your name and a telephone number or email address, so that we can reply.";
+          }
+          (!name ? nameField : contactField)?.focus();
+          return;
+        }
+
+        const topicOption = topicSelect ? topicSelect.options[topicSelect.selectedIndex] : null;
+        const topic = topicOption ? topicOption.textContent.trim() : "Enquiry";
+        const message = String(fd.get("message") || "").trim();
+        const subject = `${topic}: message for ${CDS_NAME} from ${name}`;
+        const body = [
+          `Name: ${name}`,
+          `Reply to: ${contact}`,
+          `About: ${topic}`,
+          "",
+          message || "No message added.",
+        ].join("\n");
+
+        const ev = new CustomEvent("mm:enquiry", {
+          cancelable: true,
+          detail: {
+            to: CDS_EMAIL,
+            subject,
+            body,
+            url: `mailto:${CDS_EMAIL}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`,
+          },
+        });
+        const notHandled = window.dispatchEvent(ev);
+        if (notHandled && statusEl) {
+          statusEl.textContent = `Your message is ready to send to ${CDS_EMAIL}. In the event of a death, please call ${CDS_PHONE}, which is available 24 hours a day.`;
+        }
+      });
+    })();
+  </script>
+</ConceptLayout>
