@@ -40,3 +40,12 @@ Wave 8 expands the portfolio from **124 to 134 bespoke concept sites**, covering
 - **WGS84 `LocalAreaMap` on all 10 concepts** (with `showFerry={true}` on `strangford-boat-excursions` and `strangford-coffee-roastery`).
 - **20 AI-generated editorial visualisations** (2 per business, processed into `.jpg`, `-1265.webp`, and `-640.webp`), logged in `research/image-provenance.md` and visibly disclosed in `<figcaption>` and `bannerNote`.
 - **10 bespoke 1200×630 OG social cards** (`public/media/og/<slug>.jpg`).
+
+## Contact enrichment — 10 December 2026
+
+The [Overture pilot](overture-2026-12-10/README.md) found an additional
+published route for **NearyNógs**: `general@nearynogs.com`, confirmed on its
+[returns/exchanges page](https://www.nearynogs.com/pages/returns-exchanges).
+It is a customer-service/returns inbox, not a verified decision-maker contact.
+This fills the email gap in the prior repo records. Other new alternatives
+remain explicitly withheld in the pilot until current use is established.

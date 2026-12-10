@@ -144,6 +144,23 @@ be named. A role ("the owner", "the practice manager") is enough.
 
 ## Files
 
+### Contact enrichment
+
+The [10 December Overture pilot](overture-2026-12-10/README.md) audits the
+latest five NMDDC waves (8–12, 50 businesses) against a frozen copy of the
+existing repo. It recovered three first email addresses and one additional
+company email, all corroborated on current first-party pages. Unconfirmed
+alternatives stay in a review queue and do not replace existing contacts.
+
+Use the documented Overture download and comparison commands before repeating
+manual contact searches: match the business using its name plus domain,
+known phone or address; verify each new contact's purpose and currency; retain
+the release, source and review decision. A missing Overture record does not
+mean a business is closed. This contact check does not change the demand rung
+or outreach cadence.
+
+### Workstream records
+
 - [`interview-guide.md`](interview-guide.md): the discovery conversation
   and what to listen for.
 - [`dossiers/`](dossiers/): one per business: what we know, the problem,
