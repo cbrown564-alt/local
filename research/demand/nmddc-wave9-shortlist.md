@@ -59,3 +59,13 @@
 ### 10. Ardglass Marina (Ardglass)
 - **Verified facts:** `19 Quay Street, Ardglass, Co. Down, BT30 7SA` · Tel `07711 232525`. Sheltered deep-water harbour midway between Carlingford and Bangor, just south of the Strangford Lough entrance; ~50 chain-fixed pontoon berths open **24 hours a day all year round**; visitors pontoon up to **20m**. Harbour Master on **VHF Channel 12**; Admiralty Charts **AC0633, AC0044-0, SC 5612.3A & B, Imray C62**; Initial Waypoint **54° 15.350′ N, 005° 35.474′ W**; Ardglass Lighthouse white sector **308°–314° (Iso. WRG 4s, 10m white tower)**, approach course **311° T**; South Pier light **54° 15.655′ N, 005° 36.150′ W (Fl R 3s 5M)**; Tides **+0h 23m HW Belfast** (`MHWS 5.2m`, `MHWN 4.2m`, `MLWN 1.7m`, `MLWS 0.7m`). Plus **Motorhome Park** (opened 2019, electric keypad gate, 6 serviced pitches with electric & water hookup, chemical toilet & grey water disposal, picnic & BBQ area, pets welcome, check-in after 14:00, check-out before 12:00) and shore facilities (CCTV, 24h access, free WiFi, newly refurbished showers incl. disabled facilities, kitchen, laundry room, book & DVD library, boat storage).
 - **Live website faults:** Outdated 2018 GoDaddy builder (`Copyright © 2018 Ardglass Marina`) with a virtually blank homepage, triple-duplicated navigation menus, and buried pilotage/tidal instructions.
+
+## Contact enrichment — 10 December 2026
+
+The [Overture pilot](overture-2026-12-10/README.md) recovered
+`info@annettlandscaping.com` for **Annett's Garden Centre**. Its own
+[homepage](https://annettsgardencentre.co.uk/) publishes this shared company
+email alongside the garden-centre address and existing phone. It fills the
+prior email gap. Walsh's Pharmacy's sourced email and Ardglass Marina's
+alternative landline remain withheld because current first-party publication
+was not confirmed.

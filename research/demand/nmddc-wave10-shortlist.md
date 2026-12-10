@@ -58,3 +58,11 @@
 ### 10. Petals & Pots (Downpatrick)
 - **Verified facts:** `50 Market Street, Downpatrick, Co. Down, BT30 6LY` · Under current ownership since **2010** · Tel `028 4461 6160` (also `028 4461 3396`) · Email `info@petalsandpots.co.uk`. Verified hours: `Mon–Sat 09:00–17:00`, `Sun Closed`. Award-winning independent Downpatrick high-street florist offering seasonal fresh flower collections, houseplants, cards & curated gifts, and bespoke County Down wedding floristry (bridal bouquets, buttonholes, ceremony & reception arrangements).
 - **Live website faults:** Dated floristPro template showing duplicate cart/menu controls, `"Javascript is disabled"` flash banner, and crowded sidebar chrome.
+
+## Contact enrichment — 10 December 2026
+
+The [Overture pilot](overture-2026-12-10/README.md) reviewed all ten businesses
+and confirmed nine entity matches. It added no first-party-corroborated direct
+contacts in this wave. GIE's wholesale inbox and Annett's Picture Framing's
+alternative landline remain candidates; current contacts above remain the
+preferred routes. Killyleagh Yacht Club was not matched in the regional extract.

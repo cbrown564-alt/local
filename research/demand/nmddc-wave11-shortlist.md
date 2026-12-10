@@ -31,3 +31,12 @@ Wave 11 serves a dual purpose:
 8. **Willowtree Retreats** — 17a Mill Road, Annalong, `BT34 4RH` · `+44 7729 881352` · `info@willow3.co.uk` · Five adults-only, pet-friendly private retreats with hot tubs (*The Goldfinch's Retreat*, *The Kingfisher's Log Cabin*, *The Robin's Nest*, *The Skylark's Retreat*, *The Wren's Log Cabin*) plus *The Sweat House Sauna*.
 9. **Clark Hill Farm Shop** — 54 Newry Road, Mullaghbawn, `BT35 9XB` · `07470 493990` (WhatsApp preferred) · Run by Colleen McCann & daughter Tess on grandfather Brian's Ring of Gullion family farm; grass-fed beef & lamb, farm shop, farmers markets, postal & staggered bulk orders (3–4 week lead time).
 10. **Kilhorne Bay Seafoods** — Moneydarragh Road, Annalong, `BT34 4TZ` · `028 4376 8261` · Founded 1969; locally landed via Kilkeel, Ardglass & Portavogie; IQF Hand-Peeled Scampi Tails (`10/20`, `20/30`, `30/40`, `40/60` per 454g), Whole-Tail Panko Breaded Scampi (*Nephrops norvegicus*), King Scallops (processed within 8 hours, roe-on or half-shell), Queen Scallops (*Chlamys opercularis*).
+
+## Contact enrichment — 10 December 2026
+
+The [Overture pilot](overture-2026-12-10/README.md) found
+`emily@millbankfarm.com`, corroborated on Millbank's current
+[contact page](https://www.millbankfarm.com/contact/) as the **parent farm's**
+contact at 11 Mill Road, Killinchy. This is an additional company route;
+`sales@millbankfarm.com` remains the published Saintfield farm-shop inbox.
+Unconfirmed JR Lighting and railway alternatives remain withheld.

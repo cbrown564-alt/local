@@ -48,7 +48,17 @@ owners plan next year's selling in the quiet months.
 
 ## How a business moves through it
 
-**Step 0: desk re-check** (an hour, the day before any visit). Re-open the
+**Step 0a: early contact enrichment** (when a new batch has names and locations,
+before manual contact hunting or final shortlist scoring). Follow the
+[Overture runbook](overture-enrichment.md): freeze already-known contacts,
+download or reuse a bounded release, review business matches, and explicitly
+approve only contacts checked against current first-party sources. Use the
+results to focus manual research on the remaining gaps and decision-makers.
+Record unavailable/no-match outcomes and continue. The reusable batch input
+works before a completed wave shortlist exists; the historical pilot extractor
+is not the entry point for new waves.
+
+**Step 0b: desk re-check** (an hour, the day before any visit). Re-open the
 live site and social page; confirm trading; capture a real before where the
 case study has a placeholder; note anything that changed since the concept
 was built. Two July concepts were built on claims the live site had already
@@ -143,6 +153,19 @@ be named. A role ("the owner", "the practice manager") is enough.
   for one (decision register C6 still stands).
 
 ## Files
+
+### Contact enrichment
+
+- [Overture enrichment runbook](overture-enrichment.md): the early step for
+  every new batch, including executable commands, explicit contact review,
+  failure handling and evidence retention.
+- [New-batch input template](templates/overture-prospects.json): identities and
+  known contacts captured before enrichment.
+- [10 December pilot](overture-2026-12-10/README.md): the frozen 50-business
+  evaluation; three first email gaps filled and one additional company email,
+  all corroborated on current first-party pages.
+
+### Workstream records
 
 - [`interview-guide.md`](interview-guide.md): the discovery conversation
   and what to listen for.

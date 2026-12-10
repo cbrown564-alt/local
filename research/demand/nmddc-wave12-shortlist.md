@@ -29,3 +29,12 @@ Wave 12 pairs **10 distinct sectors across 9 NMDDC settlements** with the three 
 8. **Hardy's of Kilkeel** — 40–48 Newry Street, Kilkeel, Co. Down, `BT34 4DN` · `028 4176 3366` · `office@hardysofkilkeel.co.uk` · Family-run since 1979; refrigeration, freestanding & range cookers, built-in ovens & hobs, laundry, TVs, Price Match Promise, free local delivery, installation & aftercare, Hardy's Advantage membership (`£19.99/yr`), 5/5 Trustpilot; Mon–Thu 09:00–17:30, Fri 09:00–19:30, Sat 09:00–16:00, Sun closed.
 9. **Lakeview Furniture** — 4–6 Catherine Street, Killyleagh, Downpatrick, `BT30 9QQ` · `028 4483 0869` · `sharine.lakeviewfurniture@outlook.com` · Family-run since 1974 serving Killyleagh, Downpatrick, Crossgar and surrounding Co. Down; beds & mattresses, freestanding & fitted wardrobes, dining tables & chairs, sofas & corner suites, recliners & sofa beds, coffee tables, consoles & storage; prompt local delivery.
 10. **Down Hire Centre** — 8 Cloonagh Road, Downpatrick, Co. Down, `BT30 6LJ` · `028 4461 6767` · `kenturley@btinternet.com` · Independent company established by Ken Turley with 25+ years' experience (NI064677); excavators (1–8 tonnes), site dumpers (1t high-lift to 9t), teleporters, cherry pickers, scissor lifts, compressors, mixers, scaffolding, power tools, garden equipment, trailers, and storage container hire/sales/transport; Mon–Fri 08:00–17:30, Sat–Sun closed.
+
+## Contact enrichment — 10 December 2026
+
+The [Overture pilot](overture-2026-12-10/README.md) recovered
+`colourspotteryni@gmail.com` for **Colours Paint Your Own Pottery Studio**.
+The current [official contact page](https://www.colourspotteryni.com/contact/)
+publishes the email alongside the existing phone and address. This fills the
+prior email gap. Maggie's Wine Bar was not matched; the related Magee's Wine
+Lodge off-sales record is not treated as the cafe's contact.
