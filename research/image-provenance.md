@@ -3736,3 +3736,30 @@ Wave 13 ships no generated raster imagery, no photography and no image-model out
 - `public/media/concepts/turnip-house/tearoom-table.svg` — soup, bread and teapot on a table; tea room band.
 - `public/media/concepts/turnip-house/knit-border.svg` — repeating knitted key-pattern band; hero and section dividers.
 - `public/media/concepts/turnip-house/turnip-mark.svg` — turnip roundel used as the header mark. A stand-in, not the business's logo.
+
+### Gilmores Garage (`gilmores-garage`, Hilltown)
+
+- `public/media/concepts/gilmores-garage/instrument-cluster.svg` — dashboard instrument cluster with eight warning lights; inlined in the hero as the job-card picker. A generic cluster, not a specific make; numerals are stroke shapes.
+- `public/media/concepts/gilmores-garage/four-post-lift-plan.svg` — plan drawing of a four-post lift; what-we-do band.
+- `public/media/concepts/gilmores-garage/hand-tools.svg` — row of hand tools; divider strip.
+- `public/media/concepts/gilmores-garage/small-4x4-side.svg` — side view of a generic small 4x4; used-cars band. Not a stock vehicle and not a specific make.
+
+### Kilmegan Cider (`kilmegan-cider`, Dundrum)
+
+- `public/media/concepts/kilmegan-cider/bottle-line-up.svg` — four bottles in order from driest to sweetest; inlined in the hero and dry-to-sweet scale. Label artwork is invented, not the business's real labels.
+- `public/media/concepts/kilmegan-cider/old-orchard.svg` — orchard rows with distant hills and a farmhouse; orchard band. Not a view of the real orchard.
+- `public/media/concepts/kilmegan-cider/rack-and-cloth-press.svg` — traditional rack and cloth press with crate and demijohn; making band. A generic press, not the business's own.
+- `public/media/concepts/kilmegan-cider/apple-ornament.svg` — apple and leaf rule ornament; decorative.
+
+### East Coast Coaches (`east-coast-coaches`, Newry)
+
+- `public/media/concepts/east-coast-coaches/coast-road-hero.svg` — coach on a shore road with lough, hills and low sun; hero. Livery is invented, not the operator's own.
+- `public/media/concepts/east-coast-coaches/fleet-line-up.svg` — seven vehicles from 8 to 70 seats side by side; inlined in the coach-size tool. Scaled by seat count, not real dimensions; no specific makes.
+- `public/media/concepts/east-coast-coaches/route-line.svg` — pin-to-pin dashed road divider; decorative, empty alt.
+
+### G Smyth Boats (`g-smyth-boats`, Kilkeel)
+
+- `public/media/concepts/g-smyth-boats/lines-plan.svg` — six hull outlines drawn to one shared scale from published overall lengths; inlined in the hero and hull comparator. Outlines are schematic, not the yard's lines plans.
+- `public/media/concepts/g-smyth-boats/hull-section.svg` — twin-hull and single-hull cross-sections; inlined in the comparator. Schematic, not design sections.
+- `public/media/concepts/g-smyth-boats/build-cutaway.svg` — cutaway layered by build stage (mouldings, structure, sail-away); inlined in the build-level selector. Schematic.
+- `public/media/concepts/g-smyth-boats/harbour-plan.svg` — Kilkeel harbour plan with the yard marked; find-us band. Not to scale, not for navigation; the yard's position on the quay is schematic.

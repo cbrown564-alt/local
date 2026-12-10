@@ -1,0 +1,731 @@
+---
+import fs from "node:fs";
+import path from "node:path";
+import ConceptLayout from "../_shell/ConceptLayout.astro";
+import LocalAreaMap from "../_shell/LocalAreaMap.astro";
+import {
+  GSB_CONTACT,
+  GSB_HULLS,
+  GSB_LEVELS,
+  GSB_MAP_MARKERS,
+  GSB_PLAN,
+  GSB_REGISTER,
+  GSB_TIMELINE,
+  GSB_USES,
+} from "./content";
+import type { GsbHull } from "./content";
+import "./styles.css";
+
+const mediaDir = path.resolve(process.cwd(), "public/media/concepts/g-smyth-boats");
+const readSvg = (file: string): string =>
+  fs.readFileSync(path.join(mediaDir, file), "utf8").replace(/^<\?xml[^>]*>\s*/i, "");
+
+const planRaw = readSvg("lines-plan.svg");
+const planSvg = planRaw.replace(
+  /<svg\b/,
+  '<svg class="gsb-plan-svg" role="img" aria-label="Side elevations of our six hulls on one waterline, to a common scale"',
+);
+const sectionSvg = readSvg("hull-section.svg").replace(
+  /<svg\b/,
+  '<svg class="gsb-sec-svg" role="img" aria-label="Hull section seen from ahead, with the beam marked"',
+);
+const cutSvg = readSvg("build-cutaway.svg").replace(
+  /<svg\b/,
+  '<svg class="gsb-cut-svg" role="img" aria-label="Cutaway side view of a fast catamaran at the selected build level"',
+);
+
+/* One row per hull for narrow screens: same group, same scale, own crop. */
+const rowSvg = (hull: GsbHull): string => {
+  const match = planRaw.match(new RegExp(`<g id="hull-${hull.id}"([^>]*)>([\\s\\S]*?)</g>`));
+  if (!match) return "";
+  const attrs = match[1].replace(/\s(?:transform|class)="[^"]*"/g, "");
+  const inner = match[2].replace(/<(?:path|rect) class="gsb-h-(?:ext|dim|hit)"[^>]*\/>/g, "");
+  const top = Math.round(hull.drawnAirM * GSB_PLAN.unitsPerMetre + 6);
+  const wl = GSB_PLAN.waterline;
+  return `<svg class="gsb-row-svg" viewBox="0 ${wl - top} ${GSB_PLAN.rowWidth} ${top + 28}" aria-hidden="true" focusable="false"><path class="gsb-row-wl" d="M0 ${wl} H${GSB_PLAN.rowWidth}"/><g class="gsb-hull"${attrs} transform="translate(10 ${wl})">${inner}</g></svg>`;
+};
+
+const slotCols = GSB_HULLS.map(
+  (h) => `${h.lengthM * GSB_PLAN.unitsPerMetre + GSB_PLAN.slotGap}fr`,
+).join(" ");
+const rulerMarks = [0, 5, 10, 15].map((m) => ({
+  m,
+  left: ((10 + m * GSB_PLAN.unitsPerMetre) / GSB_PLAN.rowWidth) * 100,
+}));
+
+const initialHull = GSB_HULLS[2];
+const initialLevel = GSB_LEVELS[0];
+const newLevels = GSB_LEVELS.filter((l) => l.track === "new");
+const existingLevels = GSB_LEVELS.filter((l) => l.track === "existing");
+const ASK = "— ask the yard";
+const orAsk = (value: string | null): string => value ?? ASK;
+---
+
+<ConceptLayout
+  title="G. Smyth Boats | GRP fast cats and workboats built at Kilkeel Harbour"
+  slug="g-smyth-boats"
+  bodyClass="concept-page gsb-page"
+  businessName={GSB_CONTACT.businessName}
+  town="Kilkeel"
+  bannerNote="The hull elevations, cutaway and harbour plan are illustrations standing in until yard photography is supplied. Enquiries are prepared for info@gsmythboats.com."
+>
+  <header class="gsb-header">
+    <div class="gsb-header-inner">
+      <a class="gsb-brand" href="#top">
+        <svg class="gsb-brand-mark" viewBox="0 0 40 28" aria-hidden="true" focusable="false">
+          <path d="M3 6 L5 15 L10 23 L15 15 L16 11 H24 L25 15 L30 23 L35 15 L37 6 Z" />
+          <path class="gsb-brand-wl" d="M1 17 H39" />
+        </svg>
+        <span class="gsb-brand-text">
+          <strong>G. Smyth Boats</strong>
+          <span>Kilkeel Harbour, Co. Down</span>
+        </span>
+      </a>
+
+      <nav class="gsb-nav" aria-label="Primary">
+        <a href="#range">The range</a>
+        <a href="#build">Build levels</a>
+        <a href="#afloat">Boats afloat</a>
+        <a href="#yard">The yard</a>
+      </nav>
+
+      <div class="gsb-header-actions">
+        <a class="gsb-tel" href={GSB_CONTACT.officeHref}>{GSB_CONTACT.officePhone}</a>
+        <a class="gsb-btn gsb-btn-sm" href="#enquire">Enquire</a>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="gsb-hero" aria-labelledby="gsb-hero-title">
+      <div class="gsb-wrap">
+        <div class="gsb-hero-head">
+          <h1 id="gsb-hero-title">
+            Fast cats and workboats,<br /><mark>built in Kilkeel.</mark>
+          </h1>
+          <div class="gsb-hero-lead">
+            <p>
+              Six GRP hulls from 6.95 m to 15 m, built in our own workshop on the harbour. Pick one
+              on the plan to read its particulars.
+            </p>
+            <a class="gsb-btn" href="#enquire">Start a build enquiry</a>
+          </div>
+        </div>
+
+        <div class="gsb-plan" id="range">
+          <figure class="gsb-plan-fig">
+            <div class="gsb-plan-stage" data-gsb-plan set:html={planSvg} />
+            <div class="gsb-row-ruler" aria-hidden="true">
+              <span class="gsb-row-ruler-lbl">Metres</span>
+              <span class="gsb-row-ruler-scale">
+                {rulerMarks.map((mark) => (
+                  <i class:list={[mark.m === 15 && "is-end"]} style={`left:${mark.left.toFixed(2)}%`}>{mark.m}</i>
+                ))}
+              </span>
+            </div>
+            <div
+              class="gsb-hulls"
+              role="radiogroup"
+              aria-label="Choose a hull"
+              style={`--gsb-cols:${slotCols}`}
+              data-gsb-radios
+            >
+              {GSB_HULLS.map((h) => (
+                <button
+                  type="button"
+                  role="radio"
+                  aria-checked={h.id === initialHull.id ? "true" : "false"}
+                  tabindex={h.id === initialHull.id ? 0 : -1}
+                  class:list={["gsb-hull-btn", h.id === initialHull.id && "is-on"]}
+                  data-gsb-hull={h.id}
+                >
+                  <span class="gsb-hull-label">
+                    <span class="gsb-hull-name">{h.short}</span>
+                    <span class="gsb-hull-len">{h.lengthLabel}</span>
+                    <span class="gsb-hull-kind">{h.kind}</span>
+                  </span>
+                  <span class="gsb-hull-draw" set:html={rowSvg(h)} />
+                </button>
+              ))}
+            </div>
+            <figcaption>
+              Illustration: our six hulls in side elevation, to one scale by length. Deck layouts
+              change with every build.
+            </figcaption>
+          </figure>
+
+          <div class="gsb-spec" aria-live="polite">
+            <div class="gsb-spec-lead">
+              <h2 data-gsb-s="name">{initialHull.name}</h2>
+              <p data-gsb-s="summary">{initialHull.summary}</p>
+              <a class="gsb-btn gsb-btn-line" href="#build">Choose a build level</a>
+            </div>
+
+            <dl class="gsb-spec-list">
+              <div>
+                <dt>Length</dt>
+                <dd data-gsb-s="length">{initialHull.lengthLabel}</dd>
+              </div>
+              <div>
+                <dt>Beam</dt>
+                <dd data-gsb-s="beam">{orAsk(initialHull.beam)}</dd>
+              </div>
+              <div>
+                <dt>Longer versions</dt>
+                <dd data-gsb-s="variants">{orAsk(initialHull.variants)}</dd>
+              </div>
+              <div>
+                <dt>Designed by</dt>
+                <dd data-gsb-s="designer">{orAsk(initialHull.designer)}</dd>
+              </div>
+              <div>
+                <dt>Typical use</dt>
+                <dd data-gsb-s="use">{orAsk(initialHull.use)}</dd>
+              </div>
+              <div>
+                <dt>Supplied as</dt>
+                <dd data-gsb-s="supplied">{orAsk(initialHull.supplied)}</dd>
+              </div>
+              <div>
+                <dt>Built on this hull</dt>
+                <dd data-gsb-s="vessels">
+                  {initialHull.vessels.length ? initialHull.vessels.join("; ") : ASK}
+                </dd>
+              </div>
+              <div>
+                <dt>Engines fitted</dt>
+                <dd data-gsb-s="specimen">{orAsk(initialHull.specimen)}</dd>
+              </div>
+            </dl>
+
+            <figure class="gsb-sec-fig">
+              <div class="gsb-sec-stage" data-gsb-sec set:html={sectionSvg} />
+              <figcaption>
+                Illustration: <span data-gsb-s="seccap">twin hulls seen from ahead</span>. Beam{" "}
+                <strong data-gsb-s="beamcap">{orAsk(initialHull.beam)}</strong>
+              </figcaption>
+            </figure>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="gsb-build" id="build" aria-labelledby="gsb-build-title">
+      <div class="gsb-wrap">
+        <div class="gsb-build-head">
+          <h2 id="gsb-build-title">Take her as mouldings, a structure or a finished boat.</h2>
+          <p>
+            We supply the Maxus 7.3m and 9.2m Fast Cats at three levels. For the other hulls, tell
+            us how far you want us to take the build and we will talk it through.
+          </p>
+        </div>
+
+        <div class="gsb-build-grid">
+          <div class="gsb-build-controls">
+            <div class="gsb-seg" role="radiogroup" aria-label="Kind of work" data-gsb-radios>
+              <button type="button" role="radio" aria-checked="true" tabindex="0" class="gsb-seg-btn is-on" data-gsb-track="new">
+                New build
+              </button>
+              <button type="button" role="radio" aria-checked="false" tabindex="-1" class="gsb-seg-btn" data-gsb-track="existing">
+                Work on an existing boat
+              </button>
+            </div>
+
+            <ol class="gsb-steps" role="radiogroup" aria-label="Build level" data-gsb-panel="new" data-gsb-radios>
+              {newLevels.map((l, idx) => (
+                <li>
+                  <button
+                    type="button"
+                    role="radio"
+                    aria-checked={idx === 0 ? "true" : "false"}
+                    tabindex={idx === 0 ? 0 : -1}
+                    class:list={["gsb-step", idx === 0 && "is-on"]}
+                    data-gsb-level={l.id}
+                  >
+                    <span class="gsb-step-n" aria-hidden="true">{idx + 1}</span>
+                    <span>{l.label}</span>
+                  </button>
+                </li>
+              ))}
+            </ol>
+
+            <ul class="gsb-steps gsb-steps-flat" role="radiogroup" aria-label="Work on an existing boat" data-gsb-panel="existing" data-gsb-radios hidden>
+              {existingLevels.map((l, idx) => (
+                <li>
+                  <button
+                    type="button"
+                    role="radio"
+                    aria-checked="false"
+                    tabindex={idx === 0 ? 0 : -1}
+                    class="gsb-step"
+                    data-gsb-level={l.id}
+                  >
+                    <span>{l.label}</span>
+                  </button>
+                </li>
+              ))}
+            </ul>
+
+            <div class="gsb-level" aria-live="polite">
+              <h3 data-gsb-l="title">{initialLevel.title}</h3>
+              <p data-gsb-l="body">{initialLevel.body}</p>
+              <ul data-gsb-l="items">
+                {initialLevel.items.map((item) => (
+                  <li>{item}</li>
+                ))}
+              </ul>
+            </div>
+          </div>
+
+          <figure class="gsb-cut-fig">
+            <div class="gsb-cut-stage" data-gsb-cut={initialLevel.id} set:html={cutSvg} />
+            <figcaption>
+              Illustration: a fast cat in cutaway, filling in from loose mouldings to a sail-away
+              vessel.
+            </figcaption>
+          </figure>
+        </div>
+
+        <div class="gsb-use">
+          <h3 id="gsb-use-lbl">What will she do?</h3>
+          <div class="gsb-use-opts" role="radiogroup" aria-labelledby="gsb-use-lbl" data-gsb-radios>
+            {GSB_USES.map((u, idx) => (
+              <button
+                type="button"
+                role="radio"
+                aria-checked="false"
+                tabindex={idx === 0 ? 0 : -1}
+                class="gsb-use-btn"
+                data-gsb-use={u}
+              >
+                {u}
+              </button>
+            ))}
+          </div>
+        </div>
+
+        <div class="gsb-brief">
+          <p aria-live="polite">
+            <span>Your brief</span>
+            <strong data-gsb-brief>{initialHull.name} · {initialLevel.label} · use to be confirmed</strong>
+          </p>
+          <button type="button" class="gsb-btn gsb-btn-orange" data-gsb-prefill>
+            Send this brief to the yard
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <section class="gsb-afloat" id="afloat" aria-labelledby="gsb-afloat-title">
+      <div class="gsb-wrap gsb-afloat-grid">
+        <div class="gsb-afloat-head">
+          <h2 id="gsb-afloat-title">Boats we have launched, and the work they went to.</h2>
+          <p>
+            Every boat is set up for one owner and one job. A few from the build list.
+          </p>
+        </div>
+        <table class="gsb-register">
+          <thead>
+            <tr>
+              <th scope="col">Vessel</th>
+              <th scope="col">Hull</th>
+              <th scope="col">Notes</th>
+            </tr>
+          </thead>
+          <tbody>
+            {GSB_REGISTER.map((v) => (
+              <tr>
+                <th scope="row">{v.name}</th>
+                <td>{v.hull}</td>
+                <td>{v.note}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="gsb-yard" id="yard" aria-labelledby="gsb-yard-title">
+      <div class="gsb-wrap gsb-yard-grid">
+        <div class="gsb-yard-copy">
+          <h2 id="gsb-yard-title">From Old Town, Annalong to the quay at Kilkeel.</h2>
+          <blockquote>
+            G. Smyth Boats are the product of hands on experience, strong work values and a passion
+            for boats.
+          </blockquote>
+          <dl class="gsb-timeline">
+            {GSB_TIMELINE.map((t) => (
+              <div>
+                <dt>{t.when}</dt>
+                <dd>{t.what}</dd>
+              </div>
+            ))}
+          </dl>
+          <p>
+            Gerry Smyth is proprietor and has a hand in the design of our boats. Builds take place
+            in a temperature- and humidity-controlled workshop, and we work with surveyors toward
+            certification.
+          </p>
+          <p>
+            We also mould GRP components in-house, among them flush deck hatches and wheelhouse
+            doors.
+          </p>
+        </div>
+        <figure class="gsb-harbour-fig">
+          <img
+            src="/media/concepts/g-smyth-boats/harbour-plan.svg"
+            alt="Plan of Kilkeel Harbour showing the breakwaters, the basin and our yard on the quay"
+            width="640"
+            height="590"
+            loading="lazy"
+            decoding="async"
+          />
+          <figcaption>
+            Illustration: Kilkeel Harbour in plan, with our yard marked in orange. Not to scale and
+            not for navigation.
+          </figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section class="gsb-enquire" id="enquire" aria-labelledby="gsb-enquire-title">
+      <div class="gsb-wrap gsb-enquire-grid">
+        <div class="gsb-enquire-copy">
+          <h2 id="gsb-enquire-title">Tell us about the boat you need.</h2>
+          <p>
+            Send the hull, the build level and the work she will do, and we will come back to you.
+            Or lift the phone.
+          </p>
+          <dl class="gsb-contact">
+            <div>
+              <dt>Office</dt>
+              <dd><a href={GSB_CONTACT.officeHref}>{GSB_CONTACT.officePhone}</a></dd>
+            </div>
+            <div>
+              <dt>Mobile</dt>
+              <dd><a href={GSB_CONTACT.mobileHref}>{GSB_CONTACT.mobilePhone}</a></dd>
+            </div>
+            <div>
+              <dt>Email</dt>
+              <dd><a href={GSB_CONTACT.emailHref}>{GSB_CONTACT.email}</a></dd>
+            </div>
+            <div>
+              <dt>Yard</dt>
+              <dd>{GSB_CONTACT.address}</dd>
+            </div>
+            <div>
+              <dt>Visiting</dt>
+              <dd>Phone the yard before you travel.</dd>
+            </div>
+          </dl>
+        </div>
+
+        <form class="gsb-form" data-gsb-form novalidate>
+          <div class="gsb-form-row">
+            <label class="gsb-field">
+              <span>Your name</span>
+              <input type="text" name="name" required autocomplete="name" />
+            </label>
+            <label class="gsb-field">
+              <span>Phone or email</span>
+              <input type="text" name="contact" required />
+            </label>
+          </div>
+          <div class="gsb-form-row">
+            <label class="gsb-field">
+              <span>Hull</span>
+              <select name="hull" data-gsb-f="hull">
+                <option value="Not sure yet">Not sure yet</option>
+                {GSB_HULLS.map((h) => (
+                  <option value={h.name}>{h.name}</option>
+                ))}
+                <option value="My own boat or a hull sourced elsewhere">
+                  My own boat or a hull sourced elsewhere
+                </option>
+              </select>
+            </label>
+            <label class="gsb-field">
+              <span>Build level or work</span>
+              <select name="level" data-gsb-f="level">
+                <option value="Not sure yet">Not sure yet</option>
+                {GSB_LEVELS.map((l) => (
+                  <option value={l.label}>{l.label}</option>
+                ))}
+              </select>
+            </label>
+          </div>
+          <div class="gsb-form-row">
+            <label class="gsb-field">
+              <span>Intended use</span>
+              <select name="use" data-gsb-f="use">
+                <option value="Not stated">Choose one</option>
+                {GSB_USES.map((u) => (
+                  <option value={u}>{u}</option>
+                ))}
+              </select>
+            </label>
+            <label class="gsb-field">
+              <span>Home port</span>
+              <input type="text" name="port" />
+            </label>
+          </div>
+          <label class="gsb-field">
+            <span>Anything else we should know</span>
+            <textarea name="notes" rows="4" data-gsb-f="notes"></textarea>
+          </label>
+          <button type="submit" class="gsb-btn">Prepare my enquiry</button>
+          <p class="gsb-status" role="status" aria-live="polite" data-gsb-status></p>
+        </form>
+      </div>
+    </section>
+
+    <section class="gsb-map" id="find" aria-label="Where to find G. Smyth Boats">
+      <div class="gsb-wrap">
+        <LocalAreaMap
+          id="gsb-map"
+          kicker="Kilkeel Harbour"
+          businessName={GSB_CONTACT.businessName}
+          address={GSB_CONTACT.shortAddress}
+          lat={GSB_CONTACT.lat}
+          lon={GSB_CONTACT.lon}
+          tone="light"
+          spanKm={32}
+          mapHref={GSB_CONTACT.mapsHref}
+          markers={GSB_MAP_MARKERS}
+        />
+      </div>
+    </section>
+  </main>
+
+  <footer class="gsb-footer">
+    <div class="gsb-wrap gsb-footer-inner">
+      <div>
+        <strong class="gsb-footer-brand">{GSB_CONTACT.businessName}</strong>
+        <p>{GSB_CONTACT.address}</p>
+      </div>
+      <div class="gsb-footer-links">
+        <a href={GSB_CONTACT.officeHref}>Office {GSB_CONTACT.officePhone}</a>
+        <a href={GSB_CONTACT.mobileHref}>Mobile {GSB_CONTACT.mobilePhone}</a>
+        <a href={GSB_CONTACT.emailHref}>{GSB_CONTACT.email}</a>
+        <a href={GSB_CONTACT.mapsHref} rel="noopener noreferrer">Directions</a>
+      </div>
+    </div>
+  </footer>
+
+  <script
+    is:inline
+    define:vars={{
+      GSB_HULLS,
+      GSB_LEVELS,
+      GSB_EMAIL: GSB_CONTACT.email,
+      GSB_PHONE: GSB_CONTACT.officePhone,
+      GSB_ASK: ASK,
+      GSB_START_HULL: initialHull.id,
+    }}
+  >
+    (() => {
+      const $ = (sel, root) => (root || document).querySelector(sel);
+      const $$ = (sel, root) => [...(root || document).querySelectorAll(sel)];
+      const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      const goTo = (id) => {
+        const el = document.getElementById(id);
+        if (el) el.scrollIntoView({ behavior: reduce ? "auto" : "smooth", block: "start" });
+      };
+
+      /* Arrow keys move through each radio group; one tab stop per group. */
+      $$("[data-gsb-radios]").forEach((group) => {
+        group.addEventListener("keydown", (ev) => {
+          const keys = ["ArrowRight", "ArrowDown", "ArrowLeft", "ArrowUp", "Home", "End"];
+          if (!keys.includes(ev.key)) return;
+          const radios = $$('[role="radio"]', group);
+          const at = radios.indexOf(document.activeElement);
+          if (at < 0) return;
+          ev.preventDefault();
+          let next = at;
+          if (ev.key === "Home") next = 0;
+          else if (ev.key === "End") next = radios.length - 1;
+          else if (ev.key === "ArrowRight" || ev.key === "ArrowDown") next = (at + 1) % radios.length;
+          else next = (at - 1 + radios.length) % radios.length;
+          radios[next].focus();
+          radios[next].click();
+        });
+      });
+      const mark = (buttons, isOn) => {
+        const anyOn = buttons.some(isOn);
+        buttons.forEach((b, i) => {
+          const on = isOn(b);
+          b.classList.toggle("is-on", on);
+          b.setAttribute("aria-checked", on ? "true" : "false");
+          b.tabIndex = on || (!anyOn && i === 0) ? 0 : -1;
+        });
+      };
+
+      const state = { hull: GSB_START_HULL, track: "new", level: "mouldings", use: "" };
+      const hullBy = (id) => GSB_HULLS.find((h) => h.id === id);
+      const levelBy = (id) => GSB_LEVELS.find((l) => l.id === id);
+
+      /* Range comparator */
+      const plan = $("[data-gsb-plan]");
+      const hullBtns = $$("[data-gsb-hull]");
+      const sec = $("[data-gsb-sec]");
+      const out = (key) => $(`[data-gsb-s="${key}"]`);
+      const put = (key, value) => {
+        const el = out(key);
+        if (!el) return;
+        el.textContent = value || GSB_ASK;
+        el.classList.toggle("is-ask", !value);
+      };
+
+      const briefEl = $("[data-gsb-brief]");
+      const renderBrief = () => {
+        const level = levelBy(state.level);
+        const hullName = state.track === "existing" ? "Existing boat" : hullBy(state.hull).name;
+        if (briefEl) briefEl.textContent = `${hullName} · ${level.label} · ${state.use || "use to be confirmed"}`;
+      };
+
+      const selectHull = (id) => {
+        const hull = hullBy(id);
+        if (!hull) return;
+        state.hull = id;
+        mark(hullBtns, (b) => b.dataset.gsbHull === id);
+        GSB_HULLS.forEach((h) => {
+          const g = plan && plan.querySelector(`#hull-${h.id}`);
+          if (g) g.classList.toggle("is-on", h.id === id);
+        });
+        const nameEl = out("name");
+        if (nameEl) nameEl.textContent = hull.name;
+        const sumEl = out("summary");
+        if (sumEl) sumEl.textContent = hull.summary;
+        put("length", hull.lengthLabel);
+        put("beam", hull.beam);
+        put("variants", hull.variants);
+        put("designer", hull.designer);
+        put("use", hull.use);
+        put("supplied", hull.supplied);
+        put("vessels", hull.vessels.join("; "));
+        put("specimen", hull.specimen);
+        put("beamcap", hull.beam);
+        const cap = out("seccap");
+        if (cap) cap.textContent = hull.form === "mono" ? "a single hull seen from ahead" : "twin hulls seen from ahead";
+        if (sec) sec.classList.toggle("is-mono", hull.form === "mono");
+        renderBrief();
+      };
+
+      hullBtns.forEach((b) => b.addEventListener("click", () => selectHull(b.dataset.gsbHull)));
+      if (plan) {
+        GSB_HULLS.forEach((h) => {
+          const g = plan.querySelector(`#hull-${h.id}`);
+          if (g) g.addEventListener("click", () => selectHull(h.id));
+        });
+      }
+
+      /* Build-level selector */
+      const cut = $("[data-gsb-cut]");
+      const trackBtns = $$("[data-gsb-track]");
+      const levelBtns = $$("[data-gsb-level]");
+      const panels = $$("[data-gsb-panel]");
+      const lTitle = $('[data-gsb-l="title"]');
+      const lBody = $('[data-gsb-l="body"]');
+      const lItems = $('[data-gsb-l="items"]');
+
+      const selectLevel = (id) => {
+        const level = levelBy(id);
+        if (!level) return;
+        state.level = id;
+        state.track = level.track;
+        mark(trackBtns, (b) => b.dataset.gsbTrack === level.track);
+        panels.forEach((p) => {
+          p.hidden = p.dataset.gsbPanel !== level.track;
+          mark($$("[data-gsb-level]", p), (b) => b.dataset.gsbLevel === id);
+        });
+        if (cut) cut.dataset.gsbCut = id;
+        if (lTitle) lTitle.textContent = level.title;
+        if (lBody) lBody.textContent = level.body;
+        if (lItems) {
+          lItems.innerHTML = "";
+          level.items.forEach((item) => {
+            const li = document.createElement("li");
+            li.textContent = item;
+            lItems.appendChild(li);
+          });
+        }
+        renderBrief();
+      };
+
+      levelBtns.forEach((b) => b.addEventListener("click", () => selectLevel(b.dataset.gsbLevel)));
+      trackBtns.forEach((b) =>
+        b.addEventListener("click", () => {
+          const first = GSB_LEVELS.find((l) => l.track === b.dataset.gsbTrack);
+          if (first && state.track !== first.track) selectLevel(first.id);
+        }),
+      );
+
+      const useBtns = $$("[data-gsb-use]");
+      useBtns.forEach((b) =>
+        b.addEventListener("click", () => {
+          state.use = b.dataset.gsbUse;
+          mark(useBtns, (x) => x === b);
+          renderBrief();
+        }),
+      );
+
+      selectHull(state.hull);
+      selectLevel(state.level);
+
+      /* Brief into the enquiry form */
+      const field = (key) => $(`[data-gsb-f="${key}"]`);
+      const prefill = $("[data-gsb-prefill]");
+      if (prefill) {
+        prefill.addEventListener("click", () => {
+          const level = levelBy(state.level);
+          const hullField = field("hull");
+          const levelField = field("level");
+          const useField = field("use");
+          if (hullField) hullField.value = state.track === "existing" ? "My own boat or a hull sourced elsewhere" : hullBy(state.hull).name;
+          if (levelField) levelField.value = level.label;
+          if (useField) useField.value = state.use || "Not stated";
+          goTo("enquire");
+          const status = $("[data-gsb-status]");
+          if (status) status.textContent = "Your brief is in the form. Add your name and a number and we will take it from there.";
+        });
+      }
+
+      const form = $("[data-gsb-form]");
+      const statusEl = $("[data-gsb-status]");
+      if (form) {
+        form.addEventListener("submit", (e) => {
+          e.preventDefault();
+          if (!form.reportValidity()) return;
+          const fd = new FormData(form);
+          const get = (k, fallback) => String(fd.get(k) || "").trim() || fallback;
+          const name = get("name", "");
+          const hull = get("hull", "Not sure yet");
+          const subject = `Boat enquiry: ${hull} (${name})`;
+          const body = [
+            `Name: ${name}`,
+            `Contact: ${get("contact", "")}`,
+            `Hull: ${hull}`,
+            `Build level or work: ${get("level", "Not sure yet")}`,
+            `Intended use: ${get("use", "Not stated")}`,
+            `Home port: ${get("port", "Not stated")}`,
+            "",
+            get("notes", "No further notes."),
+          ].join("\n");
+          const ev = new CustomEvent("mm:enquiry", {
+            cancelable: true,
+            detail: {
+              to: GSB_EMAIL,
+              subject,
+              body,
+              url: `mailto:${GSB_EMAIL}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`,
+            },
+          });
+          const notHandled = window.dispatchEvent(ev);
+          if (notHandled && statusEl) {
+            statusEl.textContent = `Enquiry ready for ${GSB_EMAIL}. Or phone the yard on ${GSB_PHONE}.`;
+          }
+        });
+      }
+    })();
+  </script>
+</ConceptLayout>

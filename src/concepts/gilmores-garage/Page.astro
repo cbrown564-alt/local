@@ -1,0 +1,809 @@
+---
+import fs from "node:fs";
+import path from "node:path";
+import ConceptLayout from "../_shell/ConceptLayout.astro";
+import LocalAreaMap from "../_shell/LocalAreaMap.astro";
+import {
+  GMG_CHART_AXIS,
+  GMG_CHART_TICKS,
+  GMG_CONTACT,
+  GMG_HOURS,
+  GMG_JOBS,
+  GMG_LIGHTS,
+  GMG_MAP_MARKERS,
+  GMG_RAC_QUOTE,
+  GMG_STEPS,
+  GMG_WORK,
+} from "./content";
+import "./styles.css";
+
+const clusterPath = path.resolve(
+  process.cwd(),
+  "public/media/concepts/gilmores-garage/instrument-cluster.svg",
+);
+const clusterSvg = fs
+  .readFileSync(clusterPath, "utf8")
+  .replace(/^<\?xml[^>]*>\s*/i, "")
+  .replace(/<title>[\s\S]*?<\/title>\s*/i, "")
+  .replace(/<svg\b([^>]*?)\swidth="\d+"\sheight="\d+"/, "<svg$1")
+  .replace(
+    /<svg\b/,
+    '<svg class="gmg-cluster-svg" role="group" aria-label="Dashboard warning lights. Choose the one you are seeing."',
+  );
+
+const axisSpan = GMG_CHART_AXIS.to - GMG_CHART_AXIS.from;
+const pct = (hour: number): string =>
+  `${(((hour - GMG_CHART_AXIS.from) / axisSpan) * 100).toFixed(2)}%`;
+const openDays = GMG_HOURS.filter((d) => d.open !== null);
+---
+
+<ConceptLayout
+  title="Gilmores Garage — Repairs, Servicing & Diagnostics in Hilltown"
+  slug="gilmores-garage"
+  bodyClass="concept-page gmg-page"
+  businessName={GMG_CONTACT.businessName}
+  town="Hilltown"
+  bannerNote="Every picture here is an illustration standing in until workshop photography is supplied. Job cards and enquiries are prepared for info@gilmoresgarage.co.uk."
+>
+  <header class="gmg-header">
+    <div class="gmg-header-inner">
+      <a class="gmg-brand" href="#top">
+        <span class="gmg-brand-mark" aria-hidden="true">GG</span>
+        <span class="gmg-brand-text">
+          <strong>Gilmores Garage</strong>
+          <span>Kilkeel Road, Hilltown</span>
+        </span>
+      </a>
+
+      <nav class="gmg-nav" aria-label="Primary">
+        <a href="#job-card">Job card</a>
+        <a href="#work">What we do</a>
+        <a href="#hours">Our week</a>
+        <a href="#used-cars">Used cars</a>
+        <a href="#find">Find us</a>
+      </nav>
+
+      <div class="gmg-header-actions">
+        <a class="gmg-header-tel" href={GMG_CONTACT.phoneHref}>{GMG_CONTACT.phone}</a>
+        <a class="gmg-btn gmg-btn-red gmg-header-cta" href="#book">Book in</a>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="gmg-hero" aria-labelledby="gmg-hero-title">
+      <div class="gmg-wrap gmg-hero-head">
+        <h1 id="gmg-hero-title">
+          Light on the dash?<br /><mark>Tell us which one.</mark>
+        </h1>
+        <p class="gmg-hero-lead">
+          Mechanical and diagnostic services to keep you on the road, from our RAC approved garage
+          on the Kilkeel Road in Hilltown.
+        </p>
+      </div>
+
+      <figure class="gmg-cluster">
+        <div class="gmg-cluster-stage" data-gmg-cluster set:html={clusterSvg} />
+        <div class="gmg-cluster-labels" aria-hidden="true">
+          {GMG_LIGHTS.map((light) => (
+            <span data-gmg-cluster-label={light.id}>{light.short}</span>
+          ))}
+        </div>
+        <figcaption>Illustration: a dashboard and eight common warning lights. Tap the one you are seeing.</figcaption>
+      </figure>
+
+      <div class="gmg-wrap">
+        <div class="gmg-readout">
+          <p aria-live="polite">
+            <strong data-gmg-readout-name>No light picked yet</strong>
+            <span data-gmg-readout-note>Tap a light above and we will start a job card with it.</span>
+          </p>
+          <a class="gmg-btn gmg-btn-red" href="#job-card">Start a job card</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="gmg-band" id="job-card" aria-labelledby="gmg-builder-title">
+      <div class="gmg-wrap">
+        <div class="gmg-band-head">
+          <h2 id="gmg-builder-title">Build your job card</h2>
+          <p>
+            Pick the light or the job, add the car and choose a day. Send it on and we will have the
+            details in front of us when we talk.
+          </p>
+        </div>
+
+        <div class="gmg-builder">
+          <div class="gmg-sheet">
+            <div class="gmg-sheet-row" role="radiogroup" aria-labelledby="gmg-mode-label">
+              <p class="gmg-sheet-label" id="gmg-mode-label">Bringing it in for</p>
+              <div class="gmg-segment">
+                <label class="gmg-segment-opt is-on">
+                  <input type="radio" name="gmg-mode" value="light" checked data-gmg-mode />
+                  <span>A light on the dash</span>
+                </label>
+                <label class="gmg-segment-opt">
+                  <input type="radio" name="gmg-mode" value="job" data-gmg-mode />
+                  <span>A job I need done</span>
+                </label>
+              </div>
+            </div>
+
+            <div class="gmg-sheet-row" role="radiogroup" aria-labelledby="gmg-light-label" data-gmg-panel="light">
+              <p class="gmg-sheet-label" id="gmg-light-label">Which light</p>
+              <div>
+                <div class="gmg-picks gmg-picks--lights">
+                  {GMG_LIGHTS.map((light) => (
+                    <label class={`gmg-pick gmg-pick--${light.tone}`}>
+                      <input type="radio" name="gmg-light" value={light.id} data-gmg-light-input />
+                      <svg class="gmg-pick-ico" viewBox="0 0 64 64" width="34" height="34" aria-hidden="true">
+                        <use href={`#${light.symbolId}`} />
+                      </svg>
+                      <span>{light.short}</span>
+                    </label>
+                  ))}
+                </div>
+                <p class="gmg-caution">
+                  If a red warning light comes on while you are driving, stop when it is safe to and
+                  phone us on <a href={GMG_CONTACT.phoneHref}>{GMG_CONTACT.phone}</a>.
+                </p>
+              </div>
+            </div>
+
+            <div class="gmg-sheet-row" role="radiogroup" aria-labelledby="gmg-job-label" data-gmg-panel="job" hidden>
+              <p class="gmg-sheet-label" id="gmg-job-label">Which job</p>
+              <div class="gmg-picks gmg-picks--jobs">
+                {GMG_JOBS.map((job) => (
+                  <label class="gmg-pick">
+                    <input type="radio" name="gmg-job" value={job.id} data-gmg-job-input />
+                    <span>{job.name}</span>
+                  </label>
+                ))}
+              </div>
+            </div>
+
+            <div class="gmg-sheet-row" role="group" aria-labelledby="gmg-vehicle-label">
+              <p class="gmg-sheet-label" id="gmg-vehicle-label">The vehicle</p>
+              <div class="gmg-vehicle">
+                <label class="gmg-field">
+                  <span>Reg</span>
+                  <input type="text" autocomplete="off" autocapitalize="characters" spellcheck="false" maxlength="10" data-gmg-in="reg" />
+                </label>
+                <label class="gmg-field">
+                  <span>Make and model</span>
+                  <input type="text" autocomplete="off" maxlength="60" data-gmg-in="vehicle" />
+                </label>
+                <label class="gmg-field">
+                  <span>Mileage (optional)</span>
+                  <input type="text" inputmode="numeric" autocomplete="off" maxlength="9" data-gmg-in="mileage" />
+                </label>
+              </div>
+            </div>
+
+            <div class="gmg-sheet-row" role="radiogroup" aria-labelledby="gmg-day-label">
+              <p class="gmg-sheet-label" id="gmg-day-label">Drop-off day</p>
+              <div>
+                <div class="gmg-days" data-gmg-days>
+                  {openDays.map((d) => (
+                    <label class="gmg-day">
+                      <input type="radio" name="gmg-day" value={d.day} data-gmg-day-input data-label={d.day} data-hours={d.label} />
+                      <strong>{d.short}</strong>
+                      <span>{d.label}</span>
+                    </label>
+                  ))}
+                </div>
+                <p class="gmg-day-line" data-gmg-day-line>
+                  We only list the days we are open. Sundays we are closed.
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <aside class="gmg-card" aria-labelledby="gmg-card-title">
+            <div class="gmg-card-top">
+              <h3 id="gmg-card-title">Job card</h3>
+              <p>Gilmores Garage, Hilltown</p>
+            </div>
+            <dl class="gmg-card-rows">
+              <div>
+                <dt>Concern</dt>
+                <dd aria-live="polite" data-gmg-out="concern" class="is-empty">Not picked yet</dd>
+              </div>
+              <div>
+                <dt>Tell us</dt>
+                <dd aria-live="polite" data-gmg-out="note" class="is-empty">Pick a light or a job and we will say what helps us most.</dd>
+              </div>
+              <div>
+                <dt>Vehicle</dt>
+                <dd data-gmg-out="vehicle" class="is-empty">Not added yet</dd>
+              </div>
+              <div class="gmg-card-split">
+                <div>
+                  <dt>Reg</dt>
+                  <dd data-gmg-out="reg" class="is-empty">Not added</dd>
+                </div>
+                <div>
+                  <dt>Mileage</dt>
+                  <dd data-gmg-out="mileage" class="is-empty">Not added</dd>
+                </div>
+              </div>
+              <div>
+                <dt>Drop-off</dt>
+                <dd aria-live="polite" data-gmg-out="day" class="is-empty">No day picked yet</dd>
+              </div>
+            </dl>
+            <button type="button" class="gmg-btn gmg-btn-red" data-gmg-prefill>Add my details and send</button>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <section class="gmg-band" id="work" aria-labelledby="gmg-work-title">
+      <div class="gmg-wrap">
+        <figure class="gmg-tools">
+          <img
+            src="/media/concepts/gilmores-garage/hand-tools.svg"
+            alt="A ratchet, a combination spanner and a diagnostic reader with its plug, laid out in a red tool drawer"
+            width="1600"
+            height="260"
+            loading="lazy"
+            decoding="async"
+          />
+          <figcaption>Illustration: ratchet, spanner and diagnostic reader.</figcaption>
+        </figure>
+
+        <div class="gmg-work">
+          <div class="gmg-work-sheet">
+            <h2 id="gmg-work-title">What we do</h2>
+            <p class="gmg-work-lead">
+              We provide mechanical and diagnostic services to keep you on the road.
+            </p>
+            <ul class="gmg-lines">
+              {GMG_WORK.map((line) => (
+                <li>
+                  <h3>{line.title}</h3>
+                  <p>{line.detail}</p>
+                  <a href="#job-card" data-gmg-pick-job={line.jobId} aria-label={`Start a job card for ${line.title.toLowerCase()}`}>
+                    Job card <span aria-hidden="true">→</span>
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </div>
+
+          <div class="gmg-work-side">
+          <figure class="gmg-plan">
+            <img
+              src="/media/concepts/gilmores-garage/four-post-lift-plan.svg"
+              alt="Plan view of a car sitting on the two runways of a four-post lift"
+              width="800"
+              height="600"
+              loading="lazy"
+              decoding="async"
+            />
+            <figcaption>Illustration: a car on a four-post lift, seen from above.</figcaption>
+          </figure>
+
+          <blockquote class="gmg-rac">
+            <p>{GMG_RAC_QUOTE}</p>
+          </blockquote>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="gmg-band" id="booking-in" aria-labelledby="gmg-steps-title">
+      <div class="gmg-wrap">
+        <div class="gmg-band-head">
+          <h2 id="gmg-steps-title">What happens when you book in</h2>
+        </div>
+        <ol class="gmg-steps">
+          {GMG_STEPS.map((step, idx) => (
+            <li>
+              <span class="gmg-step-num" aria-hidden="true">{idx + 1}</span>
+              <h3>{step.title}</h3>
+              <p>{step.detail}</p>
+            </li>
+          ))}
+        </ol>
+      </div>
+    </section>
+
+    <section class="gmg-band" id="hours" aria-labelledby="gmg-hours-title">
+      <div class="gmg-wrap gmg-split">
+        <div class="gmg-split-head">
+          <h2 id="gmg-hours-title">Our week</h2>
+          <p>
+            The workshop is open six days a week, with a shorter day on Friday and mornings only on
+            Saturday. We are closed on Sundays.
+          </p>
+        </div>
+
+        <div class="gmg-week" data-gmg-week>
+          <div class="gmg-week-axis" aria-hidden="true">
+            <span class="gmg-week-axis-track">
+              {GMG_CHART_TICKS.map((tick) => (
+                <span style={`left:${pct(tick.hour)}`}>{tick.label}</span>
+              ))}
+            </span>
+          </div>
+          <ol class="gmg-week-rows">
+            {GMG_HOURS.map((d) => (
+              <li class:list={["gmg-week-row", d.open === null && "is-closed"]} data-gmg-dow={d.dow}>
+                <span class="gmg-week-day">{d.day}</span>
+                <span class="gmg-week-track" aria-hidden="true">
+                  {GMG_CHART_TICKS.map((tick) => (
+                    <i style={`left:${pct(tick.hour)}`} />
+                  ))}
+                  {d.open !== null && d.close !== null && (
+                    <span
+                      class="gmg-week-bar"
+                      style={`left:${pct(d.open)};width:${(((d.close - d.open) / axisSpan) * 100).toFixed(2)}%`}
+                    />
+                  )}
+                </span>
+                <span class="gmg-week-hours">{d.label}</span>
+              </li>
+            ))}
+          </ol>
+        </div>
+      </div>
+    </section>
+
+    <section class="gmg-band" id="used-cars" aria-labelledby="gmg-cars-title">
+      <div class="gmg-wrap gmg-cars">
+        <div class="gmg-cars-copy">
+          <h2 id="gmg-cars-title">Used cars</h2>
+          <p>
+            We sell used cars from the garage in Hilltown. Stock moves on, so the best thing to do
+            is ask us what is in stock.
+          </p>
+          <a class="gmg-btn gmg-btn-line" href="#book" data-gmg-topic="Used cars">Ask what is in stock</a>
+        </div>
+        <figure class="gmg-cars-figure">
+          <img
+            src="/media/concepts/gilmores-garage/small-4x4-side.svg"
+            alt="A small 4x4 with roof rails and a spare wheel on the tailgate, seen side on"
+            width="1200"
+            height="480"
+            loading="lazy"
+            decoding="async"
+          />
+          <figcaption>Illustration: a small 4x4, side on.</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section class="gmg-band" id="book" aria-labelledby="gmg-book-title">
+      <div class="gmg-wrap gmg-book">
+        <div class="gmg-book-copy">
+          <h2 id="gmg-book-title">Book the car in</h2>
+          <p>
+            Send us your job card or a few lines about the car, or lift the phone. Tell us what you
+            have noticed and we will talk you through it.
+          </p>
+
+          <dl class="gmg-contact">
+            <div>
+              <dt>Garage</dt>
+              <dd><a href={GMG_CONTACT.phoneHref}>{GMG_CONTACT.phone}</a></dd>
+            </div>
+            <div>
+              <dt>Mobile</dt>
+              <dd><a href={GMG_CONTACT.mobileHref}>{GMG_CONTACT.mobile}</a></dd>
+            </div>
+            <div>
+              <dt>Email</dt>
+              <dd><a href={GMG_CONTACT.emailHref}>{GMG_CONTACT.email}</a></dd>
+            </div>
+            <div>
+              <dt>Call in</dt>
+              <dd>{GMG_CONTACT.streetAddress}<br />{GMG_CONTACT.locality}</dd>
+            </div>
+          </dl>
+        </div>
+
+        <form class="gmg-form" data-gmg-form novalidate>
+          <div class="gmg-form-pair">
+            <label class="gmg-field">
+              <span>Your name</span>
+              <input type="text" name="name" required autocomplete="name" data-gmg-name />
+            </label>
+            <label class="gmg-field">
+              <span>Phone number or email</span>
+              <input type="text" name="contact" required autocomplete="tel" />
+            </label>
+          </div>
+
+          <div class="gmg-form-topic" role="radiogroup" aria-labelledby="gmg-topic-label">
+            <p class="gmg-form-label" id="gmg-topic-label">This is about</p>
+            <div class="gmg-segment gmg-segment--three">
+              <label class="gmg-segment-opt is-on">
+                <input type="radio" name="topic" value="The workshop" checked data-gmg-topic-input />
+                <span>The workshop</span>
+              </label>
+              <label class="gmg-segment-opt">
+                <input type="radio" name="topic" value="Used cars" data-gmg-topic-input />
+                <span>Used cars</span>
+              </label>
+              <label class="gmg-segment-opt">
+                <input type="radio" name="topic" value="Something else" data-gmg-topic-input />
+                <span>Something else</span>
+              </label>
+            </div>
+          </div>
+
+          <label class="gmg-field">
+            <span>The car and what you have noticed</span>
+            <textarea name="notes" rows="8" data-gmg-notes></textarea>
+          </label>
+
+          <button type="submit" class="gmg-btn gmg-btn-red">Prepare my enquiry</button>
+          <p class="gmg-status" role="status" aria-live="polite" data-gmg-status></p>
+        </form>
+      </div>
+    </section>
+
+    <section class="gmg-band" id="find" aria-label="Where to find Gilmores Garage">
+      <div class="gmg-wrap">
+        <LocalAreaMap
+          id="gmg-map"
+          kicker="Find us in Hilltown"
+          businessName={GMG_CONTACT.businessName}
+          address={GMG_CONTACT.address}
+          lat={GMG_CONTACT.lat}
+          lon={GMG_CONTACT.lon}
+          tone="dark"
+          spanKm={18}
+          mapHref={GMG_CONTACT.mapsHref}
+          markers={GMG_MAP_MARKERS}
+        />
+      </div>
+    </section>
+  </main>
+
+  <footer class="gmg-footer">
+    <div class="gmg-wrap gmg-footer-inner">
+      <div>
+        <strong class="gmg-footer-brand">{GMG_CONTACT.businessName}</strong>
+        <p>{GMG_CONTACT.address}</p>
+        <p>Monday to Thursday 9am to 6pm · Friday 9am to 5pm · Saturday 9am to 1pm · Sunday closed</p>
+      </div>
+      <div class="gmg-footer-links">
+        <a href={GMG_CONTACT.phoneHref}>{GMG_CONTACT.phone}</a>
+        <a href={GMG_CONTACT.mobileHref}>{GMG_CONTACT.mobile}</a>
+        <a href={GMG_CONTACT.emailHref}>{GMG_CONTACT.email}</a>
+        <a href={GMG_CONTACT.mapsHref} rel="noopener noreferrer">Directions</a>
+      </div>
+    </div>
+  </footer>
+
+  <script
+    is:inline
+    define:vars={{
+      GMG_LIGHTS,
+      GMG_JOBS,
+      GMG_HOURS,
+      GMG_EMAIL: GMG_CONTACT.email,
+      GMG_PHONE: GMG_CONTACT.phone,
+    }}
+  >
+    (() => {
+      const $ = (sel, root) => (root || document).querySelector(sel);
+      const $$ = (sel, root) => [...(root || document).querySelectorAll(sel)];
+      const calm = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      const goTo = (id) => {
+        const el = document.getElementById(id);
+        if (el) el.scrollIntoView({ behavior: calm ? "auto" : "smooth", block: "start" });
+      };
+
+      const state = { mode: "light", lightId: "", jobId: "", dayLabel: "", dayHours: "" };
+
+      /* ---------- elements ---------- */
+      const stage = $("[data-gmg-cluster]");
+      const readoutName = $("[data-gmg-readout-name]");
+      const readoutNote = $("[data-gmg-readout-note]");
+      const modeInputs = $$("[data-gmg-mode]");
+      const lightInputs = $$("[data-gmg-light-input]");
+      const jobInputs = $$("[data-gmg-job-input]");
+      const panels = $$("[data-gmg-panel]");
+      const daysBox = $("[data-gmg-days]");
+      const dayLine = $("[data-gmg-day-line]");
+      const fields = { reg: $('[data-gmg-in="reg"]'), vehicle: $('[data-gmg-in="vehicle"]'), mileage: $('[data-gmg-in="mileage"]') };
+      const out = {};
+      $$("[data-gmg-out]").forEach((el) => { out[el.dataset.gmgOut] = el; });
+      const notesField = $("[data-gmg-notes]");
+      const topicInputs = $$("[data-gmg-topic-input]");
+
+      const lightById = (id) => GMG_LIGHTS.find((l) => l.id === id);
+      const jobById = (id) => GMG_JOBS.find((j) => j.id === id);
+      const currentConcern = () => {
+        if (state.mode === "light") {
+          const light = lightById(state.lightId);
+          return light ? { name: light.name, note: light.note, kind: "Warning light" } : null;
+        }
+        const job = jobById(state.jobId);
+        return job ? { name: job.name, note: job.note, kind: "Job" } : null;
+      };
+
+      const setOut = (key, text, emptyText) => {
+        const el = out[key];
+        if (!el) return;
+        const value = String(text || "").trim();
+        const next = value || emptyText;
+        if (el.textContent !== next) el.textContent = next;
+        el.classList.toggle("is-empty", !value);
+      };
+
+      const syncChecked = (inputs) => {
+        inputs.forEach((input) => {
+          const label = input.closest("label");
+          if (label) label.classList.toggle("is-on", input.checked);
+        });
+      };
+
+      const tidyMileage = (raw) => {
+        const digits = String(raw || "").replace(/[^0-9]/g, "");
+        return digits ? `${Number(digits).toLocaleString("en-GB")} miles` : "";
+      };
+
+      const render = () => {
+        /* mode panels */
+        panels.forEach((panel) => { panel.hidden = panel.dataset.gmgPanel !== state.mode; });
+        modeInputs.forEach((input) => { input.checked = input.value === state.mode; });
+        syncChecked(modeInputs);
+
+        /* pickers */
+        lightInputs.forEach((input) => { input.checked = input.value === state.lightId; });
+        jobInputs.forEach((input) => { input.checked = input.value === state.jobId; });
+        syncChecked(lightInputs);
+        syncChecked(jobInputs);
+
+        /* cluster lights */
+        const lit = state.mode === "light" ? state.lightId : "";
+        GMG_LIGHTS.forEach((light) => {
+          const g = stage ? stage.querySelector(`#${light.svgId}`) : null;
+          const on = light.id === lit;
+          if (g) {
+            g.classList.toggle("is-on", on);
+            g.setAttribute("aria-pressed", on ? "true" : "false");
+          }
+          const label = $(`[data-gmg-cluster-label="${light.id}"]`);
+          if (label) label.classList.toggle("is-on", on);
+        });
+
+        /* dashboard readout */
+        const picked = lightById(lit);
+        if (readoutName) readoutName.textContent = picked ? picked.name : "No light picked yet";
+        if (readoutNote) {
+          readoutNote.textContent = picked
+            ? picked.note
+            : "Tap a light above and we will start a job card with it.";
+        }
+
+        /* job card */
+        const concern = currentConcern();
+        setOut("concern", concern ? concern.name : "", "Not picked yet");
+        setOut("note", concern ? concern.note : "", "Pick a light or a job and we will say what helps us most.");
+        setOut("vehicle", fields.vehicle ? fields.vehicle.value : "", "Not added yet");
+        setOut("reg", fields.reg ? fields.reg.value.toUpperCase() : "", "Not added");
+        setOut("mileage", tidyMileage(fields.mileage ? fields.mileage.value : ""), "Not added");
+        setOut(
+          "day",
+          state.dayLabel ? `${state.dayLabel}, open ${state.dayHours}` : "",
+          "No day picked yet",
+        );
+        if (dayLine) {
+          dayLine.textContent = state.dayLabel
+            ? `${state.dayLabel}: we are open ${state.dayHours}.`
+            : "We only list the days we are open. Sundays we are closed.";
+        }
+      };
+
+      const pickLight = (id) => {
+        state.mode = "light";
+        state.lightId = id;
+        render();
+      };
+      const pickJob = (id) => {
+        state.mode = "job";
+        state.jobId = id;
+        render();
+      };
+
+      /* ---------- cluster lights as buttons ---------- */
+      if (stage) {
+        GMG_LIGHTS.forEach((light) => {
+          const g = stage.querySelector(`#${light.svgId}`);
+          if (!g) return;
+          g.setAttribute("role", "button");
+          g.setAttribute("tabindex", "0");
+          g.setAttribute("aria-label", light.name);
+          g.setAttribute("aria-pressed", "false");
+          g.addEventListener("click", () => pickLight(light.id));
+          g.addEventListener("keydown", (ev) => {
+            if (ev.key === "Enter" || ev.key === " ") {
+              ev.preventDefault();
+              pickLight(light.id);
+            }
+          });
+        });
+      }
+
+      /* ---------- builder controls ---------- */
+      modeInputs.forEach((input) => {
+        input.addEventListener("change", () => {
+          if (!input.checked) return;
+          state.mode = input.value;
+          render();
+        });
+      });
+      lightInputs.forEach((input) => {
+        input.addEventListener("change", () => { if (input.checked) pickLight(input.value); });
+      });
+      jobInputs.forEach((input) => {
+        input.addEventListener("change", () => { if (input.checked) pickJob(input.value); });
+      });
+      Object.values(fields).forEach((input) => {
+        if (input) input.addEventListener("input", render);
+      });
+
+      /* ---------- drop-off days: only days inside opening hours ---------- */
+      const DAY_NAMES = ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"];
+      const MONTH_NAMES = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
+      const hoursFor = (dow) => GMG_HOURS.find((d) => d.dow === dow);
+
+      const bindDayInputs = () => {
+        $$("[data-gmg-day-input]").forEach((input) => {
+          input.addEventListener("change", () => {
+            if (!input.checked) return;
+            state.dayLabel = input.dataset.label || "";
+            state.dayHours = input.dataset.hours || "";
+            syncChecked($$("[data-gmg-day-input]"));
+            render();
+          });
+        });
+      };
+
+      if (daysBox) {
+        const frag = document.createDocumentFragment();
+        const cursor = new Date();
+        cursor.setHours(12, 0, 0, 0);
+        let made = 0;
+        let guard = 0;
+        while (made < 12 && guard < 40) {
+          guard += 1;
+          cursor.setDate(cursor.getDate() + 1);
+          const hours = hoursFor(cursor.getDay());
+          if (!hours || hours.open === null) continue;
+          const month = MONTH_NAMES[cursor.getMonth()];
+          const label = document.createElement("label");
+          label.className = "gmg-day";
+          const input = document.createElement("input");
+          input.type = "radio";
+          input.name = "gmg-day";
+          input.value = `${cursor.getFullYear()}-${cursor.getMonth() + 1}-${cursor.getDate()}`;
+          input.dataset.gmgDayInput = "";
+          input.dataset.label = `${DAY_NAMES[cursor.getDay()]} ${cursor.getDate()} ${month}`;
+          input.dataset.hours = hours.label;
+          const strong = document.createElement("strong");
+          strong.textContent = `${hours.short} ${cursor.getDate()} ${month.slice(0, 3)}`;
+          const span = document.createElement("span");
+          span.textContent = hours.label;
+          label.append(input, strong, span);
+          frag.appendChild(label);
+          made += 1;
+        }
+        if (made > 0) {
+          daysBox.textContent = "";
+          daysBox.appendChild(frag);
+          daysBox.classList.add("is-dated");
+        }
+      }
+      bindDayInputs();
+
+      /* ---------- "our week": mark today ---------- */
+      const todayRow = $(`[data-gmg-week] [data-gmg-dow="${new Date().getDay()}"]`);
+      if (todayRow) {
+        todayRow.classList.add("is-today");
+        const dayCell = $(".gmg-week-day", todayRow);
+        if (dayCell) {
+          const tag = document.createElement("em");
+          tag.textContent = "Today";
+          dayCell.appendChild(tag);
+        }
+      }
+
+      /* ---------- hand-offs between sections ---------- */
+      $$("[data-gmg-pick-job]").forEach((link) => {
+        link.addEventListener("click", (ev) => {
+          ev.preventDefault();
+          pickJob(link.dataset.gmgPickJob);
+          goTo("job-card");
+        });
+      });
+
+      const setTopic = (value) => {
+        topicInputs.forEach((input) => { input.checked = input.value === value; });
+        syncChecked(topicInputs);
+      };
+      topicInputs.forEach((input) => input.addEventListener("change", () => syncChecked(topicInputs)));
+
+      $$("[data-gmg-topic]").forEach((link) => {
+        link.addEventListener("click", () => {
+          setTopic(link.dataset.gmgTopic);
+          if (notesField && !notesField.value.trim()) {
+            notesField.value = "I would like to know what used cars you have in stock.";
+          }
+        });
+      });
+
+      const jobCardText = () => {
+        const concern = currentConcern();
+        const lines = ["JOB CARD"];
+        lines.push(`Concern: ${concern ? `${concern.name} (${concern.kind.toLowerCase()})` : "Not picked"}`);
+        if (fields.vehicle && fields.vehicle.value.trim()) lines.push(`Vehicle: ${fields.vehicle.value.trim()}`);
+        if (fields.reg && fields.reg.value.trim()) lines.push(`Reg: ${fields.reg.value.trim().toUpperCase()}`);
+        const miles = tidyMileage(fields.mileage ? fields.mileage.value : "");
+        if (miles) lines.push(`Mileage: ${miles}`);
+        if (state.dayLabel) lines.push(`Preferred drop-off: ${state.dayLabel} (open ${state.dayHours})`);
+        lines.push("", "What I have noticed:", "");
+        return lines.join("\n");
+      };
+
+      const prefillBtn = $("[data-gmg-prefill]");
+      if (prefillBtn) {
+        prefillBtn.addEventListener("click", () => {
+          setTopic("The workshop");
+          if (notesField) notesField.value = jobCardText();
+          goTo("book");
+          const nameField = $("[data-gmg-name]");
+          if (nameField) window.setTimeout(() => nameField.focus({ preventScroll: true }), calm ? 0 : 520);
+        });
+      }
+
+      render();
+
+      /* ---------- enquiry form ---------- */
+      const form = $("[data-gmg-form]");
+      const statusEl = $("[data-gmg-status]");
+      if (form) {
+        form.addEventListener("submit", (e) => {
+          e.preventDefault();
+          if (!form.reportValidity()) return;
+          const fd = new FormData(form);
+          const name = String(fd.get("name") || "").trim();
+          const topic = String(fd.get("topic") || "The workshop");
+          const concern = currentConcern();
+          const notes = String(fd.get("notes") || "").trim();
+          const about =
+            topic === "The workshop" && concern && notes.indexOf("JOB CARD") === 0
+              ? `Job card: ${concern.name}`
+              : `Enquiry about ${topic.toLowerCase()}`;
+          const subject = `${about} (${name})`;
+          const body = [
+            `Name: ${name}`,
+            `Contact: ${String(fd.get("contact") || "").trim()}`,
+            `About: ${topic}`,
+            "",
+            notes || "No further details added.",
+          ].join("\n");
+
+          const ev = new CustomEvent("mm:enquiry", {
+            cancelable: true,
+            detail: {
+              to: GMG_EMAIL,
+              subject,
+              body,
+              url: `mailto:${GMG_EMAIL}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`,
+            },
+          });
+          const notHandled = window.dispatchEvent(ev);
+          if (notHandled && statusEl) {
+            statusEl.textContent = `Your enquiry is ready for ${GMG_EMAIL}. You can also phone us on ${GMG_PHONE}.`;
+          }
+        });
+      }
+    })();
+  </script>
+</ConceptLayout>

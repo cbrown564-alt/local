@@ -44,3 +44,20 @@ Wave 13 uses **no generated raster media**. Every picture is a hand-authored SVG
 - **Boarding kennels / cattery** — Mayobridge Boarding Kennels and Cattery (`mayobridgekennels.com`) and Ballykine Boarding Kennels (Ballynahinch) both have their own sites, but too little own-site text was indexed to build honestly.
 - **Print & signage** — New Century Print and Design, Embroid R Print and All 3 Studio (all Newry) surfaced only through directory listings.
 - **Rooney International Coach Hire** (Hilltown) — active on Companies House, no own website found.
+
+## Build notes — check these against the live sites before outreach
+
+All ten concepts were built on 10 December 2026 with hand-authored SVG illustrations standing in for photography (see the Wave 13 section of `research/image-provenance.md`). Beyond the rulings above, the builds introduced the following wording or logic that is inference rather than something read on the business's own pages:
+
+- **Seaforde Gardens** — adults labelled "Aged 17 and over" (inferred from child 3–16); garden zones described as part of a Gardens & Maze visit; the maze and garden plans are stylised, not surveyed.
+- **Cranfield Alpacas** — the matcher returns "Ask us first" for the Private Trek with under-12s or wheelchairs and for the Field Walk with wheelchairs or prams, because no rule is published; fleece colours and the lighthouse in the hero are drawing choices; "We planned to adopt one alpaca. We adopted eleven." paraphrases the business's own line.
+- **Charles Digney & Sons** — "Families are welcome to spend time with their loved one at our funeral home in Newry, and to sit down with us in private to make arrangements." is a paraphrase of the facilities list; the three funeral types are named without definitions.
+- **Downpatrick Racecourse** — course-map positions are schematic; the footer thanks Randox and Sean Graham Bookmakers as sponsors.
+- **The Shelbourne** — the collection calendar treats Monday to Saturday as working days and flags the first selectable day as short notice; the two-door diagram and frontage are invented.
+- **Turnip House** — felt workshop enquiries route to `elaine@turniphouse.com`, everything else to `info@turniphouse.com`; only the Castlewellan directions are used.
+- **Gilmores Garage** — the day picker starts from tomorrow and omits Sundays; the tyre-pressure warning light does not imply tyre sales or fitting.
+- **G Smyth Boats** — "Typical use" for the Maxus 9.2m ("Working boats, with several built for leisure use") is partly inference; the three supply levels are stated only for the Maxus 7.3m and 9.2m; the yard's position on the harbour plan is schematic.
+- **Kilmegan Cider** — group prices shown as "From £25" and "From £38" come from pages that look four to five years old, and current trading status was not confirmed by any 2026 source; Elderflower case size is shown as "ask us"; one generic sentence explains how a rack and cloth press works.
+- **East Coast Coaches** — vehicles and seat plans are scaled by seat count, not real dimensions; groups over 70 are offered a combination of vehicles computed from the published seat sizes.
+
+Local-area map spans were widened on several concepts so neighbouring towns stay inside the frame; marker notes give compass directions only, never drive times.

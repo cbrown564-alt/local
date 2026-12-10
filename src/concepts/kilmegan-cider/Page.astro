@@ -1,0 +1,767 @@
+---
+import fs from "node:fs";
+import path from "node:path";
+import ConceptLayout from "../_shell/ConceptLayout.astro";
+import LocalAreaMap from "../_shell/LocalAreaMap.astro";
+import {
+  KMC_AWARDS,
+  KMC_CIDERS,
+  KMC_CONTACT,
+  KMC_EXPERIENCES,
+  KMC_GROUP,
+  KMC_MAKING,
+  KMC_MAP_MARKERS,
+  KMC_STORY,
+} from "./content";
+import "./styles.css";
+
+const bottlesPath = path.resolve(
+  process.cwd(),
+  "public/media/concepts/kilmegan-cider/bottle-line-up.svg",
+);
+const inlineBottles = fs
+  .readFileSync(bottlesPath, "utf8")
+  .replace(/^<\?xml[^>]*>\s*/i, "")
+  .replace(/<!--[\s\S]*?-->/g, "")
+  .replace(
+    /<svg\b/,
+    '<svg class="kmc-bottles-svg" role="img" aria-label="Our four bottles standing in a row: Real Cider, Irish Farmhouse Cider, Elderflower Cider and Pure Apple Juice"',
+  );
+
+const firstCider = KMC_CIDERS[0];
+const firstExperience = KMC_EXPERIENCES[0];
+---
+
+<ConceptLayout
+  title="Kilmegan Cider — Real Cider from Dundrum, County Down"
+  slug="kilmegan-cider"
+  bodyClass="concept-page kmc-page"
+  businessName={KMC_CONTACT.businessName}
+  town="Dundrum"
+  bannerNote="The bottle, orchard and press pictures are illustrations standing in until photography is supplied. Enquiries prepare a message for andrew@kilmegancider.com."
+>
+  <header class="kmc-header">
+    <div class="kmc-header-inner">
+      <a class="kmc-brand" href="#top">
+        <svg class="kmc-brand-apple" viewBox="0 0 32 32" aria-hidden="true">
+          <path
+            d="M16 9C12 4 3 6 3 16C3 25 10 31 16 28C22 31 29 25 29 16C29 6 20 4 16 9Z"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.8"></path>
+          <path d="M16 9C16 5 17 3 20 1" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"
+          ></path>
+          <ellipse cx="13.6" cy="18" rx="1.3" ry="2.6" transform="rotate(14 13.6 18)" fill="currentColor"></ellipse>
+          <ellipse cx="18.4" cy="18" rx="1.3" ry="2.6" transform="rotate(-14 18.4 18)" fill="currentColor"></ellipse>
+        </svg>
+        <strong>Kilmegan Cider</strong>
+      </a>
+
+      <nav class="kmc-nav" aria-label="Primary">
+        <a href="#ciders">Our ciders</a>
+        <a href="#making">How we make it</a>
+        <a href="#orchard">The orchard</a>
+        <a href="#visit">Group visits</a>
+      </nav>
+
+      <div class="kmc-header-actions">
+        <a class="kmc-header-tel" href={KMC_CONTACT.phoneHref}>{KMC_CONTACT.phone}</a>
+        <a class="kmc-btn kmc-btn-gold kmc-header-cta" href="#enquire">Enquire</a>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="kmc-hero" aria-labelledby="kmc-hero-title">
+      <div class="kmc-wrap kmc-hero-inner">
+        <img
+          class="kmc-ornament"
+          src="/media/concepts/kilmegan-cider/apple-ornament.svg"
+          alt=""
+          width="480"
+          height="72"
+          loading="eager"
+          decoding="async"
+        />
+        <h1 id="kmc-hero-title">Real cider, made <em>for the purist.</em></h1>
+        <p class="kmc-hero-lead">
+          Pressed on a traditional rack and cloth press beside our garden orchard overlooking
+          Dundrum Bay. Four bottles, from fully dry to alcohol free.
+        </p>
+      </div>
+    </section>
+
+    <section class="kmc-ciders" id="ciders" aria-labelledby="kmc-ciders-title">
+      <div class="kmc-wrap kmc-finder" data-kmc-finder>
+        <h2 id="kmc-ciders-title">Find your cider, from dry to sweet.</h2>
+
+        <figure class="kmc-lineup">
+          <div class="kmc-bottles" data-kmc-lineup set:html={inlineBottles} />
+          <figcaption>Illustration: our four bottles, in order from driest to sweetest</figcaption>
+        </figure>
+
+        <div class="kmc-scale" role="radiogroup" aria-labelledby="kmc-ciders-title">
+          <span class="kmc-scale-end kmc-scale-end-dry" aria-hidden="true">Dry</span>
+          <span class="kmc-scale-end kmc-scale-end-sweet" aria-hidden="true">Sweet</span>
+          {
+            KMC_CIDERS.map((c, idx) => (
+              <label class="kmc-stop">
+                <input type="radio" name="kmc-stop" value={c.id} checked={idx === 0} data-kmc-stop />
+                <span class="kmc-stop-dot" aria-hidden="true" />
+                <span class="kmc-stop-text">
+                  <strong>{c.stop}</strong>
+                  <span>{c.name}</span>
+                </span>
+              </label>
+            ))
+          }
+        </div>
+
+        <div class="kmc-finder-detail">
+          <article class="kmc-label" aria-live="polite">
+            <h3 data-kmc-name>{firstCider.name}</h3>
+            <p class="kmc-label-tag">
+              <span data-kmc-stop-name>{firstCider.stop}</span>
+              <em data-kmc-tag>{firstCider.tagline}</em>
+            </p>
+            <p class="kmc-label-summary" data-kmc-summary>{firstCider.summary}</p>
+            <ul class="kmc-label-facts" data-kmc-facts>
+              {firstCider.facts.map((fact) => <li>{fact}</li>)}
+            </ul>
+            <dl class="kmc-label-spec">
+              <div>
+                <dt>Strength</dt>
+                <dd data-kmc-strength>{firstCider.strength}</dd>
+              </div>
+              <div>
+                <dt>Sold in</dt>
+                <dd data-kmc-pack>{firstCider.pack}</dd>
+              </div>
+            </dl>
+          </article>
+
+          <div class="kmc-request">
+            <h3>Your collection request</h3>
+            <p>
+              Our shop is pick-up only from the cidery, and deliveries are currently unavailable.
+              Build a request here and Andrew will confirm what is ready and what it costs.
+            </p>
+
+            <div class="kmc-stepper-row">
+              <span class="kmc-stepper-label" id="kmc-step-label">
+                Cases of <span data-kmc-step-name>{firstCider.name}</span>
+              </span>
+              <div class="kmc-stepper" role="group" aria-labelledby="kmc-step-label">
+                <button type="button" class="kmc-step" data-kmc-step="-1" aria-label="One case fewer">
+                  <span aria-hidden="true">−</span>
+                </button>
+                <output class="kmc-step-value" data-kmc-qty aria-live="polite">0</output>
+                <button type="button" class="kmc-step" data-kmc-step="1" aria-label="One case more">
+                  <span aria-hidden="true">+</span>
+                </button>
+              </div>
+            </div>
+
+            <div class="kmc-request-box" aria-live="polite">
+              <ul class="kmc-request-list" data-kmc-request></ul>
+              <p class="kmc-request-empty" data-kmc-empty>
+                Nothing added yet. Pick a bottle on the scale and add a case.
+              </p>
+              <p class="kmc-request-total" data-kmc-total hidden></p>
+            </div>
+
+            <button type="button" class="kmc-btn kmc-btn-gold" data-kmc-send>
+              Send collection request
+            </button>
+            <p class="kmc-request-status" role="status" data-kmc-request-status></p>
+            <p class="kmc-age">
+              <strong>18+</strong> Our ciders are for over 18s only. Please enjoy them responsibly.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="kmc-making" id="making" aria-labelledby="kmc-making-title">
+      <div class="kmc-wrap kmc-making-grid">
+        <figure class="kmc-plate kmc-plate-press">
+          <img
+            src="/media/concepts/kilmegan-cider/rack-and-cloth-press.svg"
+            alt="A rack and cloth press: cloth-wrapped layers of milled apple stacked between racks under a screw, with juice running into a tray and tub"
+            width="800"
+            height="1000"
+            loading="lazy"
+            decoding="async"
+          />
+          <figcaption>Illustration: a rack and cloth press at work</figcaption>
+        </figure>
+
+        <div class="kmc-making-copy">
+          <h2 id="kmc-making-title">Pressed the traditional way, on rack and cloth.</h2>
+          <p>
+            Milled apple is wrapped in cloths and stacked between racks, layer upon layer. Then the
+            press comes down and the juice runs out.
+          </p>
+
+          <ol class="kmc-steps">
+            {
+              KMC_MAKING.map((step) => (
+                <li>
+                  <h3>{step.title}</h3>
+                  <p>{step.text}</p>
+                </li>
+              ))
+            }
+          </ol>
+        </div>
+      </div>
+    </section>
+
+    <section class="kmc-orchard" id="orchard" aria-labelledby="kmc-orchard-title">
+      <div class="kmc-wrap">
+        <div class="kmc-orchard-head">
+          <img
+            class="kmc-ornament"
+            src="/media/concepts/kilmegan-cider/apple-ornament.svg"
+            alt=""
+            width="480"
+            height="72"
+            loading="lazy"
+            decoding="async"
+          />
+          <h2 id="kmc-orchard-title">“Under a wall of brambles, some twenty feet high.”</h2>
+          <p>That is how the old orchard beside our farmhouse came to light.</p>
+        </div>
+
+        <figure class="kmc-plate kmc-plate-orchard">
+          <img
+            src="/media/concepts/kilmegan-cider/old-orchard.svg"
+            alt="Old apple trees heavy with fruit beside a farmhouse, looking down over fields to Dundrum Bay, the dunes at the bar mouth and the mountains beyond"
+            width="1200"
+            height="800"
+            loading="lazy"
+            decoding="async"
+          />
+          <figcaption>Illustration: the old orchard, looking down to Dundrum Bay and the bar mouth</figcaption>
+        </figure>
+
+        <div class="kmc-story-grid">
+          <dl class="kmc-story">
+            {
+              KMC_STORY.map((moment) => (
+                <div>
+                  <dt>{moment.year}</dt>
+                  <dd>{moment.text}</dd>
+                </div>
+              ))
+            }
+          </dl>
+
+          <div class="kmc-awards">
+            <h3>Awards</h3>
+            <ul>
+              {
+                KMC_AWARDS.map((award) => (
+                  <li>
+                    <strong>{award.when}</strong>
+                    <span>{award.what}</span>
+                  </li>
+                ))
+              }
+            </ul>
+            <p>
+              Our cider maker is {KMC_CONTACT.ciderMaker}, who makes it with his wife Karen beside
+              our garden orchard overlooking Dundrum Bay.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="kmc-visit" id="visit" aria-labelledby="kmc-visit-title">
+      <div class="kmc-wrap">
+        <div class="kmc-visit-head">
+          <h2 id="kmc-visit-title">Bring a group to the orchard.</h2>
+          <p>
+            We welcome groups of {KMC_GROUP.min} to {KMC_GROUP.max} by arrangement. Choose a visit,
+            tell us your numbers and Andrew will reply.
+          </p>
+        </div>
+
+        <div class="kmc-visit-grid" data-kmc-visit>
+          <div class="kmc-visit-controls">
+            <div>
+              <span class="kmc-ctrl-label" id="kmc-exp-label">Which visit?</span>
+              <div class="kmc-segment" role="radiogroup" aria-labelledby="kmc-exp-label">
+                {
+                  KMC_EXPERIENCES.map((exp, idx) => (
+                    <label class="kmc-segment-opt">
+                      <input type="radio" name="kmc-exp" value={exp.id} checked={idx === 0} data-kmc-exp />
+                      <span>{exp.short}</span>
+                    </label>
+                  ))
+                }
+              </div>
+            </div>
+
+            <div>
+              <label class="kmc-ctrl-label" for="kmc-group-size">How many of you?</label>
+              <div class="kmc-stepper kmc-stepper-wide">
+                <button type="button" class="kmc-step" data-kmc-group-step="-1" aria-label="One person fewer">
+                  <span aria-hidden="true">−</span>
+                </button>
+                <input
+                  class="kmc-step-input"
+                  id="kmc-group-size"
+                  type="text"
+                  inputmode="numeric"
+                  autocomplete="off"
+                  value={KMC_GROUP.initial}
+                  aria-describedby="kmc-group-hint"
+                  data-kmc-group-size
+                />
+                <button type="button" class="kmc-step" data-kmc-group-step="1" aria-label="One person more">
+                  <span aria-hidden="true">+</span>
+                </button>
+              </div>
+              <p class="kmc-group-hint is-ok" id="kmc-group-hint" role="status" data-kmc-group-hint>
+                A group of {KMC_GROUP.initial} suits us well.
+              </p>
+            </div>
+
+            <div>
+              <label class="kmc-ctrl-label" for="kmc-group-when">When would suit you?</label>
+              <input
+                class="kmc-text-input"
+                id="kmc-group-when"
+                type="text"
+                autocomplete="off"
+                placeholder="A date, a month or a season"
+                data-kmc-group-when
+              />
+            </div>
+          </div>
+
+          <div class="kmc-visit-panel" aria-live="polite">
+            <h3 data-kmc-exp-name>{firstExperience.name}</h3>
+            <p class="kmc-visit-meta">
+              <span data-kmc-exp-duration>{firstExperience.duration}</span>
+              <span data-kmc-exp-price>{firstExperience.priceFrom}</span>
+            </p>
+            <ul class="kmc-visit-includes" data-kmc-exp-includes>
+              {firstExperience.includes.map((line) => <li>{line}</li>)}
+            </ul>
+            <p class="kmc-visit-note">We'll confirm the current price when you enquire.</p>
+            <button type="button" class="kmc-btn kmc-btn-gold" data-kmc-visit-send>
+              Enquire about this visit
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="kmc-enquire" id="enquire" aria-labelledby="kmc-enquire-title">
+      <div class="kmc-wrap kmc-enquire-grid">
+        <div class="kmc-enquire-copy">
+          <h2 id="kmc-enquire-title">Ask Andrew.</h2>
+          <p>
+            Visits and collections are by arrangement, so a message or a call is the best place to
+            start.
+          </p>
+
+          <dl class="kmc-contact">
+            <div>
+              <dt>Phone</dt>
+              <dd><a href={KMC_CONTACT.phoneHref}>{KMC_CONTACT.phone}</a></dd>
+            </div>
+            <div>
+              <dt>Email</dt>
+              <dd><a href={KMC_CONTACT.emailHref}>{KMC_CONTACT.email}</a></dd>
+            </div>
+            <div>
+              <dt>The cidery</dt>
+              <dd>{KMC_CONTACT.address}</dd>
+            </div>
+            <div>
+              <dt>Stockists</dt>
+              <dd>
+                Bottles can be collected from the cidery. Ask Andrew about stockists near you.
+              </dd>
+            </div>
+          </dl>
+        </div>
+
+        <form class="kmc-form" data-kmc-form novalidate>
+          <div class="kmc-form-row">
+            <label class="kmc-field">
+              <span>Your name</span>
+              <input type="text" name="name" required autocomplete="name" />
+            </label>
+            <label class="kmc-field">
+              <span>Email or phone</span>
+              <input type="text" name="contact" required autocomplete="email" />
+            </label>
+          </div>
+
+          <label class="kmc-field">
+            <span>What can we help with?</span>
+            <select name="topic" data-kmc-topic>
+              <option value="Collection request">A collection from the cidery</option>
+              <option value="Group visit">A group visit</option>
+              <option value="Stockists near me">Stockists near me</option>
+              <option value="General enquiry">Something else</option>
+            </select>
+          </label>
+
+          <label class="kmc-field">
+            <span>Your message</span>
+            <textarea
+              name="notes"
+              rows="7"
+              data-kmc-notes
+              placeholder="Tell us what you'd like to collect, or the group you'd like to bring."
+            ></textarea>
+          </label>
+
+          <button type="submit" class="kmc-btn kmc-btn-green">Send to Andrew</button>
+          <p class="kmc-form-status" role="status" aria-live="polite" data-kmc-status></p>
+        </form>
+      </div>
+    </section>
+
+    <section class="kmc-location" id="find-us" aria-label="Where to find the cidery">
+      <div class="kmc-wrap">
+        <LocalAreaMap
+          id="kmc-map"
+          kicker="Find the cidery"
+          businessName={KMC_CONTACT.businessName}
+          address={KMC_CONTACT.shortAddress}
+          lat={KMC_CONTACT.lat}
+          lon={KMC_CONTACT.lon}
+          tone="dark"
+          spanKm={16}
+          mapHref={KMC_CONTACT.mapsHref}
+          markers={KMC_MAP_MARKERS}
+        />
+      </div>
+    </section>
+  </main>
+
+  <footer class="kmc-footer">
+    <div class="kmc-wrap kmc-footer-inner">
+      <div>
+        <strong class="kmc-footer-brand">{KMC_CONTACT.businessName}</strong>
+        <p>{KMC_CONTACT.address}</p>
+        <p>Visits and collections by arrangement.</p>
+      </div>
+      <div class="kmc-footer-links">
+        <a href={KMC_CONTACT.phoneHref}>{KMC_CONTACT.phone}</a>
+        <a href={KMC_CONTACT.emailHref}>{KMC_CONTACT.email}</a>
+        <a href={KMC_CONTACT.mapsHref} target="_blank" rel="noopener noreferrer">Directions</a>
+      </div>
+      <p class="kmc-footer-age">For over 18s only. Please enjoy our cider responsibly.</p>
+    </div>
+  </footer>
+
+  <script
+    is:inline
+    define:vars={{
+      KMC_CIDERS,
+      KMC_EXPERIENCES,
+      KMC_GROUP,
+      KMC_EMAIL: KMC_CONTACT.email,
+      KMC_PHONE: KMC_CONTACT.phone,
+    }}
+  >
+    (() => {
+      const $ = (sel) => document.querySelector(sel);
+      const $$ = (sel) => [...document.querySelectorAll(sel)];
+      const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      const goTo = (id) => {
+        document.getElementById(id)?.scrollIntoView({ behavior: reduceMotion ? "auto" : "smooth" });
+      };
+
+      const notes = $("[data-kmc-notes]");
+      const topic = $("[data-kmc-topic]");
+      const blocks = { collection: "", visit: "" };
+      let lastPrefill = "";
+
+      const writePrefill = (topicValue) => {
+        const next = [blocks.collection, blocks.visit].filter(Boolean).join("\n\n");
+        if (notes) {
+          const current = notes.value;
+          if (lastPrefill && current.includes(lastPrefill)) {
+            notes.value = current.replace(lastPrefill, next);
+          } else {
+            notes.value = current.trim() ? `${next}\n\n${current.trim()}` : next;
+          }
+          lastPrefill = next;
+        }
+        if (topic) {
+          topic.value = topicValue;
+          topic.dispatchEvent(new Event("change", { bubbles: true }));
+        }
+        goTo("enquire");
+      };
+
+      /* Find your cider: dryness scale */
+      const lineup = $("[data-kmc-lineup]");
+      const stops = $$("[data-kmc-stop]");
+      const out = {
+        name: $("[data-kmc-name]"),
+        stop: $("[data-kmc-stop-name]"),
+        tag: $("[data-kmc-tag]"),
+        summary: $("[data-kmc-summary]"),
+        facts: $("[data-kmc-facts]"),
+        strength: $("[data-kmc-strength]"),
+        pack: $("[data-kmc-pack]"),
+        stepName: $("[data-kmc-step-name]"),
+        qty: $("[data-kmc-qty]"),
+      };
+      const requestList = $("[data-kmc-request]");
+      const requestEmpty = $("[data-kmc-empty]");
+      const requestTotal = $("[data-kmc-total]");
+      const requestStatus = $("[data-kmc-request-status]");
+      const MAX_CASES = 20;
+
+      const qty = {};
+      KMC_CIDERS.forEach((c) => {
+        qty[c.id] = 0;
+      });
+      let active = KMC_CIDERS[0];
+
+      const fillList = (el, lines) => {
+        if (!el) return;
+        el.innerHTML = "";
+        lines.forEach((line) => {
+          const li = document.createElement("li");
+          li.textContent = line;
+          el.appendChild(li);
+        });
+      };
+
+      const plural = (n, word) => `${n} ${word}${n === 1 ? "" : "s"}`;
+
+      const renderRequest = () => {
+        if (out.qty) out.qty.textContent = String(qty[active.id]);
+        if (!requestList) return;
+        requestList.innerHTML = "";
+        let total = 0;
+        KMC_CIDERS.forEach((c) => {
+          const n = qty[c.id];
+          if (!n) return;
+          total += n;
+          const li = document.createElement("li");
+          const text = document.createElement("span");
+          const count = document.createElement("strong");
+          count.textContent = `${n} × `;
+          text.appendChild(count);
+          text.appendChild(document.createTextNode(c.name));
+          const small = document.createElement("small");
+          small.textContent = c.unit;
+          text.appendChild(small);
+          const remove = document.createElement("button");
+          remove.type = "button";
+          remove.className = "kmc-request-remove";
+          remove.textContent = "Remove";
+          remove.setAttribute("aria-label", `Remove ${c.name} from your request`);
+          remove.addEventListener("click", () => {
+            qty[c.id] = 0;
+            renderRequest();
+          });
+          li.appendChild(text);
+          li.appendChild(remove);
+          requestList.appendChild(li);
+        });
+        if (requestEmpty) requestEmpty.hidden = total > 0;
+        if (requestTotal) {
+          requestTotal.hidden = total === 0;
+          requestTotal.textContent = `${plural(total, "case")} to collect from 40 Kilmegan Road.`;
+        }
+        if (total > 0 && requestStatus) requestStatus.textContent = "";
+      };
+
+      const selectCider = (id) => {
+        const found = KMC_CIDERS.find((c) => c.id === id);
+        if (!found) return;
+        active = found;
+        stops.forEach((radio) => {
+          radio.checked = radio.value === id;
+        });
+        if (out.name) out.name.textContent = found.name;
+        if (out.stop) out.stop.textContent = found.stop;
+        if (out.tag) out.tag.textContent = found.tagline;
+        if (out.summary) out.summary.textContent = found.summary;
+        if (out.strength) out.strength.textContent = found.strength;
+        if (out.pack) out.pack.textContent = found.pack;
+        if (out.stepName) out.stepName.textContent = found.name;
+        fillList(out.facts, found.facts);
+        if (lineup) {
+          KMC_CIDERS.forEach((c) => {
+            const bottle = lineup.querySelector(`#${c.bottleId}`);
+            if (!bottle) return;
+            bottle.classList.toggle("is-on", c.id === id);
+            bottle.classList.toggle("is-off", c.id !== id);
+          });
+        }
+        renderRequest();
+      };
+
+      stops.forEach((radio) => {
+        radio.addEventListener("change", () => {
+          if (radio.checked) selectCider(radio.value);
+        });
+      });
+
+      if (lineup) {
+        KMC_CIDERS.forEach((c) => {
+          lineup.querySelector(`#${c.bottleId}`)?.addEventListener("click", () => selectCider(c.id));
+        });
+      }
+
+      $$("[data-kmc-step]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const delta = Number(btn.dataset.kmcStep);
+          qty[active.id] = Math.max(0, Math.min(MAX_CASES, qty[active.id] + delta));
+          renderRequest();
+        });
+      });
+
+      $("[data-kmc-send]")?.addEventListener("click", () => {
+        const picked = KMC_CIDERS.filter((c) => qty[c.id] > 0);
+        if (picked.length === 0) {
+          if (requestStatus) requestStatus.textContent = "Add at least one case to your request first.";
+          return;
+        }
+        blocks.collection = [
+          "Collection request, to pick up from the cidery:",
+          ...picked.map((c) => `- ${qty[c.id]} × ${c.name} (${c.unit})`),
+          "Preferred collection day: ",
+        ].join("\n");
+        writePrefill("Collection request");
+      });
+
+      selectCider(active.id);
+
+      /* Group visit enquiry */
+      const expRadios = $$("[data-kmc-exp]");
+      const sizeInput = $("[data-kmc-group-size]");
+      const sizeHint = $("[data-kmc-group-hint]");
+      const whenInput = $("[data-kmc-group-when]");
+      const expOut = {
+        name: $("[data-kmc-exp-name]"),
+        duration: $("[data-kmc-exp-duration]"),
+        price: $("[data-kmc-exp-price]"),
+        includes: $("[data-kmc-exp-includes]"),
+      };
+      let activeExp = KMC_EXPERIENCES[0];
+
+      const readSize = () => {
+        const raw = String(sizeInput?.value || "").trim();
+        return /^\d+$/.test(raw) ? Number(raw) : NaN;
+      };
+
+      const checkSize = () => {
+        const n = readSize();
+        let ok = false;
+        let message = "";
+        if (Number.isNaN(n)) {
+          message = `Please enter a number between ${KMC_GROUP.min} and ${KMC_GROUP.max}.`;
+        } else if (n < KMC_GROUP.min) {
+          message = `Our visits need at least ${KMC_GROUP.min} people. You are ${KMC_GROUP.min - n} short.`;
+        } else if (n > KMC_GROUP.max) {
+          message = `${KMC_GROUP.max} is our largest group, so ${n} is ${n - KMC_GROUP.max} too many for one visit.`;
+        } else {
+          ok = true;
+          message = `A group of ${n} suits us well.`;
+        }
+        if (sizeHint) {
+          sizeHint.textContent = message;
+          sizeHint.classList.toggle("is-ok", ok);
+          sizeHint.classList.toggle("is-error", !ok);
+        }
+        if (sizeInput) sizeInput.setAttribute("aria-invalid", ok ? "false" : "true");
+        return ok;
+      };
+
+      const renderExp = () => {
+        if (expOut.name) expOut.name.textContent = activeExp.name;
+        if (expOut.duration) expOut.duration.textContent = activeExp.duration;
+        if (expOut.price) expOut.price.textContent = activeExp.priceFrom;
+        fillList(expOut.includes, activeExp.includes);
+      };
+
+      expRadios.forEach((radio) => {
+        radio.addEventListener("change", () => {
+          const found = KMC_EXPERIENCES.find((e) => e.id === radio.value);
+          if (!found || !radio.checked) return;
+          activeExp = found;
+          renderExp();
+        });
+      });
+
+      sizeInput?.addEventListener("input", checkSize);
+
+      $$("[data-kmc-group-step]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const delta = Number(btn.dataset.kmcGroupStep);
+          const current = readSize();
+          const base = Number.isNaN(current) ? KMC_GROUP.min : current;
+          if (sizeInput) sizeInput.value = String(Math.max(1, Math.min(99, base + delta)));
+          checkSize();
+        });
+      });
+
+      $("[data-kmc-visit-send]")?.addEventListener("click", () => {
+        if (!checkSize()) {
+          sizeInput?.focus();
+          return;
+        }
+        const when = String(whenInput?.value || "").trim();
+        blocks.visit = [
+          "Group visit enquiry:",
+          `- Visit: ${activeExp.name} (${activeExp.duration.toLowerCase()})`,
+          `- Group size: ${readSize()}`,
+          `- When would suit: ${when || "to be arranged"}`,
+        ].join("\n");
+        writePrefill("Group visit");
+      });
+
+      renderExp();
+      checkSize();
+
+      /* Enquiry form */
+      const form = $("[data-kmc-form]");
+      const statusEl = $("[data-kmc-status]");
+      form?.addEventListener("submit", (e) => {
+        e.preventDefault();
+        if (!form.reportValidity()) return;
+        const fd = new FormData(form);
+        const name = String(fd.get("name") || "").trim();
+        const about = String(fd.get("topic") || "General enquiry");
+        const subject = `Kilmegan Cider enquiry: ${about} (${name})`;
+        const body = [
+          `Name: ${name}`,
+          `Contact: ${fd.get("contact") || ""}`,
+          `About: ${about}`,
+          "",
+          String(fd.get("notes") || "").trim() || "No message added.",
+        ].join("\n");
+
+        const ev = new CustomEvent("mm:enquiry", {
+          cancelable: true,
+          detail: {
+            to: KMC_EMAIL,
+            subject,
+            body,
+            url: `mailto:${KMC_EMAIL}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`,
+          },
+        });
+        const notHandled = window.dispatchEvent(ev);
+        if (notHandled && statusEl) {
+          statusEl.textContent = `Your enquiry is ready for ${KMC_EMAIL}. You can also call Andrew on ${KMC_PHONE}.`;
+        }
+      });
+    })();
+  </script>
+</ConceptLayout>

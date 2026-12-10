@@ -1,0 +1,738 @@
+---
+import fs from "node:fs";
+import path from "node:path";
+import ConceptLayout from "../_shell/ConceptLayout.astro";
+import LocalAreaMap from "../_shell/LocalAreaMap.astro";
+import {
+  ECC_CONTACT,
+  ECC_DEFAULT_PASSENGERS,
+  ECC_DESTINATIONS,
+  ECC_FLEET,
+  ECC_HOURS,
+  ECC_MAP_MARKERS,
+  ECC_MAX_PASSENGERS,
+  ECC_PICKUP_TOWNS,
+  ECC_SERVICES,
+  ECC_TRIP_TYPES,
+  seatPlanSvg,
+} from "./content";
+import "./styles.css";
+
+const fleetSvgPath = path.resolve(
+  process.cwd(),
+  "public/media/concepts/east-coast-coaches/fleet-line-up.svg",
+);
+
+const initialPassengers = ECC_DEFAULT_PASSENGERS;
+const initialSize = ECC_FLEET.find((f) => f.seats >= initialPassengers) ?? ECC_FLEET[ECC_FLEET.length - 1];
+const initialSpare = initialSize.seats - initialPassengers;
+const initialTrip = ECC_TRIP_TYPES[0];
+
+const inlineFleetSvg = fs
+  .readFileSync(fleetSvgPath, "utf8")
+  .replace(/^<\?xml[^>]*>\s*/i, "")
+  .replace(
+    /<svg\b/,
+    `<svg class="ecc-fleet-svg" role="img" aria-label="Our seven vehicle sizes in side profile on one scale, with the ${initialSize.name} highlighted"`,
+  )
+  .replace(`id="${initialSize.svgId}"`, `id="${initialSize.svgId}" class="is-picked"`);
+
+const planTemplates: Record<string, string> = Object.fromEntries(
+  ECC_FLEET.map((f) => [String(f.seats), seatPlanSvg(f, 0)]),
+);
+const initialPlan = seatPlanSvg(initialSize, initialPassengers);
+const fleetForScript = ECC_FLEET.map(({ seats, name, xPct }) => ({ seats, name, xPct }));
+---
+
+<ConceptLayout
+  title="East Coast Coaches | Coach and minibus hire from Newry"
+  slug="east-coast-coaches"
+  bodyClass="concept-page ecc-page"
+  businessName={ECC_CONTACT.businessName}
+  town="Newry"
+  bannerNote="All imagery is illustration standing in until photography is supplied. Enquiries are prepared for info@eastcoastcoaches.com."
+>
+  <header class="ecc-header" data-ecc-header>
+    <div class="ecc-header-inner">
+      <a class="ecc-brand" href="#top">
+        <svg class="ecc-brand-mark" viewBox="0 0 40 40" aria-hidden="true">
+          <rect width="40" height="40" rx="11" fill="#0b1f42"></rect>
+          <circle cx="20" cy="21" r="9" fill="#ffcb3d"></circle>
+          <path d="M0 22h40v18H0z" fill="#0b1f42"></path>
+          <path d="M6 22h28" stroke="#fff" stroke-width="2.4" stroke-linecap="round"></path>
+          <path d="M7 30h5M17.5 30h5M28 30h5" stroke="#8fc8f3" stroke-width="2.4" stroke-linecap="round"></path>
+        </svg>
+        <span class="ecc-brand-text">
+          <strong>East Coast Coaches</strong>
+          <span>Newry, since 1988</span>
+        </span>
+      </a>
+
+      <nav class="ecc-nav" aria-label="Primary">
+        <a href="#quote">Size your coach</a>
+        <a href="#services">Services</a>
+        <a href="#about">Our story</a>
+        <a href="#enquire">Enquire</a>
+        <a href="#find-us">Find us</a>
+      </nav>
+
+      <div class="ecc-header-actions">
+        <a class="ecc-header-tel" href={ECC_CONTACT.phoneHref}>{ECC_CONTACT.phone}</a>
+        <a class="ecc-btn ecc-btn-yellow ecc-header-cta" href="#quote">Get a quote</a>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="ecc-hero" aria-labelledby="ecc-hero-title">
+      <div class="ecc-hero-sky">
+        <div class="ecc-wrap ecc-hero-copy">
+          <h1 id="ecc-hero-title">
+            The right coach<br /><mark>for your group.</mark>
+          </h1>
+          <p>
+            Family-run coach and minibus hire from Newry since 1988, with a fleet from 8 seats to 70.
+          </p>
+        </div>
+        <figure class="ecc-hero-scene">
+          <img
+            src="/media/concepts/east-coast-coaches/coast-road-hero.svg"
+            alt="One of our coaches on the coast road at sunrise, with Carlingford Lough and the Mournes behind"
+            width="2400"
+            height="680"
+            loading="eager"
+            decoding="async"
+          />
+          <figcaption>Illustration: our coach by Carlingford Lough</figcaption>
+        </figure>
+      </div>
+
+      <div class="ecc-wrap ecc-dock" id="quote">
+        <form class="ecc-quote" data-ecc-quote novalidate aria-labelledby="ecc-quote-title">
+          <div class="ecc-quote-fields">
+            <h2 id="ecc-quote-title">Who's travelling?</h2>
+            <div class="ecc-field-grid">
+              <div class="ecc-field">
+                <label for="ecc-pax">Passengers</label>
+                <div class="ecc-stepper">
+                  <button type="button" data-ecc-step="-1" aria-label="One fewer passenger">
+                    <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10" /></svg>
+                  </button>
+                  <input
+                    id="ecc-pax"
+                    type="number"
+                    inputmode="numeric"
+                    min="1"
+                    max={ECC_MAX_PASSENGERS}
+                    step="1"
+                    value={initialPassengers}
+                    data-mm-enhanced="1"
+                    data-ecc-pax
+                  />
+                  <button type="button" data-ecc-step="1" aria-label="One more passenger">
+                    <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M8 3v10" /></svg>
+                  </button>
+                </div>
+              </div>
+
+              <label class="ecc-field">
+                <span>Trip type</span>
+                <select id="ecc-trip" data-ecc-trip>
+                  {ECC_TRIP_TYPES.map((t) => <option value={t.id}>{t.label}</option>)}
+                </select>
+              </label>
+
+              <fieldset class="ecc-field ecc-seg">
+                <legend>Journey</legend>
+                <div class="ecc-seg-track">
+                  <label>
+                    <input type="radio" name="ecc-journey" value="Single" />
+                    <span>Single</span>
+                  </label>
+                  <label>
+                    <input type="radio" name="ecc-journey" value="Return" checked />
+                    <span>Return</span>
+                  </label>
+                </div>
+              </fieldset>
+
+              <label class="ecc-field">
+                <span>Date</span>
+                <input id="ecc-date" type="date" data-ecc-date />
+              </label>
+
+              <div class="ecc-field">
+                <label for="ecc-from">Pick-up town</label>
+                <input
+                  id="ecc-from"
+                  type="text"
+                  list="ecc-towns"
+                  autocomplete="off"
+                  placeholder="e.g. Newry"
+                  data-ecc-from
+                />
+                <datalist id="ecc-towns">
+                  {ECC_PICKUP_TOWNS.map((town) => <option value={town} />)}
+                </datalist>
+              </div>
+
+              <div class="ecc-field">
+                <label for="ecc-to">Destination</label>
+                <input
+                  id="ecc-to"
+                  type="text"
+                  list="ecc-places"
+                  autocomplete="off"
+                  placeholder="e.g. Dublin"
+                  data-ecc-to
+                />
+                <datalist id="ecc-places">
+                  {ECC_DESTINATIONS.map((place) => <option value={place} />)}
+                </datalist>
+              </div>
+            </div>
+            <p class="ecc-trip-hint" data-ecc-hint>{initialTrip.hint}</p>
+          </div>
+
+          <div class="ecc-quote-result">
+            <div aria-live="polite" aria-atomic="true">
+              <p class="ecc-result-for" data-ecc-result-for>For {initialPassengers} passengers</p>
+              <p class="ecc-result-vehicle" data-ecc-result-vehicle>{initialSize.name}</p>
+              <p class="ecc-result-note" data-ecc-result-note>
+                {initialSpare} seats spare. It is the smallest of our seven sizes that seats everyone.
+              </p>
+            </div>
+            <div class="ecc-result-action">
+              <button type="submit" class="ecc-btn ecc-btn-yellow">Add to my enquiry</button>
+              <p>We quote every trip individually, so you will not find prices here.</p>
+            </div>
+          </div>
+        </form>
+      </div>
+    </section>
+
+    <section class="ecc-fleet" id="fleet" aria-labelledby="ecc-fleet-title">
+      <div class="ecc-wrap">
+        <div class="ecc-section-head">
+          <h2 id="ecc-fleet-title">Seven sizes, from 8 seats to 70.</h2>
+          <p>
+            The vehicle lit up on the line is the smallest one that seats your whole group. Change
+            the passenger number above and it moves along.
+          </p>
+        </div>
+
+        <figure class="ecc-lineup">
+          <div class="ecc-lineup-scroll" data-ecc-lineup role="group" aria-label="Our fleet, smallest to largest">
+            <div class="ecc-lineup-inner">
+              <div class="ecc-lineup-art" data-ecc-fleet-art set:html={inlineFleetSvg} />
+              <ol class="ecc-lineup-labels">
+                {ECC_FLEET.map((f) => (
+                  <li
+                    class:list={[f.seats === initialSize.seats && "is-picked"]}
+                    style={`left:${f.xPct}%`}
+                    data-ecc-label={f.seats}
+                  >
+                    {f.seats} seats
+                  </li>
+                ))}
+              </ol>
+            </div>
+          </div>
+          <figcaption>Illustration: our seven vehicle sizes side by side, scaled by seat count</figcaption>
+        </figure>
+
+        <div class="ecc-fit">
+          <div class="ecc-fit-copy">
+            <h3 data-ecc-fit-title>{initialPassengers} passengers in our {initialSize.name}</h3>
+            <p data-ecc-fit-text>
+              Every yellow seat is one of your group, with {initialSpare} seats left free.
+            </p>
+            <ul class="ecc-key">
+              <li><span class="ecc-key-seat is-filled" aria-hidden="true"></span>Your passengers</li>
+              <li><span class="ecc-key-seat" aria-hidden="true"></span>Spare seats</li>
+            </ul>
+          </div>
+          <figure class="ecc-plan">
+            <div class="ecc-plan-stack" data-ecc-plans set:html={initialPlan} />
+            <figcaption>Illustration: your group in the seats. Seating layouts vary by vehicle.</figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <section class="ecc-services" id="services" aria-labelledby="ecc-services-title">
+      <div class="ecc-wrap">
+        <div class="ecc-section-head">
+          <h2 id="ecc-services-title">Hire us for the trip you have in mind.</h2>
+          <p>Coach and minibus travel for groups of every size, run from our Newry head office.</p>
+        </div>
+
+        <ul class="ecc-route">
+          {ECC_SERVICES.map((s) => (
+            <li class="ecc-stop">
+              <svg class="ecc-stop-pin" viewBox="0 0 28 38" aria-hidden="true">
+                <path d="M14 37S1.5 23.5 1.5 14a12.5 12.5 0 0 1 25 0C26.5 23.5 14 37 14 37z" />
+                <circle cx="14" cy="14" r="4.6" />
+              </svg>
+              <h3>{s.title}</h3>
+              <p>{s.body}</p>
+              <a href="#quote" data-ecc-preset={s.tripId}>{s.linkLabel}</a>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </section>
+
+    <section class="ecc-about" id="about" aria-labelledby="ecc-about-title">
+      <div class="ecc-wrap ecc-about-grid">
+        <h2 id="ecc-about-title">Family-run across three generations, on the road since 1988.</h2>
+        <div class="ecc-about-copy">
+          <img
+            class="ecc-ornament"
+            src="/media/concepts/east-coast-coaches/route-line.svg"
+            alt=""
+            width="320"
+            height="44"
+            loading="lazy"
+            decoding="async"
+          />
+          <p>
+            We are a trusted and long-established coach and bus company, with offices in both Newry
+            and Belfast.
+          </p>
+          <p>
+            Our head office is at Rivermount House on the Rathfriland Road in Newry. From here we
+            look after private hire, shore excursions, concert and event travel, and group journeys
+            across the UK and Ireland.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <section class="ecc-enquire" id="enquire" aria-labelledby="ecc-enquire-title">
+      <div class="ecc-wrap ecc-enquire-grid">
+        <div class="ecc-enquire-info">
+          <h2 id="ecc-enquire-title">Tell us the trip and we will come back with a quote.</h2>
+          <p>
+            Our office is open Monday to Friday. Send your details at any time and we will pick
+            them up when we are in.
+          </p>
+
+          <dl class="ecc-hours-list">
+            {ECC_HOURS.map((row) => (
+              <div>
+                <dt>{row.days}</dt>
+                <dd>{row.hours}</dd>
+              </div>
+            ))}
+          </dl>
+
+          <dl class="ecc-contact-list">
+            <div>
+              <dt>Newry head office</dt>
+              <dd><a href={ECC_CONTACT.phoneHref}>{ECC_CONTACT.phone}</a></dd>
+            </div>
+            <div>
+              <dt>Belfast office</dt>
+              <dd><a href={ECC_CONTACT.belfastPhoneHref}>{ECC_CONTACT.belfastPhone}</a></dd>
+            </div>
+            <div>
+              <dt>Email</dt>
+              <dd><a href={ECC_CONTACT.emailHref}>{ECC_CONTACT.email}</a></dd>
+            </div>
+            <div>
+              <dt>Address</dt>
+              <dd>{ECC_CONTACT.address}</dd>
+            </div>
+          </dl>
+        </div>
+
+        <form class="ecc-form" data-ecc-form novalidate>
+          <div class="ecc-form-row">
+            <div class="ecc-field">
+              <label for="ecc-name">Your name</label>
+              <input id="ecc-name" type="text" name="name" required autocomplete="name" />
+            </div>
+            <div class="ecc-field">
+              <label for="ecc-contact">Phone or email</label>
+              <input id="ecc-contact" type="text" name="contact" required autocomplete="email" />
+            </div>
+          </div>
+
+          <div class="ecc-field">
+            <label for="ecc-details">Trip details</label>
+            <textarea id="ecc-details" name="details" rows="8" data-ecc-details></textarea>
+            <p class="ecc-field-note" role="status" data-ecc-details-note>
+              These lines follow the quote builder above. Edit anything that is not right.
+            </p>
+          </div>
+
+          <div class="ecc-field">
+            <label for="ecc-notes">Anything else we should know</label>
+            <textarea
+              id="ecc-notes"
+              name="notes"
+              rows="3"
+              placeholder="Pick-up times, extra stops, luggage"
+            ></textarea>
+          </div>
+
+          <button type="submit" class="ecc-btn ecc-btn-navy">Prepare my enquiry</button>
+          <p class="ecc-status" role="status" aria-live="polite" data-ecc-status></p>
+        </form>
+      </div>
+    </section>
+
+    <section class="ecc-map" id="find-us" aria-label="Where to find our Newry head office">
+      <div class="ecc-wrap">
+        <LocalAreaMap
+          id="ecc-map"
+          kicker="Newry head office"
+          businessName={ECC_CONTACT.businessName}
+          address={ECC_CONTACT.address}
+          lat={ECC_CONTACT.lat}
+          lon={ECC_CONTACT.lon}
+          tone="light"
+          spanKm={20}
+          mapHref={ECC_CONTACT.mapsHref}
+          markers={ECC_MAP_MARKERS}
+        />
+      </div>
+    </section>
+  </main>
+
+  <footer class="ecc-footer">
+    <div class="ecc-wrap ecc-footer-grid">
+      <div>
+        <strong class="ecc-footer-brand">{ECC_CONTACT.businessName}</strong>
+        <p>Family-run coach and minibus hire since 1988, with offices in Newry and Belfast.</p>
+      </div>
+      <div>
+        <h2>Head office</h2>
+        <p>
+          {ECC_CONTACT.addressLines.map((line, i) => (
+            <>
+              {i > 0 && <br />}
+              {line}
+            </>
+          ))}
+        </p>
+      </div>
+      <div>
+        <h2>Talk to us</h2>
+        <p>
+          Newry <a href={ECC_CONTACT.phoneHref}>{ECC_CONTACT.phone}</a><br />
+          Belfast <a href={ECC_CONTACT.belfastPhoneHref}>{ECC_CONTACT.belfastPhone}</a><br />
+          <a href={ECC_CONTACT.emailHref}>{ECC_CONTACT.email}</a>
+        </p>
+      </div>
+      <div>
+        <h2>Office hours</h2>
+        <p>
+          Monday to Friday, 9am to 5pm<br />
+          Closed Saturday and Sunday
+        </p>
+      </div>
+    </div>
+  </footer>
+
+  <script
+    is:inline
+    define:vars={{
+      ECC_FLEET: fleetForScript,
+      ECC_PLANS: planTemplates,
+      ECC_TRIPS: ECC_TRIP_TYPES,
+      ECC_MAX: ECC_MAX_PASSENGERS,
+      ECC_EMAIL: ECC_CONTACT.email,
+      ECC_PHONE: ECC_CONTACT.phone,
+    }}
+  >
+    (() => {
+      const one = (sel) => document.querySelector(sel);
+      const all = (sel) => [...document.querySelectorAll(sel)];
+      const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+      /* Header picks up a white surface once it leaves the sky */
+      const header = one("[data-ecc-header]");
+      if (header) {
+        let queued = false;
+        const sync = () => {
+          queued = false;
+          header.classList.toggle("is-stuck", header.getBoundingClientRect().top <= 0 && window.scrollY > 4);
+        };
+        window.addEventListener(
+          "scroll",
+          () => {
+            if (queued) return;
+            queued = true;
+            requestAnimationFrame(sync);
+          },
+          { passive: true },
+        );
+        sync();
+      }
+
+      const paxInput = one("[data-ecc-pax]");
+      const tripSelect = one("[data-ecc-trip]");
+      const dateInput = one("[data-ecc-date]");
+      const fromInput = one("[data-ecc-from]");
+      const toInput = one("[data-ecc-to]");
+      const journeyRadios = all('input[name="ecc-journey"]');
+      const hintEl = one("[data-ecc-hint]");
+      const resultFor = one("[data-ecc-result-for]");
+      const resultVehicle = one("[data-ecc-result-vehicle]");
+      const resultNote = one("[data-ecc-result-note]");
+      const fleetArt = one("[data-ecc-fleet-art]");
+      const lineup = one("[data-ecc-lineup]");
+      const labels = all("[data-ecc-label]");
+      const fitTitle = one("[data-ecc-fit-title]");
+      const fitText = one("[data-ecc-fit-text]");
+      const plans = one("[data-ecc-plans]");
+      const quoteForm = one("[data-ecc-quote]");
+      const detailsField = one("[data-ecc-details]");
+      const detailsNote = one("[data-ecc-details-note]");
+      if (!paxInput || !tripSelect) return;
+
+      const sizes = ECC_FLEET.map((f) => f.seats);
+      const largest = sizes[sizes.length - 1];
+      const plural = (n, word) => `${n} ${word}${n === 1 ? "" : "s"}`;
+
+      if (dateInput) {
+        const now = new Date();
+        const pad = (n) => String(n).padStart(2, "0");
+        dateInput.min = `${now.getFullYear()}-${pad(now.getMonth() + 1)}-${pad(now.getDate())}`;
+      }
+
+      const readPassengers = () => {
+        const n = Math.round(Number(paxInput.value));
+        if (!Number.isFinite(n) || n < 1) return 1;
+        return Math.min(ECC_MAX, n);
+      };
+
+      /* Smallest single vehicle that fits; above the largest, the fewest
+         vehicles with the fewest empty seats. */
+      const chooseVehicles = (passengers) => {
+        const single = ECC_FLEET.find((f) => f.seats >= passengers);
+        if (single) return [single];
+        const count = Math.ceil(passengers / largest);
+        let best = null;
+        const walk = (start, left, sum, picked) => {
+          if (left === 0) {
+            if (sum >= passengers && (!best || sum < best.sum)) best = { sum, picked: picked.slice() };
+            return;
+          }
+          for (let i = start; i < ECC_FLEET.length; i++) {
+            picked.push(i);
+            walk(i, left - 1, sum + sizes[i], picked);
+            picked.pop();
+          }
+        };
+        walk(0, count, 0, []);
+        return best.picked.map((i) => ECC_FLEET[i]).sort((a, b) => b.seats - a.seats);
+      };
+
+      const journey = () => (journeyRadios.find((r) => r.checked) || {}).value || "Return";
+      const tripLabel = () => (ECC_TRIPS.find((t) => t.id === tripSelect.value) || ECC_TRIPS[0]).label;
+      const prettyDate = () => {
+        if (!dateInput || !dateInput.value) return "";
+        const d = new Date(`${dateInput.value}T12:00:00`);
+        if (Number.isNaN(d.getTime())) return "";
+        return d.toLocaleDateString("en-GB", { weekday: "long", day: "numeric", month: "long", year: "numeric" });
+      };
+
+      let detailsEdited = false;
+      let lastPickKey = "";
+
+      const detailsText = (passengers, picked, total) => {
+        const spare = total - passengers;
+        const vehicleLine =
+          picked.length === 1
+            ? `Vehicle size: ${picked[0].name} (${plural(spare, "seat")} spare)`
+            : `Vehicle size: over ${largest} passengers. Suggested combination ${picked.map((f) => f.seats).join(" + ")} = ${total} seats, to be confirmed`;
+        return [
+          `Passengers: ${passengers}`,
+          `Trip type: ${tripLabel()}`,
+          `Journey: ${journey()}`,
+          `Date: ${prettyDate() || "To be confirmed"}`,
+          `Pick-up: ${(fromInput && fromInput.value.trim()) || "To be confirmed"}`,
+          `Destination: ${(toInput && toInput.value.trim()) || "To be confirmed"}`,
+          vehicleLine,
+        ].join("\n");
+      };
+
+      const centreLineup = (xPct) => {
+        if (!lineup || lineup.scrollWidth <= lineup.clientWidth + 2) return;
+        const left = (lineup.scrollWidth * xPct) / 100 - lineup.clientWidth / 2;
+        lineup.scrollTo({ left: Math.max(0, left), behavior: reduceMotion ? "auto" : "smooth" });
+      };
+
+      const syncLineupFocus = () => {
+        if (!lineup) return;
+        if (lineup.scrollWidth > lineup.clientWidth + 2) lineup.setAttribute("tabindex", "0");
+        else lineup.removeAttribute("tabindex");
+      };
+
+      const render = (forceDetails) => {
+        const passengers = readPassengers();
+        const picked = chooseVehicles(passengers);
+        const total = picked.reduce((sum, f) => sum + f.seats, 0);
+        const spare = total - passengers;
+        const counts = {};
+        picked.forEach((f) => {
+          counts[f.seats] = (counts[f.seats] || 0) + 1;
+        });
+        const sumText = picked.map((f) => f.seats).join(" + ");
+
+        if (resultFor) resultFor.textContent = `For ${plural(passengers, "passenger")}`;
+        if (picked.length === 1) {
+          const fit = spare === 0 ? "Every seat filled." : `${plural(spare, "seat")} spare.`;
+          if (resultVehicle) resultVehicle.textContent = picked[0].name;
+          if (resultNote) resultNote.textContent = `${fit} It is the smallest of our seven sizes that seats everyone.`;
+          if (fitTitle) fitTitle.textContent = `${plural(passengers, "passenger")} in our ${picked[0].name}`;
+          if (fitText) {
+            fitText.textContent =
+              spare === 0
+                ? "Every yellow seat is one of your group, and the vehicle is full."
+                : `Every yellow seat is one of your group, with ${plural(spare, "seat")} left free.`;
+          }
+        } else {
+          if (resultVehicle) resultVehicle.textContent = `${sumText} seats`;
+          if (resultNote) {
+            resultNote.textContent = `That makes ${total} seats across ${picked.length} vehicles, ${spare === 0 ? "none" : spare} spare. A suggestion only: we confirm the best combination when we quote.`;
+          }
+          if (fitTitle) fitTitle.textContent = `${passengers} passengers across ${picked.length} vehicles`;
+          if (fitText) {
+            fitText.textContent = `${sumText} = ${total} seats, filling the largest vehicle first. Treat it as a starting point for us to confirm.`;
+          }
+        }
+
+        if (fleetArt) {
+          all("[data-ecc-fleet-art] [data-seats]").forEach((g) => {
+            g.classList.toggle("is-picked", Boolean(counts[g.getAttribute("data-seats")]));
+          });
+          const svg = fleetArt.querySelector("svg");
+          if (svg) {
+            svg.setAttribute(
+              "aria-label",
+              `Our seven vehicle sizes in side profile on one scale, with the ${picked.map((f) => f.name).join(" and ")} highlighted`,
+            );
+          }
+        }
+        labels.forEach((li) => {
+          const seats = li.getAttribute("data-ecc-label");
+          const n = counts[seats] || 0;
+          li.classList.toggle("is-picked", n > 0);
+          li.textContent = n > 1 ? `${n} × ${seats} seats` : `${seats} seats`;
+        });
+
+        const pickKey = picked.map((f) => f.seats).join("-");
+        if (plans) {
+          if (pickKey !== lastPickKey) plans.innerHTML = picked.map((f) => ECC_PLANS[String(f.seats)]).join("");
+          let left = passengers;
+          [...plans.querySelectorAll("svg")].forEach((svg, i) => {
+            const fleet = picked[i];
+            const here = Math.min(left, fleet.seats);
+            left -= here;
+            [...svg.querySelectorAll(".ecc-seat")].forEach((seat, n) => seat.classList.toggle("is-filled", n < here));
+            svg.setAttribute("aria-label", `${fleet.name} seen from above with ${here} of ${fleet.seats} seats filled`);
+          });
+        }
+        if (pickKey !== lastPickKey) {
+          lastPickKey = pickKey;
+          centreLineup(picked[0].xPct);
+        }
+
+        if (hintEl) hintEl.textContent = (ECC_TRIPS.find((t) => t.id === tripSelect.value) || ECC_TRIPS[0]).hint;
+
+        if (detailsField && (forceDetails || !detailsEdited)) {
+          detailsField.value = detailsText(passengers, picked, total);
+          detailsEdited = false;
+        }
+      };
+
+      all("[data-ecc-step]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const next = readPassengers() + Number(btn.getAttribute("data-ecc-step"));
+          paxInput.value = String(Math.max(1, Math.min(ECC_MAX, next)));
+          render(false);
+        });
+      });
+      paxInput.addEventListener("input", () => render(false));
+      paxInput.addEventListener("change", () => {
+        paxInput.value = String(readPassengers());
+        render(false);
+      });
+      [tripSelect, dateInput, fromInput, toInput, ...journeyRadios].forEach((el) => {
+        if (!el) return;
+        el.addEventListener("input", () => render(false));
+        el.addEventListener("change", () => render(false));
+      });
+      if (detailsField) {
+        detailsField.addEventListener("input", () => {
+          detailsEdited = true;
+        });
+      }
+
+      all("[data-ecc-preset]").forEach((link) => {
+        link.addEventListener("click", () => {
+          tripSelect.value = link.getAttribute("data-ecc-preset");
+          tripSelect.dispatchEvent(new Event("change", { bubbles: true }));
+        });
+      });
+
+      if (quoteForm) {
+        quoteForm.addEventListener("submit", (e) => {
+          e.preventDefault();
+          paxInput.value = String(readPassengers());
+          render(true);
+          if (detailsNote) detailsNote.textContent = "Your trip from the quote builder is in the box above. Add your name and we are ready.";
+          const target = document.getElementById("enquire");
+          if (target) target.scrollIntoView({ behavior: reduceMotion ? "auto" : "smooth", block: "start" });
+          const nameField = document.getElementById("ecc-name");
+          if (nameField) nameField.focus({ preventScroll: true });
+        });
+      }
+
+      window.addEventListener("resize", syncLineupFocus, { passive: true });
+      syncLineupFocus();
+      lastPickKey = "";
+      render(true);
+
+      /* Enquiry form */
+      const form = one("[data-ecc-form]");
+      const statusEl = one("[data-ecc-status]");
+      if (form) {
+        form.addEventListener("submit", (e) => {
+          e.preventDefault();
+          if (!form.reportValidity()) return;
+          const fd = new FormData(form);
+          const name = String(fd.get("name") || "").trim();
+          const notes = String(fd.get("notes") || "").trim();
+          const subject = `Coach hire enquiry: ${plural(readPassengers(), "passenger")}, ${tripLabel()} (${name})`;
+          const body = [
+            `Name: ${name}`,
+            `Contact: ${String(fd.get("contact") || "").trim()}`,
+            "",
+            String(fd.get("details") || "").trim(),
+            "",
+            `Notes: ${notes || "None"}`,
+          ].join("\n");
+
+          const ev = new CustomEvent("mm:enquiry", {
+            cancelable: true,
+            detail: {
+              to: ECC_EMAIL,
+              subject,
+              body,
+              url: `mailto:${ECC_EMAIL}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`,
+            },
+          });
+          const notHandled = window.dispatchEvent(ev);
+          if (notHandled && statusEl) {
+            statusEl.textContent = `Enquiry ready for ${ECC_EMAIL}, or call our Newry office on ${ECC_PHONE}.`;
+          }
+        });
+      }
+    })();
+  </script>
+</ConceptLayout>
