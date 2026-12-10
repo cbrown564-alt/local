@@ -3,9 +3,13 @@
 
 No network access, mail sending, baseline mutation, or automatic acceptance.
 Without --decisions this emits a candidate queue and zero accepted increments.
+It also creates a decisions.template.json without overwriting an existing one.
 With --decisions, a matching release/checksum manifest is mandatory. The JSON
 decision document contains baseline_commit, release, and a businesses mapping
 from slug to {accepted_ids: [...], note: str, withheld_contacts: {...}}.
+New templates also bind the baseline checksum and require approved_contacts:
+matching an identity alone leaves every novel contact withheld. Legacy pilot
+decisions without approved_contacts retain their original replay behaviour.
 """
 from __future__ import annotations
 
@@ -30,6 +34,7 @@ PLACEHOLDER_EMAILS = {
 SHARED_DOMAINS = {
     'facebook.com', 'instagram.com', 'twitter.com', 'x.com', 'linkedin.com',
     'youtube.com', 'tiktok.com', 'google.com', 'maps.google.com', 'wa.me',
+    'm.facebook.com', 'mbasic.facebook.com',
 }
 
 
@@ -220,16 +225,26 @@ def validate_decisions(baseline: dict, places_by_id: dict[str, dict], decisions:
             if ident in owner:
                 raise ValueError(f'Overture ID {ident} reused by {owner[ident]} and {slug}')
             owner[ident] = slug
-        withheld = review.get('withheld_contacts') or {}
-        if set(withheld) - set(KINDS):
-            raise ValueError(f'{slug}: unknown withheld contact kind')
-        for kind, values in withheld.items():
-            if not isinstance(values, list):
-                raise ValueError(f'{slug}: withheld {kind} must be a list')
-            found = set().union(*(normalized_values(kind, places_by_id[i].get(kind)) for i in ids))
-            normalized = normalized_values(kind, values)
-            if len(normalized) != len(values) or normalized - found:
-                raise ValueError(f'{slug}: withheld {kind} contains invalid, duplicated or absent contact values')
+        checked = {}
+        for field in ('withheld_contacts', 'approved_contacts'):
+            if field not in review:
+                continue
+            contacts = review[field]
+            label = field.removesuffix('_contacts')
+            if not isinstance(contacts, dict) or set(contacts) - set(KINDS):
+                raise ValueError(f'{slug}: {label} contacts must map known contact kinds to lists')
+            checked[field] = {}
+            for kind, values in contacts.items():
+                if not isinstance(values, list) or not all(isinstance(value, str) for value in values):
+                    raise ValueError(f'{slug}: {label} {kind} must be a list of strings')
+                found = set().union(*(normalized_values(kind, places_by_id[i].get(kind)) for i in ids))
+                normalized = normalized_values(kind, values)
+                if len(normalized) != len(values) or normalized - found:
+                    raise ValueError(f'{slug}: {label} {kind} contains invalid, duplicated or absent contact values')
+                checked[field][kind] = normalized
+        for kind in KINDS:
+            if checked.get('approved_contacts', {}).get(kind, set()) & checked.get('withheld_contacts', {}).get(kind, set()):
+                raise ValueError(f'{slug}: approved and withheld {kind} overlap')
     return reviews
 
 
@@ -244,6 +259,8 @@ def compare_business(business: dict, places_by_id: dict[str, dict], review: dict
     for kind in KINDS:
         existing = normalized_values(kind, business.get(kind))
         withheld = normalized_values(kind, ((review or {}).get('withheld_contacts') or {}).get(kind))
+        explicit_approval = review is not None and 'approved_contacts' in review
+        approved = normalized_values(kind, ((review or {}).get('approved_contacts') or {}).get(kind))
         evidence = {}
         invalid = []
         for ident in accepted_ids:
@@ -261,6 +278,10 @@ def compare_business(business: dict, places_by_id: dict[str, dict], review: dict
                 if not any(p['place_id'] == ident for p in item['provenance']):
                     item['provenance'].append({'place_id': ident, 'sources': row.get('sources'), 'operating_status': row.get('operating_status'), 'confidence': row.get('confidence')})
         result['baseline'][kind] = sorted(existing)
+        if explicit_approval:
+            # Identity acceptance does not verify a contact. Existing baseline
+            # facts remain known; novel values need individual approval.
+            withheld = (withheld | (set(evidence) - approved)) - existing
         result['added'][kind] = [evidence[v] for v in sorted(set(evidence) - existing - withheld)]
         result['already_known'][kind] = sorted((set(evidence) & existing) - withheld)
         result['withheld'][kind] = [evidence[v] for v in sorted(set(evidence) & withheld)]
@@ -320,7 +341,9 @@ def main() -> int:
     args = parser.parse_args()
     if not 1 <= args.candidate_limit <= 50:
         parser.error('--candidate-limit must be between 1 and 50')
-    baseline = json.loads(args.baseline.read_text(encoding='utf-8'))
+    baseline_raw = args.baseline.read_bytes()
+    baseline_checksum = hashlib.sha256(baseline_raw).hexdigest()
+    baseline = json.loads(baseline_raw)
     slugs = [b['slug'] for b in baseline['businesses']]
     if len(slugs) != len(set(slugs)):
         parser.error('Baseline business slugs must be unique')
@@ -340,8 +363,11 @@ def main() -> int:
     if args.decisions:
         if not manifest:
             parser.error('--decisions requires a source manifest with release, records and sha256')
+        decisions = json.loads(args.decisions.read_text())
+        if 'baseline_sha256' in decisions and decisions['baseline_sha256'] != baseline_checksum:
+            parser.error('Decisions baseline_sha256 does not match baseline')
         try:
-            reviews = validate_decisions(baseline, places_by_id, json.loads(args.decisions.read_text()), manifest)
+            reviews = validate_decisions(baseline, places_by_id, decisions, manifest)
         except ValueError as error:
             parser.error(str(error))
     prepared = [prepare_place(place) for place in places]
@@ -350,10 +376,25 @@ def main() -> int:
     report = {
         'baseline_commit': baseline['baseline_commit'], 'release': manifest.get('release'),
         'generated_at': datetime.now(timezone.utc).isoformat(),
-        'places_sha256': checksum, 'baseline_sha256': hashlib.sha256(args.baseline.read_bytes()).hexdigest(),
+        'places_sha256': checksum, 'baseline_sha256': baseline_checksum,
         'source_manifest': manifest, 'summary': summarize(results), 'businesses': results,
     }
     args.out_dir.mkdir(parents=True, exist_ok=True)
+    if not args.decisions:
+        template = {
+            'baseline_commit': baseline['baseline_commit'], 'baseline_sha256': baseline_checksum,
+            'release': manifest.get('release'), 'places_sha256': checksum,
+            'businesses': {
+                b['slug']: {'accepted_ids': [], 'note': '',
+                            'approved_contacts': {kind: [] for kind in KINDS}}
+                for b in baseline['businesses']
+            },
+        }
+        try:
+            with (args.out_dir / 'decisions.template.json').open('x', encoding='utf-8') as stream:
+                stream.write(json.dumps(template, ensure_ascii=False, indent=2) + '\n')
+        except FileExistsError:
+            pass  # Never erase review work when regenerating the candidate queue.
     for filename, value in (('comparison.json', report), ('candidate-review.json', {'baseline_commit': baseline['baseline_commit'], 'release': manifest.get('release'), 'places_sha256': checksum, 'businesses': candidates})):
         (args.out_dir / filename).write_text(json.dumps(value, ensure_ascii=False, indent=2) + '\n', encoding='utf-8')
     with (args.out_dir / 'comparison.csv').open('w', newline='', encoding='utf-8') as stream:

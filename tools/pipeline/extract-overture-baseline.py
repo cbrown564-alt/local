@@ -20,6 +20,7 @@ EMAIL = re.compile(r"(?<![\w.+-])[A-Za-z0-9_+.-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}(?
 PHONE = re.compile(r"(?<![\d.])(?:\+44|0044|0(?:28|48|7\d))[\d ()-]{7,20}\d(?!\d)")
 POSTCODE = re.compile(r'\bBT\d{1,2}\s*\d[A-Z]{2}\b', re.I)
 SOCIAL = re.compile(r'https?://(?:www\.)?(?:facebook\.com|instagram\.com|linkedin\.com|x\.com|twitter\.com|wa\.me)/[^\s"<>`\\)]+')
+ENRICHMENT_REPORT = re.compile(r'research/demand/overture-\d{4}-\d{2}-\d{2}/(?:[^/]+/)?comparison\.json')
 EXCLUDED_EMAILS = {
     'john.doe@gmail.com': 'Explicit website placeholder, not a business contact',
     'info@mysite.com': 'Explicit Wix placeholder, not a business contact',
@@ -151,7 +152,7 @@ def main():
                 inventories[path] = data
     prior_enrichments = {
         path: json.loads(read(path)) for path in paths
-        if re.fullmatch(r'research/demand/overture-\d{4}-\d{2}-\d{2}/comparison\.json', path)
+        if ENRICHMENT_REPORT.fullmatch(path)
     }
     for row in rows:
         sections = row.pop('_sections')

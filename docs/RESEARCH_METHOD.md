@@ -13,6 +13,7 @@ This is a source-bounded public-listing census. It cannot prove that every tradi
 1. OpenStreetMap Overpass: named `shop`, `amenity`, `office`, `craft`, `tourism`, `leisure`, and `healthcare` features within the two radii.
 2. Google Maps: the complete visible result list returned by one broad “businesses in [town], County Down” search per town on 17 July 2026.
 3. Newcastle County Down local directory: visible Food, Pubs/Clubs, Accommodation, Shops, and Services category listings.
+4. Overture Maps Places: a bounded, release-pinned enrichment pass on named candidates, using the early step below. Overture records supply contact and identity leads; they do not establish that a business is currently trading.
 
 Each record stores its source URLs and the research date. A generated Google Maps search URL is labelled separately from a verified direct Maps listing.
 
@@ -21,6 +22,41 @@ Each record stores its source URLs and the research date. A generated Google Map
 Public website, email, phone, address, social profile, and location fields are taken from the named source. Website state is classified as no site found, social-only, HTTP, HTTPS, or needs review.
 
 Google ratings and review counts are blank unless directly observed on the Maps listing. A blank metric means “not collected”, not zero.
+
+## Early enrichment: Overture before manual contact searches
+
+For each new batch, use this order: **discover and deduplicate candidates →
+freeze known contacts → Overture enrichment → targeted manual verification
+and gap filling → shortlist selection**. Run the same check when refreshing
+an existing batch, comparing against previously accepted contacts.
+
+The [Overture runbook](../research/demand/overture-enrichment.md) provides the
+input template, commands and review contract. `prepare-overture-batch.py`
+accepts arbitrary batch sizes and optional wave numbers; the older
+`extract-overture-baseline.py` is for replaying the waves 8–12 pilot.
+
+1. Capture each candidate's stable slug, name and available identity anchors
+   (domain, known phone/email, postcode or coordinates), plus already-known
+   contacts and their sources. Freeze this before querying Overture.
+2. Query the current official release within the batch's geographic bounds,
+   or reuse a matching cached extract. Retain its release, retrieval time,
+   checksum and provider sources.
+3. Review identity using name, domain, known contacts and address together.
+   A score or a nearby pin never accepts a match. Keep branches and related
+   businesses separate; reject closed or contradictory records.
+4. Check each new contact on a current first-party page and record its purpose
+   and checked date. The new-batch decision template withholds novel values
+   until explicitly approved. Preserve existing primary contacts; write
+   accepted additions and unresolved candidates separately.
+5. Continue manual research for missing contacts, uncertain matches, current
+   trading evidence and decision-makers. Record a source failure or no match
+   without treating it as closure or stopping the batch.
+
+Overture enrichment does not advance a demand rung or replace the verification
+stage below. Track verified new emails/phones, first-channel gaps filled and
+review time per useful addition, using the frozen baseline. The
+[10 December pilot](../research/demand/overture-2026-12-10/README.md) supplies
+the evidence for adopting this step.
 
 ## Publish bar for aggregate lit/dark claims
 
