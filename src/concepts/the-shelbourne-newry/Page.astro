@@ -1,0 +1,860 @@
+---
+import ConceptLayout from "../_shell/ConceptLayout.astro";
+import LocalAreaMap from "../_shell/LocalAreaMap.astro";
+import {
+  SHB_AWARD_BAKES,
+  SHB_CAKE_TYPES,
+  SHB_CONTACT,
+  SHB_DISHES,
+  SHB_ENQUIRY_TOPICS,
+  SHB_ENTRANCES,
+  SHB_FLAVOURS,
+  SHB_MAP_MARKERS,
+  SHB_NOTICE,
+  SHB_OCCASIONS,
+  SHB_OPENING,
+} from "./content";
+import "./styles.css";
+
+const firstOccasion = SHB_OCCASIONS[0];
+const firstType = SHB_CAKE_TYPES[0];
+const firstFlavour = SHB_FLAVOURS[0];
+const [hillDoor, margaretDoor] = SHB_ENTRANCES;
+---
+
+<ConceptLayout
+  title="The Shelbourne Bakery & Restaurant · Family baking since 1906 · Hill Street, Newry"
+  slug="the-shelbourne-newry"
+  bodyClass="concept-page shb-page"
+  businessName={SHB_CONTACT.businessName}
+  town="Newry"
+  bannerNote="The bakery window, cake, frontage and rosette pictures are illustrations standing in until photography is supplied. Cake order requests are prepared for sales@shelbournebakery.com."
+>
+  <header class="shb-header">
+    <div class="shb-header-inner">
+      <a class="shb-brand" href="#top">
+        <svg class="shb-brand-mark" viewBox="0 0 44 44" aria-hidden="true" focusable="false">
+          <circle cx="22" cy="22" r="22" fill="#B4174C"></circle>
+          <path d="M11 31h22v-7H11zM14.5 24h15v-6h-15zM18 18h8v-5h-8z" fill="#FFF7EA"></path>
+          <path d="M11 28.5h22M14.5 21.8h15" stroke="#B4174C" stroke-width="1.4"></path>
+          <circle cx="22" cy="10.6" r="2" fill="#FFF7EA"></circle>
+          <path d="M9 33.5h26" stroke="#FFF7EA" stroke-width="1.8" stroke-linecap="round"></path>
+        </svg>
+        <span class="shb-brand-text">
+          <strong>The Shelbourne</strong>
+          <span>Bakery &amp; Restaurant, Newry</span>
+        </span>
+      </a>
+
+      <nav class="shb-nav" aria-label="Primary">
+        <a href="#cakes">Cake orders</a>
+        <a href="#awards">Awards</a>
+        <a href="#restaurant">Restaurant</a>
+        <a href="#building">Our building</a>
+        <a href="#find">Find us</a>
+      </nav>
+
+      <div class="shb-header-actions">
+        <a class="shb-tel" href={SHB_CONTACT.phoneHref}>{SHB_CONTACT.phone}</a>
+        <a class="shb-btn shb-btn-primary shb-header-cta" href="#cakes">Order a cake</a>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="shb-hero" aria-labelledby="shb-hero-title">
+      <div class="shb-fascia">
+        <div class="shb-wrap">
+          <div class="shb-fascia-board">
+            <h1 id="shb-hero-title">
+              Family baking <br class="shb-h1-br" /><mark>since 1906</mark>
+            </h1>
+          </div>
+        </div>
+      </div>
+
+      <figure class="shb-window">
+        <img
+          src="/media/concepts/the-shelbourne-newry/bakery-window.svg"
+          alt="Illustration of a bakery window: batch, pan and wheaten loaves, an apple tart, a three-tier wedding cake, pastry slices, cup cakes and a football novelty cake on a long shelf"
+          width="1600"
+          height="520"
+          loading="eager"
+          decoding="async"
+        />
+        <figcaption>Illustration: our window on Hill Street</figcaption>
+      </figure>
+
+      <div class="shb-riser">
+        <div class="shb-wrap shb-riser-inner">
+          <p>
+            Award-winning breads, puff pastry and apple tarts, celebration cakes made to order, and
+            a fully licensed restaurant with over 200 seats at 69 Hill Street.
+          </p>
+          <a class="shb-btn shb-btn-mint" href="#cakes">Start a cake order</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="shb-section shb-cakes" id="cakes" aria-labelledby="shb-cakes-title">
+      <div class="shb-wrap">
+        <div class="shb-section-head">
+          <h2 id="shb-cakes-title">Order a cake for the <mark>big day</mark>.</h2>
+          <p>
+            Pick the occasion, the cake and a collection day. We confirm the price and every detail
+            with you when you order. If the cake you have in mind is not one you have seen in our
+            shop, ask: we can make it on request.
+          </p>
+        </div>
+
+        <div class="shb-builder">
+          <div class="shb-steps">
+            <fieldset class="shb-step">
+              <legend><span class="shb-step-n" aria-hidden="true">1</span>What is the occasion?</legend>
+              <div class="shb-chips">
+                {SHB_OCCASIONS.map((o, i) => (
+                  <label class="shb-chip">
+                    <input type="radio" name="shb-occasion" value={o.id} checked={i === 0} />
+                    <span>{o.label}</span>
+                  </label>
+                ))}
+              </div>
+            </fieldset>
+
+            <fieldset class="shb-step">
+              <legend><span class="shb-step-n" aria-hidden="true">2</span>Which cake?</legend>
+              <div class="shb-types">
+                {SHB_CAKE_TYPES.map((t, i) => (
+                  <label class="shb-type">
+                    <input type="radio" name="shb-type" value={t.id} checked={i === 0} />
+                    <span class="shb-type-body">
+                      <strong>{t.label}</strong>
+                      <span>{t.blurb}</span>
+                      <span class="shb-type-cost">{t.price}</span>
+                    </span>
+                  </label>
+                ))}
+              </div>
+
+              <div class="shb-flavours" data-shb-flavours>
+                <p class="shb-sub-label" id="shb-flavour-label">Choose your sponge</p>
+                <div class="shb-flavour-grid" role="radiogroup" aria-labelledby="shb-flavour-label">
+                  {SHB_FLAVOURS.map((f, i) => (
+                    <label class="shb-flavour">
+                      <input type="radio" name="shb-flavour" value={f.id} checked={i === 0} />
+                      <img src={f.image} alt={f.alt} width="240" height="240" loading="lazy" decoding="async" />
+                      <span>{f.label}</span>
+                    </label>
+                  ))}
+                </div>
+              </div>
+              <p class="shb-hint shb-flavour-alt" data-shb-flavour-alt hidden>
+                Tell us the flavour, the theme and the finish you have in mind in your note below.
+              </p>
+            </fieldset>
+
+            <fieldset class="shb-step">
+              <legend><span class="shb-step-n" aria-hidden="true">3</span>About how many guests?</legend>
+              <div class="shb-stepper">
+                <button type="button" data-shb-guests-step="-5" aria-label="Five fewer guests">
+                  <span aria-hidden="true">&minus;</span>
+                </button>
+                <input
+                  type="number"
+                  inputmode="numeric"
+                  min="2"
+                  max="500"
+                  step="1"
+                  value="20"
+                  aria-label="Approximate number of guests"
+                  data-shb-guests
+                />
+                <button type="button" data-shb-guests-step="5" aria-label="Five more guests">
+                  <span aria-hidden="true">+</span>
+                </button>
+              </div>
+              <p class="shb-hint">A rough number is fine. It helps us advise you on size.</p>
+            </fieldset>
+
+            <fieldset class="shb-step">
+              <legend><span class="shb-step-n" aria-hidden="true">4</span>Which day would you like to collect?</legend>
+              <div class="shb-collect">
+                <div class="shb-cal">
+                  <div class="shb-cal-head">
+                    <button type="button" data-shb-cal-prev aria-label="Previous month">
+                      <svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="M10 3 5 8l5 5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path></svg>
+                    </button>
+                    <p class="shb-cal-month" data-shb-cal-month aria-live="polite"></p>
+                    <button type="button" data-shb-cal-next aria-label="Next month">
+                      <svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="m6 3 5 5-5 5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path></svg>
+                    </button>
+                  </div>
+                  <div class="shb-cal-dow" aria-hidden="true">
+                    <span>Mon</span><span>Tue</span><span>Wed</span><span>Thu</span><span>Fri</span><span>Sat</span><span>Sun</span>
+                  </div>
+                  <div class="shb-cal-grid" role="group" aria-label="Collection day" data-shb-cal-grid></div>
+                  <noscript>
+                    <p class="shb-hint">Tell us your collection day in the order form below.</p>
+                  </noscript>
+                </div>
+
+                <div class="shb-notice">
+                  <p class="shb-notice-rule">{SHB_NOTICE.rule}</p>
+                  <p data-shb-notice-dates>Working days are Monday to Saturday.</p>
+                  <ul class="shb-key">
+                    <li><span class="shb-key-dot shb-key-ok" aria-hidden="true"></span>Free to request</li>
+                    <li><span class="shb-key-dot shb-key-short" aria-hidden="true"></span>Short notice, ring us first</li>
+                    <li><span class="shb-key-dot shb-key-off" aria-hidden="true"></span>Too soon, or a Sunday</li>
+                  </ul>
+                  <p class="shb-hint">
+                    These days are a guide. We confirm your collection day when we reply. For a
+                    Sunday, ring us on <a href={SHB_CONTACT.phoneHref}>{SHB_CONTACT.phone}</a>.
+                  </p>
+                </div>
+              </div>
+            </fieldset>
+
+            <div class="shb-step shb-step-last">
+              <label class="shb-legend" for="shb-note">
+                <span class="shb-step-n" aria-hidden="true">5</span>Inscription or design note
+              </label>
+              <textarea
+                id="shb-note"
+                rows="3"
+                maxlength="400"
+                placeholder="The words for the top, colours, a theme, anything we should know"
+                data-shb-note></textarea>
+            </div>
+          </div>
+
+          <aside class="shb-docket" aria-labelledby="shb-docket-title">
+            <div class="shb-docket-paper">
+              <div class="shb-docket-head">
+                <h3 id="shb-docket-title">Your cake order</h3>
+                <img
+                  src={firstFlavour.image}
+                  alt=""
+                  width="240"
+                  height="240"
+                  decoding="async"
+                  data-shb-docket-img
+                />
+              </div>
+              <dl class="shb-docket-lines" aria-live="polite">
+                <div>
+                  <dt>Occasion</dt>
+                  <dd data-shb-out="occasion">{firstOccasion.label}</dd>
+                </div>
+                <div>
+                  <dt>Cake</dt>
+                  <dd data-shb-out="cake">{firstType.label}, {firstFlavour.label}</dd>
+                </div>
+                <div>
+                  <dt>Guests</dt>
+                  <dd data-shb-out="guests">About 20</dd>
+                </div>
+                <div>
+                  <dt>Collection</dt>
+                  <dd data-shb-out="collection">Choose a day on the calendar</dd>
+                </div>
+                <div>
+                  <dt>Note</dt>
+                  <dd data-shb-out="note">Nothing added yet</dd>
+                </div>
+                <div class="shb-docket-cost">
+                  <dt>Price</dt>
+                  <dd data-shb-out="price">{firstType.price}</dd>
+                </div>
+              </dl>
+              <div class="shb-docket-actions">
+                <button type="button" class="shb-btn shb-btn-primary" data-shb-send>
+                  Add this to my order request
+                </button>
+                <p>
+                  Or ring us on <a href={SHB_CONTACT.phoneHref}>{SHB_CONTACT.phone}</a>
+                </p>
+              </div>
+            </div>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <section class="shb-section shb-awards" id="awards" aria-labelledby="shb-awards-title">
+      <div class="shb-wrap shb-awards-grid">
+        <figure class="shb-rosette">
+          <img
+            src="/media/concepts/the-shelbourne-newry/bakex-rosette.svg"
+            alt="Illustration of a pleated prize rosette with a wheat ear at its centre"
+            width="400"
+            height="480"
+            loading="lazy"
+            decoding="async"
+          />
+          <figcaption>Illustration: a prize rosette</figcaption>
+        </figure>
+        <div class="shb-awards-copy">
+          <h2 id="shb-awards-title">Over 25 awards, eight of them <mark>first prizes</mark>.</h2>
+          <p>
+            We won them at the Bakex All Ireland Bakery Competitions, and three of our bakes carry
+            the honours.
+          </p>
+          <ul class="shb-award-bakes" aria-label="Our award-winning bakes">
+            {SHB_AWARD_BAKES.map((bake) => <li>{bake}</li>)}
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="shb-section shb-restaurant shb-dark" id="restaurant" aria-labelledby="shb-rest-title">
+      <div class="shb-wrap shb-rest-grid">
+        <div class="shb-rest-copy">
+          <h2 id="shb-rest-title">Room for everyone in the old <mark>White Cross Hotel</mark>.</h2>
+          <p>
+            Our restaurant is fully licensed and seats over 200. Come in from Hill Street or from
+            Margaret Street: both doors lead to the same dining room.
+          </p>
+
+          <figure class="shb-way">
+            <div class="shb-way-plan">
+              <div class="shb-way-end">
+                <span class="shb-plate">{hillDoor.street}</span>
+                <span class="shb-way-note">{hillDoor.note}</span>
+              </div>
+              <span class="shb-way-arrow" aria-hidden="true"></span>
+              <div class="shb-way-room">
+                <span class="shb-way-gap shb-way-gap-a" aria-hidden="true"></span>
+                <div class="shb-way-label">
+                  <strong>The restaurant</strong>
+                  <span>Over 200 seats, fully licensed</span>
+                </div>
+                <span class="shb-way-gap shb-way-gap-b" aria-hidden="true"></span>
+              </div>
+              <span class="shb-way-arrow shb-way-arrow-b" aria-hidden="true"></span>
+              <div class="shb-way-end shb-way-end-b">
+                <span class="shb-plate">{margaretDoor.street}</span>
+                <span class="shb-way-note">{margaretDoor.note}</span>
+              </div>
+            </div>
+            <figcaption>Two doors, one dining room. A guide, not to scale.</figcaption>
+          </figure>
+        </div>
+
+        <div class="shb-board" role="group" aria-labelledby="shb-board-title">
+          <h3 id="shb-board-title">From our kitchen</h3>
+          <ul class="shb-board-list">
+            {SHB_DISHES.map((dish) => <li>{dish}</li>)}
+          </ul>
+          <p class="shb-board-foot">
+            Ask us for today's menu and prices, or ring <a href={SHB_CONTACT.phoneHref}>{SHB_CONTACT.phone}</a>.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <section class="shb-section shb-building" id="building" aria-labelledby="shb-building-title">
+      <div class="shb-wrap shb-building-grid">
+        <figure class="shb-frontage">
+          <img
+            src="/media/concepts/the-shelbourne-newry/hill-street-frontage.svg"
+            alt="Illustration of a three-storey street frontage with a bakery shopfront below and a painted lettering band between the upper floors"
+            width="800"
+            height="600"
+            loading="lazy"
+            decoding="async"
+          />
+          <figcaption>
+            Illustration: our frontage, with the band where the White Cross lettering sits
+          </figcaption>
+        </figure>
+        <div class="shb-building-copy">
+          <h2 id="shb-building-title">Look up. The <mark>old lettering</mark> is still there.</h2>
+          <p>
+            The restaurant fills the former White Cross Hotel, and the original White Cross
+            lettering is still on the façade. It is worth a glance before you come in.
+          </p>
+          <div class="shb-art">
+            <h3>Art on show, and for sale</h3>
+            <p>
+              Work by Graham Knuttel and John Kingerley is displayed here. If a piece catches your
+              eye over lunch, ask us about it.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="shb-section shb-enquire shb-dark" id="enquire" aria-labelledby="shb-enquire-title">
+      <div class="shb-wrap shb-enquire-grid">
+        <div class="shb-contact">
+          <h2 id="shb-enquire-title">Send us your order, or ask us anything.</h2>
+          <p>
+            Cake orders, wedding and novelty cake prices, a table for a crowd. Write to us here or
+            lift the phone.
+          </p>
+          <dl class="shb-contact-list">
+            <div>
+              <dt>Open</dt>
+              <dd>
+                {SHB_OPENING.days} {SHB_OPENING.from}
+                <span>{SHB_OPENING.rest}</span>
+              </dd>
+            </div>
+            <div>
+              <dt>Phone</dt>
+              <dd><a href={SHB_CONTACT.phoneHref}>{SHB_CONTACT.phone}</a></dd>
+            </div>
+            <div>
+              <dt>Email</dt>
+              <dd><a href={SHB_CONTACT.emailHref}>{SHB_CONTACT.email}</a></dd>
+            </div>
+            <div>
+              <dt>Cake orders</dt>
+              <dd>
+                One to two full working days' notice
+                <span>Novelty and wedding cakes are priced on enquiry</span>
+              </dd>
+            </div>
+          </dl>
+        </div>
+
+        <form class="shb-form" data-shb-form novalidate>
+          <div class="shb-form-row">
+            <label class="shb-field">
+              <span>Your name</span>
+              <input type="text" name="name" required autocomplete="name" data-shb-name />
+            </label>
+            <label class="shb-field">
+              <span>Phone or email</span>
+              <input type="text" name="contact" required autocomplete="tel" />
+            </label>
+          </div>
+          <label class="shb-field">
+            <span>What is it about?</span>
+            <select name="topic" data-shb-topic>
+              {SHB_ENQUIRY_TOPICS.map((topic) => <option value={topic}>{topic}</option>)}
+            </select>
+          </label>
+          <label class="shb-field">
+            <span>Your order or question</span>
+            <textarea
+              name="message"
+              rows="7"
+              data-shb-message
+              placeholder="Build your cake order above and it will appear here, or write to us in your own words."></textarea>
+          </label>
+          <button type="submit" class="shb-btn shb-btn-ink">Prepare my request</button>
+          <p class="shb-status" role="status" aria-live="polite" data-shb-status></p>
+        </form>
+      </div>
+    </section>
+
+    <section class="shb-section shb-find" id="find" aria-labelledby="shb-find-title">
+      <div class="shb-wrap">
+        <div class="shb-section-head">
+          <h2 id="shb-find-title">Find us on <mark>Hill Street</mark>.</h2>
+          <p>
+            {SHB_CONTACT.shortAddress}. The restaurant has a second door on Margaret Street.
+          </p>
+        </div>
+        <LocalAreaMap
+          id="shb-map"
+          kicker="Newry"
+          businessName={SHB_CONTACT.shortName}
+          address={SHB_CONTACT.shortAddress}
+          lat={SHB_CONTACT.lat}
+          lon={SHB_CONTACT.lon}
+          tone="light"
+          spanKm={16}
+          mapHref={SHB_CONTACT.mapsHref}
+          markers={SHB_MAP_MARKERS}
+        />
+      </div>
+    </section>
+  </main>
+
+  <footer class="shb-footer shb-dark">
+    <div class="shb-wrap shb-footer-inner">
+      <div class="shb-footer-brand">
+        <strong>{SHB_CONTACT.businessName}</strong>
+        <span>Family baking since 1906</span>
+      </div>
+      <address class="shb-footer-addr">
+        {SHB_CONTACT.address}<br />
+        {SHB_OPENING.days} {SHB_OPENING.from}
+      </address>
+      <div class="shb-footer-links">
+        <a href={SHB_CONTACT.phoneHref}>{SHB_CONTACT.phone}</a>
+        <a href={SHB_CONTACT.emailHref}>{SHB_CONTACT.email}</a>
+        <a href="#cakes">Order a cake</a>
+        <a href={SHB_CONTACT.mapsHref} rel="noopener noreferrer">Directions</a>
+      </div>
+    </div>
+  </footer>
+
+  <script
+    is:inline
+    define:vars={{
+      SHB_OCCASIONS,
+      SHB_CAKE_TYPES,
+      SHB_FLAVOURS,
+      SHB_NOTICE,
+      SHB_EMAIL: SHB_CONTACT.email,
+      SHB_PHONE: SHB_CONTACT.phone,
+    }}
+  >
+    (() => {
+      const $ = (sel, root = document) => root.querySelector(sel);
+      const $$ = (sel, root = document) => [...root.querySelectorAll(sel)];
+      const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+      const WEEKDAYS = ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"];
+      const MONTHS = [
+        "January", "February", "March", "April", "May", "June",
+        "July", "August", "September", "October", "November", "December",
+      ];
+
+      /* ---------- dates: working days are Monday to Saturday ---------- */
+      const addDays = (d, n) => new Date(d.getFullYear(), d.getMonth(), d.getDate() + n);
+      const iso = (d) =>
+        `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
+      const fromIso = (s) => {
+        const [y, m, d] = s.split("-").map(Number);
+        return new Date(y, m - 1, d);
+      };
+      const longDate = (d) => `${WEEKDAYS[d.getDay()]} ${d.getDate()} ${MONTHS[d.getMonth()]} ${d.getFullYear()}`;
+      const shortDate = (d) => `${WEEKDAYS[d.getDay()]} ${d.getDate()} ${MONTHS[d.getMonth()]}`;
+      const isWorkingDay = (d) => d.getDay() !== 0;
+
+      /* First working day after `n` full working days have passed since `from`. */
+      const collectionAfter = (from, n) => {
+        let d = from;
+        let counted = 0;
+        while (counted < n) {
+          d = addDays(d, 1);
+          if (isWorkingDay(d)) counted += 1;
+        }
+        do {
+          d = addDays(d, 1);
+        } while (!isWorkingDay(d));
+        return d;
+      };
+
+      const now = new Date();
+      const today = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+      const soonest = collectionAfter(today, SHB_NOTICE.minWorkingDays);
+      const comfortable = collectionAfter(today, SHB_NOTICE.comfortableWorkingDays);
+      const lastDay = new Date(today.getFullYear(), today.getMonth() + SHB_NOTICE.monthsAhead, today.getDate());
+
+      const dayStatus = (d) => {
+        if (d < soonest || d > lastDay) return "off";
+        if (!isWorkingDay(d)) return "off";
+        return d < comfortable ? "short" : "ok";
+      };
+
+      /* ---------- state ---------- */
+      const state = {
+        occasion: SHB_OCCASIONS[0],
+        type: SHB_CAKE_TYPES[0],
+        flavour: SHB_FLAVOURS[0],
+        guests: 20,
+        date: comfortable,
+        note: "",
+        typeTouched: false,
+      };
+      let view = { y: state.date.getFullYear(), m: state.date.getMonth() };
+      let focusIso = iso(state.date);
+
+      /* ---------- elements ---------- */
+      const out = (key) => $(`[data-shb-out="${key}"]`);
+      const flavourBlock = $("[data-shb-flavours]");
+      const flavourAlt = $("[data-shb-flavour-alt]");
+      const docketImg = $("[data-shb-docket-img]");
+      const guestsInput = $("[data-shb-guests]");
+      const noteInput = $("[data-shb-note]");
+      const calGrid = $("[data-shb-cal-grid]");
+      const calMonth = $("[data-shb-cal-month]");
+      const calPrev = $("[data-shb-cal-prev]");
+      const calNext = $("[data-shb-cal-next]");
+      const noticeDates = $("[data-shb-notice-dates]");
+
+      const cakeLine = () =>
+        state.type.hasFlavours ? `${state.type.label}, ${state.flavour.label}` : state.type.label;
+      const collectionLine = () => {
+        if (!state.date) return "Choose a day on the calendar";
+        return dayStatus(state.date) === "short"
+          ? `${longDate(state.date)}. Short notice, so please ring us to check.`
+          : `${longDate(state.date)}, to be confirmed`;
+      };
+
+      const renderDocket = () => {
+        out("occasion").textContent = state.occasion.label;
+        out("cake").textContent = cakeLine();
+        out("guests").textContent = `About ${state.guests}`;
+        out("collection").textContent = collectionLine();
+        out("note").textContent = state.note || "Nothing added yet";
+        out("price").textContent = state.type.price;
+        if (flavourBlock) flavourBlock.hidden = !state.type.hasFlavours;
+        if (flavourAlt) flavourAlt.hidden = state.type.hasFlavours;
+        if (docketImg) {
+          docketImg.hidden = !state.type.hasFlavours;
+          if (state.type.hasFlavours) docketImg.setAttribute("src", state.flavour.image);
+        }
+      };
+
+      /* ---------- collection calendar ---------- */
+      const renderCalendar = (moveFocus) => {
+        if (!calGrid) return;
+        const first = new Date(view.y, view.m, 1);
+        const daysInMonth = new Date(view.y, view.m + 1, 0).getDate();
+        const lead = (first.getDay() + 6) % 7;
+        const selectedIso = state.date ? iso(state.date) : "";
+        const todayIso = iso(today);
+
+        calMonth.textContent = `${MONTHS[view.m]} ${view.y}`;
+        calPrev.disabled = view.y === today.getFullYear() && view.m === today.getMonth();
+        calNext.disabled = view.y === lastDay.getFullYear() && view.m === lastDay.getMonth();
+
+        calGrid.textContent = "";
+        for (let i = 0; i < lead; i += 1) {
+          const pad = document.createElement("span");
+          pad.className = "shb-day-pad";
+          calGrid.appendChild(pad);
+        }
+
+        const buttons = [];
+        for (let day = 1; day <= daysInMonth; day += 1) {
+          const d = new Date(view.y, view.m, day);
+          const key = iso(d);
+          const status = dayStatus(d);
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = `shb-day is-${status}`;
+          btn.textContent = String(day);
+          btn.dataset.shbDay = key;
+          btn.tabIndex = -1;
+          if (key === todayIso) btn.classList.add("is-today");
+          let label = longDate(d);
+          if (status === "off") {
+            btn.disabled = true;
+            label += d.getDay() === 0 ? ", Sunday, please ring us" : ", not available";
+          } else {
+            if (status === "short") label += ", short notice";
+            btn.setAttribute("aria-pressed", key === selectedIso ? "true" : "false");
+            buttons.push(btn);
+          }
+          btn.setAttribute("aria-label", label);
+          calGrid.appendChild(btn);
+        }
+
+        const tabStop =
+          buttons.find((b) => b.dataset.shbDay === focusIso) ||
+          buttons.find((b) => b.dataset.shbDay === selectedIso) ||
+          buttons[0];
+        if (tabStop) {
+          tabStop.tabIndex = 0;
+          if (moveFocus) tabStop.focus();
+        }
+      };
+
+      const showMonthOf = (d) => {
+        view = { y: d.getFullYear(), m: d.getMonth() };
+      };
+
+      calPrev?.addEventListener("click", () => {
+        view = view.m === 0 ? { y: view.y - 1, m: 11 } : { y: view.y, m: view.m - 1 };
+        renderCalendar(false);
+      });
+      calNext?.addEventListener("click", () => {
+        view = view.m === 11 ? { y: view.y + 1, m: 0 } : { y: view.y, m: view.m + 1 };
+        renderCalendar(false);
+      });
+
+      calGrid?.addEventListener("click", (e) => {
+        const btn = e.target.closest("[data-shb-day]");
+        if (!btn || btn.disabled) return;
+        state.date = fromIso(btn.dataset.shbDay);
+        focusIso = btn.dataset.shbDay;
+        renderCalendar(true);
+        renderDocket();
+      });
+
+      calGrid?.addEventListener("keydown", (e) => {
+        const btn = e.target.closest("[data-shb-day]");
+        if (!btn) return;
+        const steps = { ArrowLeft: -1, ArrowRight: 1, ArrowUp: -7, ArrowDown: 7 };
+        const step = steps[e.key];
+        if (!step) return;
+        e.preventDefault();
+        let d = fromIso(btn.dataset.shbDay);
+        for (let i = 0; i < 40; i += 1) {
+          d = addDays(d, step);
+          if (d < soonest || d > lastDay) return;
+          if (dayStatus(d) !== "off") break;
+        }
+        if (dayStatus(d) === "off") return;
+        focusIso = iso(d);
+        showMonthOf(d);
+        renderCalendar(true);
+      });
+
+      if (noticeDates) {
+        noticeDates.innerHTML = "";
+        const parts = [
+          "Order today and the soonest we could have it ready is ",
+          ["strong", shortDate(soonest)],
+          ". From ",
+          ["strong", shortDate(comfortable)],
+          " gives us the full two days. Working days are Monday to Saturday.",
+        ];
+        parts.forEach((part) => {
+          if (typeof part === "string") {
+            noticeDates.appendChild(document.createTextNode(part));
+          } else {
+            const el = document.createElement(part[0]);
+            el.textContent = part[1];
+            noticeDates.appendChild(el);
+          }
+        });
+      }
+
+      /* ---------- choices ---------- */
+      const typeRadios = $$('input[name="shb-type"]');
+      const setType = (id) => {
+        const found = SHB_CAKE_TYPES.find((t) => t.id === id);
+        if (!found) return;
+        state.type = found;
+        typeRadios.forEach((r) => {
+          r.checked = r.value === id;
+        });
+      };
+
+      $$('input[name="shb-occasion"]').forEach((radio) => {
+        radio.addEventListener("change", () => {
+          const found = SHB_OCCASIONS.find((o) => o.id === radio.value);
+          if (!found) return;
+          state.occasion = found;
+          if (found.id === "wedding" && !state.typeTouched) setType("wedding");
+          renderDocket();
+        });
+      });
+
+      typeRadios.forEach((radio) => {
+        radio.addEventListener("change", () => {
+          state.typeTouched = true;
+          setType(radio.value);
+          renderDocket();
+        });
+      });
+
+      $$('input[name="shb-flavour"]').forEach((radio) => {
+        radio.addEventListener("change", () => {
+          const found = SHB_FLAVOURS.find((f) => f.id === radio.value);
+          if (!found) return;
+          state.flavour = found;
+          renderDocket();
+        });
+      });
+
+      const setGuests = (value) => {
+        const n = Math.max(2, Math.min(500, Math.round(Number(value) || 0)));
+        state.guests = n;
+        if (guestsInput && Number(guestsInput.value) !== n) guestsInput.value = String(n);
+        renderDocket();
+      };
+      $$("[data-shb-guests-step]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const step = Number(btn.dataset.shbGuestsStep);
+          const base = step > 0 ? Math.floor(state.guests / 5) * 5 : Math.ceil(state.guests / 5) * 5;
+          setGuests(base + step);
+        });
+      });
+      guestsInput?.addEventListener("change", () => setGuests(guestsInput.value));
+
+      let noteTimer = 0;
+      noteInput?.addEventListener("input", () => {
+        window.clearTimeout(noteTimer);
+        noteTimer = window.setTimeout(() => {
+          state.note = noteInput.value.trim();
+          renderDocket();
+        }, 350);
+      });
+
+      renderCalendar(false);
+      renderDocket();
+
+      /* ---------- hand the docket to the enquiry form ---------- */
+      const form = $("[data-shb-form]");
+      const statusEl = $("[data-shb-status]");
+      const topicSelect = $("[data-shb-topic]");
+      const messageField = $("[data-shb-message]");
+      const nameField = $("[data-shb-name]");
+
+      $("[data-shb-send]")?.addEventListener("click", () => {
+        if (noteInput) state.note = noteInput.value.trim();
+        renderDocket();
+        const lines = [
+          "Cake order request",
+          `Occasion: ${state.occasion.label}`,
+          `Cake: ${cakeLine()}`,
+          `Guests: about ${state.guests}`,
+          `Collection: ${state.date ? `${longDate(state.date)} (to be confirmed)` : "to be agreed"}`,
+          `Inscription or design note: ${state.note || "none yet"}`,
+          `Price: ${state.type.price.toLowerCase()}`,
+        ];
+        if (messageField) messageField.value = lines.join("\n");
+        if (topicSelect) {
+          topicSelect.value = state.type.topic;
+          topicSelect.dispatchEvent(new Event("change", { bubbles: true }));
+        }
+        if (statusEl) {
+          statusEl.textContent = "Your cake details are in the message. Add your name and a number, then send.";
+        }
+        document.getElementById("enquire")?.scrollIntoView({ behavior: reduceMotion ? "auto" : "smooth" });
+        nameField?.focus({ preventScroll: true });
+      });
+
+      form?.addEventListener("submit", (e) => {
+        e.preventDefault();
+        const fd = new FormData(form);
+        const name = String(fd.get("name") || "").trim();
+        const contact = String(fd.get("contact") || "").trim();
+        const topic = String(fd.get("topic") || "Enquiry");
+        const message = String(fd.get("message") || "").trim();
+
+        if (!name || !contact) {
+          if (statusEl) {
+            statusEl.textContent = "Please add your name and a phone number or email so we can reply.";
+          }
+          (name ? form.elements.namedItem("contact") : nameField)?.focus();
+          return;
+        }
+
+        const subject = `${topic} from ${name}`;
+        const body = [
+          `Name: ${name}`,
+          `Contact: ${contact}`,
+          `About: ${topic}`,
+          "",
+          message || "No message added.",
+        ].join("\n");
+
+        const ev = new CustomEvent("mm:enquiry", {
+          cancelable: true,
+          detail: {
+            to: SHB_EMAIL,
+            subject,
+            body,
+            url: `mailto:${SHB_EMAIL}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`,
+          },
+        });
+        const notHandled = window.dispatchEvent(ev);
+        if (statusEl) {
+          statusEl.textContent = notHandled
+            ? `Your request is ready for ${SHB_EMAIL}. You can also ring us on ${SHB_PHONE}.`
+            : "";
+        }
+      });
+    })();
+  </script>
+</ConceptLayout>

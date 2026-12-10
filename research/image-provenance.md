@@ -3717,3 +3717,22 @@ Wave 13 ships no generated raster imagery, no photography and no image-model out
 - `public/media/concepts/downpatrick-racecourse/course-map.svg` — top-down course schematic; your-day band. Not to scale; gate, parade ring, stand and winning post positions are schematic.
 - `public/media/concepts/downpatrick-racecourse/silk-tiles.svg` — four invented racing-silk tiles; decorative.
 - `public/media/concepts/downpatrick-racecourse/suite-capacity.svg` — one-dot-per-guest capacity diagram for the three suites; inlined in the planner.
+
+### The Shelbourne Bakery & Restaurant (`the-shelbourne-newry`, Newry)
+
+- `public/media/concepts/the-shelbourne-newry/bakery-window.svg` — three-bay shop window with breads, tiered cake, cup cakes and a novelty football cake under a striped awning; hero. An invented display, not the real window.
+- `public/media/concepts/the-shelbourne-newry/flavour-victoria-sponge.svg` — sponge slice roundel; cake order builder.
+- `public/media/concepts/the-shelbourne-newry/flavour-chocolate-fudge.svg` — sponge slice roundel; cake order builder.
+- `public/media/concepts/the-shelbourne-newry/flavour-lemon.svg` — sponge slice roundel; cake order builder.
+- `public/media/concepts/the-shelbourne-newry/flavour-carrot.svg` — sponge slice roundel; cake order builder.
+- `public/media/concepts/the-shelbourne-newry/flavour-red-velvet.svg` — sponge slice roundel; cake order builder.
+- `public/media/concepts/the-shelbourne-newry/hill-street-frontage.svg` — stylised street frontage with hotel lettering; building band. Invented elevation, not a drawing of the real façade.
+- `public/media/concepts/the-shelbourne-newry/bakex-rosette.svg` — generic prize rosette; awards band. Not the competition's own mark.
+
+### Turnip House (`turnip-house`, Ballyward)
+
+- `public/media/concepts/turnip-house/hero-sweater-and-felt-hat.svg` — patterned sweater, felt hat, yarn cone and swing tag; hero stage. Invented pieces, not items from the shop.
+- `public/media/concepts/turnip-house/felt-objects.svg` — felted boots, bag and flowers; felt workshop band.
+- `public/media/concepts/turnip-house/tearoom-table.svg` — soup, bread and teapot on a table; tea room band.
+- `public/media/concepts/turnip-house/knit-border.svg` — repeating knitted key-pattern band; hero and section dividers.
+- `public/media/concepts/turnip-house/turnip-mark.svg` — turnip roundel used as the header mark. A stand-in, not the business's logo.

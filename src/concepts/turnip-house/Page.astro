@@ -1,0 +1,748 @@
+---
+import ConceptLayout from "../_shell/ConceptLayout.astro";
+import LocalAreaMap from "../_shell/LocalAreaMap.astro";
+import {
+  TPH_ANSWERS,
+  TPH_CHARTS,
+  TPH_CHART_COLS,
+  TPH_CHART_ROWS,
+  TPH_CONTACT,
+  TPH_FELT_PIECES,
+  TPH_FORM_TOPICS,
+  TPH_HOURS,
+  TPH_MAP_MARKERS,
+  TPH_PIECES,
+  TPH_PURPOSES,
+  TPH_SOUPS,
+  TPH_WHENS,
+  TPH_WORKSHOP_FACTS,
+  TPH_YARNS,
+} from "./content";
+import "./styles.css";
+
+/* Stockinette geometry: each stitch is a V of two legs; rows overlap so the
+   point of one V sits in the mouth of the V below it. */
+const STITCH_W = 20;
+const ROW_PITCH = 16;
+const SWATCH_W = TPH_CHART_COLS * STITCH_W;
+const SWATCH_H = TPH_CHART_ROWS * ROW_PITCH + 7;
+
+interface Stitch {
+  x: number;
+  y: number;
+  on: boolean;
+}
+
+const initialChart = TPH_CHARTS[0];
+const initialMain = TPH_YARNS[3];
+const initialPattern = TPH_YARNS[0];
+const initialPiece = TPH_PIECES[0];
+
+const stitches: Stitch[] = [];
+for (let row = 0; row < TPH_CHART_ROWS; row++) {
+  for (let col = 0; col < TPH_CHART_COLS; col++) {
+    stitches.push({
+      x: col * STITCH_W,
+      y: row * ROW_PITCH,
+      on: initialChart.rows[row][col] === "#",
+    });
+  }
+}
+
+const chartThumb = (rows: string[]): string =>
+  rows
+    .flatMap((line, row) =>
+      [...line].map((cell, col) => (cell === "#" ? `M${col} ${row}h1v1h-1z` : "")),
+    )
+    .join("");
+
+const initialPurpose = TPH_PURPOSES[0];
+const initialWhen = TPH_WHENS[0];
+const initialAnswer = TPH_ANSWERS[initialPurpose.id][initialWhen.id];
+
+const sketchSentence = `${initialChart.name} in ${initialPattern.name.toLowerCase()} on ${initialMain.name.toLowerCase()}, for ${initialPiece.phrase}.`;
+---
+
+<ConceptLayout
+  title="Turnip House | Tea room, craft shop, gallery and felt workshop in the Mournes"
+  slug="turnip-house"
+  bodyClass="concept-page tph-page"
+  businessName={TPH_CONTACT.businessName}
+  town="Ballyward"
+  bannerNote="All imagery is illustration standing in until photography is supplied. Enquiries are prepared for info@turniphouse.com, and felt workshop enquiries for elaine@turniphouse.com."
+>
+  <header class="tph-header">
+    <div class="tph-header-inner">
+      <a class="tph-brand" href="#top">
+        <span class="tph-brand-mark" aria-hidden="true">
+          <img src="/media/concepts/turnip-house/turnip-mark.svg" alt="" width="140" height="226" />
+        </span>
+        <span class="tph-brand-text">
+          <strong>Turnip House</strong>
+          <span>Tea room and craft workshop</span>
+        </span>
+      </a>
+
+      <nav class="tph-nav" aria-label="Primary">
+        <a href="#commission">Commission a piece</a>
+        <a href="#felt">Felt workshops</a>
+        <a href="#tearoom">Tea room</a>
+        <a href="#visit">Visit</a>
+        <a href="#find">Find us</a>
+      </nav>
+
+      <div class="tph-header-actions">
+        <a class="tph-header-tel" href={TPH_CONTACT.phoneHref}>{TPH_CONTACT.phone}</a>
+        <a class="tph-btn tph-header-cta" href="#visit">Plan a visit</a>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="tph-hero" aria-labelledby="tph-hero-title">
+      <div class="tph-knit" aria-hidden="true"></div>
+      <div class="tph-wrap tph-hero-grid">
+        <div class="tph-hero-copy">
+          <h1 id="tph-hero-title">
+            Knitted, felted and home cooked<br /><mark>at Turnip House.</mark>
+          </h1>
+          <p class="tph-hero-lead">
+            Our tea room, craft shop, gallery and felt workshop look out over the Mournes. Every
+            knitted and felted piece is made here by Elaine and John.
+          </p>
+          <div class="tph-hero-foot">
+            <a class="tph-btn" href="#visit">Plan your visit</a>
+            <p class="tph-hero-hours">
+              Open every Saturday and Sunday, 11:30am to 5:00pm.
+              Seven days a week in July and August.
+            </p>
+          </div>
+        </div>
+
+        <figure class="tph-stage">
+          <img
+            src="/media/concepts/turnip-house/hero-sweater-and-felt-hat.svg"
+            alt="A cream hand-loomed sweater with a key pattern across the chest, laid flat beside a green felt hat, a cone of yarn and our turnip label"
+            width="800"
+            height="1000"
+            loading="eager"
+            decoding="async"
+          />
+          <figcaption>Illustration: a hand-loomed sweater and a felt hat from our workshop</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section class="tph-story" id="story" aria-labelledby="tph-story-title">
+      <div class="tph-wrap">
+        <div class="tph-story-copy">
+          <h2 id="tph-story-title">Making in the Mournes since 1987.</h2>
+          <p>
+            Turnip House was formed in 1987 by Elaine and John McCombe. Our first workshop was
+            known by tradition as the turnip house: the building where turnips were stored to feed
+            the animals through the winter months. We kept the name.
+          </p>
+          <p>
+            We are in the Mournes Area of Outstanding Natural Beauty, with views over the
+            mountains. Come to see the making, to eat, or to make something yourself.
+          </p>
+          <ul class="tph-here">
+            <li><a href="#tearoom">Tea room</a></li>
+            <li><a href="#commission">Craft shop</a></li>
+            <li><a href="#visit">Gallery of art and jewellery</a></li>
+            <li><a href="#felt">Felt workshop</a></li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="tph-commission" id="commission" aria-labelledby="tph-commission-title">
+      <div class="tph-knit" aria-hidden="true"></div>
+      <div class="tph-wrap">
+        <div class="tph-head">
+          <h2 id="tph-commission-title">Show us roughly what you have in mind.</h2>
+          <p>
+            We hand-loom sweaters and hats in Celtic and pre-Celtic designs. Everything is made by
+            Elaine and John in our workshop, and you are welcome to commission a special piece.
+            Choose a pattern and two yarn colours, then send the sketch with your enquiry.
+          </p>
+        </div>
+
+        <div class="tph-sketch" data-tph-sketch>
+          <figure class="tph-swatch">
+            <div class="tph-swatch-board">
+              <svg
+                class="tph-swatch-svg"
+                viewBox={`-18 -18 ${SWATCH_W + 36} ${SWATCH_H + 36}`}
+                role="img"
+                aria-label={`Knitted swatch: ${sketchSentence}`}
+                style={`--tph-yarn-main:${initialMain.hex};--tph-yarn-pattern:${initialPattern.hex}`}
+                data-tph-swatch
+              >
+                <defs>
+                  <g id="tph-stitch">
+                    <path d="M1.7 0 9.4 8V22.5L1.7 14.5ZM18.3 0 10.6 8V22.5L18.3 14.5Z" />
+                    <path d="M4 4.6 7.4 8.2M16 4.6 12.6 8.2" fill="none" stroke="#fff" stroke-opacity=".24" stroke-width="1.3" stroke-linecap="round" />
+                    <path d="M3.6 14.2 8 18.8M16.4 14.2 12 18.8" fill="none" stroke="#000" stroke-opacity=".14" stroke-width="1.3" stroke-linecap="round" />
+                  </g>
+                </defs>
+                <rect class="tph-swatch-ground" x="-8" y="-8" width={SWATCH_W + 16} height={SWATCH_H + 16} rx="9" />
+                {stitches.map((st) => (
+                  <use href="#tph-stitch" x={st.x} y={st.y} class:list={["tph-st", st.on && "is-on"]} />
+                ))}
+                <g class="tph-swatch-pins">
+                  <circle cx="-2" cy="-2" r="6" /><circle cx={SWATCH_W + 2} cy="-2" r="6" />
+                  <circle cx="-2" cy={SWATCH_H + 2} r="6" /><circle cx={SWATCH_W + 2} cy={SWATCH_H + 2} r="6" />
+                </g>
+              </svg>
+            </div>
+            <figcaption>Illustration: your sketch as a knitted swatch, 24 stitches by 18 rows</figcaption>
+          </figure>
+
+          <div class="tph-sketch-controls">
+            <fieldset class="tph-fieldset">
+              <legend>Pattern</legend>
+              <div class="tph-options tph-options-charts">
+                {TPH_CHARTS.map((chart, idx) => (
+                  <label class="tph-opt">
+                    <input type="radio" name="tph-chart" value={chart.id} checked={idx === 0} />
+                    <span class="tph-opt-face">
+                      <svg class="tph-opt-chart" viewBox="0 0 24 18" aria-hidden="true">
+                        <path d={chartThumb(chart.rows)} />
+                      </svg>
+                      <span>{chart.name}</span>
+                    </span>
+                  </label>
+                ))}
+              </div>
+            </fieldset>
+
+            <fieldset class="tph-fieldset">
+              <legend>Main yarn</legend>
+              <div class="tph-options tph-options-yarns">
+                {TPH_YARNS.map((yarn) => (
+                  <label class="tph-opt">
+                    <input type="radio" name="tph-main" value={yarn.id} checked={yarn.id === initialMain.id} />
+                    <span class="tph-opt-face">
+                      <span class="tph-yarn-dot" style={`background:${yarn.hex}`} aria-hidden="true"></span>
+                      <span>{yarn.name}</span>
+                    </span>
+                  </label>
+                ))}
+              </div>
+            </fieldset>
+
+            <fieldset class="tph-fieldset">
+              <legend>Pattern yarn</legend>
+              <div class="tph-options tph-options-yarns">
+                {TPH_YARNS.map((yarn) => (
+                  <label class="tph-opt">
+                    <input type="radio" name="tph-pattern" value={yarn.id} checked={yarn.id === initialPattern.id} />
+                    <span class="tph-opt-face">
+                      <span class="tph-yarn-dot" style={`background:${yarn.hex}`} aria-hidden="true"></span>
+                      <span>{yarn.name}</span>
+                    </span>
+                  </label>
+                ))}
+              </div>
+            </fieldset>
+
+            <fieldset class="tph-fieldset">
+              <legend>It is for</legend>
+              <div class="tph-options tph-options-pieces">
+                {TPH_PIECES.map((piece, idx) => (
+                  <label class="tph-opt">
+                    <input type="radio" name="tph-piece" value={piece.id} checked={idx === 0} />
+                    <span class="tph-opt-face"><span>{piece.label}</span></span>
+                  </label>
+                ))}
+              </div>
+            </fieldset>
+
+          </div>
+
+          <div class="tph-sketch-out">
+            <p class="tph-sketch-sentence" aria-live="polite" data-tph-sketch-out>{sketchSentence}</p>
+            <p class="tph-sketch-blurb" data-tph-sketch-blurb>{initialChart.blurb}</p>
+            <button type="button" class="tph-btn" data-tph-sketch-send>Send this sketch with an enquiry</button>
+          </div>
+        </div>
+
+        <p class="tph-sketch-note">
+          The four charts and the colour names are only a way to start the conversation. Call in
+          to see the making process and the pieces we have in stock.
+        </p>
+      </div>
+    </section>
+
+    <section class="tph-felt" id="felt" aria-labelledby="tph-felt-title">
+      <div class="tph-wrap">
+        <div class="tph-head">
+          <h2 id="tph-felt-title">Felt you can wear, carry and learn to make.</h2>
+          <p>
+            Elaine has been making felt since 2001 and has taught one-day courses at Turnip House
+            since 2006. Our felt hats are warm, fashionable and waterproof.
+          </p>
+        </div>
+
+        <div class="tph-felt-grid">
+          <div class="tph-felt-main">
+            <figure class="tph-plate tph-plate-felt">
+              <img
+                src="/media/concepts/turnip-house/felt-objects.svg"
+                alt="A blue felt bag, a purple felt vessel, a felt flower brooch and a pair of green pixie boots with curled toes"
+                width="1200"
+                height="520"
+                loading="lazy"
+                decoding="async"
+              />
+              <figcaption>Illustration: a felt bag, a vessel, a brooch and pixie boots</figcaption>
+            </figure>
+            <ul class="tph-felt-list" aria-label="What we make in felt">
+              {TPH_FELT_PIECES.map((piece) => (
+                <li>{piece}</li>
+              ))}
+            </ul>
+          </div>
+
+          <aside class="tph-workshop" aria-labelledby="tph-workshop-title">
+            <h3 id="tph-workshop-title">One-day felt workshops</h3>
+            <dl class="tph-workshop-facts">
+              {TPH_WORKSHOP_FACTS.map((fact) => (
+                <div>
+                  <dt>{fact.term}</dt>
+                  <dd>{fact.detail}</dd>
+                </div>
+              ))}
+            </dl>
+            <p>
+              To book, email Elaine at{" "}
+              <a href={TPH_CONTACT.feltEmailHref}>{TPH_CONTACT.feltEmail}</a>{" "}
+              or phone <a href={TPH_CONTACT.phoneHref}>{TPH_CONTACT.phone}</a>.
+            </p>
+            <a class="tph-btn tph-btn-light" href="#ask" data-tph-topic="Felt workshop">Ask about a workshop date</a>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <section class="tph-tea" id="tearoom" aria-labelledby="tph-tea-title">
+      <div class="tph-wrap tph-tea-grid">
+        <div class="tph-tea-copy">
+          <h2 id="tph-tea-title">All our food is home cooked on the premises.</h2>
+          <p>
+            Lunch in the tea room is soup, scones, cake, tea and coffee. Booking is not essential.
+            If you would like to book, email{" "}
+            <a href={TPH_CONTACT.emailHref}>{TPH_CONTACT.email}</a> with 24 hours' notice.
+          </p>
+
+          <h3>Our soups</h3>
+          <ul class="tph-soups">
+            {TPH_SOUPS.map((soup) => (
+              <li>{soup}</li>
+            ))}
+          </ul>
+          <p class="tph-tea-diet">
+            Our soups are suitable for vegetarians and are dairy and gluten free. They are served
+            with freshly baked wheaten scones, which are not gluten free.
+          </p>
+        </div>
+
+        <figure class="tph-plate tph-plate-tea">
+          <img
+            src="/media/concepts/turnip-house/tearoom-table.svg"
+            alt="A tea room table seen from above: a bowl of golden soup, wheaten scones with butter, a purple teapot and a cup of tea"
+            width="1000"
+            height="750"
+            loading="lazy"
+            decoding="async"
+          />
+          <figcaption>Illustration: soup, wheaten scones and a pot of tea</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section class="tph-visit" id="visit" aria-labelledby="tph-visit-title">
+      <div class="tph-knit" aria-hidden="true"></div>
+      <div class="tph-wrap">
+        <div class="tph-head">
+          <h2 id="tph-visit-title">Plan your visit.</h2>
+          <p>Tell us what you are coming for and when, and we will tell you how it works.</p>
+        </div>
+
+        <div class="tph-planner" data-tph-planner>
+          <div class="tph-planner-controls">
+            <fieldset class="tph-fieldset">
+              <legend>I am coming for</legend>
+              <div class="tph-options tph-options-stack">
+                {TPH_PURPOSES.map((purpose, idx) => (
+                  <label class="tph-opt">
+                    <input type="radio" name="tph-purpose" value={purpose.id} checked={idx === 0} />
+                    <span class="tph-opt-face"><span>{purpose.label}</span></span>
+                  </label>
+                ))}
+              </div>
+            </fieldset>
+
+            <fieldset class="tph-fieldset">
+              <legend>I would like to come on</legend>
+              <div class="tph-options tph-options-stack">
+                {TPH_WHENS.map((when, idx) => (
+                  <label class="tph-opt">
+                    <input type="radio" name="tph-when" value={when.id} checked={idx === 0} />
+                    <span class="tph-opt-face"><span>{when.label}</span></span>
+                  </label>
+                ))}
+              </div>
+            </fieldset>
+          </div>
+
+          <div class="tph-answer">
+            <div aria-live="polite" data-tph-answer>
+              <h3 data-tph-answer-head>{initialAnswer.headline}</h3>
+              <ul class="tph-answer-lines" data-tph-answer-lines>
+                {initialAnswer.lines.map((line) => (
+                  <li>{line}</li>
+                ))}
+              </ul>
+              <p class="tph-answer-contact" data-tph-answer-contact>
+                Phone {TPH_CONTACT.phone} or email {TPH_CONTACT.email}.
+              </p>
+            </div>
+            <button type="button" class="tph-btn tph-btn-light" data-tph-plan-send>Put this in an enquiry</button>
+          </div>
+        </div>
+
+        <dl class="tph-hours">
+          {TPH_HOURS.map((row) => (
+            <div>
+              <dt>{row.when}</dt>
+              <dd>{row.hours}</dd>
+            </div>
+          ))}
+        </dl>
+      </div>
+    </section>
+
+    <section class="tph-ask" id="ask" aria-labelledby="tph-ask-title">
+      <div class="tph-wrap tph-ask-grid">
+        <div class="tph-ask-copy">
+          <h2 id="tph-ask-title">Write to us or pick up the phone.</h2>
+          <p>
+            For the tea room, the craft shop, a group visit or a special commission, write to us
+            here. Felt workshop bookings go straight to Elaine.
+          </p>
+          <dl class="tph-contact">
+            <div>
+              <dt>Phone</dt>
+              <dd><a href={TPH_CONTACT.phoneHref}>{TPH_CONTACT.phone}</a></dd>
+            </div>
+            <div>
+              <dt>Email</dt>
+              <dd><a href={TPH_CONTACT.emailHref}>{TPH_CONTACT.email}</a></dd>
+            </div>
+            <div>
+              <dt>Felt workshops</dt>
+              <dd><a href={TPH_CONTACT.feltEmailHref}>{TPH_CONTACT.feltEmail}</a></dd>
+            </div>
+            <div>
+              <dt>Address</dt>
+              <dd>{TPH_CONTACT.address}</dd>
+            </div>
+          </dl>
+        </div>
+
+        <form class="tph-form" data-tph-form novalidate>
+          <div class="tph-form-row">
+            <label class="tph-field">
+              <span>Your name</span>
+              <input type="text" name="name" required autocomplete="name" />
+            </label>
+            <label class="tph-field">
+              <span>Email or phone</span>
+              <input type="text" name="contact" required autocomplete="email" />
+            </label>
+          </div>
+          <div class="tph-form-row">
+            <label class="tph-field">
+              <span>What is it about?</span>
+              <select name="topic" data-tph-topic-select>
+                {TPH_FORM_TOPICS.map((topic) => (
+                  <option value={topic}>{topic}</option>
+                ))}
+              </select>
+            </label>
+            <label class="tph-field">
+              <span>Day you have in mind (optional)</span>
+              <input type="text" name="day" data-tph-day />
+            </label>
+          </div>
+          <label class="tph-field">
+            <span>Your message</span>
+            <textarea name="notes" rows="6" data-tph-notes></textarea>
+          </label>
+          <button type="submit" class="tph-btn">Prepare my enquiry</button>
+          <p class="tph-status" role="status" aria-live="polite" data-tph-status></p>
+        </form>
+      </div>
+    </section>
+
+    <section class="tph-find" id="find" aria-labelledby="tph-find-title">
+      <div class="tph-wrap">
+        <div class="tph-find-head">
+          <h2 id="tph-find-title">Follow the road, not the postcode.</h2>
+          <div class="tph-find-copy">
+            <p>
+              From Castlewellan take the Bann road towards Banbridge. After 2 miles turn right at
+              the junction signposted "Leitrim 2 miles". We are 2 miles past Leitrim, No. 64 on
+              the left.
+            </p>
+            <p>
+              Our postcode brings sat-navs to about a quarter of a mile south-east of the house,
+              so trust the directions for the last stretch.
+            </p>
+          </div>
+        </div>
+
+        <LocalAreaMap
+          id="tph-map"
+          kicker="Ballyward, near Castlewellan"
+          businessName={TPH_CONTACT.businessName}
+          address={TPH_CONTACT.shortAddress}
+          lat={TPH_CONTACT.lat}
+          lon={TPH_CONTACT.lon}
+          tone="light"
+          spanKm={18}
+          mapHref={TPH_CONTACT.mapsHref}
+          markers={TPH_MAP_MARKERS}
+        />
+      </div>
+    </section>
+  </main>
+
+  <footer class="tph-footer">
+    <div class="tph-knit" aria-hidden="true"></div>
+    <div class="tph-wrap tph-footer-inner">
+      <div class="tph-footer-brand">
+        <strong>Turnip House</strong>
+        <p>Tea room, craft shop, gallery and felt workshop.</p>
+        <p>{TPH_CONTACT.address}</p>
+      </div>
+      <div class="tph-footer-links">
+        <a href={TPH_CONTACT.phoneHref}>{TPH_CONTACT.phone}</a>
+        <a href={TPH_CONTACT.emailHref}>{TPH_CONTACT.email}</a>
+        <a href="#visit">Plan a visit</a>
+        <a href="#ask">Write to us</a>
+      </div>
+    </div>
+  </footer>
+
+  <script
+    is:inline
+    define:vars={{
+      TPH_CHARTS,
+      TPH_YARNS,
+      TPH_PIECES,
+      TPH_PURPOSES,
+      TPH_WHENS,
+      TPH_ANSWERS,
+      TPH_COLS: TPH_CHART_COLS,
+      TPH_EMAIL: TPH_CONTACT.email,
+      TPH_FELT_EMAIL: TPH_CONTACT.feltEmail,
+      TPH_PHONE: TPH_CONTACT.phone,
+    }}
+  >
+    (() => {
+      const byId = (list, id) => list.find((item) => item.id === id) || list[0];
+      const checked = (name) => {
+        const el = document.querySelector(`input[name="${name}"]:checked`);
+        return el ? el.value : "";
+      };
+      const setChecked = (name, value) => {
+        const el = document.querySelector(`input[name="${name}"][value="${value}"]`);
+        if (el) el.checked = true;
+      };
+
+      const form = document.querySelector("[data-tph-form]");
+      const topicSelect = document.querySelector("[data-tph-topic-select]");
+      const dayField = document.querySelector("[data-tph-day]");
+      const notesField = document.querySelector("[data-tph-notes]");
+      const statusEl = document.querySelector("[data-tph-status]");
+
+      const goToForm = () => {
+        const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+        document.getElementById("ask")?.scrollIntoView({ behavior: reduce ? "auto" : "smooth" });
+        form?.querySelector('input[name="name"]')?.focus({ preventScroll: true });
+      };
+
+      /* ---- Commission sketch ---- */
+      const swatch = document.querySelector("[data-tph-swatch]");
+      const stitchEls = swatch ? [...swatch.querySelectorAll(".tph-st")] : [];
+      const sketchOut = document.querySelector("[data-tph-sketch-out]");
+      const sketchBlurb = document.querySelector("[data-tph-sketch-blurb]");
+      const sketch = {
+        chart: checked("tph-chart"),
+        main: checked("tph-main"),
+        pattern: checked("tph-pattern"),
+        piece: checked("tph-piece"),
+      };
+
+      const sketchParts = () => {
+        const chart = byId(TPH_CHARTS, sketch.chart);
+        const main = byId(TPH_YARNS, sketch.main);
+        const pattern = byId(TPH_YARNS, sketch.pattern);
+        const piece = byId(TPH_PIECES, sketch.piece);
+        return { chart, main, pattern, piece };
+      };
+
+      const renderSketch = () => {
+        const { chart, main, pattern, piece } = sketchParts();
+        const sentence = `${chart.name} in ${pattern.name.toLowerCase()} on ${main.name.toLowerCase()}, for ${piece.phrase}.`;
+        if (swatch) {
+          swatch.style.setProperty("--tph-yarn-main", main.hex);
+          swatch.style.setProperty("--tph-yarn-pattern", pattern.hex);
+          swatch.setAttribute("aria-label", `Knitted swatch: ${sentence}`);
+        }
+        stitchEls.forEach((el, i) => {
+          const row = Math.floor(i / TPH_COLS);
+          const col = i % TPH_COLS;
+          el.classList.toggle("is-on", chart.rows[row][col] === "#");
+        });
+        if (sketchOut) sketchOut.textContent = sentence;
+        if (sketchBlurb) sketchBlurb.textContent = chart.blurb;
+      };
+
+      document.querySelector("[data-tph-sketch]")?.addEventListener("change", (ev) => {
+        const input = ev.target;
+        if (!input || input.type !== "radio") return;
+        if (input.name === "tph-chart") sketch.chart = input.value;
+        if (input.name === "tph-piece") sketch.piece = input.value;
+        /* Two yarns have to differ for a pattern to show, so picking the
+           colour the other yarn already has swaps the two over. */
+        if (input.name === "tph-main") {
+          if (input.value === sketch.pattern) {
+            sketch.pattern = sketch.main;
+            setChecked("tph-pattern", sketch.pattern);
+          }
+          sketch.main = input.value;
+        }
+        if (input.name === "tph-pattern") {
+          if (input.value === sketch.main) {
+            sketch.main = sketch.pattern;
+            setChecked("tph-main", sketch.main);
+          }
+          sketch.pattern = input.value;
+        }
+        renderSketch();
+      });
+
+      document.querySelector("[data-tph-sketch-send]")?.addEventListener("click", () => {
+        const { chart, main, pattern, piece } = sketchParts();
+        if (topicSelect) topicSelect.value = "Commission a special piece";
+        if (notesField) {
+          notesField.value = [
+            "A rough sketch of what I have in mind:",
+            `Pattern: ${chart.name}`,
+            `Main yarn: ${main.name}`,
+            `Pattern yarn: ${pattern.name}`,
+            `It is for: ${piece.phrase}`,
+            "",
+            "More about it: ",
+          ].join("\n");
+        }
+        goToForm();
+      });
+
+      /* ---- Visit planner ---- */
+      const answerHead = document.querySelector("[data-tph-answer-head]");
+      const answerLines = document.querySelector("[data-tph-answer-lines]");
+      const answerContact = document.querySelector("[data-tph-answer-contact]");
+
+      const planParts = () => {
+        const purpose = byId(TPH_PURPOSES, checked("tph-purpose"));
+        const when = byId(TPH_WHENS, checked("tph-when"));
+        return { purpose, when, answer: TPH_ANSWERS[purpose.id][when.id] };
+      };
+
+      const renderPlan = () => {
+        const { answer } = planParts();
+        if (answerHead) answerHead.textContent = answer.headline;
+        if (answerLines) {
+          answerLines.textContent = "";
+          answer.lines.forEach((line) => {
+            const li = document.createElement("li");
+            li.textContent = line;
+            answerLines.appendChild(li);
+          });
+        }
+        if (answerContact) {
+          answerContact.textContent =
+            answer.contact === "felt"
+              ? `Email Elaine at ${TPH_FELT_EMAIL} or phone ${TPH_PHONE}.`
+              : `Phone ${TPH_PHONE} or email ${TPH_EMAIL}.`;
+        }
+      };
+
+      document.querySelector("[data-tph-planner]")?.addEventListener("change", (ev) => {
+        if (ev.target && ev.target.type === "radio") renderPlan();
+      });
+
+      document.querySelector("[data-tph-plan-send]")?.addEventListener("click", () => {
+        const { purpose, when } = planParts();
+        if (topicSelect) topicSelect.value = purpose.topic;
+        if (dayField) dayField.value = when.label;
+        if (notesField) {
+          notesField.value = [
+            `I would like to come for: ${purpose.label.toLowerCase()}`,
+            `When: ${when.phrase}`,
+            "",
+            "How many of us, and anything else you should know: ",
+          ].join("\n");
+        }
+        goToForm();
+      });
+
+      document.querySelectorAll("[data-tph-topic]").forEach((link) => {
+        link.addEventListener("click", () => {
+          if (topicSelect) topicSelect.value = link.getAttribute("data-tph-topic") || topicSelect.value;
+        });
+      });
+
+      renderSketch();
+      renderPlan();
+
+      /* ---- Enquiry form ---- */
+      form?.addEventListener("submit", (e) => {
+        e.preventDefault();
+        if (!form.reportValidity()) return;
+        const fd = new FormData(form);
+        const name = String(fd.get("name") || "").trim();
+        const topic = String(fd.get("topic") || "Something else");
+        const to = topic === "Felt workshop" ? TPH_FELT_EMAIL : TPH_EMAIL;
+        const subject = `Turnip House enquiry: ${topic} (${name})`;
+        const body = [
+          `Name: ${name}`,
+          `Contact: ${fd.get("contact") || ""}`,
+          `About: ${topic}`,
+          `Day in mind: ${fd.get("day") || "Not stated"}`,
+          "",
+          String(fd.get("notes") || "No message added."),
+        ].join("\n");
+
+        const ev = new CustomEvent("mm:enquiry", {
+          cancelable: true,
+          detail: {
+            to,
+            subject,
+            body,
+            url: `mailto:${to}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`,
+          },
+        });
+        const notHandled = window.dispatchEvent(ev);
+        if (notHandled && statusEl) {
+          statusEl.textContent = `Your enquiry is ready for ${to}. You can also phone us on ${TPH_PHONE}.`;
+        }
+      });
+    })();
+  </script>
+</ConceptLayout>
