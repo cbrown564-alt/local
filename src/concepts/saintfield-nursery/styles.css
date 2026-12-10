@@ -41,23 +41,9 @@ body.concept-saintfieldnursery .mm-map-kicker {
 }
 
 /* Borderless Single-Line Header on Cool-Botanical Plaster */
-.sn-header {
-  display: block;
-  position: sticky;
-  top: 0;
-  z-index: 40;
-  height: var(--sn-header-h);
-  background: var(--sn-plaster);
-  border-bottom: 1px solid transparent;
-  transition: background-color 200ms cubic-bezier(0.22, 1, 0.36, 1),
-    border-color 200ms cubic-bezier(0.22, 1, 0.36, 1);
-}
 
-.sn-header.is-scrolled {
-  background: rgba(243, 245, 241, 0.94);
-  border-bottom-color: var(--sn-line);
-  backdrop-filter: blur(12px);
-}
+
+
 
 .sn-header-inner {
   height: 100%;
@@ -653,5 +639,1014 @@ body.concept-saintfieldnursery .mm-map-kicker {
   .sn-seg-item span,
   .sn-ledger-link {
     transition: none;
+  }
+}
+
+
+/* === 4K Multi-Plane 2.5D Parallax Hero, Corner Header & Modal === */
+/* Saintfield Nursery Centre — 4K Multi-Plane 2.5D Glasshouse & Courtyard Parallax + Botanical Stock Finder */
+
+.concept-saintfieldnursery {
+  --stfn-loam: #14231b;
+  --stfn-loam-soft: #1d3126;
+  --stfn-mist: #f5f6ef;
+  --stfn-terracotta: #c96f4a;
+  --stfn-terracotta-deep: #8c3d20;
+  --stfn-sage-leaf: #cfe0cf;
+
+  --sn-ivory: #f5f6ef;
+  --sn-cream: #fafaf4;
+  --sn-sage: #274734;
+  --sn-sage-deep: #14231b;
+  --sn-clay: #8c3d20;
+  --sn-clay-warm: #c96f4a;
+  --sn-tint: #e8ece2;
+  --sn-ink: #14231b;
+  --sn-muted: #4b5a50;
+  --sn-line: rgba(20, 35, 27, 0.16);
+  --sn-serif: "Newsreader", Georgia, serif;
+  --sn-sans: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, sans-serif;
+  --sn-max: 1240px;
+  --sn-gutter: clamp(20px, 4.5vw, 56px);
+
+  background: var(--sn-ivory);
+  color: var(--sn-ink);
+  font-family: var(--sn-sans);
+  line-height: 1.62;
+}
+
+.sn-wrap {
+  width: min(var(--sn-max), calc(100% - (var(--sn-gutter) * 2)));
+  margin: 0 auto;
+  padding: 0;
+}
+
+/* ==========================================================================
+   Fixed Transparent Corner Header (Hidden at p = 0, Docked Below Hero)
+   ========================================================================== */
+
+.sn-header {
+  display: block;
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 60;
+  background: transparent;
+  border-bottom: 1px solid transparent;
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transition:
+    background-color 0.28s ease,
+    border-color 0.28s ease,
+    backdrop-filter 0.28s ease;
+}
+
+.sn-header.is-visible {
+  visibility: visible;
+  pointer-events: none;
+}
+
+.sn-header-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  padding: 26px 0;
+  transition: padding 0.28s ease;
+}
+
+.sn-header.is-visible .sn-brand,
+.sn-header.is-visible .sn-header-actions {
+  pointer-events: auto;
+}
+
+.sn-brand {
+  position: relative;
+  z-index: 1;
+  display: inline-flex;
+  align-items: center;
+  padding: 5px 10px;
+  margin: -5px -10px;
+  text-decoration: none;
+  font-family: var(--sn-serif);
+  font-size: clamp(1.2rem, 1.55vw, 1.5rem);
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  line-height: 1.2;
+  color: var(--stfn-mist);
+  transition: color 0.25s ease;
+}
+
+/* Soft atmospheric canopy feather behind the transparent wordmark on dark scenes */
+.sn-brand::before {
+  content: "";
+  position: absolute;
+  inset: -20px -34px;
+  z-index: -1;
+  pointer-events: none;
+  background: radial-gradient(
+    closest-side,
+    rgba(20, 35, 27, 0.88) 0%,
+    rgba(20, 35, 27, 0.64) 56%,
+    rgba(20, 35, 27, 0) 100%
+  );
+  transition: opacity 0.28s ease;
+}
+
+.sn-header.is-light-scene .sn-brand,
+.sn-header.is-docked .sn-brand {
+  color: var(--stfn-loam);
+}
+
+.sn-header.is-light-scene .sn-brand::before,
+.sn-header.is-docked .sn-brand::before {
+  opacity: 0;
+}
+
+.sn-header.is-docked {
+  background: rgba(245, 246, 239, 0.95);
+  border-bottom-color: var(--sn-line);
+  backdrop-filter: blur(10px);
+}
+
+.sn-header.is-docked .sn-header-inner {
+  padding: 14px 0;
+}
+
+.sn-header-actions {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+}
+
+/* ==========================================================================
+   Hero CTA Buttons (All >= 7:1 WCAG AA Contrast, Bespoke Botanical Palette)
+   ========================================================================== */
+
+.stfn-cta {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 11px 20px;
+  border-radius: 999px;
+  font-family: var(--sn-sans);
+  font-size: 0.86rem;
+  font-weight: 700;
+  letter-spacing: 0.01em;
+  line-height: 1.2;
+  text-decoration: none;
+  border: 1.5px solid transparent;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: transform 0.18s ease, background-color 0.2s ease, border-color 0.2s ease;
+}
+
+.stfn-cta:hover {
+  transform: translateY(-1px);
+}
+
+.stfn-cta:focus-visible {
+  outline: 2px solid var(--stfn-terracotta);
+  outline-offset: 3px;
+}
+
+.stfn-cta--loam {
+  background: var(--stfn-loam);
+  color: var(--stfn-mist);
+  border-color: rgba(207, 224, 207, 0.26);
+}
+
+.stfn-cta--loam:hover {
+  background: var(--stfn-loam-soft);
+}
+
+.stfn-cta--leaf {
+  background: var(--stfn-sage-leaf);
+  color: var(--stfn-loam);
+  border-color: rgba(20, 35, 27, 0.22);
+}
+
+.stfn-cta--terracotta {
+  background: var(--stfn-terracotta-deep);
+  color: var(--stfn-mist);
+  border-color: rgba(245, 246, 239, 0.2);
+}
+
+/* ==========================================================================
+   400dvh Piecewise-Docked 4K Multi-Plane 2.5D Parallax Hero Stage
+   ========================================================================== */
+
+.stfn-px-track {
+  position: relative;
+  width: 100%;
+  height: 400dvh;
+  background: var(--stfn-loam);
+}
+
+.stfn-px-viewport {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100dvh;
+  overflow: hidden;
+  background: var(--stfn-loam);
+  isolation: isolate;
+}
+
+.stfn-px-canvas {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: max(108vw, calc(108dvh * 16 / 9));
+  height: max(108dvh, calc(108vw * 9 / 16));
+  transform: translate(-50%, -50%);
+  pointer-events: none;
+}
+
+.stfn-scene {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.stfn-layer {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  user-select: none;
+  -webkit-user-drag: none;
+  transform-origin: 50% 50%;
+}
+
+.stfn-layer--s1-scene {
+  z-index: 1;
+}
+
+/* Monumental Z-Sandwiched Cover Title inside the 16:9 layer stack (z: 2) */
+.stfn-cover-title-wrap {
+  position: absolute;
+  top: 34%;
+  left: 50%;
+  z-index: 2;
+  width: min(88vw, 1220px);
+  transform: translate(-50%, -50%);
+  text-align: center;
+  pointer-events: none;
+}
+
+.stfn-cover-title-wrap::before {
+  content: "";
+  position: absolute;
+  inset: -52% -16%;
+  z-index: -1;
+  pointer-events: none;
+  background: radial-gradient(
+    closest-side,
+    rgba(20, 35, 27, 0.84) 0%,
+    rgba(20, 35, 27, 0.58) 56%,
+    rgba(20, 35, 27, 0) 100%
+  );
+}
+
+.stfn-cover-title {
+  margin: 0;
+  font-family: "Newsreader", Georgia, serif;
+  font-size: clamp(2.35rem, min(8.6vw, 15.2dvh), 8.5rem);
+  font-weight: 500;
+  letter-spacing: 0.09em;
+  line-height: 0.96;
+  text-transform: uppercase;
+  color: var(--stfn-mist);
+}
+
+.stfn-layer--s1-mid {
+  z-index: 3;
+  transform-origin: 65% 78%;
+}
+
+.stfn-scene--s2 {
+  z-index: 4;
+  visibility: hidden;
+}
+
+.stfn-layer--s2-scene {
+  z-index: 1;
+}
+
+.stfn-layer--s2-mid {
+  z-index: 2;
+}
+
+.stfn-layer--s2-near {
+  z-index: 3;
+}
+
+/* s1-near sits at z-index: 6 so we zoom forward through the archway as s2 emerges behind it */
+.stfn-layer--s1-near {
+  z-index: 6;
+  transform-origin: 50% 54%;
+}
+
+.stfn-scene--s3 {
+  z-index: 7;
+  visibility: hidden;
+}
+
+.stfn-layer--s3-scene {
+  z-index: 1;
+}
+
+.stfn-layer--s3-mid {
+  z-index: 2;
+}
+
+.stfn-layer--s3-near {
+  z-index: 3;
+}
+
+.stfn-layer--wipe {
+  z-index: 9;
+  visibility: hidden;
+}
+
+/* ==========================================================================
+   Viewport-Aligned Reading Beats (Scene 2 & Scene 3)
+   ========================================================================== */
+
+.stfn-copy-stage {
+  position: absolute;
+  inset: 0;
+  z-index: 12;
+  pointer-events: none;
+}
+
+.stfn-copy-rail {
+  position: relative;
+  width: min(var(--sn-max), calc(100% - (var(--sn-gutter) * 2)));
+  height: 100%;
+  margin: 0 auto;
+}
+
+.stfn-beat {
+  position: absolute;
+  visibility: hidden;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.stfn-beat.is-interactive {
+  pointer-events: auto;
+}
+
+/* Scene 2: Positioned over the calm shaded plaster stone wall pocket */
+.stfn-beat--s2 {
+  top: clamp(6.4rem, 22dvh, 12.5rem);
+  left: clamp(11%, 15vw, 18%);
+  max-width: min(30.5rem, 45vw);
+  color: var(--stfn-mist);
+}
+
+.stfn-beat--s2::before {
+  content: "";
+  position: absolute;
+  inset: -44px -56px;
+  z-index: -1;
+  pointer-events: none;
+  background: radial-gradient(
+    closest-side,
+    rgba(20, 35, 27, 0.72) 0%,
+    rgba(20, 35, 27, 0.42) 58%,
+    rgba(20, 35, 27, 0) 100%
+  );
+}
+
+.stfn-beat h2 {
+  margin: 0 0 clamp(0.65rem, 1.6dvh, 1.05rem);
+  font-family: var(--sn-serif);
+  font-size: clamp(1.75rem, min(3.1vw, 5.1dvh), 2.85rem);
+  font-weight: 500;
+  line-height: 1.1;
+  letter-spacing: -0.012em;
+}
+
+.stfn-beat--s2 h2 {
+  color: var(--stfn-mist);
+}
+
+.stfn-beat p {
+  margin: 0;
+  font-family: var(--sn-sans);
+  font-size: clamp(0.94rem, min(1.12vw, 2.08dvh), 1.06rem);
+  font-weight: 400;
+  line-height: 1.56;
+}
+
+.stfn-beat--s2 p {
+  color: var(--stfn-mist);
+}
+
+/* Scene 3: Positioned in the calm luminous cream-mist upper-left sky pocket */
+.stfn-beat--s3 {
+  top: clamp(5.8rem, 14.5dvh, 9.2rem);
+  left: 0;
+  max-width: min(29.5rem, 43vw);
+  color: var(--stfn-loam);
+}
+
+.stfn-beat--s3::before {
+  content: "";
+  position: absolute;
+  inset: -48px -60px;
+  z-index: -1;
+  pointer-events: none;
+  background: radial-gradient(
+    closest-side,
+    rgba(227, 233, 223, 0.72) 0%,
+    rgba(232, 237, 229, 0.42) 60%,
+    rgba(232, 237, 229, 0) 100%
+  );
+}
+
+.stfn-beat--s3 h2,
+.stfn-beat--s3 p {
+  color: var(--stfn-loam);
+}
+
+.stfn-beat--s3 p {
+  padding: 6px 10px;
+  margin: -6px -10px;
+  font-weight: 500;
+  line-height: 1.62;
+}
+
+.stfn-beat-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: clamp(0.95rem, 2.2dvh, 1.4rem);
+}
+
+/* ==========================================================================
+   Boot Loader (Hidden Immediately in ?screenshot=1)
+   ========================================================================== */
+
+.stfn-stage-loader {
+  position: absolute;
+  inset: 0;
+  z-index: 30;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--stfn-loam);
+  color: var(--stfn-mist);
+  font-family: var(--sn-serif);
+  font-size: 1.05rem;
+  letter-spacing: 0.04em;
+  opacity: 1;
+  transition: opacity 0.36s ease, visibility 0.36s ease;
+  pointer-events: none;
+}
+
+.stfn-stage-loader.is-ready {
+  opacity: 0;
+  visibility: hidden;
+}
+
+/* ==========================================================================
+   Native Light-Dismiss Modal Dialog (Seasonal Plant Enquiry & Gift Vouchers)
+   ========================================================================== */
+
+dialog.stfn-dialog:modal {
+  overscroll-behavior: contain;
+}
+
+dialog.stfn-dialog::backdrop {
+  overflow: hidden;
+  overscroll-behavior: contain;
+  background: rgba(20, 35, 27, 0.68);
+  backdrop-filter: blur(4px);
+}
+
+.stfn-dialog {
+  width: min(760px, calc(100vw - 32px));
+  max-height: calc(100dvh - 40px);
+  margin: auto;
+  padding: 0;
+  border: 1px solid rgba(20, 35, 27, 0.22);
+  border-radius: 18px;
+  background: var(--sn-cream);
+  color: var(--stfn-loam);
+  box-shadow: 0 28px 68px rgba(20, 35, 27, 0.36);
+}
+
+.stfn-dialog-shell {
+  padding: clamp(22px, 3.4vw, 34px);
+}
+
+.stfn-dialog-top {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 18px;
+}
+
+.stfn-dialog-top h2 {
+  margin: 0 0 6px;
+  font-family: var(--sn-serif);
+  font-size: clamp(1.55rem, 2.4vw, 2.05rem);
+  font-weight: 500;
+  line-height: 1.15;
+  color: var(--stfn-loam);
+}
+
+.stfn-dialog-sub {
+  margin: 0;
+  font-size: 0.92rem;
+  color: var(--sn-muted);
+}
+
+.stfn-dialog-close {
+  flex-shrink: 0;
+  padding: 8px 15px;
+  border-radius: 999px;
+  border: 1px solid var(--sn-line);
+  background: var(--stfn-mist);
+  color: var(--stfn-loam);
+  font-family: var(--sn-sans);
+  font-size: 0.82rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.stfn-dialog-grid {
+  display: grid;
+  grid-template-columns: 1.12fr 0.88fr;
+  gap: 24px;
+  align-items: start;
+}
+
+.stfn-dialog-form {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.stfn-dialog-form label {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.stfn-dialog-form label span {
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--sn-muted);
+}
+
+.stfn-dialog-form select,
+.stfn-dialog-form input,
+.stfn-dialog-form textarea {
+  width: 100%;
+  padding: 10px 12px;
+  border-radius: 8px;
+  border: 1px solid rgba(20, 35, 27, 0.24);
+  background: var(--stfn-mist);
+  color: var(--stfn-loam);
+  font: inherit;
+  font-size: 0.92rem;
+}
+
+.stfn-dialog-aside {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.stfn-dialog-plate {
+  margin: 0;
+}
+
+.stfn-dialog-plate picture,
+.stfn-dialog-img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  object-fit: cover;
+  border-radius: 12px;
+}
+
+.stfn-dialog-plate figcaption {
+  margin-top: 6px;
+  font-size: 0.74rem;
+  color: var(--sn-muted);
+}
+
+.stfn-voucher-box {
+  padding: 16px;
+  border-radius: 12px;
+  background: var(--sn-tint);
+  border: 1px solid var(--sn-line);
+}
+
+.stfn-voucher-box h3 {
+  margin: 0 0 6px;
+  font-family: var(--sn-serif);
+  font-size: 1.2rem;
+  font-weight: 500;
+  color: var(--stfn-loam);
+}
+
+.stfn-voucher-box p {
+  margin: 0 0 12px;
+  font-size: 0.88rem;
+  color: var(--sn-muted);
+}
+
+/* ==========================================================================
+   Below-the-Fold Disclosure, Interactive Plant Stock Finder & Departments
+   ========================================================================== */
+
+.sn-visual-disclosure {
+  margin: 0 0 24px;
+  padding: 10px 16px;
+  border-left: 3px solid var(--stfn-terracotta);
+  background: var(--sn-cream);
+  font-size: 0.8rem;
+  color: var(--sn-muted);
+}
+
+.sn-kicker {
+  margin: 0 0 12px;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--sn-clay);
+}
+
+/* Buttons */
+.sn-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 12px 22px;
+  border-radius: 999px;
+  font: inherit;
+  font-size: 0.88rem;
+  font-weight: 700;
+  text-decoration: none;
+  border: 1.5px solid transparent;
+  cursor: pointer;
+}
+
+.sn-btn--sage {
+  background: var(--sn-sage);
+  color: var(--stfn-mist);
+}
+
+.sn-btn--clay {
+  background: var(--sn-clay);
+  color: var(--stfn-mist);
+}
+
+.sn-btn--outline {
+  background: transparent;
+  color: var(--sn-sage);
+  border-color: rgba(39, 71, 52, 0.36);
+}
+
+/* Interactive Plant Stock Finder */
+.sn-finder {
+  padding: 48px 0 82px;
+  scroll-margin-top: 84px;
+}
+
+.sn-finder-box {
+  background: var(--sn-cream);
+  border: 1px solid var(--sn-line);
+  border-top: 4px solid var(--sn-sage);
+  padding: 40px;
+}
+
+.sn-finder-head {
+  display: grid;
+  grid-template-columns: 1.1fr 0.9fr;
+  gap: 32px;
+  align-items: end;
+  margin-bottom: 28px;
+}
+
+.sn-finder-head h2 {
+  margin: 0;
+  font-family: var(--sn-serif);
+  font-size: clamp(1.85rem, 3vw, 2.55rem);
+  font-weight: 400;
+  color: var(--sn-sage);
+}
+
+.sn-finder-note {
+  margin: 0;
+  font-size: 0.93rem;
+  color: var(--sn-muted);
+}
+
+.sn-finder-note a {
+  color: var(--sn-clay);
+  font-weight: 700;
+}
+
+.sn-chip-groups {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
+  padding: 22px 0;
+  border-top: 1px solid var(--sn-line);
+  border-bottom: 1px solid var(--sn-line);
+  margin-bottom: 22px;
+}
+
+.sn-chip-label {
+  display: block;
+  margin-bottom: 10px;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--sn-muted);
+}
+
+.sn-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+}
+
+.sn-chip {
+  padding: 7px 13px;
+  border-radius: 999px;
+  border: 1px solid var(--sn-line);
+  background: var(--sn-ivory);
+  color: var(--sn-ink);
+  font: inherit;
+  font-size: 0.82rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.sn-chip.is-active {
+  background: var(--sn-sage);
+  color: var(--stfn-mist);
+  border-color: var(--sn-sage);
+}
+
+.sn-finder-inputs {
+  display: grid;
+  grid-template-columns: 1.35fr 1fr auto;
+  gap: 14px;
+  align-items: end;
+}
+
+.sn-finder-inputs label {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.sn-finder-inputs label span {
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--sn-muted);
+}
+
+.sn-finder-inputs input {
+  width: 100%;
+  padding: 11px 12px;
+  border: 1px solid rgba(39, 71, 52, 0.24);
+  background: var(--stfn-mist);
+  color: var(--sn-ink);
+  font: inherit;
+  font-size: 0.92rem;
+}
+
+.sn-summary-line {
+  margin: 12px 0 0;
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: var(--sn-sage);
+}
+
+/* Departments & Potting Column */
+.sn-depts {
+  background: var(--sn-tint);
+  padding: 84px 0;
+  border-top: 1px solid var(--sn-line);
+}
+
+.sn-depts-grid {
+  display: grid;
+  grid-template-columns: 1.15fr 0.85fr;
+  gap: 54px;
+  align-items: start;
+}
+
+.sn-depts-list h2 {
+  margin: 0 0 28px;
+  font-family: var(--sn-serif);
+  font-size: clamp(1.9rem, 3vw, 2.7rem);
+  font-weight: 400;
+  color: var(--sn-sage);
+}
+
+.sn-ledger {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  border-top: 1.5px solid var(--sn-sage);
+}
+
+.sn-ledger li {
+  display: grid;
+  grid-template-columns: 40px 1fr;
+  gap: 14px;
+  padding: 20px 0;
+  border-bottom: 1px solid var(--sn-line);
+}
+
+.sn-no {
+  font-family: var(--sn-serif);
+  font-style: italic;
+  font-size: 1.15rem;
+  color: var(--sn-clay);
+}
+
+.sn-ledger h3 {
+  margin: 0 0 5px;
+  font-family: var(--sn-serif);
+  font-size: 1.35rem;
+  font-weight: 500;
+  color: var(--sn-sage);
+}
+
+.sn-ledger p {
+  margin: 0;
+  font-size: 0.94rem;
+  color: var(--sn-muted);
+}
+
+.sn-potting-col {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.sn-potting-plate {
+  margin: 0;
+}
+
+.sn-potting-plate picture,
+.sn-potting-img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  border-radius: 14px;
+}
+
+.sn-potting-plate figcaption {
+  margin-top: 8px;
+  font-size: 0.76rem;
+  color: var(--sn-muted);
+}
+
+.sn-visit-card {
+  background: var(--sn-cream);
+  border: 1px solid var(--sn-line);
+  padding: 26px;
+}
+
+.sn-visit-card h3 {
+  margin: 0 0 10px;
+  font-family: var(--sn-serif);
+  font-size: 1.5rem;
+  font-weight: 400;
+  color: var(--sn-sage);
+}
+
+.sn-visit-card p {
+  margin: 0 0 12px;
+  font-size: 0.93rem;
+  color: var(--sn-muted);
+}
+
+.sn-visit-card a:not(.sn-btn) {
+  color: var(--sn-sage);
+  font-weight: 700;
+}
+
+.sn-visit-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 16px;
+}
+
+.sn-footer {
+  background: var(--sn-sage-deep);
+  color: rgba(245, 246, 239, 0.82);
+  padding: 22px 0;
+  font-size: 0.85rem;
+}
+
+.sn-footer-inner {
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.sn-footer-inner strong {
+  font-family: var(--sn-serif);
+  color: var(--stfn-mist);
+}
+
+.sn-footer-inner a {
+  color: #e6c69c;
+  text-decoration: none;
+}
+
+/* ==========================================================================
+   Responsive Mobile & Tablet Refinements
+   ========================================================================== */
+
+@media (max-width: 960px) {
+  .sn-header-inner {
+    padding: 18px 0;
+  }
+
+  .sn-header-cta-secondary {
+    display: none;
+  }
+
+  .stfn-cover-title {
+    font-size: clamp(2.15rem, 10.2vw, 4.4rem);
+    letter-spacing: 0.07em;
+  }
+
+  .stfn-cover-title-wrap::before {
+    inset: -115% -28%;
+    background: radial-gradient(
+      closest-side,
+      rgba(20, 35, 27, 0.64) 0%,
+      rgba(20, 35, 27, 0.32) 54%,
+      rgba(20, 35, 27, 0) 100%
+    );
+  }
+
+  .stfn-beat--s2 {
+    top: 17%;
+    left: 0;
+    right: 0;
+    max-width: 24rem;
+  }
+
+  .stfn-beat--s3 {
+    top: 15%;
+    left: 0;
+    right: 0;
+    max-width: 23rem;
+  }
+
+  .stfn-beat--s3::before {
+    inset: -34px -38px;
+    background: radial-gradient(
+      closest-side,
+      rgba(245, 246, 239, 0.94) 0%,
+      rgba(245, 246, 239, 0.8) 65%,
+      rgba(245, 246, 239, 0) 100%
+    );
+  }
+
+  .stfn-dialog-grid,
+  .sn-finder-head,
+  .sn-chip-groups,
+  .sn-finder-inputs,
+  .sn-depts-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .sn-finder-box {
+    padding: 26px 20px;
   }
 }

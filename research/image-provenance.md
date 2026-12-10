@@ -3098,3 +3098,587 @@ All Wave 12 assets were generated via `tools/media/generate-wave12-nb3.mjs` call
 - `public/media/concepts/down-hire-centre/depot-hero.webp` — Indicative County Down plant and tool hire depot yard with compact mini excavator and site dumper.
 - `public/media/concepts/down-hire-centre/site-diagram.svg` — Layered isometric build-site equipment diagram generated via `task: "SVG_LAYERING"` (21 KB), with semantic clickable zone groups (`layer-zone-excavation`, `layer-zone-access-lift`, `layer-zone-concrete-pad`, `layer-zone-landscaping`) wired inline.
 - `public/media/concepts/down-hire-centre/site-diagram-backdrop.webp` — 2 KB WebP backdrop wash extracted from `site-diagram.svg`.
+
+
+## 4K Multi-Plane 2.5D Parallax Hero Visualisations (9 December 2026)
+
+
+### East Down Yacht Club (Killyleagh) — 4K Multi-Plane Parallax Hero
+- `public/media/concepts/east-down-yacht-club/parallax/edyc-s1-mid-3840.webp`
+  - Mode: AI-generated 4K multi-plane visualisation; `gemini-nano-banana-3` (`nano-banana-parallax` pipeline); generated 9 December 2026
+  - Subject: Close-up classic royal-navy wooden racing dinghy hull, bow spray, and tall sun-bleached cream canvas jib and mainsail anchored bottom-right
+  - Usage: Scene 1 (p=0.00..0.18) cleaned RGBA 4K midground layer overlapping monumental cover title (z-mid) on `/concepts/east-down-yacht-club/`
+  - Limits: Indicative multi-plane visualisation; disclosed in visible editorial caption below hero track and `ConceptLayout` bannerNote.
+- `public/media/concepts/east-down-yacht-club/parallax/edyc-s1-near-3840.webp`
+  - Mode: AI-generated 4K multi-plane visualisation; `gemini-nano-banana-3` (`nano-banana-parallax` pipeline); generated 9 December 2026
+  - Subject: Near-lens varnished mahogany boom end, aged bronze fittings, wooden blocks, and taut braided hemp rigging anchored along the left border
+  - Usage: Scene 1 (p=0.00..0.18) cleaned RGBA 4K foreground edge-framing layer (z-near) on `/concepts/east-down-yacht-club/`
+  - Limits: Indicative multi-plane visualisation; disclosed in visible editorial caption below hero track and `ConceptLayout` bannerNote.
+- `public/media/concepts/east-down-yacht-club/parallax/edyc-s1-scene-3840.webp`
+  - Mode: AI-generated 4K multi-plane visualisation; `gemini-nano-banana-3` (`nano-banana-parallax` pipeline); generated 9 December 2026
+  - Subject: Wide open Strangford Lough slate-blue waters, distant white dinghy sails, and green County Down drumlin islands beneath a tall pale Atlantic daylight sky
+  - Usage: Scene 1 (p=0.00..0.18) opaque 4K background plate (z-scene) on `/concepts/east-down-yacht-club/`
+  - Limits: Indicative multi-plane visualisation; disclosed in visible editorial caption below hero track and `ConceptLayout` bannerNote.
+- `public/media/concepts/east-down-yacht-club/parallax/edyc-s2-mid-3840.webp`
+  - Mode: AI-generated 4K multi-plane visualisation; `gemini-nano-banana-3` (`nano-banana-parallax` pipeline); generated 9 December 2026
+  - Subject: Clinker-built royal-navy and varnished mahogany wooden tender bow resting on a galvanised launching trolley anchored bottom-right
+  - Usage: Scene 2 (p=0.28..0.52) cleaned RGBA 4K midground subject layer (z-mid) on `/concepts/east-down-yacht-club/`
+  - Limits: Indicative multi-plane visualisation; disclosed in visible editorial caption below hero track and `ConceptLayout` bannerNote.
+- `public/media/concepts/east-down-yacht-club/parallax/edyc-s2-near-3840.webp`
+  - Mode: AI-generated 4K multi-plane visualisation; `gemini-nano-banana-3` (`nano-banana-parallax` pipeline); generated 9 December 2026
+  - Subject: Weathered grey County Down granite jetty corner cap with patinated bronze mooring cleat and coiled braided hemp rope anchored bottom-left
+  - Usage: Scene 2 (p=0.28..0.52) cleaned RGBA 4K near-lens foreground layer (z-near) on `/concepts/east-down-yacht-club/`
+  - Limits: Indicative multi-plane visualisation; disclosed in visible editorial caption below hero track and `ConceptLayout` bannerNote.
+- `public/media/concepts/east-down-yacht-club/parallax/edyc-s2-scene-3840.webp`
+  - Mode: AI-generated 4K multi-plane visualisation; `gemini-nano-banana-3` (`nano-banana-parallax` pipeline); generated 9 December 2026
+  - Subject: Moymore stone slipway and sheltered Strangford Lough bay with sailors rigging cream-sailed dinghies on the right and calm open daylight sky on the left
+  - Usage: Scene 2 (p=0.28..0.52) opaque 4K background plate (z-scene) on `/concepts/east-down-yacht-club/`
+  - Limits: Indicative multi-plane visualisation; disclosed in visible editorial caption below hero track and `ConceptLayout` bannerNote.
+- `public/media/concepts/east-down-yacht-club/parallax/edyc-s3-mid-3840.webp`
+  - Mode: AI-generated 4K multi-plane visualisation; `gemini-nano-banana-3` (`nano-banana-parallax` pipeline); generated 9 December 2026
+  - Subject: Weathered timber picnic jetty planks and warm glowing brass storm lantern anchored bottom-left
+  - Usage: Scene 3 (p=0.62..1.00) cleaned RGBA 4K midground layer (z-mid) on `/concepts/east-down-yacht-club/`
+  - Limits: Indicative multi-plane visualisation; disclosed in visible editorial caption below hero track and `ConceptLayout` bannerNote.
+- `public/media/concepts/east-down-yacht-club/parallax/edyc-s3-near-3840.webp`
+  - Mode: AI-generated 4K multi-plane visualisation; `gemini-nano-banana-3` (`nano-banana-parallax` pipeline); generated 9 December 2026
+  - Subject: Weathered royal-navy painted timber clubhouse veranda post and golden-yellow flowering coastal gorse anchored along the right border
+  - Usage: Scene 3 (p=0.62..1.00) cleaned RGBA 4K near-lens foreground layer with subtle optical bokeh (z-near) on `/concepts/east-down-yacht-club/`
+  - Limits: Indicative multi-plane visualisation; disclosed in visible editorial caption below hero track and `ConceptLayout` bannerNote.
+- `public/media/concepts/east-down-yacht-club/parallax/edyc-s3-scene-3840.webp`
+  - Mode: AI-generated 4K multi-plane visualisation; `gemini-nano-banana-3` (`nano-banana-parallax` pipeline); generated 9 December 2026
+  - Subject: Blue-hour evening Strangford Lough anchorage with two moored wooden cruising yachts and softly lit touring caravans on the grassy Moymore shoreline meadow beneath a tall dusk sky
+  - Usage: Scene 3 (p=0.62..1.00) opaque 4K background plate (z-scene) on `/concepts/east-down-yacht-club/`
+  - Limits: Indicative multi-plane visualisation; disclosed in visible editorial caption below hero track and `ConceptLayout` bannerNote.
+- `public/media/concepts/east-down-yacht-club/parallax/edyc-t1-wipe-3840.webp`
+  - Mode: AI-generated 4K multi-plane visualisation; `gemini-nano-banana-3` (`nano-banana-parallax` pipeline); generated 9 December 2026
+  - Subject: Full-height weathered Sitka spruce boatyard mast with bronze mast bands, wooden cleats, hemp halyards, and royal-navy canvas sail cover (solid X spine 44.5%..57.4%)
+  - Usage: Transition 1 (p=0.18..0.28) cleaned RGBA 4K right-to-left lateral pass-through wipe layer (z-wipe) on `/concepts/east-down-yacht-club/`
+  - Limits: Indicative multi-plane visualisation; disclosed in visible editorial caption below hero track and `ConceptLayout` bannerNote.
+- `public/media/concepts/east-down-yacht-club/parallax/edyc-t2-wipe-3840.webp`
+  - Mode: AI-generated 4K multi-plane visualisation; `gemini-nano-banana-3` (`nano-banana-parallax` pipeline); generated 9 December 2026
+  - Subject: Full-width horizontal varnished Sitka spruce mainsail boom bundled with furled cream canvas sailcloth and royal-navy webbing ties (solid Y spine 43.4%..60.4%)
+  - Usage: Transition 2 (p=0.52..0.62) cleaned RGBA 4K bottom-to-top vertical lift wipe layer (z-wipe) on `/concepts/east-down-yacht-club/`
+  - Limits: Indicative multi-plane visualisation; disclosed in visible editorial caption below hero track and `ConceptLayout` bannerNote.
+
+### Denvir's Coaching Inn (Downpatrick) — 4K Multi-Plane Parallax Hero
+- `public/media/concepts/denvirs-downpatrick/parallax/denv-s1-mid-3840.webp`
+  - Mode: AI-generated 4K multi-plane visualisation; `gemini-nano-banana-3` (`nano-banana-parallax` pipeline); generated 9 December 2026
+  - Subject: Close-up 17th-century weathered dark-oak porter's cask bound with black iron hoops resting on a diagonal rain-wet granite kerbstone anchored to the bottom-left corner (3840x2160 cleaned RGBA WebP).
+  - Usage: Scene 1 (p=0.00..0.24) z-mid foreground layer overlapping lower-left edge of monumental DENVIR'S cover title in src/concepts/denvirs-downpatrick/home.astro on `/concepts/denvirs-downpatrick/`
+  - Limits: Indicative multi-plane visualisation; disclosed in visible editorial caption below hero track and `ConceptLayout` bannerNote.
+- `public/media/concepts/denvirs-downpatrick/parallax/denv-s1-near-3840.webp`
+  - Mode: AI-generated 4K multi-plane visualisation; `gemini-nano-banana-3` (`nano-banana-parallax` pipeline); generated 9 December 2026
+  - Subject: Dressed-stone 1642 carriage-archway outer aperture frame with a warm glowing wrought-iron coaching bracket lantern on the right stone pier and open central archway sightline (3840x2160 cleaned RGBA WebP).
+  - Usage: Scene 1 (p=0.00..0.24) z-near outer aperture layer in src/concepts/denvirs-downpatrick/home.astro on `/concepts/denvirs-downpatrick/`
+  - Limits: Indicative multi-plane visualisation; disclosed in visible editorial caption below hero track and `ConceptLayout` bannerNote.
+- `public/media/concepts/denvirs-downpatrick/parallax/denv-s1-scene-3840.webp`
+  - Mode: AI-generated 4K multi-plane visualisation; `gemini-nano-banana-3` (`nano-banana-parallax` pipeline); generated 9 December 2026
+  - Subject: Nocturnal twilight view across rain-wet English Street cobblestones toward Denvir's 1642 limewashed two-storey coaching-inn facade with glowing amber sash windows under deep indigo night sky (3840x2160 opaque WebP).
+  - Usage: Scene 1 (p=0.00..0.24) z-scene base plate in src/concepts/denvirs-downpatrick/home.astro on `/concepts/denvirs-downpatrick/`
+  - Limits: Indicative multi-plane visualisation; disclosed in visible editorial caption below hero track and `ConceptLayout` bannerNote.
+- `public/media/concepts/denvirs-downpatrick/parallax/denv-s2-mid-3840.webp`
+  - Mode: AI-generated 4K multi-plane visualisation; `gemini-nano-banana-3` (`nano-banana-parallax` pipeline); generated 9 December 2026
+  - Subject: Heavy dark-oak tavern table corner anchored bottom-left holding a freshly poured pint of dark Irish stout and a lit brass chamber candlestick (3840x2160 cleaned RGBA WebP).
+  - Usage: Scene 2 (p=0.24..0.68) z-mid midground table layer in src/concepts/denvirs-downpatrick/home.astro on `/concepts/denvirs-downpatrick/`
+  - Limits: Indicative multi-plane visualisation; disclosed in visible editorial caption below hero track and `ConceptLayout` bannerNote.
+- `public/media/concepts/denvirs-downpatrick/parallax/denv-s2-near-3840.webp`
+  - Mode: AI-generated 4K multi-plane visualisation; `gemini-nano-banana-3` (`nano-banana-parallax` pipeline); generated 9 December 2026
+  - Subject: Close-up 17th-century dark adze-hewn oak ceiling lintel beam along the top margin with two burnished vintage copper pans hanging down the far-left border (3840x2160 cleaned RGBA WebP).
+  - Usage: Scene 2 (p=0.24..0.68) z-near edge framing layer in src/concepts/denvirs-downpatrick/home.astro on `/concepts/denvirs-downpatrick/`
+  - Limits: Indicative multi-plane visualisation; disclosed in visible editorial caption below hero track and `ConceptLayout` bannerNote.
+- `public/media/concepts/denvirs-downpatrick/parallax/denv-s2-scene-3840.webp`
+  - Mode: AI-generated 4K multi-plane visualisation; `gemini-nano-banana-3` (`nano-banana-parallax` pipeline); generated 9 December 2026
+  - Subject: Interior 1642 coaching-inn snug with glowing turf and oak log fire in a dressed-stone hearth on the left, worn dark flagstones below, and a calm dark charcoal-umber limewashed plaster copy pocket on the right (3840x2160 opaque WebP).
+  - Usage: Scene 2 (p=0.24..0.68) z-scene base plate in src/concepts/denvirs-downpatrick/home.astro on `/concepts/denvirs-downpatrick/`
+  - Limits: Indicative multi-plane visualisation; disclosed in visible editorial caption below hero track and `ConceptLayout` bannerNote.
+- `public/media/concepts/denvirs-downpatrick/parallax/denv-s3-mid-3840.webp`
+  - Mode: AI-generated 4K multi-plane visualisation; `gemini-nano-banana-3` (`nano-banana-parallax` pipeline); generated 9 December 2026
+  - Subject: Dark Georgian mahogany supper table corner anchored bottom-right with an oak carving board of sliced Sunday roast sirloin of beef, Yorkshire pudding, silver gravy boat, and cut-crystal ruby claret glass (3840x2160 cleaned RGBA WebP).
+  - Usage: Scene 3 (p=0.58..1.00) z-mid supper table foreground layer in src/concepts/denvirs-downpatrick/home.astro on `/concepts/denvirs-downpatrick/`
+  - Limits: Indicative multi-plane visualisation; disclosed in visible editorial caption below hero track and `ConceptLayout` bannerNote.
+- `public/media/concepts/denvirs-downpatrick/parallax/denv-s3-near-3840.webp`
+  - Mode: AI-generated 4K multi-plane visualisation; `gemini-nano-banana-3` (`nano-banana-parallax` pipeline); generated 9 December 2026
+  - Subject: Heavy deep-oxblood velvet curtain gathered by an antique brass tieback beside closed dark Georgian timber sash shutter panelling bleeding along the far-left border (3840x2160 cleaned RGBA WebP).
+  - Usage: Scene 3 (p=0.58..1.00) z-near left-border framing layer in src/concepts/denvirs-downpatrick/home.astro on `/concepts/denvirs-downpatrick/`
+  - Limits: Indicative multi-plane visualisation; disclosed in visible editorial caption below hero track and `ConceptLayout` bannerNote.
+- `public/media/concepts/denvirs-downpatrick/parallax/denv-s3-scene-3840.webp`
+  - Mode: AI-generated 4K multi-plane visualisation; `gemini-nano-banana-3` (`nano-banana-parallax` pipeline); generated 9 December 2026
+  - Subject: Upstairs restored Georgian coaching suite interior with a calm deep dark emerald-umber plaster wall on the left and a warm candlelit exposed-beam bedchamber alcove with multi-pane twilight sash windows on the right (3840x2160 opaque WebP).
+  - Usage: Scene 3 (p=0.58..1.00) z-scene base plate in src/concepts/denvirs-downpatrick/home.astro on `/concepts/denvirs-downpatrick/`
+  - Limits: Indicative multi-plane visualisation; disclosed in visible editorial caption below hero track and `ConceptLayout` bannerNote.
+- `public/media/concepts/denvirs-downpatrick/parallax/denv-t1-door-left-3840.webp`
+  - Mode: AI-generated 4K multi-plane visualisation; `gemini-nano-banana-3` (`nano-banana-parallax` pipeline); generated 9 December 2026
+  - Subject: Left leaf of heavy iron-studded dark oak 1642 coaching-inn doors with wrought-iron strap hinges and forged drop-ring latch hardware (3840x2160 split-left cleaned RGBA WebP).
+  - Usage: Transition 1 (p=0.18..0.30) symmetrical parting left oak coaching door in src/concepts/denvirs-downpatrick/home.astro on `/concepts/denvirs-downpatrick/`
+  - Limits: Indicative multi-plane visualisation; disclosed in visible editorial caption below hero track and `ConceptLayout` bannerNote.
+- `public/media/concepts/denvirs-downpatrick/parallax/denv-t1-door-right-3840.webp`
+  - Mode: AI-generated 4K multi-plane visualisation; `gemini-nano-banana-3` (`nano-banana-parallax` pipeline); generated 9 December 2026
+  - Subject: Right leaf of heavy iron-studded dark oak 1642 coaching-inn doors with wrought-iron strap hinges and forged iron latch keeper (3840x2160 split-right cleaned RGBA WebP).
+  - Usage: Transition 1 (p=0.18..0.30) symmetrical parting right oak coaching door in src/concepts/denvirs-downpatrick/home.astro on `/concepts/denvirs-downpatrick/`
+  - Limits: Indicative multi-plane visualisation; disclosed in visible editorial caption below hero track and `ConceptLayout` bannerNote.
+- `public/media/concepts/denvirs-downpatrick/parallax/denv-t2-pillar-3840.webp`
+  - Mode: AI-generated 4K multi-plane visualisation; `gemini-nano-banana-3` (`nano-banana-parallax` pipeline); generated 9 December 2026
+  - Subject: Full-height close-up dark adze-hewn structural 1642 oak snug pillar with wooden trenail pegs and warm hearth side-lighting across a solid 35.49%..64.74% X timber spine (3840x2160 cleaned RGBA WebP).
+  - Usage: Transition 2 (p=0.58..0.68) right-to-left lateral wipe pillar masking Scene 3 clip-path in src/concepts/denvirs-downpatrick/home.astro on `/concepts/denvirs-downpatrick/`
+  - Limits: Indicative multi-plane visualisation; disclosed in visible editorial caption below hero track and `ConceptLayout` bannerNote.
+
+### Beer Hut Brewing (Kilkeel) — 4K Multi-Plane Parallax Hero
+- `public/media/concepts/beer-hut-brewing/parallax/bhut-s1-mid-3840.webp`
+  - Mode: AI-generated 4K multi-plane visualisation; `gemini-nano-banana-3` (`nano-banana-parallax` pipeline); generated 9 December 2026
+  - Subject: Dark brushed-steel taproom counter corner holding two condensation-beaded 440ml craft beer cans in bold hop-lime and blood-orange geometric blocks, stemmed hazy IPA glass, and fresh Mosaic hop cones
+  - Usage: Scene 1 Cover z-mid RGBA foreground plane overlapping monumental BEER HUT cover title (p=0.00..0.28) on `/concepts/beer-hut-brewing/`
+  - Limits: Indicative multi-plane visualisation; disclosed in visible editorial caption below hero track and `ConceptLayout` bannerNote.
+- `public/media/concepts/beer-hut-brewing/parallax/bhut-s1-near-3840.webp`
+  - Mode: AI-generated 4K multi-plane visualisation; `gemini-nano-banana-3` (`nano-banana-parallax` pipeline); generated 9 December 2026
+  - Subject: Close left-margin stainless-steel brewhouse manifold pipe assembly with tri-clamp butterfly valve and analog pressure gauge
+  - Usage: Scene 1 Cover z-near RGBA left-border framing layer (p=0.00..0.18) on `/concepts/beer-hut-brewing/`
+  - Limits: Indicative multi-plane visualisation; disclosed in visible editorial caption below hero track and `ConceptLayout` bannerNote.
+- `public/media/concepts/beer-hut-brewing/parallax/bhut-s1-scene-3840.webp`
+  - Mode: AI-generated 4K multi-plane visualisation; `gemini-nano-banana-3` (`nano-banana-parallax` pipeline); generated 9 December 2026
+  - Subject: Atmospheric dark charcoal Kilkeel brewhouse interior with six receding stainless-steel conical fermenters rim-lit in electric hop-lime and blood-orange strobes above wet concrete
+  - Usage: Scene 1 Cover z-scene opaque 4K base plate (p=0.00..0.28) on `/concepts/beer-hut-brewing/`
+  - Limits: Indicative multi-plane visualisation; disclosed in visible editorial caption below hero track and `ConceptLayout` bannerNote.
+- `public/media/concepts/beer-hut-brewing/parallax/bhut-s2-mid-3840.webp`
+  - Mode: AI-generated 4K multi-plane visualisation; `gemini-nano-banana-3` (`nano-banana-parallax` pipeline); generated 9 December 2026
+  - Subject: Dark charred-oak taster flight paddle on a black-steel ledge with three condensation-beaded stemmed glasses of golden hazy pale ale, ruby raspberry sour, and nitro imperial stout
+  - Usage: Scene 2 Mash & Dry-Hopping Deck z-mid RGBA bottom-left plane (p=0.18..0.66) on `/concepts/beer-hut-brewing/`
+  - Limits: Indicative multi-plane visualisation; disclosed in visible editorial caption below hero track and `ConceptLayout` bannerNote.
+- `public/media/concepts/beer-hut-brewing/parallax/bhut-s2-near-3840.webp`
+  - Mode: AI-generated 4K multi-plane visualisation; `gemini-nano-banana-3` (`nano-banana-parallax` pipeline); generated 9 December 2026
+  - Subject: Close bottom-right perforated stainless-steel brewery mash paddle blade and fresh green whole-cone hop bines
+  - Usage: Scene 2 Mash & Dry-Hopping Deck z-near RGBA right/bottom-right framing layer with shallow-DOF blur (p=0.18..0.66) on `/concepts/beer-hut-brewing/`
+  - Limits: Indicative multi-plane visualisation; disclosed in visible editorial caption below hero track and `ConceptLayout` bannerNote.
+- `public/media/concepts/beer-hut-brewing/parallax/bhut-s2-scene-3840.webp`
+  - Mode: AI-generated 4K multi-plane visualisation; `gemini-nano-banana-3` (`nano-banana-parallax` pipeline); generated 9 December 2026
+  - Subject: Brushed stainless-steel mash kettle with glowing copper-amber vertical wort sight-glass and steel deck grating beside a calm dark charcoal slate copy wall
+  - Usage: Scene 2 Mash & Dry-Hopping Deck z-scene opaque 4K base plate (p=0.18..0.66) on `/concepts/beer-hut-brewing/`
+  - Limits: Indicative multi-plane visualisation; disclosed in visible editorial caption below hero track and `ConceptLayout` bannerNote.
+- `public/media/concepts/beer-hut-brewing/parallax/bhut-s3-mid-3840.webp`
+  - Mode: AI-generated 4K multi-plane visualisation; `gemini-nano-banana-3` (`nano-banana-parallax` pipeline); generated 9 December 2026
+  - Subject: Dark poured-concrete taproom bar counter holding a char-blistered wood-fired sourdough margherita pizza with fresh basil and a freshly poured hazy IPA pint
+  - Usage: Scene 3 Saturday Taproom Finale z-mid RGBA bottom-right plane (p=0.56..1.00) on `/concepts/beer-hut-brewing/`
+  - Limits: Indicative multi-plane visualisation; disclosed in visible editorial caption below hero track and `ConceptLayout` bannerNote.
+- `public/media/concepts/beer-hut-brewing/parallax/bhut-s3-near-3840.webp`
+  - Mode: AI-generated 4K multi-plane visualisation; `gemini-nano-banana-3` (`nano-banana-parallax` pipeline); generated 9 December 2026
+  - Subject: Top-left matte-black powder-coated spun-steel industrial taproom pendant dome shade with warm copper-orange inner rim lip
+  - Usage: Scene 3 Saturday Taproom Finale z-near RGBA top-left framing layer (p=0.56..1.00) on `/concepts/beer-hut-brewing/`
+  - Limits: Indicative multi-plane visualisation; disclosed in visible editorial caption below hero track and `ConceptLayout` bannerNote.
+- `public/media/concepts/beer-hut-brewing/parallax/bhut-s3-scene-3840.webp`
+  - Mode: AI-generated 4K multi-plane visualisation; `gemini-nano-banana-3` (`nano-banana-parallax` pipeline); generated 9 December 2026
+  - Subject: Saturday Kilkeel taproom brushed-steel eight-tap draft wall, stainless fermenter tops, and glowing arched brick wood-fired pizza oven beside a matte-charcoal acoustic copy wall
+  - Usage: Scene 3 Saturday Taproom Finale z-scene opaque 4K base plate (p=0.56..1.00) on `/concepts/beer-hut-brewing/`
+  - Limits: Indicative multi-plane visualisation; disclosed in visible editorial caption below hero track and `ConceptLayout` bannerNote.
+- `public/media/concepts/beer-hut-brewing/parallax/bhut-t1-wipe-3840.webp`
+  - Mode: AI-generated 4K multi-plane visualisation; `gemini-nano-banana-3` (`nano-banana-parallax` pipeline); generated 9 December 2026
+  - Subject: Full-height cylindrical brushed stainless-steel fermenter tank barrel column with circular manway hatch and hop-lime/blood-orange rim reflections
+  - Usage: Transition 1 z-wipe RGBA lateral column wipe masking Scene 2 clip-path inside 32.71%..67.32% solid steel spine (p=0.18..0.28) on `/concepts/beer-hut-brewing/`
+  - Limits: Indicative multi-plane visualisation; disclosed in visible editorial caption below hero track and `ConceptLayout` bannerNote.
+- `public/media/concepts/beer-hut-brewing/parallax/bhut-t2-wipe-3840.webp`
+  - Mode: AI-generated 4K multi-plane visualisation; `gemini-nano-banana-3` (`nano-banana-parallax` pipeline); generated 9 December 2026
+  - Subject: Full-width pillar-free horizontal riveted matte black-steel and dark charred-oak taproom bar counter beam
+  - Usage: Transition 2 z-wipe RGBA vertical tilt wipe masking Scene 3 clip-path inside 35.93%..64.07% solid bar spine (p=0.56..0.66) on `/concepts/beer-hut-brewing/`
+  - Limits: Indicative multi-plane visualisation; disclosed in visible editorial caption below hero track and `ConceptLayout` bannerNote.
+
+### Saintfield Nursery Centre (Saintfield) — 4K Multi-Plane Parallax Hero
+- `public/media/concepts/saintfield-nursery/parallax/stfn-s1-mid-3840.webp`
+  - Mode: AI-generated 4K multi-plane visualisation; `gemini-nano-banana-3` (`nano-banana-parallax` pipeline); generated 9 December 2026
+  - Subject: Aged oak potting table stacked with hand-thrown terracotta pots, brass trowel, and white hellebores on transparent background (3840x2160 RGBA WebP).
+  - Usage: Scene 1 (p=0.00..0.20) right/bottom-anchored midground subject layer (z-mid) partially overlapping the baseline of SAINTFIELD. on `/concepts/saintfield-nursery/`
+  - Limits: Indicative multi-plane visualisation; disclosed in visible editorial caption below hero track and `ConceptLayout` bannerNote.
+- `public/media/concepts/saintfield-nursery/parallax/stfn-s1-near-3840.webp`
+  - Mode: AI-generated 4K multi-plane visualisation; `gemini-nano-banana-3` (`nano-banana-parallax` pipeline); generated 9 December 2026
+  - Subject: Ornate dark-sage cast-iron Victorian glasshouse doorway archway with trailing maidenhair and Boston fern fronds around an open central aperture (3840x2160 RGBA WebP).
+  - Usage: Scene 1 (p=0.00..0.30) near-lens aperture shell (z-near) zooming forward (scale 1.0 -> 3.45 with optical defocus) for Transition 1. on `/concepts/saintfield-nursery/`
+  - Limits: Indicative multi-plane visualisation; disclosed in visible editorial caption below hero track and `ConceptLayout` bannerNote.
+- `public/media/concepts/saintfield-nursery/parallax/stfn-s1-scene-3840.webp`
+  - Mode: AI-generated 4K multi-plane visualisation; `gemini-nano-banana-3` (`nano-banana-parallax` pipeline); generated 9 December 2026
+  - Subject: Sunlit Victorian botanical glasshouse central limestone aisle lined with perennials, ferns, and terracotta pots in golden morning mist (3840x2160 opaque WebP).
+  - Usage: Scene 1 (p=0.00..0.20) far background base plate (z-scene) behind monumental SAINTFIELD cover title. on `/concepts/saintfield-nursery/`
+  - Limits: Indicative multi-plane visualisation; disclosed in visible editorial caption below hero track and `ConceptLayout` bannerNote.
+- `public/media/concepts/saintfield-nursery/parallax/stfn-s2-mid-3840.webp`
+  - Mode: AI-generated 4K multi-plane visualisation; `gemini-nano-banana-3` (`nano-banana-parallax` pipeline); generated 9 December 2026
+  - Subject: Weathered Welsh slate potting bench on stone piers topped with flowering English lavender, clipped rosemary topiary standard, jute twine, and brass watering can (3840x2160 RGBA WebP).
+  - Usage: Scene 2 (p=0.20..0.68) bottom-right anchored midground subject plane (z-mid). on `/concepts/saintfield-nursery/`
+  - Limits: Indicative multi-plane visualisation; disclosed in visible editorial caption below hero track and `ConceptLayout` bannerNote.
+- `public/media/concepts/saintfield-nursery/parallax/stfn-s2-near-3840.webp`
+  - Mode: AI-generated 4K multi-plane visualisation; `gemini-nano-banana-3` (`nano-banana-parallax` pipeline); generated 9 December 2026
+  - Subject: Close-lens dewy silvery-sage eucalyptus branches anchored along the top-left border on transparent background (3840x2160 RGBA WebP).
+  - Usage: Scene 2 (p=0.20..0.68) top-left anchored near-lens framing plane (z-near). on `/concepts/saintfield-nursery/`
+  - Limits: Indicative multi-plane visualisation; disclosed in visible editorial caption below hero track and `ConceptLayout` bannerNote.
+- `public/media/concepts/saintfield-nursery/parallax/stfn-s2-scene-3840.webp`
+  - Mode: AI-generated 4K multi-plane visualisation; `gemini-nano-banana-3` (`nano-banana-parallax` pipeline); generated 9 December 2026
+  - Subject: Warm-shadowed lime-plaster and weathered County Down stone garden wall opening onto a misty sunlit apple orchard (3840x2160 opaque WebP).
+  - Usage: Scene 2 (p=0.20..0.68) background base plate (z-scene) with tall shaded plaster wall copy pocket. on `/concepts/saintfield-nursery/`
+  - Limits: Indicative multi-plane visualisation; disclosed in visible editorial caption below hero track and `ConceptLayout` bannerNote.
+- `public/media/concepts/saintfield-nursery/parallax/stfn-s23-wipe-3840.webp`
+  - Mode: AI-generated 4K multi-plane visualisation; `gemini-nano-banana-3` (`nano-banana-parallax` pipeline); generated 9 December 2026
+  - Subject: Full-height weathered red-terracotta and moss brick garden pier draped with climbing English ivy (3840x2160 RGBA WebP, solid opaque masonry spine 36.15%..63.72%).
+  - Usage: Transition 2 (p=0.58..0.68) one-way lateral foreground wipe column masking Scene 3 clip-path inside its solid brick spine. on `/concepts/saintfield-nursery/`
+  - Limits: Indicative multi-plane visualisation; disclosed in visible editorial caption below hero track and `ConceptLayout` bannerNote.
+- `public/media/concepts/saintfield-nursery/parallax/stfn-s3-mid-3840.webp`
+  - Mode: AI-generated 4K multi-plane visualisation; `gemini-nano-banana-3` (`nano-banana-parallax` pipeline); generated 9 December 2026
+  - Subject: Grouped sage-green and cream-celadon glazed stoneware planters and weathered terracotta pots planted with dwarf pine, creeping thyme, and herbs (3840x2160 RGBA WebP).
+  - Usage: Scene 3 (p=0.58..1.00) bottom-left tucked midground planter cluster (z-mid). on `/concepts/saintfield-nursery/`
+  - Limits: Indicative multi-plane visualisation; disclosed in visible editorial caption below hero track and `ConceptLayout` bannerNote.
+- `public/media/concepts/saintfield-nursery/parallax/stfn-s3-near-3840.webp`
+  - Mode: AI-generated 4K multi-plane visualisation; `gemini-nano-banana-3` (`nano-banana-parallax` pipeline); generated 9 December 2026
+  - Subject: Overhanging gnarled apple blossom bough with creamy-white spring blossoms and fresh sage leaves in golden afternoon light (3840x2160 RGBA WebP).
+  - Usage: Scene 3 (p=0.58..1.00) top-right anchored near-lens botanical framing layer (z-near). on `/concepts/saintfield-nursery/`
+  - Limits: Indicative multi-plane visualisation; disclosed in visible editorial caption below hero track and `ConceptLayout` bannerNote.
+- `public/media/concepts/saintfield-nursery/parallax/stfn-s3-scene-3840.webp`
+  - Mode: AI-generated 4K multi-plane visualisation; `gemini-nano-banana-3` (`nano-banana-parallax` pipeline); generated 9 December 2026
+  - Subject: Sheltered gravelled nursery courtyard with gnarled olive trees, crimson Japanese acers, slatted teak garden bench, and Victorian glasshouse under a calm cream-mist afternoon sky (3840x2160 opaque WebP).
+  - Usage: Scene 3 (p=0.58..1.00) finale courtyard base plate (z-scene) with calm upper-left sky copy pocket. on `/concepts/saintfield-nursery/`
+  - Limits: Indicative multi-plane visualisation; disclosed in visible editorial caption below hero track and `ConceptLayout` bannerNote.
+
+### DigiTech Repairs (Ballykinlar, Downpatrick) — 4K Multi-Plane Parallax Hero
+- `public/media/concepts/digitech-repairs/parallax/dgtc-s1-mid-3840.webp`
+  - Mode: AI-generated 4K multi-plane visualisation; `gemini-nano-banana-3` (`nano-banana-parallax` pipeline); generated 9 December 2026
+  - Subject: Open brushed-aluminum vintage stereo amplifier chassis revealing emerald gold-trace PCB, copper toroidal transformer, and filter capacitors (AI-generated 3840x2160 RGBA foreground cutout)
+  - Usage: Hero parallax Scene 1 midground subject overlapping monumental DIGITECH cover title (z-mid, p=0.00..0.28) on `/concepts/digitech-repairs/`
+  - Limits: Indicative multi-plane visualisation; disclosed in visible editorial caption below hero track and `ConceptLayout` bannerNote.
+- `public/media/concepts/digitech-repairs/parallax/dgtc-s1-near-3840.webp`
+  - Mode: AI-generated 4K multi-plane visualisation; `gemini-nano-banana-3` (`nano-banana-parallax` pipeline); generated 9 December 2026
+  - Subject: Close-lens dark matte-anodized articulated bench magnifier arm and coiled precision oscilloscope test probe leads (AI-generated 3840x2160 RGBA near-lens frame)
+  - Usage: Hero parallax Scene 1 right-anchored near-lens depth plane with shallow-DOF optical blur (z-near, p=0.00..0.28) on `/concepts/digitech-repairs/`
+  - Limits: Indicative multi-plane visualisation; disclosed in visible editorial caption below hero track and `ConceptLayout` bannerNote.
+- `public/media/concepts/digitech-repairs/parallax/dgtc-s1-scene-3840.webp`
+  - Mode: AI-generated 4K multi-plane visualisation; `gemini-nano-banana-3` (`nano-banana-parallax` pipeline); generated 9 December 2026
+  - Subject: Dark acoustic ESD electronics repair bench with warm amber and teal oscilloscope waveform trace and tall matte-charcoal studio wall (AI-generated 3840x2160 opaque base plate)
+  - Usage: Hero parallax Scene 1 background plate (z-scene, p=0.00..0.28) on `/concepts/digitech-repairs/`
+  - Limits: Indicative multi-plane visualisation; disclosed in visible editorial caption below hero track and `ConceptLayout` bannerNote.
+- `public/media/concepts/digitech-repairs/parallax/dgtc-s2-mid-3840.webp`
+  - Mode: AI-generated 4K multi-plane visualisation; `gemini-nano-banana-3` (`nano-banana-parallax` pipeline); generated 9 December 2026
+  - Subject: Television OLED emerald power-and-logic mainboard beside a calibrated digital multimeter on a dark charcoal anti-static mat (AI-generated 3840x2160 RGBA foreground cutout)
+  - Usage: Hero parallax Scene 2 bottom-left midground subject plane (z-mid, p=0.18..0.68) on `/concepts/digitech-repairs/`
+  - Limits: Indicative multi-plane visualisation; disclosed in visible editorial caption below hero track and `ConceptLayout` bannerNote.
+- `public/media/concepts/digitech-repairs/parallax/dgtc-s2-near-3840.webp`
+  - Mode: AI-generated 4K multi-plane visualisation; `gemini-nano-banana-3` (`nano-banana-parallax` pipeline); generated 9 December 2026
+  - Subject: Close-lens dark matte-slate ESD solder fume-extractor intake hood and ribbed flexible extraction duct (AI-generated 3840x2160 RGBA near-lens frame)
+  - Usage: Hero parallax Scene 2 top-left near-lens framing plane (z-near, p=0.18..0.68) on `/concepts/digitech-repairs/`
+  - Limits: Indicative multi-plane visualisation; disclosed in visible editorial caption below hero track and `ConceptLayout` bannerNote.
+- `public/media/concepts/digitech-repairs/parallax/dgtc-s2-scene-3840.webp`
+  - Mode: AI-generated 4K multi-plane visualisation; `gemini-nano-banana-3` (`nano-banana-parallax` pipeline); generated 9 December 2026
+  - Subject: Unified component-level micro-soldering diagnostics bay with trinocular microscope, amber ring light, hot-air rework station, bench oscilloscope, and smooth dark slate wall (AI-generated 3840x2160 opaque base plate)
+  - Usage: Hero parallax Scene 2 background plate with optical rack-focus during reading beat (z-scene, p=0.18..0.68) on `/concepts/digitech-repairs/`
+  - Limits: Indicative multi-plane visualisation; disclosed in visible editorial caption below hero track and `ConceptLayout` bannerNote.
+- `public/media/concepts/digitech-repairs/parallax/dgtc-s3-mid-3840.webp`
+  - Mode: AI-generated 4K multi-plane visualisation; `gemini-nano-banana-3` (`nano-banana-parallax` pipeline); generated 9 December 2026
+  - Subject: Restored brushed-silver direct-drive hi-fi turntable deck spinning a 12-inch vinyl record with S-shaped tonearm and warm amber strobe illumination (AI-generated 3840x2160 RGBA foreground cutout)
+  - Usage: Hero parallax Scene 3 bottom-right midground subject plane (z-mid, p=0.58..1.00) on `/concepts/digitech-repairs/`
+  - Limits: Indicative multi-plane visualisation; disclosed in visible editorial caption below hero track and `ConceptLayout` bannerNote.
+- `public/media/concepts/digitech-repairs/parallax/dgtc-s3-near-3840.webp`
+  - Mode: AI-generated 4K multi-plane visualisation; `gemini-nano-banana-3` (`nano-banana-parallax` pipeline); generated 9 December 2026
+  - Subject: Close-lens dark anodized studio monitor headphones and coiled braided cloth quarter-inch audio test cable hanging on a machined aluminum peg (AI-generated 3840x2160 RGBA near-lens frame)
+  - Usage: Hero parallax Scene 3 left-border near-lens framing plane (z-near, p=0.58..1.00) on `/concepts/digitech-repairs/`
+  - Limits: Indicative multi-plane visualisation; disclosed in visible editorial caption below hero track and `ConceptLayout` bannerNote.
+- `public/media/concepts/digitech-repairs/parallax/dgtc-s3-scene-3840.webp`
+  - Mode: AI-generated 4K multi-plane visualisation; `gemini-nano-banana-3` (`nano-banana-parallax` pipeline); generated 9 December 2026
+  - Subject: Sunlit-meets-tungsten Ballykinlar appliance and hi-fi burn-in testing bay with control modules, glowing valve amplifier, tungsten task lamp, and dispatch board (AI-generated 3840x2160 opaque base plate)
+  - Usage: Hero parallax Scene 3 finale background plate (z-scene, p=0.58..1.00) on `/concepts/digitech-repairs/`
+  - Limits: Indicative multi-plane visualisation; disclosed in visible editorial caption below hero track and `ConceptLayout` bannerNote.
+- `public/media/concepts/digitech-repairs/parallax/dgtc-t1-wipe-3840.webp`
+  - Mode: AI-generated 4K multi-plane visualisation; `gemini-nano-banana-3` (`nano-banana-parallax` pipeline); generated 9 December 2026
+  - Subject: Full-width horizontal brushed-aluminum stereo receiver faceplate band with knurled dials, toggle switches, and warm amber twin VU meters (AI-generated 3840x2160 RGBA wipe slab)
+  - Usage: Hero parallax Transition 1 vertical tilt wipe locking incoming Scene 2 clip-path inside solid 30.2%..70.0% Y metal band (z-wipe, p=0.18..0.28) on `/concepts/digitech-repairs/`
+  - Limits: Indicative multi-plane visualisation; disclosed in visible editorial caption below hero track and `ConceptLayout` bannerNote.
+- `public/media/concepts/digitech-repairs/parallax/dgtc-t2-wipe-3840.webp`
+  - Mode: AI-generated 4K multi-plane visualisation; `gemini-nano-banana-3` (`nano-banana-parallax` pipeline); generated 9 December 2026
+  - Subject: Full-height vertical matte-anodized 19-inch test-equipment rack upright post with recessed hex bolts and brushed-aluminum trim strip (AI-generated 3840x2160 RGBA vertical spine)
+  - Usage: Hero parallax Transition 2 lateral wipe locking incoming Scene 3 clip-path inside solid 39.5%..60.5% X steel spine (z-wipe, p=0.58..0.68) on `/concepts/digitech-repairs/`
+  - Limits: Indicative multi-plane visualisation; disclosed in visible editorial caption below hero track and `ConceptLayout` bannerNote.
+
+### Carrick Little Glamping (Annalong) — 4K Multi-Plane Parallax Hero
+- `public/media/concepts/carrick-little-glamping/parallax/clgl-s1-mid-3840.webp`
+  - Mode: AI-generated 4K multi-plane visualisation; `gemini-nano-banana-3` (`nano-banana-parallax` pipeline); generated 9 December 2026
+  - Subject: Foreground Mourne silver-grey granite boulder tor outcrop and dark purple heather moorland ridge (AI-generated 3840x2160 cleaned RGBA cutout)
+  - Usage: Scene 1 (Cover, p=0.00..0.18) bottom-anchored midground plane (z-mid) partially overlapping the lower baseline of the monumental CARRICK LITTLE cover title in src/concepts/carrick-little-glamping/home.astro on `/concepts/carrick-little-glamping/`
+  - Limits: Indicative multi-plane visualisation; disclosed in visible editorial caption below hero track and `ConceptLayout` bannerNote.
+- `public/media/concepts/carrick-little-glamping/parallax/clgl-s1-near-3840.webp`
+  - Mode: AI-generated 4K multi-plane visualisation; `gemini-nano-banana-3` (`nano-banana-parallax` pipeline); generated 9 December 2026
+  - Subject: Close-up wind-bent dark Scots pine boughs and needle clusters in blue-hour shadow (AI-generated 3840x2160 cleaned RGBA cutout)
+  - Usage: Scene 1 (Cover, p=0.00..0.18) top-left edge-anchored near-lens foreground framing layer (z-near) in src/concepts/carrick-little-glamping/home.astro on `/concepts/carrick-little-glamping/`
+  - Limits: Indicative multi-plane visualisation; disclosed in visible editorial caption below hero track and `ConceptLayout` bannerNote.
+- `public/media/concepts/carrick-little-glamping/parallax/clgl-s1-scene-3840.webp`
+  - Mode: AI-generated 4K multi-plane visualisation; `gemini-nano-banana-3` (`nano-banana-parallax` pipeline); generated 9 December 2026
+  - Subject: Blue-hour High Mournes vista looking up Carrick Little valley toward sculpted Slieve Binnian granite summit tors under a deep indigo-violet twilight sky (AI-generated 3840x2160 opaque base plate)
+  - Usage: Scene 1 (Cover, p=0.00..0.18) background hero sightline layer (z-scene) in src/concepts/carrick-little-glamping/home.astro on `/concepts/carrick-little-glamping/`
+  - Limits: Indicative multi-plane visualisation; disclosed in visible editorial caption below hero track and `ConceptLayout` bannerNote.
+- `public/media/concepts/carrick-little-glamping/parallax/clgl-s2-mid-3840.webp`
+  - Mode: AI-generated 4K multi-plane visualisation; `gemini-nano-banana-3` (`nano-banana-parallax` pipeline); generated 9 December 2026
+  - Subject: Weathered cedar timber deck rail corner with two steaming blue enamel mugs and a folded Mourne trail map in warm lantern light (AI-generated 3840x2160 cleaned RGBA cutout)
+  - Usage: Scene 2 (p=0.28..0.58) bottom-right midground plane (z-mid) in src/concepts/carrick-little-glamping/home.astro on `/concepts/carrick-little-glamping/`
+  - Limits: Indicative multi-plane visualisation; disclosed in visible editorial caption below hero track and `ConceptLayout` bannerNote.
+- `public/media/concepts/carrick-little-glamping/parallax/clgl-s2-near-3840.webp`
+  - Mode: AI-generated 4K multi-plane visualisation; `gemini-nano-banana-3` (`nano-banana-parallax` pipeline); generated 9 December 2026
+  - Subject: Dark western red cedar glamping pod curved overhanging eave and warm amber Edison festoon bulb (AI-generated 3840x2160 cleaned RGBA cutout)
+  - Usage: Scene 2 (p=0.28..0.58) top-right near-lens foreground framing layer (z-near) in src/concepts/carrick-little-glamping/home.astro on `/concepts/carrick-little-glamping/`
+  - Limits: Indicative multi-plane visualisation; disclosed in visible editorial caption below hero track and `ConceptLayout` bannerNote.
+- `public/media/concepts/carrick-little-glamping/parallax/clgl-s2-scene-3840.webp`
+  - Mode: AI-generated 4K multi-plane visualisation; `gemini-nano-banana-3` (`nano-banana-parallax` pipeline); generated 9 December 2026
+  - Subject: Three warm-lit curved western red cedar glamping pods beside dry-stone granite walls on Carrick Little Track looking toward the glimmering Irish Sea horizon at twilight (AI-generated 3840x2160 opaque base plate)
+  - Usage: Scene 2 (p=0.28..0.58) background hero sightline layer (z-scene) in src/concepts/carrick-little-glamping/home.astro on `/concepts/carrick-little-glamping/`
+  - Limits: Indicative multi-plane visualisation; disclosed in visible editorial caption below hero track and `ConceptLayout` bannerNote.
+- `public/media/concepts/carrick-little-glamping/parallax/clgl-s3-mid-3840.webp`
+  - Mode: AI-generated 4K multi-plane visualisation; `gemini-nano-banana-3` (`nano-banana-parallax` pipeline); generated 9 December 2026
+  - Subject: Low oak bedside table corner with folded herringbone woollen Mourne throw and warm brass bedside lantern (AI-generated 3840x2160 cleaned RGBA cutout)
+  - Usage: Scene 3 (p=0.68..1.00) bottom-left midground plane (z-mid) in src/concepts/carrick-little-glamping/home.astro on `/concepts/carrick-little-glamping/`
+  - Limits: Indicative multi-plane visualisation; disclosed in visible editorial caption below hero track and `ConceptLayout` bannerNote.
+- `public/media/concepts/carrick-little-glamping/parallax/clgl-s3-near-3840.webp`
+  - Mode: AI-generated 4K multi-plane visualisation; `gemini-nano-banana-3` (`nano-banana-parallax` pipeline); generated 9 December 2026
+  - Subject: Curved dark western red cedar glamping pod structural arch rib along right border (AI-generated 3840x2160 cleaned RGBA cutout)
+  - Usage: Scene 3 (p=0.68..1.00) right-anchored near-lens foreground arch rib layer (z-near) in src/concepts/carrick-little-glamping/home.astro on `/concepts/carrick-little-glamping/`
+  - Limits: Indicative multi-plane visualisation; disclosed in visible editorial caption below hero track and `ConceptLayout` bannerNote.
+- `public/media/concepts/carrick-little-glamping/parallax/clgl-s3-scene-3840.webp`
+  - Mode: AI-generated 4K multi-plane visualisation; `gemini-nano-banana-3` (`nano-banana-parallax` pipeline); generated 9 December 2026
+  - Subject: Cosy curved western red cedar glamping pod interior looking out an arched glass window toward starlit Slieve Binnian and Annalong coast lights (AI-generated 3840x2160 opaque base plate)
+  - Usage: Scene 3 (p=0.68..1.00) background hero sightline layer (z-scene) in src/concepts/carrick-little-glamping/home.astro on `/concepts/carrick-little-glamping/`
+  - Limits: Indicative multi-plane visualisation; disclosed in visible editorial caption below hero track and `ConceptLayout` bannerNote.
+- `public/media/concepts/carrick-little-glamping/parallax/clgl-t1-wipe-3840.webp`
+  - Mode: AI-generated 4K multi-plane visualisation; `gemini-nano-banana-3` (`nano-banana-parallax` pipeline); generated 9 December 2026
+  - Subject: Pillar-free horizontal traditional Mourne dry-stone silver-grey granite wall parapet band (AI-generated 3840x2160 cleaned RGBA wipe layer)
+  - Usage: Transition 1 (p=0.18..0.28) vertical tilt physical wipe barrier masking the clip-path reveal from Scene 1 to Scene 2 in src/concepts/carrick-little-glamping/home.astro on `/concepts/carrick-little-glamping/`
+  - Limits: Indicative multi-plane visualisation; disclosed in visible editorial caption below hero track and `ConceptLayout` bannerNote.
+- `public/media/concepts/carrick-little-glamping/parallax/clgl-t2-door-left-3840.webp`
+  - Mode: AI-generated 4K multi-plane visualisation; `gemini-nano-banana-3` (`nano-banana-parallax` pipeline); generated 9 December 2026
+  - Subject: Left leaf of symmetrical closed tongue-and-groove western red cedar cabin doors with black forged iron latch (AI-generated 3840x2160 cleaned RGBA split-left layer)
+  - Usage: Transition 2 (p=0.58..0.68) left parting cabin door leaf closing over Scene 2 and parting open into Scene 3 in src/concepts/carrick-little-glamping/home.astro on `/concepts/carrick-little-glamping/`
+  - Limits: Indicative multi-plane visualisation; disclosed in visible editorial caption below hero track and `ConceptLayout` bannerNote.
+- `public/media/concepts/carrick-little-glamping/parallax/clgl-t2-door-right-3840.webp`
+  - Mode: AI-generated 4K multi-plane visualisation; `gemini-nano-banana-3` (`nano-banana-parallax` pipeline); generated 9 December 2026
+  - Subject: Right leaf of symmetrical closed tongue-and-groove western red cedar cabin doors with black forged iron latch (AI-generated 3840x2160 cleaned RGBA split-right layer)
+  - Usage: Transition 2 (p=0.58..0.68) right parting cabin door leaf closing over Scene 2 and parting open into Scene 3 in src/concepts/carrick-little-glamping/home.astro on `/concepts/carrick-little-glamping/`
+  - Limits: Indicative multi-plane visualisation; disclosed in visible editorial caption below hero track and `ConceptLayout` bannerNote.
+
+### The Clay Project (Newcastle) — 4K Multi-Plane Parallax Hero
+- `public/media/concepts/clay-project/parallax/clay-s1-mid-3840.webp`
+  - Mode: AI-generated 4K multi-plane visualisation; `gemini-nano-banana-3` (`nano-banana-parallax` pipeline); generated 9 December 2026
+  - Subject: AI-generated 4K transparent RGBA cutout of hand-thrown fluted raw porcelain vessels and ribbed cylinder on a clay-dusted potter's wheel head anchored bottom-left
+  - Usage: Scene 1 (Cover, p=0.00..0.18) z-mid foreground layer overlapping the monumental Bodoni Moda cover title in Z-sandwich order on `/concepts/clay-project/`
+  - Limits: Indicative multi-plane visualisation; disclosed in visible editorial caption below hero track and `ConceptLayout` bannerNote.
+- `public/media/concepts/clay-project/parallax/clay-s1-near-3840.webp`
+  - Mode: AI-generated 4K multi-plane visualisation; `gemini-nano-banana-3` (`nano-banana-parallax` pipeline); generated 9 December 2026
+  - Subject: AI-generated 4K transparent RGBA cutout of a clay-dusted washed-linen potter's apron and carved boxwood throwing ribs hanging on a pale driftwood-ash post along the right border
+  - Usage: Scene 1 (Cover, p=0.00..0.18) z-near right-edge framing layer with opposing pointer and scroll parallax on `/concepts/clay-project/`
+  - Limits: Indicative multi-plane visualisation; disclosed in visible editorial caption below hero track and `ConceptLayout` bannerNote.
+- `public/media/concepts/clay-project/parallax/clay-s1-scene-3840.webp`
+  - Mode: AI-generated 4K multi-plane visualisation; `gemini-nano-banana-3` (`nano-banana-parallax` pipeline); generated 9 December 2026
+  - Subject: AI-generated 4K opaque base plate of a sunlit sea-facing ceramic atelier overlooking calm Dundrum Bay with a wide warm chalk-plaster upper wall pocket
+  - Usage: Scene 1 (Cover, p=0.00..0.18) z-scene background plate inside the 400dvh parallax hero on `/concepts/clay-project/`
+  - Limits: Indicative multi-plane visualisation; disclosed in visible editorial caption below hero track and `ConceptLayout` bannerNote.
+- `public/media/concepts/clay-project/parallax/clay-s2-mid-3840.webp`
+  - Mode: AI-generated 4K multi-plane visualisation; `gemini-nano-banana-3` (`nano-banana-parallax` pipeline); generated 9 December 2026
+  - Subject: AI-generated 4K transparent RGBA cutout of a potter's wheel splash pan, wet freshly thrown porcelain-stoneware cylinder, sea sponge, fettling knife, and slip-water bowl anchored bottom-left
+  - Usage: Scene 2 (Hands on the Wheel, p=0.28..0.58) z-mid midground subject plane on `/concepts/clay-project/`
+  - Limits: Indicative multi-plane visualisation; disclosed in visible editorial caption below hero track and `ConceptLayout` bannerNote.
+- `public/media/concepts/clay-project/parallax/clay-s2-near-3840.webp`
+  - Mode: AI-generated 4K multi-plane visualisation; `gemini-nano-banana-3` (`nano-banana-parallax` pipeline); generated 9 December 2026
+  - Subject: AI-generated 4K transparent RGBA cutout of a hanging fluted matte bisque porcelain pendant shade on braided linen cord and dried coastal sea-oats in a left-border stoneware wall vase
+  - Usage: Scene 2 (Hands on the Wheel, p=0.28..0.58) z-near upper-left foreground framing layer on `/concepts/clay-project/`
+  - Limits: Indicative multi-plane visualisation; disclosed in visible editorial caption below hero track and `ConceptLayout` bannerNote.
+- `public/media/concepts/clay-project/parallax/clay-s2-scene-3840.webp`
+  - Mode: AI-generated 4K multi-plane visualisation; `gemini-nano-banana-3` (`nano-banana-parallax` pipeline); generated 9 December 2026
+  - Subject: AI-generated 4K opaque base plate of a sunlit throwing room with a receding row of potter's wheels on the left and a wide calm lime-plaster gallery wall on the right
+  - Usage: Scene 2 (Hands on the Wheel, p=0.28..0.58) z-scene background plate providing a high-contrast warm-plaster copy pocket on `/concepts/clay-project/`
+  - Limits: Indicative multi-plane visualisation; disclosed in visible editorial caption below hero track and `ConceptLayout` bannerNote.
+- `public/media/concepts/clay-project/parallax/clay-s3-mid-3840.webp`
+  - Mode: AI-generated 4K multi-plane visualisation; `gemini-nano-banana-3` (`nano-banana-parallax` pipeline); generated 9 December 2026
+  - Subject: AI-generated 4K transparent RGBA cutout of celadon and sea-salt glazed porcelain tea cups and cane-handled teapot on a honed pale travertine plinth anchored bottom-right
+  - Usage: Scene 3 (Promenade Gallery Finale, p=0.68..1.00) z-mid midground gallery display plane on `/concepts/clay-project/`
+  - Limits: Indicative multi-plane visualisation; disclosed in visible editorial caption below hero track and `ConceptLayout` bannerNote.
+- `public/media/concepts/clay-project/parallax/clay-s3-near-3840.webp`
+  - Mode: AI-generated 4K multi-plane visualisation; `gemini-nano-banana-3` (`nano-banana-parallax` pipeline); generated 9 December 2026
+  - Subject: AI-generated 4K transparent RGBA cutout of a hand-troweled dark charcoal-stoneware sculptural ceramic archway jamb reveal anchored along the far-left border
+  - Usage: Scene 3 (Promenade Gallery Finale, p=0.68..1.00) z-near left-border architectural reveal plane on `/concepts/clay-project/`
+  - Limits: Indicative multi-plane visualisation; disclosed in visible editorial caption below hero track and `ConceptLayout` bannerNote.
+- `public/media/concepts/clay-project/parallax/clay-s3-scene-3840.webp`
+  - Mode: AI-generated 4K multi-plane visualisation; `gemini-nano-banana-3` (`nano-banana-parallax` pipeline); generated 9 December 2026
+  - Subject: AI-generated 4K opaque base plate of a minimalist blue-hour evening ceramic gallery with a deep matte kiln-charcoal left wall and tall window overlooking Newcastle promenade, Dundrum Bay, and Slieve Donard
+  - Usage: Scene 3 (Promenade Gallery Finale, p=0.68..1.00) z-scene background plate on `/concepts/clay-project/`
+  - Limits: Indicative multi-plane visualisation; disclosed in visible editorial caption below hero track and `ConceptLayout` bannerNote.
+- `public/media/concepts/clay-project/parallax/clay-t1-wipe-3840.webp`
+  - Mode: AI-generated 4K multi-plane visualisation; `gemini-nano-banana-3` (`nano-banana-parallax` pipeline); generated 9 December 2026
+  - Subject: AI-generated 4K transparent RGBA full-height pale firebrick kiln pier and weathered driftwood-ash shelving upright column spanning top-to-bottom
+  - Usage: Transition 1 (p=0.18..0.28) z-wipe lateral right-to-left physical column masking the clip-path reveal into Scene 2 on `/concepts/clay-project/`
+  - Limits: Indicative multi-plane visualisation; disclosed in visible editorial caption below hero track and `ConceptLayout` bannerNote.
+- `public/media/concepts/clay-project/parallax/clay-t2-wipe-3840.webp`
+  - Mode: AI-generated 4K multi-plane visualisation; `gemini-nano-banana-3` (`nano-banana-parallax` pipeline); generated 9 December 2026
+  - Subject: AI-generated 4K transparent RGBA pillar-free full-width horizontal pale driftwood-ash gallery plinth beam topped with a matte raw stoneware shelf slab
+  - Usage: Transition 2 (p=0.58..0.68) z-wipe vertical upward tilt shelf masking the clip-path reveal into Scene 3 on `/concepts/clay-project/`
+  - Limits: Indicative multi-plane visualisation; disclosed in visible editorial caption below hero track and `ConceptLayout` bannerNote.
+
+### Mourne Windows & Doors (Hilltown) — 4K Multi-Plane Parallax Hero
+- `public/media/concepts/mourne-windows/parallax/mrnw-s1-mid-3840.webp`
+  - Mode: AI-generated 4K multi-plane visualisation; `gemini-nano-banana-3` (`nano-banana-parallax` pipeline); generated 9 December 2026
+  - Subject: Minimalist warm white-oak window bench sill on dark board-formed basalt stone with herringbone wool throw and ceramic cup anchored along bottom edge
+  - Usage: Scene 1 (p=0.00..0.20) cleaned RGBA midground plane (z-mid) on `/concepts/mourne-windows/`
+  - Limits: Indicative multi-plane visualisation; disclosed in visible editorial caption below hero track and `ConceptLayout` bannerNote.
+- `public/media/concepts/mourne-windows/parallax/mrnw-s1-near-3840.webp`
+  - Mode: AI-generated 4K multi-plane visualisation; `gemini-nano-banana-3` (`nano-banana-parallax` pipeline); generated 9 December 2026
+  - Subject: Full-frame interior dressed-stone reveal and slimline matte-anthracite aluminium sliding-glass room frame with vertical interlock mullion and 100% transparent glass panes
+  - Usage: Scene 1 (p=0.00..0.20) cleaned RGBA near-lens aperture frame overlapping the Z-sandwiched MOURNE WINDOWS cover title (z-near) on `/concepts/mourne-windows/`
+  - Limits: Indicative multi-plane visualisation; disclosed in visible editorial caption below hero track and `ConceptLayout` bannerNote.
+- `public/media/concepts/mourne-windows/parallax/mrnw-s1-scene-3840.webp`
+  - Mode: AI-generated 4K multi-plane visualisation; `gemini-nano-banana-3` (`nano-banana-parallax` pipeline); generated 9 December 2026
+  - Subject: Wide-open 4K panorama of the Mourne Mountain valley near Hilltown with smooth deep slate overcast upper sky breaking into golden horizon mist over granite peaks
+  - Usage: Scene 1 (p=0.00..0.20) opaque background plate (z-scene, fetchpriority=high) on `/concepts/mourne-windows/`
+  - Limits: Indicative multi-plane visualisation; disclosed in visible editorial caption below hero track and `ConceptLayout` bannerNote.
+- `public/media/concepts/mourne-windows/parallax/mrnw-s2-mid-3840.webp`
+  - Mode: AI-generated 4K multi-plane visualisation; `gemini-nano-banana-3` (`nano-banana-parallax` pipeline); generated 9 December 2026
+  - Subject: Warm white-oak architect workbench corner displaying a double-glazed heritage cream vertical sash corner joint sample, brushed-brass sash fastener, and rolled elevation drawing
+  - Usage: Scene 2 (p=0.30..0.58) bottom-right cleaned RGBA midground plane (z-mid) on `/concepts/mourne-windows/`
+  - Limits: Indicative multi-plane visualisation; disclosed in visible editorial caption below hero track and `ConceptLayout` bannerNote.
+- `public/media/concepts/mourne-windows/parallax/mrnw-s2-near-3840.webp`
+  - Mode: AI-generated 4K multi-plane visualisation; `gemini-nano-banana-3` (`nano-banana-parallax` pipeline); generated 9 December 2026
+  - Subject: Close-up dressed County Down granite corner pier and dark lead-clad Welsh slate roof overhang anchored strictly along the left border
+  - Usage: Scene 2 (p=0.30..0.58) left-border cleaned RGBA near-lens framing plane (z-near) on `/concepts/mourne-windows/`
+  - Limits: Indicative multi-plane visualisation; disclosed in visible editorial caption below hero track and `ConceptLayout` bannerNote.
+- `public/media/concepts/mourne-windows/parallax/mrnw-s2-scene-3840.webp`
+  - Mode: AI-generated 4K multi-plane visualisation; `gemini-nano-banana-3` (`nano-banana-parallax` pipeline); generated 9 December 2026
+  - Subject: Restored two-storey Georgian County Down dressed-granite residence with heritage cream vertical sliding sash windows under a tall calm pale-silver overcast sky pocket
+  - Usage: Scene 2 (p=0.30..0.58) opaque background plate (z-scene) on `/concepts/mourne-windows/`
+  - Limits: Indicative multi-plane visualisation; disclosed in visible editorial caption below hero track and `ConceptLayout` bannerNote.
+- `public/media/concepts/mourne-windows/parallax/mrnw-s3-mid-3840.webp`
+  - Mode: AI-generated 4K multi-plane visualisation; `gemini-nano-banana-3` (`nano-banana-parallax` pipeline); generated 9 December 2026
+  - Subject: Dressed limestone patio hearth bench and dark matte-anthracite and teak outdoor lounge armchair silhouette anchored to bottom-left corner
+  - Usage: Scene 3 (p=0.68..1.00) bottom-left cleaned RGBA midground plane (z-mid) on `/concepts/mourne-windows/`
+  - Limits: Indicative multi-plane visualisation; disclosed in visible editorial caption below hero track and `ConceptLayout` bannerNote.
+- `public/media/concepts/mourne-windows/parallax/mrnw-s3-near-3840.webp`
+  - Mode: AI-generated 4K multi-plane visualisation; `gemini-nano-banana-3` (`nano-banana-parallax` pipeline); generated 9 December 2026
+  - Subject: Matte-anthracite aluminium terrace pergola cantilever crossbeam with open louvers and warm soffit downlight glow anchored to top-right corner
+  - Usage: Scene 3 (p=0.68..1.00) top-right cleaned RGBA near-lens framing plane (z-near) on `/concepts/mourne-windows/`
+  - Limits: Indicative multi-plane visualisation; disclosed in visible editorial caption below hero track and `ConceptLayout` bannerNote.
+- `public/media/concepts/mourne-windows/parallax/mrnw-s3-scene-3840.webp`
+  - Mode: AI-generated 4K multi-plane visualisation; `gemini-nano-banana-3` (`nano-banana-parallax` pipeline); generated 9 December 2026
+  - Subject: Contemporary glazed garden sunroom extension with slimline matte-anthracite pyramid roof lantern and glowing white-oak interior ceiling under a deep blue-hour twilight sky
+  - Usage: Scene 3 (p=0.68..1.00) opaque finale background plate (z-scene) on `/concepts/mourne-windows/`
+  - Limits: Indicative multi-plane visualisation; disclosed in visible editorial caption below hero track and `ConceptLayout` bannerNote.
+- `public/media/concepts/mourne-windows/parallax/mrnw-t1-wipe-3840.webp`
+  - Mode: AI-generated 4K multi-plane visualisation; `gemini-nano-banana-3` (`nano-banana-parallax` pipeline); generated 9 December 2026
+  - Subject: Full-height matte-anthracite architectural sliding patio door vertical frame stile with recessed brushed dark-steel flush pull handle (solid spine 34.9%..65.1% X)
+  - Usage: Transition 1 (p=0.20..0.30) lateral right-to-left sliding door wipe (z-wipe) on `/concepts/mourne-windows/`
+  - Limits: Indicative multi-plane visualisation; disclosed in visible editorial caption below hero track and `ConceptLayout` bannerNote.
+- `public/media/concepts/mourne-windows/parallax/mrnw-t2-bifold-3840.webp`
+  - Mode: AI-generated 4K multi-plane visualisation; `gemini-nano-banana-3` (`nano-banana-parallax` pipeline); generated 9 December 2026
+  - Subject: Open matte-anthracite concertina-folded aluminium bi-fold terrace doorway with dressed granite piers, oak soffit, limestone threshold, and 100% transparent central opening
+  - Usage: Transition 2 (p=0.58..0.68) tilt-and-zoom-through open bifold terrace portal (z-wipe / z-near aperture) on `/concepts/mourne-windows/`
+  - Limits: Indicative multi-plane visualisation; disclosed in visible editorial caption below hero track and `ConceptLayout` bannerNote.
+
+### Mount Panther Farm Park (Clough) — 4K Multi-Plane Parallax Hero
+- `public/media/concepts/mount-panther-farm/parallax/mpfp-s1-mid-3840.webp`
+  - Mode: AI-generated 4K multi-plane visualisation; `gemini-nano-banana-3` (`nano-banana-parallax` pipeline); generated 9 December 2026
+  - Subject: Cut-paper meadow ridge with two fluffy alpacas, a spotted pygmy goat on a hay bale, and a vintage vermilion farm tractor
+  - Usage: Scene 1 (Cover) 4K RGBA midground cutout overlapping the bottom edge of the monumental Z-sandwiched cover title (z-mid) on `/concepts/mount-panther-farm/`
+  - Limits: Indicative multi-plane visualisation; disclosed in visible editorial caption below hero track and `ConceptLayout` bannerNote.
+- `public/media/concepts/mount-panther-farm/parallax/mpfp-s1-near-3840.webp`
+  - Mode: AI-generated 4K multi-plane visualisation; `gemini-nano-banana-3` (`nano-banana-parallax` pipeline); generated 9 December 2026
+  - Subject: Close-up layered cut-paper oak boughs, golden acorns, and vermilion-ochre triangle bunting garlands framing the upper corners
+  - Usage: Scene 1 (Cover) 4K RGBA near-lens upper corner framing cutout (z-near) on `/concepts/mount-panther-farm/`
+  - Limits: Indicative multi-plane visualisation; disclosed in visible editorial caption below hero track and `ConceptLayout` bannerNote.
+- `public/media/concepts/mount-panther-farm/parallax/mpfp-s1-scene-3840.webp`
+  - Mode: AI-generated 4K multi-plane visualisation; `gemini-nano-banana-3` (`nano-banana-parallax` pipeline); generated 9 December 2026
+  - Subject: Hand-painted gouache and cut-paper County Down drumlin hills and redstone estate gatehouse under a spacious cream-cerulean cotton-paper sky
+  - Usage: Scene 1 (Cover) 4K opaque background plate (z-scene) on `/concepts/mount-panther-farm/`
+  - Limits: Indicative multi-plane visualisation; disclosed in visible editorial caption below hero track and `ConceptLayout` bannerNote.
+- `public/media/concepts/mount-panther-farm/parallax/mpfp-s2-mid-3840.webp`
+  - Mode: AI-generated 4K multi-plane visualisation; `gemini-nano-banana-3` (`nano-banana-parallax` pipeline); generated 9 December 2026
+  - Subject: Spotted fallow deer stag and doe beside a wooden farm hay cart piled with golden straw on a cut-paper meadow ridge
+  - Usage: Scene 2 (Deer Parkland & Tractor Trail) 4K RGBA lower-right midground cutout (z-mid) on `/concepts/mount-panther-farm/`
+  - Limits: Indicative multi-plane visualisation; disclosed in visible editorial caption below hero track and `ConceptLayout` bannerNote.
+- `public/media/concepts/mount-panther-farm/parallax/mpfp-s2-near-3840.webp`
+  - Mode: AI-generated 4K multi-plane visualisation; `gemini-nano-banana-3` (`nano-banana-parallax` pipeline); generated 9 December 2026
+  - Subject: Close-up layered cut-paper buttercups, ox-eye daisies, fern fronds, and weathered wooden fence post
+  - Usage: Scene 2 (Deer Parkland & Tractor Trail) 4K RGBA bottom-left near-lens framing cutout (z-near) on `/concepts/mount-panther-farm/`
+  - Limits: Indicative multi-plane visualisation; disclosed in visible editorial caption below hero track and `ConceptLayout` bannerNote.
+- `public/media/concepts/mount-panther-farm/parallax/mpfp-s2-scene-3840.webp`
+  - Mode: AI-generated 4K multi-plane visualisation; `gemini-nano-banana-3` (`nano-banana-parallax` pipeline); generated 9 December 2026
+  - Subject: Cut-paper golden estate deer parkland, winding farm tractor trail, and right-hand stone estate folly tower under a wide warm cotton-paper sky pocket
+  - Usage: Scene 2 (Deer Parkland & Tractor Trail) 4K opaque background plate (z-scene) on `/concepts/mount-panther-farm/`
+  - Limits: Indicative multi-plane visualisation; disclosed in visible editorial caption below hero track and `ConceptLayout` bannerNote.
+- `public/media/concepts/mount-panther-farm/parallax/mpfp-s3-mid-3840.webp`
+  - Mode: AI-generated 4K multi-plane visualisation; `gemini-nano-banana-3` (`nano-banana-parallax` pipeline); generated 9 December 2026
+  - Subject: Three friendly lop-eared rabbits nestled beside harvest pumpkins and a wooden straw wheelbarrow on a twilight grass bank
+  - Usage: Scene 3 (Orchard Adventure Fort & Animal Barn Finale) 4K RGBA bottom-left midground cutout (z-mid) on `/concepts/mount-panther-farm/`
+  - Limits: Indicative multi-plane visualisation; disclosed in visible editorial caption below hero track and `ConceptLayout` bannerNote.
+- `public/media/concepts/mount-panther-farm/parallax/mpfp-s3-near-3840.webp`
+  - Mode: AI-generated 4K multi-plane visualisation; `gemini-nano-banana-3` (`nano-banana-parallax` pipeline); generated 9 December 2026
+  - Subject: Overhanging cut-paper orchard apple boughs with emerald leaves and ripe crimson paper apples
+  - Usage: Scene 3 (Orchard Adventure Fort & Animal Barn Finale) 4K RGBA top-right near-lens framing cutout (z-near) on `/concepts/mount-panther-farm/`
+  - Limits: Indicative multi-plane visualisation; disclosed in visible editorial caption below hero track and `ConceptLayout` bannerNote.
+- `public/media/concepts/mount-panther-farm/parallax/mpfp-s3-scene-3840.webp`
+  - Mode: AI-generated 4K multi-plane visualisation; `gemini-nano-banana-3` (`nano-banana-parallax` pipeline); generated 9 December 2026
+  - Subject: Cut-paper twilight orchard adventure play fort with rope bridges, grassy burrow tunnels, and lantern-lit red animal barn beneath a deep twilight-indigo cotton-paper sky
+  - Usage: Scene 3 (Orchard Adventure Fort & Animal Barn Finale) 4K opaque background plate (z-scene) on `/concepts/mount-panther-farm/`
+  - Limits: Indicative multi-plane visualisation; disclosed in visible editorial caption below hero track and `ConceptLayout` bannerNote.
+- `public/media/concepts/mount-panther-farm/parallax/mpfp-t1-door-left-3840.webp`
+  - Mode: AI-generated 4K multi-plane visualisation; `gemini-nano-banana-3` (`nano-banana-parallax` pipeline); generated 9 December 2026
+  - Subject: Left half of symmetrical hand-painted barn-vermilion cut-paper barn doors with deckle-edged cream X cross-braces and iron hinges
+  - Usage: Transition 1 (p=0.18..0.28) 4K RGBA parting left barn door panel (--split-left) on `/concepts/mount-panther-farm/`
+  - Limits: Indicative multi-plane visualisation; disclosed in visible editorial caption below hero track and `ConceptLayout` bannerNote.
+- `public/media/concepts/mount-panther-farm/parallax/mpfp-t1-door-right-3840.webp`
+  - Mode: AI-generated 4K multi-plane visualisation; `gemini-nano-banana-3` (`nano-banana-parallax` pipeline); generated 9 December 2026
+  - Subject: Right half of symmetrical hand-painted barn-vermilion cut-paper barn doors with deckle-edged cream X cross-braces and iron latch
+  - Usage: Transition 1 (p=0.18..0.28) 4K RGBA parting right barn door panel (--split-right) on `/concepts/mount-panther-farm/`
+  - Limits: Indicative multi-plane visualisation; disclosed in visible editorial caption below hero track and `ConceptLayout` bannerNote.
+- `public/media/concepts/mount-panther-farm/parallax/mpfp-t2-trunk-3840.webp`
+  - Mode: AI-generated 4K multi-plane visualisation; `gemini-nano-banana-3` (`nano-banana-parallax` pipeline); generated 9 December 2026
+  - Subject: Full-height layered cut-paper ancient County Down beech tree trunk with silver-brown bark and emerald paper moss
+  - Usage: Transition 2 (p=0.58..0.68) 4K RGBA solid-spine lateral wipe column (z-wipe) on `/concepts/mount-panther-farm/`
+  - Limits: Indicative multi-plane visualisation; disclosed in visible editorial caption below hero track and `ConceptLayout` bannerNote.
+
+### Guru Indian Cuisine (Newry) — 4K Multi-Plane Parallax Hero
+- `public/media/concepts/guru-indian-newry/parallax/guru-s1-mid-3840.webp`
+  - Mode: AI-generated 4K multi-plane visualisation; `gemini-nano-banana-3` (`nano-banana-parallax` pipeline); generated 9 December 2026
+  - Subject: Hammered copper karahi and brass spice mortar with whole star anise and saffron threads on dark slate
+  - Usage: Scene 1 (Cover) 4K RGBA foreground cutout overlapping monumental GURU title (z-mid) on `/concepts/guru-indian-newry/`
+  - Limits: Indicative multi-plane visualisation; disclosed in visible editorial caption below hero track and `ConceptLayout` bannerNote.
+- `public/media/concepts/guru-indian-newry/parallax/guru-s1-near-3840.webp`
+  - Mode: AI-generated 4K multi-plane visualisation; `gemini-nano-banana-3` (`nano-banana-parallax` pipeline); generated 9 December 2026
+  - Subject: Ornate dark carved teak and hammered-brass fretwork archway borders
+  - Usage: Scene 1 (Cover) 4K RGBA near-lens outer aperture frame (z-near) on `/concepts/guru-indian-newry/`
+  - Limits: Indicative multi-plane visualisation; disclosed in visible editorial caption below hero track and `ConceptLayout` bannerNote.
+- `public/media/concepts/guru-indian-newry/parallax/guru-s1-scene-3840.webp`
+  - Mode: AI-generated 4K multi-plane visualisation; `gemini-nano-banana-3` (`nano-banana-parallax` pipeline); generated 9 December 2026
+  - Subject: Candlelit emerald velvet booths and glowing tandoor kitchen pass in warm nocturnal shadow
+  - Usage: Scene 1 (Cover) 4K opaque base plate (z-scene) on `/concepts/guru-indian-newry/`
+  - Limits: Indicative multi-plane visualisation; disclosed in visible editorial caption below hero track and `ConceptLayout` bannerNote.
+- `public/media/concepts/guru-indian-newry/parallax/guru-s2-mid-3840.webp`
+  - Mode: AI-generated 4K multi-plane visualisation; `gemini-nano-banana-3` (`nano-banana-parallax` pipeline); generated 9 December 2026
+  - Subject: Charred jumbo king prawns, lamb seekh skewers, and blistered garlic naan on hammered brass platter
+  - Usage: Scene 2 (Tandoor & Spice Hearth) 4K RGBA lower-right midground cutout (z-mid) on `/concepts/guru-indian-newry/`
+  - Limits: Indicative multi-plane visualisation; disclosed in visible editorial caption below hero track and `ConceptLayout` bannerNote.
+- `public/media/concepts/guru-indian-newry/parallax/guru-s2-near-3840.webp`
+  - Mode: AI-generated 4K multi-plane visualisation; `gemini-nano-banana-3` (`nano-banana-parallax` pipeline); generated 9 December 2026
+  - Subject: Hanging hammered-copper spice ladles along upper-right margin
+  - Usage: Scene 2 (Tandoor & Spice Hearth) 4K RGBA near-lens framing cutout (z-near) on `/concepts/guru-indian-newry/`
+  - Limits: Indicative multi-plane visualisation; disclosed in visible editorial caption below hero track and `ConceptLayout` bannerNote.
+- `public/media/concepts/guru-indian-newry/parallax/guru-s2-scene-3840.webp`
+  - Mode: AI-generated 4K multi-plane visualisation; `gemini-nano-banana-3` (`nano-banana-parallax` pipeline); generated 9 December 2026
+  - Subject: Glowing clay tandoor oven mouth and dark soot-plaster spice hearth wall
+  - Usage: Scene 2 (Tandoor & Spice Hearth) 4K opaque base plate (z-scene) on `/concepts/guru-indian-newry/`
+  - Limits: Indicative multi-plane visualisation; disclosed in visible editorial caption below hero track and `ConceptLayout` bannerNote.
+- `public/media/concepts/guru-indian-newry/parallax/guru-s3-mid-3840.webp`
+  - Mode: AI-generated 4K multi-plane visualisation; `gemini-nano-banana-3` (`nano-banana-parallax` pipeline); generated 9 December 2026
+  - Subject: Copper curry bowls, saffron pilau, and spiced old-fashioned cocktail on dark oak table edge
+  - Usage: Scene 3 (Evening Table Finale) 4K RGBA lower-left midground cutout (z-mid) on `/concepts/guru-indian-newry/`
+  - Limits: Indicative multi-plane visualisation; disclosed in visible editorial caption below hero track and `ConceptLayout` bannerNote.
+- `public/media/concepts/guru-indian-newry/parallax/guru-s3-near-3840.webp`
+  - Mode: AI-generated 4K multi-plane visualisation; `gemini-nano-banana-3` (`nano-banana-parallax` pipeline); generated 9 December 2026
+  - Subject: Close-up pierced-brass hanging pendant lanterns along upper-right edge
+  - Usage: Scene 3 (Evening Table Finale) 4K RGBA near-lens framing cutout (z-near) on `/concepts/guru-indian-newry/`
+  - Limits: Indicative multi-plane visualisation; disclosed in visible editorial caption below hero track and `ConceptLayout` bannerNote.
+- `public/media/concepts/guru-indian-newry/parallax/guru-s3-scene-3840.webp`
+  - Mode: AI-generated 4K multi-plane visualisation; `gemini-nano-banana-3` (`nano-banana-parallax` pipeline); generated 9 December 2026
+  - Subject: Intimate emerald velvet evening booth beneath warm pierced-brass lanterns
+  - Usage: Scene 3 (Evening Table Finale) 4K opaque base plate (z-scene) on `/concepts/guru-indian-newry/`
+  - Limits: Indicative multi-plane visualisation; disclosed in visible editorial caption below hero track and `ConceptLayout` bannerNote.
+- `public/media/concepts/guru-indian-newry/parallax/guru-t1-wipe-3840.webp`
+  - Mode: AI-generated 4K multi-plane visualisation; `gemini-nano-banana-3` (`nano-banana-parallax` pipeline); generated 9 December 2026
+  - Subject: Full-height carved dark teak and hammered-brass dining pillar spine
+  - Usage: Transition 1 (p=0.18..0.28) 4K RGBA lateral wipe column (z-wipe) on `/concepts/guru-indian-newry/`
+  - Limits: Indicative multi-plane visualisation; disclosed in visible editorial caption below hero track and `ConceptLayout` bannerNote.
+- `public/media/concepts/guru-indian-newry/parallax/guru-t2-wipe-3840.webp`
+  - Mode: AI-generated 4K multi-plane visualisation; `gemini-nano-banana-3` (`nano-banana-parallax` pipeline); generated 9 December 2026
+  - Subject: Full-width dark marble and inlaid-brass banquet pass horizontal slab
+  - Usage: Transition 2 (p=0.58..0.68) 4K RGBA vertical tilt wipe band (z-wipe) on `/concepts/guru-indian-newry/`
+  - Limits: Indicative multi-plane visualisation; disclosed in visible editorial caption below hero track and `ConceptLayout` bannerNote.
