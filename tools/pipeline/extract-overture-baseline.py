@@ -68,6 +68,16 @@ def prior_accepted_contacts(report, slug):
     return {kind: sorted(values) for kind, values in contacts.items()}
 
 
+def numbered_audit_section(text, ordinal):
+    """Keep the last company's facts separate from a following wave appendix."""
+    heading = re.search(rf'^### {ordinal}\. .*$', text, re.M)
+    if heading is None:
+        raise ValueError(f'Missing numbered fact-audit section {ordinal}')
+    following_heading = re.search(r'^#{1,3}\s+\S', text[heading.end():], re.M)
+    end = heading.end() + following_heading.start() if following_heading else len(text)
+    return text[:heading.start()].count('\n') + 1, text[heading.start():end]
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--repo', type=pathlib.Path, required=True)
@@ -119,11 +129,8 @@ def main():
             }
             sections = [(path, line_no, line)]
             if wave in (9, 10):
-                heading = re.search(rf'^### {record["ordinal"]}\. .*$', text, re.M)
-                end = re.search(r'^### \d+\. ', text[heading.end():], re.M)
-                endpos = heading.end() + end.start() if end else len(text)
-                start_line = text[:heading.start()].count('\n') + 1
-                sections.append((path, start_line, text[heading.start():endpos]))
+                start_line, section = numbered_audit_section(text, record['ordinal'])
+                sections.append((path, start_line, section))
             elif wave in (11, 12):
                 pattern = rf'^{record["ordinal"]}\. \*\*.*$'
                 for match in re.finditer(pattern, text, re.M):

@@ -32,6 +32,14 @@ def place(ident='place-one', **overrides):
 
 
 class ContactTests(unittest.TestCase):
+    def test_last_company_cannot_absorb_another_business_email_from_appendix(self):
+        text = ('### 10. Marina\nKnown phone, no email.\n\n'
+                '## Contact enrichment\nGarden centre: garden@business.co.uk\n')
+        line, section = baseline_subject.numbered_audit_section(text, 10)
+        self.assertEqual(line, 1)
+        self.assertNotIn('garden@business.co.uk', section)
+        self.assertIn('Known phone', section)
+
     def test_next_baseline_reuses_approved_gains_without_reusing_withheld_candidates(self):
         report = {'businesses': [
             {'slug': 'one', 'status': 'reviewed_match',

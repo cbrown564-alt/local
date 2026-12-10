@@ -116,7 +116,7 @@ python tools/pipeline/overture_contacts.py \
 python tools/test/test_overture_contacts.py
 ```
 
-The replay must return **50 reviewed, 46 matched, 4 new emails, 3 first-email businesses, 0 new phones**, and email coverage **42 → 45**. Its generation timestamp changes; the baseline/source checksums and substantive result should not. The script rejects mismatched manifests, a changed source checksum, an unknown ID, reused IDs across companies, a mismatched baseline commit/release, invalid withheld values and permanently closed accepted records. Fourteen regression tests cover those gates, normalization, deduplication, discovery aliases, withheld contacts and carrying accepted additions into the next baseline. A separate live smoke query of the reusable downloader returned 46 actual Ballynahinch records.
+The replay must return **50 reviewed, 46 matched, 4 new emails, 3 first-email businesses, 0 new phones**, and email coverage **42 → 45**. Its generation timestamp changes; the baseline/source checksums and substantive result should not. The script rejects mismatched manifests, a changed source checksum, an unknown ID, reused IDs across companies, a mismatched baseline commit/release, invalid withheld values and permanently closed accepted records. Fifteen regression tests cover those gates, normalization, deduplication, discovery aliases, withheld contacts, company-section boundaries and carrying accepted additions into the next baseline. A separate live smoke query of the reusable downloader returned 46 actual Ballynahinch records.
 
 ## Collect a future wave
 
