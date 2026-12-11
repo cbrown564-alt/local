@@ -3805,3 +3805,40 @@ Wave 14 ships no generated raster imagery, no photography and no image-model out
 - `public/media/concepts/mayobridge-kennels/cat-at-rest.svg` — cat silhouette curled on a cushion on a shelf; cattery card. Generic cat and setting, not the real cattery.
 - `public/media/concepts/mayobridge-kennels/kennel-plan.svg` — overhead sketch of a kennel with bed, bowls, radiator, ball and paw trail; dog boarding card. Invented layout, not to scale, not a plan of the real kennels.
 - `public/media/concepts/mayobridge-kennels/stay-kit.svg` — lead, bowl and folded bedding pictograms; "Bringing your own" card. Generic objects.
+
+### Curran's Bar & Seafood Steakhouse (`currans-bar`, Chapeltown, Ardglass)
+
+- `public/media/concepts/currans-bar/harbour-quay.svg` — line scene of a stone quay with beacon, lobster pots, a fishing boat, a punt and a distant sail; hero band. Generic harbour scene, not Ardglass harbour or any real quay.
+- `public/media/concepts/currans-bar/langoustine.svg` — line drawing of a langoustine; bill of fare card head. Generic animal, not a dish as served.
+- `public/media/concepts/currans-bar/mussel-shell.svg` — open mussel shell with a herb sprig; bill of fare card head. Generic, not a dish as served.
+- `public/media/concepts/currans-bar/porter-bottle.svg` — old stout bottle with a blank label beside a filled glass; house history band. Generic bottle, not a real bottle or label, not a current product.
+- `public/media/concepts/currans-bar/plate-ornament.svg` — plate between fork and knife; planner docket, decorative, empty alt.
+
+### Bluebell Lane Glamping (`bluebell-lane-glamping`, Mullaghbawn)
+
+- `public/media/concepts/bluebell-lane-glamping/woodland-hero.svg` — dusk woodland with trunks, bluebell carpet, a lit pod and shepherd's hut and a mountain ridge behind; inlined full-bleed hero. Generic scene, not the real site, units or Slieve Gullion's actual profile.
+- `public/media/concepts/bluebell-lane-glamping/site-plan.svg` — numbered schematic of unit types along a lane; "where you'll sleep" band. A diagram, not to scale and not a map of the site; positions and counts are invented.
+- `public/media/concepts/bluebell-lane-glamping/woodturning-bowl.svg` — a bowl on a lathe with gouge and shavings; craft band. Generic lathe, not the real studio or work.
+- `public/media/concepts/bluebell-lane-glamping/willow-basket.svg` — a part-woven willow basket with loose rods; craft band. Generic basket, not a real product.
+
+### White Blossom Bridal (`white-blossom-bridal`, Warrenpoint)
+
+- `public/media/concepts/white-blossom-bridal/arch-gown.svg` — line drawing of a plain V-neck gown with a train on a dress form inside an arch, with a blossom branch; hero plate. Generic silhouette, not a real designer gown, not the real shop interior.
+- `public/media/concepts/white-blossom-bridal/hanger-rail.svg` — five generic gown shapes on a rail; appointment band. Invented silhouettes, not stock held by the shop or any designer's gowns.
+- `public/media/concepts/white-blossom-bridal/blossom-sprig.svg` — small blossom sprig; decorative, empty alt. Not the business's logo.
+- `public/media/concepts/white-blossom-bridal/ring-ribbon.svg` — two rings and a ribbon bow; decorative, empty alt.
+
+### Nicola Campbell School of Ballet (`nicola-campbell-school-of-ballet`, Downpatrick)
+
+- `public/media/concepts/nicola-campbell-school-of-ballet/ballet-shoes.svg` — pair of rose satin pointe shoes hanging by their ribbons; hero week plate. Generic shoes, not the school's or any pupil's.
+- `public/media/concepts/nicola-campbell-school-of-ballet/barre-and-mirror.svg` — line scene of a double barre on a mirrored wall with a wooden floor; term band. Generic studio, not any of the real halls; no people.
+- `public/media/concepts/nicola-campbell-school-of-ballet/five-positions.svg` — five pairs of footprints from above, first to fifth position; classes band. Schematic, not to scale, not a teaching reference.
+- `public/media/concepts/nicola-campbell-school-of-ballet/rosette.svg` — small rosette ornament; decorative, empty alt. Not a real award or exam result.
+
+### Mark Skip Hire (`mark-skip-hire`, Kilkeel)
+
+- `public/media/concepts/mark-skip-hire/size-lineup.svg` — side-elevation line-up of skip bag, 4-, 6- and 12-yard skips and a van on one baseline with an adult figure; hero, mobile rows and matcher result. Sizes in proportion by capacity (cube-root scaling from a generic skip shape), not measured drawings; van and figure are generic.
+- `public/media/concepts/mark-skip-hire/not-accepted.svg` — nine struck-through pictograms (fridge, asbestos sheet, tyre, paint tin, liquid, oil drum, gas canister, fluorescent tube, medical cross); "what can't go in" band. Generic symbols, not official hazard signage.
+- `public/media/concepts/mark-skip-hire/level-load.svg` — two skips, one level with the rim, one heaped; level-load panel. Schematic, not to scale.
+- `public/media/concepts/mark-skip-hire/skip-lorry.svg` — skip lorry in side view with raised lifting arms; services band. Generic vehicle, not one of the firm's own, no livery.
+- `public/media/concepts/mark-skip-hire/yard-route.svg` — three numbered steps: full skip, covered tipping shed, row of bays; yard band. Generic transfer-station route, not a plan of the real yard.
