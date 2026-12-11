@@ -1,0 +1,857 @@
+---
+/* The Black Box, Hill Street, Belfast. Wave 15 (Belfast) concept.
+   A dark cabaret / atelier front door for a charitable live venue, built around
+   a room-and-layout hire planner that ends in a hire brief with responsibilities
+   and open questions. Facts: see content.ts header for sources and rulings. */
+import ConceptLayout from "../_shell/ConceptLayout.astro";
+import {
+  BXB_ACCESS_NEEDS,
+  BXB_CONTACT,
+  BXB_DUTIES,
+  BXB_EVENT_TYPES,
+  BXB_HOUSE_RULES,
+  BXB_LAYOUTS,
+  BXB_NIGHTS,
+  BXB_ROOMS,
+} from "./content";
+import "./styles.css";
+
+const fontHref =
+  "https://fonts.googleapis.com/css2?family=Syne:wght@600;700;800&family=DM+Sans:wght@400;500;600;700&display=swap";
+
+const main = BXB_ROOMS[0];
+const defaultLayout = BXB_LAYOUTS[0];
+---
+
+<ConceptLayout
+  title="The Black Box · Live venue and room hire · Hill Street, Cathedral Quarter, Belfast"
+  slug="black-box-belfast"
+  bodyClass="concept-page bxb-page"
+  businessName={BXB_CONTACT.businessName}
+  town="Belfast"
+  fontHref={fontHref}
+  bannerNote="The stage, Green Room and floor-plan pictures are illustrations standing in until photography is supplied. Room names, capacities and hire conditions follow the venue's published hire page as indexed in December 2026; hire rates are left to the hire conversation because indexed versions disagree. The planner prepares a hire brief for admin@blackboxbelfast.com and books nothing."
+>
+  <header class="bxb-header">
+    <div class="bxb-header-inner">
+      <a class="bxb-brand" href="#top" aria-label="The Black Box, home">
+        <span class="bxb-brand-mark" aria-hidden="true"><span></span></span>
+        <span class="bxb-brand-text">
+          <strong>The Black Box</strong>
+          <span>&amp; Green Room Bar</span>
+        </span>
+      </a>
+      <nav class="bxb-nav" aria-label="Primary">
+        <a href="#rooms">The rooms</a>
+        <a href="#plan">Plan a hire</a>
+        <a href="#nights">What happens here</a>
+        <a href="#access">Access</a>
+        <a href="#find">Find us</a>
+      </nav>
+      <div class="bxb-header-actions">
+        <a class="bxb-tel" href={BXB_CONTACT.phoneHref}>{BXB_CONTACT.phone}</a>
+        <a class="bxb-btn bxb-btn-amber bxb-header-cta" href="#plan">Plan a hire</a>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- Hero: near-black room, one warm pool of stage light, headline offset low-left
+         against the illustrated room on the right. -->
+    <section class="bxb-hero" aria-labelledby="bxb-hero-title">
+      <div class="bxb-wrap bxb-hero-grid">
+        <div class="bxb-hero-copy">
+          <p class="bxb-kicker">18&ndash;22 Hill Street &middot; Cathedral Quarter &middot; Belfast</p>
+          <h1 id="bxb-hero-title">
+            Bring your night<br /><mark>to Hill Street</mark>
+          </h1>
+          <p class="bxb-lede">
+            The Black Box is a not-for-profit arts venue in a listed building in the Cathedral
+            Quarter. Hire our main room or the Green Room bar for a gig, a comedy night, a play, a
+            festival show, a talk or a meeting.
+          </p>
+          <div class="bxb-hero-actions">
+            <a class="bxb-btn bxb-btn-amber" href="#plan">Plan your hire</a>
+            <a class="bxb-btn bxb-btn-ghost" href={BXB_CONTACT.emailHref}>{BXB_CONTACT.email}</a>
+          </div>
+        </div>
+
+        <figure class="bxb-hero-plate">
+          <div class="bxb-hero-glow" aria-hidden="true"></div>
+          <img
+            src="/media/concepts/black-box-belfast/stage-room.svg"
+            alt="Illustration of a dark performance room: a lighting bar above a low stage, one warm spotlight on a microphone stand, and cabaret tables with candles in the foreground"
+            width="960"
+            height="820"
+            loading="eager"
+            decoding="async"
+          />
+          <figcaption>Illustration: a stage under one warm light, set cabaret style</figcaption>
+        </figure>
+      </div>
+
+      <div class="bxb-wrap">
+        <dl class="bxb-spec">
+          <div>
+            <dt>Main room, standing</dt>
+            <dd>{main.capacity.standing}</dd>
+          </div>
+          <div>
+            <dt>Theatre rows</dt>
+            <dd>{main.capacity.theatre}</dd>
+          </div>
+          <div>
+            <dt>Cabaret tables</dt>
+            <dd>{main.capacity.cabaret}</dd>
+          </div>
+          <div>
+            <dt>Green Room, standing</dt>
+            <dd>{BXB_ROOMS[1].capacity.standing}</dd>
+          </div>
+        </dl>
+      </div>
+    </section>
+
+    <!-- The two rooms -->
+    <section class="bxb-section bxb-rooms" id="rooms" aria-labelledby="bxb-rooms-title">
+      <div class="bxb-wrap">
+        <div class="bxb-section-head">
+          <p class="bxb-eyebrow">Two rooms to hire</p>
+          <h2 id="bxb-rooms-title">A main room with a stage, and a bar room beside it</h2>
+          <p>
+            Capacity depends on how the room is set. Pick the layout that suits your night and we
+            will tell you what fits.
+          </p>
+        </div>
+
+        <div class="bxb-room-grid">
+          {BXB_ROOMS.map((room) => (
+            <article class={`bxb-room bxb-room-${room.id}`} aria-labelledby={`bxb-room-${room.id}`}>
+              {room.id === "green" ? (
+                <figure class="bxb-room-fig">
+                  <img
+                    src="/media/concepts/black-box-belfast/green-room.svg"
+                    alt="Illustration of a small bar room: pendant lamps over a bar counter with stools, shelves of plain bottles and framed pictures on a green wall"
+                    width="640"
+                    height="420"
+                    loading="lazy"
+                    decoding="async"
+                  />
+                  <figcaption>Illustration: a bar room with pictures on the walls</figcaption>
+                </figure>
+              ) : (
+                <figure class="bxb-room-fig">
+                  <img
+                    src="/media/concepts/black-box-belfast/layout-cabaret.svg"
+                    alt="Illustrated floor plan of a room set cabaret style: round tables, each with four chairs, facing a stage"
+                    width="600"
+                    height="420"
+                    loading="lazy"
+                    decoding="async"
+                  />
+                  <figcaption>Illustration: the main room set cabaret style, not to scale</figcaption>
+                </figure>
+              )}
+              <div class="bxb-room-body">
+                <h3 id={`bxb-room-${room.id}`}>{room.name}</h3>
+                <p>{room.blurb}</p>
+                <table class="bxb-cap">
+                  <caption class="bxb-sr">Capacity of {room.name} by layout</caption>
+                  <thead>
+                    <tr>
+                      {BXB_LAYOUTS.map((l) => <th scope="col">{l.name}</th>)}
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr>
+                      {BXB_LAYOUTS.map((l) => <td>{room.capacity[l.id]}</td>)}
+                    </tr>
+                  </tbody>
+                </table>
+                <ul class="bxb-kit" aria-label={`In ${room.name}`}>
+                  {room.kit.map((k) => <li>{k}</li>)}
+                </ul>
+              </div>
+            </article>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <!-- House rules from the hire page -->
+    <section class="bxb-section bxb-rules" aria-labelledby="bxb-rules-title">
+      <div class="bxb-wrap">
+        <div class="bxb-section-head bxb-section-head-row">
+          <div>
+            <p class="bxb-eyebrow">Before you book</p>
+            <h2 id="bxb-rules-title">How a hire works here</h2>
+          </div>
+          <p>
+            Six things every hirer should know. They shape your timings, your crew and your
+            tickets, so they are built into the planner below.
+          </p>
+        </div>
+        <ol class="bxb-rule-list">
+          {BXB_HOUSE_RULES.map((rule, i) => (
+            <li>
+              <span class="bxb-rule-n" aria-hidden="true">{String(i + 1).padStart(2, "0")}</span>
+              <h3>{rule.title}</h3>
+              <p>{rule.body}</p>
+            </li>
+          ))}
+        </ol>
+      </div>
+    </section>
+
+    <!-- The planner -->
+    <section class="bxb-section bxb-plan" id="plan" aria-labelledby="bxb-plan-title">
+      <div class="bxb-wrap">
+        <div class="bxb-section-head">
+          <p class="bxb-eyebrow">Room &amp; layout planner</p>
+          <h2 id="bxb-plan-title">Plan your hire, then <mark>send us the brief</mark></h2>
+          <p>
+            Choose a room and a layout, tell us about the night and who is looking after the sound,
+            the tickets and the door. You will get a hire brief with who does what and the questions
+            we need to settle together.
+          </p>
+        </div>
+
+        <form class="bxb-planner" data-bxb-form novalidate>
+          <div class="bxb-steps">
+            <fieldset class="bxb-step">
+              <legend><span class="bxb-step-n">1</span> Which room?</legend>
+              <div class="bxb-choice-grid bxb-choice-grid-3">
+                {BXB_ROOMS.map((room, i) => (
+                  <label class="bxb-choice">
+                    <input type="radio" name="room" value={room.id} checked={i === 0} />
+                    <span class="bxb-choice-body">
+                      <strong>{room.short}</strong>
+                      <span>
+                        Up to {room.capacity.standing} standing
+                      </span>
+                    </span>
+                  </label>
+                ))}
+                <label class="bxb-choice">
+                  <input type="radio" name="room" value="both" />
+                  <span class="bxb-choice-body">
+                    <strong>Both rooms</strong>
+                    <span>Ask us how they work together</span>
+                  </span>
+                </label>
+              </div>
+            </fieldset>
+
+            <fieldset class="bxb-step">
+              <legend><span class="bxb-step-n">2</span> What kind of event?</legend>
+              <label class="bxb-field">
+                <span>Event type</span>
+                <select name="type" data-bxb-type>
+                  {BXB_EVENT_TYPES.map((t) => <option value={t.id}>{t.label}</option>)}
+                </select>
+              </label>
+              <label class="bxb-field">
+                <span>Event or act name <em>(optional)</em></span>
+                <input type="text" name="title" autocomplete="off" />
+              </label>
+              <p class="bxb-hint">We no longer hire either room for wedding receptions.</p>
+            </fieldset>
+
+            <fieldset class="bxb-step">
+              <legend><span class="bxb-step-n">3</span> Layout and numbers</legend>
+              <div class="bxb-layout-pick">
+                <div class="bxb-choice-grid bxb-choice-grid-3">
+                  {BXB_LAYOUTS.map((l, i) => (
+                    <label class="bxb-choice">
+                      <input type="radio" name="layout" value={l.id} checked={i === 0} />
+                      <span class="bxb-choice-body">
+                        <strong>{l.name}</strong>
+                        <span data-bxb-cap={l.id}></span>
+                      </span>
+                    </label>
+                  ))}
+                </div>
+                <figure class="bxb-layout-fig">
+                  <img
+                    src={defaultLayout.image}
+                    alt={defaultLayout.alt}
+                    width="600"
+                    height="420"
+                    loading="lazy"
+                    decoding="async"
+                    data-bxb-layout-img
+                  />
+                  <figcaption data-bxb-layout-cap>{defaultLayout.caption}</figcaption>
+                </figure>
+              </div>
+              <p class="bxb-hint" data-bxb-layout-note>{defaultLayout.note}</p>
+              <label class="bxb-field bxb-field-narrow">
+                <span>How many people do you expect?</span>
+                <input type="text" name="audience" inputmode="numeric" pattern="[0-9]*" maxlength="4" autocomplete="off" data-bxb-audience />
+              </label>
+              <p class="bxb-fit" role="status" aria-live="polite" data-bxb-fit></p>
+            </fieldset>
+
+            <fieldset class="bxb-step">
+              <legend><span class="bxb-step-n">4</span> When?</legend>
+              <div class="bxb-field-row">
+                <label class="bxb-field">
+                  <span>Preferred date</span>
+                  <input type="date" name="date" data-bxb-date />
+                </label>
+                <label class="bxb-field">
+                  <span>Doors open <em>(roughly)</em></span>
+                  <input type="time" name="doors" step="900" data-bxb-doors />
+                </label>
+                <label class="bxb-field">
+                  <span>Other dates that would work</span>
+                  <input type="text" name="altdates" autocomplete="off" />
+                </label>
+              </div>
+              <ul class="bxb-timing" data-bxb-timing aria-live="polite"></ul>
+            </fieldset>
+
+            <fieldset class="bxb-step">
+              <legend><span class="bxb-step-n">5</span> Who provides what?</legend>
+              {BXB_DUTIES.map((duty) => (
+                <div class="bxb-duty">
+                  <p class="bxb-duty-title" id={`bxb-duty-${duty.id}`}>{duty.title}</p>
+                  <p class="bxb-duty-house">{duty.house}</p>
+                  <div class="bxb-pills" role="radiogroup" aria-labelledby={`bxb-duty-${duty.id}`}>
+                    {duty.choices.map((c, i) => (
+                      <label class="bxb-pill">
+                        <input
+                          type="radio"
+                          name={`duty-${duty.id}`}
+                          value={c.id}
+                          checked={i === duty.choices.length - 1 && duty.id !== "kit" ? true : duty.id === "kit" && i === 0}
+                        />
+                        <span>{c.label}</span>
+                      </label>
+                    ))}
+                  </div>
+                </div>
+              ))}
+            </fieldset>
+
+            <fieldset class="bxb-step">
+              <legend><span class="bxb-step-n">6</span> Access for your audience</legend>
+              <p class="bxb-hint">
+                Our building is step-free from the street, with automatic push-button doors. Tick
+                anything we should plan for.
+              </p>
+              <div class="bxb-checks">
+                {BXB_ACCESS_NEEDS.map((need) => (
+                  <label class="bxb-check">
+                    <input type="checkbox" name="access" value={need.id} />
+                    <span>{need.label}</span>
+                  </label>
+                ))}
+              </div>
+            </fieldset>
+
+            <fieldset class="bxb-step">
+              <legend><span class="bxb-step-n">7</span> About you</legend>
+              <div class="bxb-field-row">
+                <label class="bxb-field">
+                  <span>Your name</span>
+                  <input type="text" name="name" required autocomplete="name" data-bxb-name />
+                </label>
+                <label class="bxb-field">
+                  <span>Organisation <em>(optional)</em></span>
+                  <input type="text" name="org" autocomplete="organization" />
+                </label>
+                <label class="bxb-field">
+                  <span>Email or phone</span>
+                  <input type="text" name="contact" required autocomplete="email" />
+                </label>
+              </div>
+              <label class="bxb-field">
+                <span>Anything else we should know?</span>
+                <textarea name="notes" rows="4" placeholder="Running order, get-in needs, rider, anything unusual."></textarea>
+              </label>
+            </fieldset>
+          </div>
+
+          <aside class="bxb-brief" aria-labelledby="bxb-brief-title">
+            <div class="bxb-brief-inner">
+              <p class="bxb-brief-kicker">Hire brief</p>
+              <h3 id="bxb-brief-title" data-bxb-out="headline">Live music in the main room</h3>
+              <dl class="bxb-brief-facts" data-bxb-out="facts"></dl>
+
+              <h4>Who does what</h4>
+              <table class="bxb-duties">
+                <caption class="bxb-sr">Responsibilities for this hire</caption>
+                <thead>
+                  <tr><th scope="col">Job</th><th scope="col">Who</th></tr>
+                </thead>
+                <tbody data-bxb-out="duties"></tbody>
+              </table>
+
+              <h4>Questions to settle</h4>
+              <ol class="bxb-asks" data-bxb-out="asks"></ol>
+
+              <div class="bxb-brief-actions">
+                <button type="submit" class="bxb-btn bxb-btn-amber">Send this brief</button>
+                <button type="button" class="bxb-btn bxb-btn-ghost" data-bxb-copy>Copy the brief</button>
+              </div>
+              <p class="bxb-status" role="status" aria-live="polite" data-bxb-status></p>
+              <p class="bxb-brief-small">
+                A brief is the start of the conversation, not a booking. We confirm dates, rates and
+                anything licensing or safety related with you directly.
+              </p>
+            </div>
+          </aside>
+        </form>
+      </div>
+    </section>
+
+    <!-- What happens here (no dated listings) -->
+    <section class="bxb-section bxb-nights" id="nights" aria-labelledby="bxb-nights-title">
+      <div class="bxb-wrap">
+        <div class="bxb-nights-head">
+          <div>
+            <p class="bxb-eyebrow">What happens here</p>
+            <h2 id="bxb-nights-title">717 events in a single year</h2>
+            <p>
+              That is how many events we hosted, produced and programmed in 2023/24. Since 2006 this
+              building on Hill Street has been a home for music, comedy, theatre, literature, film,
+              visual art, live art, circus and cabaret.
+            </p>
+            <a class="bxb-btn bxb-btn-ghost" href={BXB_CONTACT.whatsOnHref} rel="noopener">See what&rsquo;s on</a>
+          </div>
+          <ul class="bxb-night-grid">
+            {BXB_NIGHTS.map((n) => (
+              <li>
+                <h3>{n.title}</h3>
+                <p>{n.body}</p>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- Charity and projects -->
+    <section class="bxb-section bxb-charity" aria-labelledby="bxb-charity-title">
+      <div class="bxb-wrap bxb-charity-grid">
+        <div>
+          <p class="bxb-eyebrow">A charity on Hill Street</p>
+          <h2 id="bxb-charity-title">An arts venue that works with its community</h2>
+        </div>
+        <div class="bxb-charity-cards">
+          <article>
+            <h3>Black Moon</h3>
+            <p>
+              Our disabled-led club night, where artists and audiences come together for accessible
+              nights out. Personal assistants get in free.
+            </p>
+          </article>
+          <article>
+            <h3>Gig Buddies</h3>
+            <p>
+              We pair adults with learning disabilities and/or autism with a volunteer who shares
+              their taste in music, so they can go to gigs and events together.
+            </p>
+          </article>
+          <article>
+            <h3>The Green Room walls</h3>
+            <p>
+              The Green Room bar doubles as a small gallery, with exhibitions hung on its walls.
+            </p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Access -->
+    <section class="bxb-section bxb-access" id="access" aria-labelledby="bxb-access-title">
+      <div class="bxb-wrap">
+        <div class="bxb-section-head">
+          <p class="bxb-eyebrow">Access</p>
+          <h2 id="bxb-access-title">Getting in, and getting what you need</h2>
+        </div>
+        <ul class="bxb-access-list">
+          <li>
+            <h3>Step-free</h3>
+            <p>Step-free from the street, with automatic push-button doors.</p>
+          </li>
+          <li>
+            <h3>Free PA tickets</h3>
+            <p>
+              If you need support to come to one of our events, your personal assistant&rsquo;s
+              ticket is free.
+            </p>
+          </li>
+          <li>
+            <h3>Changing Places</h3>
+            <p>
+              We do not have a Changing Places toilet in the building, but we partner with nearby
+              facilities. Contact us before your visit and we will arrange it.
+            </p>
+          </li>
+          <li>
+            <h3>Ask us anything</h3>
+            <p>
+              Ring the office on <a href={BXB_CONTACT.phoneHref}>{BXB_CONTACT.phone}</a> or email{" "}
+              <a href={BXB_CONTACT.emailHref}>{BXB_CONTACT.email}</a>{" "}about the toilets, seating or
+              anything else before you come.
+            </p>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- Find us -->
+    <section class="bxb-section bxb-find" id="find" aria-labelledby="bxb-find-title">
+      <div class="bxb-wrap bxb-find-grid">
+        <div>
+          <p class="bxb-eyebrow">Find us</p>
+          <h2 id="bxb-find-title">Hill Street, in the Cathedral Quarter</h2>
+          <address class="bxb-address">
+            {BXB_CONTACT.fullName}<br />
+            {BXB_CONTACT.street}<br />
+            {BXB_CONTACT.town} {BXB_CONTACT.postcode}
+          </address>
+          <a class="bxb-btn bxb-btn-ghost" href={BXB_CONTACT.mapsHref} rel="noopener noreferrer">Directions</a>
+        </div>
+        <dl class="bxb-contact">
+          <div>
+            <dt>Office</dt>
+            <dd>
+              <a href={BXB_CONTACT.phoneHref}>{BXB_CONTACT.phone}</a>
+              <span>{BXB_CONTACT.officeHours}</span>
+            </dd>
+          </div>
+          <div>
+            <dt>Bookings &amp; general enquiries</dt>
+            <dd><a href={BXB_CONTACT.emailHref}>{BXB_CONTACT.email}</a></dd>
+          </div>
+          <div>
+            <dt>Hiring a room</dt>
+            <dd><a href="#plan">Start with the planner</a></dd>
+          </div>
+        </dl>
+      </div>
+    </section>
+  </main>
+
+  <footer class="bxb-footer">
+    <div class="bxb-wrap bxb-footer-inner">
+      <div class="bxb-footer-brand">
+        <strong>The Black Box</strong>
+        <span>{BXB_CONTACT.street}, {BXB_CONTACT.town} {BXB_CONTACT.postcode}</span>
+      </div>
+      <p class="bxb-footer-legal">
+        {BXB_CONTACT.trustName}. Registered charity {BXB_CONTACT.charityNumber}. Company number
+        {" "}{BXB_CONTACT.companyNumber}.
+      </p>
+      <div class="bxb-footer-links">
+        <a href={BXB_CONTACT.phoneHref}>{BXB_CONTACT.phone}</a>
+        <a href={BXB_CONTACT.emailHref}>{BXB_CONTACT.email}</a>
+        <a href="#plan">Plan a hire</a>
+      </div>
+    </div>
+  </footer>
+
+  <script
+    is:inline
+    define:vars={{
+      BXB_ROOMS,
+      BXB_LAYOUTS,
+      BXB_EVENT_TYPES,
+      BXB_DUTIES,
+      BXB_ACCESS_NEEDS,
+      BXB_EMAIL: BXB_CONTACT.email,
+      BXB_PHONE: BXB_CONTACT.phone,
+    }}
+  >
+    (() => {
+      const form = document.querySelector("[data-bxb-form]");
+      if (!form) return;
+      const $ = (sel) => form.querySelector(sel);
+      const out = (key) => form.querySelector(`[data-bxb-out="${key}"]`);
+      const picked = (name) => form.querySelector(`input[name="${name}"]:checked`)?.value || "";
+      const field = (name) => String(form.elements.namedItem(name)?.value || "").trim();
+
+      const roomById = (id) => BXB_ROOMS.find((r) => r.id === id);
+      const layoutById = (id) => BXB_LAYOUTS.find((l) => l.id === id) || BXB_LAYOUTS[0];
+      const typeById = (id) => BXB_EVENT_TYPES.find((t) => t.id === id) || BXB_EVENT_TYPES[0];
+      let layoutTouched = false;
+
+      const DAYS = ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"];
+      const MONTHS = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
+      const parseDate = (value) => {
+        const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(value || "");
+        if (!m) return null;
+        const d = new Date(Number(m[1]), Number(m[2]) - 1, Number(m[3]));
+        return Number.isNaN(d.getTime()) ? null : d;
+      };
+      const longDate = (d) => `${DAYS[d.getDay()]} ${d.getDate()} ${MONTHS[d.getMonth()]} ${d.getFullYear()}`;
+      const minutes = (hhmm) => {
+        const m = /^(\d{2}):(\d{2})/.exec(hhmm || "");
+        return m ? Number(m[1]) * 60 + Number(m[2]) : null;
+      };
+
+      const rooms = () => {
+        const id = picked("room");
+        return id === "both" ? BXB_ROOMS.slice() : [roomById(id) || BXB_ROOMS[0]];
+      };
+      const roomLabel = () => {
+        const id = picked("room");
+        if (id === "both") return "both rooms";
+        return id === "green" ? "the Green Room" : "the main room";
+      };
+
+      /* Build everything the brief needs from the form's current state. */
+      const compute = () => {
+        const type = typeById(field("type"));
+        const layout = layoutById(picked("layout"));
+        const chosenRooms = rooms();
+        const audience = Math.max(0, Math.floor(Number(field("audience").replace(/[^0-9]/g, "")) || 0));
+        const date = parseDate(field("date"));
+        const doors = minutes(field("doors"));
+        const asks = [];
+        const timing = [];
+
+        // Capacity check against the published figure for the chosen layout.
+        let fit = "";
+        let fitState = "";
+        if (picked("room") === "both") {
+          asks.push("Can both rooms be hired for the same night, and how would they work together?");
+          if (audience) {
+            fit = `The main room takes ${chosenRooms[0].capacity[layout.id]} and the Green Room ${chosenRooms[1].capacity[layout.id]} set ${layout.name.toLowerCase()}. We will talk through how to split your ${audience}.`;
+            fitState = "ask";
+          }
+        } else if (audience) {
+          const cap = chosenRooms[0].capacity[layout.id];
+          if (audience <= cap) {
+            fit = `${audience} fits: ${roomLabel()} takes up to ${cap} set ${layout.name.toLowerCase()}.`;
+            fitState = "ok";
+          } else {
+            const better = BXB_ROOMS.flatMap((r) =>
+              BXB_LAYOUTS.filter((l) => r.capacity[l.id] >= audience).map((l) => `${r.short}, ${l.name.toLowerCase()} (${r.capacity[l.id]})`),
+            );
+            fit = `${audience} is over the ${cap} that ${roomLabel()} takes set ${layout.name.toLowerCase()}.` +
+              (better.length ? ` These would fit: ${better.join("; ")}.` : " That is more than either room takes in any layout.");
+            fitState = "over";
+            asks.push(`We expect about ${audience}, above the ${cap} capacity for our room and layout. What would you suggest?`);
+          }
+        }
+
+        // Timing rules from the hire page.
+        timing.push("Evening hire runs from 5pm until the room is clear at 11.30pm.");
+        if (date) {
+          const day = date.getDay();
+          if (day >= 1 && day <= 5 && picked("room") !== "green") {
+            timing.push(`${DAYS[day]} is a weekday: sound checks start at 5pm because of the offices above the main room.`);
+          }
+        } else {
+          asks.push("Which evenings are free in the weeks we have in mind?");
+        }
+        if (doors !== null) {
+          if (doors < 17 * 60) {
+            timing.push("Your doors are before 5pm, outside our evening hire.");
+            asks.push("Can we start before 5pm, and on what terms?");
+          } else if (doors >= 23 * 60) {
+            timing.push("Your doors are at or after 11pm. The bar closes at 11pm and the room is cleared by 11.30pm.");
+            asks.push("Our doors are late for your licence. What is the latest start you can do?");
+          } else {
+            const left = 23 * 60 - doors;
+            timing.push(`From doors to last orders at 11pm is ${Math.floor(left / 60)}h${left % 60 ? ` ${left % 60}m` : ""}. The room is cleared by 11.30pm.`);
+          }
+        }
+
+        // Responsibilities.
+        const duties = BXB_DUTIES.map((duty) => {
+          const choice = duty.choices.find((c) => c.id === picked(`duty-${duty.id}`)) || duty.choices[duty.choices.length - 1];
+          if (choice.ask) asks.push(choice.ask);
+          return { duty, choice };
+        });
+        const who = (duty, choice) => {
+          const map = {
+            engineer: { "house-list": "You, from our list", own: "You, own engineer", none: "Not needed", unsure: "To agree" },
+            tickets: { "black-box": "Black Box box office", own: "You, own provider", free: "No tickets", unsure: "To agree" },
+            door: { "our-people": "You", "ask-venue": "To agree", unsure: "To agree" },
+            kit: { no: "Not needed", house: "To agree", own: "You" },
+          };
+          return map[duty.id]?.[choice.id] || "To agree";
+        };
+        const dutyRows = duties.map(({ duty, choice }) => ({ job: duty.title, who: who(duty, choice), line: choice.brief }));
+        dutyRows.splice(3, 0, { job: "Bar", who: "Black Box", line: "Bar run by the Black Box under its theatre licence, closing at 11pm." });
+
+        // Access.
+        const needs = BXB_ACCESS_NEEDS.filter((n) => form.querySelector(`input[name="access"][value="${n.id}"]`)?.checked);
+        needs.forEach((n) => asks.push(n.ask));
+
+        const title = field("title");
+        const headline = `${type.label}${title ? `: ${title}` : ""} in ${roomLabel()}`;
+        return { type, layout, chosenRooms, audience, date, doors, asks, timing, dutyRows, needs, fit, fitState, headline, title };
+      };
+
+      const el = (tag, text, cls) => {
+        const node = document.createElement(tag);
+        if (text !== undefined) node.textContent = text;
+        if (cls) node.className = cls;
+        return node;
+      };
+
+      const render = () => {
+        const s = compute();
+
+        // capacity labels on the layout choices
+        BXB_LAYOUTS.forEach((l) => {
+          const label = form.querySelector(`[data-bxb-cap="${l.id}"]`);
+          if (!label) return;
+          label.textContent = s.chosenRooms.map((r) => `${r.capacity[l.id]}`).join(" + ") + (s.chosenRooms.length > 1 ? " across both" : " people");
+        });
+
+        const img = $("[data-bxb-layout-img]");
+        if (img && img.getAttribute("src") !== s.layout.image) {
+          img.setAttribute("src", s.layout.image);
+          img.setAttribute("alt", s.layout.alt);
+        }
+        const cap = $("[data-bxb-layout-cap]");
+        if (cap) cap.textContent = s.layout.caption;
+        const note = $("[data-bxb-layout-note]");
+        if (note) note.textContent = s.layout.note;
+
+        const fitEl = $("[data-bxb-fit]");
+        if (fitEl) {
+          fitEl.textContent = s.fit;
+          fitEl.dataset.state = s.fitState;
+        }
+
+        const timingEl = $("[data-bxb-timing]");
+        if (timingEl) {
+          timingEl.textContent = "";
+          s.timing.forEach((t) => timingEl.appendChild(el("li", t)));
+        }
+
+        out("headline").textContent = s.headline;
+
+        const facts = out("facts");
+        facts.textContent = "";
+        const addFact = (k, v) => {
+          const wrap = el("div");
+          wrap.append(el("dt", k), el("dd", v));
+          facts.appendChild(wrap);
+        };
+        addFact("Room", s.chosenRooms.map((r) => r.name).join(" and "));
+        addFact("Layout", `${s.layout.name} (up to ${s.chosenRooms.map((r) => r.capacity[s.layout.id]).join(" + ")})`);
+        addFact("Expected", s.audience ? `About ${s.audience} people` : "Numbers to confirm");
+        addFact("Date", s.date ? longDate(s.date) : "To confirm");
+        if (s.doors !== null) addFact("Doors", field("doors"));
+
+        const dutyBody = out("duties");
+        dutyBody.textContent = "";
+        s.dutyRows.forEach((row) => {
+          const tr = el("tr");
+          const th = el("th", row.job);
+          th.scope = "row";
+          const td = el("td", row.who, row.who === "To agree" ? "is-open" : "");
+          tr.append(th, td);
+          dutyBody.appendChild(tr);
+        });
+
+        const asksEl = out("asks");
+        asksEl.textContent = "";
+        if (s.asks.length === 0) asksEl.appendChild(el("li", "Nothing open. We will confirm the details with you."));
+        s.asks.forEach((a) => asksEl.appendChild(el("li", a)));
+        return s;
+      };
+
+      const briefText = (s) => {
+        const lines = [];
+        lines.push(`HIRE BRIEF: ${s.headline}`);
+        lines.push("");
+        lines.push(`From: ${field("name") || "(name)"}${field("org") ? `, ${field("org")}` : ""}`);
+        lines.push(`Contact: ${field("contact") || "(email or phone)"}`);
+        lines.push("");
+        lines.push("THE EVENT");
+        lines.push(`Type: ${s.type.label}${s.title ? ` (${s.title})` : ""}`);
+        lines.push(`Room: ${s.chosenRooms.map((r) => r.name).join(" and ")}`);
+        lines.push(`Layout: ${s.layout.name}, up to ${s.chosenRooms.map((r) => r.capacity[s.layout.id]).join(" + ")}`);
+        lines.push(`Expected audience: ${s.audience ? `about ${s.audience}` : "to confirm"}`);
+        lines.push(`Preferred date: ${s.date ? longDate(s.date) : "to confirm"}`);
+        if (field("altdates")) lines.push(`Other dates: ${field("altdates")}`);
+        if (s.doors !== null) lines.push(`Doors: ${field("doors")}`);
+        s.timing.forEach((t) => lines.push(`- ${t}`));
+        lines.push("");
+        lines.push("WHO DOES WHAT");
+        s.dutyRows.forEach((row) => lines.push(`- ${row.job}: ${row.who}. ${row.line}`));
+        lines.push("");
+        lines.push("ACCESS");
+        if (s.needs.length === 0) lines.push("- No specific access needs noted yet.");
+        s.needs.forEach((n) => lines.push(`- ${n.label}`));
+        lines.push("");
+        lines.push("QUESTIONS TO SETTLE");
+        if (s.asks.length === 0) lines.push("- None yet.");
+        s.asks.forEach((a, i) => lines.push(`${i + 1}. ${a}`));
+        if (field("notes")) {
+          lines.push("");
+          lines.push("NOTES");
+          lines.push(field("notes"));
+        }
+        return lines.join("\n");
+      };
+
+      form.addEventListener("input", (e) => {
+        if (e.target?.name === "layout") layoutTouched = true;
+        render();
+      });
+      form.addEventListener("change", (e) => {
+        const t = e.target;
+        if (t?.name === "layout") layoutTouched = true;
+        if (t?.name === "type" && !layoutTouched) {
+          const suggested = typeById(t.value).layout;
+          const radio = form.querySelector(`input[name="layout"][value="${suggested}"]`);
+          if (radio) radio.checked = true;
+        }
+        render();
+      });
+
+      const statusEl = $("[data-bxb-status]");
+
+      $("[data-bxb-copy]")?.addEventListener("click", async () => {
+        const text = briefText(compute());
+        try {
+          await navigator.clipboard.writeText(text);
+          if (statusEl) statusEl.textContent = "The brief is copied. Paste it into an email to " + BXB_EMAIL + ".";
+        } catch {
+          if (statusEl) statusEl.textContent = "Copying is blocked in this browser. Use Send this brief instead.";
+        }
+      });
+
+      form.addEventListener("submit", (e) => {
+        e.preventDefault();
+        const nameEl = form.elements.namedItem("name");
+        const contactEl = form.elements.namedItem("contact");
+        if (!field("name") || !field("contact")) {
+          if (statusEl) statusEl.textContent = "Add your name and an email or phone number in step 7 so we can reply.";
+          (field("name") ? contactEl : nameEl)?.focus();
+          return;
+        }
+        const s = compute();
+        const subject = `Hire brief: ${s.headline} (${field("name")})`;
+        const body = briefText(s);
+        const ev = new CustomEvent("mm:enquiry", {
+          cancelable: true,
+          detail: {
+            to: BXB_EMAIL,
+            subject,
+            body,
+            url: `mailto:${BXB_EMAIL}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`,
+          },
+        });
+        const notHandled = window.dispatchEvent(ev);
+        if (notHandled) {
+          window.location.href = ev.detail.url;
+          if (statusEl) statusEl.textContent = `Your brief is ready for ${BXB_EMAIL}. You can also ring the office on ${BXB_PHONE}.`;
+        }
+      });
+
+      render();
+    })();
+  </script>
+</ConceptLayout>
