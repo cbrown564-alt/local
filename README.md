@@ -70,7 +70,7 @@ pnpm optimize:media
 - `/request/` — request form with error and success states
 - `/privacy/` — plain-language privacy notice linked at the point of collection
 - `/concepts/<slug>/` — standalone proposed screens used in the comparisons
-- `/portfolio/` — every concept route on one wall, arranged by date, by town or by trade, with a viewer that walks through each site in place. Unlisted: `noindex`, out of the sitemap and linked from nowhere. The record is `src/site/data/portfolio.json`; after adding or removing a concept route run `pnpm exec astro build`, then `pnpm portfolio --tiles`, and fill in the place, trade and one-line description it asks for. The build fails if a route has no entry
+- `/portfolio/` — every concept route on one wall, arranged by date, by town or by trade, with a viewer that walks through each site in place. Public: linked from the header and homepage and listed in the sitemap, while the concept routes it opens stay `noindex`. The record is `src/site/data/portfolio.json`; after adding or removing a concept route run `pnpm exec astro build`, then `pnpm portfolio --tiles`, and fill in the place, trade and one-line description it asks for. The build fails if a route has no entry
 - `/concepts/newcastle-chamber/` — full linked Chamber concept (Home · Members · Events · Join · About · Contact)
 
 `src/pages/transformations/[slug].astro` renders public case studies from the
