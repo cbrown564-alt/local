@@ -3765,3 +3765,95 @@ Wave 13 was initially scaffolded on 10 December 2026 with hand-authored SVG illu
 ### Portfolio wall tiles (`/portfolio/`)
 
 - `public/media/portfolio/` — one 640×360 WebP per concept route, captured by `tools/pipeline/build-portfolio.mjs` from the built site (first captured 11 Dec 2026). Each is a screenshot of that concept's own opening screen with the studio banner hidden, so it carries whatever imagery the concept carries, including AI-generated visualisations; the source and status of that imagery is recorded under the concept's own entry above, not here. The tiles are derived: nothing in them is authored or generated separately, and a concept whose imagery is withdrawn needs its tile recaptured. The wall states in its visible layer that every site is an independent concept and not the business's own website.
+
+## Wave 15 — Belfast Illustrated Concept Wave (11 December 2026)
+
+Wave 15 ships no generated raster imagery, no photography and no image-model output. Every asset below is a hand-authored SVG illustration written as markup in the coding sessions of 11 December 2026; where noted, coordinates were computed by small throwaway scripts that are not committed. No image model, tracing source or third-party artwork was used, and no organisation's real logo is reproduced. They are placeholders standing in until each organisation supplies photography, and scenes, rooms and street plans are stylised, not surveyed or drawn from life. Disclosed visibly on every concept in the `ConceptLayout` `bannerNote` and in on-page "Illustration: …" captions.
+
+### Oh Yeah Music Centre (`oh-yeah-music-centre`, Belfast)
+
+- `public/media/concepts/oh-yeah-music-centre/hero-poster.svg` — poster-style stage with two speaker stacks, a mic stand, three light beams and a halftone crowd; hero plate. Generic scene, not the real venue, stage or equipment. Laid out with a short coordinate script (not committed).
+- `public/media/concepts/oh-yeah-music-centre/layout-standing.svg` — plan of an open floor with dots for standing people; venue layouts band. Schematic, not to scale, not a survey of the room.
+- `public/media/concepts/oh-yeah-music-centre/layout-theatre.svg` — plan of theatre rows with a centre aisle; venue layouts band. Schematic, not to scale, not the real seat count or arrangement.
+- `public/media/concepts/oh-yeah-music-centre/layout-cabaret.svg` — plan of round tables with chairs; venue layouts band. Schematic, not to scale, not the real furniture.
+- `public/media/concepts/oh-yeah-music-centre/layout-poseur.svg` — plan of high tables with standing figures; venue layouts band. Schematic, not to scale, implies no capacity.
+- `public/media/concepts/oh-yeah-music-centre/rehearsal-room.svg` — line drawing of a drum kit, guitar amp and cab, bass combo and mic; rooms band. Generic, not the Strummerville rooms or their listed equipment.
+- `public/media/concepts/oh-yeah-music-centre/gordon-street.svg` — schematic of Gordon Street meeting Hill Street with the centre marked; find-us band. Not to scale; side of street and position approximate, not surveyed.
+
+### The Black Box (`black-box-belfast`, Belfast)
+
+- `public/media/concepts/black-box-belfast/stage-room.svg` — dark performance room with a lighting bar, a warm spotlight on a mic stand, an amp, stool and monitor on a low stage, and candlelit cabaret tables; hero. Generic scene, not the real Black Box room, stage or rig.
+- `public/media/concepts/black-box-belfast/green-room.svg` — small bar room with pendant lamps, a counter with stools, shelves of unlabelled bottles and abstract framed pictures on a green wall; rooms band. Generic, not the real Green Room or any exhibited artwork.
+- `public/media/concepts/black-box-belfast/layout-standing.svg` — plan of an open standing floor before a stage, with bar and doors; planner. Schematic, not to scale, not the venue's floor plan. (The three layout plans were emitted by a small seeded script, not committed.)
+- `public/media/concepts/black-box-belfast/layout-theatre.svg` — plan of theatre rows with a centre aisle; planner. Schematic, not to scale, no real seat count.
+- `public/media/concepts/black-box-belfast/layout-cabaret.svg` — plan of round tables of four; rooms band and planner. Schematic, not to scale, no real table count.
+
+### Young at Art (`young-at-art`, Belfast)
+
+Torn edges produced by a small seeded jitter script (not committed); each file carries an feTurbulence paper grain and a drop shadow.
+
+- `public/media/concepts/young-at-art/stage-collage.svg` — cut-paper stage with red curtains, pink pelmet, yellow sun, paper birds, green and teal hills, an orange floor, stars and tape; hero. Generic collage, not a real venue, production or set.
+- `public/media/concepts/young-at-art/baby-rave.svg` — paper mirror ball on a string with three light beams and musical notes; Baby Rave card. Generic party motif, not the real event, venue or DJ.
+- `public/media/concepts/young-at-art/collective-talk.svg` — two torn speech bubbles, a paintbrush and paint dabs; YAA Collective card. Generic pictogram, not real participants or work.
+- `public/media/concepts/young-at-art/growing-plant.svg` — paper flower growing from a pot under a paper sun; Resilient Child card. Symbolic, not real school work or a programme output.
+- `public/media/concepts/young-at-art/resource-pack.svg` — open book with a paper star, circle, triangle and square lifting off it; teachers card. Generic, not a real Young at Art resource pack.
+- `public/media/concepts/young-at-art/mark.svg` — overlapping torn blue square, red circle and yellow triangle; header mark (decorative). Original abstract mark, not Young at Art's logo.
+
+### Belfast International Arts Festival (`belfast-international-arts-festival`, Belfast)
+
+- `public/media/concepts/belfast-international-arts-festival/ghost-light.svg` — line drawing of an empty proscenium stage with gathered curtains, a chair and a ghost light glowing red; hero plate. Generic theatre, not a likeness of any Belfast venue or festival stage.
+- `public/media/concepts/belfast-international-arts-festival/gallery-wall.svg` — salon-hung gallery wall with abstract frames, one red canvas and a bench; "Still on" band. Generic gallery, not the Ulster Museum or any RUA artwork.
+- `public/media/concepts/belfast-international-arts-festival/city-of-stages.svg` — imagined streetscape of a domed hall, gabled theatre, spire, gallery, studio and terrace with one red doorway; 2026 review band. Invented skyline, not Belfast's real buildings, not to scale.
+- `public/media/concepts/belfast-international-arts-festival/ambassador-lanyard.svg` — lanyard with a blank card beside a folded brochure and a pencil; history band. Generic objects; no real festival branding, badge or brochure.
+
+### Belfast TradFest (`belfast-tradfest`, Belfast)
+
+- `public/media/concepts/belfast-tradfest/session-table.svg` — lamplit session table with an open tune book, a cup of tea, fiddle and bow, tin whistle, wooden flute, bodhrán with tipper, a framed tune sheet and a wall shelf; full-bleed hero. Generic scene, not a real venue, session or the festival's instruments; notation is decorative, not a real tune.
+- `public/media/concepts/belfast-tradfest/tune-book.svg` — open tune book with A/B part markers, hand-ruled staves, repeat marks and a pencil; class-finder header. Generic; notes randomly placed, not a real tune or the school's material.
+- `public/media/concepts/belfast-tradfest/harp.svg` — harp with curved pillar and neck, strings to a slanted soundbox; festival band. Generic stylised harp, not to scale, not any real instrument.
+- `public/media/concepts/belfast-tradfest/set-figure.svg` — four couples facing in on a square with dotted arrows for one couple crossing and returning; festival band. Schematic, not a specific set or figure as taught.
+
+### Open House Festival (`open-house-festival`, Bangor)
+
+- `public/media/concepts/open-house-festival/seafront-dusk.svg` — dusk sky with bunting, festoon lights, a silhouetted town and marina and a setting sun; hero. Generic seafront, not a survey of Bangor; no McKee Clock or real skyline. Bunting and skyline geometry from a short script (not committed).
+- `public/media/concepts/open-house-festival/hall-stage.svg` — small stage in an arched-window hall with a tiled floor. Generic, not the real Court Room interior.
+- `public/media/concepts/open-house-festival/tickets-and-glass.svg` — tickets, a glass and a microphone on a bar. Generic, not the Open Arms Theatre Bar.
+- `public/media/concepts/open-house-festival/garden-canopy.svg` — stretch tent over chairs inside a brick garden wall. Generic, not the real Bangor Castle Walled Garden set-up.
+- `public/media/concepts/open-house-festival/park-bandstand.svg` — bandstand with picnic blankets. Generic, not Ward Park's bandstand.
+- `public/media/concepts/open-house-festival/vintage-car.svg` — rounded vintage car on a promenade by a striped kiosk. Generic, not a real Seaside Revival entrant.
+- `public/media/concepts/open-house-festival/lanyard.svg` — volunteer lanyard with a blank pass and wristbands; the pass carries the page's own original house-and-wave mark, not the charity's logo.
+- `public/media/concepts/open-house-festival/bunting-strip.svg` — decorative bunting divider (CSS background, no meaning).
+- The Court House street plan is an inline SVG in `Page.astro`: a schematic labelled "not to scale" (Quay Street, McKee Clock, Main Street, marina), not a survey.
+
+### University of Atypical (`university-of-atypical`, Belfast)
+
+- `public/media/concepts/university-of-atypical/gallery-room.svg` — level gallery room with an automatic glass door, three abstract artworks, a bench and a visitor in a wheelchair; gallery band. Generic scene, not the real Atypical Gallery, its exhibitions or its visitors.
+- `public/media/concepts/university-of-atypical/festival-stage.svg` — dancer under a spotlight, a sign-language interpreter at the side of the stage, a caption screen showing bars rather than text, and an audience with a wheelchair space; Bounce band. Generic performance, not a Bounce event, venue or real performers.
+- `public/media/concepts/university-of-atypical/workshop-room.svg` — room with chairs and a table, a caption screen, an interpreter and an assistance dog; Ledger Studio block. Generic room, not a likeness or layout of the Ledger Studio.
+
+### Imagine! Belfast (`imagine-belfast`, Belfast)
+
+- `public/media/concepts/imagine-belfast/festival-year.svg` — ring of twelve months with an arc for the autumn call, a December decisions marker and an April festival-week block, with ?! in the centre; "How it works" section. Schematic, not to scale (festival week drawn wider than a week), not an official timetable.
+- `public/media/concepts/imagine-belfast/conversation.svg` — overlapping speech bubbles holding "?" and "!" plus a small "…" bubble, on grid lines; get-involved section. Generic pictogram, not the festival's logo or artwork.
+- `public/media/concepts/imagine-belfast/room-set.svg` — front view of a room set for a talk: folding chairs, lectern with microphone, side table and a screen showing "?"; visitor section. Generic room, not a real venue, not to scale.
+- All three written as SVG markup from a small script in the session (not committed).
+
+### Cathedral Quarter Arts Festival (`cathedral-quarter-arts-festival`, Belfast)
+
+- `public/media/concepts/cathedral-quarter-arts-festival/night-lane.svg` — three-ink screenprint-style cobbled lane at night under festoon lights, with lit windows and red doors; hero. Generic lane, not a likeness of Commercial Court or any real street; no signage or people. Coordinates computed by a small generator script (not committed).
+- `public/media/concepts/cathedral-quarter-arts-festival/quarter-map.svg` — hand-drawn schematic of the Cathedral Quarter streets with St Anne's Cathedral, Writer's Square, St Anne's Square, Custom House Square and the Lagan; "Walk the quarter" tool. Approximate and labelled NOT TO SCALE, not a survey; venue pins are HTML over the drawing.
+- `public/media/concepts/cathedral-quarter-arts-festival/lunch-plate.svg` — soup bowl, bread roll, ticket stub and stage microphone; Out to Lunch card. Generic, not their catering, venue or tickets.
+- `public/media/concepts/cathedral-quarter-arts-festival/wood-type.svg` — letterpress wood type set in reverse to print ARTS, with roller and star block; CQAF card. Generic printing kit, not the festival's real logo or posters.
+
+### ArtsEkta (`artsekta`, Belfast)
+
+- `public/media/concepts/artsekta/band-kolam.svg` — indigo strip of four-lobed loops drawn around a grid of dots (rangoli/kolam-inspired); hero band, builder brief strip, card swatches. Original geometric pattern, not copied from any real rangoli or artwork.
+- `public/media/concepts/artsekta/band-chevron.svg` — vermilion strip of layered cream, gold and plum zigzags; hero band and footer strip. Generic textile-style zigzag, not a reproduction of any real cloth.
+- `public/media/concepts/artsekta/band-rosette.svg` — teal strip of eight-petal rosettes; hero band and card swatch. Generic block-print-style motif, not a real print block or design.
+- `public/media/concepts/artsekta/band-lattice.svg` — green interlocking diamond lattice; hero band and card swatch. Generic geometry, not a real screen or textile.
+- `public/media/concepts/artsekta/band-scallop.svg` — magenta strip of scalloped arches; hero band and card swatch. Generic pattern.
+- `public/media/concepts/artsekta/band-stars.svg` — marigold strip of eight-point stars; hero band and card swatch. Generic geometric tile, not a real tilework design.
+- `public/media/concepts/artsekta/rangoli-grid.svg` — rangoli of a looped line around a dot grid inside a ring of petals; folk-arts band, captioned. Original design, not a participant's work or a traditional named pattern.
+- `public/media/concepts/artsekta/instruments.svg` — dhol on a strap with sticks, a gong on a stand and a pair of cymbals; Mela band, captioned. Generic stylised instruments, not ArtsEkta's or any performer's equipment.
+- `public/media/concepts/artsekta/mela-garland.svg` — string of triangular and square bunting flags; decorative (empty alt), top of the Mela band. Generic bunting, not festival dressing or branding.
+- `public/media/concepts/artsekta/fountain-street-map.svg` — schematic plan of Fountain Street, Castle Street, Castle Place, Wellington Place, Donegall Place and City Hall with Olive Tree House marked; captioned "not to scale". Not surveyed, not to scale, not a likeness of the building.

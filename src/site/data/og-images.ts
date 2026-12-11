@@ -17,6 +17,17 @@ export function transformationOgImage(slug: string): string {
     before-and-after transformation cards. Explicit string literals allow
     tools/check/check-public-assets.mjs to verify every asset. */
 export const conceptOgCards: Record<string, string> = {
+  // Wave 15 Belfast concepts (10)
+  "oh-yeah-music-centre": "/media/og/oh-yeah-music-centre.jpg",
+  "black-box-belfast": "/media/og/black-box-belfast.jpg",
+  "young-at-art": "/media/og/young-at-art.jpg",
+  "belfast-international-arts-festival": "/media/og/belfast-international-arts-festival.jpg",
+  "belfast-tradfest": "/media/og/belfast-tradfest.jpg",
+  "open-house-festival": "/media/og/open-house-festival.jpg",
+  "university-of-atypical": "/media/og/university-of-atypical.jpg",
+  "imagine-belfast": "/media/og/imagine-belfast.jpg",
+  "cathedral-quarter-arts-festival": "/media/og/cathedral-quarter-arts-festival.jpg",
+  "artsekta": "/media/og/artsekta.jpg",
   // Wave 13 NMDDC concepts (10)
   "seaforde-gardens": "/media/og/seaforde-gardens.jpg",
   "cranfield-alpacas": "/media/og/cranfield-alpacas.jpg",
