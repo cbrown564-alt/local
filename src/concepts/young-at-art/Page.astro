@@ -1,0 +1,696 @@
+---
+import ConceptLayout from "../_shell/ConceptLayout.astro";
+import {
+  YAA_ACCESS,
+  YAA_AGE_BANDS,
+  YAA_CONTACT,
+  YAA_FESTIVAL,
+  YAA_FESTIVAL_DAYS,
+  YAA_GROUP_TYPES,
+  YAA_INTERESTS,
+  YAA_PROGRAMMES,
+  YAA_TRAVEL,
+  YAA_WEEKDAYS,
+} from "./content";
+import "./styles.css";
+
+/* Torn-paper edges for CSS scraps: a seeded jitter along the top and bottom
+   of a strip, returned as a clip-path polygon so every build tears the same. */
+const seeded = (n: number) => () => {
+  n = (n * 16807) % 2147483647;
+  return (n - 1) / 2147483646;
+};
+const tornStrip = (seed: number, steps = 22, depth = 9): string => {
+  const r = seeded(seed);
+  const top = Array.from({ length: steps + 1 }, (_, i) => `${((i / steps) * 100).toFixed(1)}% ${(r() * depth).toFixed(1)}%`);
+  const bottom = Array.from(
+    { length: steps + 1 },
+    (_, i) => `${(100 - (i / steps) * 100).toFixed(1)}% ${(100 - r() * depth).toFixed(1)}%`,
+  );
+  return `polygon(${[...top, ...bottom].join(", ")})`;
+};
+const tornBlob = (seed: number, points = 36, depth = 4): string => {
+  const r = seeded(seed);
+  const pts = Array.from({ length: points }, (_, i) => {
+    const a = (i / points) * Math.PI * 2;
+    const k = 50 - r() * depth;
+    return `${(50 + Math.cos(a) * k).toFixed(1)}% ${(50 + Math.sin(a) * k).toFixed(1)}%`;
+  });
+  return `polygon(${pts.join(", ")})`;
+};
+
+const markClip = tornStrip(7, 26, 12);
+const eyebrowClip = tornStrip(19, 18, 14);
+const scrapA = tornStrip(31, 14, 10);
+const scrapB = tornBlob(43, 40, 5);
+const scrapC = tornStrip(57, 12, 14);
+const cardClips = [tornStrip(61, 20, 3), tornStrip(67, 20, 3), tornStrip(71, 20, 3)];
+---
+
+<ConceptLayout
+  title="Young at Art | Belfast Children's Festival and year-round arts for children"
+  slug="young-at-art"
+  bodyClass="concept-page yaa-page"
+  businessName={YAA_CONTACT.businessName}
+  town="Belfast"
+  fontHref="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;700;800&family=Nunito+Sans:wght@400;600;700;800&display=swap"
+  bannerNote="Festival dates, programmes, access offer, address and charity details are taken from search-index extracts of youngatart.co.uk with public-register cross-checks, not a live read of the site. The cut-paper pictures are illustrations standing in until photography is supplied. The group visit planner prepares a brief to copy or phone through; it does not book, hold or allocate tickets."
+>
+  <header class="yaa-header">
+    <div class="yaa-header-inner">
+      <a class="yaa-brand" href="#top">
+        <img class="yaa-brand-mark" src="/media/concepts/young-at-art/mark.svg" alt="" width="68" height="68" />
+        <span class="yaa-brand-text">
+          <strong>Young at Art</strong>
+          <span>Arts for children · Belfast</span>
+        </span>
+      </a>
+
+      <nav class="yaa-nav" aria-label="Primary">
+        <a href="#festival">Festival</a>
+        <a href="#plan">Group visits</a>
+        <a href="#all-year">All year</a>
+        <a href="#access">Access</a>
+        <a href="#find">Find us</a>
+      </nav>
+
+      <div class="yaa-header-actions">
+        <a class="yaa-header-tel" href={YAA_CONTACT.phoneHref}>{YAA_CONTACT.phone}</a>
+        <a class="yaa-btn yaa-btn-ink yaa-header-cta" href="#plan">Plan a group visit</a>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="yaa-hero" aria-labelledby="yaa-hero-title">
+      <div class="yaa-scraps" aria-hidden="true">
+        <span class="yaa-scrap yaa-scrap-a" style={`clip-path: ${scrapA}`}></span>
+        <span class="yaa-scrap yaa-scrap-b" style={`clip-path: ${scrapB}`}></span>
+        <span class="yaa-scrap yaa-scrap-c" style={`clip-path: ${scrapC}`}></span>
+      </div>
+
+      <div class="yaa-wrap yaa-hero-grid">
+        <div class="yaa-hero-copy">
+          <p class="yaa-eyebrow"><span style={`clip-path: ${eyebrowClip}`}>Children&rsquo;s arts charity · Belfast</span></p>
+          <h1 id="yaa-hero-title">
+            Theatre, music and art,<br /><mark style={`clip-path: ${markClip}`}>made for children.</mark>
+          </h1>
+          <p class="yaa-hero-lead">
+            We are Young at Art. Every March we bring Belfast Children&rsquo;s Festival to the city, and all
+            year round we make art with babies, children, young people and their schools.
+          </p>
+          <div class="yaa-hero-actions">
+            <a class="yaa-btn yaa-btn-red" href="#plan">Plan a school or group visit</a>
+            <a class="yaa-btn yaa-btn-line" href="#festival">About the festival</a>
+          </div>
+        </div>
+
+        <div class="yaa-hero-art">
+          <figure class="yaa-hero-figure">
+            <img
+              src="/media/concepts/young-at-art/stage-collage.svg"
+              alt="Cut-paper collage of a small stage with torn red curtains, a yellow sun, paper birds, green hills and a bright stage floor"
+              width="780"
+              height="700"
+              loading="eager"
+              decoding="async"
+            />
+            <figcaption>Illustration: a cut-paper stage</figcaption>
+          </figure>
+
+          <a class="yaa-ticket" href="#festival">
+            <span class="yaa-ticket-kicker">{YAA_FESTIVAL.name}</span>
+            <strong class="yaa-ticket-date">{YAA_FESTIVAL.dates}</strong>
+            <span class="yaa-ticket-note">For families, schools and arts professionals</span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <section class="yaa-section yaa-festival" id="festival" aria-labelledby="yaa-festival-title">
+      <div class="yaa-wrap">
+        <div class="yaa-section-head">
+          <p class="yaa-kicker">Every March since {YAA_FESTIVAL.since}</p>
+          <h2 id="yaa-festival-title">{YAA_FESTIVAL.name}, <span class="yaa-nowrap">{YAA_FESTIVAL.dates}</span></h2>
+          <p class="yaa-section-lead">
+            We bring a selection of world-class and award-winning theatre for children, from home and
+            from around the world, to Belfast. The festival has three audiences, and each one has its
+            own way in.
+          </p>
+        </div>
+
+        <ol class="yaa-audiences">
+          <li class="yaa-audience yaa-audience-families" style={`clip-path: ${cardClips[0]}`}>
+            <span class="yaa-audience-num" aria-hidden="true">1</span>
+            <h3>Families</h3>
+            <p>
+              Public performances and events for children and the adults who bring them. Each
+              listing shows the access available for that show.
+            </p>
+          </li>
+          <li class="yaa-audience yaa-audience-schools" style={`clip-path: ${cardClips[1]}`}>
+            <span class="yaa-audience-num" aria-hidden="true">2</span>
+            <h3>Schools</h3>
+            <p>
+              Each year we allocate selected performances to primary and post-primary schools. The
+              age range depends on the production, and each schools performance comes with
+              curriculum-linked classroom resources. Subsidised ticketing schemes help schools take
+              part.
+            </p>
+            <a class="yaa-text-link" href="#plan">Plan your school&rsquo;s visit</a>
+          </li>
+          <li class="yaa-audience yaa-audience-delegates" style={`clip-path: ${cardClips[2]}`}>
+            <span class="yaa-audience-num" aria-hidden="true">3</span>
+            <h3>Delegates</h3>
+            <p>
+              Programmers, producers and artists who make work for young audiences join us for a
+              delegate programme during the festival. Ring us to ask about 2027.
+            </p>
+            <a class="yaa-text-link" href={YAA_CONTACT.phoneHref}>Call {YAA_CONTACT.phone}</a>
+          </li>
+        </ol>
+
+        <p class="yaa-brochure-note">
+          <strong>Our 2027 schools brochure is out.</strong> Ask for a copy in your visit brief below, or
+          ring us on <a href={YAA_CONTACT.phoneHref}>{YAA_CONTACT.phone}</a>.
+        </p>
+      </div>
+    </section>
+
+    <section class="yaa-section yaa-plan" id="plan" aria-labelledby="yaa-plan-title">
+      <div class="yaa-wrap">
+        <div class="yaa-section-head yaa-plan-head">
+          <p class="yaa-kicker">For teachers and group leaders</p>
+          <h2 id="yaa-plan-title">Plan a school or group visit</h2>
+          <p class="yaa-section-lead">
+            Tell us about your group and we&rsquo;ll match you with the work that suits it. Your brief
+            fills in as you go, and shows anything we&rsquo;ll still need to ask you.
+          </p>
+        </div>
+
+        <div class="yaa-planner">
+          <form class="yaa-form" id="yaa-form" novalidate>
+            <fieldset class="yaa-field yaa-field-for">
+              <legend><span class="yaa-step" aria-hidden="true">1</span> What is the visit for?</legend>
+              <div class="yaa-choice-row">
+                <label class="yaa-choice">
+                  <input type="radio" name="for" value="festival" checked />
+                  <span>{YAA_FESTIVAL.name}, {YAA_FESTIVAL.dates}</span>
+                </label>
+                <label class="yaa-choice">
+                  <input type="radio" name="for" value="year-round" />
+                  <span>Our year-round work</span>
+                </label>
+              </div>
+            </fieldset>
+
+            <fieldset class="yaa-field">
+              <legend><span class="yaa-step" aria-hidden="true">2</span> Your group</legend>
+              <div class="yaa-chip-row" role="group" aria-label="Type of group">
+                {YAA_GROUP_TYPES.map((g, i) => (
+                  <label class="yaa-chip">
+                    <input type="radio" name="groupType" value={g.id} checked={i === 0} />
+                    <span>{g.label}</span>
+                  </label>
+                ))}
+              </div>
+              <div class="yaa-input-grid">
+                <label class="yaa-input">
+                  <span>School or group name</span>
+                  <input type="text" name="groupName" autocomplete="organization" />
+                </label>
+                <label class="yaa-input">
+                  <span>Town or postcode area</span>
+                  <input type="text" name="area" autocomplete="address-level2" placeholder="e.g. BT14" />
+                </label>
+              </div>
+            </fieldset>
+
+            <fieldset class="yaa-field">
+              <legend><span class="yaa-step" aria-hidden="true">3</span> Ages coming</legend>
+              <p class="yaa-hint">Pick every year group in the party. The age range for each performance depends on the production.</p>
+              <div class="yaa-chip-row">
+                {YAA_AGE_BANDS.map((a) => (
+                  <label class="yaa-chip">
+                    <input type="checkbox" name="ages" value={a.id} data-label={a.label} />
+                    <span>{a.label} <small>{a.note}</small></span>
+                  </label>
+                ))}
+              </div>
+            </fieldset>
+
+            <fieldset class="yaa-field">
+              <legend><span class="yaa-step" aria-hidden="true">4</span> How many</legend>
+              <div class="yaa-input-grid yaa-input-grid-num">
+                <label class="yaa-input">
+                  <span>Children</span>
+                  <input type="text" name="children" inputmode="numeric" pattern="[0-9]*" maxlength="3" />
+                </label>
+                <label class="yaa-input">
+                  <span>Teachers and adults</span>
+                  <input type="text" name="adults" inputmode="numeric" pattern="[0-9]*" maxlength="3" />
+                </label>
+              </div>
+            </fieldset>
+
+            <fieldset class="yaa-field">
+              <legend><span class="yaa-step" aria-hidden="true">5</span> Days that suit</legend>
+              <p class="yaa-hint" data-days-hint="festival">Weekdays during the festival. Performance times come with your allocation.</p>
+              <p class="yaa-hint" data-days-hint="year-round" hidden>Weekdays that usually work for your group.</p>
+              <div class="yaa-chip-row" data-days="festival">
+                {YAA_FESTIVAL_DAYS.map((d) => (
+                  <label class="yaa-chip yaa-chip-day">
+                    <input type="checkbox" name="festivalDays" value={d.id} data-label={d.long} />
+                    <span>{d.label} <small>Mar</small></span>
+                  </label>
+                ))}
+              </div>
+              <div class="yaa-chip-row" data-days="year-round" hidden>
+                {YAA_WEEKDAYS.map((d) => (
+                  <label class="yaa-chip yaa-chip-day">
+                    <input type="checkbox" name="weekdays" value={d.id} data-label={d.long} />
+                    <span>{d.label}</span>
+                  </label>
+                ))}
+              </div>
+              <label class="yaa-check">
+                <input type="checkbox" name="anyDay" />
+                <span>Any of these days would suit us</span>
+              </label>
+            </fieldset>
+
+            <fieldset class="yaa-field">
+              <legend><span class="yaa-step" aria-hidden="true">6</span> Access and sensory needs</legend>
+              <p class="yaa-hint">
+                We offer these where possible, and each event listing shows what is available for that
+                show. Tell us what your group needs and we&rsquo;ll match you to it.
+              </p>
+              <div class="yaa-chip-row">
+                {YAA_ACCESS.map((a) => (
+                  <label class="yaa-chip">
+                    <input type="checkbox" name="access" value={a.id} data-label={a.label} />
+                    <span>{a.label}</span>
+                  </label>
+                ))}
+              </div>
+              <label class="yaa-input yaa-input-inline" data-wheelchair hidden>
+                <span>How many wheelchair spaces?</span>
+                <input type="text" name="wheelchairs" inputmode="numeric" pattern="[0-9]*" maxlength="2" />
+              </label>
+              <label class="yaa-check">
+                <input type="checkbox" name="noAccess" />
+                <span>No access needs for this group</span>
+              </label>
+            </fieldset>
+
+            <fieldset class="yaa-field">
+              <legend><span class="yaa-step" aria-hidden="true">7</span> Getting there and extras</legend>
+              <label class="yaa-input">
+                <span>How will you travel?</span>
+                <select name="travel">
+                  {YAA_TRAVEL.map((t) => <option value={t.id}>{t.label}</option>)}
+                </select>
+              </label>
+              <p class="yaa-hint">Also tell us about:</p>
+              <div class="yaa-check-grid">
+                {YAA_INTERESTS.map((i) => (
+                  <label class="yaa-check" data-festival-only={i.festival ? "true" : undefined}>
+                    <input type="checkbox" name="interests" value={i.id} data-label={i.label} />
+                    <span>{i.label}</span>
+                  </label>
+                ))}
+              </div>
+            </fieldset>
+
+            <fieldset class="yaa-field">
+              <legend><span class="yaa-step" aria-hidden="true">8</span> Who should we reply to?</legend>
+              <div class="yaa-input-grid">
+                <label class="yaa-input">
+                  <span>Your name</span>
+                  <input type="text" name="contactName" autocomplete="name" />
+                </label>
+                <label class="yaa-input">
+                  <span>Your role</span>
+                  <input type="text" name="role" placeholder="e.g. P5 teacher" />
+                </label>
+                <label class="yaa-input yaa-input-wide">
+                  <span>Phone or email for your reply</span>
+                  <input type="text" name="reply" autocomplete="email" />
+                </label>
+              </div>
+              <label class="yaa-input">
+                <span>Anything else we should know</span>
+                <textarea name="notes" rows="3"></textarea>
+              </label>
+              <p class="yaa-privacy">
+                Please leave out children&rsquo;s names, medical details and diagnoses. Numbers and needs
+                are all we need at this stage.
+              </p>
+            </fieldset>
+          </form>
+
+          <aside class="yaa-brief" aria-labelledby="yaa-brief-title">
+            <div class="yaa-brief-paper">
+              <span class="yaa-brief-tape" aria-hidden="true"></span>
+              <h3 id="yaa-brief-title">Your visit brief</h3>
+              <div class="yaa-meter">
+                <span class="yaa-meter-text" id="yaa-meter-text">0 of 8 details ready</span>
+                <span class="yaa-meter-bar" aria-hidden="true"><span id="yaa-meter-fill"></span></span>
+              </div>
+
+              <dl class="yaa-brief-list" id="yaa-brief-list"></dl>
+
+              <div class="yaa-flags" id="yaa-flags-wrap">
+                <h4>Still to tell us</h4>
+                <ul id="yaa-flags"></ul>
+              </div>
+
+              <div class="yaa-brief-actions">
+                <button type="submit" form="yaa-form" class="yaa-btn yaa-btn-red">Send us this brief</button>
+                <button type="button" class="yaa-btn yaa-btn-line" id="yaa-copy">Copy brief</button>
+              </div>
+              <p class="yaa-brief-status" id="yaa-status" role="status" aria-live="polite"></p>
+              <p class="yaa-brief-small">
+                A brief is not a booking. We&rsquo;ll come back to you about performances, numbers and
+                subsidised places.
+              </p>
+            </div>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <section class="yaa-section yaa-year" id="all-year" aria-labelledby="yaa-year-title">
+      <div class="yaa-wrap">
+        <div class="yaa-section-head">
+          <p class="yaa-kicker">Beyond the festival</p>
+          <h2 id="yaa-year-title">All year round</h2>
+          <p class="yaa-section-lead">
+            Our work with children and young people under 18 carries on long after March, in
+            classrooms, with families and on the dance floor.
+          </p>
+        </div>
+
+        <div class="yaa-programmes">
+          {YAA_PROGRAMMES.map((p) => (
+            <article class={`yaa-programme yaa-tint-${p.tint}`} id={`yaa-${p.id}`}>
+              <figure class="yaa-programme-fig">
+                <img src={p.image.src} alt={p.image.alt} width="480" height="360" loading="lazy" decoding="async" />
+                <figcaption>{p.image.caption}</figcaption>
+              </figure>
+              <div class="yaa-programme-body">
+                <p class="yaa-programme-kicker">{p.kicker}</p>
+                <h3>{p.title}</h3>
+                <p>{p.body}</p>
+                <ul>
+                  {p.facts.map((fact) => <li>{fact}</li>)}
+                </ul>
+              </div>
+            </article>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <section class="yaa-section yaa-access" id="access" aria-labelledby="yaa-access-title">
+      <div class="yaa-wrap yaa-access-grid">
+        <div>
+          <p class="yaa-kicker">Access</p>
+          <h2 id="yaa-access-title">Every child should get to the show</h2>
+        </div>
+        <div class="yaa-access-body">
+          <p>
+            We offer performances created especially for disabled and neurodivergent children and
+            young people. Across our programme we offer relaxed performances, touch tours, sensory-friendly
+            spaces, and events with BSL interpretation, audio description or captioning where
+            possible.
+          </p>
+          <p>
+            Each event listing shows the access available for that show. If your group needs something
+            you can&rsquo;t see, tell us in your visit brief or ring us on
+            <a href={YAA_CONTACT.phoneHref}>{YAA_CONTACT.phone}</a>.
+          </p>
+          <ul class="yaa-tags" aria-label="Access we offer where possible">
+            {YAA_ACCESS.filter((a) => a.id !== "wheelchair").map((a) => <li>{a.label}</li>)}
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="yaa-section yaa-find" id="find" aria-labelledby="yaa-find-title">
+      <div class="yaa-wrap yaa-find-grid">
+        <div class="yaa-find-card">
+          <p class="yaa-kicker">Our office</p>
+          <h2 id="yaa-find-title">Find us in Belfast</h2>
+          <address>
+            {YAA_CONTACT.businessName}<br />
+            {YAA_CONTACT.street}<br />
+            {YAA_CONTACT.city} {YAA_CONTACT.postcode}
+          </address>
+          <p class="yaa-find-links">
+            <a class="yaa-btn yaa-btn-ink" href={YAA_CONTACT.phoneHref}>Call {YAA_CONTACT.phone}</a>
+            <a class="yaa-btn yaa-btn-line" href={YAA_CONTACT.mapsHref} rel="noopener" target="_blank">Open in Maps</a>
+          </p>
+        </div>
+        <div class="yaa-find-note">
+          <h3>Festival venues</h3>
+          <p>
+            Festival performances take place in venues across Belfast. Your schools allocation tells you
+            exactly where to go, and each public listing gives the venue and its access details.
+          </p>
+          <h3>Supporting our work</h3>
+          <p>
+            Young at Art is a registered charity. Donations and funders support our work with children
+            and young people all year round.
+          </p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="yaa-footer">
+    <div class="yaa-wrap yaa-footer-inner">
+      <div>
+        <p class="yaa-footer-name">Young at Art</p>
+        <p>Home of {YAA_FESTIVAL.name}</p>
+      </div>
+      <p>
+        {YAA_CONTACT.legalName} · {YAA_CONTACT.street}, {YAA_CONTACT.city} {YAA_CONTACT.postcode} ·
+        <a href={YAA_CONTACT.phoneHref}>{YAA_CONTACT.phone}</a>
+      </p>
+      <p>Registered charity {YAA_CONTACT.charity} · Company {YAA_CONTACT.company}</p>
+    </div>
+  </footer>
+
+  <script>
+    (() => {
+      const form = document.getElementById("yaa-form") as HTMLFormElement | null;
+      if (!form) return;
+      const listEl = document.getElementById("yaa-brief-list");
+      const flagsEl = document.getElementById("yaa-flags");
+      const flagsWrap = document.getElementById("yaa-flags-wrap");
+      const meterText = document.getElementById("yaa-meter-text");
+      const meterFill = document.getElementById("yaa-meter-fill");
+      const statusEl = document.getElementById("yaa-status");
+      const copyBtn = document.getElementById("yaa-copy");
+      const wheelchairField = form.querySelector<HTMLElement>("[data-wheelchair]");
+      const PHONE = "028 9023 0660";
+      const FESTIVAL = "Belfast Children's Festival, 4–13 March 2027";
+
+      const val = (name: string): string => {
+        const el = form.elements.namedItem(name) as HTMLInputElement | RadioNodeList | null;
+        return el ? String((el as HTMLInputElement).value ?? "").trim() : "";
+      };
+      const checked = (name: string): HTMLInputElement[] =>
+        Array.from(form.querySelectorAll<HTMLInputElement>(`input[name="${name}"]:checked`));
+      const labels = (name: string): string[] => checked(name).map((i) => i.dataset.label || i.value);
+      const radioLabel = (name: string): string => {
+        const el = form.querySelector<HTMLInputElement>(`input[name="${name}"]:checked`);
+        return el?.closest("label")?.querySelector("span")?.textContent?.trim() || "";
+      };
+      const num = (name: string): number | null => {
+        const raw = val(name);
+        if (raw === "") return null;
+        if (!/^\d{1,3}$/.test(raw)) return null;
+        return Number(raw);
+      };
+
+      interface Brief {
+        rows: [string, string][];
+        missing: string[];
+        ready: number;
+        total: number;
+        text: string;
+        subject: string;
+      }
+
+      const build = (): Brief => {
+        const forFestival = val("for") === "festival";
+        const missing: string[] = [];
+        const rows: [string, string][] = [];
+        let ready = 0;
+        const total = 8;
+
+        rows.push(["For", forFestival ? FESTIVAL : "Year-round work"]);
+
+        const groupName = val("groupName");
+        const groupType = radioLabel("groupType");
+        if (groupName) ready++;
+        else missing.push("The name of your school or group");
+        rows.push(["Group", groupName ? `${groupName} (${groupType})` : groupType]);
+
+        const area = val("area");
+        if (area) {
+          ready++;
+          rows.push(["Coming from", area]);
+        } else missing.push("Where you're travelling from");
+
+        const ages = labels("ages");
+        if (ages.length) {
+          ready++;
+          rows.push(["Ages", ages.join(", ")]);
+        } else missing.push("Which year groups are coming");
+
+        const kids = num("children");
+        const adults = num("adults");
+        if (kids && kids > 0 && adults !== null) {
+          ready++;
+          rows.push(["Numbers", `${kids} children + ${adults} adults = ${kids + adults} people`]);
+        } else {
+          if (!kids) missing.push("How many children are coming");
+          if (adults === null) missing.push("How many teachers and adults are coming");
+          if (kids) rows.push(["Numbers", `${kids} children, adults to confirm`]);
+        }
+
+        const any = (form.elements.namedItem("anyDay") as HTMLInputElement).checked;
+        const days = labels(forFestival ? "festivalDays" : "weekdays");
+        if (days.length || any) {
+          ready++;
+          const dayText = days.length ? days.join(", ") : "Any weekday";
+          rows.push(["Days that suit", any && days.length ? `${dayText} (any of these)` : dayText]);
+        } else missing.push(forFestival ? "Which festival weekdays suit you" : "Which weekdays suit you");
+
+        const access = checked("access").map((i) => {
+          if (i.value !== "wheelchair") return i.dataset.label || i.value;
+          const w = num("wheelchairs");
+          return w ? `${w} wheelchair space${w === 1 ? "" : "s"}` : "Wheelchair spaces (number to confirm)";
+        });
+        const noAccess = (form.elements.namedItem("noAccess") as HTMLInputElement).checked;
+        if (access.length) {
+          ready++;
+          rows.push(["Access", access.join(", ")]);
+          if (checked("access").some((i) => i.value === "wheelchair") && !num("wheelchairs")) {
+            missing.push("How many wheelchair spaces you need");
+          }
+        } else if (noAccess) {
+          ready++;
+          rows.push(["Access", "No access needs"]);
+        } else missing.push("Any access or sensory needs, or none");
+
+        const travelSel = form.elements.namedItem("travel") as HTMLSelectElement;
+        if (travelSel.value) rows.push(["Travel", travelSel.selectedOptions[0]?.textContent || ""]);
+
+        const interests = checked("interests")
+          .filter((i) => forFestival || i.closest("label")?.dataset.festivalOnly !== "true")
+          .map((i) => i.dataset.label || i.value);
+        if (interests.length) rows.push(["Also tell us about", interests.join("; ")]);
+
+        const contactName = val("contactName");
+        const reply = val("reply");
+        if (contactName && reply) {
+          ready++;
+          const role = val("role");
+          rows.push(["Reply to", `${contactName}${role ? `, ${role}` : ""} · ${reply}`]);
+        } else missing.push("Your name and a phone number or email for our reply");
+
+        const notes = val("notes");
+        if (notes) rows.push(["Notes", notes]);
+
+        const subject = `Group visit brief: ${groupName || groupType}${forFestival ? " · Belfast Children's Festival 2027" : ""}`;
+        const text = [
+          subject,
+          "",
+          ...rows.map(([k, v]) => `${k}: ${v}`),
+          "",
+          missing.length ? `Still to confirm:\n${missing.map((m) => `- ${m}`).join("\n")}` : "Nothing outstanding.",
+        ].join("\n");
+
+        return { rows, missing, ready, total, text, subject };
+      };
+
+      const render = () => {
+        const forFestival = val("for") === "festival";
+        form.querySelectorAll<HTMLElement>("[data-days]").forEach((el) => {
+          el.hidden = el.dataset.days !== (forFestival ? "festival" : "year-round");
+        });
+        form.querySelectorAll<HTMLElement>("[data-days-hint]").forEach((el) => {
+          el.hidden = el.dataset.daysHint !== (forFestival ? "festival" : "year-round");
+        });
+        form.querySelectorAll<HTMLElement>("[data-festival-only]").forEach((el) => {
+          el.hidden = !forFestival;
+        });
+        const wheelchairOn = checked("access").some((i) => i.value === "wheelchair");
+        if (wheelchairField) wheelchairField.hidden = !wheelchairOn;
+
+        const b = build();
+        if (listEl) {
+          listEl.replaceChildren(
+            ...b.rows.flatMap(([k, v]) => {
+              const dt = document.createElement("dt");
+              dt.textContent = k;
+              const dd = document.createElement("dd");
+              dd.textContent = v;
+              return [dt, dd];
+            }),
+          );
+        }
+        if (flagsEl && flagsWrap) {
+          flagsEl.replaceChildren(
+            ...b.missing.map((m) => {
+              const li = document.createElement("li");
+              li.textContent = m;
+              return li;
+            }),
+          );
+          flagsWrap.hidden = b.missing.length === 0;
+        }
+        if (meterText) meterText.textContent = `${b.ready} of ${b.total} details ready`;
+        if (meterFill) meterFill.style.width = `${Math.round((b.ready / b.total) * 100)}%`;
+        return b;
+      };
+
+      form.addEventListener("input", () => {
+        render();
+        if (statusEl) statusEl.textContent = "";
+      });
+      form.addEventListener("change", () => render());
+
+      form.addEventListener("submit", (e) => {
+        e.preventDefault();
+        const b = render();
+        const ev = new CustomEvent("mm:enquiry", {
+          cancelable: true,
+          detail: { to: "", subject: b.subject, body: b.text },
+        });
+        const notHandled = window.dispatchEvent(ev);
+        if (notHandled && statusEl) {
+          statusEl.textContent = b.missing.length
+            ? `Your brief is ready, with ${b.missing.length} detail${b.missing.length === 1 ? "" : "s"} still to confirm. Copy it into a message to our team, or ring us on ${PHONE} and we'll take it from there.`
+            : `Your brief is ready. Copy it into a message to our team, or ring us on ${PHONE} and we'll take it from there.`;
+        }
+      });
+
+      copyBtn?.addEventListener("click", async () => {
+        const b = render();
+        try {
+          await navigator.clipboard.writeText(b.text);
+          if (statusEl) statusEl.textContent = "Brief copied. Paste it into your message to us.";
+        } catch {
+          if (statusEl) statusEl.textContent = `Copying didn't work in this browser. You can ring us on ${PHONE} instead.`;
+        }
+      });
+
+      render();
+    })();
+  </script>
+</ConceptLayout>
