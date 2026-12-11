@@ -1,0 +1,674 @@
+---
+import ConceptLayout from "../_shell/ConceptLayout.astro";
+import {
+  BTF_AGES,
+  BTF_AGE_RANGE,
+  BTF_ASKS,
+  BTF_CLASSES,
+  BTF_CONTACT,
+  BTF_EXPERIENCE,
+  BTF_LEVEL_LABEL,
+  BTF_PLAYS,
+  BTF_TOPICS,
+  type BtfClass,
+} from "./content";
+import "./styles.css";
+
+const fontHref =
+  "https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,500;6..72,600;6..72,700;6..72,800&family=Work+Sans:wght@400;500;600;700&display=swap";
+
+/* Age line shown on each class card. Intermediate-to-advanced classes follow
+   the school's general rule (adults and children over six); a class page that
+   states no age gets an honest "ask us". */
+const ageLine = (c: BtfClass): string => {
+  if (c.minAge !== null && c.maxAge !== undefined) return `Children, ${c.minAge} and up`;
+  if (c.minAge === 18) return "Adults, 18 and over";
+  if (c.minAge !== null) return `Age ${c.minAge} and up`;
+  if (c.level === "developing") return "Adults, and children over six";
+  return "Ask us about ages";
+};
+const slotLine = (c: BtfClass): string =>
+  c.session === "morning"
+    ? "2026: mornings, 10am to 1pm"
+    : c.session === "afternoon"
+      ? "2026: afternoons, 2pm to 5pm"
+      : "Times confirmed with the 2027 class list";
+
+const classCards = BTF_CLASSES.map((c) => ({
+  ...c,
+  ageText: ageLine(c),
+  slotText: slotLine(c),
+  levelText: c.levelAsk ? "Ask us about level" : BTF_LEVEL_LABEL[c.level],
+}));
+---
+
+<ConceptLayout
+  title="Belfast TradFest · Belfast Summer School of Traditional Music · Find your class"
+  slug="belfast-tradfest"
+  bodyClass="concept-page btf-page"
+  businessName={BTF_CONTACT.businessName}
+  town="Belfast"
+  fontHref={fontHref}
+  bannerNote="The session table, tune book, harp and set diagram are illustrations standing in until photography is supplied. The class finder uses the 2026 Summer School class list; 2027 dates, classes and fees are not yet published, so enquiries are prepared for info@belfasttradfest.com."
+>
+  <header class="btf-header">
+    <div class="btf-header-inner">
+      <a class="btf-brand" href="#top">
+        <svg class="btf-brand-mark" viewBox="0 0 48 48" aria-hidden="true" focusable="false">
+          <rect x="1.5" y="1.5" width="45" height="45" rx="3" fill="none" stroke="currentColor" stroke-width="1.5"></rect>
+          <path d="M8 15H40M8 21H40M8 27H40M8 33H40M8 39H40" stroke="currentColor" stroke-width="1" opacity=".55"></path>
+          <ellipse cx="17" cy="33" rx="4" ry="3" transform="rotate(-20 17 33)" fill="#D9A441"></ellipse>
+          <ellipse cx="30" cy="24" rx="4" ry="3" transform="rotate(-20 30 24)" fill="#D9A441"></ellipse>
+          <path d="M20.6 32.2V12.5L33.6 9V23" fill="none" stroke="#D9A441" stroke-width="2"></path>
+        </svg>
+        <span class="btf-brand-text">
+          <strong>Belfast TradFest</strong>
+          <span>Summer School of Traditional Music</span>
+        </span>
+      </a>
+
+      <nav class="btf-nav" aria-label="Primary">
+        <a href="#school">The school</a>
+        <a href="#finder">Find your class</a>
+        <a href="#festival">The festival</a>
+        <a href="#help">Help with fees</a>
+      </nav>
+
+      <a class="btf-btn btf-btn-ochre btf-header-cta" href="#enquire">Ask about 2027</a>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="btf-hero" aria-labelledby="btf-hero-title">
+      <figure class="btf-scene">
+        <img
+          src="/media/concepts/belfast-tradfest/session-table.svg"
+          alt="Illustration of a session table under a low lamp: an open tune book, a cup of tea, a fiddle and bow, a tin whistle, a wooden flute and a bodhrán with its tipper"
+          width="1600"
+          height="820"
+          loading="eager"
+          decoding="async"
+        />
+        <figcaption>Illustration: a session table under the lamp</figcaption>
+      </figure>
+
+      <div class="btf-band">
+        <div class="btf-wrap btf-band-inner">
+          <div class="btf-band-copy">
+            <p class="btf-kicker">Belfast Summer School of Traditional Music</p>
+            <h1 id="btf-hero-title">
+              A week of tunes, songs and steps,<br />
+              <mark>learned by ear</mark>
+            </h1>
+            <p class="btf-lead">
+              Every summer our school fills a week with masterclasses for players, singers and
+              dancers, from five-year-olds on the whistle to seasoned pipers, at the heart of
+              Belfast TradFest.
+            </p>
+            <div class="btf-actions">
+              <a class="btf-btn btf-btn-ochre" href="#finder">Find your class</a>
+              <a class="btf-btn btf-btn-line" href="#enquire">Ask about 2027</a>
+            </div>
+          </div>
+
+          <aside class="btf-notice" aria-labelledby="btf-notice-title">
+            <p class="btf-notice-label">Summer 2027</p>
+            <h2 id="btf-notice-title">Registration details are announced later</h2>
+            <p>
+              Our 2027 dates, class list, tutors and fees will be published with registration. Tell
+              us what you play and we will let you know when booking opens.
+            </p>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <section class="btf-bars" aria-label="How we teach">
+      <div class="btf-wrap">
+      <ol class="btf-bars-list">
+        <li>
+          <strong>By ear</strong>
+          <span>Tunes and songs are taught the way they have always travelled: listening and playing back.</span>
+        </li>
+        <li>
+          <strong>Mornings and afternoons</strong>
+          <span>In 2026, morning classes ran 10am to 1pm and afternoon classes 2pm to 5pm.</span>
+        </li>
+        <li>
+          <strong>From age five</strong>
+          <span>Our youngest classes welcome children from five; most classes suit adults and children over six.</span>
+        </li>
+      </ol>
+      </div>
+    </section>
+
+    <section class="btf-section btf-school" id="school" aria-labelledby="btf-school-title">
+      <div class="btf-wrap btf-school-grid">
+        <div class="btf-school-head">
+          <p class="btf-part"><span>A</span> The school</p>
+          <h2 id="btf-school-title">Five days with your instrument, in the middle of the festival</h2>
+          <p>
+            Belfast TradFest began as a five-day summer school, and the school is still at its centre.
+            A masterclass place has meant five days of tuition and free entry to our afternoon events,
+            with concerts, céilís and sessions all around you once class is out.
+          </p>
+          <p>
+            Our main method of teaching is by ear. In the less experienced classes we help you build
+            your listening and playing together, and a core repertoire of tunes to take home.
+          </p>
+        </div>
+
+        <dl class="btf-terms">
+          <div>
+            <dt>Beginners</dt>
+            <dd>
+              Whistle &amp; Sing from age five, and first classes on the tin whistle and bodhrán.
+              No experience needed.
+            </dd>
+          </div>
+          <div>
+            <dt>Intermediate to advanced</dt>
+            <dd>
+              Most instrument classes are for adults and children over six with about two years on
+              the instrument. Two years in another genre counts too.
+            </dd>
+          </div>
+          <div>
+            <dt>All levels</dt>
+            <dd>Traditional singing, singing in Irish, sean-nós and set dancing are open to everyone.</dd>
+          </div>
+          <div>
+            <dt>Registration day</dt>
+            <dd>
+              In 2026, morning classes registered from 9am on the Monday in the McCracken Building at
+              {` ${BTF_CONTACT.campus}`}, York Street, and afternoon classes from 1pm.
+            </dd>
+          </div>
+          <div>
+            <dt>Changing class</dt>
+            <dd>
+              Booked one class and need another? Write to{" "}
+              <a href={BTF_CONTACT.emailHref}>{BTF_CONTACT.email}</a> and we will help.
+            </dd>
+          </div>
+        </dl>
+      </div>
+    </section>
+
+    <section class="btf-section btf-finder" id="finder" aria-labelledby="btf-finder-title">
+      <div class="btf-wrap">
+        <div class="btf-finder-head">
+          <div>
+            <p class="btf-part"><span>B</span> Find your class</p>
+            <h2 id="btf-finder-title">What do you play, how long, and how old?</h2>
+            <p>
+              Three answers and we will shortlist the classes from our 2026 summer school that fit,
+              then put them in an enquiry for 2027. Our 2027 list may change, and we confirm every
+              class with you before you book.
+            </p>
+          </div>
+          <figure class="btf-book">
+            <img
+              src="/media/concepts/belfast-tradfest/tune-book.svg"
+              alt="Illustration of an open tune book with two parts of a tune on hand-ruled staves and a pencil across the page"
+              width="640"
+              height="380"
+              loading="lazy"
+              decoding="async"
+            />
+            <figcaption>Illustration: an open tune book</figcaption>
+          </figure>
+        </div>
+
+        <div class="btf-tool" data-btf-tool>
+          <form class="btf-controls" aria-label="Class finder" data-btf-controls>
+            <fieldset class="btf-group">
+              <legend><span class="btf-step">1</span> What do you play, or want to learn?</legend>
+              <div class="btf-chips btf-chips-wide">
+                <label class="btf-chip">
+                  <input type="radio" name="btf-play" value="any" checked />
+                  <span>Show me everything</span>
+                </label>
+                {BTF_PLAYS.map((p) => (
+                  <label class="btf-chip">
+                    <input type="radio" name="btf-play" value={p.id} />
+                    <span>{p.label}</span>
+                  </label>
+                ))}
+              </div>
+            </fieldset>
+
+            <fieldset class="btf-group">
+              <legend><span class="btf-step">2</span> How long have you been playing?</legend>
+              <div class="btf-chips">
+                <label class="btf-chip">
+                  <input type="radio" name="btf-exp" value="any" checked />
+                  <span>Not sure</span>
+                </label>
+                {BTF_EXPERIENCE.map((e) => (
+                  <label class="btf-chip btf-chip-tall">
+                    <input type="radio" name="btf-exp" value={e.id} />
+                    <span>
+                      {e.label}
+                      <small>{e.hint}</small>
+                    </span>
+                  </label>
+                ))}
+              </div>
+            </fieldset>
+
+            <fieldset class="btf-group">
+              <legend><span class="btf-step">3</span> How old is the student?</legend>
+              <div class="btf-chips">
+                <label class="btf-chip">
+                  <input type="radio" name="btf-age" value="any" checked />
+                  <span>Any age</span>
+                </label>
+                {BTF_AGES.map((a) => (
+                  <label class="btf-chip">
+                    <input type="radio" name="btf-age" value={a.id} />
+                    <span>{a.label}</span>
+                  </label>
+                ))}
+              </div>
+            </fieldset>
+          </form>
+
+          <div class="btf-results">
+            <div class="btf-results-head">
+              <h3 id="btf-results-title">Your shortlist</h3>
+              <p class="btf-count" role="status" aria-live="polite" data-btf-count></p>
+            </div>
+            <p class="btf-advice" data-btf-advice hidden></p>
+            <ul class="btf-cards" aria-labelledby="btf-results-title">
+              {classCards.map((c) => (
+                <li class="btf-card" data-btf-card={c.id}>
+                  <div class="btf-card-top">
+                    <h4>{c.name}</h4>
+                    <span class={`btf-level btf-level-${c.level}`}>{c.levelText}</span>
+                  </div>
+                  <p class="btf-card-blurb">{c.blurb}</p>
+                  <ul class="btf-card-facts">
+                    <li>{c.ageText}</li>
+                    <li>{c.slotText}</li>
+                  </ul>
+                  <label class="btf-include">
+                    <input type="checkbox" data-btf-include={c.id} />
+                    <span>Add to my enquiry</span>
+                  </label>
+                </li>
+              ))}
+            </ul>
+          </div>
+
+          <aside class="btf-brief" aria-labelledby="btf-brief-title">
+            <div class="btf-brief-staff" aria-hidden="true"></div>
+            <h3 id="btf-brief-title">Enrolment enquiry</h3>
+            <ul class="btf-brief-lines" data-btf-brief></ul>
+            <fieldset class="btf-asks">
+              <legend>Also ask us about</legend>
+              {BTF_ASKS.map((a) => (
+                <label class="btf-check">
+                  <input type="checkbox" value={a.id} checked={a.id === "dates"} data-btf-ask />
+                  <span>{a.label}</span>
+                </label>
+              ))}
+            </fieldset>
+            <button type="button" class="btf-btn btf-btn-ochre btf-brief-go" data-btf-prefill>
+              Put this in my enquiry
+            </button>
+            <p class="btf-brief-small">
+              2027 fees are not set yet, so nothing here is a booking or a price. We reply by email.
+            </p>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <section class="btf-section btf-festival" id="festival" aria-labelledby="btf-festival-title">
+      <div class="btf-wrap btf-festival-grid">
+        <div class="btf-festival-copy">
+          <p class="btf-part"><span>C</span> The festival</p>
+          <h2 id="btf-festival-title">From a summer school to a festival for the whole city</h2>
+          <p>
+            What began as a five-day summer school has grown into an international festival and a
+            year-round traditional arts organisation, with over 30,000 people joining us each year.
+          </p>
+          <p>
+            Around the school, the festival brings concerts, céilís, sessions, talks and screenings
+            to venues across Belfast. Through the year we also bring traditional music to the city
+            for St Patrick&rsquo;s, and our news pages carry each new programme as it is announced.
+          </p>
+          <p>
+            Our summer school is delivered with Ulster University on its Belfast campus, and we work
+            with partners including Belfast City Council, Tourism NI and the Arts Council of
+            Northern Ireland.
+          </p>
+        </div>
+        <figure class="btf-plate btf-plate-harp">
+          <img
+            src="/media/concepts/belfast-tradfest/harp.svg"
+            alt="Illustration of a harp with a curved pillar and neck and strings running down to a slanted soundbox"
+            width="420"
+            height="520"
+            loading="lazy"
+            decoding="async"
+          />
+          <figcaption>Illustration: a harp</figcaption>
+        </figure>
+        <figure class="btf-plate btf-plate-set">
+          <img
+            src="/media/concepts/belfast-tradfest/set-figure.svg"
+            alt="Diagram of a set: four couples facing in from the sides of a square, with arrows showing one couple crossing and coming back"
+            width="520"
+            height="520"
+            loading="lazy"
+            decoding="async"
+          />
+          <figcaption>Illustration: four couples in a set</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section class="btf-section btf-help" id="help" aria-labelledby="btf-help-title">
+      <div class="btf-wrap">
+        <p class="btf-part"><span>D</span> Help with fees</p>
+        <h2 id="btf-help-title">Help with the cost of a place</h2>
+        <ul class="btf-help-list">
+          <li>
+            <h3>Bursaries</h3>
+            <p>
+              We offer bursaries for students who need help with summer school fees. Ask us how to
+              apply for 2027.
+            </p>
+          </li>
+          <li>
+            <h3>Families and early birds</h3>
+            <p>
+              In past years we have offered family discounts and early-bird rates. The 2027 terms come
+              with registration.
+            </p>
+          </li>
+          <li>
+            <h3>Somewhere to stay</h3>
+            <p>
+              Accommodation bookings for 2027 have not opened yet. Tick it in your enquiry and we will
+              tell you when they do.
+            </p>
+          </li>
+          <li>
+            <h3>Sponsor a bursary</h3>
+            <p>
+              You can also sponsor a bursary place for another student. Write to us and we will send
+              the details.
+            </p>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="btf-section btf-enquire" id="enquire" aria-labelledby="btf-enquire-title">
+      <div class="btf-wrap btf-enquire-grid">
+        <div class="btf-enquire-intro">
+          <p class="btf-part"><span>E</span> Write to us</p>
+          <h2 id="btf-enquire-title">Tell us what you play</h2>
+          <p>
+            Use the class finder and your shortlist will appear here, or write in your own words. We
+            answer by email from {BTF_CONTACT.email}.
+          </p>
+          <a class="btf-bigmail" href={BTF_CONTACT.emailHref}>
+            <span>Email</span>
+            <strong>{BTF_CONTACT.email}</strong>
+          </a>
+        </div>
+
+        <form class="btf-form" data-btf-form novalidate>
+          <div class="btf-form-row">
+            <label class="btf-field">
+              <span>Your name</span>
+              <input type="text" name="name" required autocomplete="name" data-btf-name />
+            </label>
+            <label class="btf-field">
+              <span>Your email</span>
+              <input type="email" name="email" required autocomplete="email" />
+            </label>
+          </div>
+          <label class="btf-field">
+            <span>What is it about?</span>
+            <select name="topic" data-btf-topic>
+              {BTF_TOPICS.map((t) => <option value={t}>{t}</option>)}
+            </select>
+          </label>
+          <label class="btf-field">
+            <span>Your message</span>
+            <textarea
+              name="message"
+              rows="9"
+              data-btf-message
+              placeholder="Use the class finder above and your shortlist will appear here, or write to us in your own words."></textarea>
+          </label>
+          <button type="submit" class="btf-btn btf-btn-green">Prepare my email</button>
+          <p class="btf-status" role="status" aria-live="polite" data-btf-status></p>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer class="btf-footer">
+    <div class="btf-wrap btf-footer-inner">
+      <div class="btf-footer-brand">
+        <strong>Belfast TradFest</strong>
+        <span>{BTF_CONTACT.legalName}</span>
+        <span>Registered charity {BTF_CONTACT.charityNumber}</span>
+      </div>
+      <div class="btf-footer-links">
+        <a href={BTF_CONTACT.emailHref}>{BTF_CONTACT.email}</a>
+        <a href="#finder">Find your class</a>
+        <a href="#help">Bursaries</a>
+      </div>
+    </div>
+  </footer>
+
+  <script
+    is:inline
+    define:vars={{
+      BTF_CLASSES: classCards,
+      BTF_PLAYS,
+      BTF_EXPERIENCE,
+      BTF_AGES,
+      BTF_AGE_RANGE,
+      BTF_ASKS,
+      BTF_EMAIL: BTF_CONTACT.email,
+    }}
+  >
+    (() => {
+      const $ = (sel, root = document) => root.querySelector(sel);
+      const $$ = (sel, root = document) => [...root.querySelectorAll(sel)];
+      const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      const controls = $("[data-btf-controls]");
+      if (!controls) return;
+
+      const picked = (name) => {
+        const el = controls.querySelector(`input[name="${name}"]:checked`);
+        return el ? el.value : "any";
+      };
+      const labelOf = (list, id) => (list.find((x) => x.id === id) || {}).label || "";
+
+      /* Age: a class page's stated minimum wins; intermediate-to-advanced
+         classes follow the school's rule of adults and children over six. */
+      const fitsAge = (c, band) => {
+        if (band === "any") return true;
+        const [lo, hi] = BTF_AGE_RANGE[band];
+        /* No class on our list starts below five. */
+        const min = c.minAge !== null ? c.minAge : c.level === "developing" ? 7 : 5;
+        if (hi < min) return false;
+        if (c.maxAge !== undefined && lo > c.maxAge) return false;
+        return true;
+      };
+      const fitsLevel = (c, exp) => {
+        if (exp === "any" || c.levelAsk || c.level === "all") return true;
+        if (exp === "two") return c.level === "developing";
+        return c.level === "beginner";
+      };
+      const fitsPlay = (c, play) => play === "any" || c.plays.includes(play);
+
+      const matches = () => {
+        const play = picked("btf-play");
+        const exp = picked("btf-exp");
+        const age = picked("btf-age");
+        return {
+          play,
+          exp,
+          age,
+          list: BTF_CLASSES.filter((c) => fitsPlay(c, play) && fitsLevel(c, exp) && fitsAge(c, age)),
+        };
+      };
+
+      /* Ticked classes go in the brief; with none ticked, a short list of
+         four or fewer goes in whole. */
+      const included = (list) => {
+        const ticked = list.filter((c) => $(`[data-btf-include="${c.id}"]`)?.checked);
+        if (ticked.length) return ticked;
+        return list.length <= 4 ? list : [];
+      };
+
+      const asks = () =>
+        $$("[data-btf-ask]")
+          .filter((b) => b.checked)
+          .map((b) => labelOf(BTF_ASKS, b.value));
+
+      const adviceFor = ({ play, exp, age, list }) => {
+        if (age === "u5") {
+          return "Our youngest classes start at age five. Write to us and we will tell you what suits younger children.";
+        }
+        if (list.length === 0) {
+          const onlyAdvanced =
+            play !== "any" &&
+            (exp === "new" || exp === "some") &&
+            BTF_CLASSES.some((c) => c.plays.includes(play) && c.level === "developing");
+          if (onlyAdvanced) {
+            return `Our ${labelOf(BTF_PLAYS, play).toLowerCase()} class is for intermediate to advanced players, with about two years on the instrument. Send us an enquiry and we will tell you whether it suits you, or suggest a beginners class to start with.`;
+          }
+          return "Nothing on our 2026 list fits all three answers. Send us an enquiry anyway and we will suggest the nearest class for 2027.";
+        }
+        if (exp === "some" && play !== "any" && play !== "song" && play !== "dance") {
+          return "Our intermediate to advanced classes ask for about two years on the instrument. Until then, a beginners or all-levels class is the place to start, and we are glad to advise.";
+        }
+        if (age === "5-6") {
+          return "For five and six year olds we suggest the classes marked age five and up. Ask us about anything else.";
+        }
+        return "";
+      };
+
+      const briefLines = (state) => {
+        const chosen = included(state.list);
+        const lines = [];
+        lines.push(["Instrument or discipline", state.play === "any" ? "Not chosen yet" : labelOf(BTF_PLAYS, state.play)]);
+        lines.push(["Playing", state.exp === "any" ? "Not sure" : labelOf(BTF_EXPERIENCE, state.exp)]);
+        lines.push(["Student's age", state.age === "any" ? "Not given" : labelOf(BTF_AGES, state.age)]);
+        lines.push([
+          "Classes we'd like",
+          chosen.length ? chosen.map((c) => `${c.name} (${c.levelText.toLowerCase()})`).join("; ") : "None ticked yet: please suggest one",
+        ]);
+        const extra = asks();
+        if (extra.length) lines.push(["Please also", extra.join("; ")]);
+        return lines;
+      };
+
+      const countEl = $("[data-btf-count]");
+      const adviceEl = $("[data-btf-advice]");
+      const briefEl = $("[data-btf-brief]");
+
+      const render = () => {
+        const state = matches();
+        const ids = new Set(state.list.map((c) => c.id));
+        $$("[data-btf-card]").forEach((card) => {
+          card.hidden = !ids.has(card.dataset.btfCard);
+        });
+        const n = state.list.length;
+        if (countEl) {
+          countEl.textContent =
+            n === 0 ? "No classes match yet" : `${n} ${n === 1 ? "class" : "classes"} from our 2026 list`;
+        }
+        const advice = adviceFor(state);
+        if (adviceEl) {
+          adviceEl.textContent = advice;
+          adviceEl.hidden = !advice;
+        }
+        if (briefEl) {
+          briefEl.textContent = "";
+          briefLines(state).forEach(([k, v]) => {
+            const li = document.createElement("li");
+            const dt = document.createElement("span");
+            dt.textContent = k;
+            const dd = document.createElement("strong");
+            dd.textContent = v;
+            li.append(dt, dd);
+            briefEl.appendChild(li);
+          });
+        }
+      };
+
+      controls.addEventListener("change", render);
+      $$("[data-btf-include], [data-btf-ask]").forEach((el) => el.addEventListener("change", render));
+      controls.addEventListener("submit", (e) => e.preventDefault());
+      render();
+
+      /* ---------- hand the brief to the enquiry ---------- */
+      const form = $("[data-btf-form]");
+      const statusEl = $("[data-btf-status]");
+      const topicSelect = $("[data-btf-topic]");
+      const messageField = $("[data-btf-message]");
+      const nameField = $("[data-btf-name]");
+
+      $("[data-btf-prefill]")?.addEventListener("click", () => {
+        const state = matches();
+        const text = [
+          "Summer School enquiry",
+          "",
+          ...briefLines(state).map(([k, v]) => `${k}: ${v}`),
+          "",
+          "Anything else we should know (other instruments, how you learned, access needs): ",
+        ].join("\n");
+        if (messageField) messageField.value = text;
+        if (topicSelect) {
+          topicSelect.value = asks().some((a) => /bursary/i.test(a)) ? "Bursaries and fees" : "Summer School classes";
+        }
+        if (statusEl) statusEl.textContent = "Your shortlist is in the message. Add your name and email.";
+        document.getElementById("enquire")?.scrollIntoView({ behavior: reduceMotion ? "auto" : "smooth" });
+        nameField?.focus({ preventScroll: true });
+      });
+
+      form?.addEventListener("submit", (e) => {
+        e.preventDefault();
+        const fd = new FormData(form);
+        const name = String(fd.get("name") || "").trim();
+        const email = String(fd.get("email") || "").trim();
+        const topic = String(fd.get("topic") || "Enquiry");
+        const message = String(fd.get("message") || "").trim();
+
+        if (!name || !email) {
+          if (statusEl) statusEl.textContent = "Please add your name and email so we can reply.";
+          (name ? form.elements.namedItem("email") : nameField)?.focus();
+          return;
+        }
+
+        const subject = `${topic}: ${name}`;
+        const body = [`Name: ${name}`, `Email: ${email}`, `About: ${topic}`, "", message || "No message added."].join("\n");
+        const ev = new CustomEvent("mm:enquiry", {
+          cancelable: true,
+          detail: {
+            to: BTF_EMAIL,
+            subject,
+            body,
+            url: `mailto:${BTF_EMAIL}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`,
+          },
+        });
+        const notHandled = window.dispatchEvent(ev);
+        if (statusEl) {
+          statusEl.textContent = notHandled ? `Your email is ready to send to ${BTF_EMAIL}.` : "";
+        }
+      });
+    })();
+  </script>
+</ConceptLayout>
