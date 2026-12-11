@@ -1,0 +1,211 @@
+---
+/* The whole portfolio on one wall: every concept route, in the order it was
+   built, rearranged by date, by town or by trade.
+
+   Public since 11 December 2026: indexed, in the sitemap, and linked from
+   the header and the homepage. The concept routes it opens stay `noindex`,
+   each under its own banner saying it is an independent concept.
+
+   The record is src/site/data/portfolio.json, kept in step with the routes by
+   `node tools/pipeline/build-portfolio.mjs`. The guards below fail the build
+   rather than let a concept ship without a place on the wall. */
+import BaseLayout from "../site/layouts/BaseLayout.astro";
+import BrandMark from "../site/components/BrandMark.astro";
+import sites from "../site/data/portfolio.json";
+import "../site/styles/portfolio.css";
+
+const routeSlugs = Object.keys(import.meta.glob("./concepts/*/index.astro"))
+  .map((file) => file.split("/")[2])
+  .sort();
+const recorded = new Set(sites.map((site) => site.slug));
+const unrecorded = routeSlugs.filter((slug) => !recorded.has(slug));
+const unrouted = sites.filter((site) => !routeSlugs.includes(site.slug)).map((site) => site.slug);
+const incomplete = sites
+  .filter((site) => !site.name || !site.town || !site.place || !site.trade || !site.line || !site.tile)
+  .map((site) => site.slug);
+
+if (unrecorded.length || unrouted.length || incomplete.length) {
+  throw new Error(
+    [
+      "The portfolio record is out of step with the concept routes.",
+      unrecorded.length ? `No entry for: ${unrecorded.join(", ")}` : "",
+      unrouted.length ? `Entry without a route: ${unrouted.join(", ")}` : "",
+      incomplete.length ? `Missing a place, trade, line or tile: ${incomplete.join(", ")}` : "",
+      "Run `node tools/pipeline/build-portfolio.mjs --tiles`, then fill in what it lists.",
+    ]
+      .filter(Boolean)
+      .join("\n"),
+  );
+}
+
+/* The "By town" lens: regions as columns from west to east, each with its
+   towns from north to south. Every place in the record must sit in one. */
+const regions = [
+  { name: "Newry & Slieve Gullion", places: ["Bessbrook & Camlough", "Newry", "Ring of Gullion"] },
+  { name: "Carlingford Lough", places: ["Warrenpoint", "Rostrevor"] },
+  { name: "The Mournes", places: ["Hilltown & Rathfriland", "Castlewellan", "Kilkeel", "Annalong"] },
+  { name: "Dundrum Bay", places: ["Dundrum", "Newcastle"] },
+  { name: "Mid Down", places: ["Saintfield", "Ballynahinch", "Crossgar", "Clough & Seaforde"] },
+  { name: "Lecale & Strangford Lough", places: ["Killyleagh", "Downpatrick", "Strangford", "Ardglass"] },
+];
+
+const regionPlaces = regions.flatMap((region) => region.places);
+const unplaced = [...new Set(sites.map((site) => site.place))].filter((place) => !regionPlaces.includes(place));
+if (unplaced.length) {
+  throw new Error(`portfolio.astro has no region for: ${unplaced.join(", ")}`);
+}
+
+const monthName = new Intl.DateTimeFormat("en-GB", { month: "long", timeZone: "UTC" });
+const monthYear = new Intl.DateTimeFormat("en-GB", { month: "long", year: "numeric", timeZone: "UTC" });
+const builtDate = (iso: string) => new Date(`${iso}T00:00:00Z`);
+
+const first = builtDate(sites[0].built);
+const last = builtDate(sites[sites.length - 1].built);
+const span =
+  first.getUTCFullYear() === last.getUTCFullYear()
+    ? `${monthName.format(first)} to ${monthYear.format(last)}`
+    : `${monthYear.format(first)} to ${monthYear.format(last)}`;
+const townCount = new Set(sites.map((site) => site.town)).size;
+const tradeCount = new Set(sites.map((site) => site.trade)).size;
+
+const title = "Every site so far · Mourne Made";
+const description = `${sites.length} independent website concepts for businesses across Newry, Mourne and Down, on one wall.`;
+---
+
+<BaseLayout title={title} description={description} class="portfolio-page" hideHeader hideFooter>
+  <div
+    class="pf"
+    data-portfolio
+    data-regions={JSON.stringify(regions)}
+  >
+    {/* Claims the arranged layout before the list paints, and hands it back
+        if the arranging script never arrives. */}
+    <script is:inline>
+      (() => {
+        const wall = document.currentScript.parentElement;
+        wall.classList.add("is-live");
+        setTimeout(() => {
+          if (!wall.classList.contains("is-ready")) wall.classList.remove("is-live");
+        }, 6000);
+      })();
+    </script>
+
+    <header class="pf-bar">
+      <a class="pf-brand" href="/" aria-label="Mourne Made home">
+        <BrandMark variant="inverse" showPlace={false} />
+      </a>
+
+      <div class="pf-title">
+        <h1>
+          <span class="pf-count" style={`min-width:${String(sites.length).length}ch`}>{sites.length}</span> websites for the businesses on our
+          doorstep
+        </h1>
+        <p>
+          {span}. Each one is an independent concept, made unasked for a real business. None is the business’s own
+          website.
+        </p>
+      </div>
+
+      <div class="pf-lenses" role="group" aria-label="Arrange the wall">
+        <button type="button" data-lens="date" aria-pressed="true">By date</button>
+        <button type="button" data-lens="place" aria-pressed="false">By town</button>
+        <button type="button" data-lens="trade" aria-pressed="false">By trade</button>
+      </div>
+    </header>
+
+    <div class="pf-stage" data-stage>
+      <ol class="pf-world" data-world>
+        {
+          sites.map((site, index) => (
+            <li>
+              <a
+                class="pf-tile"
+                href={`/concepts/${site.slug}/`}
+                style={`--tint:${site.tint}`}
+                data-index={index}
+                data-slug={site.slug}
+                data-name={site.name}
+                data-line={site.line}
+                data-town={site.town}
+                data-place={site.place}
+                data-trade={site.trade}
+                data-built={site.built}
+                data-month={monthYear.format(builtDate(site.built))}
+                data-tile={site.tile}
+                data-card={site.card ?? site.tile}
+              >
+                <span class="pf-face">
+                  <img src={site.tile} alt="" width="640" height="360" loading="lazy" decoding="async" />
+                </span>
+                <span class="pf-tile-text">
+                  <strong>{site.name}</strong>
+                  <span>
+                    {site.line}, {site.town}
+                  </span>
+                </span>
+              </a>
+            </li>
+          ))
+        }
+      </ol>
+      <div class="pf-labels" data-labels aria-hidden="true"></div>
+      <p class="pf-caption" data-caption hidden></p>
+    </div>
+
+    <footer class="pf-foot">
+      <p class="pf-facts">
+        <span>{sites.length} sites</span>
+        <span>{townCount} towns and villages</span>
+        <span>{tradeCount} lines of work</span>
+      </p>
+      <p class="pf-hint" data-hint>Drag to move. Scroll to zoom. Open any site to walk through it.</p>
+      <div class="pf-tools">
+        <button type="button" data-replay>Watch it build</button>
+        <span class="pf-zoom" role="group" aria-label="Zoom">
+          <button type="button" data-zoom="out" aria-label="Zoom out">−</button>
+          <button type="button" data-zoom="fit" aria-label="Show the whole wall">Fit</button>
+          <button type="button" data-zoom="in" aria-label="Zoom in">+</button>
+        </span>
+      </div>
+    </footer>
+
+    <dialog class="pf-view" data-view aria-labelledby="pf-view-name">
+      <div class="pf-view-inner">
+        <div class="pf-view-frame">
+          <div class="pf-view-chrome" aria-hidden="true">
+            <i></i><i></i><i></i>
+            <span data-view-address></span>
+          </div>
+          <div class="pf-view-screen" data-view-screen>
+            <img data-view-image alt="" width="1200" height="630" />
+          </div>
+        </div>
+
+        <div class="pf-view-side">
+          <p class="pf-view-step"><span data-view-position></span> of {sites.length}</p>
+          <h2 id="pf-view-name" data-view-name></h2>
+          <p class="pf-view-line" data-view-line></p>
+          <dl>
+            <div><dt>Where</dt><dd data-view-town></dd></div>
+            <div><dt>Line of work</dt><dd data-view-trade></dd></div>
+            <div><dt>Built</dt><dd data-view-built></dd></div>
+          </dl>
+          <div class="pf-view-actions">
+            <button type="button" class="pf-view-walk" data-view-walk>Walk through it here</button>
+            <a class="pf-view-open" data-view-open href="/">Open the full site</a>
+          </div>
+          <p class="pf-view-note">An independent concept by Mourne Made. Not the business’s own website.</p>
+          <div class="pf-view-nav">
+            <button type="button" data-view-prev aria-label="Previous site">←</button>
+            <button type="button" data-view-next aria-label="Next site">→</button>
+            <button type="button" class="pf-view-close" data-view-close>Close</button>
+          </div>
+        </div>
+      </div>
+    </dialog>
+  </div>
+</BaseLayout>
+
+<script>
+  import "../site/scripts/portfolio-wall.ts";
+</script>

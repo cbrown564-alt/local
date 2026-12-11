@@ -3761,3 +3761,7 @@ Wave 13 was initially scaffolded on 10 December 2026 with hand-authored SVG illu
 - `public/media/concepts/g-smyth-boats/hull-section.svg` — hand-authored SVG twin-hull and single-hull cross-sections; inlined in the comparator. Schematic, not design sections.
 - `public/media/concepts/g-smyth-boats/build-cutaway.svg` — hand-authored SVG cutaway layered by build stage (mouldings, structure, sail-away); inlined in the build-level selector. Schematic.
 - `public/media/concepts/g-smyth-boats/harbour-plan.svg` — hand-authored SVG Kilkeel harbour plan with the yard marked; find-us band. Not to scale, not for navigation; the yard's position on the quay is schematic.
+
+### Portfolio wall tiles (`/portfolio/`)
+
+- `public/media/portfolio/` — one 640×360 WebP per concept route, captured by `tools/pipeline/build-portfolio.mjs` from the built site (first captured 11 Dec 2026). Each is a screenshot of that concept's own opening screen with the studio banner hidden, so it carries whatever imagery the concept carries, including AI-generated visualisations; the source and status of that imagery is recorded under the concept's own entry above, not here. The tiles are derived: nothing in them is authored or generated separately, and a concept whose imagery is withdrawn needs its tile recaptured. The wall states in its visible layer that every site is an independent concept and not the business's own website.
