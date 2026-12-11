@@ -1,0 +1,799 @@
+---
+import fs from "node:fs";
+import path from "node:path";
+import ConceptLayout from "../_shell/ConceptLayout.astro";
+import LocalAreaMap from "../_shell/LocalAreaMap.astro";
+import {
+  SBF_ADULT_PACKAGE_PRICE,
+  SBF_AGES,
+  SBF_ATTRACTIONS,
+  SBF_BITE_BOWL_MIN,
+  SBF_BITE_BOWL_PRICE,
+  SBF_BOWLING_PRICE,
+  SBF_CONTACT,
+  SBF_DAYS,
+  SBF_LASER_MAX_PLAYERS,
+  SBF_LASER_MIN_PLAYERS,
+  SBF_MAP_MARKERS,
+  SBF_OCCASIONS,
+  SBF_PACKAGES,
+  SBF_STATS,
+  SBF_VR_PARTY_MAX,
+  SBF_VR_PARTY_MIN,
+  SBF_VR_POD_SIZE,
+} from "./content";
+import "./styles.css";
+
+const MEDIA = "/media/concepts/sheepbridge-newry";
+
+// The lane is inlined so it can fill the hero edge to edge and crop by CSS.
+const inlineLane = fs
+  .readFileSync(
+    path.resolve(process.cwd(), "public/media/concepts/sheepbridge-newry/lane-hero.svg"),
+    "utf8",
+  )
+  .replace(/^<\?xml[^>]*>\s*/i, "")
+  .replace(
+    /<svg\b([^>]*)>/,
+    (_m: string, attrs: string) =>
+      `<svg class="sbf-lane-svg" role="img" aria-label="A glowing bowling lane running away to ten pins, with pink and blue lit gutters, lane arrows and a bright blue ball on its way"${attrs.replace(/\s(width|height)="\d+"/g, "")}>`,
+  );
+
+const startOccasion = "casual";
+const startAge = "8";
+const startDay = "sat";
+const startSize = 8;
+---
+
+<ConceptLayout
+  title="The Sheepbridge Family Entertainment Centre — Bowling, Laser Tag and VR in Newry"
+  slug="sheepbridge-newry"
+  bodyClass="concept-page sbf-page"
+  businessName={SBF_CONTACT.businessName}
+  town="Newry"
+  bannerNote="The bowling lane, pins, blaster, headset and score-frame pictures are illustrations standing in until photography is supplied. Enquiries prepare a message for info@sheepbridgefec.com."
+>
+  <header class="sbf-header">
+    <div class="sbf-header-inner">
+      <a class="sbf-brand" href="#top" aria-label="The Sheepbridge Family Entertainment Centre, home">
+        <span class="sbf-brand-ball" aria-hidden="true"></span>
+        <span class="sbf-brand-text">
+          <strong>Sheepbridge</strong>
+          <span>Family Entertainment Centre</span>
+        </span>
+      </a>
+
+      <nav class="sbf-nav" aria-label="Primary">
+        <a href="#plan">Plan a visit</a>
+        <a href="#play">Bowling, lasers, VR</a>
+        <a href="#parties">Parties</a>
+        <a href="#find-us">Find us</a>
+      </nav>
+
+      <div class="sbf-header-actions">
+        <a class="sbf-tel" href={SBF_CONTACT.phoneHref}>{SBF_CONTACT.phone}</a>
+        <a class="sbf-btn sbf-btn-pink sbf-header-cta" href="#book">Book or ask</a>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="sbf-hero" aria-labelledby="sbf-title">
+      <figure class="sbf-hero-art">
+        <Fragment set:html={inlineLane} />
+        <figcaption>Illustration: a glow lane with ten pins set</figcaption>
+      </figure>
+
+      <div class="sbf-wrap sbf-hero-inner">
+        <p class="sbf-hero-place">Belfast Road, Newry</p>
+        <h1 id="sbf-title">
+          Ten glow lanes.<br />Lasers. VR pods.<br /><mark>Game on.</mark>
+        </h1>
+        <p class="sbf-hero-lead">
+          Glow-in-the-dark ten-pin bowling, Space Quest laser tag and the Sheepbridge Virtual
+          Reality Centre, with free parking on site.
+        </p>
+        <div class="sbf-hero-actions">
+          <a class="sbf-btn sbf-btn-pink" href="#plan">Build your night</a>
+          <a class="sbf-btn sbf-btn-ghost" href={SBF_CONTACT.phoneHref}>Call {SBF_CONTACT.phone}</a>
+        </div>
+      </div>
+
+      <div class="sbf-stats">
+        <ul class="sbf-wrap sbf-stats-list">
+          {SBF_STATS.map((s) => (
+            <li>
+              <strong>{s.figure}</strong>
+              <span>{s.label}</span>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </section>
+
+    <section class="sbf-plan" id="plan" aria-labelledby="sbf-plan-title">
+      <div class="sbf-wrap">
+        <div class="sbf-head">
+          <h2 id="sbf-plan-title">Build your night out</h2>
+          <p>
+            Tell us who is coming and when. We show what is open, what suits your youngest
+            player and what it comes to. Anything we price to your group says ask us.
+          </p>
+        </div>
+
+        <div class="sbf-plan-grid">
+          <div class="sbf-controls">
+            <fieldset class="sbf-step">
+              <legend><span class="sbf-step-n" aria-hidden="true">1</span>What are you planning?</legend>
+              <div class="sbf-opts sbf-opts-3">
+                {SBF_OCCASIONS.map((o) => (
+                  <label class="sbf-opt">
+                    <input type="radio" name="sbf-occasion" value={o.id} checked={o.id === startOccasion} />
+                    <span class="sbf-opt-body">
+                      <strong>{o.label}</strong>
+                      <small>{o.hint}</small>
+                    </span>
+                  </label>
+                ))}
+              </div>
+            </fieldset>
+
+            <div class="sbf-step">
+              <label class="sbf-step-label" for="sbf-size">
+                <span class="sbf-step-n" aria-hidden="true">2</span><span>How many <span data-sbf-noun>players</span>?</span>
+              </label>
+              <div class="sbf-stepper">
+                <button type="button" data-sbf-size-step="-1" aria-label="One fewer">−</button>
+                <input
+                  id="sbf-size"
+                  type="number"
+                  min="1"
+                  max="60"
+                  step="1"
+                  value={startSize}
+                  inputmode="numeric"
+                  data-sbf-size
+                />
+                <button type="button" data-sbf-size-step="1" aria-label="One more">+</button>
+              </div>
+            </div>
+
+            <fieldset class="sbf-step">
+              <legend><span class="sbf-step-n" aria-hidden="true">3</span>How old is your youngest player?</legend>
+              <div class="sbf-opts sbf-opts-4">
+                {SBF_AGES.map((a) => (
+                  <label class="sbf-opt sbf-opt-chip">
+                    <input type="radio" name="sbf-age" value={a.id} checked={a.id === startAge} />
+                    <span class="sbf-opt-body"><strong>{a.label}</strong></span>
+                  </label>
+                ))}
+              </div>
+            </fieldset>
+
+            <fieldset class="sbf-step">
+              <legend><span class="sbf-step-n" aria-hidden="true">4</span>Which day?</legend>
+              <div class="sbf-opts sbf-opts-7">
+                {SBF_DAYS.map((d) => (
+                  <label class="sbf-opt sbf-opt-chip">
+                    <input type="radio" name="sbf-day" value={d.key} checked={d.key === startDay} />
+                    <span class="sbf-opt-body">
+                      <strong><span aria-hidden="true">{d.short}</span><span class="sbf-sr">{d.long}</span></strong>
+                    </span>
+                  </label>
+                ))}
+              </div>
+              <label class="sbf-check">
+                <input type="checkbox" data-sbf-holiday />
+                <span>It is a school holiday, such as mid term or summer</span>
+              </label>
+            </fieldset>
+
+            <div class="sbf-step" data-sbf-games-step>
+              <label class="sbf-step-label" for="sbf-games">
+                <span class="sbf-step-n" aria-hidden="true">5</span>Games of bowling each
+              </label>
+              <div class="sbf-stepper">
+                <button type="button" data-sbf-games-step-btn="-1" aria-label="One game fewer">−</button>
+                <input
+                  id="sbf-games"
+                  type="number"
+                  min="1"
+                  max="4"
+                  step="1"
+                  value="1"
+                  inputmode="numeric"
+                  data-sbf-games
+                />
+                <button type="button" data-sbf-games-step-btn="1" aria-label="One game more">+</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="sbf-board" role="region" aria-label="Your plan" aria-live="polite">
+            <p class="sbf-board-title" data-sbf-headline></p>
+            <ul class="sbf-results">
+              {SBF_ATTRACTIONS.map((a) => (
+                <li class="sbf-res" data-sbf-res={a.id}>
+                  <div class="sbf-res-top">
+                    <h3>{a.short}</h3>
+                    <span class="sbf-chip" data-sbf-chip></span>
+                  </div>
+                  <p class="sbf-res-hours" data-sbf-hours></p>
+                  <ul class="sbf-res-lines" data-sbf-lines></ul>
+                  <p class="sbf-res-price" data-sbf-price></p>
+                </li>
+              ))}
+            </ul>
+
+            <div class="sbf-total">
+              <div>
+                <p class="sbf-total-label">From our price list</p>
+                <p class="sbf-total-figure" data-sbf-total></p>
+              </div>
+              <p class="sbf-total-note" data-sbf-total-note></p>
+            </div>
+            <div class="sbf-asks" data-sbf-asks-box>
+              <p class="sbf-asks-title">Ask us to confirm</p>
+              <ul data-sbf-asks></ul>
+            </div>
+            <button type="button" class="sbf-btn sbf-btn-cyan sbf-board-cta" data-sbf-prefill>
+              Send this plan to us
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="sbf-play" id="play" aria-labelledby="sbf-play-title">
+      <div class="sbf-wrap">
+        <div class="sbf-head">
+          <h2 id="sbf-play-title">Three ways to play</h2>
+          <p>
+            Each one keeps its own hours, so check the day before you set off. Bowling stays
+            open latest.
+          </p>
+        </div>
+
+        <div class="sbf-acts">
+          {SBF_ATTRACTIONS.map((a) => (
+            <article class={`sbf-act sbf-act-${a.id}`} id={`play-${a.id}`} aria-labelledby={`sbf-act-${a.id}`}>
+              <div class="sbf-act-lead">
+                <p class="sbf-act-figure">
+                  <strong>{a.figure}</strong>
+                  <span>{a.figureLabel}</span>
+                </p>
+                <figure class="sbf-act-art">
+                  <img src={`${MEDIA}/${a.art}`} alt={a.artAlt} width="400" height="300" loading="lazy" decoding="async" />
+                  <figcaption>{a.artCaption}</figcaption>
+                </figure>
+              </div>
+
+              <div class="sbf-act-body">
+                <p class="sbf-act-tag">{a.tagline}</p>
+                <h3 id={`sbf-act-${a.id}`}>{a.name}</h3>
+                <p class="sbf-act-blurb">{a.blurb}</p>
+                <ul class="sbf-ticks">
+                  {a.facts.map((f) => (
+                    <li>{f}</li>
+                  ))}
+                </ul>
+                <p class="sbf-act-price">{a.priceLine}</p>
+              </div>
+
+              <div class="sbf-hours">
+                <table>
+                  <caption>{a.hoursTitle}</caption>
+                  <tbody>
+                    {a.hoursRows.map((r) => (
+                      <tr class:list={[r.closed && "is-closed"]}>
+                        <th scope="row">{r.days}</th>
+                        <td>{r.time}</td>
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+                <p>{a.hoursNote}</p>
+              </div>
+            </article>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <section class="sbf-parties" id="parties" aria-labelledby="sbf-parties-title">
+      <div class="sbf-wrap">
+        <div class="sbf-parties-head">
+          <div class="sbf-head">
+            <h2 id="sbf-parties-title">Parties and groups, sorted</h2>
+            <p>
+              Birthdays on the lanes, in the arena or in the pods, and dinner with a game for
+              the grown-ups. Pick one and we line up the enquiry for you.
+            </p>
+          </div>
+          <figure class="sbf-frames">
+            <img
+              src={`${MEDIA}/pin-deck.svg`}
+              alt="Ten pins set in a triangle beside a row of score frames filled with strikes and a spare"
+              width="880"
+              height="320"
+              loading="lazy"
+              decoding="async"
+            />
+            <figcaption>Illustration: a full rack and a run of strikes</figcaption>
+          </figure>
+        </div>
+
+        <ul class="sbf-packs">
+          {SBF_PACKAGES.map((p) => (
+            <li class={`sbf-pack sbf-pack-${p.accent}`}>
+              <p class="sbf-pack-where">{p.where}</p>
+              <h3>{p.name}</h3>
+              <p class="sbf-pack-price">
+                <strong>{p.price}</strong>
+                <span>{p.unit}</span>
+              </p>
+              <ul class="sbf-ticks">
+                {p.includes.map((i) => (
+                  <li>{i}</li>
+                ))}
+              </ul>
+              <p class="sbf-pack-rule">{p.rule}</p>
+              <a class="sbf-pack-link" href="#book" data-sbf-ask={p.occasion} data-sbf-ask-name={p.name}>
+                Ask about {p.name}
+              </a>
+            </li>
+          ))}
+        </ul>
+
+        <p class="sbf-also">
+          Hungry before or after? The Sheepbridge Inn Restaurant &amp; Bar is on site, and our
+          Cheeky Monkeys indoor play looks after the nines and under.
+        </p>
+      </div>
+    </section>
+
+    <section class="sbf-book" id="book" aria-labelledby="sbf-book-title">
+      <div class="sbf-wrap sbf-book-grid">
+        <div class="sbf-book-copy">
+          <h2 id="sbf-book-title">Book a lane, a battle or a pod</h2>
+          <p>
+            Send us your plan and we will come back to confirm times and prices. For VR, give us
+            at least 48 hours.
+          </p>
+          <ul class="sbf-contact-list">
+            <li>
+              <span>Phone</span>
+              <a href={SBF_CONTACT.phoneHref}>{SBF_CONTACT.phone}</a>
+            </li>
+            <li>
+              <span>Email</span>
+              <a href={SBF_CONTACT.emailHref}>{SBF_CONTACT.email}</a>
+            </li>
+            <li>
+              <span>Parking</span>
+              <strong>Free, on site</strong>
+            </li>
+          </ul>
+        </div>
+
+        <form class="sbf-form" data-sbf-form novalidate>
+          <div class="sbf-form-row">
+            <label class="sbf-field">
+              <span>Your name</span>
+              <input type="text" name="name" required autocomplete="name" />
+            </label>
+            <label class="sbf-field">
+              <span>Email or phone</span>
+              <input type="text" name="contact" required autocomplete="email" />
+            </label>
+          </div>
+
+          <div class="sbf-form-row sbf-form-row-3">
+            <label class="sbf-field">
+              <span>Planning</span>
+              <select name="occasion" data-sbf-form-occasion>
+                {SBF_OCCASIONS.map((o) => (
+                  <option value={o.enquiry}>{o.enquiry}</option>
+                ))}
+                <option value="Something else">Something else</option>
+              </select>
+            </label>
+            <label class="sbf-field">
+              <span>Group size</span>
+              <input type="text" name="size" inputmode="numeric" pattern="[0-9]*" data-sbf-form-size />
+            </label>
+            <label class="sbf-field">
+              <span>Day or date</span>
+              <input type="text" name="when" data-sbf-form-when />
+            </label>
+          </div>
+
+          <label class="sbf-field">
+            <span>Your plan, and anything else we should know</span>
+            <textarea name="notes" rows="7" data-sbf-form-notes></textarea>
+          </label>
+
+          <button type="submit" class="sbf-btn sbf-btn-pink">Prepare my enquiry</button>
+          <p class="sbf-status" role="status" aria-live="polite" data-sbf-status></p>
+        </form>
+      </div>
+    </section>
+
+    <section class="sbf-find" id="find-us" aria-labelledby="sbf-find-title">
+      <div class="sbf-wrap">
+        <div class="sbf-head">
+          <h2 id="sbf-find-title">On the Belfast Road, north of Newry</h2>
+          <p>
+            Find us at the Sheepbridge Inn, {SBF_CONTACT.shortAddress}. Parking is free and on site.
+          </p>
+        </div>
+        <LocalAreaMap
+          id="sbf-map"
+          kicker="Belfast Road"
+          businessName={SBF_CONTACT.businessName}
+          address={SBF_CONTACT.shortAddress}
+          lat={SBF_CONTACT.lat}
+          lon={SBF_CONTACT.lon}
+          tone="dark"
+          spanKm={28}
+          mapHref={SBF_CONTACT.mapsHref}
+          markers={SBF_MAP_MARKERS}
+        />
+      </div>
+    </section>
+  </main>
+
+  <footer class="sbf-footer">
+    <div class="sbf-wrap sbf-footer-inner">
+      <div>
+        <strong class="sbf-footer-brand">{SBF_CONTACT.businessName}</strong>
+        <p>{SBF_CONTACT.address}</p>
+        <p>Ten-pin bowling, Space Quest laser tag, virtual reality, arcade games and pool.</p>
+      </div>
+      <div class="sbf-footer-links">
+        <a href={SBF_CONTACT.phoneHref}>{SBF_CONTACT.phone}</a>
+        <a href={SBF_CONTACT.emailHref}>{SBF_CONTACT.email}</a>
+        <a href="#plan">Build your night</a>
+        <a href={SBF_CONTACT.mapsHref} target="_blank" rel="noopener noreferrer">Directions</a>
+      </div>
+    </div>
+  </footer>
+
+  <script
+    is:inline
+    define:vars={{
+      ATTRACTIONS: SBF_ATTRACTIONS.map((a) => ({ id: a.id, short: a.short, hours: a.hours })),
+      DAYS: SBF_DAYS,
+      OCCASIONS: SBF_OCCASIONS,
+      BOWL: SBF_BOWLING_PRICE,
+      BITE: SBF_BITE_BOWL_PRICE,
+      BITE_MIN: SBF_BITE_BOWL_MIN,
+      ADULT: SBF_ADULT_PACKAGE_PRICE,
+      LASER_MIN: SBF_LASER_MIN_PLAYERS,
+      LASER_MAX: SBF_LASER_MAX_PLAYERS,
+      POD: SBF_VR_POD_SIZE,
+      VR_MIN: SBF_VR_PARTY_MIN,
+      VR_MAX: SBF_VR_PARTY_MAX,
+      EMAIL: SBF_CONTACT.email,
+      PHONE: SBF_CONTACT.phone,
+    }}
+  >
+    (() => {
+      const $ = (sel) => document.querySelector(sel);
+      const $$ = (sel) => [...document.querySelectorAll(sel)];
+      const money = (n) => `£${n.toFixed(2)}`;
+      const clamp = (n, lo, hi) => Math.min(hi, Math.max(lo, n));
+      const picked = (name) => document.querySelector(`input[name="${name}"]:checked`)?.value;
+
+      const sizeInput = $("[data-sbf-size]");
+      const gamesInput = $("[data-sbf-games]");
+      const holiday = $("[data-sbf-holiday]");
+      const gamesStep = $("[data-sbf-games-step]");
+      const nounEl = $("[data-sbf-noun]");
+
+      const read = () => ({
+        occ: picked("sbf-occasion") || "casual",
+        age: picked("sbf-age") || "8",
+        day: picked("sbf-day") || "sat",
+        hol: Boolean(holiday?.checked),
+        n: clamp(parseInt(sizeInput?.value || "1", 10) || 1, 1, 60),
+        games: clamp(parseInt(gamesInput?.value || "1", 10) || 1, 1, 4),
+      });
+
+      const hoursOf = (id) => ATTRACTIONS.find((a) => a.id === id).hours;
+
+      /* Each attraction answers with a status, its hours that day, the rules that
+         apply, and a price only where our list gives one that can be multiplied. */
+      const plan = (s) => {
+        const day = DAYS.find((d) => d.key === s.day);
+        const occ = OCCASIONS.find((o) => o.id === s.occ);
+        const who = `${s.n} ${s.n === 1 ? occ.noun.replace(/ren$/, "").replace(/s$/, "") : occ.noun}`;
+        const res = {};
+
+        /* Bowling */
+        {
+          const h = hoursOf("bowling")[s.day];
+          const r = { status: "go", chip: "Good to go", lines: [], price: null, priceText: "", ask: null };
+          r.hours = s.hol ? `${day.long}, school holidays: open from 11am` : h ? `${day.long}: ${h}` : `${day.long}: closed in term time`;
+          if (!h && !s.hol) {
+            r.status = "no";
+            r.chip = "Closed";
+            r.lines.push("In holidays such as mid term and summer we open daily from 11am.");
+          } else if (s.occ === "casual") {
+            r.price = BOWL * s.n * s.games;
+            r.lines.push("All ages welcome on all ten lanes.");
+            r.priceText = `${who} x ${s.games} ${s.games === 1 ? "game" : "games"} at ${money(BOWL)} = ${money(r.price)}`;
+          } else if (s.occ === "kids") {
+            if (s.age === "adult") {
+              r.status = "ask";
+              r.chip = "Ask us";
+              r.lines.push("Bite & Bowl is our children's birthday package. For adults, pick the adult group.");
+              r.ask = "Bowling for an adult party";
+            } else if (s.n < BITE_MIN) {
+              r.status = "ask";
+              r.chip = `Needs ${BITE_MIN}`;
+              r.lines.push(`Bite & Bowl starts at ${BITE_MIN} children. You have ${s.n}.`);
+              r.ask = `Bite & Bowl for fewer than ${BITE_MIN} children`;
+            } else {
+              r.price = BITE * s.n;
+              r.lines.push("Bite & Bowl: 1 hour of bowling, a kids' hot meal and unlimited juice.");
+              r.priceText = `${who} at ${money(BITE)} = ${money(r.price)}`;
+            }
+          } else if (s.age !== "adult") {
+            r.status = "ask";
+            r.chip = "Ask us";
+            r.lines.push(`Our ${money(ADULT)} group package is priced per adult.`);
+            r.ask = "Adult group package with younger guests";
+          } else {
+            r.price = ADULT * s.n;
+            r.lines.push("Adult group: a 2-course meal and 1 game of bowling, or 1 game of Space Quest.");
+            r.priceText = `${who} at ${money(ADULT)} = ${money(r.price)}`;
+          }
+          res.bowling = r;
+        }
+
+        /* Space Quest */
+        {
+          const h = hoursOf("laser")[s.day];
+          const r = { status: "go", chip: "Good to go", lines: [], price: null, priceText: "", ask: null };
+          r.hours = h ? `${day.long}: ${h}${s.hol ? " in term time" : ""}` : `${day.long}: no sessions listed`;
+          if (s.age === "u7") {
+            r.status = "no";
+            r.chip = "Ages 7 and up";
+            r.lines.push("Space Quest is for ages 7 and upwards.");
+          } else if (!h) {
+            r.status = s.hol ? "ask" : "no";
+            r.chip = s.hol ? "Ask us" : "Not this day";
+            r.lines.push("Battles run Thursday to Sunday in term time.");
+            if (s.hol) r.ask = `Space Quest on a ${day.long} in the holidays`;
+          } else {
+            if (s.n < LASER_MIN) {
+              r.status = "ask";
+              r.chip = `Needs ${LASER_MIN}`;
+              r.lines.push(`Sessions run with a minimum of ${LASER_MIN} players. You have ${s.n}.`);
+            } else if (s.n > LASER_MAX) {
+              r.status = "ask";
+              r.chip = "Ask us";
+              r.lines.push(`Up to ${LASER_MAX} players per battle. Ask us how we would run ${s.n}.`);
+            } else {
+              r.lines.push(`${who} fits one battle of up to ${LASER_MAX}.`);
+            }
+            if (s.occ === "casual") {
+              r.lines.push("1 session is 2 x 20-minute games, listed at £12.00.");
+              r.priceText = "Ask us for your group total";
+              r.ask = `Space Quest session total for ${who}`;
+            } else if (s.occ === "kids") {
+              r.lines.push("Party: sole use of the arena, three 12-minute games, hot food and juice, and a private party room.");
+              r.priceText = "Ask us for party pricing";
+              r.ask = `Space Quest party pricing for ${who}`;
+            } else {
+              r.lines.push("Swap your game of bowling for 1 game of Space Quest in the adult group package.");
+              r.priceText = "Counts as your one game";
+              if (r.status === "ask") r.ask = `Space Quest for ${who}`;
+            }
+            if (s.hol) r.lines.push("Ask us about holiday times.");
+          }
+          res.laser = r;
+        }
+
+        /* VR */
+        {
+          const h = hoursOf("vr")[s.day];
+          const r = { status: "go", chip: "Good to go", lines: [], price: null, priceText: "", ask: null };
+          r.hours = h ? `${day.long}: ${h}${s.hol ? " in term time" : ""}` : `${day.long}: no sessions listed`;
+          if (s.age === "u7" || s.age === "7") {
+            r.status = "no";
+            r.chip = "Ages 8 and up";
+            r.lines.push("The VR Centre is for ages 8 to adult.");
+          } else if (!h) {
+            r.status = s.hol ? "ask" : "no";
+            r.chip = s.hol ? "Ask us" : "Not this day";
+            r.lines.push("Pods run Thursday to Sunday in term time.");
+            if (s.hol) r.ask = `VR on a ${day.long} in the holidays`;
+          } else {
+            const pods = Math.ceil(s.n / POD);
+            r.lines.push(`Up to ${POD} players per pod, so ${pods} ${pods === 1 ? "pod seats" : "pods seat"} all of you at once.`);
+            if (s.occ === "kids") {
+              if (s.n < VR_MIN || s.n > VR_MAX) {
+                r.status = "ask";
+                r.chip = "Ask us";
+                r.lines.push(`Our VR party package is for ${VR_MIN} to ${VR_MAX} children. You have ${s.n}.`);
+              } else {
+                r.lines.push(`Fits our VR party package for ${VR_MIN} to ${VR_MAX} children.`);
+              }
+              r.ask = `VR party pricing for ${who}`;
+              r.priceText = "Ask us for party pricing";
+            } else {
+              r.ask = `VR pod prices and free pods for ${who}`;
+              r.priceText = "Ask us for pod prices";
+            }
+            r.lines.push("Book no later than 48 hours ahead.");
+            if (s.hol) r.lines.push("Times change during school holidays.");
+          }
+          res.vr = r;
+        }
+
+        const total = Object.values(res).reduce((sum, r) => sum + (r.price || 0), 0);
+        const asks = Object.values(res).map((r) => r.ask).filter(Boolean);
+        return { day, occ, who, res, total, asks };
+      };
+
+      const render = () => {
+        const s = read();
+        const p = plan(s);
+        if (nounEl) nounEl.textContent = p.occ.noun;
+        if (gamesStep) gamesStep.hidden = s.occ !== "casual";
+
+        const headline = $("[data-sbf-headline]");
+        if (headline) {
+          headline.textContent = `${p.occ.label}, ${p.who}, ${p.day.long}${s.hol ? " in the holidays" : ""}`;
+        }
+
+        for (const a of ATTRACTIONS) {
+          const r = p.res[a.id];
+          const row = $(`[data-sbf-res="${a.id}"]`);
+          if (!row) continue;
+          row.dataset.sbfState = r.status;
+          row.querySelector("[data-sbf-chip]").textContent = r.chip;
+          row.querySelector("[data-sbf-hours]").textContent = r.hours;
+          const ul = row.querySelector("[data-sbf-lines]");
+          ul.replaceChildren(
+            ...r.lines.map((t) => {
+              const li = document.createElement("li");
+              li.textContent = t;
+              return li;
+            }),
+          );
+          const price = row.querySelector("[data-sbf-price]");
+          price.textContent = r.priceText;
+          price.hidden = !r.priceText;
+          price.classList.toggle("is-priced", r.price !== null);
+        }
+
+        const totalEl = $("[data-sbf-total]");
+        const noteEl = $("[data-sbf-total-note]");
+        if (totalEl) totalEl.textContent = p.total > 0 ? money(p.total) : "Ask us";
+        if (noteEl) {
+          noteEl.textContent =
+            p.total > 0
+              ? p.asks.length
+                ? "That covers the lines priced above. We confirm the rest when you get in touch."
+                : "That is everything on your plan, priced from our list."
+              : "Nothing on this plan has a list price we can total. Send it over and we will price it for you.";
+        }
+        const asksBox = $("[data-sbf-asks-box]");
+        const asksUl = $("[data-sbf-asks]");
+        if (asksBox && asksUl) {
+          asksBox.hidden = p.asks.length === 0;
+          asksUl.replaceChildren(
+            ...p.asks.map((t) => {
+              const li = document.createElement("li");
+              li.textContent = t;
+              return li;
+            }),
+          );
+        }
+        return { s, p };
+      };
+
+      const bindStepper = (input, attr, lo, hi) => {
+        $$(`[${attr}]`).forEach((btn) =>
+          btn.addEventListener("click", () => {
+            const next = clamp((parseInt(input.value, 10) || lo) + Number(btn.getAttribute(attr)), lo, hi);
+            input.value = String(next);
+            render();
+          }),
+        );
+        input?.addEventListener("input", render);
+        input?.addEventListener("change", () => {
+          input.value = String(clamp(parseInt(input.value, 10) || lo, lo, hi));
+          render();
+        });
+      };
+      bindStepper(sizeInput, "data-sbf-size-step", 1, 60);
+      bindStepper(gamesInput, "data-sbf-games-step-btn", 1, 4);
+      $$('input[name="sbf-occasion"], input[name="sbf-age"], input[name="sbf-day"]').forEach((el) =>
+        el.addEventListener("change", render),
+      );
+      holiday?.addEventListener("change", render);
+
+      const formOccasion = $("[data-sbf-form-occasion]");
+      const formSize = $("[data-sbf-form-size]");
+      const formWhen = $("[data-sbf-form-when]");
+      const formNotes = $("[data-sbf-form-notes]");
+      const focusForm = () => {
+        document.getElementById("book")?.scrollIntoView();
+        document.querySelector('[data-sbf-form] input[name="name"]')?.focus({ preventScroll: true });
+      };
+
+      $("[data-sbf-prefill]")?.addEventListener("click", () => {
+        const { s, p } = render();
+        const ageLabel = document.querySelector('input[name="sbf-age"]:checked')?.closest("label")?.textContent.trim();
+        if (formOccasion) formOccasion.value = p.occ.enquiry;
+        if (formSize) formSize.value = String(s.n);
+        if (formWhen) formWhen.value = `${p.day.long}${s.hol ? " (school holidays)" : ""}`;
+        if (formNotes) {
+          const lines = [
+            `Plan: ${p.occ.enquiry} for ${p.who}`,
+            `Youngest player: ${ageLabel}`,
+            `Day: ${p.day.long}${s.hol ? ", school holidays" : ", term time"}`,
+            "",
+          ];
+          for (const a of ATTRACTIONS) {
+            const r = p.res[a.id];
+            lines.push(`${a.short}: ${r.chip}. ${r.hours}.${r.priceText ? ` ${r.priceText}.` : ""}`);
+          }
+          lines.push("", `Priced from the list: ${p.total > 0 ? money(p.total) : "nothing yet"}`);
+          if (p.asks.length) lines.push(`Please confirm: ${p.asks.join("; ")}`);
+          formNotes.value = lines.join("\n");
+        }
+        focusForm();
+      });
+
+      $$("[data-sbf-ask]").forEach((link) =>
+        link.addEventListener("click", () => {
+          const occ = OCCASIONS.find((o) => o.id === link.dataset.sbfAsk);
+          if (formOccasion && occ) formOccasion.value = occ.enquiry;
+          if (formNotes && !formNotes.value.trim()) formNotes.value = `I would like to ask about ${link.dataset.sbfAskName}.`;
+        }),
+      );
+
+      render();
+
+      /* Enquiry form */
+      const form = $("[data-sbf-form]");
+      const statusEl = $("[data-sbf-status]");
+      form?.addEventListener("submit", (e) => {
+        e.preventDefault();
+        if (!form.reportValidity()) return;
+        const fd = new FormData(form);
+        const name = String(fd.get("name") || "").trim();
+        const occasion = String(fd.get("occasion") || "Visit");
+        const subject = `${occasion} enquiry (${name})`;
+        const body = [
+          `Name: ${name}`,
+          `Contact: ${fd.get("contact") || ""}`,
+          `Planning: ${occasion}`,
+          `Group size: ${fd.get("size") || "Not stated"}`,
+          `Day or date: ${fd.get("when") || "Not stated"}`,
+          "",
+          String(fd.get("notes") || "No further notes."),
+        ].join("\n");
+
+        const ev = new CustomEvent("mm:enquiry", {
+          cancelable: true,
+          detail: {
+            to: EMAIL,
+            subject,
+            body,
+            url: `mailto:${EMAIL}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`,
+          },
+        });
+        const notHandled = window.dispatchEvent(ev);
+        if (notHandled && statusEl) {
+          statusEl.textContent = `Your enquiry is ready for ${EMAIL}. You can also call us on ${PHONE}.`;
+        }
+      });
+    })();
+  </script>
+</ConceptLayout>

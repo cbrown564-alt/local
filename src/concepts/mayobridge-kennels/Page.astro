@@ -1,0 +1,801 @@
+---
+import ConceptLayout from "../_shell/ConceptLayout.astro";
+import LocalAreaMap from "../_shell/LocalAreaMap.astro";
+import {
+  MBK_CHART,
+  MBK_CHART_TICKS,
+  MBK_CONTACT,
+  MBK_DAY_NOTES,
+  MBK_DAY_ROWS,
+  MBK_ENQUIRY_TOPICS,
+  MBK_INCLUDED,
+  MBK_MAP_MARKERS,
+  MBK_PETS,
+} from "./content";
+import "./styles.css";
+
+const media = "/media/concepts/mayobridge-kennels";
+const defaultPet = "large";
+
+const chartSpan = MBK_CHART.end - MBK_CHART.start;
+const pct = (hours: number) => `${((hours / chartSpan) * 100).toFixed(3)}%`;
+const dayRows = MBK_DAY_ROWS.map((row) => ({
+  ...row,
+  bars: row.windows.map((w) => ({
+    left: pct(w.from - MBK_CHART.start),
+    width: pct(w.to - w.from),
+  })),
+}));
+const ticks = MBK_CHART_TICKS.map((tick) => ({ ...tick, left: pct(tick.hour - MBK_CHART.start) }));
+const windowsText = (id: string) =>
+  (MBK_DAY_ROWS.find((row) => row.id === id)?.windows ?? []).map((w) => w.label).join(", or ");
+---
+
+<ConceptLayout
+  title="Mayobridge Kennels | Boarding kennels, cattery and dog day care near Newry"
+  slug="mayobridge-kennels"
+  bodyClass="concept-page mbk-page"
+  businessName={MBK_CONTACT.businessName}
+  town="Newry"
+  bannerNote="The dog, cat, kennel sketch and kit pictures are illustrations standing in until photography is supplied. Prices and times are to be confirmed with the kennels before booking. Enquiries prepare a message for info@mayobridgekennels.com."
+>
+  <header class="mbk-header">
+    <div class="mbk-header-inner">
+      <a class="mbk-brand" href="#top">
+        <svg class="mbk-brand-mark" viewBox="0 0 48 48" aria-hidden="true" focusable="false">
+          <rect width="48" height="48" rx="16" fill="#0e3f41"></rect>
+          <ellipse cx="24" cy="30" rx="9" ry="7.5" fill="#f2a31a"></ellipse>
+          <circle cx="12.5" cy="22" r="4" fill="#fcf8ef"></circle>
+          <circle cx="20" cy="15" r="4" fill="#fcf8ef"></circle>
+          <circle cx="28" cy="15" r="4" fill="#fcf8ef"></circle>
+          <circle cx="35.5" cy="22" r="4" fill="#fcf8ef"></circle>
+        </svg>
+        <span class="mbk-brand-text">
+          <strong>Mayobridge Kennels</strong>
+          <span>Boarding kennels and cattery</span>
+        </span>
+      </a>
+
+      <nav class="mbk-nav" aria-label="Primary">
+        <a href="#planner">Plan a stay</a>
+        <a href="#day">Drop-off times</a>
+        <a href="#stays">Dogs and cats</a>
+        <a href="#included">What's included</a>
+        <a href="#find">Find us</a>
+      </nav>
+
+      <div class="mbk-header-actions">
+        <a class="mbk-tel" href={MBK_CONTACT.phoneHref}>{MBK_CONTACT.phone}</a>
+        <a class="mbk-btn mbk-btn-teal mbk-header-ask" href="#enquire">Enquire</a>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="mbk-hero" aria-labelledby="mbk-hero-title">
+      <div class="mbk-hero-copy">
+        <p class="mbk-eyebrow">Mayobridge, Newry</p>
+        <h1 id="mbk-hero-title">
+          A home from home<br />while <mark>you're away.</mark>
+        </h1>
+        <p class="mbk-hero-lead">
+          We're a small, family-run boarding kennels and cattery in the glorious countryside at
+          Mayobridge. Work out your pet's stay, then ring or email us to book.
+        </p>
+        <div class="mbk-hero-actions">
+          <a class="mbk-btn mbk-btn-gold" href={MBK_CONTACT.phoneHref}>
+            <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6.6 3h3l1.5 4.4-2 1.5a12 12 0 0 0 6 6l1.5-2 4.4 1.5v3a2.6 2.6 0 0 1-2.8 2.6C11 19.300 4.700 13 4 5.800A2.600 2.600 0 0 1 6.600 3z" fill="currentColor"></path></svg>
+            Ring {MBK_CONTACT.phone}
+          </a>
+          <a class="mbk-btn mbk-btn-line" href={MBK_CONTACT.emailHref}>
+            <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M3 6.500A2.500 2.500 0 0 1 5.500 4h13A2.500 2.500 0 0 1 21 6.500v11a2.500 2.500 0 0 1-2.500 2.500h-13A2.500 2.500 0 0 1 3 17.500zm2.300.300 6.700 5.400 6.700-5.400z" fill="currentColor" fill-rule="evenodd"></path></svg>
+            {MBK_CONTACT.email}
+          </a>
+        </div>
+        <ul class="mbk-hero-chips" aria-label="With every stay">
+          <li>Food and bedding included</li>
+          <li>Central heating</li>
+          <li>Vet on call 24 hours</li>
+        </ul>
+      </div>
+
+      <div class="mbk-hero-tool" id="planner">
+        <form class="mbk-planner" data-mbk-planner novalidate aria-labelledby="mbk-planner-title">
+          <div class="mbk-planner-head">
+            <h2 id="mbk-planner-title">Plan a stay</h2>
+            <p>Pick your pet and your dates.</p>
+          </div>
+
+          <fieldset class="mbk-fieldset">
+            <legend>Who is staying?</legend>
+            <div class="mbk-pets">
+              {MBK_PETS.map((pet) => (
+                <label class="mbk-pet">
+                  <input type="radio" name="mbk-pet" value={pet.id} checked={pet.id === defaultPet} />
+                  <span class="mbk-pet-box">
+                    <span class="mbk-pet-name">{pet.label}</span>
+                    <span class="mbk-pet-price">{pet.priceLabel}</span>
+                  </span>
+                </label>
+              ))}
+            </div>
+          </fieldset>
+
+          <div class="mbk-dates" data-mbk-dates>
+            <label class="mbk-field">
+              <span data-mbk-from-label>Drop-off</span>
+              <input type="date" name="mbk-from" data-mbk-from />
+            </label>
+            <label class="mbk-field" data-mbk-to-field>
+              <span>Collection</span>
+              <input type="date" name="mbk-to" data-mbk-to />
+            </label>
+          </div>
+
+          <div class="mbk-out" role="status" aria-live="polite" data-mbk-out>
+            <p class="mbk-out-kicker" data-mbk-out-kicker>Your stay</p>
+            <p class="mbk-out-total" data-mbk-out-total>Choose your dates</p>
+            <p class="mbk-out-sum" data-mbk-out-sum>
+              We'll count the nights and show the times you can drop off and collect.
+            </p>
+            <dl class="mbk-out-times" data-mbk-out-times>
+              <div>
+                <dt>Monday to Saturday</dt>
+                <dd>{windowsText("monsat")}</dd>
+              </div>
+              <div>
+                <dt>Sunday</dt>
+                <dd>{windowsText("sun")}</dd>
+              </div>
+            </dl>
+            <p class="mbk-out-note" data-mbk-out-note>
+              Our prices include food and bedding. We confirm the price when you book.
+            </p>
+          </div>
+
+          <button type="button" class="mbk-btn mbk-btn-teal mbk-planner-send" data-mbk-send>
+            Ask about these dates
+          </button>
+          <p class="mbk-planner-more">
+            More than one pet? Tell us in your message and we'll price the stay together.
+          </p>
+        </form>
+      </div>
+    </section>
+
+    <section class="mbk-day" id="day" aria-labelledby="mbk-day-title">
+      <div class="mbk-wrap">
+        <div class="mbk-section-head">
+          <h2 id="mbk-day-title">A day at the kennels.</h2>
+          <p>
+            We're here for drop-off and collection twice a day, seven days a week. Plan to arrive
+            inside one of these times.
+          </p>
+        </div>
+
+        <div class="mbk-day-grid">
+          <div class="mbk-chart">
+            <h3 class="mbk-chart-title">Drop-off and collection times</h3>
+            {dayRows.map((row) => (
+              <div class="mbk-chart-row" data-mbk-row={row.id}>
+                <div class="mbk-chart-rowhead">
+                  <h4>{row.name}</h4>
+                  <span class="mbk-chart-tag" data-mbk-row-tag hidden></span>
+                </div>
+                <div class="mbk-track" aria-hidden="true">
+                  {ticks.map((tick) => (
+                    <span class="mbk-track-tick" style={`left:${tick.left}`}></span>
+                  ))}
+                  {row.bars.map((bar) => (
+                    <span class="mbk-track-bar" style={`left:${bar.left};width:${bar.width}`}></span>
+                  ))}
+                </div>
+                <ul class="mbk-chart-times">
+                  {row.windows.map((w, index) => (
+                    <li>
+                      <span class="mbk-chart-part">{index === 0 ? "Morning" : "Evening"}</span>
+                      {w.label}
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            ))}
+            <div class="mbk-track-scale" aria-hidden="true">
+              {ticks.map((tick) => (
+                <span style={`left:${tick.left}`}>{tick.label}</span>
+              ))}
+            </div>
+          </div>
+
+          <ul class="mbk-day-notes">
+            {MBK_DAY_NOTES.map((note) => (
+              <li>
+                <span class="mbk-day-icon" aria-hidden="true">
+                  {note.icon === "space" && (
+                    <svg viewBox="0 0 32 32" focusable="false"><path d="M5 15 16 6l11 9v10a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2z" fill="none" stroke="currentColor" stroke-width="2.600" stroke-linejoin="round"></path><path d="M12.500 27v-6a3.500 3.500 0 0 1 7 0v6" fill="none" stroke="currentColor" stroke-width="2.600"></path></svg>
+                  )}
+                  {note.icon === "walk" && (
+                    <svg viewBox="0 0 32 32" focusable="false"><path d="M3 24c5-9 8-9 12-3 3-7 7-8 14 3" fill="none" stroke="currentColor" stroke-width="2.600" stroke-linecap="round" stroke-linejoin="round"></path><circle cx="23" cy="9" r="3.500" fill="currentColor"></circle></svg>
+                  )}
+                  {note.icon === "play" && (
+                    <svg viewBox="0 0 32 32" focusable="false"><circle cx="16" cy="16" r="10.500" fill="none" stroke="currentColor" stroke-width="2.600"></circle><path d="M7.500 11c5 3 12 3 17 0M7.500 21c5-3 12-3 17 0" fill="none" stroke="currentColor" stroke-width="2.600" stroke-linecap="round"></path></svg>
+                  )}
+                  {note.icon === "vet" && (
+                    <svg viewBox="0 0 32 32" focusable="false"><path d="M13 5h6v8h8v6h-8v8h-6v-8H5v-6h8z" fill="none" stroke="currentColor" stroke-width="2.600" stroke-linejoin="round"></path></svg>
+                  )}
+                </span>
+                <div>
+                  <h3>{note.title}</h3>
+                  <p>{note.detail}</p>
+                </div>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="mbk-stays" id="stays" aria-labelledby="mbk-stays-title">
+      <div class="mbk-wrap">
+        <div class="mbk-section-head">
+          <h2 id="mbk-stays-title">Dogs, cats and day visitors.</h2>
+          <p>Long stays and short ones, a day while you're at work, and microchipping too.</p>
+        </div>
+
+        <div class="mbk-stay-grid">
+          <article class="mbk-card mbk-card-dogs">
+            <div class="mbk-card-body">
+              <h3>Dog boarding</h3>
+              <p>
+                Every dog has its own space in a kennel complex with its own central heating. Dogs
+                are exercised in the tranquil surrounds of the Mourne countryside, with daily walks
+                and quality play-time off the lead, supervised, in our large exercise areas.
+              </p>
+              <p>
+                We take long and short term boarders, and you're welcome to bring bedding, toys and
+                food from home.
+              </p>
+              <dl class="mbk-rates">
+                <div>
+                  <dt>Large to extra large dogs</dt>
+                  <dd>£15 a night</dd>
+                </div>
+                <div>
+                  <dt>Small to medium dogs</dt>
+                  <dd>£12 a night</dd>
+                </div>
+              </dl>
+              <a class="mbk-btn mbk-btn-teal" href="#planner" data-mbk-pick="large">Plan a dog's stay</a>
+            </div>
+            <div class="mbk-card-art">
+              <figure class="mbk-plate">
+                <img
+                  src={`${media}/dog-at-rest.svg`}
+                  alt="A dog asleep on a round bed beside a window"
+                  width="720"
+                  height="480"
+                  loading="lazy"
+                  decoding="async"
+                />
+                <figcaption>Illustration: settled in after a day out in the fields</figcaption>
+              </figure>
+              <figure class="mbk-plate">
+                <img
+                  src={`${media}/kennel-plan.svg`}
+                  alt="An overhead sketch of a kennel with a bed, two bowls, a ball and a trail of paw prints"
+                  width="720"
+                  height="480"
+                  loading="lazy"
+                  decoding="async"
+                />
+                <figcaption>Illustration: a space of their own. A sketch, not a plan of our kennels</figcaption>
+              </figure>
+            </div>
+          </article>
+
+          <article class="mbk-card mbk-card-cats">
+            <figure class="mbk-plate">
+              <img
+                src={`${media}/cat-at-rest.svg`}
+                alt="A cat curled up asleep on a cushion"
+                width="720"
+                height="480"
+                loading="lazy"
+                decoding="async"
+              />
+              <figcaption>Illustration: a quiet corner in the cattery</figcaption>
+            </figure>
+            <div class="mbk-card-body">
+              <h3>The cattery</h3>
+              <p>
+                Our cattery is centrally heated, with a sleeping area and a covered outside exercise
+                area for every stay.
+              </p>
+              <p>Ask us for the current cattery rate when you get in touch.</p>
+              <a class="mbk-text-link" href="#enquire" data-mbk-topic="Cattery">Ask about the cattery</a>
+            </div>
+          </article>
+
+          <div class="mbk-stay-side">
+            <article class="mbk-card mbk-card-mini">
+              <h3>Dog day care</h3>
+              <p>
+                A same-day drop-off and collection service, for the days you can't be at home.
+              </p>
+              <p class="mbk-mini-rate"><strong>£12</strong> per day care dog</p>
+              <a class="mbk-text-link" href="#planner" data-mbk-pick="daycare">Check a day</a>
+            </article>
+            <article class="mbk-card mbk-card-mini mbk-card-chip">
+              <h3>Microchipping</h3>
+              <p>
+                We offer a fully certified microchipping service. Ask us about the price and a time
+                that suits.
+              </p>
+              <a class="mbk-text-link" href="#enquire" data-mbk-topic="Microchipping">Ask about microchipping</a>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="mbk-included" id="included" aria-labelledby="mbk-included-title">
+      <div class="mbk-wrap mbk-included-grid">
+        <div class="mbk-included-main">
+          <h2 id="mbk-included-title">Included in your stay.</h2>
+          <p class="mbk-included-lead">One nightly price, with nothing to add for the everyday things.</p>
+          <ul class="mbk-checklist">
+            {MBK_INCLUDED.map((item) => (
+              <li>
+                <svg viewBox="0 0 28 28" aria-hidden="true" focusable="false"><circle cx="14" cy="14" r="14" fill="#f2a31a"></circle><path d="m8 14.500 4 4 8-9" fill="none" stroke="#082c2e" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"></path></svg>
+                <span>
+                  <strong>{item.title}</strong>
+                  {item.detail}
+                </span>
+              </li>
+            ))}
+          </ul>
+        </div>
+
+        <aside class="mbk-own" aria-labelledby="mbk-own-title">
+          <figure class="mbk-own-art">
+            <img
+              src={`${media}/stay-kit.svg`}
+              alt="A dog lead, a food bowl and a folded stack of blankets"
+              width="720"
+              height="300"
+              loading="lazy"
+              decoding="async"
+            />
+            <figcaption>Illustration: lead, bowl and bedding</figcaption>
+          </figure>
+          <h3 id="mbk-own-title">Bringing your own</h3>
+          <p>
+            You're welcome to bring your pet's own food, and a dog's own bedding and toys. Our
+            price is inclusive of food and bedding, so we can't offer a reduction when you feed
+            your own.
+          </p>
+          <dl class="mbk-tariff">
+            {MBK_PETS.map((pet) => (
+              <div>
+                <dt>{pet.id === "cat" ? "Cats" : `${pet.label}s`}</dt>
+                <dd>{pet.id === "cat" ? "Ask us" : pet.priceLabel}</dd>
+              </div>
+            ))}
+          </dl>
+          <p class="mbk-own-note">We confirm the price when you book.</p>
+        </aside>
+      </div>
+    </section>
+
+    <section class="mbk-find" id="find" aria-labelledby="mbk-find-title">
+      <div class="mbk-wrap">
+        <div class="mbk-section-head">
+          <h2 id="mbk-find-title">Find us on Desert Road.</h2>
+          <p>We're in the countryside at Mayobridge, to the east of Newry.</p>
+        </div>
+        <LocalAreaMap
+          id="mbk-map"
+          kicker="Where we are"
+          businessName={MBK_CONTACT.businessName}
+          address={MBK_CONTACT.address}
+          lat={MBK_CONTACT.lat}
+          lon={MBK_CONTACT.lon}
+          tone="light"
+          spanKm={19}
+          mapHref={MBK_CONTACT.mapsHref}
+          markers={MBK_MAP_MARKERS}
+        />
+      </div>
+    </section>
+
+    <section class="mbk-enquire" id="enquire" aria-labelledby="mbk-enquire-title">
+      <div class="mbk-wrap mbk-enquire-grid">
+        <div class="mbk-enquire-copy">
+          <h2 id="mbk-enquire-title">Book a stay or ask us anything.</h2>
+          <p>
+            Tell us about your pet and your dates. We'll come back to you to confirm the booking and
+            the price.
+          </p>
+          <dl class="mbk-contact">
+            <div>
+              <dt>Phone</dt>
+              <dd><a href={MBK_CONTACT.phoneHref}>{MBK_CONTACT.phone}</a></dd>
+            </div>
+            <div>
+              <dt>Email</dt>
+              <dd><a href={MBK_CONTACT.emailHref}>{MBK_CONTACT.email}</a></dd>
+            </div>
+            <div>
+              <dt>Address</dt>
+              <dd>{MBK_CONTACT.address}</dd>
+            </div>
+            <div>
+              <dt>Drop-off and collection</dt>
+              <dd>
+                {MBK_DAY_ROWS.map((row) => (
+                  <span class="mbk-contact-line">
+                    <strong>{row.name}:</strong> {row.windows.map((w) => w.label).join(" and ")}
+                  </span>
+                ))}
+              </dd>
+            </div>
+          </dl>
+        </div>
+
+        <form class="mbk-form" data-mbk-form novalidate>
+          <p class="mbk-form-hint" role="status" aria-live="polite" data-mbk-form-hint></p>
+          <div class="mbk-form-row">
+            <label class="mbk-field">
+              <span>Your name</span>
+              <input type="text" name="name" required autocomplete="name" data-mbk-name />
+            </label>
+            <label class="mbk-field">
+              <span>Email or phone</span>
+              <input type="text" name="contact" required autocomplete="email" />
+            </label>
+          </div>
+          <div class="mbk-form-row">
+            <label class="mbk-field">
+              <span>What it's about</span>
+              <select name="topic" data-mbk-topic-select>
+                {MBK_ENQUIRY_TOPICS.map((topic) => (
+                  <option value={topic}>{topic}</option>
+                ))}
+              </select>
+            </label>
+            <label class="mbk-field">
+              <span>Your pet's name and breed</span>
+              <input type="text" name="pet" placeholder="Bran, a collie cross" />
+            </label>
+          </div>
+          <label class="mbk-field">
+            <span>Dates, and anything we should know</span>
+            <textarea name="notes" rows="7" data-mbk-notes></textarea>
+          </label>
+          <button type="submit" class="mbk-btn mbk-btn-gold">Prepare my enquiry</button>
+          <p class="mbk-form-status" role="status" aria-live="polite" data-mbk-status-line></p>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer class="mbk-footer">
+    <div class="mbk-wrap mbk-footer-inner">
+      <div>
+        <strong class="mbk-footer-brand">{MBK_CONTACT.businessName}</strong>
+        <p>{MBK_CONTACT.address}</p>
+      </div>
+      <div class="mbk-footer-links">
+        <a href={MBK_CONTACT.phoneHref}>{MBK_CONTACT.phone}</a>
+        <a href={MBK_CONTACT.emailHref}>{MBK_CONTACT.email}</a>
+        <a href="#planner">Plan a stay</a>
+        <a href={MBK_CONTACT.mapsHref} rel="noopener noreferrer">Directions</a>
+      </div>
+    </div>
+  </footer>
+
+  <script
+    is:inline
+    define:vars={{
+      MBK_PETS,
+      MBK_DAY_ROWS,
+      MBK_EMAIL: MBK_CONTACT.email,
+      MBK_PHONE: MBK_CONTACT.phone,
+      MBK_START_PET: defaultPet,
+    }}
+  >
+    (() => {
+      const planner = document.querySelector("[data-mbk-planner]");
+      const fromInput = document.querySelector("[data-mbk-from]");
+      const toInput = document.querySelector("[data-mbk-to]");
+      const toField = document.querySelector("[data-mbk-to-field]");
+      const fromLabel = document.querySelector("[data-mbk-from-label]");
+      const datesBox = document.querySelector("[data-mbk-dates]");
+      const outKicker = document.querySelector("[data-mbk-out-kicker]");
+      const outTotal = document.querySelector("[data-mbk-out-total]");
+      const outSum = document.querySelector("[data-mbk-out-sum]");
+      const outTimes = document.querySelector("[data-mbk-out-times]");
+      const outNote = document.querySelector("[data-mbk-out-note]");
+      const outBox = document.querySelector("[data-mbk-out]");
+      const sendBtn = document.querySelector("[data-mbk-send]");
+      const form = document.querySelector("[data-mbk-form]");
+      const formHint = document.querySelector("[data-mbk-form-hint]");
+      const statusLine = document.querySelector("[data-mbk-status-line]");
+      const topicSelect = document.querySelector("[data-mbk-topic-select]");
+      const notesField = document.querySelector("[data-mbk-notes]");
+      const nameField = document.querySelector("[data-mbk-name]");
+      const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      if (!planner || !fromInput || !toInput) return;
+
+      const DAY_MS = 86400000;
+      const state = { pet: MBK_START_PET };
+
+      const pad = (n) => String(n).padStart(2, "0");
+      const toIso = (ms) => {
+        const d = new Date(ms);
+        return `${d.getUTCFullYear()}-${pad(d.getUTCMonth() + 1)}-${pad(d.getUTCDate())}`;
+      };
+      /* Dates are handled as UTC midnights so a clock change never costs a night. */
+      const parseIso = (value) => {
+        const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(value || "");
+        if (!m) return null;
+        const ms = Date.UTC(Number(m[1]), Number(m[2]) - 1, Number(m[3]));
+        return Number.isNaN(ms) ? null : ms;
+      };
+      const now = new Date();
+      const todayMs = Date.UTC(now.getFullYear(), now.getMonth(), now.getDate());
+      const dateParts = new Intl.DateTimeFormat("en-GB", {
+        weekday: "long",
+        day: "numeric",
+        month: "long",
+        year: "numeric",
+        timeZone: "UTC",
+      });
+      /* "Friday 5 March 2027", without the comma some browsers add. */
+      const longDate = {
+        format: (ms) => {
+          const got = {};
+          dateParts.formatToParts(ms).forEach((part) => {
+            got[part.type] = part.value;
+          });
+          return `${got.weekday} ${got.day} ${got.month} ${got.year}`;
+        },
+      };
+      const rowFor = (ms) => {
+        const id = new Date(ms).getUTCDay() === 0 ? "sun" : "monsat";
+        return MBK_DAY_ROWS.find((row) => row.id === id);
+      };
+      const windowsOf = (ms) => rowFor(ms).windows.map((w) => w.label).join(", or ");
+      const pounds = (n) => `£${n}`;
+      const nightsText = (n) => (n === 1 ? "1 night" : `${n} nights`);
+
+      /* Start a week out with a three-night stay, so the sums show straight away. */
+      fromInput.min = toIso(todayMs);
+      toInput.min = toIso(todayMs);
+      if (!fromInput.value) fromInput.value = toIso(todayMs + 7 * DAY_MS);
+      if (!toInput.value) toInput.value = toIso(todayMs + 10 * DAY_MS);
+
+      /* Work the stay out from the published tariff and times only. */
+      const compute = () => {
+        const pet = MBK_PETS.find((p) => p.id === state.pet) || MBK_PETS[0];
+        const from = parseIso(fromInput.value);
+        const to = parseIso(toInput.value);
+        const daycare = pet.id === "daycare";
+        const result = { pet, from, to, daycare, ok: false, nights: 0, total: null, problem: "" };
+
+        if (from === null) {
+          result.problem = daycare ? "Choose the day you have in mind." : "Choose a drop-off date.";
+          return result;
+        }
+        if (from < todayMs) {
+          result.problem = "That date has passed. Choose a day from today on.";
+          return result;
+        }
+        if (daycare) {
+          result.ok = true;
+          result.total = pet.rate;
+          return result;
+        }
+        if (to === null) {
+          result.problem = "Choose a collection date.";
+          return result;
+        }
+        if (to <= from) {
+          result.problem =
+            "Collection needs to be at least one night after drop-off. For a same-day visit, choose the day care dog.";
+          return result;
+        }
+        result.ok = true;
+        result.nights = Math.round((to - from) / DAY_MS);
+        result.total = pet.rate === null ? null : result.nights * pet.rate;
+        return result;
+      };
+
+      const timeRow = (term, ms) => {
+        const div = document.createElement("div");
+        const dt = document.createElement("dt");
+        dt.textContent = `${term} ${longDate.format(ms)}`;
+        const dd = document.createElement("dd");
+        dd.textContent = windowsOf(ms);
+        div.append(dt, dd);
+        return div;
+      };
+
+      let latest = null;
+
+      const markRows = (result) => {
+        document.querySelectorAll("[data-mbk-row]").forEach((rowEl) => {
+          const tag = rowEl.querySelector("[data-mbk-row-tag]");
+          const labels = [];
+          if (result.ok) {
+            const id = rowEl.dataset.mbkRow;
+            if (result.daycare) {
+              if (rowFor(result.from).id === id) labels.push("Your day care day");
+            } else {
+              const fromHere = rowFor(result.from).id === id;
+              const toHere = rowFor(result.to).id === id;
+              if (fromHere && toHere) labels.push("Your drop-off and collection days");
+              else if (fromHere) labels.push("Your drop-off day");
+              else if (toHere) labels.push("Your collection day");
+            }
+          }
+          rowEl.classList.toggle("is-picked", labels.length > 0);
+          if (tag) {
+            tag.textContent = labels.join("");
+            tag.hidden = labels.length === 0;
+          }
+        });
+      };
+
+      const render = () => {
+        const result = compute();
+        latest = result;
+        const { pet, daycare } = result;
+
+        if (toField) toField.hidden = daycare;
+        if (datesBox) datesBox.classList.toggle("is-single", daycare);
+        if (fromLabel) fromLabel.textContent = daycare ? "Day" : "Drop-off";
+        if (outBox) outBox.classList.toggle("is-problem", !result.ok);
+        if (sendBtn) sendBtn.disabled = !result.ok;
+        markRows(result);
+
+        if (!result.ok) {
+          outKicker.textContent = "Your stay";
+          outTotal.textContent = "Check your dates";
+          outSum.textContent = result.problem;
+          outTimes.replaceChildren();
+          outTimes.hidden = true;
+          outNote.textContent = "";
+          return;
+        }
+
+        outTimes.hidden = false;
+        if (daycare) {
+          outKicker.textContent = "Day care estimate";
+          outTotal.textContent = pounds(result.total);
+          outSum.textContent = `One day of day care for a dog, dropped off and collected the same day.`;
+          outTimes.replaceChildren(timeRow("Drop off and collect on", result.from));
+          outNote.textContent = "This is an estimate. We confirm the price when you book.";
+        } else if (result.total === null) {
+          outKicker.textContent = "Your cat's stay";
+          outTotal.textContent = nightsText(result.nights);
+          outSum.textContent = "Ask us for the current cattery rate and we'll price the stay for you.";
+          outTimes.replaceChildren(timeRow("Drop off on", result.from), timeRow("Collect on", result.to));
+          outNote.textContent = "Food and bedding are included in our prices.";
+        } else {
+          outKicker.textContent = `Estimate for ${nightsText(result.nights)}`;
+          outTotal.textContent = pounds(result.total);
+          outSum.textContent = `${nightsText(result.nights)} at ${pounds(pet.rate)} a night for ${pet.phrase}.`;
+          outTimes.replaceChildren(timeRow("Drop off on", result.from), timeRow("Collect on", result.to));
+          outNote.textContent =
+            "This is an estimate, with food and bedding included. We confirm the price when you book.";
+        }
+      };
+
+      const setPet = (id) => {
+        const input = planner.querySelector(`input[name="mbk-pet"][value="${id}"]`);
+        if (!input) return;
+        input.checked = true;
+        state.pet = id;
+        render();
+      };
+
+      planner.addEventListener("change", (event) => {
+        const input = event.target;
+        if (!(input instanceof HTMLInputElement)) return;
+        if (input.name === "mbk-pet") state.pet = input.value;
+        /* Keep collection after drop-off when the drop-off date moves past it. */
+        if (input === fromInput) {
+          const from = parseIso(fromInput.value);
+          const to = parseIso(toInput.value);
+          if (from !== null && (to === null || to <= from)) toInput.value = toIso(from + DAY_MS);
+        }
+        render();
+      });
+      planner.addEventListener("submit", (event) => event.preventDefault());
+
+      const checked = planner.querySelector('input[name="mbk-pet"]:checked');
+      if (checked) state.pet = checked.value;
+      render();
+
+      const goToForm = () => {
+        document.getElementById("enquire")?.scrollIntoView({ behavior: reduceMotion ? "auto" : "smooth" });
+        nameField?.focus({ preventScroll: true });
+      };
+
+      const summaryLines = (result) => {
+        const lines = [`Staying: ${result.pet.label}`];
+        if (result.daycare) {
+          lines.push(`Day: ${longDate.format(result.from)} (${windowsOf(result.from)})`);
+          lines.push(`Estimate: ${pounds(result.total)}, to be confirmed`);
+        } else {
+          lines.push(`Drop-off: ${longDate.format(result.from)} (${windowsOf(result.from)})`);
+          lines.push(`Collection: ${longDate.format(result.to)} (${windowsOf(result.to)})`);
+          lines.push(`Nights: ${result.nights}`);
+          lines.push(
+            result.total === null
+              ? "Price: please send me the current cattery rate"
+              : `Estimate: ${pounds(result.total)} (${nightsText(result.nights)} at ${pounds(result.pet.rate)}), to be confirmed`,
+          );
+        }
+        return lines;
+      };
+
+      sendBtn?.addEventListener("click", () => {
+        if (!latest || !latest.ok) return;
+        if (topicSelect) {
+          topicSelect.value = latest.pet.topic;
+          topicSelect.dispatchEvent(new Event("change", { bubbles: true }));
+        }
+        if (notesField) notesField.value = summaryLines(latest).join("\n");
+        if (formHint) {
+          formHint.textContent = "Your pet and dates are filled in below. Add your name and how to reach you.";
+        }
+        goToForm();
+      });
+
+      document.querySelectorAll("a[data-mbk-pick]").forEach((link) => {
+        link.addEventListener("click", () => setPet(link.dataset.mbkPick));
+      });
+
+      document.querySelectorAll("a[data-mbk-topic]").forEach((link) => {
+        link.addEventListener("click", () => {
+          if (!topicSelect) return;
+          topicSelect.value = link.dataset.mbkTopic;
+          topicSelect.dispatchEvent(new Event("change", { bubbles: true }));
+        });
+      });
+
+      form?.addEventListener("submit", (event) => {
+        event.preventDefault();
+        if (!form.reportValidity()) return;
+        const fd = new FormData(form);
+        const name = String(fd.get("name") || "").trim();
+        const topic = String(fd.get("topic") || "Something else");
+        const subject = `Enquiry: ${topic} (${name})`;
+        const body = [
+          `Name: ${name}`,
+          `Reply to: ${String(fd.get("contact") || "").trim()}`,
+          `About: ${topic}`,
+          `Pet: ${String(fd.get("pet") || "").trim() || "Not given"}`,
+          "",
+          String(fd.get("notes") || "").trim() || "No further details.",
+        ].join("\n");
+
+        const ev = new CustomEvent("mm:enquiry", {
+          cancelable: true,
+          detail: {
+            to: MBK_EMAIL,
+            subject,
+            body,
+            url: `mailto:${MBK_EMAIL}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`,
+          },
+        });
+        const notHandled = window.dispatchEvent(ev);
+        if (notHandled && statusLine) {
+          statusLine.textContent = `Your enquiry is ready for ${MBK_EMAIL}. You can also ring us on ${MBK_PHONE}.`;
+        }
+      });
+    })();
+  </script>
+</ConceptLayout>

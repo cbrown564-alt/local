@@ -28,6 +28,17 @@ export const conceptOgCards: Record<string, string> = {
   "imagine-belfast": "/media/og/imagine-belfast.jpg",
   "cathedral-quarter-arts-festival": "/media/og/cathedral-quarter-arts-festival.jpg",
   "artsekta": "/media/og/artsekta.jpg",
+  // Wave 14 NMDDC concepts
+  "mourne-textiles": "/media/og/mourne-textiles.jpg",
+  "killowen-distillery": "/media/og/killowen-distillery.jpg",
+  "joseph-walls": "/media/og/joseph-walls.jpg",
+  "sheepbridge-newry": "/media/og/sheepbridge-newry.jpg",
+  "mayobridge-kennels": "/media/og/mayobridge-kennels.jpg",
+  "currans-bar": "/media/og/currans-bar.jpg",
+  "bluebell-lane-glamping": "/media/og/bluebell-lane-glamping.jpg",
+  "white-blossom-bridal": "/media/og/white-blossom-bridal.jpg",
+  "nicola-campbell-school-of-ballet": "/media/og/nicola-campbell-school-of-ballet.jpg",
+  "mark-skip-hire": "/media/og/mark-skip-hire.jpg",
   // Wave 13 NMDDC concepts (10)
   "seaforde-gardens": "/media/og/seaforde-gardens.jpg",
   "cranfield-alpacas": "/media/og/cranfield-alpacas.jpg",

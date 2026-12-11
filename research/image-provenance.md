@@ -3766,6 +3766,85 @@ Wave 13 was initially scaffolded on 10 December 2026 with hand-authored SVG illu
 
 - `public/media/portfolio/` — one 640×360 WebP per concept route, captured by `tools/pipeline/build-portfolio.mjs` from the built site (first captured 11 Dec 2026). Each is a screenshot of that concept's own opening screen with the studio banner hidden, so it carries whatever imagery the concept carries, including AI-generated visualisations; the source and status of that imagery is recorded under the concept's own entry above, not here. The tiles are derived: nothing in them is authored or generated separately, and a concept whose imagery is withdrawn needs its tile recaptured. The wall states in its visible layer that every site is an independent concept and not the business's own website.
 
+## Wave 14 — NMDDC Illustrated Concept Wave (10–11 December 2026)
+
+Wave 14 ships no generated raster imagery, no photography and no image-model output. Every asset below is a hand-authored SVG illustration written as markup in the coding sessions of 10–11 December 2026. No image model, tracing source or third-party artwork was used. They are placeholders standing in until each business supplies photography, and layouts and likenesses are stylised, not surveyed or drawn from life. Disclosed visibly on every concept in the `ConceptLayout` `bannerNote` and in on-page "Illustration: …" captions.
+
+### Mourne Textiles (`mourne-textiles`, Rostrevor)
+
+- `public/media/concepts/mourne-textiles/swatch-herringbone.svg` — charcoal and cream herringbone tile; hero grid cell. Generic weave pattern, not a reproduction of any Mourne Textiles cloth.
+- `public/media/concepts/mourne-textiles/swatch-tweed.svg` — oatmeal twill with rust, mustard, slate and charcoal flecks; hero grid cell. Generic tweed, not a named product or colourway.
+- `public/media/concepts/mourne-textiles/swatch-check.svg` — cream cloth with charcoal, mustard and rust check; hero grid cell. Generic check, not the Mourne Check design.
+- `public/media/concepts/mourne-textiles/swatch-plain.svg` — slate and cream plain weave; hero grid cell. Schematic over-one-under-one diagram, not to scale.
+- `public/media/concepts/mourne-textiles/handloom.svg` — side-elevation line drawing of a floor loom with bench; workshops band. Generic stylised loom, not a survey of the mill's looms.
+- `public/media/concepts/mourne-textiles/shuttle.svg` — boat shuttle from above with bobbins; story band. Generic stylised tools, not the mill's own equipment.
+
+### Killowen Distillery (`killowen-distillery`, Rostrevor)
+
+- `public/media/concepts/killowen-distillery/pot-still.svg` — line illustration of a flame-fired copper pot still on a brick firebox with lyne arm, worm tub and spirit can; inlined in the hero. Generic sketch of the method, not to scale, not a likeness of the distillery's stills or premises.
+- `public/media/concepts/killowen-distillery/worm-tub-section.svg` — numbered cross-section of a worm tub with copper coil in water; inlined in the stills band. Schematic, not to scale, not the real equipment.
+- `public/media/concepts/killowen-distillery/cask-ends.svg` — three cask heads, pale to dark oak; spirits band. Generic casks, not the distillery's own.
+- `public/media/concepts/killowen-distillery/bottle-row.svg` — four plain bottle silhouettes and a small can on a shelf; spirits band. Generic shapes, no real labels, bottles or logo.
+
+### Joseph Walls (`joseph-walls`, Hilltown)
+
+- `public/media/concepts/joseph-walls/bag-stack.svg` — green, kraft and yellow unbranded bags on two pallets with a sack truck; hero. Generic stock, no real brands or products, not the real store.
+- `public/media/concepts/joseph-walls/soil-auger.svg` — cross-section of an auger in grass and soil, a sample bag and a W walking pattern; soil band. Schematic, no depths or figures, not a sampling protocol.
+- `public/media/concepts/joseph-walls/ear-tags.svg` — flag tag, button tag, stick reader and a tagged ear; tag sheet. Generic pictogram, not Shearwell product artwork, no real tag numbers.
+- `public/media/concepts/joseph-walls/yard-plan.svg` — plan of a merchant's yard (counter, bagged goods, bulk bays, loading lane, lorry, gate); stores band. Generic layout, not to scale, not a survey of Hilltown or Clough.
+
+### The Sheepbridge Family Entertainment Centre (`sheepbridge-newry`, Newry)
+
+- `public/media/concepts/sheepbridge-newry/lane-hero.svg` — one-point-perspective glow lanes with ten pins, lane arrows, lit gutters and a ball; inlined full-bleed in the hero. Generic lane scene, not a survey or likeness of the Sheepbridge hall, not to scale.
+- `public/media/concepts/sheepbridge-newry/ball-and-pin.svg` — ball rolling at two pins; bowling card. Generic pictogram.
+- `public/media/concepts/sheepbridge-newry/blaster.svg` — laser-tag blaster with beam and ringed planet; laser tag card. Generic pictogram, not their equipment.
+- `public/media/concepts/sheepbridge-newry/vr-headset.svg` — headset over a grid; VR card. Generic pictogram, not a product drawing.
+- `public/media/concepts/sheepbridge-newry/pin-deck.svg` — top-view ten-pin rack beside score frames; parties band. Generic motif, not a real scorecard.
+
+### Mayobridge Kennels (`mayobridge-kennels`, Mayobridge)
+
+- `public/media/concepts/mayobridge-kennels/dog-at-rest.svg` — dog silhouette asleep on a round bed by a window; dog boarding card. Generic dog and room, not a real animal or the real premises.
+- `public/media/concepts/mayobridge-kennels/cat-at-rest.svg` — cat silhouette curled on a cushion on a shelf; cattery card. Generic cat and setting, not the real cattery.
+- `public/media/concepts/mayobridge-kennels/kennel-plan.svg` — overhead sketch of a kennel with bed, bowls, radiator, ball and paw trail; dog boarding card. Invented layout, not to scale, not a plan of the real kennels.
+- `public/media/concepts/mayobridge-kennels/stay-kit.svg` — lead, bowl and folded bedding pictograms; "Bringing your own" card. Generic objects.
+
+### Curran's Bar & Seafood Steakhouse (`currans-bar`, Chapeltown, Ardglass)
+
+- `public/media/concepts/currans-bar/harbour-quay.svg` — line scene of a stone quay with beacon, lobster pots, a fishing boat, a punt and a distant sail; hero band. Generic harbour scene, not Ardglass harbour or any real quay.
+- `public/media/concepts/currans-bar/langoustine.svg` — line drawing of a langoustine; bill of fare card head. Generic animal, not a dish as served.
+- `public/media/concepts/currans-bar/mussel-shell.svg` — open mussel shell with a herb sprig; bill of fare card head. Generic, not a dish as served.
+- `public/media/concepts/currans-bar/porter-bottle.svg` — old stout bottle with a blank label beside a filled glass; house history band. Generic bottle, not a real bottle or label, not a current product.
+- `public/media/concepts/currans-bar/plate-ornament.svg` — plate between fork and knife; planner docket, decorative, empty alt.
+
+### Bluebell Lane Glamping (`bluebell-lane-glamping`, Mullaghbawn)
+
+- `public/media/concepts/bluebell-lane-glamping/woodland-hero.svg` — dusk woodland with trunks, bluebell carpet, a lit pod and shepherd's hut and a mountain ridge behind; inlined full-bleed hero. Generic scene, not the real site, units or Slieve Gullion's actual profile.
+- `public/media/concepts/bluebell-lane-glamping/site-plan.svg` — numbered schematic of unit types along a lane; "where you'll sleep" band. A diagram, not to scale and not a map of the site; positions and counts are invented.
+- `public/media/concepts/bluebell-lane-glamping/woodturning-bowl.svg` — a bowl on a lathe with gouge and shavings; craft band. Generic lathe, not the real studio or work.
+- `public/media/concepts/bluebell-lane-glamping/willow-basket.svg` — a part-woven willow basket with loose rods; craft band. Generic basket, not a real product.
+
+### White Blossom Bridal (`white-blossom-bridal`, Warrenpoint)
+
+- `public/media/concepts/white-blossom-bridal/arch-gown.svg` — line drawing of a plain V-neck gown with a train on a dress form inside an arch, with a blossom branch; hero plate. Generic silhouette, not a real designer gown, not the real shop interior.
+- `public/media/concepts/white-blossom-bridal/hanger-rail.svg` — five generic gown shapes on a rail; appointment band. Invented silhouettes, not stock held by the shop or any designer's gowns.
+- `public/media/concepts/white-blossom-bridal/blossom-sprig.svg` — small blossom sprig; decorative, empty alt. Not the business's logo.
+- `public/media/concepts/white-blossom-bridal/ring-ribbon.svg` — two rings and a ribbon bow; decorative, empty alt.
+
+### Nicola Campbell School of Ballet (`nicola-campbell-school-of-ballet`, Downpatrick)
+
+- `public/media/concepts/nicola-campbell-school-of-ballet/ballet-shoes.svg` — pair of rose satin pointe shoes hanging by their ribbons; hero week plate. Generic shoes, not the school's or any pupil's.
+- `public/media/concepts/nicola-campbell-school-of-ballet/barre-and-mirror.svg` — line scene of a double barre on a mirrored wall with a wooden floor; term band. Generic studio, not any of the real halls; no people.
+- `public/media/concepts/nicola-campbell-school-of-ballet/five-positions.svg` — five pairs of footprints from above, first to fifth position; classes band. Schematic, not to scale, not a teaching reference.
+- `public/media/concepts/nicola-campbell-school-of-ballet/rosette.svg` — small rosette ornament; decorative, empty alt. Not a real award or exam result.
+
+### Mark Skip Hire (`mark-skip-hire`, Kilkeel)
+
+- `public/media/concepts/mark-skip-hire/size-lineup.svg` — side-elevation line-up of skip bag, 4-, 6- and 12-yard skips and a van on one baseline with an adult figure; hero, mobile rows and matcher result. Sizes in proportion by capacity (cube-root scaling from a generic skip shape), not measured drawings; van and figure are generic.
+- `public/media/concepts/mark-skip-hire/not-accepted.svg` — nine struck-through pictograms (fridge, asbestos sheet, tyre, paint tin, liquid, oil drum, gas canister, fluorescent tube, medical cross); "what can't go in" band. Generic symbols, not official hazard signage.
+- `public/media/concepts/mark-skip-hire/level-load.svg` — two skips, one level with the rim, one heaped; level-load panel. Schematic, not to scale.
+- `public/media/concepts/mark-skip-hire/skip-lorry.svg` — skip lorry in side view with raised lifting arms; services band. Generic vehicle, not one of the firm's own, no livery.
+- `public/media/concepts/mark-skip-hire/yard-route.svg` — three numbered steps: full skip, covered tipping shed, row of bays; yard band. Generic transfer-station route, not a plan of the real yard.
+
 ## Wave 15 — Belfast Illustrated Concept Wave (11 December 2026)
 
 Wave 15 ships no generated raster imagery, no photography and no image-model output. Every asset below is a hand-authored SVG illustration written as markup in the coding sessions of 11 December 2026; where noted, coordinates were computed by small throwaway scripts that are not committed. No image model, tracing source or third-party artwork was used, and no organisation's real logo is reproduced. They are placeholders standing in until each organisation supplies photography, and scenes, rooms and street plans are stylised, not surveyed or drawn from life. Disclosed visibly on every concept in the `ConceptLayout` `bannerNote` and in on-page "Illustration: …" captions.

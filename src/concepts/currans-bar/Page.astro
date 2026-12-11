@@ -1,0 +1,733 @@
+---
+import ConceptLayout from "../_shell/ConceptLayout.astro";
+import LocalAreaMap from "../_shell/LocalAreaMap.astro";
+import {
+  CRB_CONTACT,
+  CRB_COURSE_LABELS,
+  CRB_COURSE_PLANS,
+  CRB_DISHES,
+  CRB_ENQUIRY_TOPICS,
+  CRB_HISTORY,
+  CRB_MAP_MARKERS,
+  CRB_PARTY,
+  type CrbCourse,
+  type CrbDish,
+} from "./content";
+import "./styles.css";
+
+const money = (pence: number): string => `£${(pence / 100).toFixed(2)}`;
+const priceOf = (dish: CrbDish): string => (dish.pence === null ? "Ask us" : money(dish.pence));
+const inColumn = (column: CrbDish["column"]): CrbDish[] => CRB_DISHES.filter((d) => d.column === column);
+const inCourse = (course: CrbCourse): CrbDish[] => CRB_DISHES.filter((d) => d.course === course);
+
+const cardColumns: { id: CrbDish["column"]; title: string; note: string }[] = [
+  { id: "starters", title: "To Begin", note: "Starters" },
+  { id: "boats", title: "From the Sea", note: "Seafood mains" },
+  { id: "grill", title: "From the Grill", note: "Locally sourced, dry hung Prime Irish Beef" },
+];
+const plannerCourses: CrbCourse[] = ["starter", "main", "pudding"];
+const defaultPlan = CRB_COURSE_PLANS[1];
+---
+
+<ConceptLayout
+  title="Curran's Bar & Seafood Steakhouse · Local seafood and dry aged steaks · Chapeltown, Ardglass"
+  slug="currans-bar"
+  bodyClass="concept-page crb-page"
+  businessName={CRB_CONTACT.businessName}
+  town="Ardglass"
+  bannerNote="The harbour, langoustine, mussel, porter bottle and plate pictures are illustrations standing in until photography is supplied. Tables are booked by phone; notes are prepared for info@curransbar.com."
+>
+  <header class="crb-header">
+    <div class="crb-header-inner">
+      <a class="crb-brand" href="#top">
+        <svg class="crb-brand-mark" viewBox="0 0 44 44" aria-hidden="true" focusable="false">
+          <circle cx="22" cy="22" r="20.5" fill="none" stroke="#14263F" stroke-width="1.5"></circle>
+          <circle cx="22" cy="22" r="16.5" fill="none" stroke="#A88B4A" stroke-width="1"></circle>
+          <path
+            d="M10 22c5-6.5 13-7 19-1.5l5-4v11l-5-4c-6 5.5-14 5-19-1.5z"
+            fill="none"
+            stroke="#14263F"
+            stroke-width="1.8"
+            stroke-linejoin="round"></path>
+          <circle cx="15.5" cy="21" r="1.2" fill="#B5301F"></circle>
+        </svg>
+        <span class="crb-brand-text">
+          <strong>Curran&rsquo;s</strong>
+          <span>Bar &amp; Seafood Steakhouse</span>
+        </span>
+      </a>
+
+      <nav class="crb-nav" aria-label="Primary">
+        <a href="#fare">Bill of fare</a>
+        <a href="#table">Build your table</a>
+        <a href="#house">Since 1791</a>
+        <a href="#find">Find us</a>
+      </nav>
+
+      <div class="crb-header-actions">
+        <a class="crb-tel" href={CRB_CONTACT.phoneHref}>{CRB_CONTACT.phone}</a>
+        <a class="crb-btn crb-btn-red crb-header-cta" href={CRB_CONTACT.phoneHref}>Ring to book</a>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="crb-hero" aria-labelledby="crb-hero-title">
+      <div class="crb-wrap">
+        <ul class="crb-dateline">
+          <li>Chapeltown, near Ardglass</li>
+          <li class="crb-dateline-mid">Built 1791</li>
+          <li>Food from 12.30pm daily</li>
+        </ul>
+        <div class="crb-masthead">
+          <h1 id="crb-hero-title">
+            Local seafood and <em>dry aged</em> steaks in a house built in 1791
+          </h1>
+          <p class="crb-deck">
+            A family bar and restaurant on the A2 at Chapeltown. Dundrum Bay mussels, locally caught
+            prawns, crab claws and scallops, Prime Irish Beef, and our famous carvery on Sundays.
+          </p>
+          <div class="crb-hero-actions">
+            <a class="crb-btn crb-btn-red" href={CRB_CONTACT.phoneHref}>Ring {CRB_CONTACT.phone}</a>
+            <a class="crb-btn crb-btn-line" href="#table">Build your table</a>
+          </div>
+        </div>
+      </div>
+
+      <figure class="crb-quay">
+        <img
+          src="/media/concepts/currans-bar/harbour-quay.svg"
+          alt="Illustration of a harbour: a stone quay with a beacon and lobster pots, a fishing boat and a rowing punt at their moorings, and a sail on the horizon"
+          width="1600"
+          height="460"
+          loading="eager"
+          decoding="async"
+        />
+        <figcaption>Illustration: boats at a harbour quay</figcaption>
+      </figure>
+
+      <div class="crb-wrap">
+        <ul class="crb-notices">
+          <li>
+            <strong>Tables by telephone</strong>
+            <span>
+              Ring <a href={CRB_CONTACT.phoneHref}>{CRB_CONTACT.phone}</a>. Booking is recommended for
+              lunchtime and special occasions.
+            </span>
+          </li>
+          <li>
+            <strong>Food from 12.30pm, daily</strong>
+            <span>Our hours may vary during the winter months, so please ring to confirm.</span>
+          </li>
+          <li>
+            <strong>Sunday carvery</strong>
+            <span>Curran&rsquo;s Famous Sunday Carvery, with one, two or three courses.</span>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="crb-section crb-fare" id="fare" aria-labelledby="crb-fare-title">
+      <div class="crb-wrap">
+        <div class="crb-card">
+          <div class="crb-card-head">
+            <figure class="crb-card-fig">
+              <img
+                src="/media/concepts/currans-bar/langoustine.svg"
+                alt="Illustration of a langoustine"
+                width="520"
+                height="380"
+                loading="lazy"
+                decoding="async"
+              />
+              <figcaption>Illustration: a langoustine</figcaption>
+            </figure>
+            <div class="crb-card-title">
+              <p class="crb-smallcaps">Curran&rsquo;s of Chapeltown</p>
+              <h2 id="crb-fare-title">Bill of <em>Fare</em></h2>
+              <p class="crb-card-sub">Served from 12.30pm</p>
+            </div>
+            <figure class="crb-card-fig">
+              <img
+                src="/media/concepts/currans-bar/mussel-shell.svg"
+                alt="Illustration of an open mussel shell with a sprig of herb"
+                width="520"
+                height="340"
+                loading="lazy"
+                decoding="async"
+              />
+              <figcaption>Illustration: a mussel shell</figcaption>
+            </figure>
+          </div>
+
+          <div class="crb-columns">
+            {cardColumns.map((col) => (
+              <div class="crb-column">
+                <h3>{col.title}</h3>
+                <p class="crb-column-note">{col.note}</p>
+                <ul class="crb-dishes">
+                  {inColumn(col.id).map((dish) => (
+                    <li>
+                      <div class="crb-dish-line">
+                        <span class="crb-dish-name">{dish.name}</span>
+                        <span class="crb-leader" aria-hidden="true"></span>
+                        <span class={dish.pence === null ? "crb-dish-price is-ask" : "crb-dish-price"}>
+                          {priceOf(dish)}
+                        </span>
+                      </div>
+                      {dish.detail && <p class="crb-dish-detail">{dish.detail}</p>}
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            ))}
+          </div>
+
+          <div class="crb-card-foot">
+            <div class="crb-foot-box crb-foot-sunday">
+              <h3>Curran&rsquo;s Famous Sunday Carvery</h3>
+              <p>
+                Roast turkey and ham and roast sirloin are on our Sunday menu. Take one, two or three
+                courses, and ask us for the price when you ring.
+              </p>
+            </div>
+            <div class="crb-foot-box">
+              <h3>Puddings</h3>
+              <p>
+                {inColumn("puddings").map((d) => d.name).join(", ")}. Ask us for today&rsquo;s prices.
+              </p>
+            </div>
+            <div class="crb-foot-box">
+              <h3>For children and parties</h3>
+              <p>
+                Our kids menu comes with a choice of skinny chips or mash. We also have a party menu,
+                so ask us for it when you ring.
+              </p>
+            </div>
+          </div>
+          <p class="crb-card-small">
+            Prices are from our menu card and may change. We confirm them when you order.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <section class="crb-section crb-table" id="table" aria-labelledby="crb-table-title">
+      <div class="crb-wrap">
+        <div class="crb-section-head">
+          <p class="crb-smallcaps">Plate planner</p>
+          <h2 id="crb-table-title">Build your <em>table</em></h2>
+          <p>
+            Tell us how many are coming, choose your courses and put plates on the table. You will
+            have a guide to the bill, a number to ring and a note ready to send.
+          </p>
+        </div>
+
+        <div class="crb-planner" data-crb-planner>
+          <div class="crb-planner-main">
+            <div class="crb-setup">
+              <div class="crb-party">
+                <label class="crb-label" for="crb-party-input">How many at the table?</label>
+                <div class="crb-stepper">
+                  <button type="button" class="crb-step-btn" data-crb-party-step="-1" aria-label="One guest fewer">
+                    <span aria-hidden="true">&minus;</span>
+                  </button>
+                  <input
+                    id="crb-party-input"
+                    type="number"
+                    inputmode="numeric"
+                    min={CRB_PARTY.min}
+                    max={CRB_PARTY.max}
+                    value={CRB_PARTY.initial}
+                    data-crb-party
+                    aria-describedby="crb-party-hint"
+                  />
+                  <button type="button" class="crb-step-btn" data-crb-party-step="1" aria-label="One guest more">
+                    <span aria-hidden="true">+</span>
+                  </button>
+                </div>
+                <p class="crb-hint" id="crb-party-hint">
+                  Up to {CRB_PARTY.max} here. For a bigger party, ring us.
+                </p>
+              </div>
+
+              <fieldset class="crb-courses">
+                <legend class="crb-label">Which courses?</legend>
+                <div class="crb-chips">
+                  {CRB_COURSE_PLANS.map((plan) => (
+                    <label class="crb-chip">
+                      <input type="radio" name="crb-plan" value={plan.id} checked={plan.id === defaultPlan.id} />
+                      <span>{plan.label}</span>
+                    </label>
+                  ))}
+                </div>
+              </fieldset>
+            </div>
+
+            {plannerCourses.map((course) => (
+              <fieldset
+                class="crb-course"
+                data-crb-course={course}
+                hidden={!defaultPlan.courses.includes(course)}
+              >
+                <legend>
+                  <span class="crb-course-title">{CRB_COURSE_LABELS[course].title}</span>
+                  <span class="crb-course-count" data-crb-count={course}></span>
+                </legend>
+                <ul class="crb-picks">
+                  {inCourse(course).map((dish) => (
+                    <li class="crb-pick" data-crb-pick={dish.id}>
+                      <div class="crb-pick-text">
+                        <span class="crb-pick-name" id={`crb-pick-${dish.id}`}>{dish.name}</span>
+                        {dish.detail && <span class="crb-pick-detail">{dish.detail}</span>}
+                      </div>
+                      <span class={dish.pence === null ? "crb-pick-price is-ask" : "crb-pick-price"}>
+                        {priceOf(dish)}
+                      </span>
+                      <div class="crb-qty" role="group" aria-labelledby={`crb-pick-${dish.id}`}>
+                        <button
+                          type="button"
+                          class="crb-step-btn"
+                          data-crb-qty-step="-1"
+                          data-crb-dish={dish.id}
+                          aria-label={`Remove one ${dish.name}`}
+                        >
+                          <span aria-hidden="true">&minus;</span>
+                        </button>
+                        <output class="crb-qty-n" data-crb-qty={dish.id} aria-label={`${dish.name} on the table`}>0</output>
+                        <button
+                          type="button"
+                          class="crb-step-btn"
+                          data-crb-qty-step="1"
+                          data-crb-dish={dish.id}
+                          aria-label={`Add one ${dish.name}`}
+                        >
+                          <span aria-hidden="true">+</span>
+                        </button>
+                      </div>
+                    </li>
+                  ))}
+                </ul>
+              </fieldset>
+            ))}
+          </div>
+
+          <aside class="crb-docket" aria-labelledby="crb-docket-title">
+            <img
+              class="crb-docket-orn"
+              src="/media/concepts/currans-bar/plate-ornament.svg"
+              alt=""
+              width="640"
+              height="120"
+              loading="lazy"
+              decoding="async"
+            />
+            <h3 id="crb-docket-title">Your table</h3>
+            <p class="crb-docket-party" data-crb-out="party"></p>
+            <ul class="crb-docket-lines" data-crb-out="lines"></ul>
+            <div class="crb-docket-totals" role="status" aria-live="polite" aria-atomic="true">
+              <p class="crb-total-row">
+                <span>Guide total</span>
+                <strong data-crb-out="total">£0.00</strong>
+              </p>
+              <p class="crb-total-row">
+                <span>Guide per head</span>
+                <strong data-crb-out="head">£0.00</strong>
+              </p>
+              <p class="crb-docket-ask" data-crb-out="ask"></p>
+              <p class="crb-docket-ask" data-crb-out="gap"></p>
+            </div>
+            <p class="crb-docket-small">
+              A guide worked from our menu card. Drinks and sides are not included, and we confirm
+              every price when you order.
+            </p>
+            <a class="crb-btn crb-btn-red crb-docket-call" href={CRB_CONTACT.phoneHref}>
+              Ring {CRB_CONTACT.phone} to book
+            </a>
+            <button type="button" class="crb-btn crb-btn-cream" data-crb-prefill>
+              Put this table in a note
+            </button>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <section class="crb-section crb-house" id="house" aria-labelledby="crb-house-title">
+      <div class="crb-wrap">
+        <div class="crb-house-top">
+          <div class="crb-house-head">
+            <p class="crb-smallcaps">The house</p>
+            <h2 id="crb-house-title">Generation to generation <em>since 1791</em></h2>
+            <p>
+              Curran&rsquo;s has passed from generation to generation. Down the years the bar was a
+              hub for the community, a house for story-telling, music, dancing and sing songs.
+            </p>
+          </div>
+          <figure class="crb-bottle">
+            <img
+              src="/media/concepts/currans-bar/porter-bottle.svg"
+              alt="Illustration of an old stout bottle with a plain paper label beside a filled glass"
+              width="300"
+              height="420"
+              loading="lazy"
+              decoding="async"
+            />
+            <figcaption>Illustration: a bottle of porter</figcaption>
+          </figure>
+        </div>
+
+        <ol class="crb-years">
+          {CRB_HISTORY.map((entry) => (
+            <li>
+              <span class="crb-year">{entry.year}</span>
+              <h3>{entry.title}</h3>
+              <p>{entry.body}</p>
+            </li>
+          ))}
+        </ol>
+      </div>
+    </section>
+
+    <section class="crb-section crb-find" id="find" aria-labelledby="crb-find-title">
+      <div class="crb-wrap">
+        <div class="crb-section-head">
+          <p class="crb-smallcaps">Find us</p>
+          <h2 id="crb-find-title">On the A2 at <em>Chapeltown</em></h2>
+          <p>
+            {CRB_CONTACT.address}. St Mary&rsquo;s Church is on the opposite side of the road.
+          </p>
+        </div>
+
+        <LocalAreaMap
+          id="crb-map"
+          kicker="Chapeltown"
+          businessName={CRB_CONTACT.shortName}
+          address={CRB_CONTACT.shortAddress}
+          lat={CRB_CONTACT.lat}
+          lon={CRB_CONTACT.lon}
+          tone="light"
+          spanKm={17}
+          mapHref={CRB_CONTACT.mapsHref}
+          markers={CRB_MAP_MARKERS}
+        />
+
+        <dl class="crb-facts">
+          <div>
+            <dt>Reservations</dt>
+            <dd>
+              By telephone on <a href={CRB_CONTACT.phoneHref}>{CRB_CONTACT.phone}</a>. Recommended for
+              lunchtime and special occasions.
+            </dd>
+          </div>
+          <div>
+            <dt>Food served</dt>
+            <dd>From 12.30pm daily. Hours may vary during the winter months, so ring to confirm.</dd>
+          </div>
+          <div>
+            <dt>Gift vouchers</dt>
+            <dd>
+              For any amount you choose, bought online. Your payment receipt serves as the voucher.
+            </dd>
+          </div>
+          <div>
+            <dt>Write to us</dt>
+            <dd>
+              <a href={CRB_CONTACT.emailHref}>{CRB_CONTACT.email}</a>
+            </dd>
+          </div>
+        </dl>
+      </div>
+    </section>
+
+    <section class="crb-section crb-note" id="note" aria-labelledby="crb-note-title">
+      <div class="crb-wrap crb-note-grid">
+        <div class="crb-note-intro">
+          <p class="crb-smallcaps">A note to the house</p>
+          <h2 id="crb-note-title">Ring for a table, <em>write</em> for the rest</h2>
+          <p>
+            We take reservations by phone. For the party menu, gift vouchers or a question about
+            the Sunday carvery, leave us a note and we will come back to you.
+          </p>
+          <a class="crb-bigtel" href={CRB_CONTACT.phoneHref}>
+            <span>Telephone</span>
+            <strong>{CRB_CONTACT.phone}</strong>
+          </a>
+        </div>
+
+        <form class="crb-form" data-crb-form novalidate>
+          <div class="crb-form-row">
+            <label class="crb-field">
+              <span>Your name</span>
+              <input type="text" name="name" required autocomplete="name" data-crb-name />
+            </label>
+            <label class="crb-field">
+              <span>Phone or email</span>
+              <input type="text" name="contact" required autocomplete="tel" />
+            </label>
+          </div>
+          <label class="crb-field">
+            <span>What is it about?</span>
+            <select name="topic" data-crb-topic>
+              {CRB_ENQUIRY_TOPICS.map((topic) => <option value={topic}>{topic}</option>)}
+            </select>
+          </label>
+          <label class="crb-field">
+            <span>Your note</span>
+            <textarea
+              name="message"
+              rows="8"
+              data-crb-message
+              placeholder="Build your table above and it will appear here, or write to us in your own words."></textarea>
+          </label>
+          <button type="submit" class="crb-btn crb-btn-navy">Prepare my note</button>
+          <p class="crb-status" role="status" aria-live="polite" data-crb-status></p>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer class="crb-footer">
+    <div class="crb-wrap crb-footer-inner">
+      <div class="crb-footer-brand">
+        <strong>{CRB_CONTACT.businessName}</strong>
+        <span>Chapeltown, near Ardglass. Built 1791.</span>
+      </div>
+      <address class="crb-footer-addr">
+        83 Strangford Road, Chapeltown,<br />
+        Ardglass, Downpatrick BT30 7SP
+      </address>
+      <div class="crb-footer-links">
+        <a href={CRB_CONTACT.phoneHref}>{CRB_CONTACT.phone}</a>
+        <a href={CRB_CONTACT.emailHref}>{CRB_CONTACT.email}</a>
+        <a href="#table">Build your table</a>
+        <a href={CRB_CONTACT.mapsHref} rel="noopener noreferrer">Directions</a>
+      </div>
+    </div>
+  </footer>
+
+  <script
+    is:inline
+    define:vars={{
+      CRB_DISHES,
+      CRB_COURSE_PLANS,
+      CRB_COURSE_LABELS,
+      CRB_PARTY,
+      CRB_EMAIL: CRB_CONTACT.email,
+      CRB_PHONE: CRB_CONTACT.phone,
+    }}
+  >
+    (() => {
+      const $ = (sel, root = document) => root.querySelector(sel);
+      const $$ = (sel, root = document) => [...root.querySelectorAll(sel)];
+      const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      const money = (pence) => `£${(pence / 100).toFixed(2)}`;
+      const COURSES = ["starter", "main", "pudding"];
+
+      /* ---------- state ---------- */
+      const state = {
+        party: CRB_PARTY.initial,
+        plan: CRB_COURSE_PLANS.find((p) => p.id === "two") || CRB_COURSE_PLANS[0],
+        qty: Object.fromEntries(CRB_DISHES.map((d) => [d.id, 0])),
+      };
+
+      const partyInput = $("[data-crb-party]");
+      const out = (key) => $(`[data-crb-out="${key}"]`);
+      const dishesIn = (course) => CRB_DISHES.filter((d) => d.course === course);
+      const countIn = (course) => dishesIn(course).reduce((n, d) => n + state.qty[d.id], 0);
+      const active = (course) => state.plan.courses.includes(course);
+      const chosen = () => CRB_DISHES.filter((d) => active(d.course) && state.qty[d.id] > 0);
+
+      /* One plate per guest per course: trim from the bottom of the list. */
+      const trim = () => {
+        COURSES.forEach((course) => {
+          let over = countIn(course) - state.party;
+          const list = dishesIn(course).slice().reverse();
+          for (const d of list) {
+            if (over <= 0) break;
+            const cut = Math.min(over, state.qty[d.id]);
+            state.qty[d.id] -= cut;
+            over -= cut;
+          }
+        });
+      };
+
+      const summary = () => {
+        const picked = chosen();
+        const priced = picked.filter((d) => d.pence !== null);
+        const asks = picked.filter((d) => d.pence === null);
+        const total = priced.reduce((sum, d) => sum + d.pence * state.qty[d.id], 0);
+        const askPlates = asks.reduce((n, d) => n + state.qty[d.id], 0);
+        return { picked, total, askPlates, perHead: Math.round(total / state.party) };
+      };
+
+      const guests = () => (state.party === 1 ? "1 guest" : `${state.party} guests`);
+
+      const render = () => {
+        COURSES.forEach((course) => {
+          const block = $(`[data-crb-course="${course}"]`);
+          if (block) block.hidden = !active(course);
+          const full = countIn(course) >= state.party;
+          const counter = $(`[data-crb-count="${course}"]`);
+          if (counter) counter.textContent = `${countIn(course)} of ${state.party} chosen`;
+          dishesIn(course).forEach((d) => {
+            const q = state.qty[d.id];
+            const qEl = $(`[data-crb-qty="${d.id}"]`);
+            if (qEl) qEl.textContent = String(q);
+            const row = $(`[data-crb-pick="${d.id}"]`);
+            if (row) row.classList.toggle("is-on", q > 0);
+            $$(`[data-crb-dish="${d.id}"]`).forEach((btn) => {
+              const up = btn.dataset.crbQtyStep === "1";
+              btn.setAttribute("aria-disabled", String(up ? full : q === 0));
+            });
+          });
+        });
+
+        const { picked, total, askPlates, perHead } = summary();
+        out("party").textContent = `${guests()}, ${state.plan.label.toLowerCase()}`;
+
+        const lines = out("lines");
+        lines.textContent = "";
+        if (picked.length === 0) {
+          const li = document.createElement("li");
+          li.className = "crb-docket-empty";
+          li.textContent = "Nothing on the table yet. Add a plate to begin.";
+          lines.appendChild(li);
+        }
+        picked.forEach((d) => {
+          const li = document.createElement("li");
+          const name = document.createElement("span");
+          name.textContent = `${state.qty[d.id]} × ${d.name}`;
+          const price = document.createElement("span");
+          price.textContent = d.pence === null ? "Ask us" : money(d.pence * state.qty[d.id]);
+          li.append(name, price);
+          lines.appendChild(li);
+        });
+
+        out("total").textContent = money(total);
+        out("head").textContent = money(perHead);
+        out("ask").textContent =
+          askPlates > 0
+            ? `Plus ${askPlates} ${askPlates === 1 ? "plate" : "plates"} priced when you ring.`
+            : "";
+        const gap = state.party - countIn("main");
+        out("gap").textContent =
+          gap > 0 && picked.length > 0
+            ? `${gap} ${gap === 1 ? "guest has" : "guests have"} no main yet.`
+            : "";
+      };
+
+      /* ---------- controls ---------- */
+      const setParty = (value) => {
+        const n = Math.max(CRB_PARTY.min, Math.min(CRB_PARTY.max, Math.round(Number(value) || 0)));
+        state.party = n;
+        if (partyInput && Number(partyInput.value) !== n) partyInput.value = String(n);
+        trim();
+        render();
+      };
+      $$("[data-crb-party-step]").forEach((btn) => {
+        btn.addEventListener("click", () => setParty(state.party + Number(btn.dataset.crbPartyStep)));
+      });
+      partyInput?.addEventListener("change", () => setParty(partyInput.value));
+
+      $$('input[name="crb-plan"]').forEach((radio) => {
+        radio.addEventListener("change", () => {
+          const found = CRB_COURSE_PLANS.find((p) => p.id === radio.value);
+          if (!found) return;
+          state.plan = found;
+          render();
+        });
+      });
+
+      $$("[data-crb-qty-step]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          if (btn.getAttribute("aria-disabled") === "true") return;
+          const dish = CRB_DISHES.find((d) => d.id === btn.dataset.crbDish);
+          if (!dish) return;
+          const next = state.qty[dish.id] + Number(btn.dataset.crbQtyStep);
+          state.qty[dish.id] = Math.max(0, next);
+          trim();
+          render();
+        });
+      });
+
+      render();
+
+      /* ---------- hand the table to the note ---------- */
+      const form = $("[data-crb-form]");
+      const statusEl = $("[data-crb-status]");
+      const topicSelect = $("[data-crb-topic]");
+      const messageField = $("[data-crb-message]");
+      const nameField = $("[data-crb-name]");
+
+      $("[data-crb-prefill]")?.addEventListener("click", () => {
+        const { picked, total, askPlates, perHead } = summary();
+        const lines = [`Table for ${guests()}: ${state.plan.label.toLowerCase()}`];
+        COURSES.filter(active).forEach((course) => {
+          const rows = picked.filter((d) => d.course === course);
+          lines.push("", `${CRB_COURSE_LABELS[course].title}:`);
+          if (rows.length === 0) lines.push("  to be chosen on the day");
+          rows.forEach((d) => {
+            const price = d.pence === null ? "ask us" : money(d.pence * state.qty[d.id]);
+            lines.push(`  ${state.qty[d.id]} x ${d.name} (${price})`);
+          });
+        });
+        lines.push("", `Guide total: ${money(total)}, about ${money(perHead)} a head.`);
+        if (askPlates > 0) {
+          lines.push(`Plus ${askPlates} ${askPlates === 1 ? "plate" : "plates"} to be priced when we ring.`);
+        }
+        lines.push("Day and time we would like: ");
+        if (messageField) messageField.value = lines.join("\n");
+        if (topicSelect) {
+          topicSelect.value = state.qty.carvery > 0 && active("main") ? "Sunday carvery" : "A table for a meal";
+        }
+        if (statusEl) {
+          statusEl.textContent = "Your table is in the note. Add your name, a number and the day you have in mind.";
+        }
+        document.getElementById("note")?.scrollIntoView({ behavior: reduceMotion ? "auto" : "smooth" });
+        nameField?.focus({ preventScroll: true });
+      });
+
+      form?.addEventListener("submit", (e) => {
+        e.preventDefault();
+        const fd = new FormData(form);
+        const name = String(fd.get("name") || "").trim();
+        const contact = String(fd.get("contact") || "").trim();
+        const topic = String(fd.get("topic") || "Enquiry");
+        const message = String(fd.get("message") || "").trim();
+
+        if (!name || !contact) {
+          if (statusEl) {
+            statusEl.textContent = "Please add your name and a phone number or email so we can reply.";
+          }
+          (name ? form.elements.namedItem("contact") : nameField)?.focus();
+          return;
+        }
+
+        const subject = `${topic} from ${name}`;
+        const body = [
+          `Name: ${name}`,
+          `Contact: ${contact}`,
+          `About: ${topic}`,
+          "",
+          message || "No message added.",
+        ].join("\n");
+
+        const ev = new CustomEvent("mm:enquiry", {
+          cancelable: true,
+          detail: {
+            to: CRB_EMAIL,
+            subject,
+            body,
+            url: `mailto:${CRB_EMAIL}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`,
+          },
+        });
+        const notHandled = window.dispatchEvent(ev);
+        if (statusEl) {
+          statusEl.textContent = notHandled
+            ? `Your note is ready for ${CRB_EMAIL}. To book a table, ring us on ${CRB_PHONE}.`
+            : "";
+        }
+      });
+    })();
+  </script>
+</ConceptLayout>

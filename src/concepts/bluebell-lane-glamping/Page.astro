@@ -1,0 +1,989 @@
+---
+import fs from "node:fs";
+import path from "node:path";
+import ConceptLayout from "../_shell/ConceptLayout.astro";
+import LocalAreaMap from "../_shell/LocalAreaMap.astro";
+import {
+  BLG_CONTACT,
+  BLG_CRAFTS,
+  BLG_ENQUIRY_TYPES,
+  BLG_EXTRAS,
+  BLG_MAP_MARKERS,
+  BLG_MORE_CRAFTS,
+  BLG_PITCHES,
+  BLG_PLAN,
+  BLG_RULES,
+  BLG_STYLES,
+  BLG_TIMES,
+  BLG_UNITS,
+} from "./content";
+import "./styles.css";
+
+const media = "/media/concepts/bluebell-lane-glamping";
+const heroPath = path.resolve(process.cwd(), "public/media/concepts/bluebell-lane-glamping/woodland-hero.svg");
+const inlineHero = fs
+  .readFileSync(heroPath, "utf8")
+  .replace(/^<\?xml[^>]*>\s*/i, "")
+  .replace(
+    /<svg\b/,
+    '<svg class="blg-scene-svg" role="img" aria-label="A woodland at dusk. Bluebells carpet the ground between the tree trunks, a pod and a shepherd’s hut glow with lit windows, and a mountain rises behind."',
+  );
+
+const byId = (id: string) => BLG_CRAFTS.find((c) => c.id === id)!;
+const bowl = byId("bowl");
+const pendant = byId("pendant");
+const willow = byId("willow");
+const supper = byId("supper");
+const tentPitch = BLG_PITCHES.find((p) => p.id === "tent")!;
+const motorhomePitch = BLG_PITCHES.find((p) => p.id === "motorhome")!;
+const [bedding, firepit, logs] = BLG_EXTRAS;
+const craftPrice = (price: number | null) => (price === null ? "Ask us" : `£${price} a person`);
+---
+
+<ConceptLayout
+  title="Bluebell Lane Glamping | Woodland pods, cottage and craft days under Slieve Gullion"
+  slug="bluebell-lane-glamping"
+  bodyClass="concept-page blg-page"
+  businessName={BLG_CONTACT.businessName}
+  town="Mullaghbawn"
+  bannerNote="The woodland, site diagram, woodturning and willow basket pictures are illustrations standing in until photography is supplied; the diagram is not a map of the site. Rates the business publishes inconsistently are shown as “ask us”. Enquiries prepare a message for info@bluebell-lane.com."
+>
+  <header class="blg-header">
+    <div class="blg-header-inner">
+      <a class="blg-brand" href="#top">
+        <svg class="blg-brand-mark" viewBox="0 0 40 40" width="38" height="38" aria-hidden="true">
+          <path d="M20 37C20 24 22 14 30 7" fill="none" stroke="#a9c77a" stroke-width="2.6" stroke-linecap="round"></path>
+          <path d="M30 7c5 1 7 6 4 12c-1-3-3-4-6-3c-1-4 0-7 2-9z" fill="#a99cf0"></path>
+          <path d="M24 15c-5-1-9 2-9 8c2-2 5-2 7 0c2-3 3-6 2-8z" fill="#8f82e6"></path>
+          <path d="M21 25c-4 0-7 3-6 8c2-2 4-2 6-1c1-3 1-5 0-7z" fill="#a99cf0"></path>
+        </svg>
+        <span class="blg-brand-text">
+          <strong>Bluebell Lane</strong>
+          <span>Glamping, Mullaghbawn</span>
+        </span>
+      </a>
+
+      <nav class="blg-nav" aria-label="Primary">
+        <a href="#match">Match your stay</a>
+        <a href="#sleep">Where you’ll sleep</a>
+        <a href="#craft">Made by hand</a>
+        <a href="#before">Before you come</a>
+        <a href="#find">Find us</a>
+      </nav>
+
+      <div class="blg-header-actions">
+        <a class="blg-header-tel" href={BLG_CONTACT.phoneHref}>{BLG_CONTACT.phone}</a>
+        <a class="blg-btn blg-btn-amber blg-header-cta" href="#enquire">Ask about a stay</a>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="blg-hero" aria-labelledby="blg-hero-title">
+      <figure class="blg-scene">
+        <Fragment set:html={inlineHero} />
+        <figcaption>Illustration: bluebells, a pod and a shepherd’s hut in woodland at dusk.</figcaption>
+      </figure>
+
+      <div class="blg-wrap blg-hero-rail">
+        <div class="blg-card">
+          <h1 id="blg-hero-title">Sleep under 20,000<br /><mark>native trees.</mark></h1>
+          <p class="blg-card-lead">
+            Our 26 acre woodland sits at the foot of Slieve Gullion. Stay in a pod, the shepherd’s hut,
+            the cottage or on a pitch, and spend a day at the lathe in our woodturning studio.
+          </p>
+
+          <div class="blg-who" id="who">
+            <h2 class="blg-who-title"><span class="blg-step-no" aria-hidden="true">1</span>Who’s coming?</h2>
+
+            <div class="blg-stepper blg-stepper-dark" data-blg-step="party">
+              <span class="blg-stepper-label" id="blg-lbl-party">
+                <strong>Guests</strong>
+                <span>Everyone who needs a bed</span>
+              </span>
+              <span class="blg-stepper-ctl">
+                <button type="button" aria-label="One fewer guest" data-blg-dec>−</button>
+                <output aria-labelledby="blg-lbl-party" data-blg-count>2</output>
+                <button type="button" aria-label="One more guest" data-blg-inc>+</button>
+              </span>
+            </div>
+
+            <fieldset class="blg-fieldset">
+              <legend>How would you like to stay?</legend>
+              <div class="blg-seg">
+                {BLG_STYLES.map((s) => (
+                  <label class="blg-seg-opt">
+                    <input type="radio" name="blg-style" value={s.id} checked={s.id === "roof"} data-blg-style />
+                    <span>
+                      <strong>{s.label}</strong>
+                      <small>{s.hint}</small>
+                    </span>
+                  </label>
+                ))}
+              </div>
+            </fieldset>
+
+            <p class="blg-who-out" aria-live="polite" data-blg-hero-out>
+              All five of our places sleep 2. The Red Deer Pod is the closest fit.
+            </p>
+            <a class="blg-btn blg-btn-amber" href="#match">See your match</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="blg-section blg-paper" id="match" aria-labelledby="blg-match-title">
+      <div class="blg-wrap">
+        <div class="blg-head">
+          <h2 id="blg-match-title">Find the bed that fits.</h2>
+          <p>
+            Choose your place, your nights and anything you would like waiting for you. We add up
+            every price we publish, and where a rate needs confirming we will answer by email.
+          </p>
+        </div>
+
+        <div class="blg-match">
+          <div class="blg-match-controls">
+            <fieldset class="blg-fieldset blg-panel">
+              <legend><span class="blg-step-no" aria-hidden="true">2</span>Your place</legend>
+              <p class="blg-panel-note" data-blg-place-note>
+                Every place below sleeps your party of 2.
+              </p>
+
+              <div class="blg-units" data-blg-units>
+                {BLG_UNITS.map((u) => (
+                  <label class="blg-unit" data-blg-unit-row={u.id}>
+                    <input type="radio" name="blg-unit" value={u.id} checked={u.id === "red-deer"} data-blg-unit />
+                    <span class="blg-unit-body">
+                      <strong>{u.name}</strong>
+                      <span>Sleeps up to {u.sleeps}. {u.beds}.</span>
+                    </span>
+                    <span class:list={["blg-unit-price", u.price === null && "is-ask"]}>
+                      {u.price === null ? "Ask us" : `£${u.price} a night`}
+                    </span>
+                  </label>
+                ))}
+              </div>
+
+              <div class="blg-combo" data-blg-combo hidden>
+                <strong data-blg-combo-names></strong>
+                <span data-blg-combo-detail></span>
+              </div>
+
+              <div class="blg-pitch" data-blg-pitch="tent" hidden>
+                <div class="blg-pitch-head">
+                  <strong>{tentPitch.name}</strong>
+                  <span class="blg-unit-price">£{tentPitch.price} a night</span>
+                </div>
+                <p>{tentPitch.detail} {tentPitch.notes.join(" ")}</p>
+                <div class="blg-stepper" data-blg-step="tents">
+                  <span class="blg-stepper-label" id="blg-lbl-tents">
+                    <strong>Tent pitches</strong>
+                    <span>One for each tent you are bringing</span>
+                  </span>
+                  <span class="blg-stepper-ctl">
+                    <button type="button" aria-label="One fewer tent pitch" data-blg-dec>−</button>
+                    <output aria-labelledby="blg-lbl-tents" data-blg-count>1</output>
+                    <button type="button" aria-label="One more tent pitch" data-blg-inc>+</button>
+                  </span>
+                </div>
+              </div>
+
+              <div class="blg-pitch" data-blg-pitch="motorhome" hidden>
+                <div class="blg-pitch-head">
+                  <strong>{motorhomePitch.name}</strong>
+                  <span class="blg-unit-price is-ask">Ask us</span>
+                </div>
+                <p>{motorhomePitch.detail}</p>
+                <ul class="blg-ticks">
+                  {motorhomePitch.notes.map((n) => <li>{n}</li>)}
+                </ul>
+              </div>
+            </fieldset>
+
+            <fieldset class="blg-fieldset blg-panel">
+              <legend><span class="blg-step-no" aria-hidden="true">3</span>Nights and extras</legend>
+
+              <div class="blg-stepper" data-blg-step="nights">
+                <span class="blg-stepper-label" id="blg-lbl-nights">
+                  <strong>Nights</strong>
+                  <span>Our prices are based on a minimum of {BLG_TIMES.minNights} nights</span>
+                </span>
+                <span class="blg-stepper-ctl">
+                  <button type="button" aria-label="One fewer night" data-blg-dec>−</button>
+                  <output aria-labelledby="blg-lbl-nights" data-blg-count>2</output>
+                  <button type="button" aria-label="One more night" data-blg-inc>+</button>
+                </span>
+              </div>
+
+              <label class="blg-check" data-blg-bedding-row>
+                <input type="checkbox" data-blg-extra="bedding" />
+                <span class="blg-check-body">
+                  <strong>{bedding.name} for everyone</strong>
+                  <span>{bedding.detail}</span>
+                </span>
+                <span class="blg-unit-price">£{bedding.price} {bedding.unit}</span>
+              </label>
+
+              <label class="blg-check">
+                <input type="checkbox" data-blg-extra="firepit" />
+                <span class="blg-check-body">
+                  <strong>{firepit.name}</strong>
+                  <span>{firepit.detail}</span>
+                </span>
+                <span class="blg-unit-price">£{firepit.price} {firepit.unit}</span>
+              </label>
+
+              <div class="blg-stepper" data-blg-step="logs">
+                <span class="blg-stepper-label" id="blg-lbl-logs">
+                  <strong>{logs.name}</strong>
+                  <span>{logs.detail}, £{logs.price} each</span>
+                </span>
+                <span class="blg-stepper-ctl">
+                  <button type="button" aria-label="One fewer bag of logs" data-blg-dec>−</button>
+                  <output aria-labelledby="blg-lbl-logs" data-blg-count>0</output>
+                  <button type="button" aria-label="One more bag of logs" data-blg-inc>+</button>
+                </span>
+              </div>
+            </fieldset>
+
+            <fieldset class="blg-fieldset blg-panel">
+              <legend><span class="blg-step-no" aria-hidden="true">4</span>Something made by hand</legend>
+              <div class="blg-crafts-pick">
+                <label class="blg-chip">
+                  <input type="radio" name="blg-craft" value="none" checked data-blg-craft />
+                  <span>Just the stay</span>
+                </label>
+                {BLG_CRAFTS.map((c) => (
+                  <label class="blg-chip">
+                    <input type="radio" name="blg-craft" value={c.id} data-blg-craft />
+                    <span>{c.short}</span>
+                  </label>
+                ))}
+              </div>
+              <p class="blg-panel-note" data-blg-craft-note>
+                Add a day at the lathe, a morning making a pendant, a willow basket class or an evening of song.
+              </p>
+              <div class="blg-stepper" data-blg-step="takers" data-blg-takers-row hidden>
+                <span class="blg-stepper-label" id="blg-lbl-takers">
+                  <strong>Taking part</strong>
+                  <span data-blg-takers-hint>How many of you</span>
+                </span>
+                <span class="blg-stepper-ctl">
+                  <button type="button" aria-label="One fewer person taking part" data-blg-dec>−</button>
+                  <output aria-labelledby="blg-lbl-takers" data-blg-count>2</output>
+                  <button type="button" aria-label="One more person taking part" data-blg-inc>+</button>
+                </span>
+              </div>
+            </fieldset>
+          </div>
+
+          <aside class="blg-tag" aria-label="Your stay so far">
+            <div aria-live="polite">
+              <p class="blg-tag-kicker">Your stay so far</p>
+              <h3 data-blg-out-place>Red Deer Pod</h3>
+              <p class="blg-tag-party" data-blg-out-party>2 guests, 2 nights</p>
+              <ul class="blg-tag-lines" data-blg-out-lines>
+                <li><span>Red Deer Pod, 2 nights</span><span>£180</span></li>
+              </ul>
+              <p class="blg-tag-total">
+                <span>Published prices so far</span>
+                <strong data-blg-out-total>£180</strong>
+              </p>
+              <p class="blg-tag-ask" data-blg-out-ask hidden></p>
+            </div>
+            <button type="button" class="blg-btn blg-btn-amber" data-blg-send>Send this to us</button>
+            <p class="blg-tag-small">
+              We offer discounted rates on longer stays. Arrive from {BLG_TIMES.arrive}, leave by {BLG_TIMES.depart}.
+            </p>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <section class="blg-section blg-birch" id="sleep" aria-labelledby="blg-sleep-title">
+      <div class="blg-wrap">
+        <div class="blg-head">
+          <h2 id="blg-sleep-title">Where you’ll sleep.</h2>
+          <p>
+            Padraig planted more than 20,000 native trees across these 26 acres. It is a private
+            woodland, shared with the local wildlife that gives our pods their names.
+          </p>
+        </div>
+
+        <div class="blg-plan">
+          <figure class="blg-plan-figure">
+            <img
+              src={`${media}/site-plan.svg`}
+              alt="A numbered diagram: three pods, a shepherd’s hut, a cottage, motorhome pitches, tent pitches, a kitchen with a fire circle and a studio with a mill wheel, set among trees along a lane"
+              width="1200"
+              height="680"
+              loading="lazy"
+              decoding="async"
+            />
+            <figcaption>Illustration: what waits among the trees. A simple diagram, not to scale and not a map of our site.</figcaption>
+          </figure>
+
+          <ol class="blg-legend">
+            {BLG_PLAN.map((item) => (
+              <li>
+                <span class="blg-legend-no" aria-hidden="true">{item.no}</span>
+                <span class="blg-legend-body">
+                  <strong>{item.name}</strong>
+                  <span>{item.detail}</span>
+                </span>
+                {item.price && (
+                  <span class:list={["blg-unit-price", item.price === "Ask us" && "is-ask"]}>{item.price}</span>
+                )}
+              </li>
+            ))}
+          </ol>
+        </div>
+
+        <ul class="blg-have">
+          <li>
+            <strong>A large kitchen</strong>
+            <span>With an outside fire area, logs for the fire and a pizza oven.</span>
+          </li>
+          <li>
+            <strong>A forest walk</strong>
+            <span>Through our own private woodland and its native trees.</span>
+          </li>
+          <li>
+            <strong>A kids’ play area</strong>
+            <span>For the younger members of your party.</span>
+          </li>
+          <li>
+            <strong>Showers and laundry</strong>
+            <span>In the communal building, which has disabled access.</span>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="blg-section blg-craft" id="craft" aria-labelledby="blg-craft-title">
+      <div class="blg-wrap">
+        <div class="blg-head blg-head-dark">
+          <h2 id="blg-craft-title">Go home with something you made.</h2>
+          <p>
+            Padraig Carragher is a woodturner, storyteller and musician. Our woodturning studio is
+            here on site, in a restored centuries old mill, and the woods give us the rest.
+          </p>
+        </div>
+
+        <div class="blg-craft-row">
+          <figure class="blg-craft-figure">
+            <img
+              src={`${media}/woodturning-bowl.svg`}
+              alt="A wooden bowl taking shape on a lathe as a gouge lifts curls of shavings, with a finished bowl on the bench"
+              width="800"
+              height="600"
+              loading="lazy"
+              decoding="async"
+            />
+            <figcaption>Illustration: a bowl taking shape on the lathe.</figcaption>
+          </figure>
+
+          <div class="blg-craft-stack">
+            {[bowl, pendant].map((c) => (
+              <article class="blg-craft-card">
+                <div class="blg-craft-card-head">
+                  <h3>{c.name}</h3>
+                  <span class:list={["blg-craft-price", c.price === null && "is-ask"]}>{craftPrice(c.price)}</span>
+                </div>
+                <p>{c.text}</p>
+                <p class="blg-craft-when">{c.when}</p>
+                <ul class="blg-ticks blg-ticks-dark">
+                  {c.points.map((p) => <li>{p}</li>)}
+                </ul>
+                <button type="button" class="blg-btn blg-btn-ghost" data-blg-add-craft={c.id}>
+                  Add to my stay
+                </button>
+              </article>
+            ))}
+          </div>
+        </div>
+
+        <div class="blg-craft-row blg-craft-row-flip">
+          <div class="blg-craft-stack">
+            <article class="blg-craft-card">
+              <div class="blg-craft-card-head">
+                <h3>{willow.name}</h3>
+                <span class="blg-craft-price is-ask">{craftPrice(willow.price)}</span>
+              </div>
+              <p>{willow.text}</p>
+              <p class="blg-craft-when">{willow.when}</p>
+              <button type="button" class="blg-btn blg-btn-ghost" data-blg-add-craft={willow.id}>
+                Add to my stay
+              </button>
+            </article>
+
+            <div class="blg-craft-more">
+              <h3>More from the woods</h3>
+              <ul>
+                {BLG_MORE_CRAFTS.map((m) => <li>{m}</li>)}
+              </ul>
+              <p>
+                Coming as a group? We put together accommodation and course packages around the size
+                of your group and the length of your stay. <a href="#enquire">Email us to start one.</a>
+              </p>
+            </div>
+          </div>
+
+          <figure class="blg-craft-figure">
+            <img
+              src={`${media}/willow-basket.svg`}
+              alt="A round willow basket with an arched handle, its top edge still unfinished, with loose willow rods beside it"
+              width="800"
+              height="600"
+              loading="lazy"
+              decoding="async"
+            />
+            <figcaption>Illustration: a willow basket part-way through weaving.</figcaption>
+          </figure>
+        </div>
+
+        <article class="blg-supper">
+          <div>
+            <p class="blg-supper-kicker">An evening in the woods</p>
+            <h3>{supper.name}</h3>
+          </div>
+          <div class="blg-supper-body">
+            <p>{supper.text}</p>
+            <p class="blg-craft-when">
+              The evening includes a walk over uneven grassy paths, so sturdy footwear is recommended.
+              Ask us for the next date and its price.
+            </p>
+            <button type="button" class="blg-btn blg-btn-amber" data-blg-add-craft={supper.id}>
+              Add to my stay
+            </button>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section class="blg-section blg-paper" id="before" aria-labelledby="blg-before-title">
+      <div class="blg-wrap">
+        <div class="blg-head">
+          <h2 id="blg-before-title">Before you come.</h2>
+          <p>We would rather you knew now than found out at the gate.</p>
+        </div>
+
+        <ol class="blg-rules">
+          {BLG_RULES.map((rule) => (
+            <li>
+              <strong>{rule.title}</strong>
+              <span>{rule.text}</span>
+            </li>
+          ))}
+          <li class="blg-rules-soft">
+            <strong>Bringing a rod?</strong>
+            <span>Ask us about trout angling on the Camlough and Cashel loughs, here in the Ring of Gullion.</span>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <section class="blg-section blg-birch" id="find" aria-labelledby="blg-find-title">
+      <div class="blg-wrap">
+        <div class="blg-head">
+          <h2 id="blg-find-title">Find us under Slieve Gullion.</h2>
+          <p>
+            We are in Mullaghbawn, South Armagh, within the Ring of Gullion and at the foot of the
+            mountain itself.
+          </p>
+        </div>
+
+        <LocalAreaMap
+          id="blg-map"
+          kicker="Find us"
+          businessName={BLG_CONTACT.businessName}
+          address={BLG_CONTACT.address}
+          lat={BLG_CONTACT.lat}
+          lon={BLG_CONTACT.lon}
+          tone="light"
+          spanKm={18}
+          mapHref={BLG_CONTACT.mapsHref}
+          markers={BLG_MAP_MARKERS}
+        />
+
+        <div class="blg-contact" id="enquire">
+          <div class="blg-contact-side">
+            <h3>Talk to us</h3>
+            <dl class="blg-facts">
+              <div>
+                <dt>Telephone</dt>
+                <dd>
+                  <a href={BLG_CONTACT.phoneHref}>{BLG_CONTACT.phone}</a>
+                  <span class="blg-facts-note">From the Republic of Ireland, dial {BLG_CONTACT.phoneRoi}.</span>
+                </dd>
+              </div>
+              <div>
+                <dt>Email</dt>
+                <dd><a href={BLG_CONTACT.emailHref}>{BLG_CONTACT.email}</a></dd>
+              </div>
+              <div>
+                <dt>Address</dt>
+                <dd>{BLG_CONTACT.address}</dd>
+              </div>
+              <div>
+                <dt>Arriving and leaving</dt>
+                <dd>Check-in {BLG_TIMES.arrive}. Check-out {BLG_TIMES.depart}.</dd>
+              </div>
+              <div>
+                <dt>Signal</dt>
+                <dd>No wifi on site and a poor mobile signal, so plan your route before you set off.</dd>
+              </div>
+            </dl>
+          </div>
+
+          <form class="blg-form" data-blg-form novalidate>
+            <h3>Ask about your stay</h3>
+            <div class="blg-form-row">
+              <label class="blg-field">
+                <span>Your name</span>
+                <input type="text" name="name" required autocomplete="name" />
+              </label>
+              <label class="blg-field">
+                <span>Email or phone</span>
+                <input type="text" name="contact" required autocomplete="email" />
+              </label>
+            </div>
+            <div class="blg-form-row">
+              <label class="blg-field">
+                <span>What is it about?</span>
+                <select name="topic" data-blg-topic>
+                  {BLG_ENQUIRY_TYPES.map((t) => <option value={t}>{t}</option>)}
+                </select>
+              </label>
+              <label class="blg-field">
+                <span>When would you like to come?</span>
+                <input type="text" name="when" placeholder="For example, the first weekend in May" />
+              </label>
+            </div>
+            <label class="blg-field">
+              <span>Your message or stay plan</span>
+              <textarea
+                name="message"
+                rows="7"
+                data-blg-message
+                placeholder="Tell us who is coming and what you would like to do."></textarea>
+            </label>
+            <button type="submit" class="blg-btn blg-btn-forest">Prepare my enquiry</button>
+            <p class="blg-status" role="status" aria-live="polite" data-blg-status></p>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="blg-footer">
+    <div class="blg-wrap blg-footer-inner">
+      <div>
+        <strong class="blg-footer-brand">{BLG_CONTACT.businessName}</strong>
+        <p>{BLG_CONTACT.address}</p>
+        <p>A retreat in 26 acres of native woodland. Not a party destination.</p>
+      </div>
+      <div class="blg-footer-links">
+        <a href={BLG_CONTACT.phoneHref}>{BLG_CONTACT.phone}</a>
+        <a href={BLG_CONTACT.emailHref}>{BLG_CONTACT.email}</a>
+        <a href={BLG_CONTACT.mapsHref} target="_blank" rel="noopener noreferrer">Directions</a>
+      </div>
+    </div>
+  </footer>
+
+  <script
+    is:inline
+    define:vars={{
+      BLG_UNITS,
+      BLG_PITCHES,
+      BLG_CRAFTS,
+      BLG_EXTRAS,
+      BLG_MIN_NIGHTS: BLG_TIMES.minNights,
+      BLG_EMAIL: BLG_CONTACT.email,
+      BLG_PHONE: BLG_CONTACT.phone,
+    }}
+  >
+    (() => {
+      const $ = (sel, root) => (root || document).querySelector(sel);
+      const $$ = (sel, root) => [...(root || document).querySelectorAll(sel)];
+      const money = (pounds) => `£${pounds}`;
+      const plural = (count, one, many) => `${count} ${count === 1 ? one : many}`;
+      const listOf = (names) =>
+        names.length < 2 ? names.join("") : `${names.slice(0, -1).join(", ")} and ${names[names.length - 1]}`;
+      const withThe = (name) => `the ${name}`;
+
+      const BEDS = BLG_UNITS.reduce((sum, u) => sum + u.sleeps, 0);
+      const extra = (id) => BLG_EXTRAS.find((e) => e.id === id);
+
+      const state = {
+        party: 2,
+        style: "roof",
+        unit: "red-deer",
+        unitChosen: false,
+        tents: 1,
+        nights: BLG_MIN_NIGHTS,
+        bedding: false,
+        firepit: false,
+        logs: 0,
+        craft: "none",
+        takers: 2,
+      };
+
+      const limits = {
+        party: () => [1, BEDS],
+        tents: () => [1, 6],
+        nights: () => [BLG_MIN_NIGHTS, 14],
+        logs: () => [0, 10],
+        takers: () => {
+          const craft = BLG_CRAFTS.find((c) => c.id === state.craft);
+          return [1, craft && craft.limit ? Math.min(craft.limit, state.party) : state.party];
+        },
+      };
+
+      const styleRadios = $$("[data-blg-style]");
+      const unitRadios = $$("[data-blg-unit]");
+      const craftRadios = $$("[data-blg-craft]");
+      const heroOut = $("[data-blg-hero-out]");
+      const placeNote = $("[data-blg-place-note]");
+      const unitsBox = $("[data-blg-units]");
+      const comboBox = $("[data-blg-combo]");
+      const comboNames = $("[data-blg-combo-names]");
+      const comboDetail = $("[data-blg-combo-detail]");
+      const beddingRow = $("[data-blg-bedding-row]");
+      const craftNote = $("[data-blg-craft-note]");
+      const takersRow = $("[data-blg-takers-row]");
+      const takersHint = $("[data-blg-takers-hint]");
+      const outPlace = $("[data-blg-out-place]");
+      const outParty = $("[data-blg-out-party]");
+      const outLines = $("[data-blg-out-lines]");
+      const outTotal = $("[data-blg-out-total]");
+      const outAsk = $("[data-blg-out-ask]");
+      const sendBtn = $("[data-blg-send]");
+      const topicSelect = $("[data-blg-topic]");
+      const messageField = $("[data-blg-message]");
+      const statusEl = $("[data-blg-status]");
+      const form = $("[data-blg-form]");
+
+      let lastPlan = null;
+
+      /* Fewest places that sleep the whole party, then the fewest spare beds. */
+      const bestCombo = (party) => {
+        let best = null;
+        for (let mask = 1; mask < 1 << BLG_UNITS.length; mask++) {
+          const picked = BLG_UNITS.filter((_, i) => mask & (1 << i));
+          const beds = picked.reduce((sum, u) => sum + u.sleeps, 0);
+          if (beds < party) continue;
+          if (
+            !best ||
+            picked.length < best.picked.length ||
+            (picked.length === best.picked.length && beds < best.beds)
+          ) {
+            best = { picked, beds };
+          }
+        }
+        return best;
+      };
+
+      const addLine = (text, amount, ask) => {
+        if (!outLines) return;
+        const li = document.createElement("li");
+        const a = document.createElement("span");
+        const b = document.createElement("span");
+        a.textContent = text;
+        b.textContent = amount;
+        if (ask) b.className = "is-ask";
+        li.append(a, b);
+        outLines.appendChild(li);
+      };
+
+      const render = () => {
+        const { party, style, nights } = state;
+        const fits = BLG_UNITS.filter((u) => u.sleeps >= party);
+        const combo = style === "roof" && !fits.length ? bestCombo(party) : null;
+
+        /* Keep the chosen place if it still fits; otherwise take the closest fit. */
+        if (style === "roof" && fits.length) {
+          const stillFits = fits.some((u) => u.id === state.unit);
+          if (!stillFits || !state.unitChosen) state.unit = fits[0].id;
+        }
+        const unit = BLG_UNITS.find((u) => u.id === state.unit);
+        const pitch = BLG_PITCHES.find((p) => p.id === style);
+
+        const [, takersMax] = limits.takers();
+        state.takers = Math.max(1, Math.min(state.takers, takersMax));
+
+        /* Steppers */
+        $$("[data-blg-step]").forEach((row) => {
+          const key = row.dataset.blgStep;
+          const [min, max] = limits[key]();
+          const out = row.querySelector("[data-blg-count]");
+          const dec = row.querySelector("[data-blg-dec]");
+          const inc = row.querySelector("[data-blg-inc]");
+          if (out) out.textContent = String(state[key]);
+          if (dec) dec.disabled = state[key] <= min;
+          if (inc) inc.disabled = state[key] >= max;
+        });
+
+        /* Step 2: places */
+        if (unitsBox) unitsBox.hidden = style !== "roof" || !fits.length;
+        unitRadios.forEach((radio) => {
+          const u = BLG_UNITS.find((x) => x.id === radio.value);
+          const row = radio.closest("[data-blg-unit-row]");
+          const ok = style === "roof" && u.sleeps >= party;
+          if (row) row.hidden = !ok;
+          radio.disabled = !ok;
+          radio.checked = ok && radio.value === state.unit;
+        });
+        if (comboBox) comboBox.hidden = !combo;
+        if (combo) {
+          if (comboNames) comboNames.textContent = listOf(combo.picked.map((u) => u.name));
+          if (comboDetail)
+            comboDetail.textContent = `Together they sleep up to ${combo.beds}. We will confirm what is free for your dates and the rate for your group.`;
+        }
+        $$("[data-blg-pitch]").forEach((box) => {
+          box.hidden = box.dataset.blgPitch !== style;
+        });
+        if (beddingRow) beddingRow.hidden = style !== "roof";
+
+        let heroText = "";
+        let noteText = "";
+        let placeName = "";
+        if (style === "roof" && fits.length) {
+          const closest = fits[0];
+          const count = fits.length === BLG_UNITS.length ? `All ${fits.length === 5 ? "five" : fits.length}` : null;
+          const words = ["", "One", "Two", "Three", "Four", "Five"];
+          heroText =
+            fits.length === 1
+              ? `${withThe(closest.name).replace(/^t/, "T")} sleeps ${party}, in ${closest.beds.toLowerCase()}.`
+              : `${count || words[fits.length]} of our places sleep ${party}. ${withThe(closest.name).replace(/^t/, "T")} is the closest fit.`;
+          noteText =
+            fits.length === 1
+              ? `One place sleeps your party of ${party}.`
+              : `Every place below sleeps your party of ${party}. We have picked the closest fit, so change it if you would like more room.`;
+          placeName = unit.name;
+        } else if (combo) {
+          heroText = `No single place sleeps ${party}, but ${listOf(combo.picked.map((u) => withThe(u.name)))} do together.`;
+          noteText = `No single place sleeps ${party}. These sleep you all in the fewest places.`;
+          placeName = listOf(combo.picked.map((u) => u.name));
+        } else if (pitch) {
+          heroText =
+            style === "tent"
+              ? `Tent pitches are ${money(pitch.price)} a night, with the communal kitchen, laundry room and showers close by.`
+              : "Our motorhome pitches are fully serviced with an electric hook-up, running water and grey water drainage.";
+          noteText = style === "tent" ? "Bring your own tent and pitch among the trees." : "Bring your own motorhome or camper van.";
+          placeName = style === "tent" ? plural(state.tents, "tent pitch", "tent pitches") : pitch.name;
+        }
+        if (heroOut) heroOut.textContent = heroText;
+        if (placeNote) placeNote.textContent = noteText;
+
+        /* Step 4: craft */
+        const craft = BLG_CRAFTS.find((c) => c.id === state.craft) || null;
+        craftRadios.forEach((radio) => {
+          radio.checked = radio.value === state.craft;
+        });
+        if (takersRow) takersRow.hidden = !craft;
+        if (craft) {
+          let hint = "How many of you";
+          if (craft.limit) hint = `Limited to ${craft.limit} people a day`;
+          if (takersHint) takersHint.textContent = hint;
+          let note = `${craft.name}. ${craft.when}`;
+          if (craft.limit && party > craft.limit)
+            note += ` Places are limited to ${craft.limit} a day, so tell us if more of you would like a turn.`;
+          if (craftNote) craftNote.textContent = note;
+        } else if (craftNote) {
+          craftNote.textContent =
+            "Add a day at the lathe, a morning making a pendant, a willow basket class or an evening of song.";
+        }
+
+        /* Tally of published prices */
+        if (outLines) outLines.innerHTML = "";
+        let total = 0;
+        const asks = [];
+        const nightsText = plural(nights, "night", "nights");
+
+        if (style === "roof" && fits.length) {
+          if (unit.price === null) {
+            addLine(`${unit.name}, ${nightsText}`, "Ask us", true);
+            asks.push(`the rate for ${withThe(unit.name)}`);
+          } else {
+            total += unit.price * nights;
+            addLine(`${unit.name}, ${nightsText}`, money(unit.price * nights));
+          }
+        } else if (combo) {
+          addLine(`${combo.picked.length} places, ${nightsText}`, "Ask us", true);
+          asks.push("the rate for your group");
+        } else if (style === "tent") {
+          const cost = pitch.price * state.tents * nights;
+          total += cost;
+          addLine(`${plural(state.tents, "tent pitch", "tent pitches")}, ${nightsText}`, money(cost));
+        } else {
+          addLine(`${pitch.name}, ${nightsText}`, "Ask us", true);
+          asks.push("the rate for a serviced motorhome pitch");
+        }
+
+        const extras = [];
+        if (state.bedding && style === "roof") {
+          const cost = extra("bedding").price * party;
+          total += cost;
+          addLine(`Bedding for ${party}`, money(cost));
+          extras.push(`bedding for ${party}`);
+        }
+        if (state.firepit) {
+          /* One rental per accommodation: a combination of places is priced by email. */
+          if (combo) {
+            addLine("Fire pit and grill", "Ask us", true);
+            asks.push("fire pits for each of your places");
+          } else {
+            total += extra("firepit").price;
+            addLine("Fire pit and grill, whole stay", money(extra("firepit").price));
+          }
+          extras.push("fire pit and grill");
+        }
+        if (state.logs) {
+          const cost = extra("logs").price * state.logs;
+          total += cost;
+          addLine(plural(state.logs, "bag of logs", "bags of logs"), money(cost));
+          extras.push(plural(state.logs, "large bag of kiln-dried logs", "large bags of kiln-dried logs"));
+        }
+        if (craft) {
+          if (craft.price === null) {
+            addLine(`${craft.short} for ${state.takers}`, "Ask us", true);
+            asks.push(`the next ${craft.short} date and its price`);
+          } else {
+            const cost = craft.price * state.takers;
+            total += cost;
+            addLine(`${craft.short} for ${state.takers}`, money(cost));
+          }
+        }
+
+        if (outPlace) outPlace.textContent = placeName;
+        if (outParty) outParty.textContent = `${plural(party, "guest", "guests")}, ${nightsText}`;
+        if (outTotal) outTotal.textContent = money(total);
+        if (outAsk) {
+          outAsk.hidden = !asks.length;
+          outAsk.textContent = asks.length ? `Still to confirm by email: ${listOf(asks)}.` : "";
+        }
+
+        lastPlan = { placeName, unit, combo, pitch, fits, craft, total, asks, extras, nightsText };
+      };
+
+      /* ---------- Wiring ---------- */
+      $$("[data-blg-step]").forEach((row) => {
+        const key = row.dataset.blgStep;
+        const bump = (by) => {
+          const [min, max] = limits[key]();
+          state[key] = Math.max(min, Math.min(max, state[key] + by));
+          render();
+        };
+        row.querySelector("[data-blg-dec]")?.addEventListener("click", () => bump(-1));
+        row.querySelector("[data-blg-inc]")?.addEventListener("click", () => bump(1));
+      });
+
+      styleRadios.forEach((radio) => {
+        radio.addEventListener("change", () => {
+          if (!radio.checked) return;
+          state.style = radio.value;
+          render();
+        });
+      });
+
+      unitRadios.forEach((radio) => {
+        radio.addEventListener("change", () => {
+          if (!radio.checked) return;
+          state.unit = radio.value;
+          state.unitChosen = true;
+          render();
+        });
+      });
+
+      const setCraft = (id) => {
+        state.craft = id;
+        const [, max] = limits.takers();
+        state.takers = max;
+        render();
+      };
+
+      craftRadios.forEach((radio) => {
+        radio.addEventListener("change", () => {
+          if (radio.checked) setCraft(radio.value);
+        });
+      });
+
+      $$("[data-blg-extra]").forEach((box) => {
+        box.addEventListener("change", () => {
+          state[box.dataset.blgExtra] = box.checked;
+          render();
+        });
+      });
+
+      const reduce = () => window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+      $$("[data-blg-add-craft]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          setCraft(btn.dataset.blgAddCraft);
+          const target = craftRadios.find((r) => r.value === state.craft);
+          $("#match")?.scrollIntoView({ behavior: reduce() ? "auto" : "smooth", block: "start" });
+          target?.focus({ preventScroll: true });
+        });
+      });
+
+      sendBtn?.addEventListener("click", () => {
+        if (!lastPlan) return;
+        const { placeName, unit, combo, pitch, fits, craft, total, asks, extras, nightsText } = lastPlan;
+        const lines = ["Stay plan", `Guests: ${state.party}`];
+        if (state.style === "roof" && fits.length) lines.push(`Place: ${unit.name} (sleeps up to ${unit.sleeps})`);
+        else if (combo) lines.push(`Places: ${placeName} (sleeping up to ${combo.beds} together)`);
+        else if (state.style === "tent") lines.push(`Place: ${plural(state.tents, "tent pitch", "tent pitches")}`);
+        else lines.push(`Place: ${pitch.name}`);
+        lines.push(`Stay: ${nightsText}`);
+        lines.push(`Extras: ${extras.length ? listOf(extras) : "none"}`);
+        if (craft) lines.push(`Craft experience: ${craft.name} for ${state.takers}`);
+        lines.push(`Published prices so far: ${money(total)}`);
+        if (asks.length) lines.push(`Please confirm ${listOf(asks)}.`);
+        if (messageField) messageField.value = lines.join("\n");
+        if (topicSelect) {
+          topicSelect.selectedIndex = combo ? 3 : craft ? 1 : 0;
+        }
+        if (statusEl)
+          statusEl.textContent =
+            "Your stay plan is in the message box. Add your name, how to reach you and your dates, then send it to us.";
+        form?.scrollIntoView({ behavior: reduce() ? "auto" : "smooth", block: "center" });
+      });
+
+      render();
+
+      /* ---------- Enquiry form ---------- */
+      form?.addEventListener("submit", (e) => {
+        e.preventDefault();
+        if (!form.reportValidity()) return;
+        const fd = new FormData(form);
+        const name = String(fd.get("name") || "").trim();
+        const topic = String(fd.get("topic") || "Enquiry");
+        const subject = `Bluebell Lane enquiry: ${topic} (${name})`;
+        const body = [
+          `Name: ${name}`,
+          `Contact: ${fd.get("contact") || ""}`,
+          `About: ${topic}`,
+          `Preferred dates: ${fd.get("when") || "Not decided yet"}`,
+          "",
+          String(fd.get("message") || "No message added."),
+        ].join("\n");
+
+        const ev = new CustomEvent("mm:enquiry", {
+          cancelable: true,
+          detail: {
+            to: BLG_EMAIL,
+            subject,
+            body,
+            url: `mailto:${BLG_EMAIL}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`,
+          },
+        });
+        const notHandled = window.dispatchEvent(ev);
+        if (notHandled && statusEl) {
+          statusEl.textContent = `Your enquiry is ready for ${BLG_EMAIL}. You can also ring us on ${BLG_PHONE}.`;
+        }
+      });
+    })();
+  </script>
+</ConceptLayout>

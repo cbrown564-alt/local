@@ -1,0 +1,729 @@
+---
+import fs from "node:fs";
+import path from "node:path";
+import ConceptLayout from "../_shell/ConceptLayout.astro";
+import LocalAreaMap from "../_shell/LocalAreaMap.astro";
+import {
+  MSH_AMOUNTS,
+  MSH_BARRED,
+  MSH_CONTACT,
+  MSH_HOURS,
+  MSH_JOBS,
+  MSH_LEVEL_RULE,
+  MSH_MAP_MARKERS,
+  MSH_SERVICES,
+  MSH_SIZES,
+  MSH_TOWNS,
+} from "./content";
+import type { MshSize } from "./content";
+import "./styles.css";
+
+const mediaDir = path.resolve(process.cwd(), "public/media/concepts/mark-skip-hire");
+const readSvg = (file: string): string =>
+  fs.readFileSync(path.join(mediaDir, file), "utf8").replace(/^<\?xml[^>]*>\s*/i, "");
+
+/* The line-up is one drawing; narrow rows and the matcher reuse its groups at one scale. */
+const lineRaw = readSvg("size-lineup.svg").replace(/<title>[\s\S]*?<\/title>\s*/, "");
+const lineSvg = lineRaw.replace(
+  /<svg\b/,
+  '<svg class="msh-lu-svg" role="img" aria-label="A skip bag, 4-yard, 6-yard and 12-yard skips and a van in side view on one baseline, with an adult figure beside the bag"',
+);
+const groupOf = (raw: string, id: string): string => {
+  const match = raw.match(new RegExp(`<g id="${id}"[^>]*>([\\s\\S]*?)</g>`));
+  return match ? match[1] : "";
+};
+const figureInner = groupOf(lineRaw, "size-figure");
+const ROW_W = 244;
+const rowSvg = (size: MshSize): string => {
+  const top = Math.max(size.drawH, 70) + 8;
+  return `<svg class="msh-row-svg" viewBox="-6 ${-top} ${ROW_W} ${top + 18}" aria-hidden="true" focusable="false"><path class="msh-lu-base" d="M-6 0 H${ROW_W - 6}" stroke="#ffffff" stroke-width="1.2" fill="none" vector-effect="non-scaling-stroke"/><g>${figureInner}</g><g transform="translate(30 0)">${groupOf(lineRaw, `size-${size.id}`)}</g></svg>`;
+};
+
+const barredRaw = readSvg("not-accepted.svg");
+const pictogram = (id: string): string =>
+  `<svg class="msh-na-svg" viewBox="0 0 64 64" aria-hidden="true" focusable="false">${groupOf(barredRaw, `na-${id}`)}</svg>`;
+
+const slotCols = MSH_SIZES.map((s) => `${s.slot}fr`).join(" ");
+const startJob = MSH_JOBS[3];
+const startSize = MSH_SIZES.find((s) => s.id === startJob.base) ?? MSH_SIZES[2];
+const skipTowns = MSH_TOWNS.filter((t) => t.list === "skip");
+const barredAll = MSH_BARRED.filter((b) => b.scope === "all");
+const barredBag = MSH_BARRED.filter((b) => b.scope === "bag");
+---
+
+<ConceptLayout
+  title="Mark Skip Hire | Skip hire, skip bags and man with van, Kilkeel"
+  slug="mark-skip-hire"
+  bodyClass="concept-page msh-page"
+  businessName={MSH_CONTACT.businessName}
+  town="Kilkeel"
+  bannerNote="The size line-up, not-accepted pictograms, level-load, skip lorry and yard route pictures are illustrations standing in until photography is supplied. Enquiries prepare a message for markskiphire@gmail.com."
+>
+  <header class="msh-header">
+    <div class="msh-header-inner">
+      <a class="msh-brand" href="#top">
+        <svg class="msh-brand-mark" viewBox="0 0 44 28" aria-hidden="true" focusable="false">
+          <path d="M2 6 H42 L35 25 H12 Z" />
+          <path class="msh-brand-rim" d="M0 5 H44" />
+        </svg>
+        <span class="msh-brand-text">
+          <strong>Mark Skip Hire</strong>
+          <span>&amp; Recycling, Kilkeel</span>
+        </span>
+      </a>
+
+      <nav class="msh-nav" aria-label="Primary">
+        <a href="#match">Which skip?</a>
+        <a href="#rules">What can't go in</a>
+        <a href="#yard">Our yard</a>
+        <a href="#find">Areas and hours</a>
+      </nav>
+
+      <div class="msh-header-actions">
+        <a class="msh-tel" href={MSH_CONTACT.landlineHref}>{MSH_CONTACT.landline}</a>
+        <a class="msh-btn msh-btn-sm" href="#enquire">Order a skip</a>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="msh-hero" aria-labelledby="msh-hero-title">
+      <div class="msh-wrap">
+        <div class="msh-hero-head">
+          <div class="msh-hero-title">
+            <p class="msh-kicker">Skip hire and recycling, Greencastle Road, Kilkeel</p>
+            <h1 id="msh-hero-title">
+              From a <span class="msh-nb">one-yard</span> bag <br class="msh-br" />to a <mark>12-yard skip.</mark>
+            </h1>
+            <p class="msh-hero-lead">
+              Family-run skip hire for homes and businesses. We deliver Monday to Saturday and
+              every load comes back to our own waste transfer station in Kilkeel.
+            </p>
+            <div class="msh-hero-cta">
+              <a class="msh-btn" href="#match">Which skip do I need?</a>
+              <a class="msh-btn msh-btn-line" href={MSH_CONTACT.landlineHref}>
+                Ring {MSH_CONTACT.landline}
+              </a>
+            </div>
+          </div>
+          <dl class="msh-hero-spec">
+            <div>
+              <dt>Yard</dt>
+              <dd>126 Greencastle Road, Kilkeel</dd>
+            </div>
+            <div>
+              <dt>Deliveries</dt>
+              <dd>Monday to Saturday</dd>
+            </div>
+            <div>
+              <dt>Customers</dt>
+              <dd>Business and domestic</dd>
+            </div>
+            <div>
+              <dt>NIEA licence</dt>
+              <dd>{MSH_CONTACT.licence}</dd>
+            </div>
+          </dl>
+        </div>
+
+        <figure class="msh-lineup" id="sizes">
+          <div class="msh-lu-stage" set:html={lineSvg} />
+          <ol class="msh-sizes" style={`--msh-cols:${slotCols}`}>
+            {MSH_SIZES.map((s) => (
+              <li class="msh-size">
+                <span class="msh-size-draw" set:html={rowSvg(s)} />
+                <span class="msh-size-text">
+                  <strong>{s.name}</strong>
+                  <span class="msh-size-cap">{s.capacity}</span>
+                  <span class="msh-size-suits">{s.suits}</span>
+                </span>
+              </li>
+            ))}
+          </ol>
+          <figcaption>
+            Illustration: sizes shown in proportion by capacity, not measured drawings. The adult
+            figure is there to give a feel for height.
+          </figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section class="msh-match" id="match" aria-labelledby="msh-match-title">
+      <div class="msh-wrap">
+        <div class="msh-band-head">
+          <h2 id="msh-match-title">Which skip?</h2>
+          <p>
+            Four answers and we will point you at a size. We do not print a price list, so the
+            last step is a quick phone call.
+          </p>
+        </div>
+
+        <div class="msh-match-grid">
+          <form class="msh-steps" data-msh-tool onsubmit="return false">
+            <fieldset class="msh-step">
+              <legend><span aria-hidden="true">01</span> What is the job?</legend>
+              <div class="msh-opts msh-opts-2">
+                {MSH_JOBS.map((j) => (
+                  <label class="msh-opt">
+                    <input type="radio" name="msh-job" value={j.id} checked={j.id === startJob.id} data-msh-job />
+                    <span>{j.label}</span>
+                  </label>
+                ))}
+              </div>
+            </fieldset>
+
+            <fieldset class="msh-step">
+              <legend><span aria-hidden="true">02</span> How much is there?</legend>
+              <div class="msh-opts msh-opts-3">
+                {MSH_AMOUNTS.map((a) => (
+                  <label class="msh-opt">
+                    <input type="radio" name="msh-amount" value={a.id} checked={a.id === "usual"} data-msh-amount />
+                    <span>{a.label}</span>
+                  </label>
+                ))}
+              </div>
+            </fieldset>
+
+            <fieldset class="msh-step">
+              <legend><span aria-hidden="true">03</span> Is any of this in the load?</legend>
+              <div class="msh-opts msh-opts-3">
+                {MSH_BARRED.map((b) => (
+                  <label class="msh-opt msh-opt-check">
+                    <input type="checkbox" value={b.id} data-msh-barred />
+                    <span>{b.label}</span>
+                  </label>
+                ))}
+              </div>
+            </fieldset>
+
+            <div class="msh-step">
+              <label class="msh-step-label" for="msh-town">
+                <span aria-hidden="true">04</span> Where is it going?
+              </label>
+              <select id="msh-town" class="msh-select" data-msh-town>
+                <option value="">Choose a town</option>
+                {MSH_TOWNS.map((t) => (
+                  <option value={t.id}>{t.name}</option>
+                ))}
+                <option value="other">Somewhere else</option>
+              </select>
+            </div>
+          </form>
+
+          <div class="msh-result" aria-live="polite" aria-atomic="true" data-msh-result>
+            <p class="msh-result-kicker">Our guide</p>
+            <h3 data-msh-out="title">{startSize.name}, {startSize.capacity}</h3>
+            <div class="msh-result-draw" aria-hidden="true">
+              {MSH_SIZES.map((s) => (
+                <span data-msh-draw={s.id} hidden={s.id !== startSize.id} set:html={rowSvg(s)} />
+              ))}
+            </div>
+            <p class="msh-result-why" data-msh-out="why">{startJob.why}</p>
+            <p class="msh-result-note" data-msh-out="note" hidden></p>
+            <div class="msh-result-warn" data-msh-out="warn" hidden>
+              <strong>Leave these out</strong>
+              <ul data-msh-out="warnlist"></ul>
+            </div>
+            <dl class="msh-result-rows">
+              <div>
+                <dt>Delivery</dt>
+                <dd data-msh-out="town">Choose a town and we will check it against our delivery list.</dd>
+              </div>
+              <div>
+                <dt>Price</dt>
+                <dd data-msh-out="price">{MSH_LEVEL_RULE} Ring for a price.</dd>
+              </div>
+            </dl>
+            <div class="msh-result-cta">
+              <button type="button" class="msh-btn" data-msh-prefill>Put this in an enquiry</button>
+              <a class="msh-btn msh-btn-line" href={MSH_CONTACT.mobileHref}>Ring {MSH_CONTACT.mobile}</a>
+            </div>
+            <p class="msh-result-cap">
+              Illustration: sizes shown in proportion by capacity, not measured drawings.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="msh-rules" id="rules" aria-labelledby="msh-rules-title">
+      <div class="msh-wrap">
+        <div class="msh-band-head">
+          <h2 id="msh-rules-title">What can't go in.</h2>
+          <p>
+            We are licensed for what we carry, and some things have to stay out. If you are not
+            sure about an item, ring before you load it.
+          </p>
+        </div>
+
+        <div class="msh-rules-grid">
+          <figure class="msh-barred">
+            <h3>Not accepted in our skips</h3>
+            <ul class="msh-na-list">
+              {barredAll.map((b) => (
+                <li>
+                  <span set:html={pictogram(b.id)} />
+                  <span>{b.label}</span>
+                </li>
+              ))}
+            </ul>
+            <h3>Also kept out of skip bags</h3>
+            <ul class="msh-na-list">
+              {barredBag.map((b) => (
+                <li>
+                  <span set:html={pictogram(b.id)} />
+                  <span>{b.label}</span>
+                </li>
+              ))}
+            </ul>
+            <figcaption>Illustration: pictograms for the items we cannot take.</figcaption>
+          </figure>
+
+          <figure class="msh-level">
+            <h3>Load it level</h3>
+            <img
+              src="/media/concepts/mark-skip-hire/level-load.svg"
+              alt="Two skips side by side: one filled level with the rim and ticked, one heaped above the rim and crossed"
+              width="560"
+              height="210"
+              loading="lazy"
+              decoding="async"
+            />
+            <div class="msh-level-keys" aria-hidden="true">
+              <span>Level with the rim</span>
+              <span>Heaped over the rim</span>
+            </div>
+            <p>{MSH_LEVEL_RULE}</p>
+            <figcaption>Illustration: a level load beside an overfilled one.</figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <section class="msh-work" id="work" aria-labelledby="msh-work-title">
+      <div class="msh-wrap">
+        <div class="msh-work-grid">
+          <div class="msh-work-copy">
+            <h2 id="msh-work-title">Skip, bag or van. One phone call.</h2>
+            <table class="msh-table">
+              <thead>
+                <tr>
+                  <th scope="col">Service</th>
+                  <th scope="col">What it is</th>
+                  <th scope="col">How to get it</th>
+                </tr>
+              </thead>
+              <tbody>
+                {MSH_SERVICES.map((s) => (
+                  <tr>
+                    <th scope="row">{s.name}</th>
+                    <td>{s.what}</td>
+                    <td>{s.how}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+          <figure class="msh-lorry">
+            <img
+              src="/media/concepts/mark-skip-hire/skip-lorry.svg"
+              alt="Side view of a skip lorry with a skip on its deck and the lifting arms raised"
+              width="680"
+              height="320"
+              loading="lazy"
+              decoding="async"
+            />
+            <figcaption>Illustration: a skip lorry in side view. Not one of our own vehicles.</figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <section class="msh-yard" id="yard" aria-labelledby="msh-yard-title">
+      <div class="msh-wrap">
+        <div class="msh-yard-grid">
+          <div class="msh-yard-copy">
+            <h2 id="msh-yard-title">Your load comes back to our own yard.</h2>
+            <p>
+              We are a local family-run recycling business. Skips, bags and van loads all return
+              to our waste transfer station, a modern recycling facility just outside Kilkeel.
+            </p>
+            <ol class="msh-route">
+              <li><span aria-hidden="true">1</span> Your skip is collected and brought in.</li>
+              <li><span aria-hidden="true">2</span> It is tipped at our transfer station.</li>
+              <li><span aria-hidden="true">3</span> What can be recycled goes on for recycling.</li>
+            </ol>
+            <dl class="msh-creds">
+              <div>
+                <dt>Licensed</dt>
+                <dd>Licensed waste carriers and NIEA approved</dd>
+              </div>
+              <div>
+                <dt>NIEA licence</dt>
+                <dd>{MSH_CONTACT.licence}</dd>
+              </div>
+              <div>
+                <dt>Cover</dt>
+                <dd>Fully insured. Health and safety and waste-management compliant</dd>
+              </div>
+            </dl>
+          </div>
+          <figure class="msh-yard-fig">
+            <img
+              src="/media/concepts/mark-skip-hire/yard-route.svg"
+              alt="Three numbered steps: a full skip arriving, a covered tipping shed, and a row of bays"
+              width="680"
+              height="330"
+              loading="lazy"
+              decoding="async"
+            />
+            <figcaption>
+              Illustration: the route a load takes through a transfer station. Not a plan of our
+              yard.
+            </figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <section class="msh-find" id="find" aria-labelledby="msh-find-title">
+      <div class="msh-wrap">
+        <div class="msh-find-grid">
+          <div class="msh-find-cell">
+            <h2 id="msh-find-title">Areas and hours.</h2>
+            <h3>Skips delivered to</h3>
+            <ul class="msh-towns">
+              {skipTowns.map((t) => (
+                <li>{t.name}</li>
+              ))}
+            </ul>
+            <p class="msh-find-note">
+              Our man with van covers the same towns and Annalong. Somewhere else? Ring and ask.
+            </p>
+          </div>
+          <div class="msh-find-cell">
+            <h3>Opening hours</h3>
+            <table class="msh-hours">
+              <tbody>
+                {MSH_HOURS.map((h) => (
+                  <tr>
+                    <th scope="row">{h.day}</th>
+                    <td>{h.hours}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+            <h3>Contact</h3>
+            <ul class="msh-contact">
+              <li><a href={MSH_CONTACT.landlineHref}>{MSH_CONTACT.landline}</a></li>
+              <li><a href={MSH_CONTACT.mobileHref}>{MSH_CONTACT.mobile}</a></li>
+              <li><a href={MSH_CONTACT.emailHref}>{MSH_CONTACT.email}</a></li>
+              <li>{MSH_CONTACT.address}</li>
+            </ul>
+          </div>
+        </div>
+        <div class="msh-map">
+          <LocalAreaMap
+            id="msh-map"
+            kicker="Greencastle Road, Kilkeel"
+            businessName={MSH_CONTACT.businessName}
+            address={MSH_CONTACT.shortAddress}
+            lat={MSH_CONTACT.lat}
+            lon={MSH_CONTACT.lon}
+            tone="light"
+            spanKm={38}
+            mapHref={MSH_CONTACT.mapsHref}
+            markers={MSH_MAP_MARKERS}
+          />
+        </div>
+      </div>
+    </section>
+
+    <section class="msh-enquire" id="enquire" aria-labelledby="msh-enquire-title">
+      <div class="msh-wrap">
+        <div class="msh-enquire-grid">
+          <div class="msh-enquire-copy">
+            <h2 id="msh-enquire-title">Order a skip, or ask us a question.</h2>
+            <p>
+              Tell us the job, the town and when you need it. We will come back with a price and
+              a delivery day. If it is urgent, the phone is quicker.
+            </p>
+            <p class="msh-enquire-phones">
+              <a href={MSH_CONTACT.landlineHref}>{MSH_CONTACT.landline}</a>
+              <a href={MSH_CONTACT.mobileHref}>{MSH_CONTACT.mobile}</a>
+            </p>
+          </div>
+
+          <form class="msh-form" data-msh-form novalidate>
+            <div class="msh-form-row">
+              <label class="msh-field">
+                <span>Your name</span>
+                <input type="text" name="name" required autocomplete="name" />
+              </label>
+              <label class="msh-field">
+                <span>Phone number</span>
+                <input type="tel" name="phone" required autocomplete="tel" />
+              </label>
+            </div>
+            <div class="msh-form-row">
+              <label class="msh-field">
+                <span>What do you need?</span>
+                <select name="size" data-msh-f="size">
+                  <option value="Not sure yet">Not sure yet</option>
+                  {MSH_SIZES.map((s) => (
+                    <option value={s.label}>{s.label}</option>
+                  ))}
+                </select>
+              </label>
+              <label class="msh-field">
+                <span>Town</span>
+                <select name="town" data-msh-f="town">
+                  <option value="Not stated">Choose a town</option>
+                  {MSH_TOWNS.map((t) => (
+                    <option value={t.name}>{t.name}</option>
+                  ))}
+                  <option value="Somewhere else">Somewhere else</option>
+                </select>
+              </label>
+            </div>
+            <label class="msh-field">
+              <span>When do you need it?</span>
+              <input type="text" name="when" />
+            </label>
+            <label class="msh-field">
+              <span>The job, and anything else we should know</span>
+              <textarea name="notes" rows="5" data-msh-f="notes"></textarea>
+            </label>
+            <button type="submit" class="msh-btn">Prepare my enquiry</button>
+            <p class="msh-status" role="status" aria-live="polite" data-msh-status></p>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="msh-footer">
+    <div class="msh-wrap msh-footer-inner">
+      <div>
+        <strong class="msh-footer-brand">Mark Skip Hire &amp; Recycling</strong>
+        <p>{MSH_CONTACT.address}</p>
+        <p>NIEA licence {MSH_CONTACT.licence}</p>
+      </div>
+      <div class="msh-footer-links">
+        <a href={MSH_CONTACT.landlineHref}>{MSH_CONTACT.landline}</a>
+        <a href={MSH_CONTACT.mobileHref}>{MSH_CONTACT.mobile}</a>
+        <a href={MSH_CONTACT.emailHref}>{MSH_CONTACT.email}</a>
+        <a href={MSH_CONTACT.mapsHref} rel="noopener noreferrer">Directions</a>
+      </div>
+    </div>
+  </footer>
+
+  <script
+    is:inline
+    define:vars={{
+      MSH_SIZES,
+      MSH_JOBS,
+      MSH_AMOUNTS,
+      MSH_BARRED,
+      MSH_TOWNS,
+      MSH_LEVEL_RULE,
+      MSH_EMAIL: MSH_CONTACT.email,
+      MSH_LANDLINE: MSH_CONTACT.landline,
+      MSH_MOBILE: MSH_CONTACT.mobile,
+    }}
+  >
+    (() => {
+      const $ = (sel, root) => (root || document).querySelector(sel);
+      const $$ = (sel, root) => [...(root || document).querySelectorAll(sel)];
+      const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      const LADDER = ["bag", "y4", "y6", "y12"];
+      const sizeBy = (id) => MSH_SIZES.find((s) => s.id === id);
+      const out = (key) => $(`[data-msh-out="${key}"]`);
+      const listWords = (items) =>
+        items.length < 2 ? items.join("") : `${items.slice(0, -1).join(", ")} and ${items[items.length - 1]}`;
+
+      /* Reads the four answers and returns the guide as plain data. */
+      const work = () => {
+        const jobEl = $("[data-msh-job]:checked");
+        const amountEl = $("[data-msh-amount]:checked");
+        const job = MSH_JOBS.find((j) => j.id === (jobEl && jobEl.value)) || MSH_JOBS[0];
+        const amount = MSH_AMOUNTS.find((a) => a.id === (amountEl && amountEl.value)) || MSH_AMOUNTS[1];
+        const townEl = $("[data-msh-town]");
+        const townId = townEl ? townEl.value : "";
+        const town = MSH_TOWNS.find((t) => t.id === townId);
+        const barred = $$("[data-msh-barred]:checked")
+          .map((el) => MSH_BARRED.find((b) => b.id === el.value))
+          .filter(Boolean);
+
+        let sizeId = job.base;
+        let note = "";
+        if (job.base !== "van" && amount.step !== 0) {
+          const at = LADDER.indexOf(job.base);
+          const next = Math.min(LADDER.length - 1, Math.max(0, at + amount.step));
+          const usual = sizeBy(job.base);
+          if (next !== at) {
+            sizeId = LADDER[next];
+            note = `Our usual answer is the ${usual.name.toLowerCase()}. For ${amount.label.toLowerCase()} we would go ${amount.step > 0 ? "up" : "down"} a size. Tell us more when you ring and we will confirm.`;
+          } else if (amount.step > 0) {
+            note = "That is the largest skip on our list. Ring us if the job may need more than one.";
+          } else {
+            note = "A skip bag is the smallest thing we send out, so that is still the one.";
+          }
+        }
+        const size = sizeBy(sizeId);
+        if (sizeId === "bag" && !note) {
+          note = "Need more room? Two skip bags hold the same quantity as a mini skip.";
+        }
+
+        const warns = [];
+        const all = barred.filter((b) => b.scope === "all").map((b) => b.label.toLowerCase());
+        const bag = barred.filter((b) => b.scope === "bag").map((b) => b.label.toLowerCase());
+        if (all.length) warns.push(`We do not accept ${listWords(all)} in our skips.`);
+        if (bag.length) {
+          warns.push(
+            sizeId === "bag"
+              ? `Skip bags cannot take ${listWords(bag)}.`
+              : `${listWords(bag).replace(/^./, (c) => c.toUpperCase())} ${bag.length > 1 ? "are" : "is"} on our skip-bag list of things we cannot take. Ring us before loading ${bag.length > 1 ? "them" : "it"}.`,
+          );
+        }
+
+        let townLine = "Choose a town and we will check it against our delivery list.";
+        let townName = "Not stated";
+        if (town) {
+          townName = town.name;
+          if (town.list === "skip") {
+            townLine = `Yes. We deliver to ${town.name}, Monday to Saturday.`;
+          } else if (sizeId === "van") {
+            townLine = `Yes. ${town.name} is on our man with van list.`;
+          } else {
+            townLine = `${town.name} is on our man with van list. Ring us about getting a skip there.`;
+          }
+        } else if (townId === "other") {
+          townName = "Somewhere else";
+          townLine = "Not on our delivery list. Ring us and we will tell you if we can get to you.";
+        }
+
+        let price = `${MSH_LEVEL_RULE} Ring for a price.`;
+        if (sizeId === "bag") price = "Fill the bag, then phone us for collection. Ring for a price.";
+        if (sizeId === "van") price = "Tell us what needs lifting and where. Ring for a price.";
+
+        return { job, amount, size, sizeId, note, warns, barred, townLine, townName, price };
+      };
+
+      const render = () => {
+        const r = work();
+        const title = out("title");
+        if (title) title.textContent = `${r.size.name}, ${r.size.capacity.toLowerCase()}`;
+        const why = out("why");
+        if (why) {
+          why.textContent =
+            r.sizeId === r.job.base ? r.job.why : `${r.size.name}: ${r.size.suits.toLowerCase()}.`;
+        }
+        const note = out("note");
+        if (note) {
+          note.textContent = r.note;
+          note.hidden = !r.note;
+        }
+        const warn = out("warn");
+        const warnList = out("warnlist");
+        if (warn && warnList) {
+          warnList.innerHTML = "";
+          r.warns.forEach((w) => {
+            const li = document.createElement("li");
+            li.textContent = w;
+            warnList.appendChild(li);
+          });
+          warn.hidden = !r.warns.length;
+        }
+        const town = out("town");
+        if (town) town.textContent = r.townLine;
+        const price = out("price");
+        if (price) price.textContent = r.price;
+        $$("[data-msh-draw]").forEach((el) => {
+          el.hidden = el.dataset.mshDraw !== r.sizeId;
+        });
+        const stage = $(".msh-lu-stage");
+        if (stage) {
+          MSH_SIZES.forEach((s) => {
+            const g = stage.querySelector(`#size-${s.id}`);
+            if (g) g.classList.toggle("is-pick", s.id === r.sizeId);
+          });
+        }
+        return r;
+      };
+
+      const tool = $("[data-msh-tool]");
+      if (tool) {
+        tool.addEventListener("change", render);
+        render();
+      }
+
+      /* Guide into the enquiry form */
+      const field = (key) => $(`[data-msh-f="${key}"]`);
+      const statusEl = $("[data-msh-status]");
+      const prefill = $("[data-msh-prefill]");
+      if (prefill) {
+        prefill.addEventListener("click", () => {
+          const r = render();
+          const sizeField = field("size");
+          const townField = field("town");
+          const notes = field("notes");
+          if (sizeField) sizeField.value = r.size.label;
+          if (townField) townField.value = r.townName;
+          if (notes) {
+            notes.value = [
+              "WHICH SKIP?",
+              `Job: ${r.job.label}`,
+              `Amount: ${r.amount.label}`,
+              `Guide: ${r.size.label}`,
+              `Town: ${r.townName}`,
+              `In the load: ${r.barred.length ? r.barred.map((b) => b.label).join(", ") : "nothing from the not-accepted list"}`,
+              "",
+              "Please ring me with a price.",
+            ].join("\n");
+          }
+          const target = document.getElementById("enquire");
+          if (target) target.scrollIntoView({ behavior: reduce ? "auto" : "smooth", block: "start" });
+          if (statusEl) statusEl.textContent = "Your answers are in the form. Add your name and number and we will ring you with a price.";
+          const nameField = $('[data-msh-form] input[name="name"]');
+          if (nameField) nameField.focus({ preventScroll: true });
+        });
+      }
+
+      const form = $("[data-msh-form]");
+      if (form) {
+        form.addEventListener("submit", (e) => {
+          e.preventDefault();
+          if (!form.reportValidity()) return;
+          const fd = new FormData(form);
+          const get = (k, fallback) => String(fd.get(k) || "").trim() || fallback;
+          const name = get("name", "");
+          const size = get("size", "Not sure yet");
+          const subject = `Skip enquiry: ${size} (${name})`;
+          const body = [
+            `Name: ${name}`,
+            `Phone: ${get("phone", "")}`,
+            `Needs: ${size}`,
+            `Town: ${get("town", "Not stated")}`,
+            `When: ${get("when", "Not stated")}`,
+            "",
+            get("notes", "No further notes."),
+          ].join("\n");
+          const ev = new CustomEvent("mm:enquiry", {
+            cancelable: true,
+            detail: {
+              to: MSH_EMAIL,
+              subject,
+              body,
+              url: `mailto:${MSH_EMAIL}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`,
+            },
+          });
+          const notHandled = window.dispatchEvent(ev);
+          if (notHandled && statusEl) {
+            statusEl.textContent = `Enquiry ready for ${MSH_EMAIL}. Or ring ${MSH_LANDLINE} or ${MSH_MOBILE}.`;
+          }
+        });
+      }
+    })();
+  </script>
+</ConceptLayout>

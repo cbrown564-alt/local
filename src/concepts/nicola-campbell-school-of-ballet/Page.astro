@@ -1,0 +1,645 @@
+---
+import ConceptLayout from "../_shell/ConceptLayout.astro";
+import LocalAreaMap from "../_shell/LocalAreaMap.astro";
+import {
+  NCB_CONTACT,
+  NCB_EXTRAS,
+  NCB_FEES,
+  NCB_MAP_MARKERS,
+  NCB_POSITIONS,
+  NCB_SECONDS,
+  NCB_SECOND_FEE,
+  NCB_STAGES,
+  NCB_STEPS,
+  NCB_TERM_WEEKS,
+  NCB_VENUES,
+  NCB_WEEK,
+} from "./content";
+import "./styles.css";
+
+const media = "/media/concepts/nicola-campbell-school-of-ballet";
+const initialStage = NCB_STAGES[1];
+const initialVenue = NCB_VENUES[0];
+
+const stagesForScript = NCB_STAGES.map(({ id, label, fee, second }) => ({ id, label, fee, second }));
+const venuesForScript = NCB_VENUES.map(({ id, town, place, days, dayIds }) => ({ id, town, place, days, dayIds }));
+---
+
+<ConceptLayout
+  title="Nicola Campbell School of Ballet | Ballet classes in Downpatrick, Ballynahinch and Saintfield"
+  slug="nicola-campbell-school-of-ballet"
+  bodyClass="concept-page ncb-page"
+  businessName={NCB_CONTACT.businessName}
+  town="Downpatrick"
+  bannerNote="The ballet shoes, studio barre and five-positions pictures are illustrations standing in until photography is supplied. Class times are not shown; fees are the school's published term fees and should be confirmed before enrolling. Enquiries prepare a message for nicola@nicolaballet.co.uk."
+>
+  <header class="ncb-header">
+    <div class="ncb-header-inner">
+      <a class="ncb-brand" href="#top">
+        <svg class="ncb-brand-mark" viewBox="0 0 40 40" aria-hidden="true">
+          <rect width="40" height="40" rx="12" fill="#3a1736"></rect>
+          <path d="M8 15h24M8 22h24" stroke="#f3b9c4" stroke-width="2.4" stroke-linecap="round"></path>
+          <path d="M20 9c5 0 6 8 5 15-.6 4-1.600 6-2 7q-3 1.500-6 0c-.4-1-1.400-3-2-7-1-7 0-15 5-15z" fill="#fbe9ec"></path>
+        </svg>
+        <span class="ncb-brand-text">
+          <strong>Nicola Campbell</strong>
+          <span>School of Ballet</span>
+        </span>
+      </a>
+
+      <nav class="ncb-nav" aria-label="Primary">
+        <a href="#finder">Find your class</a>
+        <a href="#classes">Classes</a>
+        <a href="#terms">Terms and fees</a>
+        <a href="#halls">Our halls</a>
+      </nav>
+
+      <div class="ncb-header-actions">
+        <a class="ncb-header-tel" href={NCB_CONTACT.phoneHref}>{NCB_CONTACT.phone}</a>
+        <a class="ncb-btn ncb-btn-plum ncb-header-cta" href="#enrol">Enrol</a>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="ncb-hero" aria-labelledby="ncb-hero-title">
+      <div class="ncb-wrap ncb-hero-grid">
+        <div class="ncb-hero-copy">
+          <p class="ncb-kicker">Royal Academy of Dance ballet classes</p>
+          <h1 id="ncb-hero-title">
+            Ballet from age 3,<br /><mark>grade by grade.</mark>
+          </h1>
+          <p class="ncb-lead">
+            Fun filled classes for pre-school children, RAD ballet from Pre-Primary to Grade 8, and
+            technique, pointe and adult classes, taught in halls in Downpatrick, Ballynahinch and
+            Saintfield.
+          </p>
+          <div class="ncb-hero-actions">
+            <a class="ncb-btn ncb-btn-plum" href="#finder">Find your class</a>
+            <a class="ncb-btn ncb-btn-line" href={NCB_CONTACT.phoneHref}>Call {NCB_CONTACT.phone}</a>
+          </div>
+        </div>
+
+        <div class="ncb-week" role="group" aria-labelledby="ncb-week-title">
+          <div class="ncb-week-head">
+            <h2 id="ncb-week-title">Our week</h2>
+            <p>Five class days, four halls</p>
+          </div>
+          <ol class="ncb-week-strip">
+            {NCB_WEEK.map((d) => (
+              <li class={`ncb-day ncb-day-line-${d.line}`} data-ncb-town={d.townId}>
+                <span class="ncb-day-name">
+                  <abbr title={d.name}>{d.short}</abbr>
+                </span>
+                <span class="ncb-day-card">
+                  <strong>{d.town}</strong>
+                  <span>{d.hall}</span>
+                </span>
+              </li>
+            ))}
+          </ol>
+          <figure class="ncb-week-shoes">
+            <img
+              src={`${media}/ballet-shoes.svg`}
+              alt="A pair of rose satin ballet shoes hanging by their ribbons"
+              width="360"
+              height="420"
+              loading="eager"
+              decoding="async"
+            />
+            <figcaption>Illustration: ballet shoes on the barre</figcaption>
+          </figure>
+          <p class="ncb-week-foot">
+            Each term runs for {NCB_TERM_WEEKS} teaching weeks. Ask us for the timetable for your hall.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <section class="ncb-finder" id="finder" aria-labelledby="ncb-finder-title">
+      <div class="ncb-wrap">
+        <div class="ncb-section-head">
+          <h2 id="ncb-finder-title">Find your class</h2>
+          <p>Choose the dancer's stage and the town that suits you. We will show the day, the hall and the term fee.</p>
+        </div>
+
+        <form class="ncb-tool" data-ncb-tool novalidate>
+          <div class="ncb-tool-fields">
+            <fieldset class="ncb-set">
+              <legend><span class="ncb-set-num" aria-hidden="true">1</span>Stage</legend>
+              <div class="ncb-chips ncb-chips-stage">
+                {NCB_STAGES.map((s) => (
+                  <label class="ncb-chip">
+                    <input type="radio" name="ncb-stage" value={s.id} checked={s.id === initialStage.id} />
+                    <span>
+                      <strong>{s.label}</strong>
+                      <small>{s.hint}</small>
+                    </span>
+                  </label>
+                ))}
+              </div>
+            </fieldset>
+
+            <fieldset class="ncb-set">
+              <legend><span class="ncb-set-num" aria-hidden="true">2</span>Town</legend>
+              <div class="ncb-chips ncb-chips-town">
+                {NCB_VENUES.map((v) => (
+                  <label class="ncb-chip">
+                    <input type="radio" name="ncb-town" value={v.id} checked={v.id === initialVenue.id} />
+                    <span>
+                      <strong>{v.town}</strong>
+                      <small>{v.days.join(" and ")}</small>
+                    </span>
+                  </label>
+                ))}
+              </div>
+            </fieldset>
+
+            <fieldset class="ncb-set" data-ncb-second-set>
+              <legend><span class="ncb-set-num" aria-hidden="true">3</span>A second class <em>optional</em></legend>
+              <div class="ncb-chips ncb-chips-second">
+                {NCB_SECONDS.map((o) => (
+                  <label class="ncb-chip ncb-chip-slim">
+                    <input type="radio" name="ncb-second" value={o.id} checked={o.id === "none"} />
+                    <span><strong>{o.label}</strong></span>
+                  </label>
+                ))}
+              </div>
+              <p class="ncb-set-note" data-ncb-second-note>
+                Second classes begin with the graded classes, from Primary and Grade 1 upwards.
+              </p>
+            </fieldset>
+          </div>
+
+          <div class="ncb-result">
+            <div aria-live="polite" aria-atomic="true">
+              <p class="ncb-result-for" data-ncb-out-for>{initialStage.label} in {initialVenue.town}</p>
+              <p class="ncb-result-day" data-ncb-out-day>{initialVenue.days.join(" or ")}</p>
+              <p class="ncb-result-hall" data-ncb-out-hall>{initialVenue.place}</p>
+
+              <dl class="ncb-result-list">
+                <div>
+                  <dt>Term fee</dt>
+                  <dd data-ncb-out-fee>£{initialStage.fee} per {NCB_TERM_WEEKS}-week term</dd>
+                </div>
+                <div data-ncb-out-second-row hidden>
+                  <dt data-ncb-out-second-label>Second class</dt>
+                  <dd data-ncb-out-second></dd>
+                </div>
+                <div>
+                  <dt>Class time</dt>
+                  <dd data-ncb-out-time>Ask us for the timetable for this hall.</dd>
+                </div>
+              </dl>
+              <p class="ncb-result-note" data-ncb-out-note></p>
+            </div>
+
+            <ol class="ncb-mini-week" aria-hidden="true">
+              {NCB_WEEK.map((d) => (
+                <li class:list={[initialVenue.dayIds.includes(d.id) && "is-on"]} data-ncb-mini={d.id}>{d.short}</li>
+              ))}
+            </ol>
+
+            <div class="ncb-result-action">
+              <button type="submit" class="ncb-btn ncb-btn-rose">Add to my enrolment enquiry</button>
+              <p>Please ask us to confirm the fee for the coming term when you enrol.</p>
+            </div>
+          </div>
+        </form>
+      </div>
+    </section>
+
+    <section class="ncb-classes" id="classes" aria-labelledby="ncb-classes-title">
+      <div class="ncb-wrap">
+        <div class="ncb-section-head ncb-section-head-split">
+          <h2 id="ncb-classes-title">From a first class at three to Grade 8.</h2>
+          <p>
+            We teach the Royal Academy of Dance syllabus, so every dancer has a clear next class to
+            work towards.
+          </p>
+        </div>
+
+        <ol class="ncb-steps">
+          {NCB_STEPS.map((step, i) => (
+            <li class="ncb-step">
+              <span class="ncb-step-num" aria-hidden="true">{i + 1}</span>
+              <h3>{step.title}</h3>
+              <p>{step.body}</p>
+            </li>
+          ))}
+        </ol>
+
+        <div class="ncb-classes-lower">
+          <figure class="ncb-positions">
+            <img
+              src={`${media}/five-positions.svg`}
+              alt="Diagram of the five positions of the feet, seen from above"
+              width="1000"
+              height="200"
+              loading="lazy"
+              decoding="async"
+            />
+            <ol class="ncb-positions-labels" aria-hidden="true">
+              {NCB_POSITIONS.map((name) => <li>{name}</li>)}
+            </ol>
+            <figcaption>Illustration: the five positions of the feet, first to fifth</figcaption>
+          </figure>
+
+          <div class="ncb-extras">
+            <img
+              class="ncb-rosette"
+              src={`${media}/rosette.svg`}
+              alt=""
+              width="120"
+              height="170"
+              loading="lazy"
+              decoding="async"
+            />
+            <h3 class="ncb-extras-title">Alongside the grades</h3>
+            <dl>
+              {NCB_EXTRAS.map((x) => (
+                <div>
+                  <dt>{x.title}</dt>
+                  <dd>{x.body}</dd>
+                </div>
+              ))}
+            </dl>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="ncb-terms" id="terms" aria-labelledby="ncb-terms-title">
+      <div class="ncb-wrap ncb-terms-grid">
+        <figure class="ncb-studio">
+          <img
+            src={`${media}/barre-and-mirror.svg`}
+            alt="A ballet barre fixed along a mirrored studio wall, with a pair of slippers on the floor"
+            width="960"
+            height="540"
+            loading="lazy"
+            decoding="async"
+          />
+          <figcaption>Illustration: a barre and mirror</figcaption>
+        </figure>
+
+        <div class="ncb-terms-copy">
+          <h2 id="ncb-terms-title">How a term works</h2>
+          <p class="ncb-terms-lead">Each term runs for {NCB_TERM_WEEKS} teaching weeks.</p>
+
+          <table class="ncb-fees">
+            <caption>Fees per {NCB_TERM_WEEKS}-week term</caption>
+            <thead>
+              <tr>
+                <th scope="col">Class</th>
+                <th scope="col">Fee</th>
+              </tr>
+            </thead>
+            <tbody>
+              {NCB_FEES.map((row) => (
+                <tr>
+                  <th scope="row">{row.classes}</th>
+                  <td>{row.fee}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+
+          <ul class="ncb-terms-list">
+            <li>All fees must be paid before, or no later than, the first class attended.</li>
+            <li>
+              Once enrolled, we automatically reserve your child's place for each following term
+              unless you notify us.
+            </li>
+            <li>New pupils can ask to join the waiting list.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="ncb-halls" id="halls" aria-labelledby="ncb-halls-title">
+      <div class="ncb-wrap">
+        <div class="ncb-section-head">
+          <h2 id="ncb-halls-title">Where we teach</h2>
+          <p>Church and community halls across Down, with one class day in each and two in Downpatrick.</p>
+        </div>
+
+        <div class="ncb-halls-grid">
+          <ul class="ncb-venues">
+            {NCB_VENUES.map((v) => (
+              <li class="ncb-venue">
+                <p class="ncb-venue-days">{v.days.join(" and ")}</p>
+                <h3>{v.town}</h3>
+                <p class="ncb-venue-hall">{v.hall}</p>
+                <p class="ncb-venue-note">{v.note}</p>
+                <div class="ncb-venue-links">
+                  <a href="#finder" data-ncb-pick-town={v.id}>Classes here</a>
+                  <a href={v.mapsHref} rel="noopener noreferrer">Open in Maps</a>
+                </div>
+              </li>
+            ))}
+          </ul>
+
+          <div class="ncb-map">
+            <LocalAreaMap
+              id="ncb-map"
+              kicker="Monday and Saturday classes"
+              businessName={NCB_CONTACT.hall}
+              address="Downpatrick"
+              lat={NCB_CONTACT.lat}
+              lon={NCB_CONTACT.lon}
+              tone="light"
+              spanKm={29}
+              mapHref={NCB_CONTACT.mapsHref}
+              markers={NCB_MAP_MARKERS}
+            />
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="ncb-enrol" id="enrol" aria-labelledby="ncb-enrol-title">
+      <div class="ncb-wrap ncb-enrol-grid">
+        <div class="ncb-enrol-info">
+          <h2 id="ncb-enrol-title">Enrol, or ask us a question.</h2>
+          <p>
+            Enrolment is by phone or email. Tell us who is dancing and which hall suits you, and we
+            will take it from there.
+          </p>
+
+          <dl class="ncb-contact-list">
+            <div>
+              <dt>Phone</dt>
+              <dd><a href={NCB_CONTACT.phoneHref}>{NCB_CONTACT.phone}</a></dd>
+            </div>
+            <div>
+              <dt>Email</dt>
+              <dd><a href={NCB_CONTACT.emailHref}>{NCB_CONTACT.email}</a></dd>
+            </div>
+            <div>
+              <dt>Classes</dt>
+              <dd>Downpatrick, Ballynahinch, Saintfield and Hillsborough</dd>
+            </div>
+          </dl>
+        </div>
+
+        <form class="ncb-form" data-ncb-form novalidate>
+          <div class="ncb-form-row">
+            <div class="ncb-field">
+              <label for="ncb-name">Your name</label>
+              <input id="ncb-name" type="text" name="name" required autocomplete="name" />
+            </div>
+            <div class="ncb-field">
+              <label for="ncb-contact">Phone or email</label>
+              <input id="ncb-contact" type="text" name="contact" required autocomplete="email" />
+            </div>
+          </div>
+
+          <div class="ncb-form-row">
+            <div class="ncb-field">
+              <label for="ncb-dancer">Dancer's name</label>
+              <input id="ncb-dancer" type="text" name="dancer" />
+            </div>
+            <div class="ncb-field">
+              <label for="ncb-age">Dancer's age or current grade</label>
+              <input id="ncb-age" type="text" name="age" />
+            </div>
+          </div>
+
+          <div class="ncb-field">
+            <label for="ncb-details">Class you are asking about</label>
+            <textarea id="ncb-details" name="details" rows="6" data-ncb-details></textarea>
+            <p class="ncb-field-note" role="status" data-ncb-details-note>
+              These lines follow the class finder above. Edit anything that is not right.
+            </p>
+          </div>
+
+          <div class="ncb-field">
+            <label for="ncb-notes">Anything else we should know</label>
+            <textarea id="ncb-notes" name="notes" rows="3"></textarea>
+          </div>
+
+          <button type="submit" class="ncb-btn ncb-btn-plum">Prepare my enquiry</button>
+          <p class="ncb-status" role="status" aria-live="polite" data-ncb-status></p>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer class="ncb-footer">
+    <div class="ncb-wrap ncb-footer-grid">
+      <div>
+        <strong class="ncb-footer-brand">{NCB_CONTACT.businessName}</strong>
+        <p>Royal Academy of Dance ballet classes from Pre-Primary to Grade 8, with pre-school classes from age 3.</p>
+      </div>
+      <div>
+        <h2>Our week</h2>
+        <ul>
+          {NCB_WEEK.map((d) => (
+            <li>
+              <span>{d.name}</span> {d.town}
+            </li>
+          ))}
+        </ul>
+      </div>
+      <div>
+        <h2>Enrol</h2>
+        <p>
+          <a href={NCB_CONTACT.phoneHref}>{NCB_CONTACT.phone}</a><br />
+          <a href={NCB_CONTACT.emailHref}>{NCB_CONTACT.email}</a>
+        </p>
+      </div>
+    </div>
+  </footer>
+
+  <script
+    is:inline
+    define:vars={{
+      NCB_STAGES: stagesForScript,
+      NCB_VENUES: venuesForScript,
+      NCB_SECOND_FEE,
+      NCB_TERM_WEEKS,
+      NCB_EMAIL: NCB_CONTACT.email,
+      NCB_PHONE: NCB_CONTACT.phone,
+    }}
+  >
+    (() => {
+      const one = (sel) => document.querySelector(sel);
+      const all = (sel) => [...document.querySelectorAll(sel)];
+      const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+      const tool = one("[data-ncb-tool]");
+      if (!tool) return;
+
+      const stageRadios = all('input[name="ncb-stage"]');
+      const townRadios = all('input[name="ncb-town"]');
+      const secondRadios = all('input[name="ncb-second"]');
+      const secondSet = one("[data-ncb-second-set]");
+      const secondNote = one("[data-ncb-second-note]");
+      const outFor = one("[data-ncb-out-for]");
+      const outDay = one("[data-ncb-out-day]");
+      const outHall = one("[data-ncb-out-hall]");
+      const outFee = one("[data-ncb-out-fee]");
+      const outSecondRow = one("[data-ncb-out-second-row]");
+      const outSecondLabel = one("[data-ncb-out-second-label]");
+      const outSecond = one("[data-ncb-out-second]");
+      const outNote = one("[data-ncb-out-note]");
+      const miniDays = all("[data-ncb-mini]");
+      const weekDays = all("[data-ncb-town]");
+      const detailsField = one("[data-ncb-details]");
+      const detailsNote = one("[data-ncb-details-note]");
+
+      const picked = (radios, fallback) => (radios.find((r) => r.checked) || {}).value || fallback;
+      const term = `${NCB_TERM_WEEKS}-week term`;
+      let detailsEdited = false;
+
+      const read = () => {
+        const stage = NCB_STAGES.find((s) => s.id === picked(stageRadios, "")) || NCB_STAGES[0];
+        const venue = NCB_VENUES.find((v) => v.id === picked(townRadios, "")) || NCB_VENUES[0];
+        const second = stage.second ? picked(secondRadios, "none") : "none";
+        return { stage, venue, second };
+      };
+
+      const feeText = (stage) => (stage.fee === null ? "Ask us for the pre-school fee" : `£${stage.fee} per ${term}`);
+
+      const detailsText = ({ stage, venue, second }) => {
+        const lines = [
+          `Stage: ${stage.label}`,
+          `Town: ${venue.town}`,
+          `Day and hall: ${venue.days.join(" or ")}, ${venue.place}`,
+          `Term fee: ${stage.fee === null ? "to be confirmed" : `£${stage.fee} per ${term}`}`,
+        ];
+        if (second !== "none") {
+          lines.push(`Second class: ${second} (£${NCB_SECOND_FEE} per ${term})`);
+          if (stage.fee !== null) lines.push(`Both classes: £${stage.fee + NCB_SECOND_FEE} per ${term}`);
+        }
+        lines.push("Class time: please send the timetable");
+        return lines.join("\n");
+      };
+
+      const render = (forceDetails) => {
+        const state = read();
+        const { stage, venue, second } = state;
+
+        secondRadios.forEach((r) => {
+          r.disabled = !stage.second;
+        });
+        if (!stage.second) {
+          const none = secondRadios.find((r) => r.value === "none");
+          if (none) none.checked = true;
+        }
+        if (secondSet) secondSet.classList.toggle("is-off", !stage.second);
+        if (secondNote) {
+          secondNote.textContent = stage.second
+            ? second === "pointe"
+              ? "Pointe work is offered once a student has reached the standard needed to study it safely."
+              : `A second technique or pointe class is £${NCB_SECOND_FEE} per ${term}.`
+            : "Second classes begin with the graded classes, from Primary and Grade 1 upwards.";
+        }
+
+        if (outFor) outFor.textContent = `${stage.label} in ${venue.town}`;
+        if (outDay) outDay.textContent = venue.days.join(" or ");
+        if (outHall) outHall.textContent = venue.place;
+        if (outFee) outFee.textContent = feeText(stage);
+        if (outSecondRow) outSecondRow.hidden = second === "none";
+        if (second !== "none") {
+          if (outSecondLabel) outSecondLabel.textContent = second === "pointe" ? "Pointe class" : "Technique class";
+          if (outSecond) {
+            outSecond.textContent =
+              stage.fee === null
+                ? `£${NCB_SECOND_FEE} per ${term}`
+                : `£${NCB_SECOND_FEE}, making £${stage.fee + NCB_SECOND_FEE} per ${term}`;
+          }
+        }
+        if (outNote) {
+          outNote.textContent =
+            venue.days.length > 1
+              ? `We teach in ${venue.town} on two days. Ask us which day this class is on.`
+              : `Our ${venue.town} classes are all on ${venue.days[0]}.`;
+        }
+
+        miniDays.forEach((li) => {
+          li.classList.toggle("is-on", venue.dayIds.includes(li.getAttribute("data-ncb-mini")));
+        });
+        weekDays.forEach((li) => {
+          li.classList.toggle("is-on", li.getAttribute("data-ncb-town") === venue.id);
+        });
+
+        if (detailsField && (forceDetails || !detailsEdited)) {
+          detailsField.value = detailsText(state);
+          detailsEdited = false;
+        }
+      };
+
+      [...stageRadios, ...townRadios, ...secondRadios].forEach((r) => {
+        r.addEventListener("change", () => render(false));
+      });
+      if (detailsField) {
+        detailsField.addEventListener("input", () => {
+          detailsEdited = true;
+        });
+      }
+
+      all("[data-ncb-pick-town]").forEach((link) => {
+        link.addEventListener("click", () => {
+          const radio = townRadios.find((r) => r.value === link.getAttribute("data-ncb-pick-town"));
+          if (!radio) return;
+          radio.checked = true;
+          render(false);
+        });
+      });
+
+      tool.addEventListener("submit", (e) => {
+        e.preventDefault();
+        render(true);
+        if (detailsNote) {
+          detailsNote.textContent = "Your class from the finder is in the box above. Add your name and we are ready.";
+        }
+        const target = document.getElementById("enrol");
+        if (target) target.scrollIntoView({ behavior: reduceMotion ? "auto" : "smooth", block: "start" });
+        const nameField = document.getElementById("ncb-name");
+        if (nameField) nameField.focus({ preventScroll: true });
+      });
+
+      render(true);
+
+      /* Enquiry form */
+      const form = one("[data-ncb-form]");
+      const statusEl = one("[data-ncb-status]");
+      if (form) {
+        form.addEventListener("submit", (e) => {
+          e.preventDefault();
+          if (!form.reportValidity()) return;
+          const fd = new FormData(form);
+          const field = (key) => String(fd.get(key) || "").trim();
+          const { stage, venue } = read();
+          const subject = `Ballet class enquiry: ${stage.label}, ${venue.town} (${field("name")})`;
+          const body = [
+            `Name: ${field("name")}`,
+            `Contact: ${field("contact")}`,
+            `Dancer: ${field("dancer") || "Not given"}`,
+            `Age or grade: ${field("age") || "Not given"}`,
+            "",
+            field("details"),
+            "",
+            `Notes: ${field("notes") || "None"}`,
+          ].join("\n");
+
+          const ev = new CustomEvent("mm:enquiry", {
+            cancelable: true,
+            detail: {
+              to: NCB_EMAIL,
+              subject,
+              body,
+              url: `mailto:${NCB_EMAIL}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`,
+            },
+          });
+          const notHandled = window.dispatchEvent(ev);
+          if (notHandled && statusEl) {
+            statusEl.textContent = `Enquiry ready for ${NCB_EMAIL}, or call us on ${NCB_PHONE}.`;
+          }
+        });
+      }
+    })();
+  </script>
+</ConceptLayout>

@@ -1,0 +1,644 @@
+---
+import ConceptLayout from "../_shell/ConceptLayout.astro";
+import LocalAreaMap from "../_shell/LocalAreaMap.astro";
+import {
+  WBB_APPOINTMENT,
+  WBB_BUDGET,
+  WBB_CONTACT,
+  WBB_DAYS,
+  WBB_DESIGNERS,
+  WBB_MAP_MARKERS,
+  WBB_POLICY,
+} from "./content";
+import "./styles.css";
+
+const media = "/media/concepts/white-blossom-bridal";
+const pounds = (n: number): string => `£${n.toLocaleString("en-GB")}`;
+const dayList = `${WBB_DAYS.slice(0, -1).join(", ")} and ${WBB_DAYS[WBB_DAYS.length - 1]}`;
+
+/* Server-rendered starting state, so the index reads correctly before the script runs. */
+const startState = (from?: number, to?: number): "in" | "out" | "ask" => {
+  if (from === undefined) return "ask";
+  const top = to ?? Number.POSITIVE_INFINITY;
+  return WBB_BUDGET.startLow <= top && WBB_BUDGET.startHigh >= from ? "in" : "out";
+};
+const stateLabel = { in: "In your range", out: "Outside your range", ask: "Ask us" } as const;
+---
+
+<ConceptLayout
+  title="White Blossom Bridal, Warrenpoint"
+  slug="white-blossom-bridal"
+  bodyClass="concept-page wbb-page"
+  businessName={WBB_CONTACT.businessName}
+  town="Warrenpoint"
+  bannerNote="The gown on a dress form and the rail of gowns are illustrations standing in until photography is supplied. Enquiries prepare a message for whiteblossombridal@outlook.com."
+>
+  <header class="wbb-header">
+    <div class="wbb-header-inner">
+      <a class="wbb-brand" href="#top">
+        <strong>White Blossom Bridal</strong>
+        <span>Warrenpoint</span>
+      </a>
+
+      <nav class="wbb-nav" aria-label="Primary">
+        <a href="#designers">Designers</a>
+        <a href="#appointment">Your appointment</a>
+        <a href="#story">Our story</a>
+        <a href="#find-us">Find us</a>
+      </nav>
+
+      <div class="wbb-header-actions">
+        <a class="wbb-header-tel" href={WBB_CONTACT.phoneHref}>{WBB_CONTACT.phone}</a>
+        <a class="wbb-header-book" href="#enquire">Book an appointment</a>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="wbb-hero" aria-labelledby="wbb-hero-title">
+      <div class="wbb-wrap wbb-hero-grid">
+        <div class="wbb-hero-copy">
+          <p class="wbb-eyebrow">Designer bridal in Warrenpoint, Co. Down</p>
+          <h1 id="wbb-hero-title">
+            Contemporary bridal, <em>one bride at a time</em>
+          </h1>
+          <p class="wbb-hero-lead">
+            We are a contemporary bridal shop on Queen Street. Our appointments are unique,
+            personal and one to one, allowing you the time to try on and style our beautiful
+            gowns.
+          </p>
+          <div class="wbb-hero-actions">
+            <a class="wbb-btn" href="#enquire">Book an appointment</a>
+            <a class="wbb-link" href="#designers">See which designers fit your budget</a>
+          </div>
+        </div>
+
+        <figure class="wbb-plate">
+          <img
+            src={`${media}/arch-gown.svg`}
+            alt="A simple V-neck gown with a soft train on a dress form, under a branch of blossom"
+            width="480"
+            height="720"
+            loading="eager"
+            decoding="async"
+          />
+          <figcaption>Illustration: a gown on a dress form, with blossom</figcaption>
+        </figure>
+
+        <dl class="wbb-hero-facts">
+          <div>
+            <dt>Where</dt>
+            <dd>{WBB_CONTACT.street}, Warrenpoint, in the town centre next to the town park</dd>
+          </div>
+          <div>
+            <dt>When</dt>
+            <dd>By appointment on {dayList}</dd>
+          </div>
+          <div>
+            <dt>Travelling to us</dt>
+            <dd>About 1 hour from Belfast and 1 hour 15 from Dublin</dd>
+          </div>
+        </dl>
+      </div>
+    </section>
+
+    <section class="wbb-section wbb-section-white" id="designers" aria-labelledby="wbb-designers-title">
+      <div class="wbb-wrap">
+        <div class="wbb-head">
+          <p class="wbb-eyebrow">Our designers</p>
+          <h2 id="wbb-designers-title">Which designers fit <em>my budget?</em></h2>
+          <p>
+            Set the range you have in mind for your dress. We show each designer's price as we
+            publish it and mark the ones that overlap your range. Where we have not published a
+            price, ask us.
+          </p>
+        </div>
+
+        <form class="wbb-tool" data-wbb-tool novalidate aria-labelledby="wbb-designers-title">
+          <fieldset class="wbb-budget">
+            <legend>Your budget for the dress</legend>
+            <p class="wbb-budget-read" data-wbb-read>
+              {pounds(WBB_BUDGET.startLow)} to {pounds(WBB_BUDGET.startHigh)}
+            </p>
+
+            <label class="wbb-range">
+              <span>From <output data-wbb-low-out>{pounds(WBB_BUDGET.startLow)}</output></span>
+              <input
+                type="range"
+                name="budgetLow"
+                min={WBB_BUDGET.min}
+                max={WBB_BUDGET.max}
+                step={WBB_BUDGET.step}
+                value={WBB_BUDGET.startLow}
+                data-wbb-low
+              />
+            </label>
+            <label class="wbb-range">
+              <span>Up to <output data-wbb-high-out>{pounds(WBB_BUDGET.startHigh)}</output></span>
+              <input
+                type="range"
+                name="budgetHigh"
+                min={WBB_BUDGET.min}
+                max={WBB_BUDGET.max}
+                step={WBB_BUDGET.step}
+                value={WBB_BUDGET.startHigh}
+                data-wbb-high
+              />
+            </label>
+            <p class="wbb-range-ends" aria-hidden="true">
+              <span>{pounds(WBB_BUDGET.min)}</span>
+              <span>{pounds(WBB_BUDGET.max)}</span>
+            </p>
+
+            <p class="wbb-budget-summary" aria-live="polite" data-wbb-summary>
+              Move either slider to see which of our designers publish prices in your range.
+            </p>
+
+            <img
+              class="wbb-budget-sprig"
+              src={`${media}/blossom-sprig.svg`}
+              alt=""
+              width="280"
+              height="64"
+              loading="lazy"
+              decoding="async"
+            />
+          </fieldset>
+
+          <div class="wbb-index-col">
+            <fieldset class="wbb-index-set">
+              <legend class="wbb-sr">Designers to try at your appointment</legend>
+              <ol class="wbb-index">
+                {WBB_DESIGNERS.map((d, idx) => {
+                  const state = startState(d.from, d.to);
+                  return (
+                    <li
+                      class="wbb-row"
+                      data-wbb-row={d.id}
+                      data-wbb-from={d.from ?? ""}
+                      data-wbb-to={d.to ?? ""}
+                      data-wbb-state={state}
+                    >
+                      <label>
+                        <span class="wbb-row-num" aria-hidden="true">{String(idx + 1).padStart(2, "0")}</span>
+                        <span class="wbb-row-name">
+                          <strong>{d.name}</strong>
+                          {d.note && <small>{d.note}</small>}
+                        </span>
+                        <span class="wbb-row-price">{d.price ?? "Price on request"}</span>
+                        <span class="wbb-row-state" data-wbb-state-text>{stateLabel[state]}</span>
+                        <span class="wbb-row-pick">
+                          <input
+                            type="checkbox"
+                            name="designers"
+                            value={d.name}
+                            checked={state === "in"}
+                            data-wbb-pick
+                            data-wbb-priced={d.from !== undefined ? "yes" : "no"}
+                          />
+                          <span class="wbb-sr">Add {d.name} to my appointment request</span>
+                        </span>
+                      </label>
+                    </li>
+                  );
+                })}
+              </ol>
+            </fieldset>
+
+            <div class="wbb-request">
+              <fieldset class="wbb-days">
+                <legend>Preferred appointment day</legend>
+                <div class="wbb-days-row">
+                  {WBB_DAYS.map((day) => (
+                    <label class="wbb-day">
+                      <input type="radio" name="day" value={day} data-wbb-day />
+                      <span>{day}</span>
+                    </label>
+                  ))}
+                  <label class="wbb-day">
+                    <input type="radio" name="day" value="No preference" data-wbb-day checked />
+                    <span>No preference</span>
+                  </label>
+                </div>
+              </fieldset>
+
+              <div class="wbb-request-actions">
+                <button type="button" class="wbb-btn" data-wbb-use>Add to my appointment request</button>
+                <button type="button" class="wbb-text-btn" data-wbb-reset>Tick the designers in my range</button>
+              </div>
+              <p class="wbb-request-count" data-wbb-count></p>
+            </div>
+          </div>
+        </form>
+      </div>
+    </section>
+
+    <section class="wbb-section" id="appointment" aria-labelledby="wbb-appointment-title">
+      <div class="wbb-wrap">
+        <div class="wbb-appointment-grid">
+          <div class="wbb-head wbb-head-left">
+            <p class="wbb-eyebrow">Your appointment</p>
+            <h2 id="wbb-appointment-title">Relaxed, personal, and all about finding <em>your dress</em></h2>
+            <p>
+              Every appointment is private and by arrangement. We see brides on {dayList}.
+            </p>
+            <a class="wbb-link" href="#enquire">Ask about appointments</a>
+          </div>
+
+          <ol class="wbb-notes">
+            {WBB_APPOINTMENT.map((item, idx) => (
+              <li>
+                <span class="wbb-notes-num" aria-hidden="true">{String(idx + 1).padStart(2, "0")}</span>
+                <h3>{item.title}</h3>
+                <p>{item.body}</p>
+              </li>
+            ))}
+          </ol>
+        </div>
+
+        <figure class="wbb-rail">
+          <img
+            src={`${media}/hanger-rail.svg`}
+            alt="Five gowns of different shapes hanging on a rail: an A-line, a slip, a two-piece, a long-sleeved gown and a fuller skirt"
+            width="960"
+            height="420"
+            loading="lazy"
+            decoding="async"
+          />
+          <figcaption>
+            Illustration: gowns on the rail, from slips and two-pieces to colour
+          </figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section class="wbb-section wbb-section-linen" id="story" aria-labelledby="wbb-story-title">
+      <div class="wbb-wrap wbb-story-grid">
+        <div class="wbb-story-copy">
+          <p class="wbb-eyebrow">Our story</p>
+          <h2 id="wbb-story-title">From a dream <em>to reality</em></h2>
+          <p>
+            White Blossom Bridal was founded by {WBB_CONTACT.founder}. Danielle studied Fashion
+            Design and Marketing, then worked for several years as a Visual Merchandising
+            Manager for a major retailer before opening her own bridal shop in Warrenpoint.
+          </p>
+          <p>
+            Our designers are chosen for the modern bride, with two-pieces, second looks and,
+            for those who want it, colour.
+          </p>
+          <img
+            class="wbb-story-ornament"
+            src={`${media}/ring-ribbon.svg`}
+            alt=""
+            width="220"
+            height="120"
+            loading="lazy"
+            decoding="async"
+          />
+        </div>
+
+        <div class="wbb-brides">
+          <h3>Our real brides</h3>
+          <ul class="wbb-brides-list">
+            <li>
+              <strong>Katie</strong>
+              <span>A modern romantic wedding at Gloucester House</span>
+            </li>
+            <li>
+              <strong>Naomi and Ryan</strong>
+              <span>Married at Bellingham Castle</span>
+            </li>
+          </ul>
+
+          <h3 class="wbb-policy-title">Good to know before you order</h3>
+          <dl class="wbb-policy">
+            {WBB_POLICY.map((item) => (
+              <div>
+                <dt>{item.term}</dt>
+                <dd>{item.detail}</dd>
+              </div>
+            ))}
+          </dl>
+        </div>
+      </div>
+    </section>
+
+    <section class="wbb-section" id="find-us" aria-labelledby="wbb-find-title">
+      <div class="wbb-wrap">
+        <div class="wbb-find-grid">
+          <div class="wbb-head wbb-head-left">
+            <p class="wbb-eyebrow">Find us</p>
+            <h2 id="wbb-find-title">Queen Street, <em>by the town park</em></h2>
+            <p>
+              We are in Warrenpoint town centre, next to the town park, about 1 hour from
+              Belfast and 1 hour 15 from Dublin.
+            </p>
+          </div>
+
+          <dl class="wbb-visit">
+            <div>
+              <dt>Address</dt>
+              <dd>
+                <address>
+                  {WBB_CONTACT.street}<br />Warrenpoint, Co. Down<br />BT34 3HZ
+                </address>
+              </dd>
+            </div>
+            <div>
+              <dt>Appointments</dt>
+              <dd>By appointment<br />{dayList}</dd>
+            </div>
+            <div>
+              <dt>Telephone</dt>
+              <dd><a href={WBB_CONTACT.phoneHref}>{WBB_CONTACT.phone}</a></dd>
+            </div>
+            <div>
+              <dt>Email</dt>
+              <dd><a class="wbb-break" href={`mailto:${WBB_CONTACT.email}`}>{WBB_CONTACT.email}</a></dd>
+            </div>
+          </dl>
+        </div>
+
+        <LocalAreaMap
+          id="wbb-map"
+          kicker="Warrenpoint, Co. Down"
+          businessName={WBB_CONTACT.businessName}
+          address={WBB_CONTACT.shortAddress}
+          lat={WBB_CONTACT.lat}
+          lon={WBB_CONTACT.lon}
+          tone="light"
+          spanKm={20}
+          mapHref={WBB_CONTACT.mapsHref}
+          markers={WBB_MAP_MARKERS}
+          caption="We are on Queen Street in Warrenpoint town centre, next to the town park."
+        />
+      </div>
+    </section>
+
+    <section class="wbb-section wbb-section-white" id="enquire" aria-labelledby="wbb-enquire-title">
+      <div class="wbb-wrap wbb-enquire-grid">
+        <div class="wbb-head wbb-head-left">
+          <p class="wbb-eyebrow">Book an appointment</p>
+          <h2 id="wbb-enquire-title">Tell us about <em>your day</em></h2>
+          <p>
+            Send us your name, a way to reply and anything you would like us to know. We will
+            come back to you to arrange a day and time.
+          </p>
+          <p class="wbb-enquire-alt">
+            Prefer to talk? Call us on{" "}
+            <a href={WBB_CONTACT.phoneHref}>{WBB_CONTACT.phone}</a>.
+          </p>
+        </div>
+
+        <form class="wbb-form" data-wbb-form novalidate aria-labelledby="wbb-enquire-title">
+          <div class="wbb-form-pair">
+            <label class="wbb-field">
+              <span>Your name</span>
+              <input type="text" name="name" required autocomplete="name" data-wbb-name />
+            </label>
+            <label class="wbb-field">
+              <span>Email address or telephone number</span>
+              <input type="text" name="contact" required autocomplete="off" data-wbb-contact />
+            </label>
+          </div>
+          <label class="wbb-field">
+            <span>Wedding date, if you have one</span>
+            <input type="text" name="wedding" autocomplete="off" data-wbb-wedding />
+          </label>
+          <label class="wbb-field">
+            <span>Your appointment request</span>
+            <textarea name="message" rows="8" data-wbb-message></textarea>
+          </label>
+
+          <button type="submit" class="wbb-btn">Prepare my appointment request</button>
+          <p class="wbb-status" role="status" aria-live="polite" data-wbb-status></p>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer class="wbb-footer">
+    <div class="wbb-wrap wbb-footer-inner">
+      <div class="wbb-footer-brand">
+        <strong>{WBB_CONTACT.businessName}</strong>
+        <p>A contemporary bridal shop in Warrenpoint, Co. Down.</p>
+      </div>
+      <div class="wbb-footer-col">
+        <p class="wbb-footer-label">Visit</p>
+        <p>{WBB_CONTACT.street}<br />Warrenpoint, Co. Down<br />BT34 3HZ</p>
+        <p>By appointment: {dayList}</p>
+      </div>
+      <div class="wbb-footer-col">
+        <p class="wbb-footer-label">Contact</p>
+        <p><a href={WBB_CONTACT.phoneHref}>{WBB_CONTACT.phone}</a></p>
+        <p><a class="wbb-break" href={`mailto:${WBB_CONTACT.email}`}>{WBB_CONTACT.email}</a></p>
+      </div>
+      <nav class="wbb-footer-col wbb-footer-links" aria-label="Footer">
+        <a href="#designers">Designers</a>
+        <a href="#appointment">Your appointment</a>
+        <a href="#story">Our story</a>
+        <a href="#enquire">Book an appointment</a>
+      </nav>
+    </div>
+  </footer>
+
+  <script
+    is:inline
+    define:vars={{
+      WBB_EMAIL: WBB_CONTACT.email,
+      WBB_PHONE: WBB_CONTACT.phone,
+      WBB_NAME: WBB_CONTACT.businessName,
+    }}
+  >
+    (() => {
+      const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      const scrollToEl = (el) => {
+        if (el) el.scrollIntoView({ behavior: reduceMotion ? "auto" : "smooth", block: "start" });
+      };
+      const pounds = (n) => `£${Number(n).toLocaleString("en-GB")}`;
+      const joinNames = (names) =>
+        names.length < 2 ? names.join("") : `${names.slice(0, -1).join(", ")} and ${names[names.length - 1]}`;
+
+      const tool = document.querySelector("[data-wbb-tool]");
+      const low = document.querySelector("[data-wbb-low]");
+      const high = document.querySelector("[data-wbb-high]");
+      const lowOut = document.querySelector("[data-wbb-low-out]");
+      const highOut = document.querySelector("[data-wbb-high-out]");
+      const read = document.querySelector("[data-wbb-read]");
+      const summary = document.querySelector("[data-wbb-summary]");
+      const rows = [...document.querySelectorAll("[data-wbb-row]")];
+      const useBtn = document.querySelector("[data-wbb-use]");
+      const resetBtn = document.querySelector("[data-wbb-reset]");
+      const countEl = document.querySelector("[data-wbb-count]");
+
+      const form = document.querySelector("[data-wbb-form]");
+      const nameField = document.querySelector("[data-wbb-name]");
+      const contactField = document.querySelector("[data-wbb-contact]");
+      const messageField = document.querySelector("[data-wbb-message]");
+      const statusEl = document.querySelector("[data-wbb-status]");
+
+      const LABELS = { in: "In your range", out: "Outside your range", ask: "Ask us" };
+      let touched = false;
+      let lastPrefill = "";
+
+      const range = () => ({ lo: Number(low.value), hi: Number(high.value) });
+      const rangeText = () => {
+        const { lo, hi } = range();
+        return lo === hi ? pounds(lo) : `${pounds(lo)} to ${pounds(hi)}`;
+      };
+
+      const picks = () =>
+        rows
+          .map((row) => row.querySelector("[data-wbb-pick]"))
+          .filter((box) => box && box.checked);
+
+      const renderCount = () => {
+        if (!countEl) return;
+        const n = picks().length;
+        countEl.textContent =
+          n === 0
+            ? "No designers ticked yet. Tick any you would like to try, or send your request and we will advise."
+            : `${n} ${n === 1 ? "name" : "names"} ticked for your appointment request.`;
+      };
+
+      const update = () => {
+        const { lo, hi } = range();
+        if (lowOut) lowOut.textContent = pounds(lo);
+        if (highOut) highOut.textContent = pounds(hi);
+        if (read) read.textContent = rangeText();
+        low.setAttribute("aria-valuetext", `From ${pounds(lo)}`);
+        high.setAttribute("aria-valuetext", `Up to ${pounds(hi)}`);
+
+        const matched = [];
+        rows.forEach((row) => {
+          const from = row.dataset.wbbFrom === "" ? null : Number(row.dataset.wbbFrom);
+          const to = row.dataset.wbbTo === "" ? Infinity : Number(row.dataset.wbbTo);
+          const state = from === null ? "ask" : lo <= to && hi >= from ? "in" : "out";
+          row.dataset.wbbState = state;
+          const text = row.querySelector("[data-wbb-state-text]");
+          if (text) text.textContent = LABELS[state];
+          const box = row.querySelector("[data-wbb-pick]");
+          if (state === "in" && box) matched.push(box.value);
+          if (!touched && box && from !== null) box.checked = state === "in";
+        });
+
+        if (summary) {
+          summary.textContent = matched.length
+            ? `For ${rangeText()}, the published prices of ${joinNames(matched)} overlap your range. For our other designers, ask us.`
+            : `No published prices overlap ${rangeText()}. Ask us, and we will tell you what is possible.`;
+        }
+        renderCount();
+      };
+
+      if (tool && low && high) {
+        tool.addEventListener("submit", (e) => e.preventDefault());
+        low.addEventListener("input", () => {
+          if (Number(low.value) > Number(high.value)) high.value = low.value;
+          update();
+        });
+        high.addEventListener("input", () => {
+          if (Number(high.value) < Number(low.value)) low.value = high.value;
+          update();
+        });
+        rows.forEach((row) => {
+          const box = row.querySelector("[data-wbb-pick]");
+          box?.addEventListener("change", () => {
+            touched = true;
+            renderCount();
+          });
+        });
+        resetBtn?.addEventListener("click", () => {
+          touched = false;
+          rows.forEach((row) => {
+            const box = row.querySelector("[data-wbb-pick]");
+            if (box) box.checked = false;
+          });
+          update();
+        });
+
+        useBtn?.addEventListener("click", () => {
+          const chosen = picks();
+          const day = tool.querySelector("[data-wbb-day]:checked");
+          const dayText = day ? day.value : "No preference";
+          const lines = ["Appointment request", `Dress budget: ${rangeText()}`];
+          if (chosen.length) {
+            lines.push("I would like to try:");
+            chosen.forEach((box) => {
+              lines.push(`- ${box.value}${box.dataset.wbbPriced === "no" ? " (please tell me about prices)" : ""}`);
+            });
+          } else {
+            lines.push("Designers: I would like your advice.");
+          }
+          lines.push(`Preferred day: ${dayText}`);
+          const block = lines.join("\n");
+
+          if (messageField) {
+            const existing = messageField.value;
+            if (lastPrefill && existing.includes(lastPrefill)) {
+              messageField.value = existing.replace(lastPrefill, block);
+            } else if (existing.trim()) {
+              messageField.value = `${block}\n\n${existing.trim()}`;
+            } else {
+              messageField.value = block;
+            }
+            lastPrefill = block;
+          }
+          if (statusEl) {
+            statusEl.textContent =
+              "Your budget, designers and preferred day have been added. Add your name and a way to reply when you are ready.";
+          }
+          scrollToEl(document.getElementById("enquire"));
+          if (nameField) nameField.focus({ preventScroll: true });
+        });
+
+        update();
+      }
+
+      form?.addEventListener("submit", (e) => {
+        e.preventDefault();
+        const fd = new FormData(form);
+        const name = String(fd.get("name") || "").trim();
+        const contact = String(fd.get("contact") || "").trim();
+        const wedding = String(fd.get("wedding") || "").trim();
+        const message = String(fd.get("message") || "").trim();
+
+        [[nameField, name], [contactField, contact]].forEach(([field, value]) => {
+          if (!field) return;
+          if (value) field.removeAttribute("aria-invalid");
+          else field.setAttribute("aria-invalid", "true");
+        });
+        if (!name || !contact) {
+          if (statusEl) {
+            statusEl.textContent =
+              "Please add your name and an email address or telephone number, so that we can reply.";
+          }
+          (!name ? nameField : contactField)?.focus();
+          return;
+        }
+
+        const subject = `Appointment request for ${WBB_NAME} from ${name}`;
+        const body = [
+          `Name: ${name}`,
+          `Reply to: ${contact}`,
+          `Wedding date: ${wedding || "Not given"}`,
+          "",
+          message || "I would like to book an appointment.",
+        ].join("\n");
+
+        const ev = new CustomEvent("mm:enquiry", {
+          cancelable: true,
+          detail: {
+            to: WBB_EMAIL,
+            subject,
+            body,
+            url: `mailto:${WBB_EMAIL}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`,
+          },
+        });
+        const notHandled = window.dispatchEvent(ev);
+        if (notHandled && statusEl) {
+          statusEl.textContent = `Your appointment request is ready to send to ${WBB_EMAIL}. You can also call us on ${WBB_PHONE}.`;
+        }
+      });
+    })();
+  </script>
+</ConceptLayout>
