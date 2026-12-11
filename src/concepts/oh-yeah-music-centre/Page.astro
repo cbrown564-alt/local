@@ -1,0 +1,765 @@
+---
+import ConceptLayout from "../_shell/ConceptLayout.astro";
+import {
+  OY_ACCESS,
+  OY_BAR,
+  OY_CONTACT,
+  OY_EXHIBITION,
+  OY_GETTING_HERE,
+  OY_HERO_FACTS,
+  OY_LAYOUTS,
+  OY_ROOMS,
+  OY_STANDING_MAX,
+  OY_TECH,
+  OY_TECH_PUBLISHED,
+  OY_TICKETS,
+  OY_USES,
+  OY_VENUE_NOTES,
+  OY_WORK,
+} from "./content";
+import "./styles.css";
+
+const fontHref =
+  "https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Unbounded:wght@600;700;800&display=swap";
+
+const layoutsForTool = OY_LAYOUTS.map(({ id, name, max, ceiling }) => ({ id, name, max, ceiling }));
+const techPublished = [...OY_TECH_PUBLISHED];
+---
+
+<ConceptLayout
+  title="Oh Yeah Music Centre | Belfast's music hub · Main venue hire, rehearsal rooms · Gordon Street"
+  slug="oh-yeah-music-centre"
+  bodyClass="concept-page oy-page"
+  businessName={OY_CONTACT.businessName}
+  town="Belfast"
+  fontHref={fontHref}
+  bannerNote="The stage poster, floor plans, rehearsal room and street sketch are illustrations standing in until photography is supplied. Capacities, hours and room rates are search-index verified, not live-read; hire briefs are prepared for info@ohyeahbelfast.com and every hire is subject to the events team's confirmation."
+>
+  <header class="oy-header">
+    <div class="oy-header-inner">
+      <a class="oy-brand" href="#top" aria-label="Oh Yeah Music Centre, home">
+        <span class="oy-brand-word">Oh Yeah</span>
+        <span class="oy-brand-sub">Music Centre · Belfast</span>
+      </a>
+      <nav class="oy-nav" aria-label="Primary">
+        <a href="#venue">Main venue</a>
+        <a href="#brief">Plan a hire</a>
+        <a href="#rooms">Rehearse</a>
+        <a href="#work">What we do</a>
+        <a href="#find">Find us</a>
+      </nav>
+      <a class="oy-btn oy-btn-accent oy-header-cta" href="#brief">Build a hire brief</a>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="oy-hero" aria-labelledby="oy-hero-title">
+      <div class="oy-wrap oy-hero-grid">
+        <ul class="oy-hero-rule" aria-label="Where we are">
+          <li>Cathedral Quarter</li>
+          <li>{OY_CONTACT.street}</li>
+          <li>Charity {OY_CONTACT.charity}</li>
+        </ul>
+
+        <div class="oy-hero-copy">
+          <h1 id="oy-hero-title">Open doors<br /><mark>to music.</mark></h1>
+          <p class="oy-hero-lead">
+            Belfast's music hub. Rehearse in our rooms, see a show on our floor, or hire the main
+            venue for a night of your own.
+          </p>
+          <div class="oy-hero-actions">
+            <a class="oy-btn oy-btn-accent" href="#brief">Plan a main venue hire</a>
+            <a class="oy-btn oy-btn-line" href="#rooms">Book a rehearsal room</a>
+          </div>
+        </div>
+
+        <figure class="oy-poster">
+          <img
+            src="/media/concepts/oh-yeah-music-centre/hero-poster.svg"
+            alt="Poster-style drawing of a small stage: two speaker stacks either side of a microphone stand under three beams of light, with a crowd below"
+            width="600"
+            height="800"
+            loading="eager"
+            decoding="async"
+          />
+          <figcaption>Illustration: a night on the floor</figcaption>
+        </figure>
+
+        <dl class="oy-facts">
+          {OY_HERO_FACTS.map((fact) => (
+            <div>
+              <dt>{fact.label}</dt>
+              <dd>{fact.figure}</dd>
+            </div>
+          ))}
+        </dl>
+      </div>
+    </section>
+
+    <section class="oy-venue" id="venue" aria-labelledby="oy-venue-title">
+      <div class="oy-wrap">
+        <div class="oy-head">
+          <p class="oy-kicker">Main venue hire</p>
+          <h2 id="oy-venue-title">One room, set four ways.</h2>
+          <p>
+            Our ground-floor venue holds up to 290 standing. Set it out as theatre rows, cabaret
+            tables, poseur tables or an open floor, and adapt it to your event.
+          </p>
+        </div>
+
+        <ul class="oy-layouts">
+          {OY_LAYOUTS.map((layout) => (
+            <li class="oy-layout">
+              <figure>
+                <img src={layout.img} alt={layout.alt} width="400" height="280" loading="lazy" decoding="async" />
+                <figcaption>{layout.caption}</figcaption>
+              </figure>
+              <div class="oy-layout-text">
+                <h3>{layout.name}</h3>
+                <p class="oy-layout-cap">
+                  {layout.max ? <>Up to <strong>{layout.max}</strong></> : <>Numbers <strong>on request</strong></>}
+                </p>
+                <p>{layout.blurb}</p>
+              </div>
+            </li>
+          ))}
+        </ul>
+
+        <dl class="oy-notes">
+          {OY_VENUE_NOTES.map((note) => (
+            <div>
+              <dt>{note.term}</dt>
+              <dd>{note.detail}</dd>
+            </div>
+          ))}
+        </dl>
+      </div>
+    </section>
+
+    <section class="oy-tool" id="brief" aria-labelledby="oy-brief-title">
+      <div class="oy-wrap">
+        <div class="oy-head oy-head-dark">
+          <p class="oy-kicker">Event brief</p>
+          <h2 id="oy-brief-title">Tell us the night. We'll tell you what's missing.</h2>
+          <p>
+            Fill in what you know. Your brief builds on the right, with a list of anything our
+            events team will still need. Send it when you are ready; nothing is booked until we
+            confirm.
+          </p>
+        </div>
+
+        <div class="oy-builder">
+          <form class="oy-form" data-oy-form novalidate>
+            <fieldset class="oy-set">
+              <legend><span>01</span> What is the event?</legend>
+              <div class="oy-chips">
+                {OY_USES.map((use) => (
+                  <label class="oy-chip">
+                    <input type="radio" name="use" value={use.id} />
+                    <span>{use.label}</span>
+                  </label>
+                ))}
+              </div>
+              <label class="oy-field">
+                <span>Event or artist name (optional)</span>
+                <input type="text" name="title" autocomplete="off" />
+              </label>
+            </fieldset>
+
+            <fieldset class="oy-set">
+              <legend><span>02</span> Layout</legend>
+              <div class="oy-chips">
+                {OY_LAYOUTS.map((layout) => (
+                  <label class="oy-chip">
+                    <input type="radio" name="layout" value={layout.id} />
+                    <span>{layout.name}{layout.max ? ` · up to ${layout.max}` : ""}</span>
+                  </label>
+                ))}
+                <label class="oy-chip">
+                  <input type="radio" name="layout" value="unsure" />
+                  <span>Not sure yet</span>
+                </label>
+              </div>
+            </fieldset>
+
+            <fieldset class="oy-set">
+              <legend><span>03</span> Expected numbers</legend>
+              <label class="oy-field oy-field-num">
+                <span>How many people, including performers and crew?</span>
+                <input type="number" name="numbers" min="1" max={OY_STANDING_MAX} step="1" inputmode="numeric" data-oy-numbers />
+              </label>
+              <p class="oy-hint" data-oy-numbers-hint aria-live="polite">Up to {OY_STANDING_MAX} standing.</p>
+            </fieldset>
+
+            <fieldset class="oy-set">
+              <legend><span>04</span> Dates and timings</legend>
+              <div class="oy-row">
+                <label class="oy-field">
+                  <span>Earliest date</span>
+                  <input type="date" name="dateFrom" data-oy-date />
+                </label>
+                <label class="oy-field">
+                  <span>Latest date (optional)</span>
+                  <input type="date" name="dateTo" data-oy-date />
+                </label>
+              </div>
+              <div class="oy-row oy-row-3">
+                <label class="oy-field">
+                  <span>Get-in</span>
+                  <input type="time" name="getIn" step="900" />
+                </label>
+                <label class="oy-field">
+                  <span>Doors</span>
+                  <input type="time" name="doors" step="900" />
+                </label>
+                <label class="oy-field">
+                  <span>Finish</span>
+                  <input type="time" name="finish" step="900" />
+                </label>
+              </div>
+              <p class="oy-hint">Hire runs 10am to 11pm. A late licence to 1am is available for an additional fee.</p>
+            </fieldset>
+
+            <fieldset class="oy-set">
+              <legend><span>05</span> Tech and backline</legend>
+              <div class="oy-checks">
+                {OY_TECH.map((item) => (
+                  <label class="oy-check">
+                    <input type="checkbox" name="tech" value={item.id} />
+                    <span>{item.label}</span>
+                  </label>
+                ))}
+                <label class="oy-check">
+                  <input type="checkbox" name="tech" value="none" />
+                  <span>No tech needed</span>
+                </label>
+              </div>
+              <label class="oy-field">
+                <span>Line-up, stage plot or anything else (optional)</span>
+                <textarea name="techNotes" rows="3"></textarea>
+              </label>
+            </fieldset>
+
+            <fieldset class="oy-set">
+              <legend><span>06</span> Bar and exhibition</legend>
+              <div class="oy-chips">
+                {OY_BAR.map((item) => (
+                  <label class="oy-chip">
+                    <input type="radio" name="bar" value={item.id} />
+                    <span>{item.label}</span>
+                  </label>
+                ))}
+              </div>
+              <div class="oy-chips">
+                {OY_EXHIBITION.map((item) => (
+                  <label class="oy-chip">
+                    <input type="radio" name="exhibition" value={item.id} />
+                    <span>{item.label}</span>
+                  </label>
+                ))}
+              </div>
+            </fieldset>
+
+            <fieldset class="oy-set">
+              <legend><span>07</span> Access</legend>
+              <p class="oy-hint oy-hint-top">The venue is on the ground floor, fully wheelchair accessible, with an accessible toilet.</p>
+              <div class="oy-checks">
+                {OY_ACCESS.map((item) => (
+                  <label class="oy-check">
+                    <input type="checkbox" name="access" value={item.id} />
+                    <span>{item.label}</span>
+                  </label>
+                ))}
+                <label class="oy-check">
+                  <input type="checkbox" name="access" value="none" />
+                  <span>Nothing to add</span>
+                </label>
+              </div>
+              <label class="oy-field">
+                <span>Anything we should know (optional)</span>
+                <input type="text" name="accessNotes" />
+              </label>
+            </fieldset>
+
+            <fieldset class="oy-set">
+              <legend><span>08</span> Ticketing</legend>
+              <div class="oy-chips">
+                {OY_TICKETS.map((item) => (
+                  <label class="oy-chip">
+                    <input type="radio" name="tickets" value={item.id} />
+                    <span>{item.label}</span>
+                  </label>
+                ))}
+              </div>
+            </fieldset>
+
+            <fieldset class="oy-set">
+              <legend><span>09</span> About you</legend>
+              <div class="oy-row">
+                <label class="oy-field">
+                  <span>Your name</span>
+                  <input type="text" name="name" autocomplete="name" />
+                </label>
+                <label class="oy-field">
+                  <span>Organisation, band or promoter (optional)</span>
+                  <input type="text" name="org" autocomplete="organization" />
+                </label>
+              </div>
+              <div class="oy-row">
+                <label class="oy-field">
+                  <span>Email</span>
+                  <input type="email" name="email" autocomplete="email" />
+                </label>
+                <label class="oy-field">
+                  <span>Phone (optional)</span>
+                  <input type="tel" name="phone" autocomplete="tel" />
+                </label>
+              </div>
+            </fieldset>
+          </form>
+
+          <aside class="oy-brief" aria-labelledby="oy-brief-out-title">
+            <div class="oy-brief-top">
+              <h3 id="oy-brief-out-title">Main venue brief</h3>
+              <p class="oy-meter" data-oy-meter>0 of 9 ready</p>
+            </div>
+            <div class="oy-meter-bar" aria-hidden="true"><span data-oy-meter-bar></span></div>
+            <dl class="oy-brief-rows" data-oy-rows></dl>
+            <div class="oy-missing" aria-live="polite">
+              <h4>Still needed</h4>
+              <ul data-oy-missing></ul>
+              <h4 data-oy-confirm-head hidden>We will confirm</h4>
+              <ul class="oy-confirm" data-oy-confirm></ul>
+            </div>
+            <p class="oy-brief-small">
+              Every hire is subject to confirmation by our events team. A brief is not a booking.
+            </p>
+            <div class="oy-brief-actions">
+              <button type="button" class="oy-btn oy-btn-accent" data-oy-send>Send to our events team</button>
+              <button type="button" class="oy-btn oy-btn-line" data-oy-copy>Copy the brief</button>
+            </div>
+            <p class="oy-status" role="status" aria-live="polite" data-oy-status></p>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <section class="oy-rooms" id="rooms" aria-labelledby="oy-rooms-title">
+      <div class="oy-wrap oy-rooms-grid">
+        <div class="oy-rooms-copy">
+          <p class="oy-kicker">Rehearse, write, meet</p>
+          <h2 id="oy-rooms-title">Rooms by the hour.</h2>
+          <p>
+            Our Strummerville Rehearsal Rooms, the Capital Xtra Songwriting Room and the David
+            McWilliams Room are booked separately from the main venue. Phone or email us for a slot.
+          </p>
+          <figure class="oy-rooms-fig">
+            <img
+              src="/media/concepts/oh-yeah-music-centre/rehearsal-room.svg"
+              alt="Line drawing of a rehearsal room corner: a drum kit, a guitar amplifier on a speaker cabinet, a bass combo and a microphone on a stand"
+              width="640"
+              height="420"
+              loading="lazy"
+              decoding="async"
+            />
+            <figcaption>Illustration: a rehearsal room corner</figcaption>
+          </figure>
+        </div>
+
+        <ul class="oy-room-list">
+          {OY_ROOMS.map((room) => (
+            <li class="oy-room">
+              <div class="oy-room-head">
+                <h3>{room.name}</h3>
+                <span>{room.people}</span>
+              </div>
+              <ul class="oy-room-prices">
+                {room.prices.map((price) => <li>{price}</li>)}
+              </ul>
+              <p>{room.note}</p>
+            </li>
+          ))}
+          <li class="oy-room oy-room-cta">
+            <p>
+              Phone <a href={OY_CONTACT.phoneHref}>{OY_CONTACT.phone}</a> or email{" "}
+              <a href={OY_CONTACT.emailHref}>{OY_CONTACT.email}</a> to book.
+            </p>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="oy-work" id="work" aria-labelledby="oy-work-title">
+      <div class="oy-wrap">
+        <div class="oy-head">
+          <p class="oy-kicker">Registered charity {OY_CONTACT.charity}</p>
+          <h2 id="oy-work-title">More than a <mark>venue.</mark></h2>
+        </div>
+        <ol class="oy-work-grid">
+          {OY_WORK.map((item, idx) => (
+            <li>
+              <span class="oy-work-num" aria-hidden="true">{String(idx + 1).padStart(2, "0")}</span>
+              <h3>{item.title}</h3>
+              <p>{item.body}</p>
+            </li>
+          ))}
+        </ol>
+      </div>
+    </section>
+
+    <section class="oy-find" id="find" aria-labelledby="oy-find-title">
+      <div class="oy-wrap oy-find-grid">
+        <div>
+          <p class="oy-kicker">Find us</p>
+          <h2 id="oy-find-title">15–21 Gordon Street.</h2>
+          <dl class="oy-notes oy-notes-dark">
+            {OY_GETTING_HERE.map((note) => (
+              <div>
+                <dt>{note.term}</dt>
+                <dd>{note.detail}</dd>
+              </div>
+            ))}
+          </dl>
+          <dl class="oy-contact">
+            <div><dt>Phone</dt><dd><a href={OY_CONTACT.phoneHref}>{OY_CONTACT.phone}</a></dd></div>
+            <div><dt>Email</dt><dd><a href={OY_CONTACT.emailHref}>{OY_CONTACT.email}</a></dd></div>
+            <div><dt>Address</dt><dd>{OY_CONTACT.address}</dd></div>
+          </dl>
+        </div>
+        <figure class="oy-map">
+          <img
+            src="/media/concepts/oh-yeah-music-centre/gordon-street.svg"
+            alt="Street sketch, not to scale: Gordon Street meeting Hill Street in the Cathedral Quarter, with Oh Yeah marked at 15 to 21 Gordon Street"
+            width="720"
+            height="360"
+            loading="lazy"
+            decoding="async"
+          />
+          <figcaption>Illustration: street sketch, not to scale</figcaption>
+        </figure>
+      </div>
+    </section>
+  </main>
+
+  <footer class="oy-footer">
+    <div class="oy-wrap oy-footer-inner">
+      <div>
+        <p class="oy-footer-word">Oh Yeah</p>
+        <p>Oh Yeah Music Centre · {OY_CONTACT.address}</p>
+        <p>Registered charity {OY_CONTACT.charity} · Company {OY_CONTACT.company}</p>
+      </div>
+      <div class="oy-footer-links">
+        <a href={OY_CONTACT.phoneHref}>{OY_CONTACT.phone}</a>
+        <a href={OY_CONTACT.emailHref}>{OY_CONTACT.email}</a>
+        <a href="#brief">Plan a hire</a>
+        <a href="#rooms">Rehearsal rooms</a>
+      </div>
+    </div>
+  </footer>
+
+  <script
+    is:inline
+    define:vars={{
+      LAYOUTS: layoutsForTool,
+      USES: OY_USES,
+      TECH: OY_TECH,
+      TECH_PUBLISHED: techPublished,
+      BAR: OY_BAR,
+      EXHIBITION: OY_EXHIBITION,
+      ACCESS: OY_ACCESS,
+      TICKETS: OY_TICKETS,
+      STANDING_MAX: OY_STANDING_MAX,
+      EMAIL: OY_CONTACT.email,
+      PHONE: OY_CONTACT.phone,
+    }}
+  >
+    (() => {
+      const form = document.querySelector("[data-oy-form]");
+      if (!form) return;
+      const rowsEl = document.querySelector("[data-oy-rows]");
+      const missingEl = document.querySelector("[data-oy-missing]");
+      const confirmEl = document.querySelector("[data-oy-confirm]");
+      const confirmHead = document.querySelector("[data-oy-confirm-head]");
+      const meterEl = document.querySelector("[data-oy-meter]");
+      const meterBar = document.querySelector("[data-oy-meter-bar]");
+      const numbersInput = document.querySelector("[data-oy-numbers]");
+      const numbersHint = document.querySelector("[data-oy-numbers-hint]");
+      const statusEl = document.querySelector("[data-oy-status]");
+
+      const pad = (n) => String(n).padStart(2, "0");
+      const now = new Date();
+      const todayIso = `${now.getFullYear()}-${pad(now.getMonth() + 1)}-${pad(now.getDate())}`;
+      document.querySelectorAll("[data-oy-date]").forEach((el) => el.setAttribute("min", todayIso));
+
+      const label = (list, id) => (list.find((item) => item.id === id) || {}).label || "";
+      const val = (name) => String(new FormData(form).get(name) || "").trim();
+      const all = (name) => new FormData(form).getAll(name).map(String);
+      const fmtDate = (iso) => {
+        if (!iso) return "";
+        const d = new Date(`${iso}T12:00:00`);
+        return d.toLocaleDateString("en-GB", { weekday: "short", day: "numeric", month: "long", year: "numeric" });
+      };
+      const mins = (t) => {
+        if (!t) return null;
+        const [h, m] = t.split(":").map(Number);
+        return h * 60 + m;
+      };
+
+      /* "None" checkboxes clear the others, and the others clear "none". */
+      form.addEventListener("change", (ev) => {
+        const el = ev.target;
+        if (!el || el.type !== "checkbox") return;
+        const group = [...form.querySelectorAll(`input[name="${el.name}"]`)];
+        if (el.value === "none" && el.checked) group.forEach((g) => { if (g !== el) g.checked = false; });
+        if (el.value !== "none" && el.checked) group.forEach((g) => { if (g.value === "none") g.checked = false; });
+      });
+
+      const build = () => {
+        const rows = [];
+        const missing = [];
+        const confirm = [];
+        let ready = 0;
+
+        /* 1 Event */
+        const use = val("use");
+        const title = val("title");
+        if (use) {
+          ready++;
+          rows.push(["Event", `${label(USES, use)}${title ? `: ${title}` : ""}`]);
+        } else {
+          missing.push("What kind of event it is");
+          rows.push(["Event", ""]);
+        }
+
+        /* 2 Layout and 3 numbers */
+        const layoutId = val("layout");
+        const layout = LAYOUTS.find((l) => l.id === layoutId);
+        const ceiling = layout ? layout.ceiling : STANDING_MAX;
+        if (numbersInput) numbersInput.max = String(ceiling);
+        if (numbersHint) {
+          numbersHint.textContent = layout && layout.max
+            ? `${layout.name}: up to ${layout.max}.`
+            : layout
+              ? `${layout.name}: we confirm numbers. Never more than ${STANDING_MAX}.`
+              : `Up to ${STANDING_MAX} standing.`;
+        }
+        if (layout) {
+          ready++;
+          rows.push(["Layout", layout.max ? `${layout.name} (up to ${layout.max})` : layout.name]);
+          if (!layout.max) confirm.push("Numbers for poseur tables");
+        } else if (layoutId === "unsure") {
+          ready++;
+          rows.push(["Layout", "To agree with the events team"]);
+          confirm.push("The best layout for the event");
+        } else {
+          missing.push("A layout, or tick “Not sure yet”");
+          rows.push(["Layout", ""]);
+        }
+
+        const numRaw = val("numbers");
+        const num = numRaw ? Math.floor(Number(numRaw)) : NaN;
+        if (!numRaw || !Number.isFinite(num) || num < 1) {
+          missing.push("Expected numbers");
+          rows.push(["Numbers", ""]);
+        } else if (num > ceiling) {
+          missing.push(
+            layout && layout.max && layout.max < STANDING_MAX
+              ? `${num} is over the ${layout.max} ${layout.name.toLowerCase()} capacity. Choose standing (up to ${STANDING_MAX}) or lower the number`
+              : `${num} is over our ${STANDING_MAX} maximum. Lower the number`,
+          );
+          rows.push(["Numbers", `${num} (over capacity)`]);
+        } else {
+          ready++;
+          rows.push(["Numbers", `${num} expected`]);
+        }
+
+        /* 4 Dates and timings */
+        const from = val("dateFrom");
+        const to = val("dateTo");
+        let dateOk = false;
+        if (!from) {
+          missing.push("An earliest date");
+        } else if (from < todayIso) {
+          missing.push("A date that has not already passed");
+        } else if (to && to < from) {
+          missing.push("A latest date after the earliest date");
+        } else {
+          dateOk = true;
+        }
+        const getIn = val("getIn");
+        const doors = val("doors");
+        const finish = val("finish");
+        const timeBits = [];
+        if (getIn) timeBits.push(`get-in ${getIn}`);
+        if (doors) timeBits.push(`doors ${doors}`);
+        if (finish) timeBits.push(`finish ${finish}`);
+        if (!doors || !finish) missing.push("Doors and finish times");
+        if (getIn && mins(getIn) < 600) confirm.push(`A get-in at ${getIn}, before our 10am start`);
+        if (finish) {
+          let f = mins(finish);
+          if (f < 600) f += 1440;
+          if (f > 1500) confirm.push(`A finish at ${finish}: past 1am, beyond our latest licence`);
+          else if (f > 1380) confirm.push(`A late licence to ${finish}, for an additional fee`);
+        }
+        if (dateOk && doors && finish) ready++;
+        rows.push([
+          "When",
+          [from ? fmtDate(from) : "", to && to !== from ? `to ${fmtDate(to)}` : ""].filter(Boolean).join(" ") +
+            (timeBits.length ? `${from ? ", " : ""}${timeBits.join(", ")}` : ""),
+        ]);
+
+        /* 5 Tech */
+        const tech = all("tech");
+        const techNotes = val("techNotes");
+        if (tech.length) {
+          ready++;
+          const names = tech.includes("none") ? ["No tech needed"] : tech.map((t) => label(TECH, t));
+          rows.push(["Tech", names.join(", ") + (techNotes ? `. ${techNotes}` : "")]);
+          const ask = tech.filter((t) => t !== "none" && !TECH_PUBLISHED.includes(t));
+          if (ask.length) confirm.push(`What we can provide for: ${ask.map((t) => label(TECH, t).toLowerCase()).join(", ")}`);
+          if (tech.includes("pa")) confirm.push("The house PA spec for your line-up");
+        } else {
+          missing.push("Tech and backline needs, or “No tech needed”");
+          rows.push(["Tech", techNotes]);
+        }
+
+        /* 6 Bar and exhibition */
+        const bar = val("bar");
+        const exhibition = val("exhibition");
+        if (bar && exhibition) ready++;
+        if (!bar) missing.push("Bar service");
+        if (!exhibition) missing.push("Whether the exhibition can stay");
+        if (exhibition === "move") confirm.push("Moving the NI Music Exhibition");
+        rows.push(["Bar & exhibition", [label(BAR, bar), label(EXHIBITION, exhibition)].filter(Boolean).join(". ")]);
+
+        /* 7 Access */
+        const access = all("access");
+        const accessNotes = val("accessNotes");
+        if (access.length) {
+          ready++;
+          const names = access.includes("none") ? ["Nothing to add"] : access.map((a) => label(ACCESS, a));
+          rows.push(["Access", names.join(", ") + (accessNotes ? `. ${accessNotes}` : "")]);
+          if (access.includes("seating") || access.includes("quiet") || access.includes("performer")) {
+            confirm.push("How we set up for your access needs");
+          }
+        } else {
+          missing.push("Access needs, or “Nothing to add”");
+          rows.push(["Access", accessNotes]);
+        }
+
+        /* 8 Ticketing */
+        const tickets = val("tickets");
+        if (tickets) {
+          ready++;
+          rows.push(["Tickets", label(TICKETS, tickets)]);
+        } else {
+          missing.push("How entry or ticketing works");
+          rows.push(["Tickets", ""]);
+        }
+
+        /* 9 Organiser */
+        const name = val("name");
+        const email = val("email");
+        const phone = val("phone");
+        const org = val("org");
+        const emailOk = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
+        if (name && (emailOk || phone)) ready++;
+        if (!name) missing.push("Your name");
+        if (!emailOk && !phone) missing.push("An email address or phone number");
+        rows.push(["Organiser", [name, org, email, phone].filter(Boolean).join(" · ")]);
+
+        return { rows, missing, confirm, ready, use, from };
+      };
+
+      const render = () => {
+        const { rows, missing, confirm, ready } = build();
+        if (rowsEl) {
+          rowsEl.textContent = "";
+          rows.forEach(([term, detail]) => {
+            const wrap = document.createElement("div");
+            const dt = document.createElement("dt");
+            const dd = document.createElement("dd");
+            dt.textContent = term;
+            dd.textContent = detail || "—";
+            if (!detail) wrap.className = "is-empty";
+            wrap.append(dt, dd);
+            rowsEl.appendChild(wrap);
+          });
+        }
+        if (missingEl) {
+          missingEl.textContent = "";
+          (missing.length ? missing : ["Nothing. Your brief is ready to send."]).forEach((m) => {
+            const li = document.createElement("li");
+            li.textContent = m;
+            if (!missing.length) li.className = "is-done";
+            missingEl.appendChild(li);
+          });
+        }
+        if (confirmEl) {
+          confirmEl.textContent = "";
+          confirm.forEach((c) => {
+            const li = document.createElement("li");
+            li.textContent = c;
+            confirmEl.appendChild(li);
+          });
+        }
+        if (confirmHead) confirmHead.hidden = confirm.length === 0;
+        if (meterEl) meterEl.textContent = `${ready} of 9 ready`;
+        if (meterBar) meterBar.style.width = `${Math.round((ready / 9) * 100)}%`;
+      };
+
+      const briefText = () => {
+        const { rows, missing, confirm } = build();
+        const lines = ["OH YEAH MAIN VENUE · EVENT BRIEF", ""];
+        rows.forEach(([term, detail]) => lines.push(`${term}: ${detail || "not given"}`));
+        lines.push("");
+        lines.push("Still needed:");
+        (missing.length ? missing : ["Nothing"]).forEach((m) => lines.push(`- ${m}`));
+        if (confirm.length) {
+          lines.push("");
+          lines.push("For the events team to confirm:");
+          confirm.forEach((c) => lines.push(`- ${c}`));
+        }
+        lines.push("");
+        lines.push("I understand this is an enquiry, and the hire is subject to confirmation by the events team.");
+        return lines.join("\n");
+      };
+
+      form.addEventListener("input", render);
+      form.addEventListener("change", render);
+      form.addEventListener("submit", (e) => e.preventDefault());
+      render();
+
+      document.querySelector("[data-oy-send]")?.addEventListener("click", () => {
+        const { use, from, missing } = build();
+        const name = val("name") || "an organiser";
+        const subject = `Main venue hire enquiry: ${use ? label(USES, use) : "an event"}${from ? ` (${fmtDate(from)})` : ""} from ${name}`;
+        const body = briefText();
+        const ev = new CustomEvent("mm:enquiry", {
+          cancelable: true,
+          detail: {
+            to: EMAIL,
+            subject,
+            body,
+            url: `mailto:${EMAIL}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`,
+          },
+        });
+        const notHandled = window.dispatchEvent(ev);
+        if (notHandled && statusEl) {
+          statusEl.textContent = missing.length
+            ? `Your brief is ready for ${EMAIL}, with ${missing.length} item${missing.length === 1 ? "" : "s"} still to fill in. You can also phone ${PHONE}.`
+            : `Your brief is ready for ${EMAIL}. You can also phone ${PHONE}.`;
+        }
+      });
+
+      document.querySelector("[data-oy-copy]")?.addEventListener("click", async () => {
+        try {
+          await navigator.clipboard.writeText(briefText());
+          if (statusEl) statusEl.textContent = "Brief copied. Paste it into an email to our events team.";
+        } catch {
+          if (statusEl) statusEl.textContent = `Copying is blocked here. Use “Send to our events team”, or email ${EMAIL}.`;
+        }
+      });
+    })();
+  </script>
+</ConceptLayout>
