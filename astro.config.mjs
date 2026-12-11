@@ -65,6 +65,7 @@ export default defineConfig({
       filter: (page) =>
         !page.includes("/concepts/") &&
         !page.includes("/for/") &&
+        !page.includes("/portfolio/") &&
         !page.includes("/prototypes/") &&
         !page.includes("/opportunities/"),
     }),

@@ -1,0 +1,789 @@
+/* The portfolio wall (/portfolio/). A dark room so 180 differently coloured
+   sites supply all the colour; the studio's own palette stays in the frame.
+   Layout idea: bar, stage, foot; the stage is a camera over one list. */
+
+.portfolio-page {
+  --room: #0b141a;
+  --room-lift: #132029;
+  --sea: #23485a;
+  --mist: #e6eef2;
+  --dim: #93a7b2;
+  --accent: #a8d1e2;
+  --rule: rgba(230, 238, 242, 0.16);
+  background: var(--room);
+  color: var(--mist);
+  color-scheme: dark;
+}
+
+.portfolio-page :focus-visible {
+  outline-color: var(--accent);
+}
+
+.pf {
+  display: grid;
+  gap: 24px;
+  padding: 20px clamp(16px, 2.4vw, 32px) 28px;
+}
+
+/* ---------- bar ---------- */
+
+.pf-bar {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 14px clamp(18px, 2.6vw, 40px);
+}
+
+.pf-brand {
+  display: inline-flex;
+}
+
+.pf-brand .brand-mark-logo {
+  height: 40px;
+}
+
+.pf-title h1 {
+  margin: 0;
+  font-family: var(--display);
+  font-size: clamp(27px, 3.1vw, 46px);
+  font-weight: 600;
+  line-height: 1.02;
+  letter-spacing: 0.005em;
+  text-wrap: balance;
+}
+
+.pf-count {
+  display: inline-block;
+  color: var(--accent);
+  font-variant-numeric: tabular-nums;
+  text-align: right;
+}
+
+.pf-title p {
+  max-width: 74ch;
+  margin: 8px 0 0;
+  color: var(--dim);
+  font-size: 15px;
+  line-height: 1.45;
+}
+
+.pf-lenses {
+  display: inline-flex;
+  padding: 4px;
+  border: 1px solid var(--rule);
+  border-radius: 999px;
+}
+
+.pf-lenses button,
+.pf-tools button,
+.pf-view-nav button {
+  border: 0;
+  background: none;
+  color: var(--mist);
+  font-size: 14px;
+  font-weight: 650;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.pf-lenses button {
+  padding: 11px 17px;
+  border-radius: 999px;
+  white-space: nowrap;
+  transition: background-color 160ms ease, color 160ms ease;
+}
+
+.pf-lenses button:hover {
+  background: rgba(230, 238, 242, 0.1);
+}
+
+.pf-lenses button[aria-pressed="true"] {
+  background: var(--mist);
+  color: var(--room-lift);
+}
+
+/* ---------- the list, before the script arranges it ---------- */
+
+.pf-world {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(190px, 1fr));
+  gap: 22px 16px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.pf-tile {
+  display: block;
+  color: inherit;
+  text-decoration: none;
+}
+
+.pf-face {
+  display: block;
+  overflow: hidden;
+  aspect-ratio: 16 / 9;
+  border-radius: 6px;
+  background: var(--tint, var(--sea));
+  box-shadow: 0 0 0 1px rgba(230, 238, 242, 0.1), 0 14px 34px rgba(0, 0, 0, 0.42);
+}
+
+.pf-face img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.pf-tile-text {
+  display: grid;
+  gap: 2px;
+  margin-top: 9px;
+  font-size: 14px;
+  line-height: 1.3;
+}
+
+.pf-tile-text span {
+  color: var(--dim);
+}
+
+.pf-labels,
+.pf-caption,
+.pf-hint,
+.pf-tools {
+  display: none;
+}
+
+.pf-foot {
+  color: var(--dim);
+  font-size: 13.5px;
+}
+
+.pf-foot p {
+  margin: 0;
+}
+
+.pf-facts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 18px;
+}
+
+.pf-facts span + span::before {
+  content: "";
+  display: inline-block;
+  width: 4px;
+  height: 4px;
+  margin: 0 16px 3px -2px;
+  border-radius: 50%;
+  background: currentColor;
+  opacity: 0.6;
+}
+
+/* ---------- arranged ---------- */
+
+.portfolio-page:has(.pf.is-live) {
+  overflow: hidden;
+}
+
+.pf.is-live {
+  height: 100dvh;
+  grid-template-rows: auto minmax(0, 1fr) auto;
+  gap: 0;
+  padding: 0;
+  overflow: hidden;
+}
+
+.pf.is-live .pf-bar {
+  padding: 16px clamp(16px, 2.4vw, 32px) 15px;
+  border-bottom: 1px solid var(--rule);
+}
+
+.pf.is-live .pf-stage {
+  position: relative;
+  overflow: hidden;
+  background:
+    radial-gradient(120% 90% at 50% 0%, rgba(35, 72, 90, 0.42), transparent 62%),
+    var(--room);
+  cursor: grab;
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+.pf.is-live .pf-stage.is-dragging {
+  cursor: grabbing;
+}
+
+.pf.is-live .pf-world {
+  display: block;
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 0;
+  height: 0;
+  transform-origin: 0 0;
+}
+
+.pf.is-live:not(.is-ready) .pf-world {
+  visibility: hidden;
+}
+
+.pf.is-live .pf-world li {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 240px;
+  height: 135px;
+}
+
+.pf.is-live .pf-world.is-shifting li {
+  transition: transform 1100ms cubic-bezier(0.3, 0.72, 0.1, 1) var(--d, 0ms);
+  will-change: transform;
+}
+
+.pf.is-live .pf-world li:has(.pf-tile:hover),
+.pf.is-live .pf-world li:has(.pf-tile:focus-visible),
+.pf.is-live .pf-world li:has(.pf-tile.is-lit) {
+  z-index: 2;
+}
+
+.pf.is-live .pf-tile {
+  width: 100%;
+  height: 100%;
+  outline: none;
+  -webkit-user-drag: none;
+}
+
+.pf.is-live .pf-face {
+  width: 100%;
+  height: 100%;
+  aspect-ratio: auto;
+  transition:
+    transform 260ms cubic-bezier(0.2, 0.8, 0.2, 1),
+    opacity 520ms ease,
+    box-shadow 200ms ease;
+}
+
+.pf.is-live .pf-tile.is-unlaid .pf-face {
+  opacity: 0;
+  transform: translateY(-52px) scale(1.14);
+  transition: none;
+}
+
+.pf.is-live .pf-tile:not(.is-unlaid) .pf-face {
+  transition:
+    transform 720ms cubic-bezier(0.2, 0.9, 0.2, 1),
+    opacity 420ms ease,
+    box-shadow 200ms ease;
+}
+
+.pf.is-live .pf-tile:hover .pf-face,
+.pf.is-live .pf-tile:focus-visible .pf-face,
+.pf.is-live .pf-tile.is-lit .pf-face {
+  transform: scale(1.1);
+  transition-duration: 260ms, 420ms, 200ms;
+  box-shadow:
+    0 0 0 calc(2.5px / var(--z, 1)) var(--accent),
+    0 22px 50px rgba(0, 0, 0, 0.6);
+}
+
+.pf.is-live .pf-tile-text {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.pf.is-live .pf-labels {
+  display: block;
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0;
+}
+
+.pf.is-live .pf-labels.is-in {
+  opacity: 1;
+  transition: opacity 700ms ease 450ms;
+}
+
+.pf-label {
+  position: absolute;
+  top: 0;
+  left: 0;
+}
+
+.pf-label b {
+  font-family: var(--display);
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  line-height: 1;
+}
+
+.pf-label span {
+  color: var(--dim);
+  font-variant-numeric: tabular-nums;
+  line-height: 1;
+}
+
+/* A month's first stone carries its name. */
+.pf-label--slot > div {
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  gap: calc(var(--z) * 12px);
+  width: calc(var(--z) * 240px);
+  height: calc(var(--z) * 135px);
+  padding: calc(var(--z) * 18px);
+  border: 1px solid var(--rule);
+  border-radius: calc(var(--z) * 6px);
+}
+
+.pf-label--slot b {
+  color: var(--accent);
+  font-size: clamp(10px, calc(var(--z) * 44px), 34px);
+}
+
+.pf-label--slot span {
+  font-size: clamp(8.5px, calc(var(--z) * 24px), 15px);
+}
+
+.pf-label--above > div {
+  display: flex;
+  align-items: baseline;
+  gap: 9px;
+  padding-bottom: 9px;
+  transform: translateY(-100%);
+  white-space: nowrap;
+}
+
+.pf-label--above b {
+  font-size: clamp(12px, calc(var(--z) * 46px), 26px);
+}
+
+.pf-label--above span {
+  font-size: clamp(11px, calc(var(--z) * 34px), 17px);
+}
+
+.pf-label--below > div {
+  display: grid;
+  gap: 7px;
+  width: calc(var(--z) * 492px);
+  margin-top: calc(var(--z) * 18px);
+  padding-top: 11px;
+  border-top: 1px solid var(--rule);
+}
+
+.pf-label--below b {
+  font-size: clamp(11px, calc(var(--z) * 46px), 24px);
+  line-height: 1.08;
+}
+
+.pf-label--below span {
+  order: -1;
+  color: var(--accent);
+  font-family: var(--display);
+  font-size: clamp(20px, calc(var(--z) * 96px), 48px);
+  font-weight: 600;
+}
+
+.pf-label--region > div {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+  white-space: nowrap;
+}
+
+.pf-label--region b {
+  color: var(--dim);
+  font-family: var(--body);
+  font-size: clamp(10px, calc(var(--z) * 30px), 16px);
+  font-style: italic;
+  font-weight: 500;
+  letter-spacing: 0.2em;
+}
+
+.pf-label--region span {
+  display: none;
+}
+
+.pf.is-live .pf-caption {
+  display: grid;
+  gap: 1px;
+  position: absolute;
+  top: 0;
+  left: 0;
+  z-index: 5;
+  max-width: min(340px, calc(100% - 16px));
+  margin: 0;
+  padding: 9px 13px 10px;
+  border-radius: 7px;
+  background: var(--mist);
+  color: var(--room-lift);
+  box-shadow: 0 14px 40px rgba(0, 0, 0, 0.5);
+  font-size: 13.5px;
+  line-height: 1.3;
+  pointer-events: none;
+}
+
+.pf.is-live .pf-caption[hidden] {
+  display: none;
+}
+
+.pf-caption strong {
+  font-size: 15.5px;
+}
+
+.pf-caption span {
+  color: #48606d;
+}
+
+.pf.is-live .pf-foot {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+  gap: 16px;
+  padding: 9px clamp(16px, 2.4vw, 32px);
+  border-top: 1px solid var(--rule);
+}
+
+.pf.is-live .pf-hint {
+  display: block;
+  transition: opacity 600ms ease;
+}
+
+.pf.is-live .pf-hint.is-spent {
+  opacity: 0;
+}
+
+.pf.is-live .pf-tools {
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+  gap: 10px;
+}
+
+.pf-tools button {
+  min-height: 34px;
+  padding: 0 13px;
+  border: 1px solid var(--rule);
+  border-radius: 999px;
+  font-size: 13px;
+}
+
+.pf-tools button:hover,
+.pf-view-nav button:hover {
+  background: rgba(230, 238, 242, 0.1);
+}
+
+.pf-zoom {
+  display: inline-flex;
+  gap: 4px;
+}
+
+.pf-zoom button[data-zoom="in"],
+.pf-zoom button[data-zoom="out"] {
+  width: 34px;
+  padding: 0;
+  font-size: 17px;
+}
+
+/* ---------- viewer ---------- */
+
+.pf-view {
+  width: min(1280px, calc(100vw - 32px));
+  max-width: none;
+  max-height: calc(100dvh - 32px);
+  padding: 0;
+  border: 1px solid var(--rule);
+  border-radius: 14px;
+  background: var(--room-lift);
+  color: var(--mist);
+  overflow: auto;
+}
+
+.pf-view::backdrop {
+  background: rgba(5, 10, 13, 0.84);
+  backdrop-filter: blur(7px);
+}
+
+.pf-view-inner {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 330px;
+}
+
+.pf-view-frame {
+  min-width: 0;
+  background: #0a1116;
+}
+
+.pf-view-chrome {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  height: 36px;
+  padding: 0 14px;
+  color: var(--dim);
+  font-size: 12.5px;
+}
+
+.pf-view-chrome i {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: rgba(230, 238, 242, 0.2);
+}
+
+.pf-view-chrome span {
+  margin-left: 10px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.pf-view-screen {
+  position: relative;
+  overflow: hidden;
+  aspect-ratio: 1200 / 630;
+  background: #0a1116;
+}
+
+.pf-view-screen.is-walking {
+  aspect-ratio: 16 / 10;
+}
+
+.pf-view-screen img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: top;
+}
+
+.pf-view-screen iframe {
+  position: absolute;
+  top: 0;
+  left: 0;
+  border: 0;
+  background: #fff;
+  transform: scale(var(--fit, 1));
+  transform-origin: 0 0;
+}
+
+.pf-view-side {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  padding: 26px 26px 22px;
+  border-left: 1px solid var(--rule);
+}
+
+.pf-view-side p,
+.pf-view-side dl,
+.pf-view-side h2 {
+  margin: 0;
+}
+
+.pf-view-step {
+  color: var(--dim);
+  font-size: 13px;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.pf-view-side h2 {
+  font-family: var(--display);
+  font-size: clamp(30px, 2.9vw, 42px);
+  font-weight: 600;
+  line-height: 1.02;
+  text-wrap: balance;
+}
+
+.pf-view-line {
+  font-size: 17px;
+  line-height: 1.35;
+}
+
+.pf-view-side dl {
+  font-size: 14.5px;
+}
+
+.pf-view-side dl div {
+  display: grid;
+  grid-template-columns: 104px 1fr;
+  padding: 8px 0;
+  border-top: 1px solid var(--rule);
+}
+
+.pf-view-side dt {
+  color: var(--dim);
+}
+
+.pf-view-side dd {
+  margin: 0;
+}
+
+.pf-view-actions {
+  display: grid;
+  gap: 9px;
+  margin-top: 4px;
+}
+
+.pf-view-walk,
+.pf-view-open {
+  display: block;
+  padding: 13px 16px;
+  border: 1px solid var(--mist);
+  border-radius: 8px;
+  font-size: 15px;
+  font-weight: 650;
+  line-height: 1.2;
+  text-align: center;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.pf-view-walk {
+  background: var(--mist);
+  color: var(--room-lift);
+}
+
+.pf-view-walk:hover {
+  background: #fff;
+}
+
+.pf-view-open {
+  border-color: var(--rule);
+  color: var(--mist);
+}
+
+.pf-view-open:hover {
+  border-color: var(--mist);
+}
+
+.pf-view-note {
+  color: var(--dim);
+  font-size: 13px;
+  line-height: 1.4;
+}
+
+.pf-view-nav {
+  display: flex;
+  gap: 8px;
+  margin-top: auto;
+  padding-top: 8px;
+}
+
+.pf-view-nav button {
+  min-width: 44px;
+  min-height: 40px;
+  padding: 0 14px;
+  border: 1px solid var(--rule);
+  border-radius: 8px;
+  font-size: 15px;
+}
+
+.pf-view-close {
+  margin-left: auto;
+}
+
+/* ---------- narrow ---------- */
+
+@media (max-width: 900px) {
+  .pf-bar {
+    grid-template-columns: minmax(0, 1fr) auto;
+  }
+
+  .pf-title {
+    grid-column: 1 / -1;
+    grid-row: 2;
+  }
+
+  .pf-brand .brand-mark-logo {
+    height: 32px;
+  }
+
+  .pf-view-inner {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .pf-view-side {
+    border-left: 0;
+    border-top: 1px solid var(--rule);
+  }
+
+  .pf-view-nav {
+    margin-top: 6px;
+  }
+}
+
+@media (max-width: 719px) {
+  .pf-bar {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 11px;
+  }
+
+  .pf.is-live .pf-bar {
+    padding-block: 12px;
+  }
+
+  .pf-title {
+    grid-row: auto;
+  }
+
+  .pf-title p {
+    font-size: 13.5px;
+  }
+
+  .pf-lenses {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+  }
+
+  .pf-lenses button {
+    padding: 10px 6px;
+  }
+
+  .pf.is-live .pf-foot {
+    grid-template-columns: 1fr auto;
+  }
+
+  .pf.is-live .pf-hint,
+  .pf.is-live .pf-facts span:nth-child(n + 2) {
+    display: none;
+  }
+
+  .pf-view {
+    width: calc(100vw - 16px);
+    max-height: calc(100dvh - 16px);
+  }
+
+  .pf-view-screen.is-walking {
+    aspect-ratio: 9 / 13;
+  }
+
+  .pf-view-side {
+    padding: 18px 18px 16px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pf [data-replay] {
+    display: none;
+  }
+
+  .pf.is-live .pf-face,
+  .pf.is-live .pf-hint,
+  .pf.is-live .pf-labels.is-in {
+    transition: none;
+  }
+}
+
+/* Without the arranging script there is nothing to rearrange. */
+.pf:not(.is-live) .pf-lenses {
+  display: none;
+}
