@@ -1,0 +1,845 @@
+---
+import ConceptLayout from "../_shell/ConceptLayout.astro";
+import {
+  EKT_ACCESS,
+  EKT_AGES,
+  EKT_BANDS,
+  EKT_CONTACT,
+  EKT_FORMAT_LABELS,
+  EKT_HERO_BANDS,
+  EKT_HOUSE_SPACES,
+  EKT_MELA_2026,
+  EKT_MELA_NEXT,
+  EKT_OCCASIONS,
+  EKT_PROGRAMMES,
+  EKT_SETTINGS,
+  EKT_SPACES,
+  EKT_ARTFORMS,
+} from "./content";
+import "./styles.css";
+
+const FONT_HREF =
+  "https://fonts.googleapis.com/css2?family=Sora:wght@600;700;800&family=Noto+Sans:wght@400;500;600;700&display=swap";
+
+/* Programmes offered as both a performance and a workshop ask which one. */
+const twoWay = EKT_PROGRAMMES.filter((p) => p.formats.includes("performance") && p.formats.includes("workshop"));
+const builderProgrammes = EKT_PROGRAMMES.map((p) => ({
+  id: p.id,
+  name: p.name,
+  twoWay: twoWay.some((t) => t.id === p.id),
+  hasOptions: Boolean(p.options),
+  optionLabel: p.options?.label ?? "",
+}));
+---
+
+<ConceptLayout
+  title="ArtsEkta · Intercultural arts workshops, performances and Belfast Mela · Olive Tree House, Belfast"
+  slug="artsekta"
+  bodyClass="concept-page ekt-page"
+  businessName={EKT_CONTACT.businessName}
+  town="Belfast"
+  fontHref={FONT_HREF}
+  bannerNote="The pattern bands, rangoli, instruments, bunting and street plan are original illustrations standing in until photography is supplied. Booking briefs are prepared for admin@artsekta.org.uk and nothing is sent automatically."
+>
+  <header class="ekt-header">
+    <div class="ekt-header-inner">
+      <a class="ekt-brand" href="#top" aria-label="ArtsEkta, back to the top">
+        <svg class="ekt-brand-mark" viewBox="0 0 44 44" aria-hidden="true" focusable="false">
+          <circle cx="22" cy="22" r="21" fill="#2b2a6b"></circle>
+          <g fill="#f2a900">
+            <circle cx="22" cy="8.5" r="3.2"></circle>
+            <circle cx="35.5" cy="22" r="3.2"></circle>
+            <circle cx="22" cy="35.5" r="3.2"></circle>
+            <circle cx="8.5" cy="22" r="3.2"></circle>
+          </g>
+          <g fill="#e85d8a">
+            <circle cx="31.5" cy="12.5" r="2.4"></circle>
+            <circle cx="31.5" cy="31.5" r="2.4"></circle>
+            <circle cx="12.5" cy="31.5" r="2.4"></circle>
+            <circle cx="12.5" cy="12.5" r="2.4"></circle>
+          </g>
+          <path d="M22 14 L30 22 L22 30 L14 22 Z" fill="none" stroke="#fff3dc" stroke-width="2.2" stroke-linejoin="round"></path>
+          <circle cx="22" cy="22" r="2.6" fill="#fff3dc"></circle>
+        </svg>
+        <span class="ekt-brand-text">Arts<strong>Ekta</strong></span>
+      </a>
+
+      <nav class="ekt-nav" aria-label="Primary">
+        <a href="#bring">What we bring</a>
+        <a href="#plan">Plan a booking</a>
+        <a href="#mela">Belfast Mela</a>
+        <a href="#house">Olive Tree House</a>
+      </nav>
+
+      <div class="ekt-header-actions">
+        <a class="ekt-tel" href={EKT_CONTACT.phoneHref}>{EKT_CONTACT.phone}</a>
+        <a class="ekt-btn ekt-btn-ink ekt-header-cta" href="#plan">Book us</a>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="ekt-hero" aria-labelledby="ekt-hero-title">
+      <div class="ekt-bands" aria-hidden="true">
+        {EKT_HERO_BANDS.map((band, i) => (
+          <div
+            class={`ekt-band ekt-band-${band} ${i % 2 === 0 ? "is-east" : "is-west"}`}
+            style={`background-image: url(${EKT_BANDS[band]})`}
+          ></div>
+        ))}
+      </div>
+
+      <div class="ekt-wrap ekt-hero-inner">
+        <div class="ekt-hero-panel">
+          <p class="ekt-kicker">Intercultural arts &middot; Belfast &middot; since 2006</p>
+          <h1 id="ekt-hero-title">
+            Many cultures,<br />
+            <mark>one room.</mark>
+          </h1>
+          <p class="ekt-lead">
+            Dance, music, drumming and folk-art workshops and performances, led by artists and cultural
+            facilitators from many countries, for schools, community groups and events across the
+            island of Ireland. <span class="ekt-lead-note">Ekta means unity.</span>
+          </p>
+          <div class="ekt-hero-actions">
+            <a class="ekt-btn ekt-btn-ink" href="#plan">Plan a booking</a>
+            <a class="ekt-btn ekt-btn-line" href="#bring">See what we bring</a>
+          </div>
+          <ul class="ekt-hero-facts">
+            <li><strong>Home of Belfast Mela</strong><span>Twenty years in 2026</span></li>
+            <li><strong>Olive Tree House</strong><span>23 Fountain Street, Belfast</span></li>
+            <li><strong>Registered charity</strong><span>{EKT_CONTACT.charityNumber}</span></li>
+          </ul>
+        </div>
+      </div>
+      <p class="ekt-hero-caption">Illustration: pattern bands in our festival colours</p>
+    </section>
+
+    <section class="ekt-section ekt-bring" id="bring" aria-labelledby="ekt-bring-title">
+      <div class="ekt-wrap">
+        <div class="ekt-section-head">
+          <p class="ekt-kicker">Book us</p>
+          <h2 id="ekt-bring-title">What we bring to your school, group or event</h2>
+          <p>
+            Every booking is shaped around the people taking part. Choose a programme below, or bring
+            us an idea and we will design something for you.
+          </p>
+        </div>
+
+        <ul class="ekt-cards">
+          {EKT_PROGRAMMES.map((p) => (
+            <li class="ekt-card">
+              <div class="ekt-card-swatch" style={`background-image: url(${EKT_BANDS[p.band]})`} aria-hidden="true"></div>
+              <div class="ekt-card-body">
+                <p class="ekt-card-tag">{p.tag}</p>
+                <h3>{p.name}</h3>
+                <p>{p.blurb}</p>
+                <ul class="ekt-formats" aria-label={`${p.name} is offered as`}>
+                  {p.formats.map((f) => <li>{EKT_FORMAT_LABELS[f]}</li>)}
+                  {p.madeFor && <li class="is-for">For: {p.madeFor}</li>}
+                </ul>
+                <button type="button" class="ekt-add" data-ekt-add={p.id} aria-pressed="false">
+                  <span class="ekt-add-off">Add to my booking</span>
+                  <span class="ekt-add-on">In your booking</span>
+                </button>
+              </div>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </section>
+
+    <section class="ekt-section ekt-folk" id="folk" aria-labelledby="ekt-folk-title">
+      <div class="ekt-wrap ekt-folk-grid">
+        <figure class="ekt-folk-fig">
+          <img
+            src="/media/concepts/artsekta/rangoli-grid.svg"
+            alt="Illustration of a rangoli: a looped line woven around a grid of dots, inside a ring of pink and gold petals"
+            width="520"
+            height="520"
+            loading="lazy"
+            decoding="async"
+          />
+          <figcaption>Illustration: a rangoli drawn around a grid of dots</figcaption>
+        </figure>
+        <div class="ekt-folk-text">
+          <p class="ekt-kicker">Folk art from many hands</p>
+          <h2 id="ekt-folk-title">Hands-on sessions, <span class="ekt-ul">led by people who know the craft</span></h2>
+          <p>
+            Our cultural facilitators and artists bring traditional folk arts into the room, so people
+            make, play and move together. We can build a session around a theme, a topic
+            you are teaching or a celebration.
+          </p>
+          <ul class="ekt-artforms">
+            {EKT_ARTFORMS.map((a) => <li>{a}</li>)}
+          </ul>
+          <h3 class="ekt-sub">Themed for the calendar</h3>
+          <p>We theme performances and workshops for celebrations through the year, including:</p>
+          <ul class="ekt-occasions">
+            {EKT_OCCASIONS.map((o) => <li>{o}</li>)}
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="ekt-section ekt-plan" id="plan" aria-labelledby="ekt-plan-title">
+      <div class="ekt-wrap">
+        <div class="ekt-section-head">
+          <p class="ekt-kicker">Booking brief</p>
+          <h2 id="ekt-plan-title">Plan a workshop or performance</h2>
+          <p>
+            Tell us what you would like, who is taking part and where. Your brief builds as you go, and
+            anything we still need is flagged before you send it. We reply with availability and a
+            quote; nothing is booked until we confirm.
+          </p>
+        </div>
+
+        <form class="ekt-builder" data-ekt-form novalidate>
+          <div class="ekt-steps">
+            <fieldset class="ekt-step">
+              <legend><span class="ekt-step-n">1</span> What would you like?</legend>
+              <div class="ekt-picks">
+                {EKT_PROGRAMMES.map((p) => (
+                  <div class="ekt-pick-block" data-ekt-block={p.id}>
+                    <label class="ekt-pick">
+                      <input type="checkbox" name="programme" value={p.id} data-ekt-programme />
+                      <span class="ekt-pick-text">
+                        <span class="ekt-pick-name">{p.name}</span>
+                        <span class="ekt-pick-tag">{p.tag}</span>
+                      </span>
+                    </label>
+                    {twoWay.some((t) => t.id === p.id) && (
+                      <fieldset class="ekt-sub-choice" data-ekt-sub={p.id} hidden>
+                        <legend>Performance, workshop or both?</legend>
+                        <div class="ekt-chips">
+                          {["Performance", "Workshop", "Both"].map((f) => (
+                            <label class="ekt-chip">
+                              <input type="radio" name={`format-${p.id}`} value={f} />
+                              <span>{f}</span>
+                            </label>
+                          ))}
+                        </div>
+                      </fieldset>
+                    )}
+                    {p.options && (
+                      <fieldset class="ekt-sub-choice" data-ekt-sub={p.id} hidden>
+                        <legend>{p.options.label}</legend>
+                        <div class="ekt-chips">
+                          {p.options.items.map((item) => (
+                            <label class="ekt-chip">
+                              <input type="checkbox" name={`option-${p.id}`} value={item} />
+                              <span>{item}</span>
+                            </label>
+                          ))}
+                        </div>
+                        {p.id === "arts-workshops" && (
+                          <label class="ekt-field ekt-field-inline">
+                            <span>Theme or learning focus (optional)</span>
+                            <input type="text" name="theme" data-ekt-theme placeholder="For example: Diwali, or our world-cultures topic" />
+                          </label>
+                        )}
+                      </fieldset>
+                    )}
+                  </div>
+                ))}
+              </div>
+            </fieldset>
+
+            <fieldset class="ekt-step">
+              <legend><span class="ekt-step-n">2</span> Who is it for?</legend>
+              <div class="ekt-row">
+                <label class="ekt-field">
+                  <span>Type of group or event</span>
+                  <select name="setting">
+                    <option value="">Choose one</option>
+                    {EKT_SETTINGS.map((s) => <option value={s}>{s}</option>)}
+                  </select>
+                </label>
+                <label class="ekt-field">
+                  <span>How many taking part?</span>
+                  <input type="text" name="size" inputmode="numeric" pattern="[0-9]*" autocomplete="off" placeholder="Roughly, for example 60" />
+                </label>
+              </div>
+              <fieldset class="ekt-inner">
+                <legend>Ages taking part</legend>
+                <div class="ekt-chips">
+                  {EKT_AGES.map((a) => (
+                    <label class="ekt-chip">
+                      <input type="checkbox" name="age" value={a} />
+                      <span>{a}</span>
+                    </label>
+                  ))}
+                </div>
+              </fieldset>
+              <label class="ekt-field">
+                <span>Number of sessions or groups, if more than one (optional)</span>
+                <input type="text" name="sessions" placeholder="For example: three classes of 28, one after another" />
+              </label>
+            </fieldset>
+
+            <fieldset class="ekt-step">
+              <legend><span class="ekt-step-n">3</span> When?</legend>
+              <div class="ekt-row">
+                <label class="ekt-field">
+                  <span>Preferred date</span>
+                  <input type="date" name="date" data-ekt-date />
+                </label>
+                <label class="ekt-field">
+                  <span>How long do you have?</span>
+                  <select name="length">
+                    <option value="">Choose one</option>
+                    <option>Up to an hour</option>
+                    <option>A morning or an afternoon</option>
+                    <option>A full day</option>
+                    <option>Several weeks</option>
+                    <option>Not sure yet</option>
+                  </select>
+                </label>
+              </div>
+              <label class="ekt-check">
+                <input type="checkbox" name="flexible" value="yes" />
+                <span>Our dates are flexible</span>
+              </label>
+              <label class="ekt-field">
+                <span>Is it for a celebration? (optional)</span>
+                <select name="occasion">
+                  <option value="">No particular occasion</option>
+                  {EKT_OCCASIONS.map((o) => <option value={o}>{o}</option>)}
+                  <option value="Another celebration">Another celebration</option>
+                </select>
+              </label>
+            </fieldset>
+
+            <fieldset class="ekt-step">
+              <legend><span class="ekt-step-n">4</span> Where?</legend>
+              <div class="ekt-chips">
+                {["At our school or venue", "At Olive Tree House, Belfast", "Not decided yet"].map((w) => (
+                  <label class="ekt-chip">
+                    <input type="radio" name="where" value={w} />
+                    <span>{w}</span>
+                  </label>
+                ))}
+              </div>
+              <div class="ekt-row" data-ekt-venue hidden>
+                <label class="ekt-field">
+                  <span>Venue name, town or postcode</span>
+                  <input type="text" name="venue" autocomplete="off" />
+                </label>
+                <label class="ekt-field">
+                  <span>What space do you have?</span>
+                  <select name="space">
+                    <option value="">Choose one</option>
+                    {EKT_SPACES.map((s) => <option value={s}>{s}</option>)}
+                  </select>
+                </label>
+              </div>
+            </fieldset>
+
+            <fieldset class="ekt-step">
+              <legend><span class="ekt-step-n">5</span> Access and needs</legend>
+              <p class="ekt-hint">So we can plan the session, the space and the right facilitators.</p>
+              <div class="ekt-chips">
+                {EKT_ACCESS.map((a) => (
+                  <label class="ekt-chip">
+                    <input type="checkbox" name="access" value={a} />
+                    <span>{a}</span>
+                  </label>
+                ))}
+                <label class="ekt-chip ekt-chip-none">
+                  <input type="checkbox" name="noaccess" value="yes" />
+                  <span>No particular needs</span>
+                </label>
+              </div>
+              <label class="ekt-field" data-ekt-langs hidden>
+                <span>Which languages?</span>
+                <input type="text" name="languages" />
+              </label>
+              <label class="ekt-field">
+                <span>Anything else we should know? (optional)</span>
+                <textarea name="notes" rows="3"></textarea>
+              </label>
+            </fieldset>
+
+            <fieldset class="ekt-step">
+              <legend><span class="ekt-step-n">6</span> Your details</legend>
+              <div class="ekt-row">
+                <label class="ekt-field">
+                  <span>Your name</span>
+                  <input type="text" name="name" autocomplete="name" data-ekt-name />
+                </label>
+                <label class="ekt-field">
+                  <span>School or organisation</span>
+                  <input type="text" name="org" autocomplete="organization" />
+                </label>
+              </div>
+              <div class="ekt-row">
+                <label class="ekt-field">
+                  <span>Email</span>
+                  <input type="email" name="email" autocomplete="email" />
+                </label>
+                <label class="ekt-field">
+                  <span>Phone</span>
+                  <input type="tel" name="phone" autocomplete="tel" />
+                </label>
+              </div>
+            </fieldset>
+          </div>
+
+          <aside class="ekt-brief" aria-labelledby="ekt-brief-title">
+            <div class="ekt-brief-strip" aria-hidden="true"></div>
+            <div class="ekt-brief-body">
+              <h3 id="ekt-brief-title">Your booking brief</h3>
+              <dl class="ekt-brief-lines" data-ekt-lines></dl>
+              <div class="ekt-brief-notes" data-ekt-notes-wrap hidden>
+                <h4>Good to know</h4>
+                <ul data-ekt-notes></ul>
+              </div>
+              <div class="ekt-missing" role="status" aria-live="polite" aria-atomic="true">
+                <h4 data-ekt-missing-title>Still to tell us</h4>
+                <ul data-ekt-missing></ul>
+              </div>
+              <div class="ekt-brief-actions">
+                <button type="submit" class="ekt-btn ekt-btn-ink">Send to ArtsEkta</button>
+                <button type="button" class="ekt-btn ekt-btn-line" data-ekt-copy>Copy the brief</button>
+              </div>
+              <p class="ekt-status" role="status" aria-live="polite" data-ekt-status></p>
+              <p class="ekt-brief-small">
+                Prefer to talk? Ring <a href={EKT_CONTACT.phoneHref}>{EKT_CONTACT.phone}</a> or email
+                <a href={EKT_CONTACT.emailHref}>{EKT_CONTACT.email}</a>.
+              </p>
+            </div>
+          </aside>
+        </form>
+      </div>
+    </section>
+
+    <section class="ekt-section ekt-mela" id="mela" aria-labelledby="ekt-mela-title">
+      <img
+        class="ekt-garland"
+        src="/media/concepts/artsekta/mela-garland.svg"
+        alt=""
+        width="1200"
+        height="130"
+        loading="lazy"
+        decoding="async"
+      />
+      <div class="ekt-wrap ekt-mela-grid">
+        <div class="ekt-mela-text">
+          <p class="ekt-kicker ekt-kicker-light">Belfast Mela</p>
+          <h2 id="ekt-mela-title">Twenty years of the Mela</h2>
+          <p>
+            Belfast Mela is our festival, and the largest celebration of cultural diversity on the
+            island of Ireland. In 2026 we marked its twentieth year with nine days of music, dance,
+            food, theatre, art and wellbeing across the city, from 22 to 30 August.
+          </p>
+          <ol class="ekt-mela-moments">
+            {EKT_MELA_2026.map((m) => (
+              <li>
+                <span class="ekt-mela-when">{m.when} 2026</span>
+                <h3>{m.title}</h3>
+                <p>{m.body}</p>
+              </li>
+            ))}
+          </ol>
+          <div class="ekt-mela-next">
+            <p class="ekt-mela-next-label">Next Mela</p>
+            <p class="ekt-mela-next-dates">{EKT_MELA_NEXT.window}</p>
+            <p>
+              The full programme follows on <a href={EKT_CONTACT.melaHref} rel="noopener noreferrer">{EKT_CONTACT.melaSite}</a>.
+              Want a taste of it at your own event? Ask us about a Mini Mela.
+            </p>
+          </div>
+        </div>
+        <figure class="ekt-mela-fig">
+          <img
+            src="/media/concepts/artsekta/instruments.svg"
+            alt="Illustration of a two-headed barrel drum on a strap with its sticks, a gong on a wooden stand and a pair of cymbals"
+            width="660"
+            height="410"
+            loading="lazy"
+            decoding="async"
+          />
+          <figcaption>Illustration: a dhol, a gong and a pair of cymbals</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section class="ekt-section ekt-house" id="house" aria-labelledby="ekt-house-title">
+      <div class="ekt-wrap ekt-house-grid">
+        <div class="ekt-house-text">
+          <p class="ekt-kicker">Our home</p>
+          <h2 id="ekt-house-title">Olive Tree House, in the heart of Belfast</h2>
+          <p>
+            Since May 2025 our creative and community hub has been Olive Tree House on Fountain Street,
+            in Belfast city centre. We kept the building&rsquo;s name for what the olive tree means
+            in so many cultures. It holds studios, a gallery and an event space, and the spaces are
+            available to hire.
+          </p>
+          <ul class="ekt-spaces">
+            {EKT_HOUSE_SPACES.map((s) => (
+              <li>
+                <strong>{s.name}</strong>
+                <span class="ekt-space-floor">{s.floor}</span>
+                <span>{s.note}</span>
+              </li>
+            ))}
+          </ul>
+          <p class="ekt-access-note">
+            <strong>Access.</strong> Olive Tree House is fully accessible, with lift access to every
+            floor and facilities designed for wheelchair users. Guide dogs are welcome. Ask us to
+            arrange a visit before you book.
+          </p>
+        </div>
+        <figure class="ekt-map">
+          <img
+            src="/media/concepts/artsekta/fountain-street-map.svg"
+            alt="Street plan, not to scale: Olive Tree House on Fountain Street, which runs between Castle Street and Wellington Place, west of Donegall Place, with City Hall to the south"
+            width="640"
+            height="440"
+            loading="lazy"
+            decoding="async"
+          />
+          <figcaption>
+            Illustration: street plan, not to scale.{" "}
+            <a href={EKT_CONTACT.mapsHref} rel="noopener noreferrer">Open in Maps</a>
+          </figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section class="ekt-section ekt-contact" id="contact" aria-labelledby="ekt-contact-title">
+      <div class="ekt-wrap ekt-contact-grid">
+        <div>
+          <p class="ekt-kicker">Get in touch</p>
+          <h2 id="ekt-contact-title">Have an idea? We can design it with you.</h2>
+          <p>
+            If what you have in mind is not on our list, tell us. We design and develop events and
+            projects to fit the people and the place.
+          </p>
+        </div>
+        <dl class="ekt-contact-list">
+          <div>
+            <dt>Telephone</dt>
+            <dd><a href={EKT_CONTACT.phoneHref}>{EKT_CONTACT.phone}</a></dd>
+          </div>
+          <div>
+            <dt>Email</dt>
+            <dd><a href={EKT_CONTACT.emailHref}>{EKT_CONTACT.email}</a></dd>
+          </div>
+          <div>
+            <dt>Find us</dt>
+            <dd>{EKT_CONTACT.address}</dd>
+          </div>
+        </dl>
+      </div>
+    </section>
+  </main>
+
+  <footer class="ekt-footer">
+    <div class="ekt-footer-strip" aria-hidden="true"></div>
+    <div class="ekt-wrap ekt-footer-inner">
+      <div class="ekt-footer-brand">
+        <strong>ArtsEkta</strong>
+        <span>Intercultural arts and heritage. Founded in Belfast in 2006 by Dr Nisha Tandon OBE.</span>
+      </div>
+      <address class="ekt-footer-addr">
+        Olive Tree House<br />
+        23 Fountain Street<br />
+        Belfast BT1 5EA
+      </address>
+      <div class="ekt-footer-links">
+        <a href={EKT_CONTACT.phoneHref}>{EKT_CONTACT.phone}</a>
+        <a href={EKT_CONTACT.emailHref}>{EKT_CONTACT.email}</a>
+        <a href="#plan">Plan a booking</a>
+        <a href={EKT_CONTACT.melaHref} rel="noopener noreferrer">Belfast Mela</a>
+      </div>
+      <p class="ekt-footer-legal">
+        Registered with the Charity Commission for Northern Ireland, {EKT_CONTACT.charityNumber}.
+        Company limited by guarantee, {EKT_CONTACT.companyNumber}.
+      </p>
+    </div>
+  </footer>
+
+  <script
+    is:inline
+    define:vars={{
+      EKT_BUILDER: builderProgrammes,
+      EKT_EMAIL: EKT_CONTACT.email,
+      EKT_PHONE: EKT_CONTACT.phone,
+    }}
+  >
+    (() => {
+      const $ = (sel, root = document) => root.querySelector(sel);
+      const $$ = (sel, root = document) => [...root.querySelectorAll(sel)];
+      const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      const form = $("[data-ekt-form]");
+      if (!form) return;
+
+      const byId = Object.fromEntries(EKT_BUILDER.map((p) => [p.id, p]));
+      const dateInput = $("[data-ekt-date]");
+      const pad = (n) => String(n).padStart(2, "0");
+      const now = new Date();
+      const todayIso = `${now.getFullYear()}-${pad(now.getMonth() + 1)}-${pad(now.getDate())}`;
+      if (dateInput) dateInput.min = todayIso;
+
+      const values = (name) => $$(`[name="${name}"]:checked`, form).map((el) => el.value);
+      const value = (name) => {
+        const el = form.elements.namedItem(name);
+        return el && "value" in el ? String(el.value || "").trim() : "";
+      };
+      const longDate = (iso) => {
+        const [y, m, d] = iso.split("-").map(Number);
+        return new Date(y, m - 1, d).toLocaleDateString("en-GB", {
+          weekday: "long",
+          day: "numeric",
+          month: "long",
+          year: "numeric",
+        });
+      };
+
+      const read = () => {
+        const chosen = values("programme").map((id) => {
+          const p = byId[id];
+          return {
+            id,
+            name: p.name,
+            twoWay: p.twoWay,
+            format: p.twoWay ? (values(`format-${id}`)[0] || "") : "",
+            hasOptions: p.hasOptions,
+            options: p.hasOptions ? values(`option-${id}`) : [],
+          };
+        });
+        return {
+          chosen,
+          theme: value("theme"),
+          setting: value("setting"),
+          size: value("size"),
+          ages: values("age"),
+          sessions: value("sessions"),
+          date: value("date"),
+          length: value("length"),
+          flexible: values("flexible").length > 0,
+          occasion: value("occasion"),
+          where: values("where")[0] || "",
+          venue: value("venue"),
+          space: value("space"),
+          access: values("access"),
+          noAccess: values("noaccess").length > 0,
+          languages: value("languages"),
+          notes: value("notes"),
+          name: value("name"),
+          org: value("org"),
+          email: value("email"),
+          phone: value("phone"),
+        };
+      };
+
+      const check = (s) => {
+        const missing = [];
+        const notes = [];
+        if (s.chosen.length === 0) missing.push("Choose at least one programme.");
+        s.chosen.forEach((c) => {
+          if (c.twoWay && !c.format) missing.push(`${c.name}: a performance, a workshop or both?`);
+          if (c.id === "arts-workshops" && c.options.length === 0 && !s.theme)
+            missing.push("Arts workshops: pick the folk arts you would like, or give us a theme.");
+          else if (c.hasOptions && c.id !== "arts-workshops" && c.options.length === 0)
+            missing.push(`${c.name}: choose what you would like.`);
+        });
+        if (!s.setting) missing.push("What kind of group or event is it?");
+        if (s.ages.length === 0) missing.push("Which ages are taking part?");
+        const size = Number(s.size);
+        if (!s.size || !Number.isFinite(size) || size < 1) missing.push("Roughly how many are taking part?");
+        if (s.date && s.date < todayIso) missing.push("That date has passed. Choose a date from today on.");
+        else if (!s.date && !s.flexible) missing.push("Give a preferred date, or tick that your dates are flexible.");
+        if (!s.length) missing.push("How long do you have for it?");
+        if (!s.where) missing.push("Where will it happen?");
+        if (s.where === "At our school or venue") {
+          if (!s.venue) missing.push("Add your venue's name, town or postcode.");
+          if (!s.space) missing.push("What kind of space do you have?");
+        }
+        if (s.access.length === 0 && !s.noAccess) missing.push("Tell us about access, even if nothing is needed.");
+        if (s.access.includes("Other languages spoken in the group") && !s.languages)
+          missing.push("Which languages are spoken in the group?");
+        if (!s.name) missing.push("Your name.");
+        if (!s.email && !s.phone) missing.push("An email or phone number so we can reply.");
+
+        const ids = s.chosen.map((c) => c.id);
+        const youngOrFamily = s.ages.some((a) => a.startsWith("Under 5") || a.startsWith("All ages"));
+        if (ids.includes("little-bollywood") && s.ages.length > 0 && !youngOrFamily)
+          notes.push("Little Bollywood is made for young children with their parents.");
+        if (ids.includes("culture-land") && s.ages.length > 0 && s.ages.every((a) => a === "Adults"))
+          notes.push("Culture Land is made for young audiences.");
+        if (ids.includes("one-world-day") && s.setting && !/school/i.test(s.setting))
+          notes.push("One World Day is our schools programme. For other groups, our arts workshops cover the same folk arts.");
+        if (s.where === "At Olive Tree House, Belfast")
+          notes.push("Olive Tree House has lift access to every floor.");
+        return { missing, notes };
+      };
+
+      const lines = (s) => {
+        const out = [];
+        const what = s.chosen.map((c) => {
+          const bits = [];
+          if (c.format) bits.push(c.format.toLowerCase());
+          if (c.options.length) bits.push(c.options.join(", "));
+          return bits.length ? `${c.name} (${bits.join("; ")})` : c.name;
+        });
+        out.push(["What", what.length ? what : ["Not chosen yet"]]);
+        if (s.theme) out.push(["Theme", [s.theme]]);
+        const who = [s.setting || "Group not given", s.size ? `${s.size} taking part` : "numbers not given"];
+        if (s.ages.length) who.push(s.ages.join(", "));
+        out.push(["Who", [who.join(" · ")]]);
+        if (s.sessions) out.push(["Sessions", [s.sessions]]);
+        const when = [];
+        when.push(s.date ? longDate(s.date) : "No date yet");
+        if (s.flexible) when.push("dates flexible");
+        if (s.length) when.push(s.length.toLowerCase());
+        if (s.occasion) when.push(`for ${s.occasion}`);
+        out.push(["When", [when.join(" · ")]]);
+        const where = [s.where || "Not given"];
+        if (s.where === "At our school or venue") {
+          if (s.venue) where.push(s.venue);
+          if (s.space) where.push(s.space.toLowerCase());
+        }
+        out.push(["Where", [where.join(" · ")]]);
+        const access = s.noAccess && s.access.length === 0 ? ["No particular needs"] : s.access.slice();
+        if (s.languages) access.push(`Languages: ${s.languages}`);
+        out.push(["Access", access.length ? access : ["Not given"]]);
+        if (s.notes) out.push(["Notes", [s.notes]]);
+        const from = [s.name, s.org].filter(Boolean).join(", ");
+        const reach = [s.email, s.phone].filter(Boolean).join(" · ");
+        out.push(["From", [[from || "Name not given", reach].filter(Boolean).join(" · ")]]);
+        return out;
+      };
+
+      const linesEl = $("[data-ekt-lines]");
+      const missingEl = $("[data-ekt-missing]");
+      const missingTitle = $("[data-ekt-missing-title]");
+      const notesEl = $("[data-ekt-notes]");
+      const notesWrap = $("[data-ekt-notes-wrap]");
+      const statusEl = $("[data-ekt-status]");
+
+      const render = () => {
+        const s = read();
+        EKT_BUILDER.forEach((p) => {
+          const on = s.chosen.some((c) => c.id === p.id);
+          $$(`[data-ekt-sub="${p.id}"]`).forEach((el) => (el.hidden = !on));
+          const block = $(`[data-ekt-block="${p.id}"]`);
+          if (block) block.classList.toggle("is-on", on);
+          const add = $(`[data-ekt-add="${p.id}"]`);
+          if (add) add.setAttribute("aria-pressed", String(on));
+        });
+        const venue = $("[data-ekt-venue]");
+        if (venue) venue.hidden = s.where !== "At our school or venue";
+        const langs = $("[data-ekt-langs]");
+        if (langs) langs.hidden = !s.access.includes("Other languages spoken in the group");
+
+        linesEl.textContent = "";
+        lines(s).forEach(([term, items]) => {
+          const wrap = document.createElement("div");
+          const dt = document.createElement("dt");
+          dt.textContent = term;
+          wrap.appendChild(dt);
+          items.forEach((item) => {
+            const dd = document.createElement("dd");
+            dd.textContent = item;
+            wrap.appendChild(dd);
+          });
+          linesEl.appendChild(wrap);
+        });
+
+        const { missing, notes } = check(s);
+        missingEl.textContent = "";
+        missing.forEach((m) => {
+          const li = document.createElement("li");
+          li.textContent = m;
+          missingEl.appendChild(li);
+        });
+        missingTitle.textContent =
+          missing.length === 0
+            ? "Nothing missing. Your brief is ready to send."
+            : `Still to tell us (${missing.length})`;
+        missingTitle.parentElement.classList.toggle("is-ready", missing.length === 0);
+
+        notesEl.textContent = "";
+        notes.forEach((n) => {
+          const li = document.createElement("li");
+          li.textContent = n;
+          notesEl.appendChild(li);
+        });
+        notesWrap.hidden = notes.length === 0;
+      };
+
+      const briefText = () => {
+        const s = read();
+        const { missing } = check(s);
+        const out = ["Booking brief for ArtsEkta", ""];
+        lines(s).forEach(([term, items]) => out.push(`${term}: ${items.join("; ")}`));
+        if (missing.length) {
+          out.push("", "Still to confirm:");
+          missing.forEach((m) => out.push(`- ${m}`));
+        }
+        return { s, text: out.join("\n") };
+      };
+
+      form.addEventListener("input", render);
+      form.addEventListener("change", render);
+
+      /* "Add to my booking" on the programme cards ticks the same box. */
+      $$("[data-ekt-add]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const box = $(`[data-ekt-programme][value="${btn.dataset.ektAdd}"]`);
+          if (!box) return;
+          box.checked = !box.checked;
+          render();
+          if (box.checked) {
+            const block = $(`[data-ekt-block="${btn.dataset.ektAdd}"]`);
+            block?.scrollIntoView({ behavior: reduceMotion ? "auto" : "smooth", block: "center" });
+            box.focus({ preventScroll: true });
+          }
+        });
+      });
+
+      $("[data-ekt-copy]")?.addEventListener("click", async () => {
+        const { text } = briefText();
+        try {
+          await navigator.clipboard.writeText(text);
+          statusEl.textContent = "Brief copied. Paste it into an email to " + EKT_EMAIL + ".";
+        } catch {
+          statusEl.textContent = "Copying is not available here. Use Send to ArtsEkta instead.";
+        }
+      });
+
+      form.addEventListener("submit", (e) => {
+        e.preventDefault();
+        const { s, text } = briefText();
+        if (!s.name || (!s.email && !s.phone)) {
+          statusEl.textContent = "Please add your name and an email or phone number so we can reply.";
+          (s.name ? form.elements.namedItem("email") : $("[data-ekt-name]"))?.focus();
+          return;
+        }
+        const what = s.chosen.map((c) => c.name).join(", ") || "A booking";
+        const subject = `Booking request: ${what}${s.org ? ` for ${s.org}` : ""}`;
+        const ev = new CustomEvent("mm:enquiry", {
+          cancelable: true,
+          detail: {
+            to: EKT_EMAIL,
+            subject,
+            body: text,
+            url: `mailto:${EKT_EMAIL}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(text)}`,
+          },
+        });
+        const notHandled = window.dispatchEvent(ev);
+        if (notHandled) {
+          const flagged = check(s).missing.length;
+          statusEl.textContent =
+            `Your brief is ready for ${EKT_EMAIL}` +
+            (flagged ? `, with ${flagged} ${flagged === 1 ? "point" : "points"} marked for us to ask about.` : ".") +
+            ` You can also ring us on ${EKT_PHONE}.`;
+        }
+      });
+
+      render();
+    })();
+  </script>
+</ConceptLayout>
