@@ -10,8 +10,8 @@ export const SFG_CONTACT = {
   phoneAltHref: "tel:+442844812828",
   email: "info@seafordegardens.com",
   emailHref: "mailto:info@seafordegardens.com",
-  lat: 54.3175,
-  lon: -5.842,
+  lat: 54.3195,
+  lon: -5.8469,
   mapsHref:
     "https://www.google.com/maps/search/?api=1&query=Seaforde+Gardens+and+Tropical+Butterfly+House+Seaforde+BT30+8PG",
 };
@@ -133,10 +133,10 @@ export const SFG_ZONES: GardenZone[] = [
     svgId: "zone-cafe",
     name: "The Garden House Café",
     short: "Café",
-    lead: "Locally roasted coffee and bakes",
+    lead: "Coffee, quick snacks and home-baked cakes",
     summary:
-      "Our café serves locally roasted coffee and bakes. Like the gardens, it is closed for the winter and reopens at Easter 2027.",
-    facts: ["Locally roasted coffee", "Bakes to go with it", "Reopens with the gardens at Easter 2027"],
+      "Our café serves coffee, quick snacks and home-baked cakes. Like the gardens, it is closed for the winter and reopens at Easter 2027.",
+    facts: ["Coffee and quick snacks", "Home-baked cakes", "Reopens with the gardens at Easter 2027"],
     ticket: null,
     ticketNote: "We confirm café opening hours when we reopen.",
     label: { x: 11.1, y: 18.5 },
@@ -196,7 +196,7 @@ export const SFG_TICKETS: TicketType[] = [
 export const SFG_PRICING = {
   label: "2026 season prices",
   confirm: "We confirm 2027 prices when we reopen at Easter.",
-  family: "A Family ticket covers 2 adults and 2 children.",
+  family: "A Family day ticket covers 2 adults and 2 children (extra children at the group child rate). A Family Season Pass admits 2 adults and 3 children.",
   childAge: "Children are aged 3 to 16. Under 3s come in free.",
   groupSize: 10,
 };
@@ -212,7 +212,9 @@ export const SFG_PRICE_ROWS: PriceRow[] = [
   { who: "Adult", single: "£7.95", both: "£13.70", season: "£34.25" },
   { who: "Child (3 to 16)", single: "£5.35", both: "£7.80", season: "£19.55" },
   { who: "Under 3", single: "Free", both: "Free", season: "Free" },
-  { who: "Family (2 adults, 2 children)", single: "£22.90", both: "£36.70", season: "£89.30" },
+  { who: "Family (2+2 day / 2+3 season)", single: "£22.90", both: "£36.70", season: "£89.30" },
+  { who: "Group adult (10+)", single: "£6.85", both: "£11.75", season: "—" },
+  { who: "Group child (10+)", single: "£4.45", both: "£6.65", season: "—" },
 ];
 
 export interface Specimen {

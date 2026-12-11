@@ -10,8 +10,8 @@ export const ECC_CONTACT = {
   belfastPhoneHref: "tel:+442895600279",
   email: "info@eastcoastcoaches.com",
   emailHref: "mailto:info@eastcoastcoaches.com",
-  lat: 54.188,
-  lon: -6.323,
+  lat: 54.1923,
+  lon: -6.3105,
   mapsHref:
     "https://www.google.com/maps/search/?api=1&query=East+Coast+Coaches+Rivermount+House+Rathfriland+Road+Newry+BT34+1LE",
 } as const;
@@ -184,7 +184,7 @@ export const ECC_SERVICES: Service[] = [
   },
   {
     title: "Group travel, UK and Ireland",
-    body: "Premium travel for groups heading further afield, across the UK and Ireland.",
+    body: "Airport transfers, weddings, school outings, golf tours and corporate travel across Ireland and the UK.",
     tripId: "other",
     linkLabel: "Size a longer journey",
   },

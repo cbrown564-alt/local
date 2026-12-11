@@ -63,9 +63,9 @@ export const CFA_EXPERIENCES: CfaExperience[] = [
     rules: [
       "The walk we recommend for under-7s.",
       "All children come with a paying adult.",
-      "Two guests share one alpaca.",
+      "Two guests share one alpaca. Not suitable for wheelchairs; prams can be parked at your picnic table.",
     ],
-    prices: ["£30 per ticket: up to 2 guests sharing 1 alpaca"],
+    prices: ["£30 per ticket: up to 2 guests sharing 1 alpaca", "£10 per additional guest"],
   },
   {
     id: "adventure-trail",
@@ -105,7 +105,7 @@ export const CFA_EXPERIENCES: CfaExperience[] = [
     rules: [
       "Up to 6 guests with 6 alpacas.",
       "Refreshments and a gift are included.",
-      "We arrange the date and time with you directly.",
+      "Beach terrain is not suitable for wheelchairs; we arrange the date and time with you directly.",
     ],
     prices: ["£250 per private trek"],
   },
@@ -153,21 +153,21 @@ export interface CfaHerdMember {
 export const CFA_HERD: CfaHerdMember[] = [
   {
     name: "Albert",
-    image: "/media/concepts/cranfield-alpacas/albert.svg",
+    image: "/media/concepts/cranfield-alpacas/albert.jpg",
     inOurWords: "A bit of attitude and thinks he should be the boss.",
-    alt: "Albert the alpaca with a stern stare, chewing a stalk of grass",
+    alt: "Charcoal-grey alpaca in a coastal meadow chewing a stem of grass",
   },
   {
     name: "Wilbur",
-    image: "/media/concepts/cranfield-alpacas/wilbur.svg",
+    image: "/media/concepts/cranfield-alpacas/wilbur.jpg",
     inOurWords: "Our shy boy.",
-    alt: "Wilbur the alpaca glancing sideways from under a fluffy fringe",
+    alt: "Fluffy cream-white alpaca peeking gently toward the camera in a sunlit field",
   },
   {
     name: "Hugo",
-    image: "/media/concepts/cranfield-alpacas/hugo.svg",
+    image: "/media/concepts/cranfield-alpacas/hugo.jpg",
     inOurWords: "Handsome Hugo, our pin-up boy.",
-    alt: "Hugo the alpaca with long lashes and a towering topknot",
+    alt: "Warm caramel-apricot alpaca with a fluffy topknot standing in golden coastal light",
   },
 ];
 
@@ -194,21 +194,21 @@ export const CFA_VISIT_RULES: CfaVisitRule[] = [
     detail: "No pets on the farm or on the walks, please.",
   },
   {
-    title: "Park at the white barn",
-    detail: "Pull up in front of the white barn with the big red doors.",
+    title: "Turn up at the black gates",
+    detail: "Follow the concrete lane from the black wrought-iron gates to our on-site parking beside the pink house. Avoid dirt-lane sat-nav shortcuts (what3words: calendars.currently.described).",
   },
   {
-    title: "Plans changed?",
-    detail: "Email us at least 72 hours before your experience and we'll refund you in full.",
+    title: "Facilities and pop-up shop",
+    detail: "Accessible toilets and parking for cars, minibuses and coaches are on site. Our pop-up shop accepts cash only.",
   },
 ];
 
-export const CFA_VOUCHERS: string[] = ["£10", "£25", "£50"];
+export const CFA_VOUCHERS: string[] = ["£25", "£50"];
 
 export const CFA_SEASONAL: string[] = [
-  "Easter Egg Hunt",
-  "Scarecrow Field Walk at Halloween",
-  "Festive Beach Trek",
+  "Easter Alpaca Experiences",
+  "Autumnfest (October)",
+  "Alpaca Christmasfest",
 ];
 
 export const CFA_ENQUIRY_TOPICS: string[] = [

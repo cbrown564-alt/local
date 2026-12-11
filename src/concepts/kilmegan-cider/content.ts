@@ -9,8 +9,8 @@ export const KMC_CONTACT = {
   phoneHref: "tel:+447751380353",
   email: "andrew@kilmegancider.com",
   emailHref: "mailto:andrew@kilmegancider.com",
-  lat: 54.271,
-  lon: -5.864,
+  lat: 54.2646,
+  lon: -5.8811,
   mapsHref:
     "https://www.google.com/maps/search/?api=1&query=Kilmegan+Cider+40+Kilmegan+Road+Dundrum+BT33+0NP",
 };
@@ -77,11 +77,11 @@ export const KMC_CIDERS: CiderStop[] = [
     name: "Elderflower Cider",
     stop: "Medium sweet",
     tagline: "A subtle floral finish",
-    summary: "Our medium sweet cider, lighter in strength, with a subtle floral finish.",
-    facts: ["Medium sweet", "Subtle floral finish"],
+    summary: "Our medium sweet cider, lighter in strength, infused with local wild elderflowers for a subtle floral finish.",
+    facts: ["Medium sweet", "100% pure juice, unfiltered", "Suitable for vegans and gluten free", "Contains natural sediment"],
     strength: "4.0% ABV",
-    pack: "Ask us for the case size",
-    unit: "case, size to be confirmed",
+    pack: "Cases of 12\u00a0×\u00a0500ml",
+    unit: "case of 12 × 500ml",
     alcoholic: true,
   },
   {
@@ -145,12 +145,12 @@ export interface Award {
 }
 
 export const KMC_AWARDS: Award[] = [
-  { when: "2016", what: "International Cider Challenge trophy for our Real Cider" },
+  { when: "2015", what: "McKennas' Guides Best in Ireland" },
   {
     when: "2021",
-    what: "International Brewing & Cider Awards Reserve Champion Trophy for our Real Cider",
+    what: "International Brewing & Cider Awards Reserve Champion Trophy, plus ICC Silver (Real & Elderflower) and Bronze (Farmhouse)",
   },
-  { when: "Great Taste", what: "1-star awards" },
+  { when: "Great Taste", what: "2-star award for Pure Apple Juice and 1-star award for Elderflower Cider" },
 ];
 
 export interface GroupExperience {

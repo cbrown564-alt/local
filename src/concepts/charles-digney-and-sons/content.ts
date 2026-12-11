@@ -10,8 +10,8 @@ export const CDS_CONTACT = {
   email: "info@charlesdigneyandsons.com",
   address: "4 & 4a Sugar House Quay, Newry, Co. Down BT35 6HZ",
   shortAddress: "4 & 4a Sugar House Quay, Newry BT35 6HZ",
-  lat: 54.1787,
-  lon: -6.338,
+  lat: 54.1789,
+  lon: -6.3369,
   mapsHref:
     "https://www.google.com/maps/search/?api=1&query=Charles+Digney+%26+Sons+Funeral+Directors+4+Sugar+House+Quay+Newry+BT35+6HZ",
 };

@@ -3683,83 +3683,81 @@ All Wave 12 assets were generated via `tools/media/generate-wave12-nb3.mjs` call
   - Usage: Transition 2 (p=0.58..0.68) 4K RGBA vertical tilt wipe band (z-wipe) on `/concepts/guru-indian-newry/`
   - Limits: Indicative multi-plane visualisation; disclosed in visible editorial caption below hero track and `ConceptLayout` bannerNote.
 
-## Wave 13 — NMDDC Illustrated Concept Wave (10 December 2026)
+## Wave 13 — NMDDC Concept Wave (10–11 December 2026)
 
-Wave 13 ships no generated raster imagery, no photography and no image-model output. Every asset below is a hand-authored SVG illustration written as markup in the coding session on 10 December 2026 (some with a small scratch script to repeat shapes consistently). No image model, tracing source or third-party artwork was used. They are placeholders standing in until each business supplies photography, and layouts and likenesses are stylised, not surveyed or drawn from life. Disclosed visibly on every concept in the `ConceptLayout` `bannerNote` and in on-page "Illustration: …" captions.
+Wave 13 was initially scaffolded on 10 December 2026 with hand-authored SVG illustrations. On **11 December 2026**, following a visual craft review and live fact-check pass, **17 editorial visualisations** generated with `gemini-nano-banana-3` (processed into `.jpg`, `-1265.webp`, and `-640.webp` derivatives via Sharp) replaced weak clip-art SVG placeholders across 8 concepts, while crisp domain-native technical/interactive SVG diagrams (clickable maps, dashboard warning-light cluster, to-scale naval lines plans, suite-capacity dots, fleet comparator, interactive bottle scale, and funeral-home architectural linework) were retained. Every generated raster image is an indicative AI visualisation standing in until real photography is supplied — never a likeness of a named animal, real premises interior, or real stock item — and is visibly disclosed in each concept's `ConceptLayout` `bannerNote` and on-page `<figcaption>` elements.
 
 ### Seaforde Gardens & Tropical Butterfly House (`seaforde-gardens`, Seaforde)
 
-- `public/media/concepts/seaforde-gardens/garden-plan-hero.svg` — top-down walled garden with hornbeam maze, tower, glasshouse and butterflies; hero stage. Not to scale; the maze is a generated spanning-tree pattern, not the real maze's plan.
-- `public/media/concepts/seaforde-gardens/garden-map.svg` — six-zone garden plan inlined for the clickable map. Zone positions are schematic.
-- `public/media/concepts/seaforde-gardens/blue-morpho.svg` — single blue butterfly motif; butterfly house band.
-- `public/media/concepts/seaforde-gardens/butterfly-specimens.svg` — specimen-sheet of stylised butterflies; butterfly house band. Not species-accurate.
-- `public/media/concepts/seaforde-gardens/mughal-tower.svg` — stylised domed garden tower; family story band.
-- `public/media/concepts/seaforde-gardens/eucryphia.svg` — white eucryphia blossom sprig; planting note.
+- `public/media/concepts/seaforde-gardens/garden-plan-hero.svg` — hand-authored SVG top-down walled garden with hornbeam maze, tower, glasshouse and butterflies; hero stage. Not to scale; schematic spanning-tree maze pattern.
+- `public/media/concepts/seaforde-gardens/garden-map.svg` — hand-authored SVG six-zone garden plan inlined for the clickable map. Zone positions are schematic.
+- `public/media/concepts/seaforde-gardens/eucryphia.svg` — hand-authored SVG white eucryphia blossom sprig; planting note.
+- `public/media/concepts/seaforde-gardens/butterfly-house.jpg` (with `public/media/concepts/seaforde-gardens/butterfly-house-1265.webp` and `public/media/concepts/seaforde-gardens/butterfly-house-640.webp`) — AI-generated editorial visualisation (`gemini-nano-banana-3`, 11 Dec 2026); iridescent Blue Morpho butterfly on tropical leaf inside a sunlit glasshouse (replaces retired blue-morpho and butterfly-specimens SVG placeholders).
+- `public/media/concepts/seaforde-gardens/walled-garden.jpg` (with `public/media/concepts/seaforde-gardens/walled-garden-1265.webp` and `public/media/concepts/seaforde-gardens/walled-garden-640.webp`) — AI-generated editorial visualisation (`gemini-nano-banana-3`, 11 Dec 2026); hornbeam maze hedges leading toward a weathered stone domed viewing tower in an 18th-century Irish walled garden (replaces retired mughal-tower SVG placeholder).
 
 ### Cranfield Alpacas (`cranfield-alpacas`, Kilkeel)
 
-- `public/media/concepts/cranfield-alpacas/hero-dunes.svg` — three cartoon alpacas on dunes with lough, hills and a lighthouse; hero. Fleece colours are palette choices, not likenesses of the real animals.
-- `public/media/concepts/cranfield-alpacas/albert.svg` — cartoon alpaca roundel; herd band.
-- `public/media/concepts/cranfield-alpacas/wilbur.svg` — cartoon alpaca roundel; herd band.
-- `public/media/concepts/cranfield-alpacas/hugo.svg` — cartoon alpaca roundel; herd band.
-- `public/media/concepts/cranfield-alpacas/what-to-wear.svg` — boots, coat and sunscreen pictogram; before-you-come band.
-- `public/media/concepts/cranfield-alpacas/white-barn.svg` — white barn with red doors; parking note. Drawn from the business's own written description, not from a photograph.
+- `public/media/concepts/cranfield-alpacas/hero-dunes.jpg` (with `public/media/concepts/cranfield-alpacas/hero-dunes-1265.webp` and `public/media/concepts/cranfield-alpacas/hero-dunes-640.webp`) — AI-generated editorial visualisation (`gemini-nano-banana-3`, 11 Dec 2026); three alpacas on grassy coastal dunes overlooking Carlingford Lough and the Mourne Mountains (replaces retired hero-dunes SVG). Not likenesses of the real animals.
+- `public/media/concepts/cranfield-alpacas/albert.jpg` (with `public/media/concepts/cranfield-alpacas/albert-1265.webp` and `public/media/concepts/cranfield-alpacas/albert-640.webp`) — AI-generated editorial visualisation (`gemini-nano-banana-3`, 11 Dec 2026); charcoal-grey alpaca portrait in a coastal meadow (replaces retired albert SVG). Not a likeness of the real named alpaca.
+- `public/media/concepts/cranfield-alpacas/wilbur.jpg` (with `public/media/concepts/cranfield-alpacas/wilbur-1265.webp` and `public/media/concepts/cranfield-alpacas/wilbur-640.webp`) — AI-generated editorial visualisation (`gemini-nano-banana-3`, 11 Dec 2026); cream-white alpaca portrait in a sunlit coastal field (replaces retired wilbur SVG). Not a likeness of the real named alpaca.
+- `public/media/concepts/cranfield-alpacas/hugo.jpg` (with `public/media/concepts/cranfield-alpacas/hugo-1265.webp` and `public/media/concepts/cranfield-alpacas/hugo-640.webp`) — AI-generated editorial visualisation (`gemini-nano-banana-3`, 11 Dec 2026); warm caramel-apricot alpaca portrait in coastal light (replaces retired hugo SVG). Not a likeness of the real named alpaca.
+- `public/media/concepts/cranfield-alpacas/farm-view.jpg` (with `public/media/concepts/cranfield-alpacas/farm-view-1265.webp` and `public/media/concepts/cranfield-alpacas/farm-view-640.webp`) — AI-generated editorial visualisation (`gemini-nano-banana-3`, 11 Dec 2026); coastal farm lane with black wrought-iron gates overlooking Carlingford Lough and the Mournes (replaces retired white-barn and what-to-wear SVGs).
 
 ### Charles Digney & Sons (`charles-digney-and-sons`, Newry)
 
-- `public/media/concepts/charles-digney-and-sons/canal-quay.svg` — line drawing of a canal quay terrace and bridge; inlined below the hero. A generic Newry quay scene, not a survey of Sugar House Quay.
-- `public/media/concepts/charles-digney-and-sons/funeral-home-door.svg` — line drawing of a panelled door with fanlight and lantern; inlined in the funeral home band. Not a drawing of the real premises.
-- `public/media/concepts/charles-digney-and-sons/sprig.svg` — small leaf sprig divider; decorative, empty alt.
+- `public/media/concepts/charles-digney-and-sons/canal-quay.svg` — hand-authored SVG line drawing of a canal quay terrace and bridge; inlined below the hero. A generic Newry quay scene, not a survey of Sugar House Quay.
+- `public/media/concepts/charles-digney-and-sons/funeral-home-door.svg` — hand-authored SVG line drawing of a panelled door with fanlight and lantern; inlined in the funeral home band. Not a drawing of the real premises.
+- `public/media/concepts/charles-digney-and-sons/sprig.svg` — hand-authored SVG leaf sprig divider; decorative, empty alt.
 
 ### Downpatrick Racecourse (`downpatrick-racecourse`, Downpatrick)
 
-- `public/media/concepts/downpatrick-racecourse/course-strip.svg` — jump racers on a rolling course with grandstand and skyline; hero strip. Silks are invented colours, not real owners' silks.
-- `public/media/concepts/downpatrick-racecourse/course-map.svg` — top-down course schematic; your-day band. Not to scale; gate, parade ring, stand and winning post positions are schematic.
-- `public/media/concepts/downpatrick-racecourse/silk-tiles.svg` — four invented racing-silk tiles; decorative.
-- `public/media/concepts/downpatrick-racecourse/suite-capacity.svg` — one-dot-per-guest capacity diagram for the three suites; inlined in the planner.
+- `public/media/concepts/downpatrick-racecourse/hero-racing.jpg` (with `public/media/concepts/downpatrick-racecourse/hero-racing-1265.webp` and `public/media/concepts/downpatrick-racecourse/hero-racing-640.webp`) — AI-generated editorial visualisation (`gemini-nano-banana-3`, 11 Dec 2026); four National Hunt jump racers clearing a birch hurdle over green turf toward a grandstand and County Down drumlins (replaces retired course-strip SVG). Invented silks, zero sponsor logos.
+- `public/media/concepts/downpatrick-racecourse/course-map.svg` — hand-authored SVG top-down course schematic; your-day band. Not to scale; gate, parade ring, stand and winning post positions are schematic.
+- `public/media/concepts/downpatrick-racecourse/silk-tiles.svg` — hand-authored SVG four invented racing-silk tiles; decorative.
+- `public/media/concepts/downpatrick-racecourse/suite-capacity.svg` — hand-authored SVG one-dot-per-guest capacity diagram for the three suites; inlined in the planner.
 
 ### The Shelbourne Bakery & Restaurant (`the-shelbourne-newry`, Newry)
 
-- `public/media/concepts/the-shelbourne-newry/bakery-window.svg` — three-bay shop window with breads, tiered cake, cup cakes and a novelty football cake under a striped awning; hero. An invented display, not the real window.
-- `public/media/concepts/the-shelbourne-newry/flavour-victoria-sponge.svg` — sponge slice roundel; cake order builder.
-- `public/media/concepts/the-shelbourne-newry/flavour-chocolate-fudge.svg` — sponge slice roundel; cake order builder.
-- `public/media/concepts/the-shelbourne-newry/flavour-lemon.svg` — sponge slice roundel; cake order builder.
-- `public/media/concepts/the-shelbourne-newry/flavour-carrot.svg` — sponge slice roundel; cake order builder.
-- `public/media/concepts/the-shelbourne-newry/flavour-red-velvet.svg` — sponge slice roundel; cake order builder.
-- `public/media/concepts/the-shelbourne-newry/hill-street-frontage.svg` — stylised street frontage with hotel lettering; building band. Invented elevation, not a drawing of the real façade.
-- `public/media/concepts/the-shelbourne-newry/bakex-rosette.svg` — generic prize rosette; awards band. Not the competition's own mark.
+- `public/media/concepts/the-shelbourne-newry/bakery-hero.jpg` (with `public/media/concepts/the-shelbourne-newry/bakery-hero-1265.webp` and `public/media/concepts/the-shelbourne-newry/bakery-hero-640.webp`) — AI-generated editorial visualisation (`gemini-nano-banana-3`, 11 Dec 2026); warm traditional Irish bakery display with crusty wheaten and soda loaves, lattice apple tarts, scones, and a tiered celebration cake (replaces retired bakery-window SVG).
+- `public/media/concepts/the-shelbourne-newry/restaurant-interior.jpg` (with `public/media/concepts/the-shelbourne-newry/restaurant-interior-1265.webp` and `public/media/concepts/the-shelbourne-newry/restaurant-interior-640.webp`) — AI-generated editorial visualisation (`gemini-nano-banana-3`, 11 Dec 2026); heritage town-centre dining room with deep claret walls, framed paintings, timber tables, and sash windows (replaces retired hill-street-frontage SVG).
+- `public/media/concepts/the-shelbourne-newry/flavour-victoria-sponge.svg` — hand-authored SVG sponge slice roundel; cake order builder.
+- `public/media/concepts/the-shelbourne-newry/flavour-chocolate-fudge.svg` — hand-authored SVG sponge slice roundel; cake order builder.
+- `public/media/concepts/the-shelbourne-newry/flavour-lemon.svg` — hand-authored SVG sponge slice roundel; cake order builder.
+- `public/media/concepts/the-shelbourne-newry/flavour-carrot.svg` — hand-authored SVG sponge slice roundel; cake order builder.
+- `public/media/concepts/the-shelbourne-newry/flavour-red-velvet.svg` — hand-authored SVG sponge slice roundel; cake order builder.
+- `public/media/concepts/the-shelbourne-newry/bakex-rosette.svg` — hand-authored SVG generic prize rosette; awards band. Not the competition's own mark.
 
 ### Turnip House (`turnip-house`, Ballyward)
 
-- `public/media/concepts/turnip-house/hero-sweater-and-felt-hat.svg` — patterned sweater, felt hat, yarn cone and swing tag; hero stage. Invented pieces, not items from the shop.
-- `public/media/concepts/turnip-house/felt-objects.svg` — felted boots, bag and flowers; felt workshop band.
-- `public/media/concepts/turnip-house/tearoom-table.svg` — soup, bread and teapot on a table; tea room band.
-- `public/media/concepts/turnip-house/knit-border.svg` — repeating knitted key-pattern band; hero and section dividers.
-- `public/media/concepts/turnip-house/turnip-mark.svg` — turnip roundel used as the header mark. A stand-in, not the business's logo.
+- `public/media/concepts/turnip-house/hero-craft.jpg` (with `public/media/concepts/turnip-house/hero-craft-1265.webp` and `public/media/concepts/turnip-house/hero-craft-640.webp`) — AI-generated editorial visualisation (`gemini-nano-banana-3`, 11 Dec 2026); hand-loomed oatmeal wool sweater with heather and moss Celtic key pattern beside a wet-felted green cloche hat and yarn cone on linen (replaces retired hero-sweater-and-felt-hat SVG).
+- `public/media/concepts/turnip-house/felt-workshop.jpg` (with `public/media/concepts/turnip-house/felt-workshop-1265.webp` and `public/media/concepts/turnip-house/felt-workshop-640.webp`) — AI-generated editorial visualisation (`gemini-nano-banana-3`, 11 Dec 2026); overhead timber workshop table with dyed merino wool rovings, hand-felted pouch, flowers, and knitted-felt pixie boots (replaces retired felt-objects SVG).
+- `public/media/concepts/turnip-house/tearoom-table.jpg` (with `public/media/concepts/turnip-house/tearoom-table-1265.webp` and `public/media/concepts/turnip-house/tearoom-table-640.webp`) — AI-generated editorial visualisation (`gemini-nano-banana-3`, 11 Dec 2026); sunlit country tea room table overlooking green hills with homemade vegetable soup, wheaten scones, lemon drizzle cake, and a stoneware teapot (replaces retired tearoom-table SVG).
+- `public/media/concepts/turnip-house/knit-border.svg` — hand-authored SVG repeating knitted key-pattern band; hero and section dividers.
+- `public/media/concepts/turnip-house/turnip-mark.svg` — hand-authored SVG turnip roundel used as the header mark. A stand-in, not the business's logo.
 
 ### Gilmores Garage (`gilmores-garage`, Hilltown)
 
-- `public/media/concepts/gilmores-garage/instrument-cluster.svg` — dashboard instrument cluster with eight warning lights; inlined in the hero as the job-card picker. A generic cluster, not a specific make; numerals are stroke shapes.
-- `public/media/concepts/gilmores-garage/four-post-lift-plan.svg` — plan drawing of a four-post lift; what-we-do band.
-- `public/media/concepts/gilmores-garage/hand-tools.svg` — row of hand tools; divider strip.
-- `public/media/concepts/gilmores-garage/small-4x4-side.svg` — side view of a generic small 4x4; used-cars band. Not a stock vehicle and not a specific make.
+- `public/media/concepts/gilmores-garage/instrument-cluster.svg` — hand-authored SVG dashboard instrument cluster with eight warning lights; inlined in the hero as the job-card picker. Generic cluster, not a specific make.
+- `public/media/concepts/gilmores-garage/four-post-lift-plan.svg` — hand-authored SVG plan drawing of a four-post lift; what-we-do band.
+- `public/media/concepts/gilmores-garage/hand-tools.svg` — hand-authored SVG row of hand tools; divider strip.
+- `public/media/concepts/gilmores-garage/used-cars-forecourt.jpg` (with `public/media/concepts/gilmores-garage/used-cars-forecourt-1265.webp` and `public/media/concepts/gilmores-garage/used-cars-forecourt-640.webp`) — AI-generated editorial visualisation (`gemini-nano-banana-3`, 11 Dec 2026); clean unbranded silver-grey compact 4x4 parked outside a warmly lit rural stone-and-metal workshop bay at dusk (replaces retired small-4x4-side SVG). Not a real stock vehicle.
 
 ### Kilmegan Cider (`kilmegan-cider`, Dundrum)
 
-- `public/media/concepts/kilmegan-cider/bottle-line-up.svg` — four bottles in order from driest to sweetest; inlined in the hero and dry-to-sweet scale. Label artwork is invented, not the business's real labels.
-- `public/media/concepts/kilmegan-cider/old-orchard.svg` — orchard rows with distant hills and a farmhouse; orchard band. Not a view of the real orchard.
-- `public/media/concepts/kilmegan-cider/rack-and-cloth-press.svg` — traditional rack and cloth press with crate and demijohn; making band. A generic press, not the business's own.
-- `public/media/concepts/kilmegan-cider/apple-ornament.svg` — apple and leaf rule ornament; decorative.
+- `public/media/concepts/kilmegan-cider/bottle-line-up.svg` — hand-authored SVG four bottles in order from driest to sweetest; inlined interactively in the hero and dry-to-sweet scale. Label artwork is invented.
+- `public/media/concepts/kilmegan-cider/cider-press.jpg` (with `public/media/concepts/kilmegan-cider/cider-press-1265.webp` and `public/media/concepts/kilmegan-cider/cider-press-640.webp`) — AI-generated editorial visualisation (`gemini-nano-banana-3`, 11 Dec 2026); traditional timber rack-and-cloth cider press in a stone barn with golden apple juice trickling into a wooden trough beside crates of apples (replaces retired rack-and-cloth-press SVG).
+- `public/media/concepts/kilmegan-cider/old-orchard.jpg` (with `public/media/concepts/kilmegan-cider/old-orchard-1265.webp` and `public/media/concepts/kilmegan-cider/old-orchard-640.webp`) — AI-generated editorial visualisation (`gemini-nano-banana-3`, 11 Dec 2026); golden-hour autumn heritage apple orchard beside a dry-stone wall overlooking Dundrum Bay and the Mourne Mountains (replaces retired old-orchard SVG).
+- `public/media/concepts/kilmegan-cider/apple-ornament.svg` — hand-authored SVG apple and leaf rule ornament; decorative.
 
 ### East Coast Coaches (`east-coast-coaches`, Newry)
 
-- `public/media/concepts/east-coast-coaches/coast-road-hero.svg` — coach on a shore road with lough, hills and low sun; hero. Livery is invented, not the operator's own.
-- `public/media/concepts/east-coast-coaches/fleet-line-up.svg` — seven vehicles from 8 to 70 seats side by side; inlined in the coach-size tool. Scaled by seat count, not real dimensions; no specific makes.
-- `public/media/concepts/east-coast-coaches/route-line.svg` — pin-to-pin dashed road divider; decorative, empty alt.
+- `public/media/concepts/east-coast-coaches/hero-coach.jpg` (with `public/media/concepts/east-coast-coaches/hero-coach-1265.webp` and `public/media/concepts/east-coast-coaches/hero-coach-640.webp`) — AI-generated editorial visualisation (`gemini-nano-banana-3`, 11 Dec 2026); unbranded dark navy and white executive touring coach cruising along a coastal road beside Carlingford Lough with the Mourne Mountains rising behind (replaces retired coast-road-hero SVG).
+- `public/media/concepts/east-coast-coaches/fleet-line-up.svg` — hand-authored SVG seven vehicles from 8 to 70 seats side by side; inlined in the coach-size tool. Scaled by seat count, not real dimensions.
+- `public/media/concepts/east-coast-coaches/route-line.svg` — hand-authored SVG pin-to-pin dashed road divider; decorative, empty alt.
 
 ### G Smyth Boats (`g-smyth-boats`, Kilkeel)
 
-- `public/media/concepts/g-smyth-boats/lines-plan.svg` — six hull outlines drawn to one shared scale from published overall lengths; inlined in the hero and hull comparator. Outlines are schematic, not the yard's lines plans.
-- `public/media/concepts/g-smyth-boats/hull-section.svg` — twin-hull and single-hull cross-sections; inlined in the comparator. Schematic, not design sections.
-- `public/media/concepts/g-smyth-boats/build-cutaway.svg` — cutaway layered by build stage (mouldings, structure, sail-away); inlined in the build-level selector. Schematic.
-- `public/media/concepts/g-smyth-boats/harbour-plan.svg` — Kilkeel harbour plan with the yard marked; find-us band. Not to scale, not for navigation; the yard's position on the quay is schematic.
+- `public/media/concepts/g-smyth-boats/lines-plan.svg` — hand-authored SVG six hull outlines drawn to one shared scale from published overall lengths; inlined in the hero and hull comparator. Outlines are schematic, not the yard's lines plans.
+- `public/media/concepts/g-smyth-boats/hull-section.svg` — hand-authored SVG twin-hull and single-hull cross-sections; inlined in the comparator. Schematic, not design sections.
+- `public/media/concepts/g-smyth-boats/build-cutaway.svg` — hand-authored SVG cutaway layered by build stage (mouldings, structure, sail-away); inlined in the build-level selector. Schematic.
+- `public/media/concepts/g-smyth-boats/harbour-plan.svg` — hand-authored SVG Kilkeel harbour plan with the yard marked; find-us band. Not to scale, not for navigation; the yard's position on the quay is schematic.

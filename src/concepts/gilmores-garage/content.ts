@@ -11,8 +11,8 @@ export const GMG_CONTACT = {
   mobileHref: "tel:07867953054",
   email: "info@gilmoresgarage.co.uk",
   emailHref: "mailto:info@gilmoresgarage.co.uk",
-  lat: 54.194,
-  lon: -6.142,
+  lat: 54.1968,
+  lon: -6.1308,
   mapsHref:
     "https://www.google.com/maps/search/?api=1&query=Gilmores+Garage+1A+Kilkeel+Road+Hilltown+Newry+BT34+5XY",
 };
@@ -196,24 +196,29 @@ export interface WorkLine {
 
 export const GMG_WORK: WorkLine[] = [
   {
-    title: "Motor vehicle repairs",
-    detail: "Mechanical work to keep you on the road.",
-    jobId: "repair",
-  },
-  {
-    title: "Servicing",
-    detail: "Including vehicles that are still under warranty.",
+    title: "Servicing & repairs",
+    detail: "From fluids and filters to major mechanical work on cars, commercial and agricultural vehicles.",
     jobId: "service",
   },
   {
+    title: "Diagnostics",
+    detail: "Engine management fault-code diagnostics, electrical issues, alarms and warning lights.",
+    jobId: "diagnostics",
+  },
+  {
     title: "M.O.T. preps",
-    detail: "Have the car looked over before its test.",
+    detail: "Pre-test inspections and mechanical preparation to keep you safe on the road.",
     jobId: "mot-prep",
   },
   {
-    title: "Diagnostics",
-    detail: "For a warning light, or a fault you cannot place.",
-    jobId: "diagnostics",
+    title: "Tyres, batteries, exhausts & A/C",
+    detail: "All tyre sizes supplied and fitted, alignment and balancing, batteries, exhausts and air-con re-gas.",
+    jobId: "repair",
+  },
+  {
+    title: "Roadside breakdown & recovery",
+    detail: "Dedicated recovery truck collecting stranded small and medium vehicles.",
+    jobId: "other",
   },
 ];
 

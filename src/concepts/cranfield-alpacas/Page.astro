@@ -29,7 +29,7 @@ const defaultSize = 2;
   bodyClass="concept-page cfa-page"
   businessName={CFA_CONTACT.businessName}
   town="Kilkeel"
-  bannerNote="Every picture is a hand-drawn illustration standing in until farm photography is supplied. Enquiries are prepared for enquiries@cranfieldalpacas.com."
+  bannerNote="Imagery is AI-generated editorial visualisation standing in until farm photography is supplied (not likenesses of the real named alpacas). Enquiries are prepared for enquiries@cranfieldalpacas.com."
 >
   <header class="cfa-header">
     <div class="cfa-header-inner">
@@ -80,15 +80,22 @@ const defaultSize = 2;
       </div>
 
       <figure class="cfa-hero-scene">
-        <img
-          src={`${media}/hero-dunes.svg`}
-          alt="Three alpacas look over a sand dune, with Carlingford Lough and the Mourne Mountains behind them"
-          width="1600"
-          height="640"
-          loading="eager"
-          decoding="async"
-        />
-        <figcaption>Illustration: Wilbur, Albert and Hugo on the dunes at Cranfield</figcaption>
+        <picture>
+          <source
+            type="image/webp"
+            srcset={`${media}/hero-dunes-640.webp 640w, ${media}/hero-dunes-1265.webp 1265w`}
+            sizes="100vw"
+          />
+          <img
+            src={`${media}/hero-dunes.jpg`}
+            alt="Three alpacas on grassy coastal dunes overlooking Carlingford Lough and the Mourne Mountains"
+            width="1600"
+            height="760"
+            loading="eager"
+            decoding="async"
+          />
+        </picture>
+        <figcaption>Visualisation: coastal alpaca walk on the dunes overlooking Carlingford Lough</figcaption>
       </figure>
     </section>
 
@@ -208,11 +215,18 @@ const defaultSize = 2;
         <div class="cfa-herd-row">
           {CFA_HERD.map((member) => (
             <figure class="cfa-herd-card">
-              <img src={member.image} alt={member.alt} width="480" height="520" loading="lazy" decoding="async" />
+              <picture>
+                <source
+                  type="image/webp"
+                  srcset={`${member.image.replace(/\.jpg$/, "-640.webp")} 640w`}
+                  sizes="(max-width: 760px) 100vw, 33vw"
+                />
+                <img src={member.image} alt={member.alt} width="800" height="1067" loading="lazy" decoding="async" />
+              </picture>
               <figcaption>
                 <strong>{member.name}</strong>
                 <span class="cfa-herd-words">{member.inOurWords}</span>
-                <span class="cfa-herd-label">Illustration of {member.name}</span>
+                <span class="cfa-herd-label">Visualisation of {member.name}</span>
               </figcaption>
             </figure>
           ))}
@@ -250,26 +264,22 @@ const defaultSize = 2;
 
         <div class="cfa-plan-art">
           <figure class="cfa-plate cfa-plate-barn">
-            <img
-              src={`${media}/white-barn.svg`}
-              alt="A white barn with big red double doors, a car parked in front and an alpaca looking round the corner"
-              width="960"
-              height="600"
-              loading="lazy"
-              decoding="async"
-            />
-            <figcaption>Illustration: park in front of the white barn with the big red doors</figcaption>
-          </figure>
-          <figure class="cfa-plate cfa-plate-kit">
-            <img
-              src={`${media}/what-to-wear.svg`}
-              alt="A hooded waterproof coat, a pair of wellies and a bottle of sunscreen"
-              width="720"
-              height="480"
-              loading="lazy"
-              decoding="async"
-            />
-            <figcaption>Illustration: waterproof, wellies and sunscreen</figcaption>
+            <picture>
+              <source
+                type="image/webp"
+                srcset={`${media}/farm-view-640.webp 640w, ${media}/farm-view-1265.webp 1265w`}
+                sizes="(max-width: 900px) 100vw, 45vw"
+              />
+              <img
+                src={`${media}/farm-view.jpg`}
+                alt="Rural County Down coastal farm lane with black wrought-iron gates overlooking Carlingford Lough and the Mourne Mountains"
+                width="1248"
+                height="832"
+                loading="lazy"
+                decoding="async"
+              />
+            </picture>
+            <figcaption>Visualisation: coastal pasture and lane overlooking Carlingford Lough</figcaption>
           </figure>
         </div>
       </div>
@@ -280,8 +290,8 @@ const defaultSize = 2;
         <div class="cfa-gift-main">
           <h2 id="cfa-gift-title">Give someone a day with the alpacas.</h2>
           <p>
-            Our gift vouchers come in three amounts and are valid for one year from the day you
-            buy them.
+            Our gift vouchers come as monetary amounts or specific alpaca experiences, ready to
+            redeem online when booking.
           </p>
           <ul class="cfa-vouchers" aria-label="Gift voucher amounts">
             {CFA_VOUCHERS.map((amount) => (
@@ -496,7 +506,7 @@ const defaultSize = 2;
           } else {
             yes("No age limits to think about for an adult group.");
           }
-          if (wheels) ask("Ask us about wheelchairs, prams and pushchairs on the field walk before you book.");
+          if (wheels) no("Our field walks are not suitable for wheelchairs, though prams can be parked at your picnic table while you walk.");
           if (size === 1) {
             note("One ticket covers up to 2 guests sharing an alpaca.");
           } else {
@@ -537,7 +547,7 @@ const defaultSize = 2;
             yes(`A private trek takes up to 6 guests with 6 alpacas, so ${size === 2 ? "both" : `all ${size}`} of you fit.`);
           }
           if (band.min < 12) ask("Ask us about younger children on a private trek.");
-          if (wheels) ask("Ask us about wheelchairs, prams and pushchairs on a private trek.");
+          if (wheels) no("Beach terrain is not suitable for wheelchairs; our Adventure Trail or Meet & Mingle on the farm are wheelchair-accessible.");
           note("We arrange the date and time with you directly. Refreshments and a gift are included.");
         }
 

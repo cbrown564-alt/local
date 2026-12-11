@@ -10,8 +10,8 @@ export const TPH_CONTACT = {
   emailHref: "mailto:info@turniphouse.com",
   feltEmail: "elaine@turniphouse.com",
   feltEmailHref: "mailto:elaine@turniphouse.com",
-  lat: 54.3057,
-  lon: -6.025,
+  lat: 54.3073,
+  lon: -6.0283,
   mapsHref:
     "https://www.google.com/maps/search/?api=1&query=Turnip+House+64+Dromara+Road+Ballyward+Castlewellan+BT31+9UF",
 };
@@ -276,7 +276,7 @@ export interface WorkshopFact {
 
 export const TPH_WORKSHOP_FACTS: WorkshopFact[] = [
   { term: "How long", detail: "One day, 11am to 3pm" },
-  { term: "How many", detail: "Small groups" },
+  { term: "How many", detail: "Small groups (special day courses for 3 or more)" },
   { term: "When", detail: "Dates arranged to suit" },
   { term: "Cost", detail: "From £50 per person, including lunch and all materials" },
 ];

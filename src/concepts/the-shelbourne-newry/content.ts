@@ -9,18 +9,17 @@ export const SHB_CONTACT = {
   phoneHref: "tel:+442830262002",
   email: "sales@shelbournebakery.com",
   emailHref: "mailto:sales@shelbournebakery.com",
-  lat: 54.1756,
-  lon: -6.3378,
+  lat: 54.1767,
+  lon: -6.3372,
   mapsHref:
     "https://www.google.com/maps/search/?api=1&query=The+Shelbourne+Bakery+69+Hill+Street+Newry+BT34+1DG",
 };
 
-/* Opening: only the part both of our own pages agree on. Closing time and
-   Sunday are answered by phone. */
+/* Live-verified opening hours from shelbournebakery.com/our-location/. */
 export const SHB_OPENING = {
   days: "Monday to Saturday",
-  from: "from 8am",
-  rest: "Ring us for closing time and Sunday opening",
+  from: "8am to 5:30pm",
+  rest: "Closed Sunday",
 };
 
 export interface CakeOccasion {
@@ -52,8 +51,8 @@ export const SHB_CAKE_TYPES: CakeType[] = [
   {
     id: "sponge",
     label: "Celebration sponge",
-    blurb: "Choose one of our five flavours.",
-    price: "Confirmed when you order",
+    blurb: "Choose one of our five flavours (10×5, 10×8 or 10×10 inch).",
+    price: "From £21.50 (Victoria) / £32.00 (other flavours)",
     topic: "Celebration cake order",
     hasFlavours: true,
   },

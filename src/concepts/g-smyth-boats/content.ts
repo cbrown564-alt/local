@@ -10,8 +10,8 @@ export const GSB_CONTACT = {
   mobileHref: "tel:07711452763",
   email: "info@gsmythboats.com",
   emailHref: "mailto:info@gsmythboats.com",
-  lat: 54.059,
-  lon: -5.9945,
+  lat: 54.0602,
+  lon: -5.9921,
   mapsHref:
     "https://www.google.com/maps/search/?api=1&query=G+Smyth+Boats+57-59+The+Harbour+Kilkeel+BT34+4AX",
 };
@@ -61,7 +61,7 @@ export const GSB_HULLS: GsbHull[] = [
     variants: null,
     designer: "Gary Mitchell",
     use: "Workboat",
-    supplied: null,
+    supplied: THREE_LEVELS,
     vessels: ["Francine"],
     summary:
       "One of our most far-reaching vessels, with boats as far away as Bermuda and Belgium.",
@@ -118,7 +118,7 @@ export const GSB_HULLS: GsbHull[] = [
     variants: null,
     designer: null,
     use: "Tuna fishing and charter work",
-    supplied: null,
+    supplied: THREE_LEVELS,
     vessels: ["Fortuna III, the first 9.9m"],
     summary:
       "Extended from the 9.2m design. The first, Fortuna III, was fitted out for tuna fishing and charter work in England.",
@@ -137,7 +137,7 @@ export const GSB_HULLS: GsbHull[] = [
     variants: "13.95 m and 14.95 m",
     designer: null,
     use: "Under-15m fishing",
-    supplied: null,
+    supplied: THREE_LEVELS,
     vessels: ["ShazLeah", "Sharon Anne", "Olivienna"],
     summary:
       "Design work began in 2017. It has become a leading vessel for under-15m fishermen.",
@@ -157,7 +157,7 @@ export const GSB_HULLS: GsbHull[] = [
     variants: null,
     designer: null,
     use: "Ring netting",
-    supplied: null,
+    supplied: THREE_LEVELS,
     vessels: ["Inter-Nos PZ46, working the Cornish sardine fishery"],
     summary:
       "An extended version of our 12m Maxus Catamaran platform, built as a ring netter.",
@@ -196,8 +196,8 @@ export const GSB_LEVELS: GsbLevel[] = [
     track: "new",
     label: "Sail-away vessel",
     title: "A sail-away vessel",
-    body: "The finished boat. We build her in our own workshop and work with surveyors toward certification.",
-    items: ["Finished vessel", "Built in a controlled workshop", "Surveyors involved toward certification"],
+    body: "The finished boat, built to the MCA Code of Practice and surveyed by SCMS agents. As an authorised Suzuki Marine dealer we can also supply, fit and commission outboard packages.",
+    items: ["Finished vessel to MCA Code of Practice", "SCMS survey sign-off", "Authorised Suzuki Marine outboard supply and fit"],
   },
   {
     id: "fitout",
@@ -243,6 +243,11 @@ export interface GsbVessel {
 
 export const GSB_REGISTER: GsbVessel[] = [
   {
+    name: "Bosun PE. 3",
+    hull: "Renegade",
+    note: "Constructed in 2026 for inshore fishing out of Poole, with a bespoke midships console layout.",
+  },
+  {
     name: "Fortuna III",
     hull: "Maxus 9.9m Fast Cat",
     note: "The first 9.9m, extended from the 9.2m design and fitted out for tuna fishing and charter work in England.",
@@ -282,7 +287,7 @@ export interface GsbMilestone {
 export const GSB_TIMELINE: GsbMilestone[] = [
   { when: "2009", what: "We began in Old Town, Annalong, with five people." },
   { when: "2013", what: "We moved along the coast into newly built premises at Kilkeel Harbour." },
-  { when: "Today", what: "15 full-time staff at the yard on Kilkeel Harbour." },
+  { when: "2026", what: "15 full-time staff at Kilkeel Harbour, and appointed an authorised Suzuki Marine outboard dealer." },
 ];
 
 export const GSB_MAP_MARKERS: MapMarker[] = [

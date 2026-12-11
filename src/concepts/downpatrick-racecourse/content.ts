@@ -8,8 +8,8 @@ export const DPR_CONTACT = {
   phoneHref: "tel:02844612054",
   email: "info@downpatrickracecourse.co.uk",
   emailHref: "mailto:info@downpatrickracecourse.co.uk",
-  lat: 54.3155,
-  lon: -5.7335,
+  lat: 54.3205,
+  lon: -5.722,
   mapsHref:
     "https://www.google.com/maps/search/?api=1&query=Downpatrick+Racecourse+24+Ballydugan+Road+Downpatrick+BT30+6TE",
 };
@@ -35,7 +35,7 @@ export interface Fixture {
   lastRace: string | null;
 }
 
-/** The 2027 fixtures announced so far. All times are approximate. */
+/** The 10 fixtures scheduled for 2027. All times are approximate. */
 export const DPR_FIXTURES: Fixture[] = [
   {
     id: "ulster-national",
@@ -49,6 +49,19 @@ export const DPR_FIXTURES: Fixture[] = [
     gates: "12 noon",
     firstRace: "2.00pm",
     lastRace: "5.30pm",
+  },
+  {
+    id: "early-may-evening",
+    iso: "2027-05-07",
+    weekday: "Friday",
+    day: "7",
+    month: "May",
+    dateLong: "Friday 7 May 2027",
+    dateShort: "Fri 7 May",
+    name: "Evening Race Meeting",
+    gates: "3.30pm",
+    firstRace: "5.00pm",
+    lastRace: "8.00pm",
   },
   {
     id: "may-evening",
@@ -90,6 +103,19 @@ export const DPR_FIXTURES: Fixture[] = [
     lastRace: "5.00pm",
   },
   {
+    id: "family-fun-july",
+    iso: "2027-07-13",
+    weekday: "Tuesday",
+    day: "13",
+    month: "July",
+    dateLong: "Tuesday 13 July 2027",
+    dateShort: "Tue 13 Jul",
+    name: "Family Fun Raceday",
+    gates: "11.30am",
+    firstRace: "2.07pm",
+    lastRace: "5.20pm",
+  },
+  {
     id: "style-sunday",
     iso: "2027-08-08",
     weekday: "Sunday",
@@ -100,7 +126,7 @@ export const DPR_FIXTURES: Fixture[] = [
     name: "Style Sunday",
     gates: "12.30pm",
     firstRace: "1.58pm",
-    lastRace: null,
+    lastRace: "5.28pm",
   },
   {
     id: "ladies-day",
@@ -288,7 +314,7 @@ export const DPR_MORE: MoreWay[] = [
   {
     silk: 1,
     title: "Punters Package",
-    text: "For groups of 15 or more: admission, a racecard, a drink and food in one booking. Ask us for this season's package. It must be pre-booked.",
+    text: "For groups of 15 or more: admission, racecard, £7.50 food voucher, a pint of beer or equivalent and a £5 matched bet. Must be pre-booked.",
     enquiry: "Punters Package",
     cta: "Ask about a group",
   },
