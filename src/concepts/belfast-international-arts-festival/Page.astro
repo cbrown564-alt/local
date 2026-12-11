@@ -1,0 +1,610 @@
+---
+/* Belfast International Arts Festival: an editorial monograph for the
+   off-season. Black, white and one festival red; a running index column;
+   a matcher that routes people to the right published channel and drafts a
+   short note. The 2026 festival appears only as a past edition. */
+import ConceptLayout from "../_shell/ConceptLayout.astro";
+import {
+  BIAF_2026,
+  BIAF_ACCESS,
+  BIAF_ARTFORMS,
+  BIAF_CONTACT,
+  BIAF_HISTORY,
+  BIAF_INDEX,
+  BIAF_ROUTES,
+  BIAF_STILL_ON,
+} from "./content";
+import "./styles.css";
+
+const fontHref =
+  "https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter+Tight:wght@400;500;600;700&display=swap";
+---
+
+<ConceptLayout
+  title="Belfast International Arts Festival · Between festivals: find your way in"
+  slug="belfast-international-arts-festival"
+  bodyClass="concept-page biaf-page"
+  businessName={BIAF_CONTACT.businessName}
+  town="Belfast"
+  fontHref={fontHref}
+  bannerNote="The stage, gallery, lanyard and city pictures are illustrations standing in until photography is supplied. Facts are from the festival's own pages as search-indexed in December 2026, not a live read; the 2026 festival is shown only as a past edition and no 2027 dates are implied. Notes are prepared for enquiries@belfastinternationalartsfestival.com."
+>
+  <header class="biaf-header">
+    <div class="biaf-header-inner">
+      <a class="biaf-brand" href="#top" aria-label="Belfast International Arts Festival, back to top">
+        <span class="biaf-brand-mark" aria-hidden="true">B</span>
+        <span class="biaf-brand-text">
+          <strong>Belfast International</strong>
+          <span>Arts Festival</span>
+        </span>
+      </a>
+      <nav class="biaf-nav" aria-label="Primary">
+        <a href="#way-in">Find your way in</a>
+        <a href="#still-on">Still on</a>
+        <a href="#access">Access</a>
+        <a href="#write">Write to us</a>
+      </nav>
+      <div class="biaf-header-actions">
+        <a class="biaf-tel" href={BIAF_CONTACT.phoneHref}>{BIAF_CONTACT.phone}</a>
+        <a class="biaf-btn biaf-btn-ink biaf-header-cta" href={BIAF_CONTACT.supportHref} rel="noopener noreferrer">Support us</a>
+      </div>
+    </div>
+  </header>
+
+  <div class="biaf-wrap biaf-book">
+    <nav class="biaf-index" aria-label="Contents">
+      <p class="biaf-index-head">Index</p>
+      <ol>
+        {BIAF_INDEX.map((item) => (
+          <li>
+            <a href={`#${item.id}`} data-biaf-index={item.id}>
+              <span class="biaf-index-n">{item.n}</span>
+              <span class="biaf-index-label">{item.label}</span>
+            </a>
+          </li>
+        ))}
+      </ol>
+    </nav>
+
+    <main id="top" class="biaf-main">
+      <!-- 01 Hero: the monograph opening -->
+      <section class="biaf-hero" id="between" aria-labelledby="biaf-hero-title">
+        <p class="biaf-kicker">
+          <span>Belfast</span>
+          <span>International festival of arts and ideas</span>
+          <span>Since 1962</span>
+        </p>
+        <h1 id="biaf-hero-title">
+          The curtain is down.<br />
+          <mark>The door is open.</mark>
+        </h1>
+
+        <div class="biaf-hero-body">
+          <div class="biaf-hero-copy">
+            <p class="biaf-deck">
+              Our 2026 festival closed on 8 November. The next programme is not announced yet, but there
+              is plenty to do between festivals: see the Royal Ulster Academy at the Ulster Museum, find out
+              about volunteering, bring a community group, or support the festival.
+            </p>
+            <div class="biaf-hero-actions">
+              <a class="biaf-btn biaf-btn-red" href="#way-in">Find your way in</a>
+              <a class="biaf-btn biaf-btn-line" href={BIAF_CONTACT.newsletterHref} rel="noopener noreferrer">
+                Join our e-newsletter
+              </a>
+            </div>
+          </div>
+          <figure class="biaf-hero-fig">
+            <img
+              src="/media/concepts/belfast-international-arts-festival/ghost-light.svg"
+              alt="Illustration of an empty stage between seasons, with gathered curtains, a single chair and a ghost light glowing on its stand"
+              width="640"
+              height="560"
+              loading="eager"
+              decoding="async"
+            />
+            <figcaption>Illustration: a ghost light on an empty stage</figcaption>
+          </figure>
+        </div>
+
+        <dl class="biaf-numerals">
+          <div>
+            <dt>1962</dt>
+            <dd>Our first festival, born among student societies at Queen&rsquo;s University.</dd>
+          </div>
+          <div>
+            <dt>200<span class="biaf-plus">+</span></dt>
+            <dd>Events across the city at our 2026 festival.</dd>
+          </div>
+          <div>
+            <dt class="biaf-numeral-red">03·01</dt>
+            <dd>The Royal Ulster Academy exhibition is on at the Ulster Museum until 3 January 2027.</dd>
+          </div>
+        </dl>
+      </section>
+
+      <!-- 02 The matcher -->
+      <section class="biaf-section biaf-way" id="way-in" aria-labelledby="biaf-way-title">
+        <div class="biaf-section-head">
+          <span class="biaf-section-n" aria-hidden="true">02</span>
+          <div>
+            <h2 id="biaf-way-title">Find your way <em>into</em> the festival</h2>
+            <p>
+              Tell us how you would like to take part, what you love and what helps you attend. We will
+              point you to the right place and write a short note you can send us.
+            </p>
+          </div>
+        </div>
+
+        <form class="biaf-matcher" data-biaf-matcher novalidate>
+          <div class="biaf-matcher-inputs">
+            <fieldset class="biaf-q">
+              <legend><span class="biaf-q-n">A</span> How would you like to take part?</legend>
+              <div class="biaf-routes">
+                {BIAF_ROUTES.map((route, i) => (
+                  <label class="biaf-route-opt">
+                    <input type="radio" name="biaf-route" value={route.id} checked={i === 0} />
+                    <span>{route.label}</span>
+                  </label>
+                ))}
+              </div>
+            </fieldset>
+
+            <fieldset class="biaf-q">
+              <legend><span class="biaf-q-n">B</span> What do you love? <span class="biaf-q-hint">Choose any</span></legend>
+              <div class="biaf-chips">
+                {BIAF_ARTFORMS.map((art) => (
+                  <label class="biaf-chip">
+                    <input type="checkbox" name="biaf-art" value={art.id} />
+                    <span>{art.label}</span>
+                  </label>
+                ))}
+              </div>
+            </fieldset>
+
+            <fieldset class="biaf-q">
+              <legend><span class="biaf-q-n">C</span> What helps you attend? <span class="biaf-q-hint">Optional</span></legend>
+              <div class="biaf-chips">
+                {BIAF_ACCESS.map((acc) => (
+                  <label class="biaf-chip">
+                    <input type="checkbox" name="biaf-access" value={acc.id} />
+                    <span>{acc.label}</span>
+                  </label>
+                ))}
+              </div>
+            </fieldset>
+          </div>
+
+          <div class="biaf-result" aria-labelledby="biaf-result-title">
+            <p class="biaf-result-kicker">Your way in</p>
+            <h3 id="biaf-result-title" data-biaf-out="title">{BIAF_ROUTES[0].label}</h3>
+            <div role="status" aria-live="polite" aria-atomic="false">
+              <p class="biaf-result-summary" data-biaf-out="summary">{BIAF_ROUTES[0].summary}</p>
+            </div>
+            <ul class="biaf-result-points" data-biaf-out="points">
+              {BIAF_ROUTES[0].points.map((pt) => <li>{pt}</li>)}
+            </ul>
+
+            <h4 class="biaf-result-sub">Where to go</h4>
+            <ul class="biaf-channels" data-biaf-out="channels">
+              {BIAF_ROUTES[0].channels.map((ch) => (
+                <li>
+                  {ch.href ? <a href={ch.href} rel="noopener noreferrer">{ch.label}</a> : <strong>{ch.label}</strong>}
+                  <span>{ch.detail}</span>
+                </li>
+              ))}
+            </ul>
+
+            <div class="biaf-result-block" data-biaf-block="art" hidden>
+              <h4 class="biaf-result-sub">From our 2026 festival</h4>
+              <ul class="biaf-lasttime" data-biaf-out="art"></ul>
+            </div>
+
+            <div class="biaf-result-block" data-biaf-block="access" hidden>
+              <h4 class="biaf-result-sub">Access</h4>
+              <ul class="biaf-lasttime" data-biaf-out="access"></ul>
+            </div>
+          </div>
+
+          <div class="biaf-note">
+            <div class="biaf-note-head">
+              <p class="biaf-result-kicker">Your note</p>
+              <p class="biaf-note-to">
+                To <strong>{BIAF_CONTACT.email}</strong>, for <span data-biaf-out="addressee">{BIAF_ROUTES[0].addressee}</span>
+              </p>
+            </div>
+            <div class="biaf-note-row">
+              <label class="biaf-field">
+                <span>Your name</span>
+                <input type="text" name="name" autocomplete="name" data-biaf-name />
+              </label>
+              <label class="biaf-field">
+                <span>Your email or phone</span>
+                <input type="text" name="contact" autocomplete="email" data-biaf-contact />
+              </label>
+            </div>
+            <label class="biaf-field">
+              <span>Subject</span>
+              <input type="text" name="subject" data-biaf-subject value={BIAF_ROUTES[0].subject} />
+            </label>
+            <label class="biaf-field">
+              <span>Message</span>
+              <textarea name="message" rows="9" data-biaf-message></textarea>
+            </label>
+            <p class="biaf-note-small">
+              Sending this note does not book or reserve anything. During the festival, tickets are sold
+              through the Visit Belfast box office.
+            </p>
+            <div class="biaf-note-actions">
+              <button type="submit" class="biaf-btn biaf-btn-red">Prepare my email</button>
+              <button type="button" class="biaf-btn biaf-btn-line" data-biaf-reset>Rewrite from my answers</button>
+            </div>
+            <p class="biaf-status" role="status" aria-live="polite" data-biaf-status></p>
+          </div>
+        </form>
+      </section>
+
+      <!-- 03 Still on -->
+      <section class="biaf-section biaf-still" id="still-on" aria-labelledby="biaf-still-title">
+        <div class="biaf-section-head">
+          <span class="biaf-section-n" aria-hidden="true">03</span>
+          <div>
+            <h2 id="biaf-still-title">Still on <em>this winter</em></h2>
+          </div>
+        </div>
+        <div class="biaf-still-grid">
+          <figure class="biaf-still-fig">
+            <img
+              src="/media/concepts/belfast-international-arts-festival/gallery-wall.svg"
+              alt="Illustration of a gallery wall hung with framed works of many sizes, one red canvas among them, and a bench in front"
+              width="720"
+              height="420"
+              loading="lazy"
+              decoding="async"
+            />
+            <figcaption>Illustration: a gallery wall hung salon-style</figcaption>
+          </figure>
+          <article class="biaf-still-card">
+            <p class="biaf-still-until">
+              <span>Until</span>
+              <strong>{BIAF_STILL_ON.untilShort}</strong>
+            </p>
+            <h3>{BIAF_STILL_ON.title}</h3>
+            <p class="biaf-still-where">{BIAF_STILL_ON.where} · {BIAF_STILL_ON.admission}</p>
+            <p>{BIAF_STILL_ON.body}</p>
+            <p class="biaf-still-small">On view until {BIAF_STILL_ON.until}. Check opening times with the Ulster Museum before you travel.</p>
+          </article>
+        </div>
+      </section>
+
+      <!-- 04 The 2026 festival, a past edition -->
+      <section class="biaf-section biaf-past" id="festival-2026" aria-labelledby="biaf-past-title">
+        <div class="biaf-section-head">
+          <span class="biaf-section-n" aria-hidden="true">04</span>
+          <div>
+            <h2 id="biaf-past-title">The 2026 festival, <em>in review</em></h2>
+            <p>{BIAF_2026.when}. More than 200 events in {BIAF_2026.venues} venues across Belfast.</p>
+          </div>
+        </div>
+
+        <figure class="biaf-city">
+          <img
+            src="/media/concepts/belfast-international-arts-festival/city-of-stages.svg"
+            alt="Illustration of an imagined city of stages: a domed hall, a gabled theatre, a church spire, a gallery, a studio and terraced houses, with one doorway lit red"
+            width="1200"
+            height="300"
+            loading="lazy"
+            decoding="async"
+          />
+          <figcaption>Illustration: a city of stages, halls and galleries</figcaption>
+        </figure>
+
+        <ol class="biaf-strands">
+          {BIAF_2026.strands.map((strand, i) => (
+            <li>
+              <span class="biaf-strand-n">{String(i + 1).padStart(2, "0")}</span>
+              <h3>{strand.name}</h3>
+              <p>{strand.note}</p>
+            </li>
+          ))}
+        </ol>
+
+        <div class="biaf-venues">
+          <h3>Some of our 2026 venues</h3>
+          <p>{BIAF_2026.venuesNamed.join(" · ")}</p>
+        </div>
+      </section>
+
+      <!-- 05 Access -->
+      <section class="biaf-section biaf-access" id="access" aria-labelledby="biaf-access-title">
+        <div class="biaf-section-head">
+          <span class="biaf-section-n" aria-hidden="true">05</span>
+          <div>
+            <h2 id="biaf-access-title">Access, <em>from the start</em></h2>
+            <p>
+              We publish access information with each festival programme. This is what our 2026 festival
+              offered; we will confirm the details for the next one when its programme is announced.
+            </p>
+          </div>
+        </div>
+        <dl class="biaf-access-list">
+          {BIAF_ACCESS.filter((a) => a.id !== "other").map((acc) => (
+            <div>
+              <dt>{acc.label}</dt>
+              <dd>{acc.detail}</dd>
+            </div>
+          ))}
+        </dl>
+        <p class="biaf-access-foot">
+          Read our <a href={BIAF_CONTACT.accessHref} rel="noopener noreferrer">2026 access information</a>, or
+          write to <a href={BIAF_CONTACT.emailHref}>{BIAF_CONTACT.email}</a> with any question about access.
+        </p>
+      </section>
+
+      <!-- 06 Since 1962 -->
+      <section class="biaf-section biaf-since" id="since-1962" aria-labelledby="biaf-since-title">
+        <div class="biaf-section-head">
+          <span class="biaf-section-n" aria-hidden="true">06</span>
+          <div>
+            <h2 id="biaf-since-title">Belfast&rsquo;s festival <em>since 1962</em></h2>
+            <p>
+              The city&rsquo;s longest-running international arts festival: theatre, dance, music, visual
+              arts, film, literature and ideas, every autumn.
+            </p>
+          </div>
+        </div>
+        <ol class="biaf-years">
+          {BIAF_HISTORY.map((entry) => (
+            <li>
+              <span class="biaf-year">{entry.year}</span>
+              <div>
+                <h3>{entry.title}</h3>
+                <p>{entry.body}</p>
+              </div>
+            </li>
+          ))}
+        </ol>
+        <figure class="biaf-lanyard">
+          <img
+            src="/media/concepts/belfast-international-arts-festival/ambassador-lanyard.svg"
+            alt="Illustration of a volunteer's lanyard with a blank card beside a folded brochure and a pencil"
+            width="480"
+            height="420"
+            loading="lazy"
+            decoding="async"
+          />
+          <figcaption>Illustration: a volunteer&rsquo;s lanyard and a brochure</figcaption>
+        </figure>
+      </section>
+
+      <!-- 07 Write to us -->
+      <section class="biaf-section biaf-write" id="write" aria-labelledby="biaf-write-title">
+        <div class="biaf-section-head">
+          <span class="biaf-section-n" aria-hidden="true">07</span>
+          <div>
+            <h2 id="biaf-write-title">Write <em>to us</em></h2>
+            <p>Our team can be reached by email at our general enquiries address.</p>
+          </div>
+        </div>
+        <dl class="biaf-contact">
+          <div>
+            <dt>Email</dt>
+            <dd><a href={BIAF_CONTACT.emailHref}>{BIAF_CONTACT.email}</a></dd>
+          </div>
+          <div>
+            <dt>Office</dt>
+            <dd>
+              <address>
+                {BIAF_CONTACT.addressLines.map((line) => <span>{line}</span>)}
+              </address>
+              <a href={BIAF_CONTACT.phoneHref}>{BIAF_CONTACT.phone}</a>
+            </dd>
+          </div>
+          <div>
+            <dt>Festival box office</dt>
+            <dd>
+              {BIAF_CONTACT.boxOffice.name}, {BIAF_CONTACT.boxOffice.place}. Telephone {BIAF_CONTACT.boxOffice.phone}.
+            </dd>
+          </div>
+          <div>
+            <dt>Stay in touch</dt>
+            <dd>
+              <a href={BIAF_CONTACT.newsletterHref} rel="noopener noreferrer">Sign up to our e-newsletter</a>
+            </dd>
+          </div>
+        </dl>
+      </section>
+    </main>
+  </div>
+
+  <footer class="biaf-footer">
+    <div class="biaf-wrap biaf-footer-inner">
+      <p class="biaf-footer-name">Belfast International Arts Festival</p>
+      <p>
+        {`${BIAF_CONTACT.legalName}. Registered charity ${BIAF_CONTACT.charityNo}. Company limited by guarantee ${BIAF_CONTACT.companyNo}.`}
+      </p>
+      <p>{BIAF_CONTACT.addressLines.join(", ")}</p>
+    </div>
+  </footer>
+
+  <script
+    is:inline
+    define:vars={{
+      BIAF_ROUTES,
+      BIAF_ARTFORMS,
+      BIAF_ACCESS,
+      BIAF_EMAIL: BIAF_CONTACT.email,
+    }}
+  >
+    (() => {
+      const $ = (sel, root = document) => root.querySelector(sel);
+      const $$ = (sel, root = document) => [...root.querySelectorAll(sel)];
+      const form = $("[data-biaf-matcher]");
+      if (!form) return;
+      const out = (key) => $(`[data-biaf-out="${key}"]`, form);
+      const statusEl = $("[data-biaf-status]", form);
+      const messageEl = $("[data-biaf-message]", form);
+      const subjectEl = $("[data-biaf-subject]", form);
+      const nameEl = $("[data-biaf-name]", form);
+      const contactEl = $("[data-biaf-contact]", form);
+
+      /* The note is rewritten from the answers until the visitor edits it. */
+      let touched = false;
+
+      const read = () => {
+        const routeId = (form.querySelector('input[name="biaf-route"]:checked') || {}).value || "audience";
+        const route = BIAF_ROUTES.find((r) => r.id === routeId) || BIAF_ROUTES[0];
+        const arts = $$('input[name="biaf-art"]:checked', form).map((el) =>
+          BIAF_ARTFORMS.find((a) => a.id === el.value),
+        ).filter(Boolean);
+        const access = $$('input[name="biaf-access"]:checked', form).map((el) =>
+          BIAF_ACCESS.find((a) => a.id === el.value),
+        ).filter(Boolean);
+        return { route, arts, access };
+      };
+
+      const fillList = (ul, rows) => {
+        ul.textContent = "";
+        rows.forEach(([head, text]) => {
+          const li = document.createElement("li");
+          if (head) {
+            const strong = document.createElement("strong");
+            strong.textContent = head;
+            li.append(strong, " ");
+          }
+          li.append(text);
+          ul.appendChild(li);
+        });
+      };
+
+      /* Lower-case a label for running prose, but keep acronyms such as BSL. */
+      const inProse = (s) => (/^[A-Z]{2}/.test(s) ? s : s.charAt(0).toLowerCase() + s.slice(1));
+
+      const draft = ({ route, arts, access }) => {
+        const name = nameEl.value.trim();
+        const lines = [route.greeting];
+        lines.push("", route.ask);
+        if (arts.length) {
+          lines.push("", `What I love most: ${arts.map((a) => inProse(a.label)).join(", ")}.`);
+        }
+        if (access.length) {
+          lines.push(
+            "",
+            `To attend, it helps me to have: ${access.map((a) => inProse(a.label)).join(", ")}.`,
+          );
+          if (access.some((a) => a.id === "other")) lines.push("What I need: ");
+        }
+        if (route.prompts.length) {
+          lines.push("");
+          route.prompts.forEach((p) => lines.push(p.endsWith(":") ? `${p} ` : p));
+        }
+        lines.push("", "Thank you,", name || "");
+        return lines.join("\n").replace(/\n+$/, "");
+      };
+
+      const render = () => {
+        const state = read();
+        const { route, arts, access } = state;
+        out("title").textContent = route.label;
+        out("summary").textContent = route.summary;
+        out("addressee").textContent = route.addressee;
+        fillList(out("points"), route.points.map((p) => [null, p]));
+
+        const ch = out("channels");
+        ch.textContent = "";
+        route.channels.forEach((c) => {
+          const li = document.createElement("li");
+          let head;
+          if (c.href) {
+            head = document.createElement("a");
+            head.href = c.href;
+            head.rel = "noopener noreferrer";
+          } else {
+            head = document.createElement("strong");
+          }
+          head.textContent = c.label;
+          const span = document.createElement("span");
+          span.textContent = c.detail;
+          li.append(head, span);
+          ch.appendChild(li);
+        });
+
+        const artBlock = $('[data-biaf-block="art"]', form);
+        artBlock.hidden = arts.length === 0;
+        fillList(out("art"), arts.map((a) => [`${a.label}.`, a.lastTime]));
+
+        const accBlock = $('[data-biaf-block="access"]', form);
+        accBlock.hidden = access.length === 0;
+        fillList(out("access"), access.map((a) => [`${a.label}.`, a.detail]));
+
+        if (!touched) {
+          messageEl.value = draft(state);
+          subjectEl.value = route.subject;
+        }
+      };
+
+      form.addEventListener("change", (e) => {
+        const t = e.target;
+        if (t === messageEl || t === subjectEl || t === contactEl) return;
+        render();
+      });
+      nameEl.addEventListener("input", () => { if (!touched) render(); });
+      messageEl.addEventListener("input", () => { touched = true; });
+      subjectEl.addEventListener("input", () => { touched = true; });
+
+      $("[data-biaf-reset]", form)?.addEventListener("click", () => {
+        touched = false;
+        render();
+        statusEl.textContent = "Your note has been rewritten from your answers.";
+      });
+
+      form.addEventListener("submit", (e) => {
+        e.preventDefault();
+        const name = nameEl.value.trim();
+        const contact = contactEl.value.trim();
+        if (!name || !contact) {
+          statusEl.textContent = "Please add your name and an email or phone number so we can reply.";
+          (name ? contactEl : nameEl).focus();
+          return;
+        }
+        const subject = subjectEl.value.trim() || read().route.subject;
+        const body = `${messageEl.value.trim()}\n\nReply to: ${contact}`;
+        const ev = new CustomEvent("mm:enquiry", {
+          cancelable: true,
+          detail: {
+            to: BIAF_EMAIL,
+            subject,
+            body,
+            url: `mailto:${BIAF_EMAIL}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`,
+          },
+        });
+        const notHandled = window.dispatchEvent(ev);
+        statusEl.textContent = notHandled
+          ? `Your note is ready to send to ${BIAF_EMAIL}.`
+          : "";
+        if (notHandled) window.location.href = ev.detail.url;
+      });
+
+      render();
+
+      /* Running index: mark the section in view. */
+      const links = $$("[data-biaf-index]");
+      if ("IntersectionObserver" in window && links.length) {
+        const byId = Object.fromEntries(links.map((a) => [a.dataset.biafIndex, a]));
+        const io = new IntersectionObserver(
+          (entries) => {
+            entries.forEach((entry) => {
+              if (!entry.isIntersecting) return;
+              links.forEach((a) => a.removeAttribute("aria-current"));
+              byId[entry.target.id]?.setAttribute("aria-current", "true");
+            });
+          },
+          { rootMargin: "-40% 0px -55% 0px" },
+        );
+        Object.keys(byId).forEach((id) => {
+          const el = document.getElementById(id);
+          if (el) io.observe(el);
+        });
+      }
+    })();
+  </script>
+</ConceptLayout>
