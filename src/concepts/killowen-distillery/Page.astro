@@ -1,0 +1,670 @@
+---
+import fs from "node:fs";
+import path from "node:path";
+import ConceptLayout from "../_shell/ConceptLayout.astro";
+import LocalAreaMap from "../_shell/LocalAreaMap.astro";
+import {
+  KWD_CASKS,
+  KWD_CONTACT,
+  KWD_ENQUIRY_TYPES,
+  KWD_MAP_MARKERS,
+  KWD_SHELVES,
+  KWD_STILLS,
+  KWD_TOUR,
+  KWD_WORM_STEPS,
+} from "./content";
+import "./styles.css";
+
+const mediaDir = path.resolve(process.cwd(), "public/media/concepts/killowen-distillery");
+const readSvg = (file: string): string =>
+  fs.readFileSync(path.join(mediaDir, file), "utf8").replace(/^<\?xml[^>]*>\s*/i, "");
+
+const stillSvg = readSvg("pot-still.svg").replace(
+  /<svg\b/,
+  '<svg class="kwd-still-svg" role="img" aria-label="A copper pot still over a brick firebox, its lyne arm running to a wooden worm tub"',
+);
+const wormSvg = readSvg("worm-tub-section.svg").replace(
+  /<svg\b/,
+  '<svg class="kwd-worm-svg" role="img" aria-label="A worm tub cut open: a copper coil winding down through cold water, numbered one to four"',
+);
+
+const money = (n: number): string => `£${n.toFixed(2)}`;
+const startSize = KWD_TOUR.minimumParty;
+const perGuestMl = KWD_TOUR.servings * KWD_TOUR.servingMl;
+const pourLine = `${KWD_TOUR.servings} x ${KWD_TOUR.servingMl}ml servings of Killowen spirits`;
+---
+
+<ConceptLayout
+  title="Killowen Distillery | Flame-fed poitín, whiskey and gin, with Saturday tours"
+  slug="killowen-distillery"
+  bodyClass="concept-page kwd-page"
+  businessName={KWD_CONTACT.businessName}
+  town="Killowen"
+  bannerNote="The pot still, worm tub, cask and bottle pictures are illustrations standing in until photography is supplied. Enquiries prepare a message for info@killowendistillery.com."
+>
+  <header class="kwd-header">
+    <div class="kwd-header-inner">
+      <a class="kwd-brand" href="#top">
+        <svg class="kwd-brand-mark" viewBox="0 0 36 36" aria-hidden="true" focusable="false">
+          <path d="M8 31 C3 24 6 16 13 14 C15 13 15 10 15 7 C15 3 19 2 22 3 L33 6" />
+          <path d="M22 31 C27 24 24 17 19 14.5" />
+          <path class="kwd-brand-fire" d="M15 33 C12 30 14 27 15 25 C16 27 18 30 15 33 Z" />
+        </svg>
+        <span class="kwd-brand-text">
+          <strong>Killowen Distillery</strong>
+          <span>Kilfeaghan Road, Killowen</span>
+        </span>
+      </a>
+
+      <nav class="kwd-nav" aria-label="Primary">
+        <a href="#tour">Tour &amp; tasting</a>
+        <a href="#stills">The stills</a>
+        <a href="#spirits">The spirits</a>
+        <a href="#find">Find us</a>
+      </nav>
+
+      <div class="kwd-header-actions">
+        <a class="kwd-mail" href={KWD_CONTACT.emailHref}>{KWD_CONTACT.email}</a>
+        <a class="kwd-btn kwd-btn-sm" href="#tour">Plan a tour</a>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="kwd-hero" aria-labelledby="kwd-hero-title">
+      <div class="kwd-wrap kwd-hero-grid">
+        <figure class="kwd-hero-fig">
+          <div class="kwd-hero-stage" set:html={stillSvg} />
+          <figcaption>
+            Illustration: a flame-fired pot still running to a worm tub. A sketch of the method, not
+            a portrait of our own stills.
+          </figcaption>
+        </figure>
+
+        <div class="kwd-hero-copy">
+          <p class="kwd-kicker">Killowen Distillery</p>
+          <h1 id="kwd-hero-title">
+            Poitín, whiskey and gin, <em>made over flame.</em>
+          </h1>
+          <p class="kwd-hero-lead">
+            Two handmade copper pot stills, both fed by flame, both running to worm tub condensers.
+            Come and taste what they make on a pre-booked Saturday tour.
+          </p>
+          <div class="kwd-hero-cta">
+            <a class="kwd-btn" href="#tour">Plan your tour party</a>
+            <a class="kwd-btn kwd-btn-ghost" href="#spirits">See the spirits</a>
+          </div>
+          <dl class="kwd-hero-facts">
+            <div>
+              <dt>Tour &amp; tasting</dt>
+              <dd>{money(KWD_TOUR.pricePerHead)} a head</dd>
+            </div>
+            <div>
+              <dt>When</dt>
+              <dd>1pm, generally the last Saturday of the month</dd>
+            </div>
+            <div>
+              <dt>Poured</dt>
+              <dd>{KWD_TOUR.servings} x {KWD_TOUR.servingMl}ml servings</dd>
+            </div>
+            <div>
+              <dt>Minimum booking</dt>
+              <dd>{KWD_TOUR.minimumParty} people</dd>
+            </div>
+          </dl>
+        </div>
+      </div>
+    </section>
+
+    <section class="kwd-plan kwd-on-paper" id="tour" aria-labelledby="kwd-plan-title">
+      <div class="kwd-wrap">
+        <div class="kwd-band-head">
+          <p class="kwd-kicker">Distillery Tour &amp; Tasting: Whiskey, Poitín &amp; Gin</p>
+          <h2 id="kwd-plan-title">Count your party before you write to us.</h2>
+          <p>
+            Tours run on a Saturday at 1pm, generally the last Saturday of the month, and pre-booking
+            is essential. Tell the planner who is coming and it will work out the rest.
+          </p>
+        </div>
+
+        <div class="kwd-plan-grid">
+          <div class="kwd-plan-controls" data-kwd-planner>
+            <fieldset class="kwd-seg">
+              <legend>What are you booking?</legend>
+              <div class="kwd-seg-opts">
+                <label class="kwd-seg-opt">
+                  <input type="radio" name="kwd-kind" value="tour" checked data-kwd-kind />
+                  <span>Tour places</span>
+                </label>
+                <label class="kwd-seg-opt">
+                  <input type="radio" name="kwd-kind" value="gift" data-kwd-kind />
+                  <span>Gift cards</span>
+                </label>
+              </div>
+            </fieldset>
+
+            <div class="kwd-count">
+              <label for="kwd-size" data-kwd-size-label>How many in your party?</label>
+              <div class="kwd-stepper">
+                <button type="button" class="kwd-step" data-kwd-step="-1" aria-label="One fewer">
+                  <span aria-hidden="true">−</span>
+                </button>
+                <input
+                  id="kwd-size"
+                  type="number"
+                  inputmode="numeric"
+                  min="1"
+                  max={KWD_TOUR.plannerMax}
+                  step="1"
+                  value={startSize}
+                  data-kwd-size
+                />
+                <button type="button" class="kwd-step" data-kwd-step="1" aria-label="One more">
+                  <span aria-hidden="true">+</span>
+                </button>
+              </div>
+              <p class="kwd-hint">
+                More than {KWD_TOUR.plannerMax}? Put the number in your message and we will talk it
+                through.
+              </p>
+            </div>
+
+            <label class="kwd-field">
+              <span>Preferred month</span>
+              <select data-kwd-month data-kwd-months>
+                <option value="">No preference yet</option>
+              </select>
+            </label>
+
+            <div class="kwd-gift">
+              <h3>Giving it as a present?</h3>
+              <p>
+                The {KWD_TOUR.name} gift card is {money(KWD_TOUR.giftCardPrice)}. Switch the planner
+                to gift cards and tell us how many you need.
+              </p>
+            </div>
+          </div>
+
+          <div class="kwd-out" aria-live="polite">
+            <p class="kwd-out-label" data-kwd-o="label">Your tour party</p>
+            <p class="kwd-out-status" data-kwd-o="status" data-kwd-state="ok">
+              Party of {startSize}: you meet the minimum booking of {KWD_TOUR.minimumParty}.
+            </p>
+            <div class="kwd-meter" aria-hidden="true" data-kwd-meter>
+              {Array.from({ length: startSize }, (_, i) => (
+                <i class:list={["is-on", i < KWD_TOUR.minimumParty && "is-min"]} />
+              ))}
+            </div>
+            <p class="kwd-meter-key" data-kwd-o="key">
+              Ringed places mark the minimum booking of {KWD_TOUR.minimumParty} people.
+            </p>
+
+            <dl class="kwd-out-list">
+              <div class="kwd-out-total">
+                <dt>Total</dt>
+                <dd>
+                  <strong data-kwd-o="total">£{startSize * KWD_TOUR.pricePerHead}</strong>
+                  <span data-kwd-o="sum">{startSize} x {money(KWD_TOUR.pricePerHead)}</span>
+                </dd>
+              </div>
+              <div>
+                <dt>In the glass</dt>
+                <dd>
+                  {pourLine} each, new make whiskeys and gins among them.{" "}
+                  <span data-kwd-o="pour">
+                    That is {startSize * KWD_TOUR.servings} servings for your party.
+                  </span>
+                </dd>
+              </div>
+              <div>
+                <dt>How long</dt>
+                <dd>{KWD_TOUR.duration}</dd>
+              </div>
+              <div>
+                <dt>When</dt>
+                <dd>{KWD_TOUR.when}. {KWD_TOUR.booking}.</dd>
+              </div>
+            </dl>
+
+            <p class="kwd-out-note">
+              {perGuestMl}ml of spirit is a fair measure for one afternoon. Sort a lift home before
+              you come.
+            </p>
+            <button type="button" class="kwd-btn kwd-btn-ink" data-kwd-prefill>
+              Put this in a booking email
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="kwd-stills" id="stills" aria-labelledby="kwd-stills-title">
+      <div class="kwd-wrap kwd-stills-grid">
+        <div class="kwd-stills-copy">
+          <p class="kwd-kicker">How we make it</p>
+          <h2 id="kwd-stills-title">Two copper stills, a live flame and <em>the worm.</em></h2>
+          <p>
+            Brendan Carty, our founder and distiller, set out to revive the character and tradition
+            of real Irish whiskey. That is why both of our stills are handmade copper, both are fed
+            by flame, and every run is condensed in a worm tub.
+          </p>
+          <dl class="kwd-still-list">
+            {KWD_STILLS.map((s) => (
+              <div>
+                <dt>{s.name}</dt>
+                <dd>
+                  <strong>{s.litres}</strong>
+                  <span>{s.note}</span>
+                </dd>
+              </div>
+            ))}
+          </dl>
+          <p>
+            On the tour you will hear how we distil whiskey and gin, learn about the local native
+            botanical crops we work with, and taste new make alongside the finished spirits.
+          </p>
+        </div>
+
+        <div class="kwd-worm">
+          <figure class="kwd-worm-fig">
+            <div class="kwd-worm-stage" set:html={wormSvg} />
+            <figcaption>Illustration: a worm tub in section. Not to scale.</figcaption>
+          </figure>
+          <ol class="kwd-worm-steps">
+            {KWD_WORM_STEPS.map((step) => (
+              <li>
+                <strong>{step.title}</strong>
+                <span>{step.body}</span>
+              </li>
+            ))}
+          </ol>
+        </div>
+      </div>
+    </section>
+
+    <section class="kwd-range kwd-on-paper" id="spirits" aria-labelledby="kwd-range-title">
+      <div class="kwd-wrap">
+        <div class="kwd-range-head">
+          <div class="kwd-band-head">
+            <p class="kwd-kicker">The spirits</p>
+            <h2 id="kwd-range-title">What comes off the stills.</h2>
+            <p>
+              Poitín first, then whiskey, then gin made with native Irish botanicals. Prices are per
+              bottle.
+            </p>
+          </div>
+          <figure class="kwd-bottles-fig">
+            <img
+              src="/media/concepts/killowen-distillery/bottle-row.svg"
+              alt="Four plain bottle shapes and a small can standing on a shelf"
+              width="640"
+              height="280"
+              loading="lazy"
+              decoding="async"
+            />
+            <figcaption>
+              Illustration: plain bottle shapes. Our own bottles and labels look different.
+            </figcaption>
+          </figure>
+        </div>
+
+        <div class="kwd-shelves">
+          {KWD_SHELVES.map((shelf) => (
+            <article class="kwd-shelf" aria-labelledby={`kwd-shelf-${shelf.id}`}>
+              <h3 id={`kwd-shelf-${shelf.id}`}>{shelf.title}</h3>
+              <p class="kwd-shelf-lead">{shelf.lead}</p>
+              <ul>
+                {shelf.bottles.map((b) => (
+                  <li>
+                    <div class="kwd-bottle-top">
+                      <strong>{b.name}</strong>
+                      <span class:list={["kwd-price", !b.price && "is-ask"]}>{b.price ?? "Ask us"}</span>
+                    </div>
+                    {b.detail && <p>{b.detail}</p>}
+                    {b.note && <p class="kwd-bottle-note">{b.note}</p>}
+                  </li>
+                ))}
+              </ul>
+            </article>
+          ))}
+        </div>
+
+        <div class="kwd-wood">
+          <div class="kwd-wood-copy">
+            <h3>The wood behind the whiskey</h3>
+            <p>
+              Our Signature Rum &amp; Raisin spends five years in bourbon casks, then finishes in our
+              own dark rum casks and PX sherry butts. Pangur poitín rests ten weeks in ex-bourbon
+              wood.
+            </p>
+            <a class="kwd-btn kwd-btn-line" href="#enquire">Ask about a bottle</a>
+          </div>
+          <figure class="kwd-wood-fig">
+            <img
+              src="/media/concepts/killowen-distillery/cask-ends.svg"
+              alt="Three cask ends in a row, from pale oak to dark"
+              width="600"
+              height="200"
+              loading="lazy"
+              decoding="async"
+            />
+            <ul class="kwd-wood-labels">
+              {KWD_CASKS.map((c) => (
+                <li>{c}</li>
+              ))}
+            </ul>
+            <figcaption>Illustration: cask ends for the three woods, not our own casks.</figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <section class="kwd-visit" id="find" aria-labelledby="kwd-visit-title">
+      <div class="kwd-wrap kwd-visit-grid">
+        <div class="kwd-visit-copy">
+          <p class="kwd-kicker">Find us</p>
+          <h2 id="kwd-visit-title">Find us on Kilfeaghan Road.</h2>
+          <dl class="kwd-facts">
+            <div>
+              <dt>Address</dt>
+              <dd>{KWD_CONTACT.address}</dd>
+            </div>
+            <div>
+              <dt>Tours</dt>
+              <dd>{KWD_TOUR.when}.</dd>
+            </div>
+            <div>
+              <dt>Booking</dt>
+              <dd>
+                {KWD_TOUR.booking}, with a minimum booking of {KWD_TOUR.minimumParty} people.
+              </dd>
+            </div>
+            <div>
+              <dt>Email</dt>
+              <dd><a href={KWD_CONTACT.emailHref}>{KWD_CONTACT.email}</a></dd>
+            </div>
+            <div>
+              <dt>Elsewhere</dt>
+              <dd>We also hold occasional tastings in Warrenpoint. Ask us what is coming up.</dd>
+            </div>
+          </dl>
+          <p class="kwd-visit-note">
+            We are a working distillery. Email before you travel so we know to expect you.
+          </p>
+        </div>
+
+        <div class="kwd-visit-map">
+          <LocalAreaMap
+            id="kwd-map"
+            kicker="Killowen"
+            businessName={KWD_CONTACT.businessName}
+            address={KWD_CONTACT.address}
+            lat={KWD_CONTACT.lat}
+            lon={KWD_CONTACT.lon}
+            tone="light"
+            spanKm={24}
+            mapHref={KWD_CONTACT.mapsHref}
+            markers={KWD_MAP_MARKERS}
+          />
+        </div>
+      </div>
+    </section>
+
+    <section class="kwd-enquire kwd-on-paper" id="enquire" aria-labelledby="kwd-enquire-title">
+      <div class="kwd-wrap kwd-enquire-grid">
+        <div class="kwd-enquire-copy">
+          <p class="kwd-kicker">Book or ask</p>
+          <h2 id="kwd-enquire-title">Write to the distillery.</h2>
+          <p>
+            Tell us your party size and the month you have in mind and we will come back to you about
+            dates. Questions about a bottle are welcome too.
+          </p>
+          <ul class="kwd-enquire-list">
+            <li>{money(KWD_TOUR.pricePerHead)} a head, {pourLine}</li>
+            <li>{KWD_TOUR.duration}</li>
+            <li>Minimum booking of {KWD_TOUR.minimumParty} people</li>
+            <li>{KWD_TOUR.name} gift card, {money(KWD_TOUR.giftCardPrice)}</li>
+          </ul>
+        </div>
+
+        <form class="kwd-form" data-kwd-form novalidate>
+          <div class="kwd-form-row">
+            <label class="kwd-field">
+              <span>Your name</span>
+              <input type="text" name="name" required autocomplete="name" />
+            </label>
+            <label class="kwd-field">
+              <span>Your email</span>
+              <input type="email" name="email" required autocomplete="email" />
+            </label>
+          </div>
+          <label class="kwd-field">
+            <span>What is it about?</span>
+            <select name="kind" data-kwd-f="kind">
+              {KWD_ENQUIRY_TYPES.map((t) => (
+                <option value={t}>{t}</option>
+              ))}
+            </select>
+          </label>
+          <div class="kwd-form-row">
+            <label class="kwd-field">
+              <span>How many</span>
+              <input type="number" name="size" min="1" inputmode="numeric" data-kwd-f="size" />
+            </label>
+            <label class="kwd-field">
+              <span>Preferred month</span>
+              <select name="month" data-kwd-f="month" data-kwd-months>
+                <option value="">No preference yet</option>
+              </select>
+            </label>
+          </div>
+          <label class="kwd-field">
+            <span>Your message</span>
+            <textarea name="notes" rows="5" data-kwd-f="notes"></textarea>
+          </label>
+          <button type="submit" class="kwd-btn kwd-btn-ink">Prepare my email</button>
+          <p class="kwd-status" role="status" aria-live="polite" data-kwd-status></p>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer class="kwd-footer">
+    <div class="kwd-wrap kwd-footer-inner">
+      <div>
+        <strong class="kwd-footer-brand">{KWD_CONTACT.businessName}</strong>
+        <p>{KWD_CONTACT.address}</p>
+      </div>
+      <div class="kwd-footer-links">
+        <a href="#tour">Tour &amp; tasting</a>
+        <a href="#spirits">The spirits</a>
+        <a href={KWD_CONTACT.emailHref}>{KWD_CONTACT.email}</a>
+        <a href={KWD_CONTACT.mapsHref} rel="noopener noreferrer">Directions</a>
+      </div>
+    </div>
+  </footer>
+
+  <script is:inline define:vars={{ KWD_TOUR, KWD_EMAIL: KWD_CONTACT.email, KWD_TYPES: KWD_ENQUIRY_TYPES }}>
+    (() => {
+      const $ = (sel, root) => (root || document).querySelector(sel);
+      const $$ = (sel, root) => [...(root || document).querySelectorAll(sel)];
+      const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      const T = KWD_TOUR;
+      const state = { kind: "tour", size: T.minimumParty, month: "" };
+
+      /* The next twelve months, for both month pickers. */
+      const monthNames = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
+      const now = new Date();
+      const months = Array.from({ length: 12 }, (_, i) => {
+        const d = new Date(now.getFullYear(), now.getMonth() + i, 1);
+        return `${monthNames[d.getMonth()]} ${d.getFullYear()}`;
+      });
+      $$("[data-kwd-months]").forEach((sel) => {
+        months.forEach((m) => {
+          const opt = document.createElement("option");
+          opt.value = m;
+          opt.textContent = m;
+          sel.appendChild(opt);
+        });
+      });
+
+      const out = (key) => $(`[data-kwd-o="${key}"]`);
+      const sizeInput = $("[data-kwd-size]");
+      const sizeLabel = $("[data-kwd-size-label]");
+      const monthSel = $("[data-kwd-month]");
+      const meter = $("[data-kwd-meter]");
+      const plural = (n, one, many) => (n === 1 ? one : many);
+
+      const summary = () => {
+        const gift = state.kind === "gift";
+        const price = gift ? T.giftCardPrice : T.pricePerHead;
+        const total = `£${state.size * price}`;
+        if (gift) {
+          return `${state.size} ${T.name} gift ${plural(state.size, "card", "cards")} at £${price.toFixed(2)} each, ${total} in all.`;
+        }
+        return `${T.name} for a party of ${state.size} at £${price.toFixed(2)} a head, ${total} in all. Preferred month: ${state.month || "no preference yet"}.`;
+      };
+
+      const render = () => {
+        const gift = state.kind === "gift";
+        const n = state.size;
+        const price = gift ? T.giftCardPrice : T.pricePerHead;
+        const short = T.minimumParty - n;
+        const status = out("status");
+        if (out("label")) out("label").textContent = gift ? "Your gift cards" : "Your tour party";
+        if (sizeLabel) sizeLabel.textContent = gift ? "How many gift cards?" : "How many in your party?";
+        if (status) {
+          if (gift) {
+            status.textContent = `${n} gift ${plural(n, "card", "cards")} for the ${T.name}, £${T.giftCardPrice.toFixed(2)} each.`;
+            status.dataset.kwdState = "ok";
+          } else if (short > 0) {
+            status.textContent = `Party of ${n}: ${short} short of the minimum booking of ${T.minimumParty}. Add guests, or send your numbers and ask us.`;
+            status.dataset.kwdState = "short";
+          } else {
+            status.textContent = `Party of ${n}: you meet the minimum booking of ${T.minimumParty}.`;
+            status.dataset.kwdState = "ok";
+          }
+        }
+        if (meter) {
+          meter.hidden = gift;
+          meter.innerHTML = "";
+          const slots = Math.max(n, T.minimumParty);
+          for (let i = 0; i < slots; i += 1) {
+            const dot = document.createElement("i");
+            if (i < n) dot.classList.add("is-on");
+            if (i < T.minimumParty) dot.classList.add("is-min");
+            meter.appendChild(dot);
+          }
+        }
+        if (out("key")) {
+          out("key").textContent = gift
+            ? `Tours themselves are subject to a minimum booking of ${T.minimumParty} people.`
+            : `Ringed places mark the minimum booking of ${T.minimumParty} people.`;
+        }
+        if (out("total")) out("total").textContent = `£${n * price}`;
+        if (out("sum")) out("sum").textContent = `${n} x £${price.toFixed(2)}`;
+        if (out("pour")) {
+          out("pour").textContent = gift
+            ? ""
+            : `That is ${n * T.servings} servings for your party.`;
+        }
+      };
+
+      const setSize = (value) => {
+        const n = Math.round(Number(value));
+        state.size = Math.min(T.plannerMax, Math.max(1, Number.isFinite(n) ? n : 1));
+        if (sizeInput && String(sizeInput.value) !== String(state.size)) sizeInput.value = state.size;
+        render();
+      };
+
+      if (sizeInput) {
+        sizeInput.addEventListener("input", () => {
+          if (sizeInput.value === "") return;
+          const n = Math.round(Number(sizeInput.value));
+          if (Number.isFinite(n) && n >= 1 && n <= T.plannerMax) {
+            state.size = n;
+            render();
+          }
+        });
+        sizeInput.addEventListener("change", () => setSize(sizeInput.value));
+      }
+      $$("[data-kwd-step]").forEach((b) =>
+        b.addEventListener("click", () => setSize(state.size + Number(b.dataset.kwdStep))),
+      );
+      $$("[data-kwd-kind]").forEach((r) =>
+        r.addEventListener("change", () => {
+          if (r.checked) state.kind = r.value;
+          render();
+        }),
+      );
+      if (monthSel) {
+        monthSel.addEventListener("change", () => {
+          state.month = monthSel.value;
+        });
+      }
+      render();
+
+      /* Planner into the enquiry form */
+      const field = (key) => $(`[data-kwd-f="${key}"]`);
+      const statusEl = $("[data-kwd-status]");
+      let lastAuto = "";
+      const prefill = $("[data-kwd-prefill]");
+      if (prefill) {
+        prefill.addEventListener("click", () => {
+          const kind = field("kind");
+          const size = field("size");
+          const month = field("month");
+          const notes = field("notes");
+          if (kind) kind.value = state.kind === "gift" ? KWD_TYPES[1] : KWD_TYPES[0];
+          if (size) size.value = state.size;
+          if (month) month.value = state.month;
+          if (notes && (notes.value.trim() === "" || notes.value === lastAuto)) {
+            lastAuto = summary();
+            notes.value = lastAuto;
+          }
+          const target = document.getElementById("enquire");
+          if (target) target.scrollIntoView({ behavior: reduce ? "auto" : "smooth", block: "start" });
+          if (statusEl) statusEl.textContent = "Your numbers are in the form. Add your name and email and we will take it from there.";
+        });
+      }
+
+      const form = $("[data-kwd-form]");
+      if (form) {
+        form.addEventListener("submit", (e) => {
+          e.preventDefault();
+          if (!form.reportValidity()) return;
+          const fd = new FormData(form);
+          const get = (k, fallback) => String(fd.get(k) || "").trim() || fallback;
+          const name = get("name", "");
+          const kind = get("kind", KWD_TYPES[3]);
+          const size = get("size", "");
+          const month = get("month", "");
+          const bits = [size && `${size}`, month].filter(Boolean).join(", ");
+          const subject = `${kind}${bits ? `: ${bits}` : ""} (${name})`;
+          const body = [
+            `Name: ${name}`,
+            `Email: ${get("email", "")}`,
+            `About: ${kind}`,
+            `How many: ${size || "Not stated"}`,
+            `Preferred month: ${month || "No preference yet"}`,
+            "",
+            get("notes", "No further message."),
+          ].join("\n");
+          const ev = new CustomEvent("mm:enquiry", {
+            cancelable: true,
+            detail: {
+              to: KWD_EMAIL,
+              subject,
+              body,
+              url: `mailto:${KWD_EMAIL}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`,
+            },
+          });
+          const notHandled = window.dispatchEvent(ev);
+          if (notHandled && statusEl) {
+            statusEl.textContent = `Your email is ready for ${KWD_EMAIL}.`;
+          }
+        });
+      }
+    })();
+  </script>
+</ConceptLayout>

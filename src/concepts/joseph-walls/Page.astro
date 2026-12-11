@@ -1,0 +1,830 @@
+---
+import ConceptLayout from "../_shell/ConceptLayout.astro";
+import LocalAreaMap from "../_shell/LocalAreaMap.astro";
+import {
+  JWL_BOARD,
+  JWL_BUSINESS,
+  JWL_FEED_SPEC,
+  JWL_GRASS_SPEC,
+  JWL_HOURS,
+  JWL_HOURS_LINE,
+  JWL_MAP_MARKERS,
+  JWL_NEEDS,
+  JWL_ONLINE_SPEC,
+  JWL_SHOP_SHELVES,
+  JWL_SITES,
+  JWL_SOIL_STEPS,
+  JWL_TAG_SPEC,
+  JWL_TOWNS,
+} from "./content";
+import "./styles.css";
+
+const hilltown = JWL_SITES.hilltown;
+const clough = JWL_SITES.clough;
+const dundalk = JWL_SITES.dundalk;
+const media = "/media/concepts/joseph-walls";
+---
+
+<ConceptLayout
+  title="Joseph Walls — Agricultural Merchants in Hilltown and Clough"
+  slug="joseph-walls"
+  bodyClass="concept-page jwl-page"
+  businessName={JWL_BUSINESS.name}
+  town="Hilltown"
+  bannerNote="The bag stack, soil auger, ear tag and yard plan pictures are illustrations standing in until photography is supplied. Enquiries prepare a message for info@josephwalls.co.uk, or online@josephwalls.co.uk for online orders."
+>
+  <header class="jwl-header">
+    <div class="jwl-header-inner">
+      <a class="jwl-brand" href="#top">
+        <span class="jwl-brand-mark" aria-hidden="true">JW</span>
+        <span class="jwl-brand-text">
+          <strong>Joseph Walls</strong>
+          <span>Agricultural merchants · Est. 1971</span>
+        </span>
+      </a>
+
+      <nav class="jwl-nav" aria-label="Primary">
+        <a href="#router">Find your counter</a>
+        <a href="#board">Counter board</a>
+        <a href="#grassland">Grassland & feed</a>
+        <a href="#tags">Tags & shop</a>
+        <a href="#stores">Stores</a>
+      </nav>
+
+      <div class="jwl-header-actions">
+        <a class="jwl-header-tel" href={hilltown.phoneHref}>{hilltown.phone}</a>
+        <a class="jwl-btn jwl-btn-ink jwl-header-cta" href="#enquire">Enquire</a>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="jwl-hero" aria-labelledby="jwl-hero-title">
+      <div class="jwl-wrap jwl-hero-grid">
+        <div class="jwl-hero-copy">
+          <p class="jwl-kicker">Family run · Hilltown and Clough, Co Down</p>
+          <h1 id="jwl-hero-title">
+            Farm supplies <br class="jwl-br-wide" />for South Down <br /><mark>since 1971.</mark>
+          </h1>
+          <p class="jwl-hero-lead">
+            Fertiliser, lime, grass seed, our own animal feed, agrochemicals, soil sampling and
+            Shearwell tags, with hardware on the shop floor. Tell us what you need and we will
+            give you the right counter and the number to ring.
+          </p>
+
+          <dl class="jwl-ledger">
+            <div>
+              <dt>Headquarters</dt>
+              <dd>
+                Hilltown yard
+                <a href={hilltown.phoneHref}>{hilltown.phone}</a>
+              </dd>
+            </div>
+            <div>
+              <dt>Second store</dt>
+              <dd>
+                The Grain Store, Clough
+                <a href={clough.phoneHref}>{clough.phone}</a>
+              </dd>
+            </div>
+            <div>
+              <dt>Store hours</dt>
+              <dd>Mon to Fri 8am – 5.30pm<span>Saturday 8am – 1pm</span></dd>
+            </div>
+            <div>
+              <dt>Prices</dt>
+              <dd>Fertiliser, lime and feed<span>Call the Hilltown yard</span></dd>
+            </div>
+          </dl>
+
+          <figure class="jwl-hero-figure">
+            <img
+              src={`${media}/bag-stack.svg`}
+              alt="Green, kraft and yellow bags stacked on two pallets beside a sack truck"
+              width="900"
+              height="520"
+              loading="eager"
+              decoding="async"
+            />
+            <figcaption>Illustration: bagged feed and fertiliser on pallets.</figcaption>
+          </figure>
+        </div>
+
+        <div class="jwl-router" id="router" data-jwl-router>
+          <div class="jwl-router-head">
+            <p class="jwl-router-tab">Enquiry router</p>
+            <h2 id="jwl-router-title">Which yard, which counter?</h2>
+          </div>
+
+          <fieldset class="jwl-router-step">
+            <legend><span aria-hidden="true">1</span> What do you need?</legend>
+            <div class="jwl-needs">
+              {JWL_NEEDS.map((need) => (
+                <label class="jwl-need">
+                  <input type="radio" name="jwl-need" value={need.id} data-jwl-need />
+                  <span>{need.label}</span>
+                </label>
+              ))}
+            </div>
+          </fieldset>
+
+          <div class="jwl-router-step">
+            <label class="jwl-router-label" for="jwl-town"><span aria-hidden="true">2</span> Your nearest town</label>
+            <select id="jwl-town" class="jwl-select" data-jwl-town>
+              <option value="">Choose a town</option>
+              {JWL_TOWNS.map((town) => (
+                <option value={town.id}>{town.label}</option>
+              ))}
+            </select>
+          </div>
+
+          <div class="jwl-slip" aria-live="polite" aria-atomic="true" data-jwl-slip>
+            <p class="jwl-slip-kicker" data-jwl-out="kicker">Counter slip</p>
+            <p class="jwl-slip-site" data-jwl-out="site">Pick a need and a town</p>
+            <p class="jwl-slip-phone" data-jwl-out="phone-row" hidden>
+              <a href={hilltown.phoneHref} data-jwl-out="phone">{hilltown.phone}</a>
+            </p>
+            <p class="jwl-slip-hours" data-jwl-out="hours">
+              Two answers and we will name the store, its number and what to do next.
+            </p>
+            <p class="jwl-slip-step" data-jwl-out="step" hidden></p>
+            <p class="jwl-slip-also" data-jwl-out="also" hidden></p>
+          </div>
+
+          <div class="jwl-router-actions">
+            <button type="button" class="jwl-btn jwl-btn-yellow" data-jwl-prefill disabled>
+              Put this on an enquiry
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="jwl-timeline" aria-label="Joseph Walls in three dates">
+      <div class="jwl-wrap">
+        <ol class="jwl-timeline-list">
+          <li>
+            <strong>1971</strong>
+            <p>Established as agricultural merchants selling fertiliser, lime and grass seed.</p>
+          </li>
+          <li>
+            <strong>2007</strong>
+            <p>We started to mix our very own animal feed, with a holding shed and mixing mill.</p>
+          </li>
+          <li>
+            <strong>Today</strong>
+            <p>
+              Three sites: headquarters in Hilltown, shop and retail in Clough, and our Dundalk
+              yard. We service and supply Northern Ireland and the Republic of Ireland.
+            </p>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <section class="jwl-band jwl-band-board" id="board" aria-labelledby="jwl-board-title">
+      <div class="jwl-wrap">
+        <div class="jwl-band-head">
+          <h2 id="jwl-board-title">The counter board</h2>
+          <p>
+            Every line we carry, where to ask for it and what to do first. Pick a line and we
+            will route it to your nearest store.
+          </p>
+        </div>
+
+        <div class="jwl-board-scroll">
+          <table class="jwl-board">
+            <thead>
+              <tr>
+                <th scope="col">Line</th>
+                <th scope="col">What we supply</th>
+                <th scope="col">Where</th>
+                <th scope="col">First step</th>
+                <th scope="col"><span class="jwl-sr">Route this line</span></th>
+              </tr>
+            </thead>
+            <tbody>
+              {JWL_BOARD.map((row, idx) => (
+                <tr>
+                  <th scope="row">
+                    <span class="jwl-board-num" aria-hidden="true">{String(idx + 1).padStart(2, "0")}</span>
+                    {row.line}
+                  </th>
+                  <td data-label="What we supply">{row.stock}</td>
+                  <td data-label="Where">{row.where}</td>
+                  <td data-label="First step">{row.step}</td>
+                  <td class="jwl-board-act">
+                    <a href="#router" data-jwl-pick-need={row.needId} aria-label={`Find my counter for ${row.line.toLowerCase()}`}>
+                      Find my counter <span aria-hidden="true">→</span>
+                    </a>
+                  </td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+        <p class="jwl-board-foot">
+          We do not print fertiliser, lime or feed prices. Call the Hilltown yard on{" "}
+          <a href={hilltown.phoneHref}>{hilltown.phone}</a> for today's figure.
+        </p>
+      </div>
+    </section>
+
+    <section class="jwl-band jwl-band-green" id="grassland" aria-labelledby="jwl-grass-title">
+      <div class="jwl-wrap jwl-grass">
+        <div class="jwl-grass-soil">
+          <h2 id="jwl-grass-title">Start with the soil</h2>
+          <p class="jwl-band-lead">
+            Know what the field needs before you spend on it. Our soil sampling service runs
+            through our stores.
+          </p>
+          <ol class="jwl-steps">
+            {JWL_SOIL_STEPS.map((step, idx) => (
+              <li>
+                <span class="jwl-step-num" aria-hidden="true">{idx + 1}</span>
+                <div>
+                  <h3>{step.term}</h3>
+                  <p>{step.detail}</p>
+                </div>
+              </li>
+            ))}
+          </ol>
+          <a class="jwl-btn jwl-btn-yellow" href="#router" data-jwl-pick-need="soil">Arrange soil sampling</a>
+        </div>
+
+        <figure class="jwl-figure jwl-figure-auger">
+          <img
+            src={`${media}/soil-auger.svg`}
+            alt="A soil auger pushed down through grass and topsoil, with a sample bag beside it and a zigzag walking pattern across a field"
+            width="640"
+            height="720"
+            loading="lazy"
+            decoding="async"
+          />
+          <figcaption>Illustration: a soil auger, the core it lifts and a sample bag.</figcaption>
+        </figure>
+
+        <div class="jwl-grass-specs">
+          <div class="jwl-spec">
+            <h3>Grassland</h3>
+            <dl>
+              {JWL_GRASS_SPEC.map((row) => (
+                <div>
+                  <dt>{row.term}</dt>
+                  <dd>{row.detail}</dd>
+                </div>
+              ))}
+            </dl>
+          </div>
+          <div class="jwl-spec">
+            <h3>Feed, mixed in our own mill</h3>
+            <dl>
+              {JWL_FEED_SPEC.map((row) => (
+                <div>
+                  <dt>{row.term}</dt>
+                  <dd>{row.detail}</dd>
+                </div>
+              ))}
+            </dl>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="jwl-band" id="tags" aria-labelledby="jwl-tags-title">
+      <div class="jwl-wrap jwl-duo">
+        <article class="jwl-sheet">
+          <figure class="jwl-figure jwl-figure-tags">
+            <img
+              src={`${media}/ear-tags.svg`}
+              alt="A yellow flag ear tag, a round button tag and a handheld stick reader"
+              width="800"
+              height="420"
+              loading="lazy"
+              decoding="async"
+            />
+            <figcaption>Illustration: a flag tag, a button tag and a stick reader.</figcaption>
+          </figure>
+          <h2 id="jwl-tags-title">Shearwell tags and EID</h2>
+          <p class="jwl-sheet-lead">
+            Sheep tags, cattle tags and the readers that go with them, from the sole Shearwell
+            Data distributor on the island.
+          </p>
+          <dl class="jwl-sheet-spec">
+            {JWL_TAG_SPEC.map((row) => (
+              <div>
+                <dt>{row.term}</dt>
+                <dd>{row.detail}</dd>
+              </div>
+            ))}
+          </dl>
+          <a class="jwl-btn jwl-btn-ink" href="#router" data-jwl-pick-need="tags">Ask about tags</a>
+        </article>
+
+        <article class="jwl-sheet jwl-sheet-kraft">
+          <h2>The online shop</h2>
+          <p class="jwl-sheet-lead">
+            Order from the yard gate or the kitchen table. Pay online and have it sent, or
+            collect it from your local store.
+          </p>
+          <ul class="jwl-shelves" aria-label="Online shop departments">
+            {JWL_SHOP_SHELVES.map((shelf) => (
+              <li>{shelf}</li>
+            ))}
+          </ul>
+          <dl class="jwl-sheet-spec">
+            {JWL_ONLINE_SPEC.map((row) => (
+              <div>
+                <dt>{row.term}</dt>
+                <dd>
+                  {row.term === "Queries" ? (
+                    <a href={`mailto:${JWL_BUSINESS.onlineEmail}`}>{row.detail}</a>
+                  ) : (
+                    row.detail
+                  )}
+                </dd>
+              </div>
+            ))}
+          </dl>
+          <a class="jwl-btn jwl-btn-ink" href="#router" data-jwl-pick-need="online">Query an online order</a>
+        </article>
+      </div>
+    </section>
+
+    <section class="jwl-band jwl-band-kraft" id="stores" aria-labelledby="jwl-stores-title">
+      <div class="jwl-wrap">
+        <div class="jwl-band-head">
+          <h2 id="jwl-stores-title">Stores and hours</h2>
+          <p>Two County Down stores, open six days a week.</p>
+        </div>
+
+        <div class="jwl-stores">
+          <article class="jwl-store">
+            <p class="jwl-store-role">{hilltown.role}</p>
+            <h3>{hilltown.name}</h3>
+            <address>
+              {hilltown.addressLines.map((line) => (
+                <span>{line}</span>
+              ))}
+            </address>
+            <a class="jwl-store-tel" href={hilltown.phoneHref}>{hilltown.phone}</a>
+            <p class="jwl-store-note">Fertiliser, lime and feed prices. Online returns.</p>
+            <p class="jwl-store-open" data-jwl-open-line></p>
+          </article>
+
+          <article class="jwl-store">
+            <p class="jwl-store-role">{clough.role}</p>
+            <h3>{clough.name}</h3>
+            <address>
+              {clough.addressLines.map((line) => (
+                <span>{line}</span>
+              ))}
+            </address>
+            <a class="jwl-store-tel" href={clough.phoneHref}>{clough.phone}</a>
+            <p class="jwl-store-note">Shop and retail at The Grain Store on the Downpatrick Road.</p>
+            <p class="jwl-store-open" data-jwl-open-line></p>
+          </article>
+
+          <div class="jwl-week">
+            <h3>Store hours</h3>
+            <table class="jwl-week-table">
+              <tbody>
+                {JWL_HOURS.map((d) => (
+                  <tr data-jwl-dow={d.dow}>
+                    <th scope="row">{d.day}</th>
+                    <td>{d.label}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+            <p class="jwl-week-foot">
+              Our third site is the Dundalk yard at Lisdoo, Newry Road, Co Louth: shop, retail
+              and grain storage. Ring{" "}
+              <a href={dundalk.phoneHref}>{dundalk.phone}</a>.
+            </p>
+          </div>
+        </div>
+
+        <div class="jwl-find">
+          <div class="jwl-find-side">
+          <figure class="jwl-figure jwl-figure-plan">
+            <img
+              src={`${media}/yard-plan.svg`}
+              alt="Plan of a merchant's yard with a shop and counter by the gate, a bagged goods store, bulk bays and a lorry in the loading lane"
+              width="960"
+              height="560"
+              loading="lazy"
+              decoding="async"
+            />
+            <figcaption>
+              Illustration: how a merchant's yard is laid out. A sketch, so do not navigate by it.
+            </figcaption>
+          </figure>
+
+          <div class="jwl-spec">
+            <h3>Before you set out</h3>
+            <dl>
+              <div>
+                <dt>Prices</dt>
+                <dd>Ring the Hilltown yard first for fertiliser, lime and feed.</dd>
+              </div>
+              <div>
+                <dt>Soil samples</dt>
+                <dd>Taken in through our stores. We collect for larger jobs.</dd>
+              </div>
+              <div>
+                <dt>Online orders</dt>
+                <dd>Pay online and collect from your local store.</dd>
+              </div>
+            </dl>
+          </div>
+          </div>
+
+          <LocalAreaMap
+            id="jwl-map"
+            kicker="Find the Hilltown yard"
+            businessName={JWL_BUSINESS.name}
+            address={hilltown.addressLines.join(", ")}
+            lat={JWL_BUSINESS.lat}
+            lon={JWL_BUSINESS.lon}
+            tone="light"
+            spanKm={27}
+            mapHref={JWL_BUSINESS.mapsHref}
+            markers={JWL_MAP_MARKERS}
+          />
+        </div>
+      </div>
+    </section>
+
+    <section class="jwl-band jwl-band-ink" id="enquire" aria-labelledby="jwl-enquire-title">
+      <div class="jwl-wrap jwl-enquire">
+        <div class="jwl-enquire-copy">
+          <h2 id="jwl-enquire-title">Send us the order of the day</h2>
+          <p>
+            A few lines is plenty: what you are after, roughly how much, and where you are. If
+            it is a price you need today, the phone is quicker.
+          </p>
+
+          <dl class="jwl-contact">
+            <div>
+              <dt>Hilltown yard</dt>
+              <dd><a href={hilltown.phoneHref}>{hilltown.phone}</a></dd>
+            </div>
+            <div>
+              <dt>Clough store</dt>
+              <dd><a href={clough.phoneHref}>{clough.phone}</a></dd>
+            </div>
+            <div>
+              <dt>General</dt>
+              <dd><a href={`mailto:${JWL_BUSINESS.generalEmail}`}>{JWL_BUSINESS.generalEmail}</a></dd>
+            </div>
+            <div>
+              <dt>Online orders</dt>
+              <dd><a href={`mailto:${JWL_BUSINESS.onlineEmail}`}>{JWL_BUSINESS.onlineEmail}</a></dd>
+            </div>
+          </dl>
+        </div>
+
+        <form class="jwl-form" data-jwl-form novalidate>
+          <div class="jwl-form-pair">
+            <label class="jwl-field">
+              <span>Your name</span>
+              <input type="text" name="name" required autocomplete="name" data-jwl-name />
+            </label>
+            <label class="jwl-field">
+              <span>Phone number or email</span>
+              <input type="text" name="contact" required autocomplete="tel" />
+            </label>
+          </div>
+
+          <div class="jwl-form-pair">
+            <label class="jwl-field">
+              <span>This is about</span>
+              <select name="need" class="jwl-select" data-jwl-form-need>
+                <option value="">A general enquiry</option>
+                {JWL_NEEDS.map((need) => (
+                  <option value={need.id}>{need.label}</option>
+                ))}
+              </select>
+            </label>
+            <label class="jwl-field">
+              <span>Store</span>
+              <select name="store" class="jwl-select" data-jwl-form-store>
+                <option value="">Either store</option>
+                <option value="hilltown">{hilltown.name}</option>
+                <option value="clough">{clough.name}</option>
+                <option value="dundalk">{dundalk.name}</option>
+              </select>
+            </label>
+          </div>
+
+          <label class="jwl-field">
+            <span>What you are after</span>
+            <textarea name="notes" rows="7" data-jwl-notes></textarea>
+          </label>
+
+          <button type="submit" class="jwl-btn jwl-btn-yellow">Prepare my enquiry</button>
+          <p class="jwl-status" role="status" aria-live="polite" data-jwl-status></p>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer class="jwl-footer">
+    <div class="jwl-wrap jwl-footer-inner">
+      <div>
+        <strong class="jwl-footer-brand">{JWL_BUSINESS.name}</strong>
+        <p>Agricultural merchants, established 1971.</p>
+        <p>{JWL_HOURS_LINE}</p>
+      </div>
+      <div class="jwl-footer-col">
+        <p><strong>Hilltown</strong> {hilltown.addressLines.join(", ")}</p>
+        <p><strong>Clough</strong> {clough.addressLines.join(", ")}</p>
+      </div>
+      <div class="jwl-footer-links">
+        <a href={hilltown.phoneHref}>Hilltown {hilltown.phone}</a>
+        <a href={clough.phoneHref}>Clough {clough.phone}</a>
+        <a href={`mailto:${JWL_BUSINESS.generalEmail}`}>{JWL_BUSINESS.generalEmail}</a>
+        <a href={JWL_BUSINESS.mapsHref} rel="noopener noreferrer">Directions to Hilltown</a>
+      </div>
+    </div>
+  </footer>
+
+  <script
+    is:inline
+    define:vars={{
+      JWL_NEEDS,
+      JWL_TOWNS,
+      JWL_SITES,
+      JWL_HOURS,
+      JWL_HOURS_LINE,
+      JWL_GENERAL: JWL_BUSINESS.generalEmail,
+      JWL_ONLINE: JWL_BUSINESS.onlineEmail,
+    }}
+  >
+    (() => {
+      const $ = (sel, root) => (root || document).querySelector(sel);
+      const $$ = (sel, root) => [...(root || document).querySelectorAll(sel)];
+      const calm = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      const goTo = (id) => {
+        const el = document.getElementById(id);
+        if (el) el.scrollIntoView({ behavior: calm ? "auto" : "smooth", block: "start" });
+      };
+
+      const state = { needId: "", townId: "" };
+
+      const needInputs = $$("[data-jwl-need]");
+      const townSelect = $("[data-jwl-town]");
+      const slip = $("[data-jwl-slip]");
+      const prefillBtn = $("[data-jwl-prefill]");
+      const out = {};
+      $$("[data-jwl-out]").forEach((el) => { out[el.dataset.jwlOut] = el; });
+      const notesField = $("[data-jwl-notes]");
+      const formNeed = $("[data-jwl-form-need]");
+      const formStore = $("[data-jwl-form-store]");
+
+      const needById = (id) => JWL_NEEDS.find((n) => n.id === id);
+      const townById = (id) => JWL_TOWNS.find((t) => t.id === id);
+
+      /* ---------- store clock, always on Co Down time ---------- */
+      const DOW = { Sun: 0, Mon: 1, Tue: 2, Wed: 3, Thu: 4, Fri: 5, Sat: 6 };
+      const storeNow = () => {
+        try {
+          const parts = new Intl.DateTimeFormat("en-GB", {
+            timeZone: "Europe/London",
+            weekday: "short",
+            hour: "2-digit",
+            minute: "2-digit",
+            hour12: false,
+          }).formatToParts(new Date());
+          const get = (type) => (parts.find((p) => p.type === type) || {}).value || "";
+          const dow = DOW[get("weekday")];
+          const mins = (Number(get("hour")) % 24) * 60 + Number(get("minute"));
+          if (dow === undefined || Number.isNaN(mins)) throw new Error("clock");
+          return { dow, mins };
+        } catch (err) {
+          const d = new Date();
+          return { dow: d.getDay(), mins: d.getHours() * 60 + d.getMinutes() };
+        }
+      };
+      const clock = (mins) => {
+        const h = Math.floor(mins / 60);
+        const m = mins % 60;
+        const h12 = h % 12 === 0 ? 12 : h % 12;
+        return `${h12}${m ? `.${String(m).padStart(2, "0")}` : ""}${h < 12 ? "am" : "pm"}`;
+      };
+      const openLine = () => {
+        const now = storeNow();
+        const today = JWL_HOURS.find((d) => d.dow === now.dow);
+        if (today && now.mins >= today.open && now.mins < today.close) {
+          return { open: true, text: `Open now until ${clock(today.close)}` };
+        }
+        if (today && now.mins < today.open) {
+          return { open: false, text: `Closed just now. Opens today at ${clock(today.open)}` };
+        }
+        for (let step = 1; step <= 7; step += 1) {
+          const next = JWL_HOURS.find((d) => d.dow === (now.dow + step) % 7);
+          if (next) {
+            return {
+              open: false,
+              text: `Closed just now. Opens ${step === 1 ? "tomorrow" : next.day} at ${clock(next.open)}`,
+            };
+          }
+        }
+        return { open: false, text: "" };
+      };
+
+      /* ---------- routing ---------- */
+      const route = () => {
+        const need = needById(state.needId);
+        const town = townById(state.townId);
+        if (!need || !town) return null;
+        const nearest = JWL_SITES[town.site];
+        /* Prices for fertiliser, lime and feed are quoted from Hilltown only. */
+        const site = need.priceFromHilltown ? JWL_SITES.hilltown : nearest;
+        let also = "";
+        if (need.priceFromHilltown && nearest.id !== "hilltown") {
+          also = `${need.hilltownNote} Your nearest store is the ${nearest.name} on ${nearest.phone}.`;
+        } else if (need.id === "online" && nearest.id !== "hilltown") {
+          also = need.hilltownNote || "";
+        } else if (town.id === "elsewhere") {
+          also = "We service and supply Northern Ireland and the Republic of Ireland, so start with our Hilltown headquarters.";
+        }
+        return { need, town, site, nearest, also };
+      };
+
+      const show = (el, text) => {
+        if (!el) return;
+        el.textContent = text || "";
+        el.hidden = !text;
+      };
+
+      const syncChecked = () => {
+        needInputs.forEach((input) => {
+          input.checked = input.value === state.needId;
+          const label = input.closest("label");
+          if (label) label.classList.toggle("is-on", input.checked);
+        });
+      };
+
+      const render = () => {
+        syncChecked();
+        if (townSelect && townSelect.value !== state.townId) townSelect.value = state.townId;
+        const r = route();
+        if (slip) slip.classList.toggle("is-routed", Boolean(r));
+        if (prefillBtn) prefillBtn.disabled = !r;
+
+        if (!r) {
+          const need = needById(state.needId);
+          const town = townById(state.townId);
+          show(out.kicker, "Counter slip");
+          show(
+            out.site,
+            need ? "Now pick your nearest town" : town ? "Now pick what you need" : "Pick a need and a town",
+          );
+          if (out["phone-row"]) out["phone-row"].hidden = true;
+          show(
+            out.hours,
+            need
+              ? `${need.label}: one more answer and we will name the store and its number.`
+              : "Two answers and we will name the store, its number and what to do next.",
+          );
+          show(out.step, "");
+          show(out.also, "");
+          return;
+        }
+
+        show(out.kicker, r.need.counter);
+        show(out.site, r.site.name);
+        if (out.phone) {
+          out.phone.textContent = r.site.phone;
+          out.phone.setAttribute("href", r.site.phoneHref);
+          out.phone.setAttribute("aria-label", `Ring the ${r.site.name} on ${r.site.phone}`);
+        }
+        if (out["phone-row"]) out["phone-row"].hidden = false;
+        if (r.site.hasHours) {
+          const status = openLine();
+          show(out.hours, `${JWL_HOURS_LINE}. ${status.text}.`);
+          if (slip) slip.classList.toggle("is-open", status.open);
+        } else {
+          show(out.hours, "Shop, retail and grain storage. Ring the yard for its opening times.");
+          if (slip) slip.classList.remove("is-open");
+        }
+        show(out.step, r.need.step);
+        show(out.also, r.also);
+      };
+
+      const pickNeed = (id) => {
+        state.needId = id;
+        render();
+      };
+
+      needInputs.forEach((input) => {
+        input.addEventListener("change", () => { if (input.checked) pickNeed(input.value); });
+      });
+      if (townSelect) {
+        townSelect.addEventListener("change", () => {
+          state.townId = townSelect.value;
+          render();
+        });
+      }
+
+      /* ---------- hand-offs from the board and bands ---------- */
+      $$("[data-jwl-pick-need]").forEach((link) => {
+        link.addEventListener("click", (ev) => {
+          ev.preventDefault();
+          pickNeed(link.dataset.jwlPickNeed);
+          goTo("router");
+          if (townSelect) window.setTimeout(() => townSelect.focus({ preventScroll: true }), calm ? 0 : 520);
+        });
+      });
+
+      /* ---------- prefill the enquiry ---------- */
+      const slipText = () => {
+        const r = route();
+        if (!r) return "";
+        const lines = [
+          "COUNTER SLIP",
+          `Need: ${r.need.label}`,
+          `Nearest town: ${r.town.label}`,
+          `Routed to: ${r.site.name}, ${r.need.counter.toLowerCase()} (${r.site.phone})`,
+        ];
+        if (r.nearest.id !== r.site.id) lines.push(`Nearest store: ${r.nearest.name}`);
+        lines.push("", "What I am after and roughly how much:", "");
+        return lines.join("\n");
+      };
+
+      if (prefillBtn) {
+        prefillBtn.addEventListener("click", () => {
+          const r = route();
+          if (!r) return;
+          if (formNeed) formNeed.value = r.need.id;
+          if (formStore) formStore.value = r.nearest.id;
+          if (notesField) notesField.value = slipText();
+          goTo("enquire");
+          const nameField = $("[data-jwl-name]");
+          if (nameField) window.setTimeout(() => nameField.focus({ preventScroll: true }), calm ? 0 : 520);
+        });
+      }
+
+      /* ---------- stores band: open line and today's row ---------- */
+      const status = openLine();
+      $$("[data-jwl-open-line]").forEach((el) => {
+        el.textContent = status.text ? `${status.text}.` : "";
+        el.classList.toggle("is-open", status.open);
+      });
+      const todayRow = $(`[data-jwl-dow="${storeNow().dow}"]`);
+      if (todayRow) {
+        todayRow.classList.add("is-today");
+        const head = $("th", todayRow);
+        if (head) {
+          const tag = document.createElement("em");
+          tag.textContent = "Today";
+          head.appendChild(tag);
+        }
+      }
+
+      render();
+
+      /* ---------- enquiry form ---------- */
+      const form = $("[data-jwl-form]");
+      const statusEl = $("[data-jwl-status]");
+      if (form) {
+        form.addEventListener("submit", (e) => {
+          e.preventDefault();
+          if (!form.reportValidity()) return;
+          const fd = new FormData(form);
+          const name = String(fd.get("name") || "").trim();
+          const need = needById(String(fd.get("need") || ""));
+          const site = JWL_SITES[String(fd.get("store") || "")];
+          const notes = String(fd.get("notes") || "").trim();
+          const to = need && need.id === "online" ? JWL_ONLINE : JWL_GENERAL;
+          const about = need ? need.label : "General enquiry";
+          const subject = `${about}${site ? `, ${site.name}` : ""} (${name})`;
+          const body = [
+            `Name: ${name}`,
+            `Contact: ${String(fd.get("contact") || "").trim()}`,
+            `About: ${about}`,
+            `Store: ${site ? site.name : "Either store"}`,
+            "",
+            notes || "No further details added.",
+          ].join("\n");
+
+          const ev = new CustomEvent("mm:enquiry", {
+            cancelable: true,
+            detail: {
+              to,
+              subject,
+              body,
+              url: `mailto:${to}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`,
+            },
+          });
+          const notHandled = window.dispatchEvent(ev);
+          if (notHandled && statusEl) {
+            statusEl.textContent = `Your enquiry is ready for ${to}. For a price today, ring the Hilltown yard on ${JWL_SITES.hilltown.phone}.`;
+          }
+        });
+      }
+    })();
+  </script>
+</ConceptLayout>

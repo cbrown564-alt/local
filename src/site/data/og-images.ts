@@ -17,6 +17,12 @@ export function transformationOgImage(slug: string): string {
     before-and-after transformation cards. Explicit string literals allow
     tools/check/check-public-assets.mjs to verify every asset. */
 export const conceptOgCards: Record<string, string> = {
+  // Wave 14 NMDDC concepts
+  "mourne-textiles": "/media/og/mourne-textiles.jpg",
+  "killowen-distillery": "/media/og/killowen-distillery.jpg",
+  "joseph-walls": "/media/og/joseph-walls.jpg",
+  "sheepbridge-newry": "/media/og/sheepbridge-newry.jpg",
+  "mayobridge-kennels": "/media/og/mayobridge-kennels.jpg",
   // Wave 13 NMDDC concepts (10)
   "seaforde-gardens": "/media/og/seaforde-gardens.jpg",
   "cranfield-alpacas": "/media/og/cranfield-alpacas.jpg",

@@ -3763,3 +3763,45 @@ Wave 13 ships no generated raster imagery, no photography and no image-model out
 - `public/media/concepts/g-smyth-boats/hull-section.svg` — twin-hull and single-hull cross-sections; inlined in the comparator. Schematic, not design sections.
 - `public/media/concepts/g-smyth-boats/build-cutaway.svg` — cutaway layered by build stage (mouldings, structure, sail-away); inlined in the build-level selector. Schematic.
 - `public/media/concepts/g-smyth-boats/harbour-plan.svg` — Kilkeel harbour plan with the yard marked; find-us band. Not to scale, not for navigation; the yard's position on the quay is schematic.
+
+## Wave 14 — NMDDC Illustrated Concept Wave (10–11 December 2026)
+
+Wave 14 ships no generated raster imagery, no photography and no image-model output. Every asset below is a hand-authored SVG illustration written as markup in the coding sessions of 10–11 December 2026. No image model, tracing source or third-party artwork was used. They are placeholders standing in until each business supplies photography, and layouts and likenesses are stylised, not surveyed or drawn from life. Disclosed visibly on every concept in the `ConceptLayout` `bannerNote` and in on-page "Illustration: …" captions.
+
+### Mourne Textiles (`mourne-textiles`, Rostrevor)
+
+- `public/media/concepts/mourne-textiles/swatch-herringbone.svg` — charcoal and cream herringbone tile; hero grid cell. Generic weave pattern, not a reproduction of any Mourne Textiles cloth.
+- `public/media/concepts/mourne-textiles/swatch-tweed.svg` — oatmeal twill with rust, mustard, slate and charcoal flecks; hero grid cell. Generic tweed, not a named product or colourway.
+- `public/media/concepts/mourne-textiles/swatch-check.svg` — cream cloth with charcoal, mustard and rust check; hero grid cell. Generic check, not the Mourne Check design.
+- `public/media/concepts/mourne-textiles/swatch-plain.svg` — slate and cream plain weave; hero grid cell. Schematic over-one-under-one diagram, not to scale.
+- `public/media/concepts/mourne-textiles/handloom.svg` — side-elevation line drawing of a floor loom with bench; workshops band. Generic stylised loom, not a survey of the mill's looms.
+- `public/media/concepts/mourne-textiles/shuttle.svg` — boat shuttle from above with bobbins; story band. Generic stylised tools, not the mill's own equipment.
+
+### Killowen Distillery (`killowen-distillery`, Rostrevor)
+
+- `public/media/concepts/killowen-distillery/pot-still.svg` — line illustration of a flame-fired copper pot still on a brick firebox with lyne arm, worm tub and spirit can; inlined in the hero. Generic sketch of the method, not to scale, not a likeness of the distillery's stills or premises.
+- `public/media/concepts/killowen-distillery/worm-tub-section.svg` — numbered cross-section of a worm tub with copper coil in water; inlined in the stills band. Schematic, not to scale, not the real equipment.
+- `public/media/concepts/killowen-distillery/cask-ends.svg` — three cask heads, pale to dark oak; spirits band. Generic casks, not the distillery's own.
+- `public/media/concepts/killowen-distillery/bottle-row.svg` — four plain bottle silhouettes and a small can on a shelf; spirits band. Generic shapes, no real labels, bottles or logo.
+
+### Joseph Walls (`joseph-walls`, Hilltown)
+
+- `public/media/concepts/joseph-walls/bag-stack.svg` — green, kraft and yellow unbranded bags on two pallets with a sack truck; hero. Generic stock, no real brands or products, not the real store.
+- `public/media/concepts/joseph-walls/soil-auger.svg` — cross-section of an auger in grass and soil, a sample bag and a W walking pattern; soil band. Schematic, no depths or figures, not a sampling protocol.
+- `public/media/concepts/joseph-walls/ear-tags.svg` — flag tag, button tag, stick reader and a tagged ear; tag sheet. Generic pictogram, not Shearwell product artwork, no real tag numbers.
+- `public/media/concepts/joseph-walls/yard-plan.svg` — plan of a merchant's yard (counter, bagged goods, bulk bays, loading lane, lorry, gate); stores band. Generic layout, not to scale, not a survey of Hilltown or Clough.
+
+### The Sheepbridge Family Entertainment Centre (`sheepbridge-newry`, Newry)
+
+- `public/media/concepts/sheepbridge-newry/lane-hero.svg` — one-point-perspective glow lanes with ten pins, lane arrows, lit gutters and a ball; inlined full-bleed in the hero. Generic lane scene, not a survey or likeness of the Sheepbridge hall, not to scale.
+- `public/media/concepts/sheepbridge-newry/ball-and-pin.svg` — ball rolling at two pins; bowling card. Generic pictogram.
+- `public/media/concepts/sheepbridge-newry/blaster.svg` — laser-tag blaster with beam and ringed planet; laser tag card. Generic pictogram, not their equipment.
+- `public/media/concepts/sheepbridge-newry/vr-headset.svg` — headset over a grid; VR card. Generic pictogram, not a product drawing.
+- `public/media/concepts/sheepbridge-newry/pin-deck.svg` — top-view ten-pin rack beside score frames; parties band. Generic motif, not a real scorecard.
+
+### Mayobridge Kennels (`mayobridge-kennels`, Mayobridge)
+
+- `public/media/concepts/mayobridge-kennels/dog-at-rest.svg` — dog silhouette asleep on a round bed by a window; dog boarding card. Generic dog and room, not a real animal or the real premises.
+- `public/media/concepts/mayobridge-kennels/cat-at-rest.svg` — cat silhouette curled on a cushion on a shelf; cattery card. Generic cat and setting, not the real cattery.
+- `public/media/concepts/mayobridge-kennels/kennel-plan.svg` — overhead sketch of a kennel with bed, bowls, radiator, ball and paw trail; dog boarding card. Invented layout, not to scale, not a plan of the real kennels.
+- `public/media/concepts/mayobridge-kennels/stay-kit.svg` — lead, bowl and folded bedding pictograms; "Bringing your own" card. Generic objects.
