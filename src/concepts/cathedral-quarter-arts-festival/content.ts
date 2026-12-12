@@ -1,25 +1,22 @@
 /*
  * Cathedral Quarter Arts Festival (CQAF), Belfast — Wave 15 concept.
  *
- * Every fact here is search-index verified (11 December 2026) against the
- * festival's own domain (cqaf.com: about, history, info, festival venues and
- * the CQAF 2026 strand pages), cross-checked with the Charity Commission NI /
- * OpenCharities record 102275, Belfast City Council's event listing and Discover
- * NI. The festival's site could not be read live from this container.
+ * Live-read verified on 12 December 2026 directly against cqaf.com (/, /info/,
+ * /history/, /about/, /cqaf-2026-home/, /festival-venues/) and postcode
+ * BT1 1LU confirmed via api.postcodes.io (54.600253, -5.927401, Belfast).
+ * Cross-checked with CCNI (NIC102275) and Companies House (NI039697).
  *
- * Rulings (full detail in the coordinator report):
- * - Venue notes describe the 2026 festival (29 April – 10 May 2026) in the past
- *   tense. Nothing from 2026 is offered as upcoming.
- * - CQAF 2027 dates are not published: none are given. The index shows an
- *   "OTL 2027" homepage with January listings, but individual 2027 events were
- *   not cross-confirmed, so no 2027 event, date or price is listed.
- * - Golden Thread Gallery and Ulster Sports Club appear in 2026 listings, but
- *   their current street locations were not confirmed (Golden Thread has
- *   announced a move), so they sit in the "further afield" list with no address.
- * - Typhoid Mary is listed at two different venues across pages: left off.
- * - Prices and Ticketsolve booking links are left to the live box office.
- * - The own site gives sean@cqaf.com for general enquiries; info@cqaf.com is only
- *   on a third-party listing, so the note goes to sean@cqaf.com.
+ * Live-verified updates:
+ * - Out to Lunch 2027 is live on cqaf.com, opening Friday 8 January 2027
+ *   (weekday afternoon shows serve a hot lunch on entry — arrive by 1.00pm;
+ *   no lunch on Saturday/Sunday shows).
+ * - info@cqaf.com is published live in the header/footer across cqaf.com
+ *   alongside sean@cqaf.com (general enquiries on /info/) and aoife@cqaf.com
+ *   (accessibility).
+ * - Online booking via cqaf.com carries no handling charge and accepts mobile
+ *   confirmation; Visit Belfast Centre is at 8–10 Donegall Square North.
+ * - CQAF 2027 May dates are not yet published (/info/ still carries a stale
+ *   May 2018 line). Venue notes describe CQAF 2026 in the past tense.
  */
 
 export const CQF_CONTACT = {
@@ -28,8 +25,10 @@ export const CQF_CONTACT = {
   addressLines: ["Unit 8, Northern Whig House", "3 Bridge Street", "Belfast BT1 1LU"],
   phone: "028 9023 2403",
   phoneHref: "tel:+442890232403",
-  email: "sean@cqaf.com",
-  emailHref: "mailto:sean@cqaf.com",
+  email: "info@cqaf.com",
+  emailHref: "mailto:info@cqaf.com",
+  generalEmail: "sean@cqaf.com",
+  accessEmail: "aoife@cqaf.com",
   charity: "NIC102275",
   company: "NI039697",
   boxOfficePhone: "028 9024 6609",

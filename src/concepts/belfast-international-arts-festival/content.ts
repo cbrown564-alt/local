@@ -1,25 +1,20 @@
 /* Belfast International Arts Festival: typed facts for the off-season front door.
  *
- * Sources (search-index extracts of belfastinternationalartsfestival.com, read
- * 11 December 2026, cross-checked with the NI charity register via
- * opencharities.uk / findthatcharity.uk, Companies House aggregators, the
- * Ulster Museum listing and Irish News coverage). The organisation's own site
- * could not be live-read from the build container.
+ * Live-read verified on 12 December 2026 directly against
+ * belfastinternationalartsfestival.com (/, /about-us/, /contact-us/,
+ * /2026-festival/, /2026-festival/accessibility-information/, /support-us/,
+ * /plan-your-visit/, /volunteer-biaf26/, /biaf-unveils-2026-programme/,
+ * /event/145th-royal-ulster-academy-exhibition/) and postcode BT1 1FF
+ * confirmed via api.postcodes.io (54.602362, -5.930962, Belfast).
  *
- * Rulings kept out of guest copy:
- * - Edition ordinal: the About page and homepage disagree (63rd / 64th), so
- *   no ordinal is used anywhere.
- * - 2026 start date: the programme cover says 14 October, one festival page
- *   says 13 October; the page says "mid-October" and only the verified close,
- *   8 November 2026, is given as a date.
- * - Opening and closing acts disagree between sources; neither is claimed.
- * - Venue count: "30" (homepage) vs "more than 30" (About); the page says
- *   "around 30".
- * - Visit Belfast box office email differs between pages (ticketing@ vs
- *   info@), so only the telephone number and Welcome Centre are given.
- * - The 2025 access line (028 9521 9740) is from a dated guide; left off.
- * - Named staff contacts for fundraising and community tickets are routed via
- *   the general enquiries address and addressed to the role instead.
+ * Live-verified updates:
+ * - 64th edition ran 14 October – 8 November 2026 (confirmed across homepage,
+ *   2026 festival page, Plan Your Visit, Volunteer #BIAF26 and launch release;
+ *   About Us still carries a stale "63rd" typo).
+ * - Visit Belfast box office email confirmed as ticketing@visitbelfast.com on
+ *   both Contact Us and Accessibility Info 2026.
+ * - Contact page explicitly states BIAF is a curated programme and does not
+ *   accept unsolicited proposals for events — artist route updated accordingly.
  * - No 2027 dates are published; none are implied.
  */
 
@@ -46,6 +41,7 @@ export const BIAF_CONTACT = {
     name: "Visit Belfast box office",
     place: "Visit Belfast Welcome Centre, 9 Donegall Square North, Belfast BT1 5GB",
     phone: "028 9024 6609",
+    email: "ticketing@visitbelfast.com",
   },
 };
 
@@ -57,7 +53,7 @@ export const BIAF_STILL_ON = {
   where: "Ulster Museum, Belfast",
   until: "Sunday 3 January 2027",
   untilShort: "3 Jan 2027",
-  body: "Work by Academy members, invited artists and artists selected through open submission. Part of our 2026 programme, and still on view into the new year.",
+  body: "Work by Academy members, invited artists and artists selected through open submission. Part of our 2026 programme, open Tuesday to Sunday 10am–5pm into the new year.",
   admission: "Free admission",
 };
 
@@ -118,7 +114,7 @@ export const BIAF_ROUTES: BiafRoute[] = [
     summary:
       "Our next programme has not been announced yet. Until it is, the e-newsletter is the best way to hear about events, and the Royal Ulster Academy exhibition is still on at the Ulster Museum.",
     points: [
-      "During the festival, tickets are sold through the Visit Belfast box office at the Welcome Centre on Donegall Square North, 028 9024 6609. Some events at partner venues are booked with the venue.",
+      "During the festival, tickets are sold through the Visit Belfast box office at the Welcome Centre on Donegall Square North (028 9024 6609, ticketing@visitbelfast.com). Some events at partner venues are booked with the venue.",
       "Embrace, our free programme, brings free events, workshops and artist talks to each festival.",
     ],
     channels: [newsletter, enquiries],
@@ -213,16 +209,16 @@ export const BIAF_ROUTES: BiafRoute[] = [
     label: "Artist, company or producer",
     short: "Artist",
     addressee: "the festival team",
-    subject: "Introducing our work",
+    subject: "Artist opportunities and calls",
     summary:
-      "When we have a call for artists or participants, we publish it on our news pages and in our e-newsletter. In 2025 we sought dancers for a new work.",
+      "Belfast International Arts Festival is a curated programme and does not accept unsolicited proposals for events. Any open artist calls, residencies or showcase opportunities are published on our news pages and e-newsletter.",
     points: [
-      "To introduce your work or your company, write to us with a short description and links.",
-      "The Royal Ulster Academy runs its own open submission for the Annual Exhibition shown in our programme. Apply through the Academy.",
+      "Join our e-newsletter to hear first when artist calls, residencies or International Showcase announcements open.",
+      "The Royal Ulster Academy runs its own open submission for the Annual Exhibition shown in our programme. Apply directly through the Academy.",
     ],
     channels: [newsletter, enquiries],
-    ask: "I would like to introduce my work to the festival team.",
-    prompts: ["Who we are and what we make:", "Links (video, website):", "Where we are based:"],
+    ask: "Could you let me know about upcoming artist calls, residencies or International Showcase opportunities?",
+    prompts: ["My practice or company:", "Where I am based:"],
   },
   {
     id: "venue",
@@ -341,9 +337,10 @@ export const BIAF_ACCESS: BiafAccess[] = [
 /* ---------- The 2026 festival, as a past edition ---------- */
 
 export const BIAF_2026 = {
-  when: "Mid-October to 8 November 2026",
+  when: "14 October – 8 November 2026",
+  edition: "64th",
   events: "200+",
-  venues: "around 30",
+  venues: "over 30",
   strands: [
     { name: "Theatre & Dance", note: "New work and visiting companies across the city's stages." },
     { name: "Music", note: "From Senegal to the Ulster Hall." },

@@ -1,20 +1,21 @@
 /* Belfast TradFest / Belfast Summer School of Traditional Music (Belfast).
  *
- * Search-index verified, 11 December 2026 (the organisation's own sites,
- * belfasttradfest.com and belfasttraditionalmusic.com, could not be live-read
- * from the build container). Class names, levels, ages and 2026 timetable
- * slots come from the indexed "Summer School 2026" masterclass page and FAQ.
+ * Live-read verified on 12 December 2026 directly against belfasttradfest.com
+ * (/, /masterclass, /faqs, /who-we-are, /bursary-sponsorship, /group-bookings,
+ * /accommodation; belfasttraditionalmusic.com 301-redirects here) and postcode
+ * BT15 1AP confirmed via api.postcodes.io (54.604829, -5.929645, Belfast).
  *
- * Rulings (see the wave shortlist for the full record):
- * - 2027 festival/summer-school dates: the private register reads 25 July to
- *   1 August 2027 from the homepage, but the search index only shows
- *   "August 2027". Sources disagree, so no 2027 day range is printed.
- * - Fees: indexed pages give £65 to £159 (rising to £199), a flat £99 and
- *   £150 per class for different years. None is confirmed for 2027, so no
- *   fee is printed; the finder ends in an enquiry instead.
- * - Telephone 028 9031 4981 and 173 University Street appear only on a
- *   third-party charity mirror, not on the organisation's own pages: left off.
- * - Tutors for 2027 are not announced; 2026 tutors are not listed as current.
+ * Live-verified 2027 updates:
+ * - 9th edition festival dates: Sun 25 July – Sun 1 August 2027.
+ * - Summer School 2027: Mon 26 – Fri 30 July 2027 at Ulster University Belfast
+ *   campus (McCracken Building registration Mon 9am morning / 1pm afternoon).
+ * - 2027 Masterclass fees live on /masterclass: Early Bird £99 (until 5 Jan
+ *   2027, 5pm GMT), Standard £169 (until 30 April), Late Rate £199 (from 1 May).
+ * - Bursary sponsorship: £150 (1 student) to £2,000 (15 students).
+ * - Scale on /who-we-are: over 50,000 attendees annually, 1,100+ Summer School
+ *   participants, 100+ annual bursaries; produces St. Patrick's Music Festival
+ *   for Belfast City Council.
+ * - 2027 masterclass list updated to include live morning & afternoon options.
  */
 
 export const BTF_CONTACT = {
@@ -25,6 +26,18 @@ export const BTF_CONTACT = {
   emailHref: "mailto:info@belfasttradfest.com",
   campus: "Ulster University, Belfast campus",
   campusAddress: "McCracken Building, 2–24 York Street, Belfast BT15 1AP",
+} as const;
+
+export const BTF_2027 = {
+  edition: "9th edition",
+  festivalDates: "25 July – 1 August 2027",
+  schoolDates: "Monday 26 – Friday 30 July 2027",
+  earlyBird: "£99 until 5 January 2027 (5pm GMT)",
+  standardFee: "£169 until 30 April",
+  lateFee: "£199 from 1 May",
+  bursarySponsor: "From £150 per student",
+  attendees: "50,000+",
+  participants: "1,100+",
 } as const;
 
 export type BtfLevel = "beginner" | "all" | "developing";
@@ -60,11 +73,12 @@ export const BTF_PLAYS: BtfPlay[] = [
   { id: "harp", label: "Harp" },
   { id: "concertina", label: "Concertina" },
   { id: "accordion", label: "Button accordion" },
-  { id: "pipes", label: "Uilleann pipes" },
-  { id: "bodhran", label: "Bodhrán" },
+  { id: "pipes", label: "Pipes (Uilleann / Highland / Smallpipes)" },
+  { id: "bodhran", label: "Bodhrán & Snare" },
+  { id: "accompaniment", label: "Guitar, Piano & Mandolin" },
   { id: "song", label: "Singing" },
   { id: "dance", label: "Dancing" },
-  { id: "mixed", label: "Another instrument" },
+  { id: "mixed", label: "Ensemble, Strings & Other" },
 ];
 
 export const BTF_CLASSES: BtfClass[] = [
@@ -150,31 +164,67 @@ export const BTF_CLASSES: BtfClass[] = [
     blurb: "Tunes and style on the button box for intermediate and advanced players.",
   },
   {
+    id: "pipes-beginners",
+    name: "Beginners Bagpipes",
+    plays: ["pipes"],
+    level: "beginner",
+    minAge: null,
+    session: "morning",
+    blurb: "Highland bagpipes for beginners, no experience necessary.",
+  },
+  {
     id: "pipes",
     name: "Uilleann Pipes",
     plays: ["pipes"],
     level: "developing",
     minAge: null,
     session: "morning",
-    blurb: "Tunes and style for intermediate and advanced pipers.",
+    blurb: "Tunes and style for intermediate and advanced uilleann pipers.",
+  },
+  {
+    id: "highland-pipes",
+    name: "Highland Bagpipes & Smallpipes",
+    plays: ["pipes"],
+    level: "developing",
+    minAge: null,
+    session: "morning",
+    blurb: "Separate morning classes for Highland bagpipes and smallpipes (2+ years' experience).",
   },
   {
     id: "bodhran-beginners",
-    name: "Bodhrán for Beginners",
+    name: "Beginners Bodhrán",
     plays: ["bodhran"],
     level: "beginner",
     minAge: null,
-    session: "afternoon",
-    blurb: "The bodhrán from the first beat, for complete beginners.",
+    session: "morning",
+    blurb: "Morning and afternoon beginner classes; bodhráns provided if needed.",
   },
   {
     id: "bodhran",
-    name: "Bodhrán",
+    name: "Bodhrán & Snare Drum",
     plays: ["bodhran"],
     level: "developing",
     minAge: null,
-    session: null,
-    blurb: "For intermediate and advanced bodhrán players.",
+    session: "morning",
+    blurb: "Intermediate and advanced classes in bodhrán and pipe-band snare drum.",
+  },
+  {
+    id: "accompaniment-guitar",
+    name: "Guitar & Mandolin / Bouzouki",
+    plays: ["accompaniment"],
+    level: "developing",
+    minAge: null,
+    session: "morning",
+    blurb: "Guitar accompaniment (morning and afternoon) plus morning Mandolin / Bouzouki.",
+  },
+  {
+    id: "piano",
+    name: "Piano Accompaniment",
+    plays: ["accompaniment"],
+    level: "developing",
+    minAge: null,
+    session: "morning",
+    blurb: "Morning and afternoon sessions for pianists with 2+ years' playing (no prior trad experience required; bring your own keyboard).",
   },
   {
     id: "singing",
@@ -224,13 +274,30 @@ export const BTF_CLASSES: BtfClass[] = [
   },
   {
     id: "mixed",
-    name: "Mixed Instruments",
+    name: "Mixed Instruments (18+)",
     plays: ["mixed"],
-    level: "all",
-    levelAsk: true,
+    level: "developing",
     minAge: 18,
-    session: null,
-    blurb: "A class for adult players across instruments.",
+    session: "morning",
+    blurb: "Adults-only morning class for intermediate and advanced players across instruments.",
+  },
+  {
+    id: "strings-composing",
+    name: "Cello & Viola in Trad / Composing",
+    plays: ["mixed"],
+    level: "developing",
+    minAge: null,
+    session: "morning",
+    blurb: "Morning masterclasses for bowed strings in traditional music and Composing in the Tradition.",
+  },
+  {
+    id: "ensemble",
+    name: "Traditional Music Ensemble (12+)",
+    plays: ["mixed"],
+    level: "developing",
+    minAge: 12,
+    session: "afternoon",
+    blurb: "Afternoon ensemble playing for intermediate and advanced musicians aged 12 and over.",
   },
 ];
 
@@ -268,10 +335,10 @@ export const BTF_LEVEL_LABEL: Record<BtfLevel, string> = {
 };
 
 export const BTF_ASKS: BtfOption[] = [
-  { id: "dates", label: "Tell me when 2027 registration opens" },
-  { id: "bursary", label: "Ask about a bursary" },
-  { id: "family", label: "Ask about family places" },
-  { id: "stay", label: "Ask about accommodation" },
+  { id: "dates", label: "Book or ask about 2027 Early Bird (£99 until 5 Jan)" },
+  { id: "bursary", label: "Ask about a bursary place" },
+  { id: "family", label: "Ask about group or family bookings" },
+  { id: "stay", label: "Hear when 2027 campus accommodation opens" },
 ];
 
 export const BTF_TOPICS = [

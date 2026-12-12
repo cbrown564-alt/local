@@ -1,21 +1,31 @@
-/* Open House Festival, Bangor. Facts are search-index verified against
-   openhousefestival.com (about, court-house, walled-garden, ward-park,
-   seaside-revival, visitor-information, volunteer pages and the volunteer
-   handbook PDF) and cross-checked with CCNI / the 2024-25 trustees' report,
-   Visit Ards and North Down and the National Lottery project listing,
-   11 December 2026. Rulings live in the wave shortlist, not on the page:
-   - No phone number: the only number (028 9148 2053) comes from tourism
-     listings, not the charity's own pages. Email only.
-   - No programme items or dates: the 2026 festival (1-31 August) and its
-     Picnic in the Park Sundays have passed and no 2027 dates are published.
-   - No venue-hire offer: no hire terms, rooms for hire or prices were found.
-   - The volunteer coordinator's personal address is not used; info@ only. */
+/* Open House Festival, Bangor. Live-read verified on 12 December 2026 directly
+   against openhousefestival.com (/, /about-the-festival/, /court-house/,
+   /volunteers/, /visitor-information/, /upcoming-events/) and courthousebangor.com
+   (/, /about/, /events/, /venue-info/), plus postcode BT20 5ED confirmed via
+   api.postcodes.io (54.663981, -5.666989, Ards and North Down).
+
+   Live-verified additions:
+   - Phone 028 9148 2053 and info@courthousebangor.com published directly on
+     courthousebangor.com (The Court House's own active venue site, running
+     live Dec 2026 – June 2027 shows).
+   - boxoffice@openhousefestival.com confirmed on openhousefestival.com/court-house/.
+   - Three indoor rooms confirmed on courthousebangor.com/venue-info/: Court
+     Room, Drawing Room, Open Arms (plus Courtyard). No public venue-hire page.
+   - JAM Cards & Sunflower Lanyards welcomed; Twickets official resale partner;
+     Ticketsolve ticketing; advertised prices include booking fees; Volunteer
+     Handbook updated June 2026. */
 
 export const OHF_CONTACT = {
   businessName: "Open House Festival",
   legalName: "Open House Festival Limited",
   email: "info@openhousefestival.com",
   emailHref: "mailto:info@openhousefestival.com",
+  boxOfficeEmail: "boxoffice@openhousefestival.com",
+  boxOfficeEmailHref: "mailto:boxoffice@openhousefestival.com",
+  courtHouseEmail: "info@courthousebangor.com",
+  courtHouseHref: "https://courthousebangor.com/",
+  phone: "028 9148 2053",
+  phoneHref: "tel:+442891482053",
   venue: "The Court House",
   street: "16 Quay Street",
   town: "Bangor",
@@ -40,19 +50,19 @@ export const OHF_VENUES: OhfVenue[] = [
     name: "The Court House",
     kicker: "All year · 16 Quay Street",
     image: {
-      src: "/media/concepts/open-house-festival/tickets-and-glass.svg",
-      alt: "Illustration of two show tickets, a glass and a microphone on a wooden bar under festoon lights",
-      caption: "Illustration: tickets and a glass on a bar",
-      width: 800,
-      height: 560,
+      src: "/media/concepts/open-house-festival/bar-pint-tickets.jpg",
+      alt: "Freshly poured amber craft ale glass beside two vintage admission stubs and a chrome stage microphone on a dark-oak venue bar under blurred festoon lights",
+      caption: "Visualisation: tickets, pint and mic on the bar",
+      width: 1152,
+      height: 864,
     },
     lead:
-      "Our own venue, on the seafront opposite the McKee Clock. Live music, comedy, film, theatre, spoken word, food and drink, with free and ticketed events through the year.",
+      "Our own year-round venue on the seafront opposite the McKee Clock, across three indoor rooms — the Court Room, Drawing Room and Open Arms. Live music, comedy, film, theatre, spoken word, food and drink.",
     facts: [
-      { label: "Seats or standing", text: "Shows here can be seated, standing or a mix of both. Each event listing says which." },
-      { label: "The bar", text: "The Court House is fully licensed." },
-      { label: "Parking", text: "There is plenty of cheap or free parking in Bangor city centre." },
-      { label: "Access", text: "Nearly all our venues are fully accessible to wheelchair users. Get in touch about any access needs before you come." },
+      { label: "Seats & tickets", text: "Seated, standing or mixed (each listing says which). Prices include booking fees; Twickets is our official resale partner." },
+      { label: "The bar & trains", text: "Fully licensed, and most shows finish in time for the last coastal train back to Belfast." },
+      { label: "Parking", text: "Plenty of cheap or free parking in Bangor city centre, just a short walk from Bangor train station." },
+      { label: "Access", text: "Step-free and wheelchair accessible, welcoming JAM Cards and Sunflower Lanyards. Email boxoffice@openhousefestival.com or info@courthousebangor.com with any needs." },
     ],
   },
   {
@@ -60,11 +70,11 @@ export const OHF_VENUES: OhfVenue[] = [
     name: "The Walled Garden",
     kicker: "August · Bangor Castle",
     image: {
-      src: "/media/concepts/open-house-festival/garden-canopy.svg",
-      alt: "Illustration of a white stretch tent canopy over rows of chairs and a stage inside an old brick garden wall, with trees beyond",
-      caption: "Illustration: a stretch tent in a walled garden",
-      width: 800,
-      height: 560,
+      src: "/media/concepts/open-house-festival/walled-garden-canopy.jpg",
+      alt: "Ivory stretch-tent festival canopy pitched over wooden folding chairs and a low acoustic stage inside a sunlit red-brick historic walled garden",
+      caption: "Visualisation: stretch canopy in a walled garden",
+      width: 1152,
+      height: 864,
     },
     lead:
       "Our summer stage in the Walled Garden at Bangor Castle. A stretch tent canopy covers the audience and the stage, so the rain should not stop the show.",
@@ -80,11 +90,11 @@ export const OHF_VENUES: OhfVenue[] = [
     name: "Picnic in the Park",
     kicker: "Summer Sundays · Ward Park",
     image: {
-      src: "/media/concepts/open-house-festival/park-bandstand.svg",
-      alt: "Illustration of a bandstand in a park on a sunny afternoon, with picnic blankets, a camping chair and a basket on the grass",
-      caption: "Illustration: a bandstand on a summer Sunday",
-      width: 800,
-      height: 560,
+      src: "/media/concepts/open-house-festival/park-bandstand-picnic.jpg",
+      alt: "Victorian painted-iron park bandstand surrounded by beech trees with woven picnic blankets, a wicker hamper and canvas chairs on the sunny lawn",
+      caption: "Visualisation: bandstand and picnic lawn on a summer Sunday",
+      width: 1152,
+      height: 864,
     },
     lead:
       "Free Sunday afternoon music at the Ward Park Bandstand on Castle Street. No ticket needed. Bring a picnic, a blanket or a camping chair, and the suncream.",
@@ -100,11 +110,11 @@ export const OHF_VENUES: OhfVenue[] = [
     name: "Seaside Revival",
     kicker: "On the seafront",
     image: {
-      src: "/media/concepts/open-house-festival/vintage-car.svg",
-      alt: "Illustration of a rounded vintage car in cream and coral, parked on a promenade with a striped awning behind it",
-      caption: "Illustration: a vintage car on a promenade",
-      width: 800,
-      height: 560,
+      src: "/media/concepts/open-house-festival/seaside-vintage-car.jpg",
+      alt: "Restored 1960s cream-and-coral saloon car parked along a sunny seaside promenade beside a striped coastal kiosk and overhead bunting",
+      caption: "Visualisation: vintage saloon car on the seafront promenade",
+      width: 1152,
+      height: 864,
     },
     lead:
       "Our vintage festival celebrates Bangor in its heyday as a seaside resort, with a classic car and bike show, vintage stalls, music and dancing along the seafront.",

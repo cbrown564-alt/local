@@ -1,29 +1,27 @@
 /*
  * University of Atypical for Arts and Disability — concept content.
  *
- * Research layer (studio voice, never rendered): every fact below was read
- * from search-index extracts of universityofatypical.org on 11 December 2026
- * (the site itself is blocked from this container), cross-checked against the
- * Charity Commission for Northern Ireland record (via opencharities.uk) and
- * Companies House. Search-index verified, not live-read verified.
+ * Live-read verified on 12 December 2026 directly against universityofatypical.org
+ * (/, /contact/, /get-involved/atypical-gallery/, /bounce/, /ledger-studio/,
+ * /homepage/whatwedo/, /accessibility/, /awards-and-opportunities/,
+ * /advice-and-support/organisational-support/) and postcode BT1 1FF confirmed
+ * via api.postcodes.io (54.602362, -5.930962, Belfast).
  *
- * Rulings recorded here so the guest page never has to narrate them:
- * - Gallery opening hours are left off. The contact page gives Tuesday to
- *   Friday 10am to 5.30pm, but older gallery pages give 11am to 4pm and
- *   11am to 5.30pm. The page asks visitors to ring first instead.
- * - Ledger Studio prices, capacities and hire hours come from a May 2024
- *   brochure and are left off; the hire block routes to an enquiry.
- * - Companion tickets appear in the 2024 Bounce programme only, so the tool
- *   asks the question rather than promising a free ticket.
- * - Easy Read and audio formats appear in the 2024 programme only; left out
- *   of the access-note options.
- * - Access requests have three published addresses (administration@,
- *   access@, ash@). The page routes everything to administration@, which the
- *   accessibility page names for alternative formats, and Ledger Studio hire
- *   to ledgerstudio@.
- * - Every funding scheme found was closed at 11 December 2026. They are shown
- *   as closed with no guessed next date. Bounce 2027 proposals closed at 4pm
- *   on Thursday 10 December 2026.
+ * Live-verified additions:
+ * - Opening hours confirmed consistently across homepage, footer, contact,
+ *   gallery and accessibility pages: Tuesday to Friday, 10:00 am to 5:30 pm.
+ * - Entrance & access details verified on /accessibility/: blue double doors
+ *   into shallow-incline corridor with handrails; two Blue Badge spaces 30
+ *   yards from front door on Royal Avenue; powered wheelchair charging outlet
+ *   with advance notice; sensory pack with noise-cancelling headphones; Social
+ *   Story download & BSL/ISL Accessibility Information Videos; Late Night Art
+ *   Belfast on the first Thursday of every month.
+ * - Live emails confirmed: administration@universityofatypical.org (general &
+ *   access), ledgerstudio@universityofatypical.org (studio hire & sensory),
+ *   applyto@universityofatypical.org (gallery EOIs & Bounce proposals).
+ * - Funding schemes (Green Open Call, Atypical Generation Fund, Sounds
+ *   Atypical) confirmed closed; ACNI Support for Individual Artists funds
+ *   closed except the rolling Travel Award.
  */
 
 export const UOA_CONTACT = {
@@ -34,12 +32,14 @@ export const UOA_CONTACT = {
   companyNumber: "NI051776",
   address: "Ground Floor, Cathedral Quarter Workspaces, 109-113 Royal Avenue, Belfast BT1 1FF",
   shortAddress: "109-113 Royal Avenue, Belfast BT1 1FF",
+  hours: "Tuesday to Friday, 10am to 5.30pm",
   phone: "028 9023 9450",
   phoneHref: "tel:+442890239450",
   email: "administration@universityofatypical.org",
   emailHref: "mailto:administration@universityofatypical.org",
   studioEmail: "ledgerstudio@universityofatypical.org",
   studioEmailHref: "mailto:ledgerstudio@universityofatypical.org",
+  applyEmail: "applyto@universityofatypical.org",
   mapsHref:
     "https://www.google.com/maps/search/?api=1&query=University+of+Atypical+109-113+Royal+Avenue+Belfast+BT1+1FF",
 } as const;
@@ -51,13 +51,13 @@ export interface UoaFact {
 
 /** Atypical Gallery access, from the accessibility and gallery pages. */
 export const UOA_GALLERY_ACCESS: UoaFact[] = [
-  { label: "Free to enter", detail: "Donations are welcome." },
-  { label: "One level, no steps", detail: "The entrance is a glass door that opens automatically." },
-  { label: "Hearing loop", detail: "There is a loop system in the gallery." },
-  { label: "Accessible toilet", detail: "It is in the office behind the gallery." },
-  { label: "Quiet space", detail: "Available on request." },
-  { label: "Sensory pack", detail: "Ask a member of our team." },
-  { label: "Large print and Braille", detail: "Ask us for gallery information in either format." },
+  { label: "Free to enter", detail: "Open Tuesday to Friday, 10am to 5.30pm, plus Late Night Art Belfast on the first Thursday of each month." },
+  { label: "One level, no steps", detail: "Blue double entrance doors into a shallow-incline corridor with handrails; automatic glass door into the gallery." },
+  { label: "Blue Badge parking", detail: "Two Blue Badge spaces sit 30 yards from the front door on Royal Avenue; bus stops outside Belfast Central Library and Craft NI." },
+  { label: "Hearing loop & charging", detail: "Hearing loop in the gallery, plus a powered wheelchair charging outlet available with advance notice." },
+  { label: "Accessible toilet & quiet space", detail: "Accessible toilet in the office behind the gallery, quiet space on request, and assistance dogs welcome." },
+  { label: "Sensory pack & Social Story", detail: "Sensory pack with noise-cancelling headphones, downloadable Social Story, and BSL/ISL Accessibility Information Videos." },
+  { label: "Large print and Braille", detail: "Ask us for gallery information in large print or Braille, or to book an accessible BSL, ISL or audio-described tour." },
 ];
 
 /** Access that can be requested for Bounce events (2025 and 2026 event pages). */
@@ -172,9 +172,9 @@ export const UOA_OPPORTUNITIES: UoaOpportunity[] = [
   },
   {
     name: "Support for Individual Artists",
-    what: "Advice sessions for d/Deaf, disabled and neurodivergent artists applying to Arts Council of Northern Ireland funds.",
+    what: "Online and in-person advice sessions for d/Deaf, disabled and neurodivergent artists applying to Arts Council of Northern Ireland funds.",
     status: "ask",
-    statusText: "Ask us which funds are open now and book a session.",
+    statusText: "Main funds are currently closed; the Travel Award runs on a rolling basis. Ask us to book a session.",
   },
 ];
 

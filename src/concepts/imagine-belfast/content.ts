@@ -1,36 +1,25 @@
 /* Imagine! Belfast Festival of Ideas and Politics — typed facts and tool data.
 
-   Wave 15 research (11 December 2026), search-index verified, not live-read:
-   the organisation's own pages imaginebelfast.com/ (home), /about-the-festival/,
-   /2027-call-for-events/, /the-2026-festival/, /festival-faqs/, /get-involved/,
-   /contact-us/ and /im_news/all-change-at-imagine/, cross-checked with the
-   Charity Commission NI record mirrored at opencharities.uk/ni/101004 and
-   Companies House NI614137.
+   Live-read verified on 12 December 2026 directly against imaginebelfast.com
+   (/, /about-the-festival/, /2027-advance-booking/, /the-2026-festival/,
+   /festival-faqs/, /get-involved/, /contact-us/) and postcode BT1 2LB
+   confirmed via api.postcodes.io (54.602623, -5.927266, Belfast). Cross-checked
+   with CCNI (NIC101004) and Companies House (NI614137).
 
-   Rulings recorded here (studio voice, code comments only):
-   - 2027 call for events: form opened 16 October 2026 and closed 20 November
-     2026; decisions by mid-December 2026. Today is 11 December 2026, so the
-     guest page says the 2027 call has closed and collects interest for the
-     next call. The homepage index extract still calls the call open; the call
-     page's own dates win.
-   - The next call's dates are not published. The festival says it publicises
-     its call every autumn (the about page says "every October"; older calls
-     ran into November), so the page says "autumn" and no date.
-   - The email address on the contact page is masked in the index and is NOT
-     reconstructed. The brief is copied for the visitor to send through the
-     contact page; the mm:enquiry event carries no address.
-   - The 07714 mobile number appears only in a third-party charity mirror, not
-     on the festival's own pages: left off.
-   - "We take no corporate funding" (get-involved) sits beside a request for
-     sponsorship introductions (2027 call): both left off.
-   - 2026 figures come from the festival's own post-festival page (133 events,
-     366 speakers and performers, 56 venues, 64% free or pay what you can).
-     Pre-festival "120+ / 50+" publicity is superseded, not contradicted.
-   - Formats and the six 2027 themes are the call page's own lists. Audience
-     choices are ours, offered as a form, not as a claim about the programme.
-   - Partner terms: "as a starting point" partners receive net ticket income
-     minus box office fees and a 10% commission (2027 call page). Quoted as a
-     starting point only. */
+   Live-verified rulings (studio voice, code comments only):
+   - 13th edition runs 5–11 April 2027 ("over 120 events", 50+ partner
+     organisations). 2027 early-release events are on sale now on
+     /2027-advance-booking/ ahead of the main 2027 programme launch in
+     February 2027.
+   - 2027 call for events closed 20 November 2026 (decisions mid-December 2026);
+     the live homepage still carries a stale "2027 Call for Events is now open"
+     banner beside the early-release events link.
+   - Contact email remains masked on the live site (he *** @ ************ st.com)
+     and is not reconstructed; visitors copy the brief for /contact-us/.
+   - Corporate funding / sponsorship wording still contradicts itself on
+     /about-the-festival/ ("raised through... sponsorship" vs "We don't receive
+     corporate funding"), and donations point to Local Giving on /about/ vs
+     PayPal on /get-involved/: both contradictions kept out of guest copy. */
 
 export const IMB_CONTACT = {
   businessName: "Imagine! Belfast",
@@ -46,6 +35,7 @@ export const IMB_CONTACT = {
 export const IMB_DATES = {
   edition: "13th",
   festival: "5–11 April 2027",
+  programmeLaunch: "February 2027",
   callOpened: "16 October 2026",
   callClosed: "20 November 2026",
   decisions: "mid-December 2026",
@@ -174,7 +164,7 @@ export const IMB_EXPECT = [
 export const IMB_FAQ = [
   {
     q: "Do I need a ticket?",
-    a: "Yes. All our events are open to the public and the vast majority are free. Book through our festival listings or Eventbrite. There is no box office, so tickets are booked online.",
+    a: "Yes. All our events are open to the public and the vast majority are free. Early-release 2027 events are on sale now ahead of the main programme launch in February 2027; book online through our listings or Eventbrite (there is no box office).",
   },
   {
     q: "How do free tickets work?",
@@ -186,7 +176,7 @@ export const IMB_FAQ = [
   },
   {
     q: "Where do events happen?",
-    a: "In venues across the city, with some events online and some hybrid, so you can join from wherever you are.",
+    a: "In venues across Belfast, plus online and hybrid events hosted on Zoom, Facebook and YouTube so you can join from wherever you are.",
   },
 ];
 

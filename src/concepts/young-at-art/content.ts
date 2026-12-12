@@ -1,32 +1,21 @@
 /*
  * Young at Art (Belfast) — business facts and planner data.
  *
- * Search-index verified, not live-read (Wave 15, 11 December 2026). The
- * organisation's own site could not be fetched from the build container, so
- * every fact below comes from search-index extracts of youngatart.co.uk,
- * cross-checked against one public listing where possible:
- *   - Address, phone: youngatart.co.uk header/footer extracts; Charity
- *     Commission NI / opencharities NIC102564; irishtheatre.ie listing.
- *   - Charity NIC102564, company NI037755: youngatart.co.uk/donate/ extract;
- *     Companies House NI037755 (active, incorporated 19 January 2000).
- *   - Belfast Children's Festival 4–13 March 2027: youngatart.co.uk home and
- *     /belfast-childrens-festival/ extracts; go-to-ireland.com listing.
- *   - Schools offer (selected performances allocated to primary and
- *     post-primary schools, age range by production, curriculum-linked
- *     resource packs, subsidised ticketing schemes, CPD): festival page extract.
- *   - Access offer (relaxed performances, touch tours, sensory-friendly spaces,
- *     BSL, audio description, captioning "where possible", details on each
- *     event listing): youngatart.co.uk/accessibility/ extract.
- *   - Baby Rave, YAA Collective, Resilient Child: their own pages on
- *     youngatart.co.uk and the 2024-25 annual report extract.
- *   - Festival since 1998: 2023-24 annual report and 2015 launch release.
+ * Live-read verified on 12 December 2026 directly against youngatart.co.uk
+ * (/, /about-us/, /contact-us/, /accessibility/, /belfast-childrens-festival/,
+ * /education-engagement/, /baby-rave/, /what-we-do/, /who-we-are/, /whats-on/)
+ * and postcode BT1 2ED confirmed via api.postcodes.io (54.601475, -5.925854,
+ * Belfast). Cross-checked with CCNI (NIC102564) and Companies House (NI037755).
  *
- * Rulings (left off): no email address (only third-party or dated listings
- * show one; the organisation's own route is its contact form and phone), no
- * office hours, no ticket prices, no 2027 performance titles, venues or
- * times, no edition number (sources count editions inconsistently), no CPD
- * course names or prices (2019 listing only), no Creative Child (current
- * status unknown), no staff names.
+ * Live-verified additions:
+ * - Own-domain email addresses found on /accessibility/: info@youngatart.co.uk
+ *   (general & accessibility feedback) and bookings@youngatart.co.uk (booking &
+ *   free carer/support worker tickets).
+ * - Baby Rave ticket price (£15 adult & child ticket) on /whats-on/.
+ * - Teacher CPD course names on /what-we-do/: All About Play (Drama),
+ *   All About Tales (Storytelling), All About Art (Visual Art).
+ * - Sensory Kits with ear defenders at partner venues; free carer/support
+ *   worker tickets at most events; Silver-certified Green Tourism event.
  */
 
 export const YAA_CONTACT = {
@@ -37,6 +26,10 @@ export const YAA_CONTACT = {
   postcode: "BT1 2ED",
   phone: "028 9023 0660",
   phoneHref: "tel:+442890230660",
+  email: "info@youngatart.co.uk",
+  emailHref: "mailto:info@youngatart.co.uk",
+  bookingsEmail: "bookings@youngatart.co.uk",
+  bookingsEmailHref: "mailto:bookings@youngatart.co.uk",
   charity: "NIC102564",
   company: "NI037755",
   mapsHref:
@@ -134,13 +127,13 @@ export const YAA_PROGRAMMES: YaaProgramme[] = [
     title: "Baby Rave",
     body: "Our music and dance party for babies, toddlers and the grown-ups who bring them, with a playlist picked by our resident DJ.",
     facts: [
-      "Made for families with children under 4.",
-      "Baby Rave can tour. Ask our Creative Producer about bringing it to your town or venue.",
+      "Made for families with children under 4 (£15 adult & child ticket).",
+      "Baby Rave can tour across the island of Ireland and beyond. Ask our Creative Producer about bringing it to your venue.",
     ],
     image: {
-      src: "/media/concepts/young-at-art/baby-rave.svg",
-      alt: "Cut-paper collage of a mirror ball on a string with coloured light beams and musical notes",
-      caption: "Illustration: a paper mirror ball",
+      src: "/media/concepts/young-at-art/baby-rave-craft.jpg",
+      alt: "Handmade cut-paper craft still-life of a faceted silver mirror ball casting pastel turquoise, coral and lemon paper light beams with paper musical notes",
+      caption: "Visualisation: cut-paper mirror ball",
     },
     tint: "pink",
   },
@@ -151,9 +144,9 @@ export const YAA_PROGRAMMES: YaaProgramme[] = [
     body: "A year-long creative programme for children aged 7 to 11, built around workshops, cultural visits and discussion sessions.",
     facts: ["For pupils in P4 to P6.", "One programme, running through the whole year."],
     image: {
-      src: "/media/concepts/young-at-art/collective-talk.svg",
-      alt: "Cut-paper collage of two speech bubbles, a paintbrush and dabs of paint",
-      caption: "Illustration: speech bubbles and a paintbrush",
+      src: "/media/concepts/young-at-art/collective-art-table.jpg",
+      alt: "Overhead craft table with hand-torn cobalt and rose paper speech bubbles beside wooden paintbrushes, bright paint dabs and colourful paper cutouts",
+      caption: "Visualisation: cut-paper speech bubbles and brushes",
     },
     tint: "blue",
   },
@@ -168,9 +161,9 @@ export const YAA_PROGRAMMES: YaaProgramme[] = [
       "Supported by the Paul Hamlyn Foundation.",
     ],
     image: {
-      src: "/media/concepts/young-at-art/growing-plant.svg",
-      alt: "Cut-paper collage of a flowering plant growing from a pot under a paper sun",
-      caption: "Illustration: a paper plant",
+      src: "/media/concepts/young-at-art/resilient-bloom-craft.jpg",
+      alt: "Layered cut-paper art relief of a coral-pink and marigold paper flower blooming from a terracotta paper pot beneath a golden cut-paper sun",
+      caption: "Visualisation: cut-paper flower and sun",
     },
     tint: "green",
   },
@@ -178,12 +171,15 @@ export const YAA_PROGRAMMES: YaaProgramme[] = [
     id: "teachers",
     kicker: "Teachers · all year",
     title: "Resources and training",
-    body: "Every schools performance at the festival comes with classroom resources linked to the curriculum, designed by our Education team. We also run CPD training for teachers.",
-    facts: ["Resource packs for festival performances.", "Ask us about CPD for your staff."],
+    body: "Every schools performance at the festival comes with classroom resources linked to the curriculum, designed by our Education team. We also deliver year-round CPD courses for teachers and facilitators.",
+    facts: [
+      "Three teacher CPD courses: All About Play (Drama), All About Tales (Storytelling) and All About Art (Visual Art).",
+      "Curriculum-linked resource packs for festival schools performances.",
+    ],
     image: {
-      src: "/media/concepts/young-at-art/resource-pack.svg",
-      alt: "Cut-paper collage of an open book with a paper star, circle, triangle and square lifting off its pages",
-      caption: "Illustration: a pop-up resource pack",
+      src: "/media/concepts/young-at-art/teacher-pack-craft.jpg",
+      alt: "Open linen-bound sketchbook with colourful handmade cut-paper geometric shapes lifting off the pages beside wooden coloured pencils",
+      caption: "Visualisation: cut-paper classroom workbook",
     },
     tint: "yellow",
   },

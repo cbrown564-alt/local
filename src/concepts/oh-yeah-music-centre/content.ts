@@ -1,11 +1,11 @@
 /*
  * Oh Yeah Music Centre — Wave 15 (Belfast).
  *
- * Facts below are search-index verified (December 2026) against extracts of
- * ohyeahbelfast.com (/mainvenue, /roomhire, /rehearsals, /giftvouchers,
- * /support-us, /dmcw, /gettinghere, /contact, /aboutus) and cross-checked with
- * the Charity Commission NI record (via its OpenCharities mirror) and
- * Companies House. Nothing here was live-read.
+ * Live-read verified on 12 December 2026 directly against ohyeahbelfast.com
+ * (/mainvenue, /rehearsals, /dmcw, /contact, /aboutus, /events,
+ * /soundofbelfast) and postcode BT1 2LG confirmed via api.postcodes.io
+ * (54.602046, -5.926119, Belfast). Cross-checked with CCNI (NIC100904) and
+ * Companies House (NI062936).
  *
  * Rulings kept out of guest copy:
  * - Poseur-table capacity is not published: the tool bounds it by the
@@ -14,14 +14,9 @@
  *   no figure is shown anywhere.
  * - Lighting, backline, engineer and projection for the main venue are not
  *   published: the tool asks rather than offers.
- * - The PA spec exists on the hire page but its contents were not indexed.
- * - "Is now closed": no own-site text saying the main venue is now closed was
- *   found in the index. The only closure text on the domain is a May 2020
- *   pandemic-era post. The hire page still invites enquiries and the events
- *   listings run through November and December 2026, so the venue is treated
- *   as open, and every brief says hires are subject to confirmation.
- * - Rehearsal-room opening times, booking lead times and the bar's pump count
- *   appear in one extract only and are left off.
+ * - Venue is confirmed open and actively programming through Dec 2026 and
+ *   Jan 2027 (incl. Out To Lunch 22–23 Jan 2027). Every brief still notes
+ *   hires are subject to confirmation.
  */
 
 export const OY_CONTACT = {
@@ -33,6 +28,7 @@ export const OY_CONTACT = {
   phoneHref: "tel:+442890310845",
   email: "info@ohyeahbelfast.com",
   emailHref: "mailto:info@ohyeahbelfast.com",
+  daytimeHours: "Mon–Fri 9am–5pm · Sat 11am–5pm · Sun closed",
   charity: "NIC100904",
   company: "NI062936",
 };
@@ -114,10 +110,10 @@ export interface VenueNote {
 }
 
 export const OY_VENUE_NOTES: VenueNote[] = [
-  { term: "Hours", detail: "Monday to Sunday, 10am to 11pm. Late licences to 1am are available for an additional fee." },
-  { term: "Bar", detail: "A fully licensed bar. Tea and coffee for alcohol-free events." },
-  { term: "Sound", detail: "A house PA system, funded by the Arts Council of Northern Ireland. Ask us for the tech spec." },
-  { term: "Exhibition", detail: "The NI Music Exhibition shares the ground floor. It can be moved or removed for your event if you need the space." },
+  { term: "Hours", detail: "Monday to Sunday, 10am to 11pm. Late licences to 1am are available for an additional fee. Daytime reception is open Mon–Fri 9am–5pm and Sat 11am–5pm." },
+  { term: "Bar", detail: "A fully licensed bar equipped with 7 draft beer pumps, plus snacks, tea and coffee for alcohol-free events." },
+  { term: "Sound & recording", detail: "A house PA system funded by the Arts Council of Northern Ireland, plus a Setmixer multitrack live-capture setup so artists can record their night." },
+  { term: "Seating & exhibition", detail: "100 stackable chairs, tables and a seated lounge area. The NI Music Exhibition shares the ground floor and can be moved or removed if you need the space." },
   { term: "Access", detail: "The venue is on the ground floor and fully wheelchair accessible, with male, female and accessible toilets." },
   { term: "Hiring", detail: "Tell us what you are planning. Our events team reviews every enquiry and gets back to you to talk through the details." },
 ];
@@ -193,25 +189,25 @@ export const OY_ROOMS: Room[] = [
     name: "Small rehearsal room",
     people: "4–6 people",
     prices: ["£10 for one hour", "£25 for three hours"],
-    note: "Part of our Strummerville Rehearsal Rooms.",
+    note: "Strummerville Rehearsal Rooms: Pearl Export kit, twin guitar heads and cabs, bass combo, vocal PA and mics. Mon, Tue, Thu, Fri 5pm–10pm; Sat 11am–5pm (book 1–2 weeks ahead).",
   },
   {
     name: "Large rehearsal room",
     people: "6–8 people",
     prices: ["£12.50 for one hour", "£32 for three hours"],
-    note: "Part of our Strummerville Rehearsal Rooms.",
+    note: "Strummerville Rehearsal Rooms: full backline with Peavey 8-channel mixer and vocal PA. Mon, Tue, Thu, Fri 5pm–10pm; Sat 11am–5pm (book 1–2 weeks ahead).",
   },
   {
     name: "Capital Xtra Songwriting Room",
     people: "Up to 8 people",
-    prices: ["£15 for one hour"],
-    note: "Our gift vouchers can be used against any of these three rooms.",
+    prices: ["£15 for one hour", "£60 half day", "£100 full day"],
+    note: "Equipped with three iMacs running Logic 10, MIDI keyboards, audio interfaces, Kawai digital piano and studio monitors.",
   },
   {
     name: "David McWilliams Room",
     people: "Up to 25 people",
     prices: ["£25 an hour"],
-    note: "A meeting room on the second floor, reached by a wheelchair-accessible lift, with a projector.",
+    note: "Second-floor meeting room via wheelchair-accessible lift, with 15 power sockets, flipcharts on request, projector support and stackable seating for up to 30.",
   },
 ];
 

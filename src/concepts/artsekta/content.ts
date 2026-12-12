@@ -1,24 +1,26 @@
 /*
  * ArtsEkta, Belfast. Typed facts for the concept front door.
  *
- * Sourcing (search-index extracts of artsekta.org.uk and belfastmela.org.uk,
- * 11 December 2026; the organisation's own pages could not be opened live):
- * - Charity NIC102412, company NI060389, founded 2006 by Dr Nisha Tandon OBE,
- *   "Ekta" as unity: /about-us/. Charity number and address cross-checked on
- *   the Charity Commission NI listing (via opencharities.uk) and Companies House.
- * - Phone 028 9023 1381 and admin@artsekta.org.uk: printed on the own-site
- *   Book Us pages and on the charity register listing.
- * - Every programme below comes from a /book-us/<page>/ extract. Facilitator
- *   head-counts ("over twenty" on Arts Workshops, "over 40" on Book Us)
- *   disagree, so no number is printed. Piñata is "Mexican" on one page and
- *   "Columbian" on another, so no nationality is printed.
- * - Olive Tree House spaces and access come from the venue page and the May
- *   2025 hire book. Room capacities are left off (one dated source).
- * - Belfast Mela 2026 (22–30 August) is past and is written in the past tense.
- *   The 2027 window (21–29 August) is the festival's own line in its 2026
- *   programme PDF; no other source confirms it yet.
- * No prices, fees, minimum group sizes or availability are published, so the
- * booking builder never shows any.
+ * Live-read verified on 12 December 2026 directly against artsekta.org.uk
+ * (/, /about-us/, /book-us/, /book-us/arts-workshops/, /contact/,
+ * /olive-tree-house/, /projects/mela/) and belfastmela.org.uk, plus postcode
+ * BT1 5EA confirmed via api.postcodes.io (54.598755, -5.93178, Belfast).
+ *
+ * Live-verified updates:
+ * - Charity NIC102412, NI Company NI060389, ROI CLG 797806; 5-star food
+ *   hygiene rating with Belfast City Council; founded 2006 by Dr Nisha Tandon
+ *   OBE; "Ekta" means unity.
+ * - Book Us (/book-us/): team of over 40 creative professionals (older
+ *   Arts Workshops subpage still says "over twenty", so no headcount shown).
+ * - Olive Tree House (/olive-tree-house/): live-verified floors and capacities
+ *   restored below (Event Space ground floor 100 standing / 50 theatre / 30
+ *   banqueting; Gallery ground floor 15 seated / 20 standing; Creative Studio
+ *   1st floor; Dance Studio 2nd floor 30 workshop / 60 theatre; Actors Studio
+ *   2nd floor; Wellbeing Studio & Board Room; lifts to all floors, guide dogs
+ *   welcome, on-site global catering and FOH/ticketing support).
+ * - Belfast Mela 2026 (20th year, 22–30 Aug) written in past tense;
+ *   artsekta.org.uk/projects/mela/ still shows a stale "shaping the 2026
+ *   programme" notice.
  */
 
 export const EKT_CONTACT = {
@@ -34,6 +36,7 @@ export const EKT_CONTACT = {
   emailHref: "mailto:admin@artsekta.org.uk",
   charityNumber: "NIC102412",
   companyNumber: "NI060389",
+  roiCompanyNumber: "797806",
   melaSite: "belfastmela.org.uk",
   melaHref: "https://belfastmela.org.uk/",
   mapsHref:
@@ -253,13 +256,13 @@ export interface EktSpace {
 }
 
 export const EKT_HOUSE_SPACES: EktSpace[] = [
-  { name: "Event Space", floor: "Ground floor", note: "Staging, sound, lighting and projection" },
-  { name: "Gallery", floor: "Ground floor", note: "Beside the Event Space, with hanging wall" },
-  { name: "Creative Studio", floor: "Upstairs", note: "Set up for workshops, materials provided" },
-  { name: "Board Room", floor: "Upstairs", note: "Screen and fast wifi" },
-  { name: "Dance Studio", floor: "Upstairs", note: "Home of the South Asian Dance Academy" },
-  { name: "Actors Studio", floor: "Upstairs", note: "Rehearsals, sound and projector" },
-  { name: "Wellbeing Studio", floor: "Upstairs", note: "A calm room for yoga and meditation" },
+  { name: "Event Space", floor: "Ground floor", note: "Standing 100, theatre 50, banqueting 30 · staging, sound, lighting, plasma screens and projection" },
+  { name: "Gallery", floor: "Ground floor", note: "Seated 15, standing 20 · beside the Event Space, with adaptable hanging walls" },
+  { name: "Creative Studio", floor: "1st floor (lift)", note: "Set up for art workshops and crafts, with arts materials, tools and equipment" },
+  { name: "Dance Studio", floor: "2nd floor (lift)", note: "Workshop 30, theatre 60 · dance flooring, mirrors, sound, lockers and changing facilities" },
+  { name: "Actors Studio", floor: "2nd floor (lift)", note: "Intimate rehearsal and drama workshop space with sound equipment and projector" },
+  { name: "Wellbeing Studio", floor: "Upper floor (lift)", note: "A calm retreat for yoga, meditation, holistic therapies and mindfulness sessions" },
+  { name: "Board Room", floor: "Upper floor (lift)", note: "Meetings and planning sessions with plasma screen and high-speed WiFi" },
 ];
 
 export interface EktMelaMoment {

@@ -1,19 +1,20 @@
 /* The Black Box, 18-22 Hill Street, Cathedral Quarter, Belfast.
-   Facts are search-index verified (December 2026) against blackboxbelfast.com
-   (venue-hire, contact, about, accessibility FAQ pages), cross-checked with
-   OpenCharities / CCNI (charity 100983), Companies House (NI058233) and the
-   Accessable access guide. Not live-read: the venue's own site is blocked from
-   this build environment.
+   Live-read verified on 12 December 2026 directly against blackboxbelfast.com
+   (/venue-hire/, /the-green-room-bar/, /contact/, /about/, /accessibility-faq/,
+   /gig-buddies-projects/, /event/) and postcode BT1 2LA confirmed via
+   api.postcodes.io (54.601449, -5.926969, Belfast). Cross-checked with CCNI
+   (NIC100983) and Companies House (NI058233).
 
-   Deliberately left off (see the Wave 15 shortlist rulings):
-   - Hire rates. Indexed extracts of the hire page disagree (a per-day table vs
-     a single "current rates" line), so no figure is shown; the brief asks.
-   - Which evenings the Green Room is offered. One extract ties a day range to
-     the Green Room, another to evening hire generally.
-   - Projector / screen hire: one extract lists it, another does not.
-   - Accessible toilet dimensions: guides partly disagree; the brief asks.
-   - Programme dates: every indexed listing is past or undated as of
-     11 December 2026, so no event is presented as upcoming. */
+   Live-verified rates and details now restored:
+   - Main venue evening hire (5pm–11.30pm): Mon–Wed £200+VAT, Thu & Sun £240+VAT,
+     Fri & Sat £300+VAT; screen & projector hire £35+VAT; recommended freelance
+     sound engineers £200+VAT per event; PRS fees (4% of box office) may apply.
+   - Green Room evening hire: Sun–Wed 5pm–11.30pm, £120+VAT (open as a free-in
+     public bar Thu–Sat 5pm–11pm with monthly exhibitions and Bailies coffee).
+   - Gig Buddies, Black Moon (£6 entry, free PA tickets, 7–10pm) and Express
+     Yourself! weekly Tuesday afternoon workshops confirmed active.
+   - Office hours still disagree on the live site (Mon–Thu on /contact/,
+     Mon–Fri on /accessibility-faq/), so conservative Mon–Thu is retained. */
 
 export const BXB_CONTACT = {
   businessName: "The Black Box",
@@ -53,8 +54,8 @@ export const BXB_ROOMS: BxbRoom[] = [
     name: "The Main Black Box",
     short: "Main room",
     blurb:
-      "Our main performance space, with a full PA, stage lighting, extra audio-visual kit and its own bar.",
-    kit: ["Full PA", "Stage lighting", "Additional audio-visual equipment", "Bar"],
+      "Our main performance space, with a full PA, stage lighting, extra audio-visual kit and its own bar. Evening hire (5pm–11.30pm): Mon–Wed £200+VAT, Thu & Sun £240+VAT, Fri & Sat £300+VAT.",
+    kit: ["Full PA", "Stage lighting", "Screen & projector (£35+VAT)", "Bar"],
     capacity: { standing: 240, theatre: 180, cabaret: 160 },
   },
   {
@@ -62,8 +63,8 @@ export const BXB_ROOMS: BxbRoom[] = [
     name: "The Green Room",
     short: "Green Room",
     blurb:
-      "Our smaller room, with its own bar, for intimate gigs, readings, launches and meetings. Its walls host exhibitions.",
-    kit: ["Bar", "Exhibition walls"],
+      "Our smaller room, with its own bar, small PA, screen and projector, for intimate gigs, readings, launches and workshops. Evening hire Sun–Wed (5pm–11.30pm) is £120+VAT; Thu–Sat it is open free-in as our bar with DJs and monthly exhibitions.",
+    kit: ["Small PA", "Screen & projector", "Bar", "Monthly exhibition walls"],
     capacity: { standing: 60, theatre: 45, cabaret: 40 },
   },
 ];
@@ -145,7 +146,7 @@ export const BXB_DUTIES: BxbDuty[] = [
     id: "engineer",
     title: "Sound engineer",
     house:
-      "A sound engineer is not included in room hire. We keep a list of recommended freelance engineers who know our system.",
+      "A sound engineer is not included in room hire. We keep a list of recommended freelance engineers permitted to use our system (current rates £200+VAT per event).",
     choices: [
       {
         id: "house-list",
@@ -233,7 +234,7 @@ export const BXB_DUTIES: BxbDuty[] = [
   {
     id: "kit",
     title: "Screen or projection",
-    house: "Tell us early if you need to show slides, film or visuals.",
+    house: "Screen and projector hire is £35+VAT in the main room, and the Green Room has a screen and projector. Tell us early if you need visuals or film.",
     choices: [
       {
         id: "no",
@@ -294,7 +295,7 @@ export const BXB_ACCESS_NEEDS: BxbAccessNeed[] = [
 export const BXB_HOUSE_RULES = [
   {
     title: "Evening hire, 5pm to 11.30pm",
-    body: "Our main room is hired by the evening, from 5pm until the room is clear at 11.30pm.",
+    body: "Main room evening hire runs 5pm–11.30pm (Mon–Wed £200+VAT, Thu & Sun £240+VAT, Fri & Sat £300+VAT). Green Room evening hire runs Sun–Wed 5pm–11.30pm (£120+VAT).",
   },
   {
     title: "No sound checks before 5pm on weekdays",
@@ -306,11 +307,11 @@ export const BXB_HOUSE_RULES = [
   },
   {
     title: "Engineer not included",
-    body: "Room hire does not include a sound engineer. Ask for our list of recommended freelance engineers.",
+    body: "Room hire does not include a sound engineer. Recommended freelance engineers permitted to use the system are currently £200+VAT per event.",
   },
   {
     title: "Your tickets, or ours",
-    body: "Sell through our Ticketsolve box office (12.5% service charge) or bring your own ticketing provider.",
+    body: "Sell through our Ticketsolve box office (12.5% service charge) or bring your own ticketing provider. Music events may be liable to PRS fees (currently 4% of box office).",
   },
   {
     title: "No wedding receptions",
