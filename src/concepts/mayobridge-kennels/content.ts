@@ -8,9 +8,8 @@ export const MBK_CONTACT = {
   phoneHref: "tel:+442830850151",
   email: "info@mayobridgekennels.com",
   emailHref: "mailto:info@mayobridgekennels.com",
-  /* Estimated from the Desert Road postcode, to be geocoded before print. */
-  lat: 54.181,
-  lon: -6.238,
+  lat: 54.1998,
+  lon: -6.2663,
   mapsHref:
     "https://www.google.com/maps/search/?api=1&query=Mayobridge+Kennels+23+Desert+Road+Newry+BT34+2JB",
 };
@@ -64,9 +63,9 @@ export const MBK_PETS: MbkPet[] = [
     id: "cat",
     label: "Cat",
     phrase: "a cat",
-    rate: null,
-    unit: null,
-    priceLabel: "Ask us",
+    rate: 8,
+    unit: "night",
+    priceLabel: "£8 a night",
     topic: "Cattery",
   },
 ];
@@ -131,7 +130,7 @@ export const MBK_DAY_NOTES: MbkDayNote[] = [
   {
     icon: "walk",
     title: "Daily walks",
-    detail: "Dogs are exercised every day in the tranquil surrounds of the Mourne countryside.",
+    detail: "Dogs are exercised every day in the tranquil surrounds of the Mourne countryside, with coats in all sizes for rainy days.",
   },
   {
     icon: "play",
@@ -156,6 +155,7 @@ export const MBK_INCLUDED: MbkIncluded[] = [
   { title: "Central heating", detail: "In the kennel complex and in the cattery." },
   { title: "Daily walks", detail: "For every boarding dog." },
   { title: "Supervised play", detail: "Off the lead, in large exercise areas." },
+  { title: "On-site pet store", detail: "Full range of pet foods and supplies on site." },
   { title: "Vet on call", detail: "24 hours a day." },
 ];
 

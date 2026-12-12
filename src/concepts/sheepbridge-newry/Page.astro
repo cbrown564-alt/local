@@ -1,16 +1,14 @@
 ---
-import fs from "node:fs";
-import path from "node:path";
 import ConceptLayout from "../_shell/ConceptLayout.astro";
 import LocalAreaMap from "../_shell/LocalAreaMap.astro";
 import {
-  SBF_ADULT_PACKAGE_PRICE,
   SBF_AGES,
   SBF_ATTRACTIONS,
   SBF_BITE_BOWL_MIN,
   SBF_BITE_BOWL_PRICE,
   SBF_BOWLING_PRICE,
   SBF_CONTACT,
+  SBF_DARTS_DEPOSIT,
   SBF_DAYS,
   SBF_LASER_MAX_PLAYERS,
   SBF_LASER_MIN_PLAYERS,
@@ -18,26 +16,10 @@ import {
   SBF_OCCASIONS,
   SBF_PACKAGES,
   SBF_STATS,
-  SBF_VR_PARTY_MAX,
-  SBF_VR_PARTY_MIN,
-  SBF_VR_POD_SIZE,
 } from "./content";
 import "./styles.css";
 
 const MEDIA = "/media/concepts/sheepbridge-newry";
-
-// The lane is inlined so it can fill the hero edge to edge and crop by CSS.
-const inlineLane = fs
-  .readFileSync(
-    path.resolve(process.cwd(), "public/media/concepts/sheepbridge-newry/lane-hero.svg"),
-    "utf8",
-  )
-  .replace(/^<\?xml[^>]*>\s*/i, "")
-  .replace(
-    /<svg\b([^>]*)>/,
-    (_m: string, attrs: string) =>
-      `<svg class="sbf-lane-svg" role="img" aria-label="A glowing bowling lane running away to ten pins, with pink and blue lit gutters, lane arrows and a bright blue ball on its way"${attrs.replace(/\s(width|height)="\d+"/g, "")}>`,
-  );
 
 const startOccasion = "casual";
 const startAge = "8";
@@ -46,12 +28,12 @@ const startSize = 8;
 ---
 
 <ConceptLayout
-  title="The Sheepbridge Family Entertainment Centre — Bowling, Laser Tag and VR in Newry"
+  title="The Sheepbridge Family Entertainment Centre — Bowling, Laser Tag and AR Darts in Newry"
   slug="sheepbridge-newry"
   bodyClass="concept-page sbf-page"
   businessName={SBF_CONTACT.businessName}
   town="Newry"
-  bannerNote="The bowling lane, pins, blaster, headset and score-frame pictures are illustrations standing in until photography is supplied. Enquiries prepare a message for info@sheepbridgefec.com."
+  bannerNote="The bowling lanes, laser tag arena and AR darts booth images are AI-generated editorial visualisations standing in until venue photography is supplied; the score-frame motif is an illustration. Enquiries prepare a message for info@sheepbridgefec.com."
 >
   <header class="sbf-header">
     <div class="sbf-header-inner">
@@ -65,7 +47,7 @@ const startSize = 8;
 
       <nav class="sbf-nav" aria-label="Primary">
         <a href="#plan">Plan a visit</a>
-        <a href="#play">Bowling, lasers, VR</a>
+        <a href="#play">Bowling, lasers, darts</a>
         <a href="#parties">Parties</a>
         <a href="#find-us">Find us</a>
       </nav>
@@ -80,18 +62,33 @@ const startSize = 8;
   <main id="top">
     <section class="sbf-hero" aria-labelledby="sbf-title">
       <figure class="sbf-hero-art">
-        <Fragment set:html={inlineLane} />
-        <figcaption>Illustration: a glow lane with ten pins set</figcaption>
+        <picture>
+          <source
+            type="image/webp"
+            srcset={`${MEDIA}/hero-lanes-640.webp 640w, ${MEDIA}/hero-lanes-1265.webp 1265w`}
+            sizes="100vw"
+          />
+          <img
+            class="sbf-lane-svg"
+            src={`${MEDIA}/hero-lanes.jpg`}
+            alt="Glow-in-the-dark ten-pin bowling lanes lit with cyan and magenta neon reflections and white pins in the distance"
+            width="1344"
+            height="756"
+            loading="eager"
+            decoding="async"
+          />
+        </picture>
+        <figcaption>Visualisation: glow-in-the-dark ten-pin bowling lanes</figcaption>
       </figure>
 
       <div class="sbf-wrap sbf-hero-inner">
         <p class="sbf-hero-place">Belfast Road, Newry</p>
         <h1 id="sbf-title">
-          Ten glow lanes.<br />Lasers. VR pods.<br /><mark>Game on.</mark>
+          Ten glow lanes.<br />Lasers. AR darts.<br /><mark>Game on.</mark>
         </h1>
         <p class="sbf-hero-lead">
-          Glow-in-the-dark ten-pin bowling, Space Quest laser tag and the Sheepbridge Virtual
-          Reality Centre, with free parking on site.
+          Glow-in-the-dark ten-pin bowling at Bridge Bowls, Space Quest laser tag and interactive
+          AR darts, with Sheepbridge Inn and free parking on site.
         </p>
         <div class="sbf-hero-actions">
           <a class="sbf-btn sbf-btn-pink" href="#plan">Build your night</a>
@@ -263,7 +260,14 @@ const startSize = 8;
                   <span>{a.figureLabel}</span>
                 </p>
                 <figure class="sbf-act-art">
-                  <img src={`${MEDIA}/${a.art}`} alt={a.artAlt} width="400" height="300" loading="lazy" decoding="async" />
+                  <picture>
+                    <source
+                      type="image/webp"
+                      srcset={`${MEDIA}/${a.art}-640.webp 640w, ${MEDIA}/${a.art}-1265.webp 1265w`}
+                      sizes="(max-width: 900px) 100vw, 320px"
+                    />
+                    <img src={`${MEDIA}/${a.art}.jpg`} alt={a.artAlt} width="1152" height="864" loading="lazy" decoding="async" />
+                  </picture>
                   <figcaption>{a.artCaption}</figcaption>
                 </figure>
               </div>
@@ -306,8 +310,8 @@ const startSize = 8;
           <div class="sbf-head">
             <h2 id="sbf-parties-title">Parties and groups, sorted</h2>
             <p>
-              Birthdays on the lanes, in the arena or in the pods, and dinner with a game for
-              the grown-ups. Pick one and we line up the enquiry for you.
+              Birthdays on the lanes or in the laser arena, games nights on the AR darts boards,
+              and dinner with a game for the grown-ups. Pick one and we line up the enquiry for you.
             </p>
           </div>
           <figure class="sbf-frames">
@@ -355,10 +359,10 @@ const startSize = 8;
     <section class="sbf-book" id="book" aria-labelledby="sbf-book-title">
       <div class="sbf-wrap sbf-book-grid">
         <div class="sbf-book-copy">
-          <h2 id="sbf-book-title">Book a lane, a battle or a pod</h2>
+          <h2 id="sbf-book-title">Book a lane, a battle or a darts booth</h2>
           <p>
-            Send us your plan and we will come back to confirm times and prices. For VR, give us
-            at least 48 hours.
+            Send us your plan and we will come back to confirm times and prices. For AR darts,
+            remember to bring a £10 refundable cash deposit for the darts.
           </p>
           <ul class="sbf-contact-list">
             <li>
@@ -448,7 +452,7 @@ const startSize = 8;
       <div>
         <strong class="sbf-footer-brand">{SBF_CONTACT.businessName}</strong>
         <p>{SBF_CONTACT.address}</p>
-        <p>Ten-pin bowling, Space Quest laser tag, virtual reality, arcade games and pool.</p>
+        <p>Ten-pin bowling at Bridge Bowls, Space Quest laser tag, interactive AR darts, arcade games and pool.</p>
       </div>
       <div class="sbf-footer-links">
         <a href={SBF_CONTACT.phoneHref}>{SBF_CONTACT.phone}</a>
@@ -468,12 +472,9 @@ const startSize = 8;
       BOWL: SBF_BOWLING_PRICE,
       BITE: SBF_BITE_BOWL_PRICE,
       BITE_MIN: SBF_BITE_BOWL_MIN,
-      ADULT: SBF_ADULT_PACKAGE_PRICE,
       LASER_MIN: SBF_LASER_MIN_PLAYERS,
       LASER_MAX: SBF_LASER_MAX_PLAYERS,
-      POD: SBF_VR_POD_SIZE,
-      VR_MIN: SBF_VR_PARTY_MIN,
-      VR_MAX: SBF_VR_PARTY_MAX,
+      DARTS_DEPOSIT: SBF_DARTS_DEPOSIT,
       EMAIL: SBF_CONTACT.email,
       PHONE: SBF_CONTACT.phone,
     }}
@@ -539,15 +540,12 @@ const startSize = 8;
               r.lines.push("Bite & Bowl: 1 hour of bowling, a kids' hot meal and unlimited juice.");
               r.priceText = `${who} at ${money(BITE)} = ${money(r.price)}`;
             }
-          } else if (s.age !== "adult") {
+          } else {
             r.status = "ask";
             r.chip = "Ask us";
-            r.lines.push(`Our ${money(ADULT)} group package is priced per adult.`);
-            r.ask = "Adult group package with younger guests";
-          } else {
-            r.price = ADULT * s.n;
-            r.lines.push("Adult group: a 2-course meal and 1 game of bowling, or 1 game of Space Quest.");
-            r.priceText = `${who} at ${money(ADULT)} = ${money(r.price)}`;
+            r.lines.push("Adult group: a two-course meal at Sheepbridge Inn and a game of bowling.");
+            r.priceText = "Ask us for package pricing";
+            r.ask = `Adult group package pricing for ${who}`;
           }
           res.bowling = r;
         }
@@ -596,41 +594,27 @@ const startSize = 8;
           res.laser = r;
         }
 
-        /* VR */
+        /* AR Darts */
         {
-          const h = hoursOf("vr")[s.day];
+          const h = hoursOf("darts")[s.day];
           const r = { status: "go", chip: "Good to go", lines: [], price: null, priceText: "", ask: null };
-          r.hours = h ? `${day.long}: ${h}${s.hol ? " in term time" : ""}` : `${day.long}: no sessions listed`;
+          r.hours = h ? `${day.long}: ${h}` : `${day.long}: check session availability`;
           if (s.age === "u7" || s.age === "7") {
-            r.status = "no";
-            r.chip = "Ages 8 and up";
-            r.lines.push("The VR Centre is for ages 8 to adult.");
-          } else if (!h) {
-            r.status = s.hol ? "ask" : "no";
-            r.chip = s.hol ? "Ask us" : "Not this day";
-            r.lines.push("Pods run Thursday to Sunday in term time.");
-            if (s.hol) r.ask = `VR on a ${day.long} in the holidays`;
-          } else {
-            const pods = Math.ceil(s.n / POD);
-            r.lines.push(`Up to ${POD} players per pod, so ${pods} ${pods === 1 ? "pod seats" : "pods seat"} all of you at once.`);
-            if (s.occ === "kids") {
-              if (s.n < VR_MIN || s.n > VR_MAX) {
-                r.status = "ask";
-                r.chip = "Ask us";
-                r.lines.push(`Our VR party package is for ${VR_MIN} to ${VR_MAX} children. You have ${s.n}.`);
-              } else {
-                r.lines.push(`Fits our VR party package for ${VR_MIN} to ${VR_MAX} children.`);
-              }
-              r.ask = `VR party pricing for ${who}`;
-              r.priceText = "Ask us for party pricing";
-            } else {
-              r.ask = `VR pod prices and free pods for ${who}`;
-              r.priceText = "Ask us for pod prices";
-            }
-            r.lines.push("Book no later than 48 hours ahead.");
-            if (s.hol) r.lines.push("Times change during school holidays.");
+            r.status = "ask";
+            r.chip = "Adult needed";
+            r.lines.push("Players under 16 need adult supervision for AR darts.");
           }
-          res.vr = r;
+          if (!h) {
+            r.status = "ask";
+            r.chip = "Ask us";
+            r.lines.push("Check available 30-minute and 1-hour AR darts sessions when booking.");
+          } else {
+            r.lines.push("Choose a 30-minute or 1-hour session (briefing included), with automatic big-screen scoring.");
+            r.lines.push(`Bring a £${DARTS_DEPOSIT} cash deposit, returned when you hand the darts back to staff.`);
+          }
+          r.priceText = "Ask us for booth prices";
+          r.ask = `AR darts session availability and pricing for ${who}`;
+          res.darts = r;
         }
 
         const total = Object.values(res).reduce((sum, r) => sum + (r.price || 0), 0);

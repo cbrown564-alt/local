@@ -9,8 +9,8 @@ export const WBB_CONTACT = {
   street: "7 Queen Street",
   address: "7 Queen Street, Warrenpoint, Co. Down BT34 3HZ",
   shortAddress: "7 Queen Street, Warrenpoint BT34 3HZ",
-  lat: 54.1012,
-  lon: -6.2515,
+  lat: 54.0992,
+  lon: -6.2496,
   mapsHref:
     "https://www.google.com/maps/search/?api=1&query=White+Blossom+Bridal+7+Queen+Street+Warrenpoint+BT34+3HZ",
 };

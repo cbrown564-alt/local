@@ -5,9 +5,10 @@ export const KWD_CONTACT = {
   address: "29 Kilfeaghan Road, Killowen, BT34 3AW",
   email: "info@killowendistillery.com",
   emailHref: "mailto:info@killowendistillery.com",
-  /* Approximate position on Kilfeaghan Road; to be confirmed before launch. */
-  lat: 54.073,
-  lon: -6.138,
+  tourEmail: "shenda@killowendistillery.com",
+  tourEmailHref: "mailto:shenda@killowendistillery.com",
+  lat: 54.0753,
+  lon: -6.1194,
   mapsHref: "https://www.google.com/maps/search/?api=1&query=29+Kilfeaghan+Road+Killowen+BT34+3AW",
 };
 
@@ -142,6 +143,11 @@ export const KWD_SHELVES: KwdShelf[] = [
       {
         name: "Killowen Blackberry, Rosemary & Orange Gin",
         detail: "40%, 700ml.",
+        price: "£30.00",
+      },
+      {
+        name: "Killowen Rhubarb, Heather & Hibiscus Gin",
+        detail: "700ml.",
         price: "£30.00",
       },
       {

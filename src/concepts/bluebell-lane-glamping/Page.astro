@@ -1,6 +1,4 @@
 ---
-import fs from "node:fs";
-import path from "node:path";
 import ConceptLayout from "../_shell/ConceptLayout.astro";
 import LocalAreaMap from "../_shell/LocalAreaMap.astro";
 import {
@@ -20,14 +18,6 @@ import {
 import "./styles.css";
 
 const media = "/media/concepts/bluebell-lane-glamping";
-const heroPath = path.resolve(process.cwd(), "public/media/concepts/bluebell-lane-glamping/woodland-hero.svg");
-const inlineHero = fs
-  .readFileSync(heroPath, "utf8")
-  .replace(/^<\?xml[^>]*>\s*/i, "")
-  .replace(
-    /<svg\b/,
-    '<svg class="blg-scene-svg" role="img" aria-label="A woodland at dusk. Bluebells carpet the ground between the tree trunks, a pod and a shepherd’s hut glow with lit windows, and a mountain rises behind."',
-  );
 
 const byId = (id: string) => BLG_CRAFTS.find((c) => c.id === id)!;
 const bowl = byId("bowl");
@@ -46,7 +36,7 @@ const craftPrice = (price: number | null) => (price === null ? "Ask us" : `£${p
   bodyClass="concept-page blg-page"
   businessName={BLG_CONTACT.businessName}
   town="Mullaghbawn"
-  bannerNote="The woodland, site diagram, woodturning and willow basket pictures are illustrations standing in until photography is supplied; the diagram is not a map of the site. Rates the business publishes inconsistently are shown as “ask us”. Enquiries prepare a message for info@bluebell-lane.com."
+  bannerNote="The woodland dusk scene, woodturning lathe and willow weaving images are AI-generated editorial visualisations standing in until site photography is supplied; the site diagram is a schematic illustration, not a surveyed map. Enquiries prepare a message for info@bluebell-lane.com."
 >
   <header class="blg-header">
     <div class="blg-header-inner">
@@ -81,8 +71,23 @@ const craftPrice = (price: number | null) => (price === null ? "Ask us" : `£${p
   <main id="top">
     <section class="blg-hero" aria-labelledby="blg-hero-title">
       <figure class="blg-scene">
-        <Fragment set:html={inlineHero} />
-        <figcaption>Illustration: bluebells, a pod and a shepherd’s hut in woodland at dusk.</figcaption>
+        <picture>
+          <source
+            type="image/webp"
+            srcset={`${media}/woodland-hero-640.webp 640w, ${media}/woodland-hero-1265.webp 1265w`}
+            sizes="100vw"
+          />
+          <img
+            class="blg-scene-svg"
+            src={`${media}/woodland-hero.jpg`}
+            alt="A timber glamping pod and dark-green shepherd's hut glowing softly at dusk in a bluebell woodland with mountain ridges behind"
+            width="1344"
+            height="756"
+            loading="eager"
+            decoding="async"
+          />
+        </picture>
+        <figcaption>Visualisation: woodland glamping pod and shepherd’s hut at dusk.</figcaption>
       </figure>
 
       <div class="blg-wrap blg-hero-rail">
@@ -192,7 +197,7 @@ const craftPrice = (price: number | null) => (price === null ? "Ask us" : `£${p
               <div class="blg-pitch" data-blg-pitch="motorhome" hidden>
                 <div class="blg-pitch-head">
                   <strong>{motorhomePitch.name}</strong>
-                  <span class="blg-unit-price is-ask">Ask us</span>
+                  <span class="blg-unit-price">£{motorhomePitch.price} a night</span>
                 </div>
                 <p>{motorhomePitch.detail}</p>
                 <ul class="blg-ticks">
@@ -306,7 +311,7 @@ const craftPrice = (price: number | null) => (price === null ? "Ask us" : `£${p
         <div class="blg-head">
           <h2 id="blg-sleep-title">Where you’ll sleep.</h2>
           <p>
-            Padraig planted more than 20,000 native trees across these 26 acres. It is a private
+            Pádraig planted more than 20,000 native trees across these 26 acres. It is a private
             woodland, shared with the local wildlife that gives our pods their names.
           </p>
         </div>
@@ -366,22 +371,29 @@ const craftPrice = (price: number | null) => (price === null ? "Ask us" : `£${p
         <div class="blg-head blg-head-dark">
           <h2 id="blg-craft-title">Go home with something you made.</h2>
           <p>
-            Padraig Carragher is a woodturner, storyteller and musician. Our woodturning studio is
+            Pádraig Carragher is a woodturner, storyteller and musician. Our woodturning studio is
             here on site, in a restored centuries old mill, and the woods give us the rest.
           </p>
         </div>
 
         <div class="blg-craft-row">
           <figure class="blg-craft-figure">
-            <img
-              src={`${media}/woodturning-bowl.svg`}
-              alt="A wooden bowl taking shape on a lathe as a gouge lifts curls of shavings, with a finished bowl on the bench"
-              width="800"
-              height="600"
-              loading="lazy"
-              decoding="async"
-            />
-            <figcaption>Illustration: a bowl taking shape on the lathe.</figcaption>
+            <picture>
+              <source
+                type="image/webp"
+                srcset={`${media}/woodturning-craft-640.webp 640w, ${media}/woodturning-craft-1265.webp 1265w`}
+                sizes="(max-width: 900px) 100vw, 48vw"
+              />
+              <img
+                src={`${media}/woodturning-craft.jpg`}
+                alt="Hand-turned ash wood bowl mounted on a traditional workshop lathe with curls of pale wood shavings and chisels beside raw timber blanks"
+                width="1152"
+                height="864"
+                loading="lazy"
+                decoding="async"
+              />
+            </picture>
+            <figcaption>Visualisation: woodturning a native timber bowl on the lathe.</figcaption>
           </figure>
 
           <div class="blg-craft-stack">
@@ -431,15 +443,22 @@ const craftPrice = (price: number | null) => (price === null ? "Ask us" : `£${p
           </div>
 
           <figure class="blg-craft-figure">
-            <img
-              src={`${media}/willow-basket.svg`}
-              alt="A round willow basket with an arched handle, its top edge still unfinished, with loose willow rods beside it"
-              width="800"
-              height="600"
-              loading="lazy"
-              decoding="async"
-            />
-            <figcaption>Illustration: a willow basket part-way through weaving.</figcaption>
+            <picture>
+              <source
+                type="image/webp"
+                srcset={`${media}/willow-weaving-640.webp 640w, ${media}/willow-weaving-1265.webp 1265w`}
+                sizes="(max-width: 900px) 100vw, 48vw"
+              />
+              <img
+                src={`${media}/willow-weaving.jpg`}
+                alt="Half-woven organic willow basket resting on a timber workbench with bundles of soaked golden-brown willow rods and shears"
+                width="1152"
+                height="864"
+                loading="lazy"
+                decoding="async"
+              />
+            </picture>
+            <figcaption>Visualisation: organic willow basket weaving on the bench.</figcaption>
           </figure>
         </div>
 

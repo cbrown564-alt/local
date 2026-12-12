@@ -6,9 +6,8 @@ export const JWL_BUSINESS = {
   founded: 1971,
   generalEmail: "info@josephwalls.co.uk",
   onlineEmail: "online@josephwalls.co.uk",
-  /* Hilltown HQ. Position is an estimate from the village and Sandbank Road. */
-  lat: 54.196,
-  lon: -6.138,
+  lat: 54.1874,
+  lon: -6.1105,
   mapsHref:
     "https://www.google.com/maps/search/?api=1&query=Joseph+Walls+26+Sandbank+Road+Hilltown+Newry+BT34+5XU",
 };
@@ -318,7 +317,7 @@ export const JWL_GRASS_SPEC: SpecRow[] = [
 
 export const JWL_FEED_SPEC: SpecRow[] = [
   { term: "Mixed by", detail: "Us. We started to mix our very own animal feed in 2007." },
-  { term: "Kit", detail: "A holding shed and mixing mill, built for the job." },
+  { term: "Accreditation", detail: "UFAS Accredited and DARD approved mixing mill." },
   { term: "Also", detail: "Feed buckets, bale wrap and bale net." },
   { term: "Price", detail: "Call the Hilltown yard on 028 4063 0489." },
 ];
@@ -349,6 +348,7 @@ export const JWL_SHOP_SHELVES: string[] = [
 
 export const JWL_ONLINE_SPEC: SpecRow[] = [
   { term: "Dispatch", detail: "Within 5 working days. Orders placed after 1pm on a Friday are processed the next working day." },
+  { term: "Delivery", detail: "Free UK and Ireland delivery over £120 (NI standard £9.00, Ireland £12.50, UK £15.00, bulky items £15.00)." },
   { term: "Carriers", detail: "Royal Mail and DPD." },
   { term: "Collect", detail: "Pay online and collect from your local store." },
   { term: "Returns", detail: "Within 14 days of delivery, unopened and unused. Post it back at your own cost or return it to the Hilltown store." },
@@ -361,7 +361,7 @@ export const JWL_ONLINE_SPEC: SpecRow[] = [
 /* ------------------------------------------------------------------ */
 
 export const JWL_MAP_MARKERS: MapMarker[] = [
-  { name: "Clough store", lon: -5.836, lat: 54.291, note: "our second store, north-east", side: "l" },
+  { name: "Clough store", lon: -5.8368, lat: 54.2908, note: "our second store, north-east", side: "l" },
   { name: "Castlewellan", lon: -5.943, lat: 54.258, note: "north-east", side: "b" },
   { name: "Rathfriland", lon: -6.159, lat: 54.237, note: "north", side: "t" },
   { name: "Newry", lon: -6.3402, lat: 54.1751, note: "west", side: "b" },

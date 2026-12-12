@@ -11,15 +11,15 @@ export const MTX_CONTACT = {
   millAddress: "86 Killowen Old Road, Rostrevor, Co. Down, BT34 3AE",
   millShort: "86 Killowen Old Road, Rostrevor",
   showroomAddress: "7 Queen Street, Warrenpoint, County Down, BT34 3HZ",
-  lat: 54.088,
-  lon: -6.168,
+  lat: 54.0735,
+  lon: -6.156,
   mapsHref:
     "https://www.google.com/maps/search/?api=1&query=86+Killowen+Old+Road%2C+Rostrevor+BT34+3AE",
 };
 
 export const MTX_MAP_MARKERS: MapMarker[] = [
   { name: "Rostrevor", lat: 54.101, lon: -6.2, note: "north-west", side: "t" },
-  { name: "Warrenpoint", lat: 54.1, lon: -6.252, note: "our showroom, west", side: "l" },
+  { name: "Warrenpoint", lat: 54.0992, lon: -6.2496, note: "our showroom, west", side: "l" },
   { name: "Newry", lat: 54.176, lon: -6.337, note: "north-west", side: "r" },
   { name: "Kilkeel", lat: 54.062, lon: -6.005, note: "east", side: "r" },
 ];
@@ -33,6 +33,7 @@ export type WeaveKind = "tweed" | "herringbone" | "check" | "plain";
 export interface HeroSwatch {
   kind: WeaveKind;
   src: string;
+  srcset: string;
   alt: string;
   caption: string;
 }
@@ -42,27 +43,31 @@ const media = "/media/concepts/mourne-textiles";
 export const MTX_SWATCHES: Record<WeaveKind, HeroSwatch> = {
   tweed: {
     kind: "tweed",
-    src: `${media}/swatch-tweed.svg`,
-    alt: "An oatmeal twill cloth scattered with rust, mustard, slate and charcoal flecks",
-    caption: "Illustration: flecked tweed",
+    src: `${media}/swatch-tweed.jpg`,
+    srcset: `${media}/swatch-tweed-640.webp 640w, ${media}/swatch-tweed-1265.webp 1265w`,
+    alt: "Close-up woven oatmeal wool tweed flecked with rust, mustard, slate and charcoal yarn",
+    caption: "Visualisation: flecked tweed",
   },
   herringbone: {
     kind: "herringbone",
-    src: `${media}/swatch-herringbone.svg`,
-    alt: "A charcoal and cream herringbone cloth, the diagonal ribs reversing in columns",
-    caption: "Illustration: herringbone",
+    src: `${media}/swatch-herringbone.jpg`,
+    srcset: `${media}/swatch-herringbone-640.webp 640w, ${media}/swatch-herringbone-1265.webp 1265w`,
+    alt: "Close-up woven charcoal and cream herringbone wool cloth",
+    caption: "Visualisation: herringbone",
   },
   check: {
     kind: "check",
-    src: `${media}/swatch-check.svg`,
-    alt: "A cream cloth crossed by charcoal, mustard and rust bands to make a check",
-    caption: "Illustration: woven check",
+    src: `${media}/swatch-check.jpg`,
+    srcset: `${media}/swatch-check-640.webp 640w, ${media}/swatch-check-1265.webp 1265w`,
+    alt: "Close-up woven cream wool check with charcoal, mustard and rust bands",
+    caption: "Visualisation: woven check",
   },
   plain: {
     kind: "plain",
-    src: `${media}/swatch-plain.svg`,
-    alt: "A slate and cream plain weave, each thread passing over one and under one",
-    caption: "Illustration: plain weave",
+    src: `${media}/swatch-plain.jpg`,
+    srcset: `${media}/swatch-plain-640.webp 640w, ${media}/swatch-plain-1265.webp 1265w`,
+    alt: "Close-up woven slate-blue and natural cream coarse basket-weave wool cloth",
+    caption: "Visualisation: plain weave",
   },
 };
 
@@ -267,13 +272,25 @@ export const MTX_ITEMS: WeaveItem[] = [
     topic: "Workshops at the mill",
   },
   {
-    id: "ws-other",
-    name: "Darning, Sashiko or Handloom Weaving day",
-    price: null,
-    priceLabel: "Ask us for the price",
+    id: "ws-handloom",
+    name: "Handloom Weaving workshop",
+    price: 240,
+    priceLabel: "£240.00",
     kind: "workshop",
     unit: ["place", "places"],
-    detail: "Day workshops from our summer programme at the mill.",
+    detail: "A full day at the handloom in our Rostrevor mill, from our 2026 summer programme.",
+    lead: "Ask the studio about the next dates.",
+    topic: "Workshops at the mill",
+  },
+  {
+    id: "ws-other",
+    name: "Darning (£55) or Sashiko (£65) day",
+    price: 55,
+    priceMax: 65,
+    priceLabel: "£55 to £65",
+    kind: "workshop",
+    unit: ["place", "places"],
+    detail: "Darning (£55) and Sashiko (£65) workshops from our 2026 summer programme at the mill.",
     lead: "Ask the studio about the next dates.",
     topic: "Workshops at the mill",
   },
@@ -300,7 +317,7 @@ export const MTX_FURNISHINGS: Furnishing[] = [
   },
   { id: "floor", label: "A floor", phrase: "a floor", items: ["rug"], weave: "herringbone" },
   { id: "self", label: "Myself", phrase: "something to wear", items: ["scarf"], weave: "tweed" },
-  { id: "learn", label: "I want to learn", phrase: "learning to weave", items: ["ws-dye", "ws-rug", "ws-other"], weave: "plain" },
+  { id: "learn", label: "I want to learn", phrase: "learning to weave", items: ["ws-other", "ws-dye", "ws-handloom", "ws-rug"], weave: "plain" },
 ];
 
 export interface ColourMood {
@@ -407,8 +424,8 @@ export const MTX_RANGE: RangeRow[] = [
   },
   {
     family: "Rugs",
-    cloths: "Mourne Rug in Grey or Grey/Natural, and Milano Rug in White. Hand woven and made to measure.",
-    prices: ["Quoted to your size"],
+    cloths: "Mourne Rug in Grey or Grey/Natural, and Milano Rug (first produced in 1951 with Robin Day). Hand woven, with custom sizes made to order.",
+    prices: ["Ready-made rugs £2,376 to £3,070", "Custom sizes quoted to measure"],
     lead: "Delivery estimated at 2-4 weeks depending on our current production schedule. Please contact our studio for current availability and lead times.",
   },
 ];
@@ -443,23 +460,23 @@ export const MTX_WORKSHOPS: Workshop[] = [
   {
     name: "Handloom Weaving",
     length: "One day",
-    price: "Ask us",
+    price: "£240.00",
     group: "",
-    detail: "A day at the handloom in the mill. Our 2026 day sold out.",
-  },
-  {
-    name: "Darning",
-    length: "One day",
-    price: "Ask us",
-    group: "",
-    detail: "Two darning days ran in our 2026 summer programme.",
+    detail: "A day at the handloom in the mill, from our 2026 summer programme.",
   },
   {
     name: "Sashiko",
-    length: "One day",
-    price: "Ask us",
+    length: "Afternoon, 2pm to 5pm",
+    price: "£65.00",
     group: "",
-    detail: "A day of sashiko stitching from our 2026 summer programme.",
+    detail: "Sashiko stitching workshop from our 2026 summer programme.",
+  },
+  {
+    name: "Darning",
+    length: "One session",
+    price: "£55.00",
+    group: "",
+    detail: "Darning workshop from our 2026 summer programme.",
   },
 ];
 
@@ -490,7 +507,7 @@ export const MTX_STORY: StoryCell[] = [
   {
     label: "Today",
     title: "Mario Sierra",
-    body: "Gerd's grandson Mario Sierra continues her passion for weaving from the original mill in Rostrevor, and has since opened a new weaving mill in Warrenpoint.",
+    body: "Gerd's grandson Mario Sierra continues her passion for weaving from the original mill in Rostrevor, and in 2019 launched the Mourne Weavers mill in Warrenpoint.",
   },
 ];
 

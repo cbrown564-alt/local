@@ -12,13 +12,13 @@ export const MSH_CONTACT = {
   email: "markskiphire@gmail.com",
   emailHref: "mailto:markskiphire@gmail.com",
   licence: "LN/17/45",
-  lat: 54.047,
-  lon: -6.03,
+  lat: 54.0451,
+  lon: -6.0331,
   mapsHref:
     "https://www.google.com/maps/search/?api=1&query=126+Greencastle+Road+Kilkeel+BT34+4JP",
 };
 
-export type MshSizeId = "bag" | "y4" | "y6" | "y12" | "van";
+export type MshSizeId = "bag" | "y4" | "y6" | "y8" | "y12" | "van";
 
 export interface MshSize {
   id: MshSizeId;
@@ -63,11 +63,20 @@ export const MSH_SIZES: MshSize[] = [
     drawH: 54,
   },
   {
+    id: "y8",
+    name: "Builders skip",
+    label: "Builders skip (8 yard)",
+    capacity: "8 yard",
+    suits: "Full kitchen and bathroom renovation",
+    slot: 144,
+    drawH: 59,
+  },
+  {
     id: "y12",
     name: "Industrial skip",
     label: "Industrial skip (12 yard)",
     capacity: "12 yard",
-    suits: "Larger projects",
+    suits: "Larger projects, bulky items and construction",
     slot: 160,
     drawH: 67,
   },
@@ -115,10 +124,16 @@ export const MSH_JOBS: MshJob[] = [
     why: "Our medium 6-yard skip takes the average kitchen refurbishment.",
   },
   {
+    id: "both",
+    label: "Full kitchen and bathroom renovation",
+    base: "y8",
+    why: "Our 8-yard builders skip is sized for a full kitchen and bathroom renovation.",
+  },
+  {
     id: "project",
     label: "Building work or a larger project",
     base: "y12",
-    why: "Our 12-yard industrial skip is the one for larger projects.",
+    why: "Our 12-yard industrial skip is the one for larger projects, bulky items and construction.",
   },
   {
     id: "lift",
@@ -177,7 +192,8 @@ export const MSH_TOWNS: MshTown[] = [
   { id: "annalong", name: "Annalong", list: "van" },
 ];
 
-export const MSH_LEVEL_RULE = "Prices are based on a level load and for anything up to one week.";
+export const MSH_LEVEL_RULE =
+  "Prices are based on a level load and for anything up to one week. Skips are paid for on delivery, and no fires may be lit in a skip.";
 
 export interface MshService {
   name: string;
@@ -207,9 +223,9 @@ export const MSH_SERVICES: MshService[] = [
     how: "Ask us what we have and what we can make.",
   },
   {
-    name: "Same-day delivery",
-    what: "Need a skip in a hurry?",
-    how: "Ask about same-day delivery when you ring.",
+    name: "Same-day delivery & wait-to-load",
+    what: "Same-day skip delivery and collection, plus a load-while-you-wait service across County Down.",
+    how: "Ring us to arrange a same-day drop or a wait-to-load slot.",
   },
 ];
 
@@ -220,7 +236,7 @@ export interface MshHours {
 
 export const MSH_HOURS: MshHours[] = [
   { day: "Monday to Friday", hours: "8am to 6pm" },
-  { day: "Saturday", hours: "Until 1pm" },
+  { day: "Saturday", hours: "8am to 1pm" },
   { day: "Sunday", hours: "Closed" },
 ];
 

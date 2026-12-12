@@ -9,8 +9,8 @@ export const BLG_CONTACT = {
   phoneRoiHref: "tel:+442830889104",
   email: "info@bluebell-lane.com",
   emailHref: "mailto:info@bluebell-lane.com",
-  lat: 54.1,
-  lon: -6.5,
+  lat: 54.1199,
+  lon: -6.4945,
   mapsHref:
     "https://www.google.com/maps/search/?api=1&query=49+Tullymacreeve+Road%2C+Mullaghbawn%2C+Newry+BT35+9RE",
 };
@@ -48,16 +48,16 @@ export interface BlgUnit {
 }
 
 export const BLG_UNITS: BlgUnit[] = [
-  { id: "red-deer", name: "Red Deer Pod", sleeps: 2, beds: "A double bed", price: 90, planNo: 1 },
+  { id: "red-deer", name: "Red Deer Pod", sleeps: 2, beds: "A comfy double bed", price: 90, planNo: 1 },
+  { id: "pine-marten", name: "Pine Marten Pod", sleeps: 2, beds: "Two full-size single beds", price: 90, planNo: 3 },
+  { id: "red-squirrel", name: "Red Squirrel Pod", sleeps: 3, beds: "Sleeps up to 3", price: 90, planNo: 2 },
   { id: "hut", name: "Shepherd’s Hut", sleeps: 3, beds: "A double and a single", price: null, planNo: 4 },
-  { id: "red-squirrel", name: "Red Squirrel Pod", sleeps: 4, beds: "Four comfy camp beds", price: 90, planNo: 2 },
-  { id: "pine-marten", name: "Pine Marten Pod", sleeps: 4, beds: "Comfy camp beds", price: null, planNo: 3 },
   {
     id: "cottage",
     name: "Self-catering Cottage",
     sleeps: 6,
-    beds: "Three bedrooms, two single beds in each",
-    price: null,
+    beds: "Three bedrooms, two single beds in each, underfloor heating and stove",
+    price: 145,
     planNo: 5,
   },
 ];
@@ -83,11 +83,11 @@ export const BLG_PITCHES: BlgPitch[] = [
   {
     id: "motorhome",
     name: "Serviced motorhome pitch",
-    price: null,
-    detail: "Fully serviced with an electric hook-up, running water and grey water drainage.",
+    price: 30,
+    detail: "Two fully serviced pitches with electric hook-up, running water and grey water drainage.",
     notes: [
       "Awnings are welcome, but steel pegs will be required.",
-      "No pets on the motorhome pitches, unfortunately.",
+      "For self-contained vans; no pets on the motorhome pitches, unfortunately.",
     ],
     planNo: 6,
   },
@@ -136,7 +136,7 @@ export const BLG_CRAFTS: BlgCraft[] = [
     price: 145,
     limit: 5,
     when: "A full day. We start at 10:30am and finish no later than 5:30pm.",
-    text: "Stand at the lathe with Padraig in our woodturning studio, in a restored centuries old mill, and turn a bowl to take home.",
+    text: "Stand at the lathe with Pádraig in our woodturning studio, in a restored centuries old mill, and turn a bowl to take home.",
     points: ["All materials, tea and coffee and lunch included", "No experience needed", "Limited to 5 people a day"],
   },
   {
@@ -146,7 +146,7 @@ export const BLG_CRAFTS: BlgCraft[] = [
     price: 85,
     limit: 5,
     when: "About three hours, from 10:30am.",
-    text: "Turn a pendant from native wood grown here in our own woodland.",
+    text: "Turn a pendant from native wood grown here in our own woodland under the guidance of Pádraig, greeted with homemade scones and tea or coffee.",
     points: ["Made from our own native wood", "Arrive for 10:30am", "Limited to 5 people a day"],
   },
   {
@@ -156,7 +156,7 @@ export const BLG_CRAFTS: BlgCraft[] = [
     price: null,
     limit: null,
     when: "Ask us for the next class and its price.",
-    text: "Weave a willow basket in the woods. We keep numbers small so everyone gets one-to-one guidance.",
+    text: "Spend time with artist weaver Jeanette Keenan in our natural timber roundhouse learning organic willow basket weaving, with morning tea, coffee and snacks.",
     points: ["Small classes", "One-to-one guidance"],
   },
   {
@@ -166,7 +166,7 @@ export const BLG_CRAFTS: BlgCraft[] = [
     price: null,
     limit: null,
     when: "An evening in the woods. Ask us for the next date and its price.",
-    text: "Learn how to sing a local traditional song in return for a hearty bowl of homemade vegetable stew and a glass of Mac’s Armagh craft cider. Your hosts are Colleen Savage, traditional singer and songwriter, and Padraig Carragher, acoustic guitarist and storyteller.",
+    text: "Learn how to sing a local traditional song in return for a hearty bowl of homemade vegetable stew and a glass of Mac’s Armagh craft cider. Your hosts are Colleen Savage, traditional singer and songwriter, and Pádraig Carragher, acoustic guitarist and storyteller.",
     points: ["Homemade vegetable stew", "Mac’s Armagh craft cider", "A walk over uneven grassy paths, so bring sturdy footwear"],
   },
 ];
@@ -184,11 +184,11 @@ export interface BlgPlanItem {
 
 export const BLG_PLAN: BlgPlanItem[] = [
   { no: 1, name: "Red Deer Pod", detail: "Sleeps up to 2 in a double bed", price: "£90 a night" },
-  { no: 2, name: "Red Squirrel Pod", detail: "Sleeps up to 4 in comfy camp beds", price: "£90 a night" },
-  { no: 3, name: "Pine Marten Pod", detail: "Sleeps up to 4 in comfy camp beds", price: "Ask us" },
+  { no: 2, name: "Red Squirrel Pod", detail: "Sleeps up to 3", price: "£90 a night" },
+  { no: 3, name: "Pine Marten Pod", detail: "Sleeps up to 2 in two full-size single beds", price: "£90 a night" },
   { no: 4, name: "Shepherd’s Hut", detail: "Sleeps up to 3 in a double and a single", price: "Ask us" },
-  { no: 5, name: "Self-catering Cottage", detail: "Sleeps up to 6 in three twin bedrooms", price: "Ask us" },
-  { no: 6, name: "Serviced motorhome pitches", detail: "Electric hook-up, running water, grey water drainage", price: "Ask us" },
+  { no: 5, name: "Self-catering Cottage", detail: "Sleeps up to 6 in three twin bedrooms", price: "£145 a night" },
+  { no: 6, name: "Serviced motorhome pitches", detail: "Two pitches with EHU, water and grey drainage", price: "£30 a night" },
   { no: 7, name: "Tent pitches", detail: "Communal kitchen, laundry room and showers", price: "£20 a night" },
   { no: 8, name: "Kitchen and fire area", detail: "Large kitchen, outside fire with logs, pizza oven", price: "" },
   { no: 9, name: "Woodturning studio", detail: "In a restored centuries old mill", price: "" },

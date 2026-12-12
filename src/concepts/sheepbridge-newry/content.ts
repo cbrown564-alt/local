@@ -9,8 +9,8 @@ export const SBF_CONTACT = {
   phoneHref: "tel:02830260000",
   email: "info@sheepbridgefec.com",
   emailHref: "mailto:info@sheepbridgefec.com",
-  lat: 54.213,
-  lon: -6.327,
+  lat: 54.225,
+  lon: -6.3174,
   mapsHref:
     "https://www.google.com/maps/search/?api=1&query=Sheepbridge+Family+Entertainment+Centre+143+Belfast+Road+Newry+BT34+1QU",
 };
@@ -33,7 +33,7 @@ export const SBF_DAYS: DayInfo[] = [
   { key: "sun", short: "Sun", long: "Sunday" },
 ];
 
-export type AttractionId = "bowling" | "laser" | "vr";
+export type AttractionId = "bowling" | "laser" | "darts";
 
 export interface HoursRow {
   days: string;
@@ -69,28 +69,25 @@ export const SBF_ADULT_PACKAGE_PRICE = 25.95;
 export const SBF_LASER_MIN_AGE = 7;
 export const SBF_LASER_MIN_PLAYERS = 8;
 export const SBF_LASER_MAX_PLAYERS = 20;
-export const SBF_VR_MIN_AGE = 8;
-export const SBF_VR_POD_SIZE = 3;
-export const SBF_VR_PARTY_MIN = 8;
-export const SBF_VR_PARTY_MAX = 15;
+export const SBF_DARTS_DEPOSIT = 10;
 
 export const SBF_ATTRACTIONS: Attraction[] = [
   {
     id: "bowling",
     name: "Ten-pin bowling",
     short: "Bowling",
-    tagline: "Ten glow-in-the-dark lanes",
-    art: "ball-and-pin.svg",
-    artAlt: "A bright blue bowling ball rolling towards two white pins",
-    artCaption: "Illustration: ball meets pins",
+    tagline: "Ten glow-in-the-dark lanes at Bridge Bowls",
+    art: "card-bowling",
+    artAlt: "Glossy dark bowling balls racked beside illuminated glow-in-the-dark ten-pin bowling lanes",
+    artCaption: "Visualisation: glow-in-the-dark ten-pin lanes",
     figure: "10",
-    figureLabel: "state of the art, glow in the dark lanes",
+    figureLabel: "refurbished glow-in-the-dark lanes",
     blurb:
-      "Our retro bowling hall is the heart of the building. All ages play, every game is the same price, and there are arcade games and pool for whoever is waiting on their turn.",
+      "Pick a lane at Bridge Bowls. Play on ten refurbished glow-in-the-dark lanes with family, friends or workmates, with arcade games, pool tables and Sheepbridge Inn beside you.",
     facts: [
-      "All ages, all games: £6.95 per person, per game",
-      "Retro bowling theme under glow lighting",
-      "Arcade games and pool beside the lanes",
+      "Adults £6.95 (1 game) / £12 (2 games); Students £5.95 / £10",
+      "Juniors under 16 and Seniors 65+: £5.50 (1 game) / £9 (2 games)",
+      "Allow around 10 minutes per player, per game",
     ],
     hours: {
       mon: null,
@@ -109,25 +106,25 @@ export const SBF_ATTRACTIONS: Attraction[] = [
       { days: "Saturday", time: "11am to 1am" },
       { days: "Sunday", time: "11am to 10pm" },
     ],
-    hoursNote: "In holidays such as mid term and summer we open daily from 11am.",
-    priceLine: "£6.95 per person, per game",
+    hoursNote: "School holiday hours may vary; check availability when booking.",
+    priceLine: "From £5.50 junior / £6.95 adult per game",
   },
   {
     id: "laser",
     name: "Space Quest laser tag",
     short: "Space Quest",
-    tagline: "Outer space, lasers out",
-    art: "blaster.svg",
-    artAlt: "A cream laser tag blaster firing a pink beam past a ringed planet",
-    artCaption: "Illustration: blaster at the ready",
+    tagline: "4,000 sq ft indoor arena",
+    art: "card-lasertag",
+    artAlt: "Dark indoor space-themed laser tag arena lit with glowing neon cyan and magenta walls and laser beams",
+    artCaption: "Visualisation: space-themed indoor laser tag arena",
     figure: "20",
-    figureLabel: "players, at most, in every battle",
+    figureLabel: "players at once in the 4,000 sq ft arena",
     blurb:
-      "Suit up and head into our outer space themed arena. One session gives you two 20-minute games, so there is always time for a rematch.",
+      "Step into our space-themed indoor laser tag maze with glowing obstacles and pockets of fog. Team up with friends or go head to head for two games, or book a private birthday battle.",
     facts: [
       "Ages 7 and upwards",
-      "1 session is 2 x 20-minute games, £12.00",
-      "Sessions run with a minimum of 8 players",
+      "4,000 sq ft indoor arena taking up to 20 players at once",
+      "Minimum of 8 players per session",
     ],
     hours: {
       mon: null,
@@ -144,43 +141,43 @@ export const SBF_ATTRACTIONS: Attraction[] = [
       { days: "Saturday", time: "10am to 8pm" },
       { days: "Sunday", time: "10am to 7pm" },
     ],
-    hoursNote: "Planning a battle on another day? Ask us what we can open.",
-    priceLine: "£12.00 a session",
+    hoursNote: "Planning a battle on another day or in school holidays? Ask us what we can open.",
+    priceLine: "Ask us for session and party pricing",
   },
   {
-    id: "vr",
-    name: "Sheepbridge Virtual Reality Centre",
-    short: "VR Centre",
-    tagline: "Headset on, world off",
-    art: "vr-headset.svg",
-    artAlt: "A cream virtual reality headset with one blue and one pink lens above a glowing grid",
-    artCaption: "Illustration: headset over the grid",
-    figure: "3",
-    figureLabel: "players, at most, in each VR pod",
+    id: "darts",
+    name: "Interactive AR Darts",
+    short: "AR Darts",
+    tagline: "Automatic scoring on the big screen",
+    art: "card-ar-darts",
+    artAlt: "Bristle dartboard illuminated by glowing cyan and amber projected AR target rings in a warm lounge booth",
+    artCaption: "Visualisation: interactive AR darts booth",
+    figure: "60",
+    figureLabel: "minute or 30-minute sessions, briefing included",
     blurb:
-      "Step into a pod, pull on one of the latest VIVE headsets and play by the half hour or the hour. Pods are booked ahead, so tell us when you want to come.",
+      "Bring your friends for interactive AR darts at Sheepbridge. Choose a game, take aim and follow the action on the big screen while the board keeps score automatically.",
     facts: [
-      "Ages 8 to adult",
-      "Book a pod for half an hour or a full hour",
-      "Book no later than 48 hours ahead",
+      "30-minute or 1-hour sessions, including a briefing",
+      "Under-16s need adult supervision",
+      "£10 cash deposit returned when you hand the darts back",
     ],
     hours: {
       mon: null,
       tue: null,
       wed: null,
-      thu: "4pm to 8pm",
-      fri: "4pm to 8pm",
-      sat: "11am to 8pm",
-      sun: "11am to 6pm",
+      thu: "Check session times when booking",
+      fri: "Check session times when booking",
+      sat: "Check session times when booking",
+      sun: "Check session times when booking",
     },
-    hoursTitle: "VR Centre hours, term time",
+    hoursTitle: "AR Darts sessions",
     hoursRows: [
-      { days: "Thursday and Friday", time: "4pm to 8pm" },
-      { days: "Saturday", time: "11am to 8pm" },
-      { days: "Sunday", time: "11am to 6pm" },
+      { days: "Session length", time: "30 minutes or 1 hour" },
+      { days: "Deposit", time: "£10 cash, refundable" },
+      { days: "Under 16s", time: "With adult supervision" },
     ],
-    hoursNote: "Times change during school holidays. Ask us before you travel.",
-    priceLine: "Ask us for pod prices",
+    hoursNote: "Arrive on time for your full session. Check available slots when booking.",
+    priceLine: "Ask us for booth prices",
   },
 ];
 
@@ -192,8 +189,8 @@ export interface HeroStat {
 export const SBF_STATS: HeroStat[] = [
   { figure: "10", label: "glow-in-the-dark lanes" },
   { figure: "20", label: "players in a laser battle" },
-  { figure: "3", label: "players to a VR pod" },
-  { figure: "£6.95", label: "per person, per game" },
+  { figure: "AR", label: "interactive darts booths" },
+  { figure: "£6.95", label: "adult bowling game" },
 ];
 
 export type OccasionId = "casual" | "kids" | "adults";
@@ -240,8 +237,8 @@ export interface AgeBand {
 
 export const SBF_AGES: AgeBand[] = [
   { id: "u7", label: "Under 7" },
-  { id: "7", label: "Aged 7" },
-  { id: "8", label: "8 or over" },
+  { id: "7", label: "7 to 15" },
+  { id: "8", label: "16 or over" },
   { id: "adult", label: "All adults" },
 ];
 
@@ -286,24 +283,24 @@ export const SBF_PACKAGES: PartyPackage[] = [
     accent: "cyan",
   },
   {
-    id: "vr-party",
-    name: "VR party",
-    where: "Kids' birthday in the pods",
+    id: "ar-darts-night",
+    name: "AR Darts & Games Night",
+    where: "Interactive booths and bar",
     price: "Ask us",
-    unit: "for party pricing",
-    includes: ["Latest VIVE headsets", "Up to 3 players per pod"],
-    rule: "8 to 15 children, ages 8 and over",
-    occasion: "kids",
+    unit: "for booth rates",
+    includes: ["30-minute or 1-hour AR darts", "Automatic big-screen scoring", "Pair with bowling, pool or Sheepbridge Inn"],
+    rule: "Under-16s with adult supervision; £10 refundable cash deposit",
+    occasion: "adults",
     accent: "gold",
   },
   {
     id: "adult-group",
     name: "Adult group",
     where: "Dinner and a game",
-    price: "£25.95",
-    unit: "per adult",
-    includes: ["2-course meal", "1 game of bowling", "or 1 game of Space Quest"],
-    rule: "Tell us which game you fancy",
+    price: "Ask us",
+    unit: "for package pricing",
+    includes: ["2-course meal at Sheepbridge Inn", "1 game of bowling", "Friday steak night & Sunday carvery also served"],
+    rule: "Tell us your group size and preferred evening",
     occasion: "adults",
     accent: "cream",
   },

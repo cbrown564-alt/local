@@ -2,22 +2,21 @@ import type { MapMarker } from "../_shell/LocalAreaMap.astro";
 
 export const NCB_CONTACT = {
   businessName: "Nicola Campbell School of Ballet",
-  hall: "Down Parish Hall",
+  hall: "Downpatrick Primary School",
   town: "Downpatrick",
   phone: "07850 036289",
   phoneHref: "tel:+447850036289",
   email: "nicola@nicolaballet.co.uk",
   emailHref: "mailto:nicola@nicolaballet.co.uk",
-  /* Approximate town-centre position for the map pin; not a surveyed point. */
-  lat: 54.328,
-  lon: -5.716,
-  mapsHref: "https://www.google.com/maps/search/?api=1&query=Down+Parish+Hall+Downpatrick",
+  lat: 54.3296,
+  lon: -5.7202,
+  mapsHref: "https://maps.app.goo.gl/WweHA7i4JVJ7N1rdA",
 } as const;
 
 /* ---- The published week: class days and their halls ---- */
 
-export type NcbDayId = "mon" | "wed" | "thu" | "fri" | "sat";
-export type NcbTownId = "downpatrick" | "ballynahinch" | "saintfield" | "hillsborough";
+export type NcbDayId = "mon" | "wed" | "sat";
+export type NcbTownId = "downpatrick" | "ballynahinch";
 
 export interface NcbDay {
   id: NcbDayId;
@@ -31,11 +30,9 @@ export interface NcbDay {
 }
 
 export const NCB_WEEK: NcbDay[] = [
-  { id: "mon", short: "Mon", name: "Monday", townId: "downpatrick", town: "Downpatrick", hall: "Down Parish Hall", line: 1 },
+  { id: "mon", short: "Mon", name: "Monday", townId: "downpatrick", town: "Downpatrick", hall: "Downpatrick Primary School", line: 1 },
   { id: "wed", short: "Wed", name: "Wednesday", townId: "ballynahinch", town: "Ballynahinch", hall: "Edengrove Church Hall", line: 2 },
-  { id: "thu", short: "Thu", name: "Thursday", townId: "saintfield", town: "Saintfield", hall: "Saintfield New Community Centre", line: 3 },
-  { id: "fri", short: "Fri", name: "Friday", townId: "hillsborough", town: "Hillsborough", hall: "Hillsborough Presbyterian Church Hall", line: 2 },
-  { id: "sat", short: "Sat", name: "Saturday", townId: "downpatrick", town: "Downpatrick", hall: "Down Parish Hall", line: 1 },
+  { id: "sat", short: "Sat", name: "Saturday", townId: "downpatrick", town: "Downpatrick", hall: "Downpatrick Primary School", line: 1 },
 ];
 
 export interface NcbVenue {
@@ -54,12 +51,12 @@ export const NCB_VENUES: NcbVenue[] = [
   {
     id: "downpatrick",
     town: "Downpatrick",
-    hall: "Down Parish Hall",
-    place: "Down Parish Hall, Downpatrick",
+    hall: "Downpatrick Primary School",
+    place: "Downpatrick Primary School, Downpatrick",
     days: ["Monday", "Saturday"],
     dayIds: ["mon", "sat"],
-    note: "Our Downpatrick hall, with classes on two days of the week.",
-    mapsHref: "https://www.google.com/maps/search/?api=1&query=Down+Parish+Hall+Downpatrick",
+    note: "Our Downpatrick venue, with classes on Monday (including Adult Ballet) and Saturday.",
+    mapsHref: "https://maps.app.goo.gl/WweHA7i4JVJ7N1rdA",
   },
   {
     id: "ballynahinch",
@@ -68,28 +65,8 @@ export const NCB_VENUES: NcbVenue[] = [
     place: "Edengrove Church Hall, Ballynahinch",
     days: ["Wednesday"],
     dayIds: ["wed"],
-    note: "Midweek classes, north-west of Downpatrick.",
-    mapsHref: "https://www.google.com/maps/search/?api=1&query=Edengrove+Church+Hall+Ballynahinch",
-  },
-  {
-    id: "saintfield",
-    town: "Saintfield",
-    hall: "Saintfield New Community Centre",
-    place: "Saintfield New Community Centre",
-    days: ["Thursday"],
-    dayIds: ["thu"],
-    note: "Thursday classes, north of Downpatrick.",
-    mapsHref: "https://www.google.com/maps/search/?api=1&query=Saintfield+Community+Centre+Saintfield",
-  },
-  {
-    id: "hillsborough",
-    town: "Hillsborough",
-    hall: "Hillsborough Presbyterian Church Hall",
-    place: "Hillsborough Presbyterian Church Hall",
-    days: ["Friday"],
-    dayIds: ["fri"],
-    note: "Our Friday classes, for families further north.",
-    mapsHref: "https://www.google.com/maps/search/?api=1&query=Hillsborough+Presbyterian+Church+Hall",
+    note: "Midweek classes on Wednesdays, north-west of Downpatrick.",
+    mapsHref: "https://goo.gl/maps/acwX1rMsRGhDsQuv6",
   },
 ];
 
@@ -107,13 +84,13 @@ export interface NcbStage {
 
 export const NCB_STAGES: NcbStage[] = [
   { id: "pre-school", label: "Pre-school", hint: "From age 3", fee: null, second: false },
-  { id: "pre-primary", label: "Pre-Primary", hint: "Where the RAD classes begin", fee: 90, second: false },
-  { id: "primary-grade-1", label: "Primary and Grade 1", hint: "The first grades", fee: 95, second: true },
-  { id: "grades", label: "Grade 2 to Grade 8, Intermediates", hint: "The higher grades", fee: 100, second: true },
-  { id: "adult", label: "Adult", hint: "Ballet for grown-ups", fee: 100, second: true },
+  { id: "pre-primary", label: "Pre-Primary & Primary", hint: "Age 5+, first RAD syllabus", fee: 95, second: false },
+  { id: "grades", label: "Grade 1 to Grade 8", hint: "Graded RAD syllabus", fee: 110, second: true },
+  { id: "intermediates", label: "Intermediates", hint: "Vocational ballet", fee: 110, second: true },
+  { id: "adult", label: "Adult", hint: "Posture, fitness and suppleness", fee: 110, second: true },
 ];
 
-export const NCB_SECOND_FEE = 60;
+export const NCB_SECOND_FEE = 70;
 export const NCB_TERM_WEEKS = 10;
 
 export interface NcbSecond {
@@ -133,10 +110,11 @@ export interface NcbFeeRow {
 }
 
 export const NCB_FEES: NcbFeeRow[] = [
-  { classes: "Pre-Primary", fee: "£90" },
-  { classes: "Primary and Grade 1", fee: "£95" },
-  { classes: "Grade 2 to Grade 8, Intermediates and Adult", fee: "£100" },
-  { classes: "Second class, technique or pointe", fee: "£60" },
+  { classes: "Pre-Primary and Primary", fee: "£95" },
+  { classes: "Grade 1 to Grade 8", fee: "£110" },
+  { classes: "Intermediates", fee: "£110" },
+  { classes: "Adult classes", fee: "£110" },
+  { classes: "Technique and Pointe (2nd class)", fee: "£70" },
 ];
 
 /* ---- From first class to grades ---- */
@@ -149,19 +127,19 @@ export interface NcbStep {
 export const NCB_STEPS: NcbStep[] = [
   {
     title: "Pre-school",
-    body: "Fun filled classes for pre-school children from the age of 3.",
+    body: "Fun filled classes for pre-school children from the age of 3, learning basic dance skills through imaginative adventures.",
   },
   {
-    title: "Pre-Primary",
-    body: "Our Royal Academy of Dance classes start here, and run all the way to Grade 8.",
+    title: "Pre-Primary & Primary",
+    body: "For children aged 5+, introducing the Royal Academy of Dance examination syllabi with the option to take their first exam when ready.",
   },
   {
-    title: "Primary and Grade 1",
-    body: "The first graded classes, taken one grade at a time.",
+    title: "Grades 1 to 8",
+    body: "A broad practical dance education developing technical, musical and performance skills grade by grade.",
   },
   {
-    title: "Grade 2 to Grade 8",
-    body: "The higher RAD grades, with our Intermediates classes alongside them.",
+    title: "Intermediates & Technique",
+    body: "Vocational training alongside technique, strengthening and pointe classes for keen students from Grade 1 upwards.",
   },
 ];
 
@@ -182,10 +160,8 @@ export const NCB_EXTRAS: NcbStep[] = [
 
 export const NCB_POSITIONS: string[] = ["First", "Second", "Third", "Fourth", "Fifth"];
 
-/* Compass notes only; positions are approximate town centres. */
 export const NCB_MAP_MARKERS: MapMarker[] = [
-  { name: "Ballynahinch", lat: 54.402, lon: -5.897, note: "Wednesday classes, north-west", side: "l" },
-  { name: "Saintfield", lat: 54.46, lon: -5.835, note: "Thursday classes, north", side: "r" },
+  { name: "Ballynahinch", lat: 54.4007, lon: -5.9042, note: "Wednesday classes at Edengrove Church Hall", side: "l" },
   { name: "Crossgar", lat: 54.397, lon: -5.764, note: "north of Downpatrick", side: "r" },
   { name: "Strangford", lat: 54.371, lon: -5.556, note: "north-east of Downpatrick", side: "t" },
   { name: "Newcastle", lat: 54.216, lon: -5.889, note: "south-west of Downpatrick", side: "l" },
