@@ -3934,3 +3934,56 @@ Wave 15 originally shipped on 11 December 2026 with hand-authored SVG illustrati
 - `public/media/concepts/artsekta/mela-garland.svg` — hand-authored SVG string of triangular and square bunting flags; decorative (empty alt), top of the Mela band. Generic bunting, not festival dressing or branding.
 - `public/media/concepts/artsekta/fountain-street-map.svg` — hand-authored SVG schematic plan of Fountain Street, Castle Street, Castle Place, Wellington Place, Donegall Place and City Hall with Olive Tree House marked; captioned "not to scale". Not surveyed, not to scale, not a likeness of the building.
 
+## Wave 16 (NMDDC — 12 December 2026)
+
+All 20 editorial visualisations below were generated on 12 December 2026 via `gemini-nano-banana-3` with EXIF metadata stripped and responsive WebP derivatives (`-1265.webp`, `-640.webp`) saved alongside `.jpg` fallbacks. Every concept visibly discloses these visualisations in its `ConceptLayout` `bannerNote` and figure captions, and pairs them with verified `api.postcodes.io` coordinates on `LocalAreaMap`.
+
+### The Bookshelf (`the-bookshelf-newry`, Newry)
+
+- `public/media/concepts/the-bookshelf-newry/reading-table-hero.jpg` (+ `-1265.webp`, `-640.webp`) — AI-generated editorial visualisation of painted forest-green bookshelves and a sunlit oak display table inside an independent bookshop; hero plate. Generic scene, not a photograph of 2 Monaghan Street.
+- `public/media/concepts/the-bookshelf-newry/book-parcel-counter.jpg` (+ `-1265.webp`, `-640.webp`) — AI-generated studio visualisation of a kraft-paper wrapped hardback tied with crimson twine beside a brass paper knife; shelves section. Generic scene, no shop branding.
+
+### McGreevy's Butchers, Deli & Bakery (`mcgreevys-butchers`, Downpatrick)
+
+- `public/media/concepts/mcgreevys-butchers/butcher-bakery-counter-hero.jpg` (+ `-1265.webp`, `-640.webp`) — AI-generated editorial visualisation of an oak butcher's block with dry-aged beef, rosemary, Irish wheaten bread, and flaky sausage rolls; hero plate. Generic counter scene, not photography of Ballymote Centre.
+- `public/media/concepts/mcgreevys-butchers/morning-cafe-plate.jpg` (+ `-1265.webp`, `-640.webp`) — AI-generated editorial visualisation of fresh buttermilk scones with butter and jam beside coffee and a steak ciabatta; counters section. Generic food scene.
+
+### Dufferin Coaching Inn & Hall (`dufferin-coaching-inn`, Killyleagh)
+
+- `public/media/concepts/dufferin-coaching-inn/coaching-hall-dusk-hero.jpg` (+ `-1265.webp`, `-640.webp`) — AI-generated dusk architectural visualisation of a refurbished 1803 Georgian stone banqueting hall with ironwork, carriage lamps, and candlelit tables; hero plate. Generic interior scene, not a photograph of Dufferin Hall.
+- `public/media/concepts/dufferin-coaching-inn/georgian-bedroom-suite.jpg` (+ `-1265.webp`, `-640.webp`) — AI-generated interior visualisation of a bright Georgian guesthouse bedroom with Irish linen and shuttered sash window; inn section. Generic bedroom scene.
+
+### Castlewellan Opticians (`castlewellan-opticians`, Castlewellan)
+
+- `public/media/concepts/castlewellan-opticians/optical-atelier-hero.jpg` (+ `-1265.webp`, `-640.webp`) — AI-generated architectural visualisation of tortoiseshell, titanium, and cobalt spectacle frames along ash-wood and limestone shelves; hero plate. Generic dispensary scene, no brand marks.
+- `public/media/concepts/castlewellan-opticians/colorimeter-lens-craft.jpg` (+ `-1265.webp`, `-640.webp`) — AI-generated macro studio visualisation of optical trial lenses and pastel-tinted glass discs beside a tortoiseshell frame; specialist clinics section. Generic optical study.
+
+### Dock Street Vets (`dock-street-vets`, Warrenpoint)
+
+- `public/media/concepts/dock-street-vets/coastal-vet-practice-hero.jpg` (+ `-1265.webp`, `-640.webp`) — AI-generated editorial visualisation of a calm golden retriever seated on a pale oak bench inside a sunlit sea-glass teal veterinary room; hero plate. Generic clinic scene.
+- `public/media/concepts/dock-street-vets/tabby-cat-checkup.jpg` (+ `-1265.webp`, `-640.webp`) — AI-generated editorial visualisation of a relaxed ginger-and-white tabby cat on a fleece blanket in a bright consultation room; clinical care section. Generic patient scene.
+
+### Cloughmor Extreme (`cloughmor-extreme`, Rostrevor)
+
+- `public/media/concepts/cloughmor-extreme/mourne-coasteering-hero.jpg` (+ `-1265.webp`, `-640.webp`) — AI-generated outdoor editorial visualisation of wetsuit-clad adventurers traversing granite sea cliffs above Carlingford Lough in late sunlight; hero plate. Generic coastal scene.
+- `public/media/concepts/cloughmor-extreme/climbing-ropes-granite.jpg` (+ `-1265.webp`, `-640.webp`) — AI-generated equipment still-life of coiled climbing rope, carabiners, helmet, and archery bow on Mourne granite and heather; schools section. Generic kit scene, no brand marks.
+
+### Sea Source Seafood Shop (`sea-source-kilkeel`, Kilkeel)
+
+- `public/media/concepts/sea-source-kilkeel/harbour-ice-counter-hero.jpg` (+ `-1265.webp`, `-640.webp`) — AI-generated editorial visualisation of wild-caught Irish Sea langoustines, brown crab, mackerel, and whitefish fillets on crushed ice; hero plate. Generic counter scene.
+- `public/media/concepts/sea-source-kilkeel/kilkeel-harbour-trawlers.jpg` (+ `-1265.webp`, `-640.webp`) — AI-generated coastal landscape visualisation of traditional Irish fishing trawlers moored in a granite harbour beneath misty mountains; provenance section. Generic harbour scene, no real vessel names.
+
+### Plus2Print (`plus2print-downpatrick`, Downpatrick)
+
+- `public/media/concepts/plus2print-downpatrick/printshop-embroidery-hero.jpg` (+ `-1265.webp`, `-640.webp`) — AI-generated studio visualisation of stacked matte paper stocks, colour swatch fans, embroidery thread spools, and a navy workwear polo on a birch worktable; hero plate. Generic workshop scene.
+- `public/media/concepts/plus2print-downpatrick/stitch-thread-detail.jpg` (+ `-1265.webp`, `-640.webp`) — AI-generated macro craft visualisation of commercial multi-needle embroidery heads stitching satin thread onto dark canvas workwear; workshop section. Generic stitching scene.
+
+### Ballynahinch Building Supplies (`ballynahinch-building-supplies`, Ballynahinch)
+
+- `public/media/concepts/ballynahinch-building-supplies/timber-yard-elevation-hero.jpg` (+ `-1265.webp`, `-640.webp`) — AI-generated architectural visualisation of stacked structural softwood joists, battens, and sheet stock under a galvanized steel roof overhang; hero plate. Generic yard scene.
+- `public/media/concepts/ballynahinch-building-supplies/roofing-masonry-materials.jpg` (+ `-1265.webp`, `-640.webp`) — AI-generated materials still-life of blue-grey roofing slates, planed pine, primed MDF moulding, sandstone paving, and brass hinges; timber section. Generic trade materials study.
+
+### Warrenpoint Golf Club (`warrenpoint-golf-club`, Warrenpoint)
+
+- `public/media/concepts/warrenpoint-golf-club/parkland-fairway-horizon-hero.jpg` (+ `-1265.webp`, `-640.webp`) — AI-generated golden-hour landscape visualisation of a tree-lined parkland golf fairway with mountains and sea lough beyond; hero plate. Generic parkland scene, not a real hole photograph.
+- `public/media/concepts/warrenpoint-golf-club/clubhouse-terrace-still.jpg` (+ `-1265.webp`, `-640.webp`) — AI-generated editorial visualisation of a leather golf bag with irons beside an oak terrace bench and morning coffee overlooking mature trees; clubhouse section. Generic club terrace scene.

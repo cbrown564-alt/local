@@ -1,0 +1,349 @@
+---
+import ConceptLayout from "../_shell/ConceptLayout.astro";
+import LocalAreaMap from "../_shell/LocalAreaMap.astro";
+import {
+  BBS_BUYERS,
+  BBS_CONTACT,
+  BBS_DEPARTMENTS,
+  BBS_MAP_MARKERS,
+  BBS_MEDIA,
+  BBS_REVIEWS,
+} from "./content";
+import "./styles.css";
+---
+
+<ConceptLayout
+  title="Ballynahinch Building Supplies | Timber & Builders Merchant, 20 Riverside Road"
+  slug="ballynahinch-building-supplies"
+  bodyClass="concept-page bbs-page"
+  businessName={BBS_CONTACT.businessName}
+  town={BBS_CONTACT.town}
+  bannerNote="The timber-yard and materials scenes are AI-generated editorial visualisations standing in until yard photography is supplied. Current stock pricing is quoted directly by the yard counter. Enquiries prepare a message for sales@bbs14.co.uk."
+>
+  <header class="bbs-header">
+    <div class="bbs-header-inner">
+      <a class="bbs-brand" href="#top">
+        <strong>Ballynahinch Building Supplies</strong>
+        <span>20 Riverside Road · Est. 2014</span>
+      </a>
+      <nav class="bbs-nav" aria-label="Primary">
+        <a href="#yard-list">Materials list</a>
+        <a href="#timber">Timber &amp; stock</a>
+        <a href="#visit">Yard hours</a>
+      </nav>
+      <div class="bbs-header-actions">
+        <a class="bbs-header-tel" href={BBS_CONTACT.phoneHref}>{BBS_CONTACT.phone}</a>
+        <a class="bbs-btn" href="#yard-list">Build a quote list</a>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="bbs-hero" aria-labelledby="bbs-hero-title">
+      <div class="bbs-wrap">
+        <div class="bbs-hero-top">
+          <h1 id="bbs-hero-title">
+            Timber, roofing, and site materials in Ballynahinch,<br /><mark>open from 7am.</mark>
+          </h1>
+          <div class="bbs-hero-aside">
+            <p>
+              Independent builders’ merchant on Riverside Road since September 2014, supplying contractors, self-builds, and DIY projects with Ring &amp; Collect and local delivery.
+            </p>
+            <a class="bbs-btn" href="#yard-list">Put together a yard list</a>
+          </div>
+        </div>
+
+        <figure class="bbs-hero-plate">
+          <picture>
+            <source type="image/webp" srcset={BBS_MEDIA.hero.srcset} sizes="(max-width: 920px) 100vw, 1240px" />
+            <img
+              src={BBS_MEDIA.hero.src}
+              alt={BBS_MEDIA.hero.alt}
+              width="1600"
+              height="900"
+              loading="eager"
+              decoding="async"
+            />
+          </picture>
+          <figcaption>
+            <span>{BBS_MEDIA.hero.caption}</span>
+            <span>Mon–Fri 7am–5pm · Sat 8am–12pm (gates close 11:45am)</span>
+          </figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section class="bbs-section bbs-section--white" id="yard-list" aria-labelledby="bbs-list-title">
+      <div class="bbs-wrap">
+        <h2 id="bbs-list-title">Yard stock-check and delivery list builder</h2>
+        <p class="bbs-intro">
+          Tick the departments you need, choose Ring &amp; Collect or delivery, and send your materials list straight to the trade counter for pricing and stock confirmation.
+        </p>
+
+        <div class="bbs-builder-grid" data-bbs-builder>
+          <div>
+            <fieldset class="bbs-fieldset">
+              <legend>Who is ordering?</legend>
+              <div class="bbs-choice-row">
+                {BBS_BUYERS.map((buyer, idx) => (
+                  <label>
+                    <input type="radio" name="bbs-buyer" value={buyer} checked={idx === 0} />
+                    <span>{buyer}</span>
+                  </label>
+                ))}
+              </div>
+            </fieldset>
+
+            <fieldset class="bbs-fieldset">
+              <legend>Collection or delivery</legend>
+              <div class="bbs-choice-row">
+                <label>
+                  <input type="radio" name="bbs-fulfil" value="Ring & Collect at 20 Riverside Road" checked />
+                  <span>Ring &amp; Collect at 20 Riverside Road</span>
+                </label>
+                <label>
+                  <input type="radio" name="bbs-fulfil" value="Local site / home delivery" />
+                  <span>Local site or home delivery</span>
+                </label>
+              </div>
+            </fieldset>
+
+            <fieldset class="bbs-fieldset">
+              <legend>Departments needed (10 stocked ranges)</legend>
+              <div class="bbs-dept-grid">
+                {BBS_DEPARTMENTS.map((dept, idx) => (
+                  <label class="bbs-dept-opt">
+                    <input type="checkbox" name="bbs-dept" value={dept.name} checked={idx === 0 || idx === 1} />
+                    <span>
+                      <strong>{dept.name}</strong>
+                      <small>{dept.detail}</small>
+                    </span>
+                  </label>
+                ))}
+              </div>
+            </fieldset>
+          </div>
+
+          <aside class="bbs-slip" aria-live="polite">
+            <h3>Yard quote slip</h3>
+            <dl>
+              <div>
+                <dt>Customer</dt>
+                <dd data-bbs-out-buyer>{BBS_BUYERS[0]}</dd>
+              </div>
+              <div>
+                <dt>Fulfilment</dt>
+                <dd data-bbs-out-fulfil>Ring &amp; Collect at 20 Riverside Road</dd>
+              </div>
+              <div>
+                <dt>Departments</dt>
+                <dd data-bbs-out-depts>Timber Products, Building Supplies</dd>
+              </div>
+              <div>
+                <dt>Saturday note</dt>
+                <dd>Yard gates close at 11:45am sharp on Saturday mornings.</dd>
+              </div>
+            </dl>
+            <button class="bbs-btn" type="button" data-bbs-carry>
+              Load list into enquiry form
+            </button>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <section class="bbs-section" id="timber" aria-labelledby="bbs-timber-title">
+      <div class="bbs-wrap">
+        <div class="bbs-split">
+          <div>
+            <h2 id="bbs-timber-title">Structural timber, joinery sheet stock, and straight answers</h2>
+            <p class="bbs-intro">
+              From scaffolding planks and pressure-treated structural softwoods to machined softwoods and primed MDF for staircases and media walls, we stock dependable materials for County Down builds of every scale.
+            </p>
+            <p>
+              Ring {BBS_CONTACT.phone} before heading over and our yard staff can confirm stock and have your order pulled ready for collection.
+            </p>
+          </div>
+
+          <figure>
+            <picture>
+              <source type="image/webp" srcset={BBS_MEDIA.materials.srcset} sizes="(max-width: 920px) 100vw, 560px" />
+              <img
+                src={BBS_MEDIA.materials.src}
+                alt={BBS_MEDIA.materials.alt}
+                width="1200"
+                height="900"
+                loading="lazy"
+                decoding="async"
+              />
+            </picture>
+            <figcaption>{BBS_MEDIA.materials.caption}</figcaption>
+          </figure>
+        </div>
+
+        <div class="bbs-reviews">
+          {BBS_REVIEWS.map((r) => (
+            <blockquote>
+              <p>“{r.quote}”</p>
+              <footer>{r.who} · Google Review</footer>
+            </blockquote>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <section class="bbs-section bbs-section--white" id="visit" aria-labelledby="bbs-visit-title">
+      <div class="bbs-wrap">
+        <h2 id="bbs-visit-title">Visit the yard on Riverside Road</h2>
+        <p class="bbs-intro">
+          Open from 7:00am Monday to Friday for early site starts, and 8:00am Saturday mornings.
+        </p>
+
+        <div class="bbs-visit-grid">
+          <div>
+            <dl class="bbs-hours">
+              <div>
+                <dt>Yard address</dt>
+                <dd>{BBS_CONTACT.address}</dd>
+              </div>
+              <div>
+                <dt>Trade counter</dt>
+                <dd><a href={BBS_CONTACT.phoneHref}>{BBS_CONTACT.phone}</a></dd>
+              </div>
+              <div>
+                <dt>Sales email</dt>
+                <dd><a href={`mailto:${BBS_CONTACT.email}`}>{BBS_CONTACT.email}</a></dd>
+              </div>
+              {BBS_CONTACT.hours.map((h) => (
+                <div>
+                  <dt>{h.days}</dt>
+                  <dd>{h.time}</dd>
+                </div>
+              ))}
+            </dl>
+
+            <LocalAreaMap
+              businessName={BBS_CONTACT.shortName}
+              address={BBS_CONTACT.address}
+              lon={BBS_CONTACT.lon}
+              lat={BBS_CONTACT.lat}
+              spanKm={16}
+              markers={BBS_MAP_MARKERS}
+              mapHref={BBS_CONTACT.mapHref}
+              caption="20 Riverside Road, Ballynahinch, serving Mid Down contractors, self-builds, and DIY."
+            />
+          </div>
+
+          <form class="bbs-form" data-bbs-form>
+            <h3>Send your materials or stock-check list</h3>
+            <div class="bbs-field">
+              <label for="bbs-name">Your name or trade company</label>
+              <input id="bbs-name" name="name" type="text" required autocomplete="name" />
+            </div>
+            <div class="bbs-field">
+              <label for="bbs-contact">Phone or email</label>
+              <input id="bbs-contact" name="contact" type="text" required />
+            </div>
+            <div class="bbs-field">
+              <label for="bbs-postcode">Delivery postcode (if delivery needed)</label>
+              <input id="bbs-postcode" name="postcode" type="text" placeholder="e.g. BT24 or Ring & Collect" />
+            </div>
+            <div class="bbs-field">
+              <label for="bbs-notes">Materials, lengths &amp; quantities</label>
+              <textarea id="bbs-notes" name="notes" rows={5} placeholder="List timber lengths, sheet sizes, roofing or hardware items..."></textarea>
+            </div>
+            <button class="bbs-btn" type="submit">Prepare yard quote email</button>
+            <p class="bbs-status" data-bbs-status role="status" aria-live="polite"></p>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="bbs-footer">
+    <div class="bbs-wrap bbs-footer-inner">
+      <div>
+        <strong>{BBS_CONTACT.businessName}</strong>
+        <p>{BBS_CONTACT.address}</p>
+      </div>
+      <div>
+        <p><a href={BBS_CONTACT.phoneHref}>{BBS_CONTACT.phone}</a> · <a href={`mailto:${BBS_CONTACT.email}`}>{BBS_CONTACT.email}</a></p>
+        <p>Mon–Fri 7am–5pm · Sat 8am–12pm (gates close 11:45am).</p>
+      </div>
+    </div>
+  </footer>
+
+  <script is:inline define:vars={{ BBS_EMAIL: BBS_CONTACT.email, BBS_PHONE: BBS_CONTACT.phone }}>
+    (() => {
+      const root = document.querySelector("[data-bbs-builder]");
+      const form = document.querySelector("[data-bbs-form]");
+      const statusEl = document.querySelector("[data-bbs-status]");
+      if (!root) return;
+
+      const outBuyer = root.querySelector("[data-bbs-out-buyer]");
+      const outFulfil = root.querySelector("[data-bbs-out-fulfil]");
+      const outDepts = root.querySelector("[data-bbs-out-depts]");
+
+      const state = () => {
+        const buyer = root.querySelector('input[name="bbs-buyer"]:checked')?.value || "";
+        const fulfil = root.querySelector('input[name="bbs-fulfil"]:checked')?.value || "";
+        const depts = [...root.querySelectorAll('input[name="bbs-dept"]:checked')].map((el) => el.value);
+        return { buyer, fulfil, depts };
+      };
+
+      const render = () => {
+        const s = state();
+        if (outBuyer) outBuyer.textContent = s.buyer;
+        if (outFulfil) outFulfil.textContent = s.fulfil;
+        if (outDepts) outDepts.textContent = s.depts.length ? s.depts.join(", ") : "Select at least one department";
+      };
+
+      root.addEventListener("change", render);
+
+      root.querySelector("[data-bbs-carry]")?.addEventListener("click", () => {
+        const s = state();
+        const notesEl = form?.querySelector("#bbs-notes");
+        if (notesEl) {
+          notesEl.value = [
+            `Customer type: ${s.buyer}`,
+            `Fulfilment: ${s.fulfil}`,
+            `Departments: ${s.depts.length ? s.depts.join(", ") : "General materials"}`,
+            "Items / quantities: ",
+          ].join("\n");
+        }
+        form?.scrollIntoView({ behavior: "smooth", block: "start" });
+        form?.querySelector("#bbs-name")?.focus();
+      });
+
+      form?.addEventListener("submit", (e) => {
+        e.preventDefault();
+        if (!form.reportValidity()) return;
+        const fd = new FormData(form);
+        const name = String(fd.get("name") || "").trim();
+        const subject = `Ballynahinch Building Supplies quote list (${name})`;
+        const body = [
+          `Name / company: ${name}`,
+          `Contact: ${fd.get("contact") || ""}`,
+          `Collection / delivery postcode: ${fd.get("postcode") || "Ring & Collect"}`,
+          "",
+          String(fd.get("notes") || ""),
+        ].join("\n");
+        const ev = new CustomEvent("mm:enquiry", {
+          cancelable: true,
+          detail: {
+            to: BBS_EMAIL,
+            subject,
+            body,
+            url: `mailto:${BBS_EMAIL}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`,
+          },
+        });
+        const unhandled = window.dispatchEvent(ev);
+        if (unhandled && statusEl) {
+          statusEl.textContent = `Quote email ready for ${BBS_EMAIL}, or phone the yard on ${BBS_PHONE}.`;
+        }
+      });
+
+      render();
+    })();
+  </script>
+</ConceptLayout>

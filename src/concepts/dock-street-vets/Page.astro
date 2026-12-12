@@ -1,0 +1,329 @@
+---
+import ConceptLayout from "../_shell/ConceptLayout.astro";
+import LocalAreaMap from "../_shell/LocalAreaMap.astro";
+import {
+  DV_CONTACT,
+  DV_MAP_MARKERS,
+  DV_MEDIA,
+  DV_REASONS,
+  DV_SERVICES,
+  DV_SLOTS,
+  DV_SPECIES,
+} from "./content";
+import "./styles.css";
+---
+
+<ConceptLayout
+  title="Dock Street Vets | Independent Veterinary Practice, Warrenpoint"
+  slug="dock-street-vets"
+  bodyClass="concept-page dv-page"
+  businessName={DV_CONTACT.businessName}
+  town={DV_CONTACT.town}
+  bannerNote="The clinic and patient images are AI-generated editorial visualisations standing in until practice photography is supplied. Consultation fees are confirmed by the practice; urgent or out-of-hours cases should phone 028 4179 8574 directly. Enquiries prepare a message for info@dockstreetvets.co.uk."
+>
+  <header class="dv-header">
+    <div class="dv-header-inner">
+      <a class="dv-brand" href="#top">
+        <strong>Dock Street Vets</strong>
+        <span>6 Dock Street, Warrenpoint</span>
+      </a>
+      <nav class="dv-nav" aria-label="Primary">
+        <a href="#router">Register or book</a>
+        <a href="#services">Clinical care</a>
+        <a href="#contact">Find the clinic</a>
+      </nav>
+      <div class="dv-header-actions">
+        <a class="dv-header-tel" href={DV_CONTACT.phoneHref}>{DV_CONTACT.phone}</a>
+        <a class="dv-btn" href="#router">Book a visit</a>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="dv-hero" aria-labelledby="dv-hero-title">
+      <div class="dv-wrap">
+        <div class="dv-hero-head">
+          <h1 id="dv-hero-title">
+            Independent veterinary care in the heart of <mark>Warrenpoint.</mark>
+          </h1>
+          <p class="dv-hero-lead">
+            Personalised small-animal care for pets and families across Warrenpoint, Newry, and Mourne, with daytime consultations, late Thursday clinics to 7pm, and Saturday mornings.
+          </p>
+          <a class="dv-btn" href="#router">Register a pet or plan a visit</a>
+        </div>
+
+        <div class="dv-hero-plate-grid">
+          <figure class="dv-hero-figure">
+            <picture>
+              <source type="image/webp" srcset={DV_MEDIA.hero.srcset} sizes="(max-width: 960px) 100vw, 760px" />
+              <img
+                src={DV_MEDIA.hero.src}
+                alt={DV_MEDIA.hero.alt}
+                width="1600"
+                height="900"
+                loading="eager"
+                decoding="async"
+              />
+            </picture>
+            <figcaption>{DV_MEDIA.hero.caption}</figcaption>
+          </figure>
+
+          <aside class="dv-hours-card">
+            <div>
+              <h2>Clinic hours</h2>
+              <dl>
+                {DV_CONTACT.hours.map((h) => (
+                  <div>
+                    <dt>{h.day}</dt>
+                    <dd>{h.time}</dd>
+                  </div>
+                ))}
+              </dl>
+            </div>
+            <div class="dv-emergency">
+              <strong>Out-of-hours emergencies</strong>
+              Call <a href={DV_CONTACT.phoneHref}>{DV_CONTACT.phone}</a> immediately if your pet needs urgent care.
+            </div>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <section class="dv-section dv-section--white" id="router" aria-labelledby="dv-router-title">
+      <div class="dv-wrap">
+        <h2 id="dv-router-title">Pet registration and visit router</h2>
+        <p class="dv-intro">
+          Tell us who you are bringing in, what they need, and when suits you best. For same-day illness or emergencies, always phone {DV_CONTACT.phone} directly.
+        </p>
+
+        <div class="dv-router-grid" data-dv-router>
+          <div>
+            <fieldset class="dv-fieldset">
+              <legend>Your pet</legend>
+              <div class="dv-radio-row">
+                {DV_SPECIES.map((sp, idx) => (
+                  <label>
+                    <input type="radio" name="dv-species" value={sp} checked={idx === 0} />
+                    <span>{sp}</span>
+                  </label>
+                ))}
+              </div>
+            </fieldset>
+
+            <div class="dv-field">
+              <label for="dv-reason-select">Reason for your visit</label>
+              <select id="dv-reason-select" data-dv-reason>
+                {DV_REASONS.map((r) => (
+                  <option value={r.id}>{r.label}</option>
+                ))}
+              </select>
+            </div>
+
+            <fieldset class="dv-fieldset">
+              <legend>Preferred clinic window</legend>
+              <div class="dv-radio-row">
+                {DV_SLOTS.map((slot, idx) => (
+                  <label>
+                    <input type="radio" name="dv-slot" value={slot} checked={idx === 0} />
+                    <span>{slot}</span>
+                  </label>
+                ))}
+              </div>
+            </fieldset>
+          </div>
+
+          <aside class="dv-intake-card" aria-live="polite">
+            <h3>Visit summary</h3>
+            <dl>
+              <div>
+                <dt>Patient</dt>
+                <dd data-dv-out-species>Dog</dd>
+              </div>
+              <div>
+                <dt>Visit type</dt>
+                <dd data-dv-out-reason>{DV_REASONS[0].label}</dd>
+              </div>
+              <div>
+                <dt>Preferred slot</dt>
+                <dd data-dv-out-slot>{DV_SLOTS[0]}</dd>
+              </div>
+            </dl>
+            <p class="dv-intake-tip" data-dv-out-note>{DV_REASONS[0].note}</p>
+            <button class="dv-btn" type="button" data-dv-carry>
+              Continue to booking enquiry
+            </button>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <section class="dv-section" id="services" aria-labelledby="dv-services-title">
+      <div class="dv-wrap">
+        <h2 id="dv-services-title">Preventative, dental, and surgical care</h2>
+        <p class="dv-intro">
+          Consultations run by appointment throughout the day so each pet gets calm, unhurried attention from a team who knows them.
+        </p>
+
+        <div class="dv-services-split">
+          <ul class="dv-services-list">
+            {DV_SERVICES.map((svc) => (
+              <li>
+                <h3>{svc.title}</h3>
+                <p>{svc.detail}</p>
+              </li>
+            ))}
+          </ul>
+
+          <figure class="dv-cat-fig">
+            <picture>
+              <source type="image/webp" srcset={DV_MEDIA.cat.srcset} sizes="(max-width: 960px) 100vw, 480px" />
+              <img
+                src={DV_MEDIA.cat.src}
+                alt={DV_MEDIA.cat.alt}
+                width="1200"
+                height="900"
+                loading="lazy"
+                decoding="async"
+              />
+            </picture>
+            <figcaption>{DV_MEDIA.cat.caption}</figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <section class="dv-section dv-section--white" id="contact" aria-labelledby="dv-contact-title">
+      <div class="dv-wrap">
+        <h2 id="dv-contact-title">Find us on Dock Street</h2>
+        <p class="dv-intro">
+          Located right in Warrenpoint town centre at {DV_CONTACT.address}. Ring {DV_CONTACT.phone} or send a non-urgent registration or appointment request below.
+        </p>
+
+        <div class="dv-visit-grid">
+          <LocalAreaMap
+            businessName={DV_CONTACT.businessName}
+            address={DV_CONTACT.address}
+            lon={DV_CONTACT.lon}
+            lat={DV_CONTACT.lat}
+            spanKm={14}
+            markers={DV_MAP_MARKERS}
+            mapHref={DV_CONTACT.mapHref}
+            caption="6 Dock Street, Warrenpoint, serving Carlingford Lough, Newry, and Mourne."
+          />
+
+          <form class="dv-form" data-dv-form>
+            <h3>Request a routine appointment or registration</h3>
+            <div class="dv-field">
+              <label for="dv-name">Your name</label>
+              <input id="dv-name" name="name" type="text" required autocomplete="name" />
+            </div>
+            <div class="dv-field">
+              <label for="dv-phone">Telephone or email</label>
+              <input id="dv-phone" name="contact" type="text" required />
+            </div>
+            <div class="dv-field">
+              <label for="dv-pet-name">Pet’s name and approximate age</label>
+              <input id="dv-pet-name" name="pet" type="text" placeholder="e.g. Finlay, 3-year-old Labrador" />
+            </div>
+            <div class="dv-field">
+              <label for="dv-notes">Visit details</label>
+              <textarea id="dv-notes" name="notes" rows={4} placeholder="Tell us what your pet needs..."></textarea>
+            </div>
+            <button class="dv-btn" type="submit">Prepare clinic message</button>
+            <p class="dv-status" data-dv-status role="status" aria-live="polite"></p>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="dv-footer">
+    <div class="dv-wrap dv-footer-inner">
+      <div>
+        <strong>{DV_CONTACT.businessName}</strong>
+        <p>{DV_CONTACT.address}</p>
+      </div>
+      <div>
+        <p>Appointments &amp; emergencies: <a href={DV_CONTACT.phoneHref}>{DV_CONTACT.phone}</a></p>
+        <p><a href={`mailto:${DV_CONTACT.email}`}>{DV_CONTACT.email}</a></p>
+      </div>
+    </div>
+  </footer>
+
+  <script is:inline define:vars={{ DV_REASONS_DATA: DV_REASONS, DV_EMAIL: DV_CONTACT.email, DV_PHONE: DV_CONTACT.phone }}>
+    (() => {
+      const root = document.querySelector("[data-dv-router]");
+      const form = document.querySelector("[data-dv-form]");
+      const statusEl = document.querySelector("[data-dv-status]");
+      if (!root) return;
+
+      const reasonSel = root.querySelector("[data-dv-reason]");
+      const outSpecies = root.querySelector("[data-dv-out-species]");
+      const outReason = root.querySelector("[data-dv-out-reason]");
+      const outSlot = root.querySelector("[data-dv-out-slot]");
+      const outNote = root.querySelector("[data-dv-out-note]");
+
+      const current = () => {
+        const species = root.querySelector('input[name="dv-species"]:checked')?.value || "Dog";
+        const slot = root.querySelector('input[name="dv-slot"]:checked')?.value || "";
+        const reasonObj = DV_REASONS_DATA.find((r) => r.id === reasonSel?.value) || DV_REASONS_DATA[0];
+        return { species, slot, reasonObj };
+      };
+
+      const render = () => {
+        const s = current();
+        if (outSpecies) outSpecies.textContent = s.species;
+        if (outReason) outReason.textContent = s.reasonObj.label;
+        if (outSlot) outSlot.textContent = s.slot;
+        if (outNote) outNote.textContent = s.reasonObj.note;
+      };
+
+      root.addEventListener("change", render);
+
+      root.querySelector("[data-dv-carry]")?.addEventListener("click", () => {
+        const s = current();
+        const notesEl = form?.querySelector("#dv-notes");
+        if (notesEl) {
+          notesEl.value = [
+            `Pet type: ${s.species}`,
+            `Visit reason: ${s.reasonObj.label}`,
+            `Preferred clinic window: ${s.slot}`,
+          ].join("\n");
+        }
+        form?.scrollIntoView({ behavior: "smooth", block: "start" });
+        form?.querySelector("#dv-name")?.focus();
+      });
+
+      form?.addEventListener("submit", (e) => {
+        e.preventDefault();
+        if (!form.reportValidity()) return;
+        const fd = new FormData(form);
+        const name = String(fd.get("name") || "").trim();
+        const pet = String(fd.get("pet") || "Pet enquiry").trim();
+        const subject = `Dock Street Vets enquiry: ${pet} (${name})`;
+        const body = [
+          `Owner: ${name}`,
+          `Contact: ${fd.get("contact") || ""}`,
+          `Pet: ${pet}`,
+          "",
+          String(fd.get("notes") || ""),
+        ].join("\n");
+        const ev = new CustomEvent("mm:enquiry", {
+          cancelable: true,
+          detail: {
+            to: DV_EMAIL,
+            subject,
+            body,
+            url: `mailto:${DV_EMAIL}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`,
+          },
+        });
+        const unhandled = window.dispatchEvent(ev);
+        if (unhandled && statusEl) {
+          statusEl.textContent = `Message ready for ${DV_EMAIL}, or phone reception on ${DV_PHONE}.`;
+        }
+      });
+
+      render();
+    })();
+  </script>
+</ConceptLayout>

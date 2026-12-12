@@ -1,0 +1,381 @@
+---
+import ConceptLayout from "../_shell/ConceptLayout.astro";
+import LocalAreaMap from "../_shell/LocalAreaMap.astro";
+import {
+  MG_BUTCHER_CUTS,
+  MG_CONTACT,
+  MG_MAP_MARKERS,
+  MG_MEDIA,
+  MG_MENU,
+  MG_VOICES,
+} from "./content";
+import "./styles.css";
+
+const breakfastItems = MG_MENU.filter((m) => m.section === "breakfast");
+const lunchItems = MG_MENU.filter((m) => m.section === "lunch");
+---
+
+<ConceptLayout
+  title="McGreevy's Butchers, Deli & Bakery | Ballymote Centre, Downpatrick"
+  slug="mcgreevys-butchers"
+  bodyClass="concept-page mg-page"
+  businessName={MG_CONTACT.businessName}
+  town={MG_CONTACT.town}
+  bannerNote="The counter and café photography are AI-generated editorial visualisations standing in until shop photography is supplied. Menu prices reflect the live website; orders are confirmed by phone on 028 4461 7163."
+>
+  <header class="mg-header">
+    <div class="mg-header-inner">
+      <a class="mg-brand" href="#top">
+        <strong>McGreevy’s</strong>
+        <span>Butchers · Deli · Bakery</span>
+      </a>
+      <nav class="mg-nav" aria-label="Primary">
+        <a href="#counter-order">Order &amp; menu</a>
+        <a href="#butchers">The counters</a>
+        <a href="#visit">Hours &amp; map</a>
+      </nav>
+      <div class="mg-header-actions">
+        <a class="mg-header-tel" href={MG_CONTACT.phoneHref}>{MG_CONTACT.phone}</a>
+        <a class="mg-btn" href="#counter-order">Build a collection list</a>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="mg-hero" aria-labelledby="mg-hero-title">
+      <figure class="mg-hero-bg">
+        <picture>
+          <source type="image/webp" srcset={MG_MEDIA.hero.srcset} sizes="100vw" />
+          <img
+            src={MG_MEDIA.hero.src}
+            alt={MG_MEDIA.hero.alt}
+            width="1600"
+            height="900"
+            loading="eager"
+            decoding="async"
+          />
+        </picture>
+      </figure>
+      <div class="mg-wrap mg-hero-inner">
+        <h1 id="mg-hero-title">
+          Locally sourced cuts, warm scones, and <mark>Downpatrick lunches.</mark>
+        </h1>
+        <p class="mg-hero-lead">
+          Four counters under one roof at Ballymote Centre on the Killough Road: traditional family butchery, hot breakfast and deli café, and in-house baking.
+        </p>
+        <a class="mg-btn" href="#counter-order">Plan your café or butcher order</a>
+        <p class="mg-hero-caption">{MG_MEDIA.hero.caption}</p>
+      </div>
+    </section>
+
+    <section class="mg-section mg-section--white" id="counter-order" aria-labelledby="mg-order-title">
+      <div class="mg-wrap">
+        <h2 id="mg-order-title">Café menu and butcher counter list</h2>
+        <p class="mg-intro">
+          Pick breakfast or lunch items from the kitchen menu, add a butcher’s counter note for weekend joints or fry packs, then phone ahead on {MG_CONTACT.phone} so everything is ready when you arrive.
+        </p>
+
+        <div data-mg-builder>
+          <div class="mg-tabs" role="radiogroup" aria-label="Counter section">
+            <label>
+              <input type="radio" name="mg-tab" value="breakfast" checked />
+              <span>Morning breakfast (from 8:30am)</span>
+            </label>
+            <label>
+              <input type="radio" name="mg-tab" value="lunch" />
+              <span>Deli lunch</span>
+            </label>
+            <label>
+              <input type="radio" name="mg-tab" value="butcher" />
+              <span>Butcher counter note</span>
+            </label>
+          </div>
+
+          <div class="mg-builder-grid">
+            <div>
+              <ul class="mg-menu-list" data-mg-panel="breakfast">
+                {breakfastItems.map((item) => (
+                  <li class="mg-menu-item" data-mg-item={item.id} data-mg-name={item.name} data-mg-price={item.price}>
+                    <div>
+                      <h3>{item.name}</h3>
+                      <p>{item.detail}</p>
+                    </div>
+                    <div class="mg-menu-ctrl">
+                      <span class="mg-price">{item.priceLabel}</span>
+                      <div class="mg-stepper" aria-label={`Quantity for ${item.name}`}>
+                        <button type="button" data-mg-dec aria-label={`Remove one ${item.name}`}>−</button>
+                        <span data-mg-qty>0</span>
+                        <button type="button" data-mg-inc aria-label={`Add one ${item.name}`}>+</button>
+                      </div>
+                    </div>
+                  </li>
+                ))}
+              </ul>
+
+              <ul class="mg-menu-list" data-mg-panel="lunch" hidden>
+                {lunchItems.map((item) => (
+                  <li class="mg-menu-item" data-mg-item={item.id} data-mg-name={item.name} data-mg-price={item.price}>
+                    <div>
+                      <h3>{item.name}</h3>
+                      <p>{item.detail}</p>
+                    </div>
+                    <div class="mg-menu-ctrl">
+                      <span class="mg-price">{item.priceLabel}</span>
+                      <div class="mg-stepper" aria-label={`Quantity for ${item.name}`}>
+                        <button type="button" data-mg-dec aria-label={`Remove one ${item.name}`}>−</button>
+                        <span data-mg-qty>0</span>
+                        <button type="button" data-mg-inc aria-label={`Add one ${item.name}`}>+</button>
+                      </div>
+                    </div>
+                  </li>
+                ))}
+              </ul>
+
+              <div class="mg-butcher-box" data-mg-panel="butcher" hidden>
+                <ul>
+                  {MG_BUTCHER_CUTS.map((cut) => (
+                    <li>{cut}</li>
+                  ))}
+                </ul>
+                <label for="mg-butcher-note">What would you like our butchers or bakers to set aside?</label>
+                <textarea
+                  id="mg-butcher-note"
+                  rows={4}
+                  placeholder="e.g. 4 sirloin steaks trimmed, a loaf of brown wheaten bread, and 6 sausage rolls for Friday 1pm..."
+                  data-mg-butcher-note
+                ></textarea>
+              </div>
+            </div>
+
+            <aside class="mg-ticket" aria-live="polite">
+              <h3>Your collection summary</h3>
+              <ul class="mg-ticket-lines" data-mg-summary>
+                <li><span>No café items added yet</span><span>£0.00</span></li>
+              </ul>
+              <div class="mg-ticket-total">
+                <span>Café guide total</span>
+                <span data-mg-total>£0.00</span>
+              </div>
+              <p class="mg-ticket-note" data-mg-butcher-preview>
+                Butcher counter items are weighed and priced at the block.
+              </p>
+              <div class="mg-ticket-actions">
+                <button class="mg-btn" type="button" data-mg-prepare>
+                  Prepare phone-ahead order note
+                </button>
+              </div>
+              <p class="mg-status" data-mg-status role="status"></p>
+            </aside>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="mg-section" id="butchers" aria-labelledby="mg-counters-title">
+      <div class="mg-wrap">
+        <div class="mg-split">
+          <div>
+            <h2 id="mg-counters-title">From the Killough Road block to the café table</h2>
+            <p>
+              Our café cooks directly from our own butcher counter: the sausages and dry-cured bacon in your morning fry, the steak in our signature ciabatta, and the prime beef in our smashburgers all come straight from McGreevy’s Butchers.
+            </p>
+            <p>
+              Alongside the hot counter, the bakery turns out homemade brown wheaten bread, extra-large sausage rolls, and fresh scones every morning so you can sit in with a pot of tea or pick up provisions for home.
+            </p>
+          </div>
+          <figure>
+            <picture>
+              <source type="image/webp" srcset={MG_MEDIA.cafe.srcset} sizes="(max-width: 900px) 100vw, 560px" />
+              <img
+                src={MG_MEDIA.cafe.src}
+                alt={MG_MEDIA.cafe.alt}
+                width="1200"
+                height="900"
+                loading="lazy"
+                decoding="async"
+              />
+            </picture>
+            <figcaption>{MG_MEDIA.cafe.caption}</figcaption>
+          </figure>
+        </div>
+
+        <div class="mg-voices">
+          {MG_VOICES.map((v) => (
+            <blockquote>
+              <p>“{v.quote}”</p>
+              <footer>{v.who}</footer>
+            </blockquote>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <section class="mg-section mg-section--white" id="visit" aria-labelledby="mg-visit-title">
+      <div class="mg-wrap">
+        <h2 id="mg-visit-title">Visit us at Ballymote Centre</h2>
+        <p class="mg-intro">
+          Easy roadside parking at Unit 2, Ballymote Centre on the Killough Road, minutes from Downpatrick town centre and the Lecale coast.
+        </p>
+
+        <div class="mg-visit-grid">
+          <div>
+            <dl class="mg-hours">
+              <div>
+                <dt>Address</dt>
+                <dd>{MG_CONTACT.address}</dd>
+              </div>
+              <div>
+                <dt>Telephone</dt>
+                <dd><a href={MG_CONTACT.phoneHref}>{MG_CONTACT.phone}</a></dd>
+              </div>
+              <div>
+                <dt>Butchers</dt>
+                <dd>{MG_CONTACT.butcherHours}</dd>
+              </div>
+              <div>
+                <dt>Café &amp; Deli</dt>
+                <dd>{MG_CONTACT.cafeHours}</dd>
+              </div>
+            </dl>
+            <a class="mg-btn" href={MG_CONTACT.phoneHref}>Call {MG_CONTACT.phone} to pre-order</a>
+          </div>
+
+          <LocalAreaMap
+            businessName={MG_CONTACT.shortName}
+            address={MG_CONTACT.address}
+            lon={MG_CONTACT.lon}
+            lat={MG_CONTACT.lat}
+            spanKm={14}
+            markers={MG_MAP_MARKERS}
+            mapHref={MG_CONTACT.mapHref}
+            caption="Unit 2, Ballymote Centre on the Killough Road, serving Downpatrick and the Lecale peninsula."
+          />
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="mg-footer">
+    <div class="mg-wrap mg-footer-inner">
+      <div>
+        <strong>{MG_CONTACT.businessName}</strong>
+        <p>{MG_CONTACT.address}</p>
+      </div>
+      <div>
+        <p>Telephone: <a href={MG_CONTACT.phoneHref}>{MG_CONTACT.phone}</a></p>
+        <p>Butchers {MG_CONTACT.butcherHours} · Café {MG_CONTACT.cafeHours}</p>
+      </div>
+    </div>
+  </footer>
+
+  <script is:inline define:vars={{ MG_PHONE: MG_CONTACT.phone }}>
+    (() => {
+      const root = document.querySelector("[data-mg-builder]");
+      if (!root) return;
+
+      const panels = root.querySelectorAll("[data-mg-panel]");
+      const summaryEl = root.querySelector("[data-mg-summary]");
+      const totalEl = root.querySelector("[data-mg-total]");
+      const butcherPreview = root.querySelector("[data-mg-butcher-preview]");
+      const butcherInput = root.querySelector("[data-mg-butcher-note]");
+      const statusEl = root.querySelector("[data-mg-status]");
+
+      const counts = new Map();
+
+      root.querySelectorAll('input[name="mg-tab"]').forEach((radio) => {
+        radio.addEventListener("change", () => {
+          const val = radio.value;
+          panels.forEach((p) => {
+            p.hidden = p.getAttribute("data-mg-panel") !== val;
+          });
+        });
+      });
+
+      const render = () => {
+        let total = 0;
+        const rows = [];
+        root.querySelectorAll("[data-mg-item]").forEach((row) => {
+          const id = row.getAttribute("data-mg-item");
+          const name = row.getAttribute("data-mg-name");
+          const price = Number(row.getAttribute("data-mg-price") || 0);
+          const qty = counts.get(id) || 0;
+          const qEl = row.querySelector("[data-mg-qty]");
+          if (qEl) qEl.textContent = String(qty);
+          if (qty > 0) {
+            const sub = qty * price;
+            total += sub;
+            rows.push({ name, qty, sub });
+          }
+        });
+
+        if (summaryEl) {
+          summaryEl.innerHTML = "";
+          if (rows.length === 0) {
+            const li = document.createElement("li");
+            li.innerHTML = "<span>No café items added yet</span><span>£0.00</span>";
+            summaryEl.appendChild(li);
+          } else {
+            rows.forEach((r) => {
+              const li = document.createElement("li");
+              const s1 = document.createElement("span");
+              s1.textContent = `${r.qty} × ${r.name}`;
+              const s2 = document.createElement("span");
+              s2.textContent = `£${r.sub.toFixed(2)}`;
+              li.append(s1, s2);
+              summaryEl.appendChild(li);
+            });
+          }
+        }
+        if (totalEl) totalEl.textContent = `£${total.toFixed(2)}`;
+        const note = (butcherInput?.value || "").trim();
+        if (butcherPreview) {
+          butcherPreview.textContent = note
+            ? `Butcher / bakery note: ${note}`
+            : "Butcher counter items are weighed and priced at the block.";
+        }
+        return { rows, total, note };
+      };
+
+      root.querySelectorAll("[data-mg-item]").forEach((row) => {
+        const id = row.getAttribute("data-mg-item");
+        row.querySelector("[data-mg-inc]")?.addEventListener("click", () => {
+          counts.set(id, (counts.get(id) || 0) + 1);
+          render();
+        });
+        row.querySelector("[data-mg-dec]")?.addEventListener("click", () => {
+          counts.set(id, Math.max(0, (counts.get(id) || 0) - 1));
+          render();
+        });
+      });
+
+      butcherInput?.addEventListener("input", render);
+
+      root.querySelector("[data-mg-prepare]")?.addEventListener("click", () => {
+        const { rows, total, note } = render();
+        const lines = [
+          "McGreevy's collection list (Ballymote Centre, Downpatrick):",
+          ...rows.map((r) => `- ${r.qty} x ${r.name} (£${r.sub.toFixed(2)})`),
+          rows.length ? `Café guide total: £${total.toFixed(2)}` : "No café items selected.",
+          note ? `Butcher / bakery note: ${note}` : "",
+          `Call ${MG_PHONE} to confirm collection time.`,
+        ].filter(Boolean);
+        const body = lines.join("\n");
+        const ev = new CustomEvent("mm:enquiry", {
+          cancelable: true,
+          detail: {
+            to: "",
+            subject: "McGreevy's Butchers, Deli & Bakery collection note",
+            body,
+            url: `tel:+442844617163`,
+          },
+        });
+        const unhandled = window.dispatchEvent(ev);
+        if (unhandled && statusEl) {
+          statusEl.textContent = `Order note ready. Ring ${MG_PHONE} to place your order for collection.`;
+        }
+      });
+
+      render();
+    })();
+  </script>
+</ConceptLayout>

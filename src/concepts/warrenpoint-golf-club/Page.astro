@@ -1,0 +1,383 @@
+---
+import ConceptLayout from "../_shell/ConceptLayout.astro";
+import LocalAreaMap from "../_shell/LocalAreaMap.astro";
+import {
+  WG_CONTACT,
+  WG_GREEN_FEES,
+  WG_MAP_MARKERS,
+  WG_MEDIA,
+  WG_RENTALS,
+  WG_TEAM,
+} from "./content";
+import "./styles.css";
+---
+
+<ConceptLayout
+  title="Warrenpoint Golf Club | 18-Hole Parkland Course on the Hall Estate, Est. 1893"
+  slug="warrenpoint-golf-club"
+  bodyClass="concept-page wg-page"
+  businessName={WG_CONTACT.businessName}
+  town={WG_CONTACT.town}
+  bannerNote="The parkland fairway and terrace images are AI-generated editorial visualisations standing in until club photography is supplied. Green fees (£21–£45) and Pro Shop rental rates (£4–£25) reflect warrenpointgolf.com. Enquiries prepare a message for office@warrenpointgolf.com or the Pro Shop."
+>
+  <header class="wg-header">
+    <div class="wg-header-inner">
+      <a class="wg-brand" href="#top">
+        <strong>Warrenpoint Golf Club</strong>
+        <span>Est. 1893 · Hall Estate</span>
+      </a>
+      <nav class="wg-nav" aria-label="Primary">
+        <a href="#green-fees">Green fees &amp; societies</a>
+        <a href="#clubhouse">Clubhouse &amp; team</a>
+        <a href="#visit">Find us</a>
+      </nav>
+      <div class="wg-header-actions">
+        <a class="wg-header-tel" href={WG_CONTACT.phoneHref}>{WG_CONTACT.phone}</a>
+        <a class="wg-btn" href="#green-fees">Plan your round</a>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="wg-hero" aria-labelledby="wg-hero-title">
+      <figure class="wg-hero-bg">
+        <picture>
+          <source type="image/webp" srcset={WG_MEDIA.hero.srcset} sizes="100vw" />
+          <img
+            src={WG_MEDIA.hero.src}
+            alt={WG_MEDIA.hero.alt}
+            width="1600"
+            height="900"
+            loading="eager"
+            decoding="async"
+          />
+        </picture>
+      </figure>
+      <div class="wg-wrap wg-hero-inner">
+        <h1 id="wg-hero-title">
+          6,173 yards of Hall Estate parkland, <em>between Mourne and Lough.</em>
+        </h1>
+        <p class="wg-hero-lead">
+          Established in 1893 six miles from Newry beside Narrow Water Castle. Visiting fourballs, Member’s Guests, and visiting societies are welcome year-round.
+        </p>
+        <a class="wg-btn" href="#green-fees">Calculate visitor fees and hire</a>
+        <p class="wg-hero-caption">{WG_MEDIA.hero.caption}</p>
+      </div>
+    </section>
+
+    <section class="wg-section wg-section--white" id="green-fees" aria-labelledby="wg-fees-title">
+      <div class="wg-wrap">
+        <h2 id="wg-fees-title">Visitor green fees, Pro Shop hire, and societies</h2>
+        <p class="wg-intro">
+          Estimate your group’s round and Pro Shop equipment hire below, or switch to Society &amp; Group Outings to prepare a quotation request directly for Head PGA Professional Kevin McGivern.
+        </p>
+
+        <div class="wg-est-grid" data-wg-est>
+          <div>
+            <div class="wg-tabs" role="radiogroup" aria-label="Booking type">
+              <label>
+                <input type="radio" name="wg-mode" value="visitor" checked />
+                <span>Visitor or guest tee time</span>
+              </label>
+              <label>
+                <input type="radio" name="wg-mode" value="society" />
+                <span>Society or corporate outing</span>
+              </label>
+            </div>
+
+            <div data-wg-visitor>
+              <div class="wg-field">
+                <label for="wg-fee-rate">Green fee category</label>
+                <select id="wg-fee-rate" data-wg-rate>
+                  {WG_GREEN_FEES.map((opt) => (
+                    <option value={opt.id}>{opt.label} (£{opt.fee})</option>
+                  ))}
+                </select>
+              </div>
+              <div class="wg-field">
+                <label for="wg-players">Players in your group: <span data-wg-players-val>4</span></label>
+                <input id="wg-players" type="range" min="1" max="8" value="4" data-wg-players />
+              </div>
+            </div>
+
+            <div data-wg-society hidden>
+              <div class="wg-society-note">
+                <strong>Society &amp; group bookings:</strong> Contact Kevin in the Pro Shop on {WG_CONTACT.phone} Ext 2. A £100 deposit confirms all group bookings, with final numbers for golf and clubhouse dining confirmed one week before arrival.
+              </div>
+              <div class="wg-field">
+                <label for="wg-soc-players">Estimated society golfers: <span data-wg-soc-val>20</span></label>
+                <input id="wg-soc-players" type="range" min="12" max="60" step="4" value="20" data-wg-soc-players />
+              </div>
+            </div>
+
+            <fieldset class="wg-fieldset">
+              <legend>Pro Shop equipment hire (confirm availability in advance)</legend>
+              <div class="wg-rental-grid">
+                {WG_RENTALS.map((r) => (
+                  <label class="wg-rental-opt">
+                    <span>
+                      <input type="checkbox" name="wg-rental" value={r.name} data-wg-rprice={r.price} />
+                      {" "}{r.name}
+                    </span>
+                    <span>£{r.price}</span>
+                  </label>
+                ))}
+              </div>
+            </fieldset>
+          </div>
+
+          <aside class="wg-card" aria-live="polite">
+            <h3 data-wg-out-title>Visitor round estimate</h3>
+            <dl>
+              <div>
+                <dt>Booking</dt>
+                <dd data-wg-out-rate>Visitor Mon–Fri, 18 Holes (Website booking)</dd>
+              </div>
+              <div>
+                <dt>Players</dt>
+                <dd data-wg-out-players>4 golfers</dd>
+              </div>
+              <div>
+                <dt>Pro Shop hire</dt>
+                <dd data-wg-out-hire>None selected</dd>
+              </div>
+              <div>
+                <dt>Guide total</dt>
+                <dd data-wg-out-total>£144</dd>
+              </div>
+              <div>
+                <dt>Routing</dt>
+                <dd data-wg-out-route>Club Office ({WG_CONTACT.email})</dd>
+              </div>
+            </dl>
+            <button class="wg-btn" type="button" data-wg-carry>
+              Carry details into club enquiry
+            </button>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <section class="wg-section" id="clubhouse" aria-labelledby="wg-club-title">
+      <div class="wg-wrap">
+        <div class="wg-split">
+          <div>
+            <h2 id="wg-club-title">The clubhouse, Pro Shop, and team on Lower Dromore Road</h2>
+            <p class="wg-intro">
+              Set in part of the historic Hall Estate, the clubhouse welcomes visitors for food and a drink after 18 holes overlooking Carlingford Lough. Reach any department directly on {WG_CONTACT.phone}.
+            </p>
+            <ul class="wg-team-list">
+              {WG_TEAM.map((t) => (
+                <li>
+                  <h3>{t.role}</h3>
+                  <p><strong>{t.person}</strong></p>
+                  <p>{t.detail}</p>
+                </li>
+              ))}
+            </ul>
+          </div>
+
+          <figure>
+            <picture>
+              <source type="image/webp" srcset={WG_MEDIA.clubhouse.srcset} sizes="(max-width: 920px) 100vw, 560px" />
+              <img
+                src={WG_MEDIA.clubhouse.src}
+                alt={WG_MEDIA.clubhouse.alt}
+                width="1200"
+                height="900"
+                loading="lazy"
+                decoding="async"
+              />
+            </picture>
+            <figcaption>{WG_MEDIA.clubhouse.caption}</figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <section class="wg-section wg-section--white" id="visit" aria-labelledby="wg-visit-title">
+      <div class="wg-wrap">
+        <h2 id="wg-visit-title">Find Warrenpoint Golf Club</h2>
+        <p class="wg-intro">
+          Lower Dromore Road, Warrenpoint, BT34 3LN, six miles from Newry along the Carlingford Lough road.
+        </p>
+
+        <div class="wg-visit-grid">
+          <LocalAreaMap
+            businessName={WG_CONTACT.businessName}
+            address={WG_CONTACT.address}
+            lon={WG_CONTACT.lon}
+            lat={WG_CONTACT.lat}
+            spanKm={16}
+            markers={WG_MAP_MARKERS}
+            mapHref={WG_CONTACT.mapHref}
+            caption="Lower Dromore Road, Warrenpoint, nestled between the Mourne Mountains and Carlingford Lough."
+          />
+
+          <form class="wg-form" data-wg-form>
+            <h3>Enquire about tee times, societies, or membership</h3>
+            <div class="wg-field">
+              <label for="wg-name">Your name or society</label>
+              <input id="wg-name" name="name" type="text" required autocomplete="name" />
+            </div>
+            <div class="wg-field">
+              <label for="wg-contact">Telephone or email</label>
+              <input id="wg-contact" name="contact" type="text" required />
+            </div>
+            <div class="wg-field">
+              <label for="wg-dept">Send to department</label>
+              <select id="wg-dept" name="dept">
+                <option value="office">Club Office &amp; Membership ({WG_CONTACT.email})</option>
+                <option value="proshop">Pro Shop &amp; Society Outings (Kevin McGivern, Ext 2)</option>
+              </select>
+            </div>
+            <div class="wg-field">
+              <label for="wg-notes">Dates, tee time preferences &amp; dining notes</label>
+              <textarea id="wg-notes" name="notes" rows={5} placeholder="Preferred date, player numbers, equipment hire, or post-round meal enquiry..."></textarea>
+            </div>
+            <button class="wg-btn" type="submit">Prepare club enquiry</button>
+            <p class="wg-status" data-wg-status role="status" aria-live="polite"></p>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="wg-footer">
+    <div class="wg-wrap wg-footer-inner">
+      <div>
+        <strong>{WG_CONTACT.businessName}</strong>
+        <p>{WG_CONTACT.address}</p>
+      </div>
+      <div>
+        <p>Telephone: <a href={WG_CONTACT.phoneHref}>{WG_CONTACT.phone}</a> · <a href={`mailto:${WG_CONTACT.email}`}>{WG_CONTACT.email}</a></p>
+        <p>Established 1893 · 18-Hole Parkland Course (6,173 yards).</p>
+      </div>
+    </div>
+  </footer>
+
+  <script is:inline define:vars={{ WG_FEES_DATA: WG_GREEN_FEES, WG_OFFICE: WG_CONTACT.email, WG_PRO: WG_CONTACT.proShopEmail, WG_PHONE: WG_CONTACT.phone }}>
+    (() => {
+      const root = document.querySelector("[data-wg-est]");
+      const form = document.querySelector("[data-wg-form]");
+      const statusEl = document.querySelector("[data-wg-status]");
+      if (!root) return;
+
+      const visBox = root.querySelector("[data-wg-visitor]");
+      const socBox = root.querySelector("[data-wg-society]");
+      const rateSel = root.querySelector("[data-wg-rate]");
+      const playersRange = root.querySelector("[data-wg-players]");
+      const playersVal = root.querySelector("[data-wg-players-val]");
+      const socRange = root.querySelector("[data-wg-soc-players]");
+      const socVal = root.querySelector("[data-wg-soc-val]");
+
+      const outTitle = root.querySelector("[data-wg-out-title]");
+      const outRate = root.querySelector("[data-wg-out-rate]");
+      const outPlayers = root.querySelector("[data-wg-out-players]");
+      const outHire = root.querySelector("[data-wg-out-hire]");
+      const outTotal = root.querySelector("[data-wg-out-total]");
+      const outRoute = root.querySelector("[data-wg-out-route]");
+
+      const state = () => {
+        const mode = root.querySelector('input[name="wg-mode"]:checked')?.value || "visitor";
+        const rate = WG_FEES_DATA.find((r) => r.id === rateSel?.value) || WG_FEES_DATA[0];
+        const players = Number(playersRange?.value || 4);
+        const socPlayers = Number(socRange?.value || 20);
+        const rentals = [...root.querySelectorAll('input[name="wg-rental"]:checked')].map((el) => ({
+          name: el.value,
+          price: Number(el.getAttribute("data-wg-rprice") || 0),
+        }));
+        const rentalSum = rentals.reduce((acc, r) => acc + r.price, 0);
+        return { mode, rate, players, socPlayers, rentals, rentalSum };
+      };
+
+      const render = () => {
+        const s = state();
+        if (visBox) visBox.hidden = s.mode !== "visitor";
+        if (socBox) socBox.hidden = s.mode !== "society";
+        if (playersVal) playersVal.textContent = String(s.players);
+        if (socVal) socVal.textContent = String(s.socPlayers);
+
+        const hireText = s.rentals.length
+          ? `${s.rentals.map((r) => `${r.name} (£${r.price})`).join(", ")}`
+          : "None selected";
+        if (outHire) outHire.textContent = hireText;
+
+        if (s.mode === "visitor") {
+          const total = s.rate.fee * s.players + s.rentalSum;
+          if (outTitle) outTitle.textContent = "Visitor round estimate";
+          if (outRate) outRate.textContent = `${s.rate.label} (£${s.rate.fee}/player)`;
+          if (outPlayers) outPlayers.textContent = `${s.players} ${s.players === 1 ? "golfer" : "golfers"}`;
+          if (outTotal) outTotal.textContent = `£${total} guide total (green fees + selected hire)`;
+          if (outRoute) outRoute.textContent = `Club Office (${WG_OFFICE})`;
+        } else {
+          if (outTitle) outTitle.textContent = "Society outing brief";
+          if (outRate) outRate.textContent = "Tailored society & clubhouse dining quotation";
+          if (outPlayers) outPlayers.textContent = `Approx. ${s.socPlayers} golfers`;
+          if (outTotal) outTotal.textContent = `£100 deposit to confirm; final numbers 1 week prior`;
+          if (outRoute) outRoute.textContent = `Pro Shop: Kevin McGivern (${WG_PHONE} Ext 2)`;
+        }
+      };
+
+      root.addEventListener("input", render);
+      root.addEventListener("change", render);
+
+      root.querySelector("[data-wg-carry]")?.addEventListener("click", () => {
+        const s = state();
+        const deptSel = form?.querySelector("#wg-dept");
+        const notesEl = form?.querySelector("#wg-notes");
+        if (deptSel) deptSel.value = s.mode === "society" ? "proshop" : "office";
+        if (notesEl) {
+          notesEl.value =
+            s.mode === "visitor"
+              ? [
+                  `Visitor tee time enquiry:`,
+                  `Rate: ${s.rate.label} (£${s.rate.fee}/player)`,
+                  `Players: ${s.players}`,
+                  `Pro Shop hire: ${s.rentals.length ? s.rentals.map((r) => r.name).join(", ") : "None"}`,
+                ].join("\n")
+              : [
+                  `Society / group outing quotation request:`,
+                  `Estimated golfers: ${s.socPlayers}`,
+                  `Pro Shop hire requested: ${s.rentals.length ? s.rentals.map((r) => r.name).join(", ") : "None"}`,
+                  `Clubhouse dining / post-round food needed: (please specify)`,
+                ].join("\n");
+        }
+        form?.scrollIntoView({ behavior: "smooth", block: "start" });
+        form?.querySelector("#wg-name")?.focus();
+      });
+
+      form?.addEventListener("submit", (e) => {
+        e.preventDefault();
+        if (!form.reportValidity()) return;
+        const fd = new FormData(form);
+        const name = String(fd.get("name") || "").trim();
+        const dept = String(fd.get("dept") || "office");
+        const to = dept === "proshop" ? WG_PRO : WG_OFFICE;
+        const subject = `Warrenpoint Golf Club enquiry (${name})`;
+        const body = [
+          `Name / society: ${name}`,
+          `Contact: ${fd.get("contact") || ""}`,
+          `Department: ${dept === "proshop" ? "Pro Shop & Societies (Kevin McGivern)" : "Club Office"}`,
+          "",
+          String(fd.get("notes") || ""),
+        ].join("\n");
+        const ev = new CustomEvent("mm:enquiry", {
+          cancelable: true,
+          detail: {
+            to,
+            subject,
+            body,
+            url: `mailto:${to}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`,
+          },
+        });
+        const unhandled = window.dispatchEvent(ev);
+        if (unhandled && statusEl) {
+          statusEl.textContent = `Enquiry ready for ${to}, or telephone ${WG_PHONE}.`;
+        }
+      });
+
+      render();
+    })();
+  </script>
+</ConceptLayout>

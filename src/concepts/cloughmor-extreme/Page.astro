@@ -1,0 +1,313 @@
+---
+import ConceptLayout from "../_shell/ConceptLayout.astro";
+import LocalAreaMap from "../_shell/LocalAreaMap.astro";
+import {
+  CE_ACTIVITIES,
+  CE_CONTACT,
+  CE_DURATIONS,
+  CE_GROUPS,
+  CE_MAP_MARKERS,
+  CE_MEDIA,
+  CE_QUALIFICATIONS,
+} from "./content";
+import "./styles.css";
+---
+
+<ConceptLayout
+  title="Cloughmor Extreme | Outdoor Adventure, Coasteering & Climbing, Rostrevor"
+  slug="cloughmor-extreme"
+  bodyClass="concept-page ce-page"
+  businessName={CE_CONTACT.businessName}
+  town={CE_CONTACT.town}
+  bannerNote="The coastal cliff and granite climbing scenes are AI-generated editorial visualisations standing in until activity photography is supplied. All group pricing is quoted directly according to numbers and session length. Enquiries prepare a message for info@cloughmorextreme.com."
+>
+  <header class="ce-header">
+    <div class="ce-header-inner">
+      <a class="ce-brand" href="#top">
+        <strong>Cloughmor Extreme</strong>
+        <span>Rostrevor · Mournes</span>
+      </a>
+      <nav class="ce-nav" aria-label="Primary">
+        <a href="#builder">Session builder</a>
+        <a href="#schools">Schools &amp; therapy</a>
+        <a href="#book">Enquire</a>
+      </nav>
+      <div class="ce-header-actions">
+        <a class="ce-header-tel" href={CE_CONTACT.phoneHref}>{CE_CONTACT.phone}</a>
+        <a class="ce-btn" href="#builder">Build a group day</a>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="ce-hero" aria-labelledby="ce-hero-title">
+      <figure class="ce-hero-bg">
+        <picture>
+          <source type="image/webp" srcset={CE_MEDIA.hero.srcset} sizes="100vw" />
+          <img
+            src={CE_MEDIA.hero.src}
+            alt={CE_MEDIA.hero.alt}
+            width="1600"
+            height="900"
+            loading="eager"
+            decoding="async"
+          />
+        </picture>
+      </figure>
+      <div class="ce-wrap ce-hero-inner">
+        <h1 id="ce-hero-title">
+          Mourne granite and Carlingford sea cliffs,<br /><mark>built for groups.</mark>
+        </h1>
+        <p class="ce-hero-lead">
+          Instructor-led coasteering, water bouldering, rock climbing, mountain biking, archery, and outdoor therapy out of Rostrevor for schools, clubs, families, and teams.
+        </p>
+        <a class="ce-btn" href="#builder">Mix your land and water itinerary</a>
+        <p class="ce-hero-caption">{CE_MEDIA.hero.caption}</p>
+      </div>
+    </section>
+
+    <section class="ce-section" id="builder" aria-labelledby="ce-builder-title">
+      <div class="ce-wrap">
+        <h2 id="ce-builder-title">Land and water group session builder</h2>
+        <p class="ce-intro">
+          Pick who is coming, how long you want out on the hill or water, and the activities you want to combine. We tailor every package around your group’s age, aims, and fitness.
+        </p>
+
+        <div class="ce-builder-grid" data-ce-builder>
+          <div>
+            <fieldset class="ce-fieldset">
+              <legend>Group type</legend>
+              <div class="ce-choice-grid">
+                {CE_GROUPS.map((grp, idx) => (
+                  <label>
+                    <input type="radio" name="ce-group" value={grp} checked={idx === 0} />
+                    <span>{grp}</span>
+                  </label>
+                ))}
+              </div>
+            </fieldset>
+
+            <fieldset class="ce-fieldset">
+              <legend>Session format</legend>
+              <div class="ce-choice-grid">
+                {CE_DURATIONS.map((dur, idx) => (
+                  <label>
+                    <input type="radio" name="ce-dur" value={dur} checked={idx === 1} />
+                    <span>{dur}</span>
+                  </label>
+                ))}
+              </div>
+            </fieldset>
+
+            <fieldset class="ce-fieldset">
+              <legend>Choose activities (pick 1 to 4)</legend>
+              <div class="ce-activity-cols">
+                {CE_ACTIVITIES.map((act, idx) => (
+                  <label class="ce-act-item">
+                    <input type="checkbox" name="ce-act" value={act.name} checked={idx === 0 || idx === 4} />
+                    <span>
+                      <strong>{act.name}</strong>
+                      <small>{act.note}</small>
+                    </span>
+                  </label>
+                ))}
+              </div>
+            </fieldset>
+          </div>
+
+          <aside class="ce-brief" aria-live="polite">
+            <h3>Your Rostrevor itinerary brief</h3>
+            <dl>
+              <div>
+                <dt>Group</dt>
+                <dd data-ce-out-group>{CE_GROUPS[0]}</dd>
+              </div>
+              <div>
+                <dt>Format</dt>
+                <dd data-ce-out-dur>{CE_DURATIONS[1]}</dd>
+              </div>
+              <div>
+                <dt>Activities</dt>
+                <dd data-ce-out-acts>Coasteering, Rock Climbing &amp; Abseiling</dd>
+              </div>
+              <div>
+                <dt>Base</dt>
+                <dd>{CE_CONTACT.address}</dd>
+              </div>
+            </dl>
+            <button class="ce-btn" type="button" data-ce-send>
+              Load itinerary into quote form
+            </button>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <section class="ce-section ce-section--light" id="schools" aria-labelledby="ce-schools-title">
+      <div class="ce-wrap">
+        <div class="ce-split">
+          <div>
+            <h2 id="ce-schools-title">Curriculum delivery, Transition Year, and outdoor therapy</h2>
+            <p class="ce-intro">
+              Whether your group wants pure adventure in the Kingdom of Mourne or structured curriculum outcomes backed by practical teaching principles, we plan half-day, full-day, and residential programmes.
+            </p>
+            <p>
+              Alongside schools, youth groups, and corporate teams, we run experiential Outdoor Adventure Therapy and Leave No Trace sessions teaching the seven principles of responsible hill and coastal travel.
+            </p>
+            <ul class="ce-qual-list">
+              {CE_QUALIFICATIONS.map((q) => (
+                <li>{q}</li>
+              ))}
+            </ul>
+          </div>
+
+          <figure>
+            <picture>
+              <source type="image/webp" srcset={CE_MEDIA.gear.srcset} sizes="(max-width: 920px) 100vw, 560px" />
+              <img
+                src={CE_MEDIA.gear.src}
+                alt={CE_MEDIA.gear.alt}
+                width="1200"
+                height="900"
+                loading="lazy"
+                decoding="async"
+              />
+            </picture>
+            <figcaption>{CE_MEDIA.gear.caption}</figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <section class="ce-section" id="book" aria-labelledby="ce-book-title">
+      <div class="ce-wrap">
+        <h2 id="ce-book-title">Plan your dates in Rostrevor</h2>
+        <p class="ce-intro">
+          Call {CE_CONTACT.phone} or send your group size, preferred dates, and itinerary below for a tailored quotation.
+        </p>
+
+        <div class="ce-visit-grid">
+          <LocalAreaMap
+            businessName={CE_CONTACT.businessName}
+            address={CE_CONTACT.address}
+            lon={CE_CONTACT.lon}
+            lat={CE_CONTACT.lat}
+            spanKm={16}
+            tone="dark"
+            markers={CE_MAP_MARKERS}
+            mapHref={CE_CONTACT.mapHref}
+            caption="Based in Rostrevor between Kilbroney Forest, the Mourne granite, and Carlingford Lough."
+          />
+
+          <form class="ce-form" data-ce-form>
+            <h3>Request a tailored group quote</h3>
+            <div class="ce-field">
+              <label for="ce-name">Your name or organisation</label>
+              <input id="ce-name" name="name" type="text" required autocomplete="name" />
+            </div>
+            <div class="ce-field">
+              <label for="ce-contact">Phone or email</label>
+              <input id="ce-contact" name="contact" type="text" required />
+            </div>
+            <div class="ce-field">
+              <label for="ce-size">Group size and target month</label>
+              <input id="ce-size" name="size" type="text" placeholder="e.g. 24 Transition Year students, May" />
+            </div>
+            <div class="ce-field">
+              <label for="ce-notes">Itinerary &amp; requirements</label>
+              <textarea id="ce-notes" name="notes" rows={5} placeholder="Activities, age range, or residential notes..."></textarea>
+            </div>
+            <button class="ce-btn" type="submit">Prepare adventure quote</button>
+            <p class="ce-status" data-ce-status role="status" aria-live="polite"></p>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="ce-footer">
+    <div class="ce-wrap ce-footer-inner">
+      <div>
+        <strong>{CE_CONTACT.businessName}</strong>
+        <p>{CE_CONTACT.address}</p>
+      </div>
+      <div>
+        <p><a href={CE_CONTACT.phoneHref}>{CE_CONTACT.phone}</a> · <a href={`mailto:${CE_CONTACT.email}`}>{CE_CONTACT.email}</a></p>
+        <p>Land and water outdoor pursuits in Rostrevor and the Mourne Mountains.</p>
+      </div>
+    </div>
+  </footer>
+
+  <script is:inline define:vars={{ CE_EMAIL: CE_CONTACT.email, CE_PHONE: CE_CONTACT.phone }}>
+    (() => {
+      const root = document.querySelector("[data-ce-builder]");
+      const form = document.querySelector("[data-ce-form]");
+      const statusEl = document.querySelector("[data-ce-status]");
+      if (!root) return;
+
+      const outGroup = root.querySelector("[data-ce-out-group]");
+      const outDur = root.querySelector("[data-ce-out-dur]");
+      const outActs = root.querySelector("[data-ce-out-acts]");
+
+      const state = () => {
+        const group = root.querySelector('input[name="ce-group"]:checked')?.value || "";
+        const dur = root.querySelector('input[name="ce-dur"]:checked')?.value || "";
+        const acts = [...root.querySelectorAll('input[name="ce-act"]:checked')].map((el) => el.value);
+        return { group, dur, acts };
+      };
+
+      const render = () => {
+        const s = state();
+        if (outGroup) outGroup.textContent = s.group;
+        if (outDur) outDur.textContent = s.dur;
+        if (outActs) outActs.textContent = s.acts.length ? s.acts.join(", ") : "Select at least one land or water activity";
+      };
+
+      root.addEventListener("change", render);
+
+      root.querySelector("[data-ce-send]")?.addEventListener("click", () => {
+        const s = state();
+        const notesEl = form?.querySelector("#ce-notes");
+        if (notesEl) {
+          notesEl.value = [
+            `Group type: ${s.group}`,
+            `Format: ${s.dur}`,
+            `Activities requested: ${s.acts.length ? s.acts.join(", ") : "Open to instructor advice"}`,
+          ].join("\n");
+        }
+        form?.scrollIntoView({ behavior: "smooth", block: "start" });
+        form?.querySelector("#ce-name")?.focus();
+      });
+
+      form?.addEventListener("submit", (e) => {
+        e.preventDefault();
+        if (!form.reportValidity()) return;
+        const fd = new FormData(form);
+        const name = String(fd.get("name") || "").trim();
+        const subject = `Cloughmor Extreme group enquiry (${name})`;
+        const body = [
+          `Name / group: ${name}`,
+          `Contact: ${fd.get("contact") || ""}`,
+          `Group size & dates: ${fd.get("size") || "TBC"}`,
+          "",
+          String(fd.get("notes") || ""),
+        ].join("\n");
+        const ev = new CustomEvent("mm:enquiry", {
+          cancelable: true,
+          detail: {
+            to: CE_EMAIL,
+            subject,
+            body,
+            url: `mailto:${CE_EMAIL}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`,
+          },
+        });
+        const unhandled = window.dispatchEvent(ev);
+        if (unhandled && statusEl) {
+          statusEl.textContent = `Brief prepared for ${CE_EMAIL}, or phone ${CE_PHONE}.`;
+        }
+      });
+
+      render();
+    })();
+  </script>
+</ConceptLayout>

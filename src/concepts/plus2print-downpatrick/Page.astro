@@ -1,0 +1,318 @@
+---
+import ConceptLayout from "../_shell/ConceptLayout.astro";
+import LocalAreaMap from "../_shell/LocalAreaMap.astro";
+import {
+  P2_CONTACT,
+  P2_JOBS,
+  P2_MAP_MARKERS,
+  P2_MEDIA,
+  P2_SECTORS,
+} from "./content";
+import "./styles.css";
+
+const initial = P2_JOBS[0];
+---
+
+<ConceptLayout
+  title="Plus2Print | Print, Banners, Memorial Cards & Embroidery, Downpatrick"
+  slug="plus2print-downpatrick"
+  bodyClass="concept-page p2-page"
+  businessName={P2_CONTACT.businessName}
+  town={P2_CONTACT.town}
+  bannerNote="The print-bench and embroidery-head scenes are AI-generated editorial visualisations standing in until workshop photography is supplied. Published guide prices (500 A5 flyers £40, cards from £14, banners from £30, memorial cards from £38 for 10) reflect plus2print.com. Enquiries prepare a message for shop@plus2print.com."
+>
+  <header class="p2-header">
+    <div class="p2-header-inner">
+      <a class="p2-brand" href="#top">
+        <strong>Plus2Print</strong>
+        <span>22 Irish Street · Since 1990</span>
+      </a>
+      <nav class="p2-nav" aria-label="Primary">
+        <a href="#estimator">Job spec &amp; prices</a>
+        <a href="#workshop">Embroidery &amp; walk-in</a>
+        <a href="#quote">Send artwork</a>
+      </nav>
+      <div class="p2-header-actions">
+        <a class="p2-header-tel" href={P2_CONTACT.phoneHref}>{P2_CONTACT.phone}</a>
+        <a class="p2-btn" href="#estimator">Spec a job</a>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="p2-hero" aria-labelledby="p2-hero-title">
+      <div class="p2-wrap">
+        <div class="p2-swiss-grid">
+          <div class="p2-cell p2-cell--headline">
+            <h1 id="p2-hero-title">
+              Real print and logo embroidery, ready in <mark>1 to 2 working days.</mark>
+            </h1>
+          </div>
+
+          <div class="p2-cell p2-cell--copy">
+            <p>
+              Second-generation family printshop on Irish Street in Downpatrick since 1990. Flyers, workwear embroidery with no minimum order, banners, memorial cards, and walk-in document printing.
+            </p>
+            <div>
+              <a class="p2-btn" href="#estimator">Check prices and turnaround</a>
+            </div>
+          </div>
+
+          <figure class="p2-cell p2-cell--media">
+            <picture>
+              <source type="image/webp" srcset={P2_MEDIA.hero.srcset} sizes="(max-width: 920px) 100vw, 560px" />
+              <img
+                src={P2_MEDIA.hero.src}
+                alt={P2_MEDIA.hero.alt}
+                width="1600"
+                height="900"
+                loading="eager"
+                decoding="async"
+              />
+            </picture>
+            <figcaption>{P2_MEDIA.hero.caption}</figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <section class="p2-section p2-section--white" id="estimator" aria-labelledby="p2-est-title">
+      <div class="p2-wrap">
+        <h2 id="p2-est-title">Print and embroidery job spec estimator</h2>
+        <p class="p2-intro">
+          Pick what you need printed or stitched and tell us whether your artwork is ready. Most jobs finish in 1 to 2 working days with print-ready artwork, or 2 to 3 working days if we design it for you.
+        </p>
+
+        <div class="p2-est-grid" data-p2-est>
+          <div>
+            <div class="p2-job-list" role="radiogroup" aria-label="Select print or embroidery job">
+              {P2_JOBS.map((job) => (
+                <label class="p2-job-opt">
+                  <input type="radio" name="p2-job" value={job.id} checked={job.id === initial.id} />
+                  <span class="p2-job-row">
+                    <span>
+                      <strong>{job.name}</strong>
+                      <small>{job.minOrder}</small>
+                    </span>
+                    <span class="p2-job-price">{job.guidePrice}</span>
+                  </span>
+                </label>
+              ))}
+            </div>
+
+            <fieldset class="p2-art-toggle">
+              <legend>Artwork status</legend>
+              <div class="p2-toggle-row">
+                <label>
+                  <input type="radio" name="p2-art" value="ready" checked />
+                  <span>Print-ready file (1–2 working days)</span>
+                </label>
+                <label>
+                  <input type="radio" name="p2-art" value="design" />
+                  <span>Design needed in-house (2–3 working days)</span>
+                </label>
+              </div>
+            </fieldset>
+          </div>
+
+          <aside class="p2-docket" aria-live="polite">
+            <h3 data-p2-out-name>{initial.name}</h3>
+            <dl>
+              <div>
+                <dt>Guide price</dt>
+                <dd data-p2-out-price>{initial.guidePrice}</dd>
+              </div>
+              <div>
+                <dt>Turnaround</dt>
+                <dd data-p2-out-turn>1 to 2 working days (print-ready artwork)</dd>
+              </div>
+              <div>
+                <dt>Minimum run</dt>
+                <dd data-p2-out-min>{initial.minOrder}</dd>
+              </div>
+              <div>
+                <dt>Note</dt>
+                <dd data-p2-out-vat>{initial.vatNote}</dd>
+              </div>
+            </dl>
+            <p class="p2-docket-detail" data-p2-out-detail>{initial.detail}</p>
+            <button class="p2-btn" type="button" data-p2-load>
+              Load spec into quote form
+            </button>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <section class="p2-section" id="workshop" aria-labelledby="p2-work-title">
+      <div class="p2-wrap">
+        <div class="p2-split">
+          <div>
+            <h2 id="p2-work-title">In-house embroidery and walk-in counter on Irish Street</h2>
+            <p class="p2-intro">
+              Run by Gavin at 22 Irish Street, Plus2Print handles everything from a single embroidered polo shirt to full club kit, alongside respectful family memorial cards and same-morning walk-in document printing.
+            </p>
+            <ul class="p2-sector-list">
+              {P2_SECTORS.map((sec) => (
+                <li>{sec}</li>
+              ))}
+            </ul>
+          </div>
+
+          <figure>
+            <picture>
+              <source type="image/webp" srcset={P2_MEDIA.stitch.srcset} sizes="(max-width: 920px) 100vw, 560px" />
+              <img
+                src={P2_MEDIA.stitch.src}
+                alt={P2_MEDIA.stitch.alt}
+                width="1200"
+                height="900"
+                loading="lazy"
+                decoding="async"
+              />
+            </picture>
+            <figcaption>{P2_MEDIA.stitch.caption}</figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <section class="p2-section p2-section--white" id="quote" aria-labelledby="p2-quote-title">
+      <div class="p2-wrap">
+        <h2 id="p2-quote-title">Send a job or drop into 22 Irish Street</h2>
+        <p class="p2-intro">
+          On a tight deadline? Ring {P2_CONTACT.phone} or email files straight to {P2_CONTACT.email}. Walk-in document printing, copying, scanning, and laminating runs {P2_CONTACT.walkInHours}.
+        </p>
+
+        <div class="p2-visit-grid">
+          <LocalAreaMap
+            businessName={P2_CONTACT.businessName}
+            address={P2_CONTACT.address}
+            lon={P2_CONTACT.lon}
+            lat={P2_CONTACT.lat}
+            spanKm={14}
+            markers={P2_MAP_MARKERS}
+            mapHref={P2_CONTACT.mapHref}
+            caption="22 Irish Street, Downpatrick, serving County Down trades, clubs, hospitality, and families."
+          />
+
+          <form class="p2-form" data-p2-form>
+            <h3>Request a print or embroidery quote</h3>
+            <div class="p2-field">
+              <label for="p2-name">Your name or business</label>
+              <input id="p2-name" name="name" type="text" required autocomplete="name" />
+            </div>
+            <div class="p2-field">
+              <label for="p2-contact">Phone or email</label>
+              <input id="p2-contact" name="contact" type="text" required />
+            </div>
+            <div class="p2-field">
+              <label for="p2-deadline">Target collection date</label>
+              <input id="p2-deadline" name="deadline" type="text" placeholder="e.g. Ready by Friday afternoon" />
+            </div>
+            <div class="p2-field">
+              <label for="p2-notes">Job specification &amp; quantities</label>
+              <textarea id="p2-notes" name="notes" rows={5} placeholder="Sizes, garment counts, single or double sided..."></textarea>
+            </div>
+            <button class="p2-btn" type="submit">Prepare quote email</button>
+            <p class="p2-status" data-p2-status role="status" aria-live="polite"></p>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="p2-footer">
+    <div class="p2-wrap p2-footer-inner">
+      <div>
+        <strong>{P2_CONTACT.businessName}</strong>
+        <p>{P2_CONTACT.address}</p>
+      </div>
+      <div>
+        <p><a href={P2_CONTACT.phoneHref}>{P2_CONTACT.phone}</a> · <a href={`mailto:${P2_CONTACT.email}`}>{P2_CONTACT.email}</a></p>
+        <p>Printing &amp; embroidery in Downpatrick since 1990.</p>
+      </div>
+    </div>
+  </footer>
+
+  <script is:inline define:vars={{ P2_JOBS_DATA: P2_JOBS, P2_EMAIL: P2_CONTACT.email, P2_PHONE: P2_CONTACT.phone }}>
+    (() => {
+      const root = document.querySelector("[data-p2-est]");
+      const form = document.querySelector("[data-p2-form]");
+      const statusEl = document.querySelector("[data-p2-status]");
+      if (!root) return;
+
+      const outName = root.querySelector("[data-p2-out-name]");
+      const outPrice = root.querySelector("[data-p2-out-price]");
+      const outTurn = root.querySelector("[data-p2-out-turn]");
+      const outMin = root.querySelector("[data-p2-out-min]");
+      const outVat = root.querySelector("[data-p2-out-vat]");
+      const outDetail = root.querySelector("[data-p2-out-detail]");
+
+      const current = () => {
+        const id = root.querySelector('input[name="p2-job"]:checked')?.value;
+        const art = root.querySelector('input[name="p2-art"]:checked')?.value || "ready";
+        const job = P2_JOBS_DATA.find((j) => j.id === id) || P2_JOBS_DATA[0];
+        const turn = art === "ready" ? "1 to 2 working days (print-ready artwork)" : "2 to 3 working days (with in-house design)";
+        return { job, art, turn };
+      };
+
+      const render = () => {
+        const s = current();
+        if (outName) outName.textContent = s.job.name;
+        if (outPrice) outPrice.textContent = s.job.guidePrice;
+        if (outTurn) outTurn.textContent = s.turn;
+        if (outMin) outMin.textContent = s.job.minOrder;
+        if (outVat) outVat.textContent = s.job.vatNote;
+        if (outDetail) outDetail.textContent = s.job.detail;
+      };
+
+      root.addEventListener("change", render);
+
+      root.querySelector("[data-p2-load]")?.addEventListener("click", () => {
+        const s = current();
+        const notesEl = form?.querySelector("#p2-notes");
+        if (notesEl) {
+          notesEl.value = [
+            `Job: ${s.job.name} (${s.job.guidePrice})`,
+            `Artwork: ${s.art === "ready" ? "Print-ready file supplied" : "In-house graphic design needed"}`,
+            `Expected turnaround: ${s.turn}`,
+            "Quantities / sizes: ",
+          ].join("\n");
+        }
+        form?.scrollIntoView({ behavior: "smooth", block: "start" });
+        form?.querySelector("#p2-name")?.focus();
+      });
+
+      form?.addEventListener("submit", (e) => {
+        e.preventDefault();
+        if (!form.reportValidity()) return;
+        const fd = new FormData(form);
+        const name = String(fd.get("name") || "").trim();
+        const subject = `Plus2Print Downpatrick quote request (${name})`;
+        const body = [
+          `Name / business: ${name}`,
+          `Contact: ${fd.get("contact") || ""}`,
+          `Target date: ${fd.get("deadline") || "Standard turnaround"}`,
+          "",
+          String(fd.get("notes") || ""),
+        ].join("\n");
+        const ev = new CustomEvent("mm:enquiry", {
+          cancelable: true,
+          detail: {
+            to: P2_EMAIL,
+            subject,
+            body,
+            url: `mailto:${P2_EMAIL}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`,
+          },
+        });
+        const unhandled = window.dispatchEvent(ev);
+        if (unhandled && statusEl) {
+          statusEl.textContent = `Quote email ready for ${P2_EMAIL}, or phone ${P2_PHONE}.`;
+        }
+      });
+
+      render();
+    })();
+  </script>
+</ConceptLayout>

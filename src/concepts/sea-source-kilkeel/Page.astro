@@ -1,0 +1,326 @@
+---
+import ConceptLayout from "../_shell/ConceptLayout.astro";
+import LocalAreaMap from "../_shell/LocalAreaMap.astro";
+import {
+  SS_CATCH_GROUPS,
+  SS_CONTACT,
+  SS_MAP_MARKERS,
+  SS_MEDIA,
+  SS_PROVENANCE,
+} from "./content";
+import "./styles.css";
+---
+
+<ConceptLayout
+  title="Sea Source Seafood Shop | Fishermen-Owned Catch Counter, Kilkeel"
+  slug="sea-source-kilkeel"
+  bodyClass="concept-page ss-page"
+  businessName={SS_CONTACT.businessName}
+  town={SS_CONTACT.town}
+  bannerNote="The crushed-ice seafood counter and harbour trawler scenes are AI-generated editorial visualisations standing in until shop photography is supplied. Daily landed species and prices vary with the boats; phone the fishmonger on 028 4176 3444 or 07542 849758 to place collection or NI DPD courier orders."
+>
+  <header class="ss-header">
+    <div class="ss-header-inner">
+      <a class="ss-brand" href="#top">
+        <strong>Sea Source</strong>
+        <span>Kilkeel Seafood Shop</span>
+      </a>
+      <nav class="ss-nav" aria-label="Primary">
+        <a href="#catch-planner">Order &amp; delivery</a>
+        <a href="#harbour">Our fishermen</a>
+        <a href="#visit">Hours &amp; shop</a>
+      </nav>
+      <div class="ss-header-actions">
+        <a class="ss-header-tel" href={SS_CONTACT.phoneHref}>{SS_CONTACT.phone}</a>
+        <a class="ss-btn" href="#catch-planner">Plan your catch order</a>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="ss-hero" aria-labelledby="ss-hero-title">
+      <div class="ss-wrap">
+        <div class="ss-hero-head">
+          <h1 id="ss-hero-title">
+            Wild-caught Irish Sea fish, straight from<br /><mark>Kilkeel fishermen.</mark>
+          </h1>
+          <div class="ss-hero-aside">
+            <p>
+              Owned by Northern Ireland fishing families working out of Kilkeel Harbour since 1853. Open Tuesday to Saturday on Newcastle Street, with NI-wide DPD home delivery.
+            </p>
+            <a class="ss-btn" href="#catch-planner">Plan collection or NI delivery</a>
+          </div>
+        </div>
+
+        <figure class="ss-hero-plate">
+          <picture>
+            <source type="image/webp" srcset={SS_MEDIA.hero.srcset} sizes="(max-width: 920px) 100vw, 1220px" />
+            <img
+              src={SS_MEDIA.hero.src}
+              alt={SS_MEDIA.hero.alt}
+              width="1600"
+              height="900"
+              loading="eager"
+              decoding="async"
+            />
+          </picture>
+          <figcaption>
+            <span>{SS_MEDIA.hero.caption}</span>
+            <span>{SS_CONTACT.address}</span>
+          </figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section class="ss-section ss-section--white" id="catch-planner" aria-labelledby="ss-planner-title">
+      <div class="ss-wrap">
+        <h2 id="ss-planner-title">Counter collection and NI courier planner</h2>
+        <p class="ss-intro">
+          Because our counter changes each morning with what the boats land, build your checklist here before phoning our fishmonger on {SS_CONTACT.phone} or {SS_CONTACT.mobile} for today’s availability and prices.
+        </p>
+
+        <div class="ss-planner-grid" data-ss-planner>
+          <div>
+            <div class="ss-mode-row" role="radiogroup" aria-label="Fulfilment method">
+              <label>
+                <input type="radio" name="ss-method" value="collect" checked />
+                <span>Collect at 20 Newcastle St (Tue–Sat)</span>
+              </label>
+              <label>
+                <input type="radio" name="ss-method" value="dpd" />
+                <span>NI-wide DPD home delivery</span>
+              </label>
+            </div>
+
+            <div class="ss-cutoff-alert" data-ss-dpd-note hidden>
+              <strong>Tuesday 5pm cutoff:</strong> Home delivery orders across Northern Ireland must be phoned in before 5:00pm on Tuesday to guarantee stock and your delivery day. A minimum order and small DPD delivery fee apply.
+            </div>
+
+            <fieldset class="ss-fieldset">
+              <legend>What would you like to ask the fishmonger for?</legend>
+              <div class="ss-catch-list">
+                {SS_CATCH_GROUPS.map((c, idx) => (
+                  <label class="ss-catch-item">
+                    <input
+                      type="checkbox"
+                      name="ss-catch"
+                      value={c.name}
+                      data-ss-preorder={c.preorder ? "true" : "false"}
+                      checked={idx === 0 || idx === 2}
+                    />
+                    <span>
+                      <strong>{c.name}</strong>
+                      <small>{c.note}</small>
+                    </span>
+                  </label>
+                ))}
+              </div>
+            </fieldset>
+
+            <div class="ss-field">
+              <label for="ss-people">Household or table size</label>
+              <select id="ss-people" data-ss-people>
+                <option value="2 people">Cooking for 2</option>
+                <option value="4 people (family supper)" selected>Family supper (4 people)</option>
+                <option value="6+ people (weekend gathering)">Weekend gathering (6+ people)</option>
+              </select>
+            </div>
+          </div>
+
+          <aside class="ss-order-sheet" aria-live="polite">
+            <h3>Fishmonger call checklist</h3>
+            <dl>
+              <div>
+                <dt>Fulfilment</dt>
+                <dd data-ss-out-method>In-store collection, 20 Newcastle Street, Kilkeel</dd>
+              </div>
+              <div>
+                <dt>Catch list</dt>
+                <dd data-ss-out-items>Kilkeel Nephrops, Daily Landed Whitefish Fillets</dd>
+              </div>
+              <div>
+                <dt>Table size</dt>
+                <dd data-ss-out-people>Family supper (4 people)</dd>
+              </div>
+              <div>
+                <dt>Pre-order check</dt>
+                <dd data-ss-out-flag>Ask for today’s landed specials when calling</dd>
+              </div>
+            </dl>
+            <p class="ss-order-note">
+              Ring the shop counter on {SS_CONTACT.phone} or {SS_CONTACT.mobile} to confirm weights, prices, and collection or DPD slot.
+            </p>
+            <button class="ss-btn" type="button" data-ss-prepare>
+              Prepare order summary for shop call
+            </button>
+            <p class="ss-status" data-ss-status role="status"></p>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <section class="ss-section" id="harbour" aria-labelledby="ss-harbour-title">
+      <div class="ss-wrap">
+        <div class="ss-split">
+          <div>
+            <h2 id="ss-harbour-title">Direct from the Kilkeel fleet since 1853</h2>
+            <p class="ss-intro">
+              When you buy from Sea Source, you buy directly from a co-operative owned by Northern Ireland fishermen, supporting working boats, sustainable Irish Sea stocks, and the harbour community.
+            </p>
+            <ul class="ss-prov-list">
+              {SS_PROVENANCE.map((item) => (
+                <li>
+                  <h3>{item.title}</h3>
+                  <p>{item.detail}</p>
+                </li>
+              ))}
+            </ul>
+          </div>
+
+          <figure>
+            <picture>
+              <source type="image/webp" srcset={SS_MEDIA.harbour.srcset} sizes="(max-width: 920px) 100vw, 560px" />
+              <img
+                src={SS_MEDIA.harbour.src}
+                alt={SS_MEDIA.harbour.alt}
+                width="1200"
+                height="900"
+                loading="lazy"
+                decoding="async"
+              />
+            </picture>
+            <figcaption>{SS_MEDIA.harbour.caption}</figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <section class="ss-section ss-section--white" id="visit" aria-labelledby="ss-visit-title">
+      <div class="ss-wrap">
+        <h2 id="ss-visit-title">Visit the shop on Newcastle Street</h2>
+        <p class="ss-intro">
+          Open to the public Tuesday to Saturday in Kilkeel, two minutes up from the harbour quays.
+        </p>
+
+        <div class="ss-visit-grid">
+          <div>
+            <dl class="ss-hours">
+              <div>
+                <dt>Shop address</dt>
+                <dd>{SS_CONTACT.address}</dd>
+              </div>
+              <div>
+                <dt>Shop telephone</dt>
+                <dd><a href={SS_CONTACT.phoneHref}>{SS_CONTACT.phone}</a> · <a href={SS_CONTACT.mobileHref}>{SS_CONTACT.mobile}</a></dd>
+              </div>
+              {SS_CONTACT.hours.map((h) => (
+                <div>
+                  <dt>{h.day}</dt>
+                  <dd>{h.time}</dd>
+                </div>
+              ))}
+            </dl>
+            <a class="ss-btn" href={SS_CONTACT.phoneHref}>Call the shop on {SS_CONTACT.phone}</a>
+          </div>
+
+          <LocalAreaMap
+            businessName={SS_CONTACT.shortName}
+            address={SS_CONTACT.address}
+            lon={SS_CONTACT.lon}
+            lat={SS_CONTACT.lat}
+            spanKm={16}
+            markers={SS_MAP_MARKERS}
+            mapHref={SS_CONTACT.mapHref}
+            caption="20 Newcastle Street, Kilkeel, minutes from Kilkeel Harbour in the Kingdom of Mourne."
+          />
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="ss-footer">
+    <div class="ss-wrap ss-footer-inner">
+      <div>
+        <strong>{SS_CONTACT.businessName}</strong>
+        <p>{SS_CONTACT.address}</p>
+      </div>
+      <div>
+        <p>Orders: <a href={SS_CONTACT.phoneHref}>{SS_CONTACT.phone}</a> · <a href={SS_CONTACT.mobileHref}>{SS_CONTACT.mobile}</a></p>
+        <p>Owned by Northern Ireland fishermen (ANIFPO / Sea Source Group).</p>
+      </div>
+    </div>
+  </footer>
+
+  <script is:inline define:vars={{ SS_EMAIL: SS_CONTACT.email, SS_PHONE: SS_CONTACT.phone, SS_MOBILE: SS_CONTACT.mobile }}>
+    (() => {
+      const root = document.querySelector("[data-ss-planner]");
+      if (!root) return;
+
+      const dpdNote = root.querySelector("[data-ss-dpd-note]");
+      const peopleSel = root.querySelector("[data-ss-people]");
+      const outMethod = root.querySelector("[data-ss-out-method]");
+      const outItems = root.querySelector("[data-ss-out-items]");
+      const outPeople = root.querySelector("[data-ss-out-people]");
+      const outFlag = root.querySelector("[data-ss-out-flag]");
+      const statusEl = root.querySelector("[data-ss-status]");
+
+      const state = () => {
+        const method = root.querySelector('input[name="ss-method"]:checked')?.value || "collect";
+        const checked = [...root.querySelectorAll('input[name="ss-catch"]:checked')];
+        const items = checked.map((c) => c.value);
+        const needsPreorder = checked.some((c) => c.getAttribute("data-ss-preorder") === "true");
+        const people = peopleSel?.value || "4 people";
+        return { method, items, needsPreorder, people };
+      };
+
+      const render = () => {
+        const s = state();
+        if (dpdNote) dpdNote.hidden = s.method !== "dpd";
+        if (outMethod) {
+          outMethod.textContent =
+            s.method === "dpd"
+              ? "NI DPD home delivery (order before Tuesday 5:00pm)"
+              : "In-store collection, 20 Newcastle Street, Kilkeel (Tue–Sat)";
+        }
+        if (outItems) outItems.textContent = s.items.length ? s.items.join(", ") : "Select at least one catch group";
+        if (outPeople) outPeople.textContent = s.people;
+        if (outFlag) {
+          outFlag.textContent = s.needsPreorder
+            ? "Crab and lobster must be pre-ordered ahead with the fishmonger"
+            : s.method === "dpd"
+              ? "Remember Tuesday 5pm cutoff for DPD delivery"
+              : "Ask for today’s landed specials when calling";
+        }
+      };
+
+      root.addEventListener("change", render);
+
+      root.querySelector("[data-ss-prepare]")?.addEventListener("click", () => {
+        const s = state();
+        const subject = `Sea Source Seafood Shop order note (${s.method === "dpd" ? "NI DPD Delivery" : "Kilkeel Collection"})`;
+        const body = [
+          `Fulfilment: ${s.method === "dpd" ? "NI DPD home delivery (before Tuesday 5pm cutoff)" : "In-store collection at 20 Newcastle Street, Kilkeel"}`,
+          `Table size: ${s.people}`,
+          `Items of interest: ${s.items.length ? s.items.join(", ") : "Today's fresh catch"}`,
+          s.needsPreorder ? "Note: Includes crab/lobster pre-order request." : "",
+          `Shop counter phones: ${SS_PHONE} / ${SS_MOBILE}.`,
+        ].filter(Boolean).join("\n");
+        const ev = new CustomEvent("mm:enquiry", {
+          cancelable: true,
+          detail: {
+            to: SS_EMAIL,
+            subject,
+            body,
+            url: `mailto:${SS_EMAIL}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`,
+          },
+        });
+        const unhandled = window.dispatchEvent(ev);
+        if (unhandled && statusEl) {
+          statusEl.textContent = `Checklist ready. Ring the Kilkeel shop on ${SS_PHONE} or ${SS_MOBILE}.`;
+        }
+      });
+
+      render();
+    })();
+  </script>
+</ConceptLayout>

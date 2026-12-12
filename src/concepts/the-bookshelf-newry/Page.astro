@@ -1,0 +1,424 @@
+---
+import ConceptLayout from "../_shell/ConceptLayout.astro";
+import LocalAreaMap from "../_shell/LocalAreaMap.astro";
+import {
+  BK_CONTACT,
+  BK_FORMATS,
+  BK_GATHERINGS,
+  BK_MAP_MARKERS,
+  BK_MEDIA,
+  BK_READER_GROUPS,
+  BK_SHELVES,
+} from "./content";
+import "./styles.css";
+---
+
+<ConceptLayout
+  title="The Bookshelf | Independent Bookshop on Monaghan Street, Newry"
+  slug="the-bookshelf-newry"
+  bodyClass="concept-page bk-page"
+  businessName={BK_CONTACT.businessName}
+  town={BK_CONTACT.town}
+  bannerNote="The reading-room and wrapped-parcel scenes are AI-generated editorial visualisations standing in until shop photography is supplied. Opening hours are not listed on the live website; check before travelling. Enquiries prepare a message for info@thebookshelfnewry.com."
+>
+  <header class="bk-header">
+    <div class="bk-header-inner">
+      <a class="bk-brand" href="#top">
+        <strong>The Bookshelf</strong>
+        <span>Monaghan Street, Newry</span>
+      </a>
+      <nav class="bk-nav" aria-label="Primary">
+        <a href="#order-slip">Order a book</a>
+        <a href="#shelves">On the shelves</a>
+        <a href="#events">Gatherings</a>
+        <a href="#visit">Find us</a>
+      </nav>
+      <div class="bk-header-actions">
+        <a class="bk-header-tel" href={BK_CONTACT.phoneHref}>{BK_CONTACT.phone}</a>
+        <a class="bk-btn" href="#order-slip">Order for collection</a>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="bk-hero" aria-labelledby="bk-hero-title">
+      <div class="bk-wrap">
+        <div class="bk-hero-head">
+          <h1 id="bk-hero-title">
+            Newry’s family bookshop, with any title ready <mark>within 48 hours.</mark>
+          </h1>
+          <p class="bk-hero-lead">
+            Opened in October 2025 at 2 Monaghan Street. Browse curated shelves for all ages, local Irish voices, and quiet community evenings.
+          </p>
+          <a class="bk-btn" href="#order-slip">Build a 48-hour collection slip</a>
+        </div>
+
+        <figure class="bk-hero-plate">
+          <picture>
+            <source type="image/webp" srcset={BK_MEDIA.hero.srcset} sizes="(max-width: 900px) 100vw, 1200px" />
+            <img
+              src={BK_MEDIA.hero.src}
+              alt={BK_MEDIA.hero.alt}
+              width="1600"
+              height="900"
+              loading="eager"
+              decoding="async"
+            />
+          </picture>
+          <figcaption>
+            <span>{BK_MEDIA.hero.caption}</span>
+            <span>{BK_CONTACT.address}</span>
+          </figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section class="bk-section bk-section--tinted" id="order-slip" aria-labelledby="bk-order-title">
+      <div class="bk-wrap">
+        <h2 id="bk-order-title">Order a book for in-store collection</h2>
+        <p class="bk-section-intro">
+          If the title you want is not sitting on our shelves today, we order it in for collection on Monaghan Street. Most titles arrive within 48 hours.
+        </p>
+
+        <div class="bk-tool-grid" data-bk-tool>
+          <div>
+            <div class="bk-mode-tabs" role="radiogroup" aria-label="Request type">
+              <label>
+                <input type="radio" name="bk-mode" value="specific" checked />
+                <span>Order a specific title</span>
+              </label>
+              <label>
+                <input type="radio" name="bk-mode" value="recommend" />
+                <span>Ask for a recommendation</span>
+              </label>
+            </div>
+
+            <div data-bk-specific>
+              <div class="bk-field">
+                <label for="bk-book-title">Book title and author (or ISBN)</label>
+                <input
+                  id="bk-book-title"
+                  type="text"
+                  placeholder="e.g. Small Things Like These by Claire Keegan"
+                  data-bk-title
+                />
+              </div>
+
+              <fieldset class="bk-fieldset">
+                <legend>Edition preference</legend>
+                <div class="bk-radio-row">
+                  {BK_FORMATS.map((fmt, idx) => (
+                    <label>
+                      <input type="radio" name="bk-format" value={fmt.label} checked={idx === 0} />
+                      <span>{fmt.label}</span>
+                    </label>
+                  ))}
+                </div>
+              </fieldset>
+            </div>
+
+            <div data-bk-recommend hidden>
+              <div class="bk-field">
+                <label for="bk-mood">What did the reader enjoy recently?</label>
+                <input
+                  id="bk-mood"
+                  type="text"
+                  placeholder="e.g. Quiet Irish literary fiction, or a nature book for a weekend walk"
+                  data-bk-mood
+                />
+              </div>
+            </div>
+
+            <fieldset class="bk-fieldset">
+              <legend>Who is reading?</legend>
+              <div class="bk-radio-row">
+                {BK_READER_GROUPS.map((grp, idx) => (
+                  <label>
+                    <input type="radio" name="bk-reader" value={grp.label} checked={idx === 0} />
+                    <span>{grp.label}</span>
+                  </label>
+                ))}
+              </div>
+            </fieldset>
+
+            <label class="bk-check">
+              <input type="checkbox" data-bk-gift />
+              <span>Keep the receipt separate or wrap it as a gift</span>
+            </label>
+          </div>
+
+          <aside class="bk-slip" aria-live="polite">
+            <h3>Your Monaghan Street order slip</h3>
+            <dl>
+              <div>
+                <dt>Request</dt>
+                <dd data-bk-out-mode>Specific book order</dd>
+              </div>
+              <div>
+                <dt>Details</dt>
+                <dd data-bk-out-detail>Enter a title, author, or ISBN to include it</dd>
+              </div>
+              <div>
+                <dt>Reader</dt>
+                <dd data-bk-out-reader>Adult reader</dd>
+              </div>
+              <div>
+                <dt>Edition</dt>
+                <dd data-bk-out-format>Paperback preferred</dd>
+              </div>
+              <div>
+                <dt>Collection</dt>
+                <dd>2 Monaghan Street, Newry, BT35 6AA (most titles in 48 hours)</dd>
+              </div>
+            </dl>
+            <p class="bk-slip-note">
+              We confirm availability and price by email or phone before putting the order through.
+            </p>
+            <button class="bk-btn" type="button" data-bk-transfer>
+              Use this slip in my message
+            </button>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <section class="bk-section" id="shelves" aria-labelledby="bk-shelves-title">
+      <div class="bk-wrap">
+        <h2 id="bk-shelves-title">Curated shelves and local Irish voices</h2>
+        <p class="bk-section-intro">
+          Every table is chosen by hand for readers of all ages, with special pride in writers from Newry and across Ireland.
+        </p>
+
+        <div class="bk-shelves-layout">
+          <ul class="bk-shelf-list">
+            {BK_SHELVES.map((shelf) => (
+              <li>
+                <h3>{shelf.title}</h3>
+                <p>{shelf.description}</p>
+                <p class="bk-shelf-hint">{shelf.notes}</p>
+              </li>
+            ))}
+          </ul>
+
+          <figure class="bk-parcel-fig">
+            <picture>
+              <source type="image/webp" srcset={BK_MEDIA.parcel.srcset} sizes="(max-width: 900px) 100vw, 480px" />
+              <img
+                src={BK_MEDIA.parcel.src}
+                alt={BK_MEDIA.parcel.alt}
+                width="1200"
+                height="900"
+                loading="lazy"
+                decoding="async"
+              />
+            </picture>
+            <figcaption>{BK_MEDIA.parcel.caption}</figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <section class="bk-section bk-section--tinted" id="events" aria-labelledby="bk-events-title">
+      <div class="bk-wrap">
+        <h2 id="bk-events-title">Stories meant to be shared</h2>
+        <p class="bk-section-intro">
+          Our shop is a gathering place for readers, writers, and neighbours across Newry. Get in touch to hear about the next evening or ask about hosting a local launch.
+        </p>
+
+        <div class="bk-gatherings">
+          {BK_GATHERINGS.map((ev) => (
+            <article>
+              <h3>{ev.title}</h3>
+              <p class="bk-rhythm">{ev.rhythm}</p>
+              <p>{ev.detail}</p>
+            </article>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <section class="bk-section" id="visit" aria-labelledby="bk-visit-title">
+      <div class="bk-wrap">
+        <h2 id="bk-visit-title">Find us on Monaghan Street</h2>
+        <p class="bk-section-intro">{BK_CONTACT.nearby}</p>
+
+        <div class="bk-visit-grid">
+          <div>
+            <dl class="bk-facts">
+              <div>
+                <dt>Address</dt>
+                <dd>{BK_CONTACT.address}</dd>
+              </div>
+              <div>
+                <dt>Telephone</dt>
+                <dd><a href={BK_CONTACT.phoneHref}>{BK_CONTACT.phone}</a></dd>
+              </div>
+              <div>
+                <dt>Email</dt>
+                <dd><a href={`mailto:${BK_CONTACT.email}`}>{BK_CONTACT.email}</a></dd>
+              </div>
+              <div>
+                <dt>Hours</dt>
+                <dd>Ring during opening hours or message ahead to check today’s shop times.</dd>
+              </div>
+            </dl>
+
+            <LocalAreaMap
+              businessName={BK_CONTACT.businessName}
+              address={BK_CONTACT.address}
+              lon={BK_CONTACT.lon}
+              lat={BK_CONTACT.lat}
+              spanKm={12}
+              markers={BK_MAP_MARKERS}
+              mapHref={BK_CONTACT.mapHref}
+              caption="2 Monaghan Street sits in central Newry, two minutes on foot from the bus station."
+            />
+          </div>
+
+          <form class="bk-form" id="bk-enquiry-form" data-bk-form>
+            <h3>Send an order or enquiry</h3>
+            <div class="bk-field">
+              <label for="bk-name">Your name</label>
+              <input id="bk-name" name="name" type="text" required autocomplete="name" />
+            </div>
+            <div class="bk-field">
+              <label for="bk-contact">Phone or email</label>
+              <input id="bk-contact" name="contact" type="text" required />
+            </div>
+            <div class="bk-field">
+              <label for="bk-topic">What is this about?</label>
+              <select id="bk-topic" name="topic">
+                <option value="Order a book for collection">Order a book for collection (48-hour turnaround)</option>
+                <option value="Ask for a book recommendation">Ask for a book recommendation</option>
+                <option value="Author events & readings">Author events &amp; readings</option>
+                <option value="General shop question">General shop question</option>
+              </select>
+            </div>
+            <div class="bk-field">
+              <label for="bk-notes">Details</label>
+              <textarea id="bk-notes" name="notes" rows={5} placeholder="Title, author, or what you are looking for..."></textarea>
+            </div>
+            <button class="bk-btn" type="submit">Prepare message for The Bookshelf</button>
+            <p class="bk-status" data-bk-status role="status" aria-live="polite"></p>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="bk-footer">
+    <div class="bk-wrap bk-footer-inner">
+      <div>
+        <strong>{BK_CONTACT.businessName}</strong>
+        <p>{BK_CONTACT.address}</p>
+      </div>
+      <div>
+        <p><a href={BK_CONTACT.phoneHref}>{BK_CONTACT.phone}</a> · <a href={`mailto:${BK_CONTACT.email}`}>{BK_CONTACT.email}</a></p>
+        <p>Family-run independent bookshop in Newry, opened October 2025.</p>
+      </div>
+    </div>
+  </footer>
+
+  <script is:inline define:vars={{ BK_EMAIL: BK_CONTACT.email, BK_PHONE: BK_CONTACT.phone }}>
+    (() => {
+      const root = document.querySelector("[data-bk-tool]");
+      const form = document.querySelector("[data-bk-form]");
+      const statusEl = document.querySelector("[data-bk-status]");
+      if (!root) return;
+
+      const specificBox = root.querySelector("[data-bk-specific]");
+      const recommendBox = root.querySelector("[data-bk-recommend]");
+      const titleInput = root.querySelector("[data-bk-title]");
+      const moodInput = root.querySelector("[data-bk-mood]");
+      const giftCheck = root.querySelector("[data-bk-gift]");
+
+      const outMode = root.querySelector("[data-bk-out-mode]");
+      const outDetail = root.querySelector("[data-bk-out-detail]");
+      const outReader = root.querySelector("[data-bk-out-reader]");
+      const outFormat = root.querySelector("[data-bk-out-format]");
+
+      const state = () => {
+        const mode = root.querySelector('input[name="bk-mode"]:checked')?.value || "specific";
+        const reader = root.querySelector('input[name="bk-reader"]:checked')?.value || "Adult reader";
+        const format = root.querySelector('input[name="bk-format"]:checked')?.value || "Paperback preferred";
+        const title = (titleInput?.value || "").trim();
+        const mood = (moodInput?.value || "").trim();
+        const gift = Boolean(giftCheck?.checked);
+        return { mode, reader, format, title, mood, gift };
+      };
+
+      const render = () => {
+        const s = state();
+        if (specificBox) specificBox.hidden = s.mode !== "specific";
+        if (recommendBox) recommendBox.hidden = s.mode !== "recommend";
+        if (outMode) outMode.textContent = s.mode === "specific" ? "Specific book order" : "Shelf recommendation";
+        if (outDetail) {
+          outDetail.textContent =
+            s.mode === "specific"
+              ? s.title || "Enter a title, author, or ISBN to include it"
+              : s.mood || "Tell us a favourite book or mood for ideas";
+        }
+        if (outReader) outReader.textContent = s.gift ? `${s.reader} (gift wrapping requested)` : s.reader;
+        if (outFormat) outFormat.textContent = s.mode === "specific" ? s.format : "Open to shop suggestion";
+      };
+
+      root.addEventListener("input", render);
+      root.addEventListener("change", render);
+
+      root.querySelector("[data-bk-transfer]")?.addEventListener("click", () => {
+        const s = state();
+        const topicEl = form?.querySelector("#bk-topic");
+        const notesEl = form?.querySelector("#bk-notes");
+        if (topicEl) {
+          topicEl.value = s.mode === "specific" ? "Order a book for collection" : "Ask for a book recommendation";
+        }
+        if (notesEl) {
+          const lines = [
+            s.mode === "specific" ? "48-hour book collection request:" : "Book recommendation request:",
+            s.mode === "specific"
+              ? `Title / Author: ${s.title || "(please add title)"}`
+              : `Recent reads or mood: ${s.mood || "(please describe)"}`,
+            `Reader: ${s.reader}`,
+            s.mode === "specific" ? `Edition: ${s.format}` : null,
+            s.gift ? "Gift wrap or separate receipt requested." : null,
+            "Collection at 2 Monaghan Street, Newry, BT35 6AA.",
+          ].filter(Boolean);
+          notesEl.value = lines.join("\n");
+        }
+        form?.scrollIntoView({ behavior: "smooth", block: "start" });
+        form?.querySelector("#bk-name")?.focus();
+      });
+
+      form?.addEventListener("submit", (e) => {
+        e.preventDefault();
+        if (!form.reportValidity()) return;
+        const fd = new FormData(form);
+        const name = String(fd.get("name") || "").trim();
+        const topic = String(fd.get("topic") || "Book enquiry");
+        const subject = `The Bookshelf Newry: ${topic} (${name})`;
+        const body = [
+          `Name: ${name}`,
+          `Contact: ${fd.get("contact") || ""}`,
+          `Topic: ${topic}`,
+          "",
+          String(fd.get("notes") || ""),
+        ].join("\n");
+        const ev = new CustomEvent("mm:enquiry", {
+          cancelable: true,
+          detail: {
+            to: BK_EMAIL,
+            subject,
+            body,
+            url: `mailto:${BK_EMAIL}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`,
+          },
+        });
+        const unhandled = window.dispatchEvent(ev);
+        if (unhandled && statusEl) {
+          statusEl.textContent = `Your message is ready for ${BK_EMAIL}, or ring us on ${BK_PHONE}.`;
+        }
+      });
+
+      render();
+    })();
+  </script>
+</ConceptLayout>
