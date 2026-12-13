@@ -1,0 +1,172 @@
+---
+import ConceptLayout from "../_shell/ConceptLayout.astro";
+import { business, options } from "./content";
+import "../_shell/visitor-tools.css";
+import "./styles.css";
+---
+
+<ConceptLayout
+  title="Granite Podcast Studio | Recording session planner, Newry"
+  slug="granite-podcast-studio"
+  bodyClass="concept-page vt granite-podcast-studio"
+  businessName={business.name}
+  town={business.town}
+  fontHref="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Manrope:wght@400;500;600;700&display=swap"
+  bannerNote="AI-generated scene for illustration only. Enquiries create a local draft only."
+>
+  <header>
+    <div class="rail mast-inner">
+      <a href="#top" class="brand">
+        <span aria-hidden="true">◉</span> Granite Podcast Studio
+      </a>
+      <nav aria-label="Primary">
+        <a href="#rates">Rates</a>
+        <a href="#enquire">Estimate</a>
+        <a href="#contact">Contact</a>
+      </nav>
+    </div>
+  </header>
+  <main id="top">
+    <section class="rail mix">
+      <div class="intro">
+        <p class="eyebrow">
+          <i></i> Newry &nbsp; / &nbsp; Studio hire
+        </p>
+        <h1>
+          Take the
+          <br />
+          <mark>mic.</mark>
+        </h1>
+        <p>
+          Bring up to four voices into our soundproof room on Kildare Street. Record a podcast in audio or add
+          4K video.
+        </p>
+        <a class="action" href="#enquire">
+          Price a session <span aria-hidden="true">↓</span>
+        </a>
+      </div>
+      <figure class="photo">
+        <picture>
+          <source
+            type="image/webp"
+            srcset="/media/concepts/granite-podcast-studio/hero-310.webp 310w, /media/concepts/granite-podcast-studio/hero-620.webp 620w"
+            sizes="(max-width: 800px) 100vw, 48vw"
+          />
+          <img
+            src="/media/concepts/granite-podcast-studio/hero.jpg"
+            width="620"
+            height="620"
+            alt="Black microphone lit in violet against acoustic slats"
+            loading="eager"
+            fetchpriority="high"
+          />
+        </picture>
+        <figcaption>AI illustration</figcaption>
+      </figure>
+      <div class="wave" aria-hidden="true">
+        {Array.from({ length: 45 }, (_, i) => (
+          <i style={"height:" + (8 + Math.abs(Math.sin(i * 0.57) * Math.cos(i * 0.21)) * 84) + "%"}></i>
+        ))}
+      </div>
+    </section>
+    <section id="rates" class="rail band stack">
+      <p class="eyebrow">01 / Hourly rates before VAT</p>
+      <div class="ledger">
+        {options.map((o) => (
+          <div>
+            <h3>{o.name}</h3>
+            <span>Recording £{o.rate}/hr</span>
+            <span>Editing £{o.rate}/hr</span>
+          </div>
+        ))}
+      </div>
+    </section>
+    <section id="enquire" class="rail pair band">
+      <div class="stack">
+        <p class="eyebrow">02 / Session estimate</p>
+        <h2>What’s on the running order?</h2>
+        <p>
+          Enter the hours you want to record and a separate allowance for editing. Set editing to zero if
+          you’re doing your own cut.
+        </p>
+        <p>
+          We’ll confirm time and cost before booking. <a href={business.phoneHref}>{business.phone}</a>
+        </p>
+      </div>
+      <div data-planner hidden>
+        <label>
+          Format
+          <select id="format">
+            {options.map((o, i) => (
+              <option value={i}>{o.name}</option>
+            ))}
+          </select>
+        </label>
+        <div class="fields">
+          <label>
+            Recording hours
+            <input type="number" id="record" required value="1" min="1" max="48" />
+          </label>
+          <label>
+            Editing hours
+            <input type="number" id="edit" required value="0" min="0" max="100" />
+          </label>
+        </div>
+        <label>
+          People in the room (1–4)
+          <input type="number" id="voices" required value="2" min="1" max="4" />
+        </label>
+        <output aria-live="polite"></output>
+        <button class="action" type="button" data-review>
+          Review enquiry <span aria-hidden="true">→</span>
+        </button>
+        <p class="detail">
+          Review and copy your message or open it in your email app. Nothing is sent automatically.
+        </p>
+      </div>
+      <noscript>
+        <a href={`mailto:${business.email}`}>Email {business.email} to enquire</a>
+      </noscript>
+    </section>
+  </main>
+  <footer id="contact">
+    <div class="rail contact">
+      <div>
+        <h3>{business.name}</h3>
+        <span>{business.address}</span>
+      </div>
+      <div>
+        <a href={business.phoneHref}>{business.phone}</a>
+        <a href={`mailto:${business.email}`}>{business.email}</a>
+        <a href={business.website}>Visit {business.name} ↗</a>
+      </div>
+    </div>
+  </footer>
+  <script>
+    import { enquiryPlanner } from "../_shell/enquiry-planner";
+    import { business, options } from "./content";
+    enquiryPlanner(business.email, "Studio session", (value) => {
+      const format = options[Number(value("format"))];
+      const record = Number(value("record")) * format.rate,
+        edit = Number(value("edit")) * format.rate;
+      return {
+        summary:
+          format.name +
+          " · " +
+          value("voices") +
+          " in studio\nRecording (" +
+          value("record") +
+          "h) £" +
+          record +
+          " + editing (" +
+          value("edit") +
+          "h) £" +
+          edit +
+          "\n£" +
+          (record + edit) +
+          " excluding VAT",
+        question: "Can we check available slots and the time needed for editing?",
+      };
+    });
+  </script>
+</ConceptLayout>

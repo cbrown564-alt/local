@@ -1,0 +1,178 @@
+---
+import ConceptLayout from "../_shell/ConceptLayout.astro";
+import { business } from "./content";
+import "../_shell/visitor-tools.css";
+import "./styles.css";
+---
+
+<ConceptLayout
+  title="Slievenaman Goat Trail and Petting Farm | Goat walks & group visits, Bryansford"
+  slug="slievenaman-goat-trail"
+  bodyClass="concept-page vt slievenaman-goat-trail"
+  businessName={business.name}
+  town={business.town}
+  fontHref="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;600;700&family=Nunito+Sans:wght@400;500;600;700&display=swap"
+  bannerNote="AI-generated scene for illustration only. Visit notes stay in your browser."
+>
+  <header>
+    <div class="rail mast-inner">
+      <a href="#top" class="brand">
+        Slievenaman <small>Goat Trail &amp; Petting Farm</small>
+      </a>
+      <nav aria-label="Primary">
+        <a href="#animals">Animals</a>
+        <a href="#enquire">Plan a visit</a>
+        <a href="#contact">Contact</a>
+      </nav>
+    </div>
+  </header>
+  <main id="top">
+    <section class="field">
+      <div class="rail trail">
+        <div class="intro">
+          <p class="eyebrow">Bryansford, Co. Down</p>
+          <h1>
+            Take a goat
+            <br />
+            for a <mark>walk!</mark>
+          </h1>
+          <p>
+            Head out on the trail with a four-legged friend, then come into the barn and meet the rest of the
+            gang.
+          </p>
+          <a class="action" href="#enquire">
+            Plan your visit <span aria-hidden="true">↓</span>
+          </a>
+        </div>
+        <figure class="photo">
+          <picture>
+            <source
+              type="image/webp"
+              srcset="/media/concepts/slievenaman-goat-trail/hero-310.webp 310w, /media/concepts/slievenaman-goat-trail/hero-620.webp 620w"
+              sizes="(max-width: 800px) 100vw, 48vw"
+            />
+            <img
+              src="/media/concepts/slievenaman-goat-trail/hero.jpg"
+              width="620"
+              height="620"
+              alt="Curious young goat leaning towards the camera in a meadow"
+              loading="eager"
+              fetchpriority="high"
+            />
+          </picture>
+          <figcaption>AI illustration</figcaption>
+        </figure>
+      </div>
+    </section>
+    <section id="animals" class="rail band pair">
+      <h2>Who’s in the barn?</h2>
+      <div class="stack">
+        <p>
+          Look out for sheep, pigs and goats. See if you can tell the ducks from the geese, then find the hens
+          and turkeys. You might even spot a chick.
+        </p>
+        <p>Ask us which animals you can feed or pet on the day.</p>
+      </div>
+    </section>
+    <section class="rail pair band" id="enquire">
+      <div class="stack">
+        <h2>Here or at yours?</h2>
+        <p>
+          Choose a farm visit or ask us to come to your school or outdoor space. We’ll confirm dates, group
+          sizes and costs with you.
+        </p>
+        <a href={business.phoneHref}>Call {business.phone}</a>
+      </div>
+      <div class="stack">
+        <div data-planner hidden>
+          <label>
+            Where shall we meet?
+            <select id="trip">
+              <option>At Slievenaman</option>
+              <option>At our school</option>
+              <option>At our outdoor venue</option>
+            </select>
+          </label>
+          <div class="fields">
+            <label>
+              Adults
+              <input type="number" id="adults" required value="2" min="1" max="300" />
+            </label>
+            <label>
+              Children
+              <input type="number" id="kids" required value="2" min="0" max="300" />
+            </label>
+          </div>
+          <label>
+            Preferred date or term
+            <input id="when" placeholder="Spring half term" maxlength="60" />
+          </label>
+          <output aria-live="polite"></output>
+          <button class="action" type="button" data-review>
+            Copy visit notes
+          </button>
+          <span class="detail" role="status"></span>
+        </div>
+        <a href="https://www.slievenamanfarm.com/book-online">Check farm dates ↗</a>
+      </div>
+    </section>
+  </main>
+  <footer id="contact">
+    <div class="rail contact">
+      <div>
+        <h3>{business.name}</h3>
+        <span>{business.address}</span>
+      </div>
+      <div>
+        <a href={business.phoneHref}>{business.phone}</a>
+        <a href={business.website}>Visit {business.name} ↗</a>
+      </div>
+    </div>
+  </footer>
+  <script>
+    const panel = document.querySelector<HTMLElement>("[data-planner]")!;
+    const output = panel.querySelector("output")!;
+    const copy = panel.querySelector<HTMLButtonElement>("[data-review]")!;
+    const status = panel.querySelector<HTMLElement>("[role=status]")!;
+    const fields = Array.from(panel.querySelectorAll<HTMLInputElement | HTMLSelectElement>("input,select"));
+    const value = (id: string) => fields.find((field) => field.id === id)!.value;
+    function update() {
+      status.textContent = "";
+      const invalid = fields.find((field) => !field.validity.valid);
+      copy.disabled = !!invalid;
+      if (invalid) {
+        output.textContent = invalid.validationMessage;
+        return;
+      }
+      const farm = value("trip") === "At Slievenaman";
+      const total = Number(value("adults")) + Number(value("kids"));
+      output.textContent =
+        value("trip") +
+        " · " +
+        total +
+        " visitors (" +
+        value("adults") +
+        " adults, " +
+        value("kids") +
+        " children) · " +
+        (value("when") || "Dates flexible") +
+        "\n" +
+        (farm
+          ? "Check the goat walk and barn calendar. Ask about ages and footwear before visiting."
+          : "Call with your location, outdoor space and access details. Ask which animals can travel to you.");
+      document.querySelector("#enquire a[href*=book-online]")?.toggleAttribute("hidden", !farm);
+    }
+    panel.addEventListener("input", update);
+    panel.addEventListener("change", update);
+    copy.addEventListener("click", async () => {
+      try {
+        await navigator.clipboard.writeText(output.textContent || "");
+        status.textContent = "Copied. Nothing has been sent.";
+      } catch {
+        status.textContent = "Select the text above to copy it manually.";
+      }
+    });
+    update();
+    panel.hidden = false;
+  </script>
+</ConceptLayout>
