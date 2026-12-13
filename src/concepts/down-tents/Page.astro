@@ -1,0 +1,169 @@
+---
+import ConceptLayout from "../_shell/ConceptLayout.astro";
+import { business } from "./content";
+import "../_shell/visitor-tools.css";
+import "./styles.css";
+---
+
+<ConceptLayout
+  title="Down Tents | Marquee hire & seating plan, Downpatrick"
+  slug="down-tents"
+  bodyClass="concept-page vt down-tents"
+  businessName={business.name}
+  town={business.town}
+  fontHref="https://fonts.googleapis.com/css2?family=Outfit:wght@500;600;700&family=Work+Sans:wght@400;500;600;700&display=swap"
+  bannerNote="AI-generated scene for illustration only. Enquiries create a local draft only."
+>
+  <header>
+    <div class="rail mast-inner">
+      <a href="#top" class="brand">
+        <span aria-hidden="true">△</span> Down Tents
+      </a>
+      <nav aria-label="Primary">
+        <a href="#range">Hire range</a>
+        <a href="#enquire">Tables</a>
+        <a href="#contact">Contact</a>
+      </nav>
+    </div>
+  </header>
+  <main id="top">
+    <section class="rail canvas">
+      <h1>
+        Room for <mark>everyone.</mark>
+      </h1>
+      <div class="fly">
+        <figure class="photo">
+          <picture>
+            <source
+              type="image/webp"
+              srcset="/media/concepts/down-tents/hero-310.webp 310w, /media/concepts/down-tents/hero-620.webp 620w"
+              sizes="(max-width: 800px) 100vw, 48vw"
+            />
+            <img
+              src="/media/concepts/down-tents/hero.jpg"
+              width="620"
+              height="620"
+              alt="Tables laid beneath a marquee canopy with festoon lights"
+              loading="eager"
+              fetchpriority="high"
+            />
+          </picture>
+          <figcaption>AI illustration</figcaption>
+        </figure>
+        <div class="intro">
+          <p class="eyebrow">Marquee hire / Downpatrick</p>
+          <p>
+            From a garden party to a wedding breakfast, start with the people you want around the table. We’ll
+            help with the space above them.
+          </p>
+          <a class="action" href="#enquire">
+            Count tables & chairs <span aria-hidden="true">↓</span>
+          </a>
+        </div>
+      </div>
+    </section>
+    <section id="range" class="rail ledger band">
+      <div>
+        <h3>Under cover</h3>
+        <span>Gazebos, pagodas and clearspan marquees in 6m and 9m widths.</span>
+      </div>
+      <div>
+        <h3>Inside the tent</h3>
+        <span>Tables, chairs, lighting, flooring, bars and a place to dance.</span>
+      </div>
+    </section>
+    <section id="enquire" class="band">
+      <div class="rail pair">
+        <div class="stack">
+          <h2>Make a seating plan</h2>
+          <p>
+            Pick your own seats per table. See how many full tables you’ll have and how to spread guests
+            evenly instead.
+          </p>
+          <p>
+            We’ll check furniture, access and site dimensions before quoting. Delivery depends on location and
+            order size.
+          </p>
+          <a href="https://www.downtentstubs.com/pages/tent-planner">Open the floor planner ↗</a>
+        </div>
+        <div data-planner hidden>
+          <div class="fields">
+            <label>
+              Seated guests
+              <input type="number" id="guests" required value="73" min="1" max="5000" />
+            </label>
+            <label>
+              Seats per table
+              <input type="number" id="seats" required value="8" min="2" max="20" />
+            </label>
+          </div>
+          <label>
+            Also allow space for
+            <select id="extras">
+              <option>Dining only</option>
+              <option>Bar</option>
+              <option>Dance floor</option>
+              <option>Bar and dance floor</option>
+            </select>
+          </label>
+          <label>
+            Event location
+            <input id="venue" placeholder="Town or venue" maxlength="60" />
+          </label>
+          <output aria-live="polite"></output>
+          <button class="action" type="button" data-review>
+            Review enquiry <span aria-hidden="true">→</span>
+          </button>
+          <p class="detail">
+            Review and copy your message or open it in your email app. Nothing is sent automatically.
+          </p>
+        </div>
+        <noscript>
+          <a href={`mailto:${business.email}`}>Email {business.email} to enquire</a>
+        </noscript>
+      </div>
+    </section>
+  </main>
+  <footer id="contact">
+    <div class="rail contact">
+      <div>
+        <h3>{business.name}</h3>
+        <span>{business.address}</span>
+      </div>
+      <div>
+        <a href={business.phoneHref}>{business.phone}</a>
+        <a href={`mailto:${business.email}`}>{business.email}</a>
+        <a href={business.website}>Visit {business.name} ↗</a>
+      </div>
+    </div>
+  </footer>
+  <script>
+    import { enquiryPlanner } from "../_shell/enquiry-planner";
+    import { business } from "./content";
+    enquiryPlanner(business.email, "Marquee hire", (value) => {
+      const guests = Number(value("guests")),
+        seats = Number(value("seats"));
+      const tables = Math.ceil(guests / seats),
+        low = Math.floor(guests / tables),
+        extra = guests % tables;
+      const split = tables - extra + " × " + low + (extra ? " and " + extra + " × " + (low + 1) : "");
+      return {
+        summary:
+          tables +
+          " tables · " +
+          guests +
+          " chairs · " +
+          Math.floor(guests / seats) +
+          " full tables at " +
+          seats +
+          " seats\nBalanced layout: " +
+          split +
+          " guests per table\n" +
+          value("extras") +
+          " · " +
+          (value("venue") || "Location to follow"),
+        question: "Which marquee and furniture would suit this layout, and what would hire cost?",
+      };
+    });
+  </script>
+</ConceptLayout>

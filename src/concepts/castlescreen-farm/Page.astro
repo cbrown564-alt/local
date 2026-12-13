@@ -1,0 +1,167 @@
+---
+import ConceptLayout from "../_shell/ConceptLayout.astro";
+import { business } from "./content";
+import "../_shell/visitor-tools.css";
+import "./styles.css";
+---
+
+<ConceptLayout
+  title="Castlescreen Farm | Farm shop & butchery planner, Downpatrick"
+  slug="castlescreen-farm"
+  bodyClass="concept-page vt castlescreen-farm"
+  businessName={business.name}
+  town={business.town}
+  fontHref="https://fonts.googleapis.com/css2?family=Lora:wght@500;600;700&family=Source+Sans+3:wght@400;500;600;700&display=swap"
+  bannerNote="AI-generated scene for illustration only. Enquiries create a local draft only."
+>
+  <header>
+    <div class="rail mast-inner">
+      <a href="#top" class="brand">
+        Castlescreen Farm
+      </a>
+      <nav aria-label="Primary">
+        <a href="#shop">Farm shop</a>
+        <a href="#enquire">Butchery</a>
+        <a href="#contact">Contact</a>
+      </nav>
+    </div>
+  </header>
+  <main id="top">
+    <section class="pasture">
+      <figure class="photo">
+        <picture>
+          <source
+            type="image/webp"
+            srcset="/media/concepts/castlescreen-farm/hero-310.webp 310w, /media/concepts/castlescreen-farm/hero-620.webp 620w"
+            sizes="(max-width: 800px) 100vw, 48vw"
+          />
+          <img
+            src="/media/concepts/castlescreen-farm/hero.jpg"
+            width="620"
+            height="620"
+            alt="Black cow standing in long grass above rolling fields"
+            loading="eager"
+            fetchpriority="high"
+          />
+        </picture>
+        <figcaption>AI illustration</figcaption>
+      </figure>
+      <div class="intro">
+        <p class="eyebrow">Family farm • Downpatrick</p>
+        <h1>
+          From our
+          <br />
+          own fields.
+        </h1>
+        <p>
+          Dexter beef, lamb and pork from our family farm. Come up Castlescreen Road for a chat about Sunday’s
+          roast.
+        </p>
+        <a class="action" href="#shop">
+          Visit the farm shop ↓
+        </a>
+      </div>
+    </section>
+    <section class="rail pair band" id="shop">
+      <div class="stack">
+        <p class="eyebrow">Open every day</p>
+        <h2>10am to 7pm</h2>
+        <p>{business.address}</p>
+      </div>
+      <div class="stack">
+        <h3>On the shelves</h3>
+        <p>
+          Pick up milk, bread, honey or a jar of local chutney with your meat. Look out for wild venison in
+          season and turkey at Christmas.
+        </p>
+        <a href={business.website}>Shop online ↗</a>
+      </div>
+    </section>
+    <section id="enquire" class="rail pair band">
+      <div class="stack">
+        <p class="eyebrow">Private butchery</p>
+        <h2>Packed your way</h2>
+        <p>
+          Bring us your cutting list. Work out how many packs you’d like from a given amount of trimmed meat,
+          then ask us to confirm the cuts and yield.
+        </p>
+        <p>
+          For private butchery call Damien on <a href="tel:+447719807853">07719 807853</a>.
+        </p>
+      </div>
+      <div data-planner hidden>
+        <label>
+          Animal
+          <select id="animal">
+            <option>Cattle</option>
+            <option>Sheep</option>
+            <option>Goats</option>
+            <option>Pigs</option>
+            <option>Deer</option>
+          </select>
+        </label>
+        <div class="fields">
+          <label>
+            Meat to pack (kg)
+            <input type="number" id="weight" required value="12" min="1" max="1000" />
+          </label>
+          <label>
+            Target grams per pack
+            <input type="number" id="pack" required value="500" min="1" max="10000" />
+          </label>
+        </div>
+        <label>
+          Cutting instructions
+          <input id="cuts" placeholder="For example, mince for the freezer" maxlength="60" />
+        </label>
+        <output aria-live="polite"></output>
+        <button class="action" type="button" data-review>
+          Review enquiry <span aria-hidden="true">→</span>
+        </button>
+        <p class="detail">
+          Review and copy your message or open it in your email app. Nothing is sent automatically.
+        </p>
+      </div>
+      <noscript>
+        <a href={`mailto:${business.email}`}>Email {business.email} to enquire</a>
+      </noscript>
+    </section>
+  </main>
+  <footer id="contact">
+    <div class="rail contact">
+      <div>
+        <h3>{business.name}</h3>
+        <span>{business.address}</span>
+      </div>
+      <div>
+        <a href={business.phoneHref}>{business.phone}</a>
+        <a href={`mailto:${business.email}`}>{business.email}</a>
+        <a href={business.website}>Visit {business.name} ↗</a>
+      </div>
+    </div>
+  </footer>
+  <script>
+    import { enquiryPlanner } from "../_shell/enquiry-planner";
+    import { business } from "./content";
+    enquiryPlanner(business.email, "Private butchery", (value) => {
+      const grams = Number(value("weight")) * 1000,
+        size = Number(value("pack"));
+      const leftover = grams % size;
+      return {
+        summary:
+          value("animal") +
+          " · " +
+          value("weight") +
+          " kg to pack\n" +
+          Math.floor(grams / size) +
+          " full packs of " +
+          size +
+          " g" +
+          (leftover ? " + " + leftover + " g left over" : "") +
+          "\n" +
+          (value("cuts") || "Cuts to discuss"),
+        question: "Could you confirm the likely yield, packing and processing costs?",
+      };
+    });
+  </script>
+</ConceptLayout>

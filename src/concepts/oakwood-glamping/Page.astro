@@ -1,0 +1,151 @@
+---
+import ConceptLayout from "../_shell/ConceptLayout.astro";
+import { business } from "./content";
+import "../_shell/visitor-tools.css";
+import "./styles.css";
+---
+
+<ConceptLayout
+  title="Oakwood Glamping | Mourne cabin stay planner, Kilkeel"
+  slug="oakwood-glamping"
+  bodyClass="concept-page vt oakwood-glamping"
+  businessName={business.name}
+  town={business.town}
+  fontHref="https://fonts.googleapis.com/css2?family=Manrope:wght@500;600;700&family=DM+Sans:wght@400;500;600;700&display=swap"
+  bannerNote="AI-generated scene for illustration only. Enquiries create a local draft only."
+>
+  <header>
+    <div class="rail mast-inner">
+      <a href="#top" class="brand">
+        Oakwood / Glamping
+      </a>
+      <nav aria-label="Primary">
+        <a href="#cabins">Cabins</a>
+        <a href="#enquire">Stay dates</a>
+        <a href="#contact">Contact</a>
+      </nav>
+    </div>
+  </header>
+  <main id="top">
+    <section class="rail night">
+      <div class="intro">
+        <p class="eyebrow">Kilkeel • The Mournes</p>
+        <h1>
+          Out until
+          <br />
+          <mark>the stars.</mark>
+        </h1>
+        <p>
+          Walk the Mournes by day. Come back to a warm cabin and watch the sky change from your private hot
+          tub.
+        </p>
+        <a class="action" href="#enquire">
+          Choose your nights <span aria-hidden="true">↓</span>
+        </a>
+      </div>
+      <figure class="photo">
+        <picture>
+          <source
+            type="image/webp"
+            srcset="/media/concepts/oakwood-glamping/hero-310.webp 310w, /media/concepts/oakwood-glamping/hero-620.webp 620w"
+            sizes="(max-width: 800px) 100vw, 48vw"
+          />
+          <img
+            src="/media/concepts/oakwood-glamping/hero.jpg"
+            width="620"
+            height="620"
+            alt="Steam rising from a hot tub at dusk with mountains beyond"
+            loading="eager"
+            fetchpriority="high"
+          />
+        </picture>
+        <figcaption>AI illustration</figcaption>
+      </figure>
+    </section>
+    <section id="cabins" class="rail band ledger">
+      <div>
+        <h3>Three cabins</h3>
+        <span>
+          Make Island Road your base. Tell us how many are coming and we’ll help match your party to a cabin.
+        </span>
+      </div>
+    </section>
+    <section class="rail pair band" id="enquire">
+      <div class="stack">
+        <p class="eyebrow">Your stay</p>
+        <h2>When can you get away?</h2>
+        <p>
+          Choose your arrival and departure to count the nights. We’ll confirm availability, occupancy and the
+          rate directly.
+        </p>
+        <a href={business.phoneHref}>{business.phone}</a>
+      </div>
+      <div data-planner hidden>
+        <div class="fields">
+          <label>
+            Arrive
+            <input required type="date" id="arrival" />
+          </label>
+          <label>
+            Leave
+            <input required type="date" id="departure" />
+          </label>
+        </div>
+        <label>
+          Guests
+          <input type="number" id="guests" required value="2" min="1" max="100" />
+        </label>
+        <output aria-live="polite"></output>
+        <button class="action" type="button" data-review>
+          Review enquiry <span aria-hidden="true">→</span>
+        </button>
+        <p class="detail">
+          Review and copy your message or open it in your email app. Nothing is sent automatically.
+        </p>
+      </div>
+      <noscript>
+        <a href={`mailto:${business.email}`}>Email {business.email} to enquire</a>
+      </noscript>
+    </section>
+  </main>
+  <footer id="contact">
+    <div class="rail contact">
+      <div>
+        <h3>{business.name}</h3>
+        <span>{business.address}</span>
+      </div>
+      <div>
+        <a href={business.phoneHref}>{business.phone}</a>
+        <a href={`mailto:${business.email}`}>{business.email}</a>
+        <a href={business.website}>Visit {business.name} ↗</a>
+      </div>
+    </div>
+  </footer>
+  <script>
+    import { enquiryPlanner } from "../_shell/enquiry-planner";
+    import { business } from "./content";
+    enquiryPlanner(business.email, "Cabin dates", (value) => {
+      const start = value("arrival"),
+        end = value("departure");
+      const today = new Intl.DateTimeFormat("sv-SE", { timeZone: "Europe/London" }).format(new Date());
+      if (start < today) return { blocked: true, summary: "Choose today or a later arrival.", question: "" };
+      const nights = (Date.parse(end) - Date.parse(start)) / 86400000;
+      if (nights <= 0)
+        return { blocked: true, summary: "Departure needs to be after arrival.", question: "" };
+      const format = (day: string) =>
+        new Date(day).toLocaleDateString("en-GB", { dateStyle: "medium", timeZone: "UTC" });
+      return {
+        summary:
+          nights +
+          (nights === 1 ? " night" : " nights") +
+          " · " +
+          value("guests") +
+          " guest(s)\n" +
+          format(start) +
+          " to " +
+          format(end),
+        question: "Could you confirm the cabins available for our party and the total cost?",
+      };
+    });
+  </script>
+</ConceptLayout>

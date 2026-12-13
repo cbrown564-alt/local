@@ -1,0 +1,174 @@
+---
+import ConceptLayout from "../_shell/ConceptLayout.astro";
+import { business, options } from "./content";
+import "../_shell/visitor-tools.css";
+import "./styles.css";
+---
+
+<ConceptLayout
+  title="SeaHorse Polo & Beach Rides | Polo lessons & beach rides, Tyrella"
+  slug="seahorse-polo"
+  bodyClass="concept-page vt seahorse-polo"
+  businessName={business.name}
+  town={business.town}
+  fontHref="https://fonts.googleapis.com/css2?family=Newsreader:wght@500;600;700&family=DM+Sans:wght@400;500;600;700&display=swap"
+  bannerNote="AI-generated scene for illustration only. Enquiries create a local draft only."
+>
+  <header>
+    <div class="rail mast-inner">
+      <a href="#top" class="brand">
+        SeaHorse <small>POLO</small>
+      </a>
+      <nav aria-label="Primary">
+        <a href="#rides">Riding</a>
+        <a href="#enquire">Prices</a>
+        <a href="#contact">Contact</a>
+      </nav>
+    </div>
+  </header>
+  <main id="top">
+    <section class="strand">
+      <div class="rail horizon">
+        <div>
+          <p class="eyebrow">Tyrella • County Down</p>
+          <h1>Ride the tide.</h1>
+        </div>
+        <div class="stack">
+          <p>A lesson on the polo field or a ride along two miles of private beach.</p>
+          <a class="action" href="#enquire">
+            Plan a ride <span aria-hidden="true">↓</span>
+          </a>
+        </div>
+      </div>
+      <figure class="photo">
+        <picture>
+          <source
+            type="image/webp"
+            srcset="/media/concepts/seahorse-polo/hero-623.webp 623w, /media/concepts/seahorse-polo/hero-1246.webp 1246w"
+            sizes="100vw"
+          />
+          <img
+            src="/media/concepts/seahorse-polo/hero.jpg"
+            width="1246"
+            height="620"
+            alt="Two riders on horseback along wet sand in the evening light"
+            loading="eager"
+            fetchpriority="high"
+          />
+        </picture>
+        <figcaption>AI illustration</figcaption>
+      </figure>
+    </section>
+    <section class="rail stack band" id="rides">
+      <div class="ledger">
+        {options.map((o) => (
+          <div>
+            <h3>{o.name}</h3>
+            <span>{o.time}</span>
+            <strong>£{o.rate} per rider</strong>
+          </div>
+        ))}
+      </div>
+      <p>
+        We match the pace to your experience. Pony hire is included in polo lessons. Ask for a helmet if you
+        need one, and wear riding footwear with a suitable heel.
+      </p>
+    </section>
+    <section class="rail pair band" id="enquire">
+      <div class="stack">
+        <h2>Who’s riding?</h2>
+        <p>
+          One to six riders per session. Everyone must be at least nine years old and weigh no more than 14
+          stone. We weigh riders before the session.
+        </p>
+        <p>
+          Footwear hire costs £5 per rider on request. Check availability and the final total with Mary on{" "}
+          <a href={business.phoneHref}>{business.phone}</a>.
+        </p>
+      </div>
+      <div data-planner hidden>
+        <label>
+          Choose a session
+          <select id="activity">
+            {options.map((o, i) => (
+              <option value={i}>{o.name}</option>
+            ))}
+          </select>
+        </label>
+        <div class="fields">
+          <label>
+            Riders
+            <input type="number" id="riders" required value="2" min="1" max="6" />
+          </label>
+          <label>
+            Pairs of footwear to hire
+            <input type="number" id="boots" required value="0" min="0" max="6" />
+          </label>
+        </div>
+        <label>
+          Riding experience
+          <select id="level">
+            <option>First time</option>
+            <option>Novice</option>
+            <option>Experienced</option>
+            <option>Mixed group</option>
+          </select>
+        </label>
+        <output aria-live="polite"></output>
+        <button class="action" type="button" data-review>
+          Review enquiry <span aria-hidden="true">→</span>
+        </button>
+        <p class="detail">
+          Review and copy your message or open it in your email app. Nothing is sent automatically.
+        </p>
+      </div>
+      <noscript>
+        <a href={`mailto:${business.email}`}>Email {business.email} to enquire</a>
+      </noscript>
+    </section>
+  </main>
+  <footer id="contact">
+    <div class="rail contact">
+      <div>
+        <h3>{business.name}</h3>
+        <span>{business.address}</span>
+      </div>
+      <div>
+        <a href={business.phoneHref}>{business.phone}</a>
+        <a href={`mailto:${business.email}`}>{business.email}</a>
+        <a href={business.website}>Visit {business.name} ↗</a>
+      </div>
+    </div>
+  </footer>
+  <script>
+    import { enquiryPlanner } from "../_shell/enquiry-planner";
+    import { business, options } from "./content";
+    enquiryPlanner(business.email, "Riding session", (value) => {
+      const activity = options[Number(value("activity"))],
+        riders = Number(value("riders")),
+        boots = Number(value("boots"));
+      if (boots > riders)
+        return { blocked: true, summary: "Choose no more pairs than riders.", question: "" };
+      return {
+        summary:
+          activity.name +
+          " · " +
+          activity.time +
+          " · " +
+          value("level") +
+          "\n" +
+          riders +
+          " × £" +
+          activity.rate +
+          " + £" +
+          5 * boots +
+          " footwear (" +
+          boots +
+          " pairs)\n£" +
+          (riders * activity.rate + boots * 5) +
+          " total",
+        question: "Could you confirm suitability and dates for this group?",
+      };
+    });
+  </script>
+</ConceptLayout>
