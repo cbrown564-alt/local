@@ -1,0 +1,160 @@
+---
+import ConceptLayout from "../_shell/ConceptLayout.astro";
+import { business, options } from "./content";
+import "../_shell/visitor-tools.css";
+import "./styles.css";
+---
+
+<ConceptLayout
+  title="Hillen Architects | Architecture & design brief, Newcastle"
+  slug="hillen-architects"
+  bodyClass="concept-page vt hillen-architects"
+  businessName={business.name}
+  town={business.town}
+  fontHref="https://fonts.googleapis.com/css2?family=Manrope:wght@500;600;700&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap"
+  bannerNote="AI-generated scene for illustration only. The model depicts an imagined house, not a portfolio commission."
+>
+  <header>
+    <div class="rail mast-inner">
+      <a href="#top" class="brand">
+        <strong>Hillen Architects</strong>
+      </a>
+      <nav aria-label="Primary">
+        <a href="#projects">Projects</a>
+        <a href="#enquire">First meeting</a>
+        <a href="#contact">Contact</a>
+      </nav>
+    </div>
+  </header>
+  <main id="top">
+    <section class="rail drawing">
+      <div class="intro">
+        <p class="eyebrow">Architecture / Newcastle, Co. Down</p>
+        <h1>
+          What could
+          <br />
+          fit here?
+        </h1>
+      </div>
+      <figure class="photo">
+        <picture>
+          <source
+            type="image/webp"
+            srcset="/media/concepts/hillen-architects/hero-310.webp 310w, /media/concepts/hillen-architects/hero-620.webp 620w"
+            sizes="(max-width: 800px) 100vw, 48vw"
+          />
+          <img
+            src="/media/concepts/hillen-architects/hero.jpg"
+            width="620"
+            height="620"
+            alt="A timber study model of a pitched roof house"
+            loading="eager"
+            fetchpriority="high"
+          />
+        </picture>
+        <figcaption>AI illustration</figcaption>
+      </figure>
+      <div class="index">
+        <p>
+          From the first feasibility study to the last site inspection. Start with the space you have and what
+          needs to change.
+        </p>
+        <a class="action" href="#enquire">
+          Shape a brief <span aria-hidden="true">↓</span>
+        </a>
+      </div>
+    </section>
+    <section id="projects" class="rail band">
+      <div class="ledger">
+        <div>
+          <strong>01 / Extension</strong>
+          <span>Rowley Extension</span>
+        </div>
+        <div>
+          <strong>02 / Conversion</strong>
+          <span>Ringneil Barn Conversion</span>
+        </div>
+        <div>
+          <strong>03 / Hospitality</strong>
+          <span>Hillyard House Hotel</span>
+        </div>
+        <a href="https://www.hillenarchitects.com/projects">View completed projects →</a>
+      </div>
+    </section>
+    <section class="brief" id="enquire">
+      <div class="rail band pair">
+        <div class="stack">
+          <p class="eyebrow">Project notes / 01</p>
+          <h2>Before we draw</h2>
+          <p>
+            Tell us where you’re starting. A free initial consultation is available for planning enquiries. A
+            sketch, a photograph or a site plan can help us understand the question.
+          </p>
+        </div>
+        <div data-planner hidden>
+          <label>
+            Project
+            <select id="project">
+              <option>Extension</option>
+              <option>New house</option>
+              <option>Conversion</option>
+              <option>Commercial premises</option>
+            </select>
+          </label>
+          <label>
+            Where are you now?
+            <select id="stage">
+              {options.map((o, i) => (
+                <option value={i}>{o.name}</option>
+              ))}
+            </select>
+          </label>
+          <label>
+            Site area or town
+            <input id="place" placeholder="e.g. Bryansford" maxlength="60" />
+          </label>
+          <label>
+            What needs to change?
+            <input id="change" placeholder="More daylight in the kitchen" maxlength="150" />
+          </label>
+          <output aria-live="polite"></output>
+          <button class="action" type="button" data-review>
+            Review enquiry <span aria-hidden="true">→</span>
+          </button>
+          <p class="detail">
+            Review and copy your message or open it in your email app. Nothing is sent automatically.
+          </p>
+        </div>
+        <noscript>
+          <a href={`mailto:${business.email}`}>Email {business.email} to enquire</a>
+        </noscript>
+      </div>
+    </section>
+  </main>
+  <footer id="contact">
+    <div class="rail contact">
+      <div>
+        <h3>{business.name}</h3>
+        <span>{business.address}</span>
+      </div>
+      <div>
+        <a href={business.phoneHref}>{business.phone}</a>
+        <a href={`mailto:${business.email}`}>{business.email}</a>
+        <a href={business.website}>Visit {business.name} →</a>
+      </div>
+    </div>
+  </footer>
+  <script>
+    import { enquiryPlanner } from "../_shell/enquiry-planner";
+    import { business, options } from "./content";
+    enquiryPlanner(business.email, "First project conversation", (value) => {
+      const step = options[+value("stage")];
+      return {
+        summary: [value("project"), value("place"), value("change"), step.name + " → " + step.next]
+          .filter(Boolean)
+          .join("\n"),
+        question: "Can we discuss " + step.next.toLowerCase() + " and what I should bring?",
+      };
+    });
+  </script>
+</ConceptLayout>

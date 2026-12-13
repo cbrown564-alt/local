@@ -1,0 +1,193 @@
+---
+import ConceptLayout from "../_shell/ConceptLayout.astro";
+import { business } from "./content";
+import "../_shell/visitor-tools.css";
+import "./styles.css";
+---
+
+<ConceptLayout
+  title="South Down Signs | Sign lettering & survey brief, Newcastle"
+  slug="south-down-signs"
+  bodyClass="concept-page vt south-down-signs"
+  businessName={business.name}
+  town={business.town}
+  fontHref="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap"
+  bannerNote="AI-generated scene for illustration only. Enquiries create a local draft only."
+>
+  <header>
+    <div class="rail mast-inner">
+      <a href="#top" class="brand">
+        <strong>South Down Signs</strong>
+      </a>
+      <nav aria-label="Primary">
+        <a href="#services">Services</a>
+        <a href="#enquire">Free survey</a>
+        <a href="#contact">Contact</a>
+      </nav>
+    </div>
+  </header>
+  <main id="top">
+    <section class="rail signage">
+      <h1>
+        Make it
+        <br />
+        <mark>visible.</mark>
+      </h1>
+      <figure class="photo">
+        <picture>
+          <source
+            type="image/webp"
+            srcset="/media/concepts/south-down-signs/hero-310.webp 310w, /media/concepts/south-down-signs/hero-620.webp 620w"
+            sizes="(max-width: 800px) 100vw, 48vw"
+          />
+          <img
+            src="/media/concepts/south-down-signs/hero.jpg"
+            width="620"
+            height="620"
+            alt="Bold raised orange letters on a graphite fascia"
+            loading="eager"
+            fetchpriority="high"
+          />
+        </picture>
+        <figcaption>AI illustration</figcaption>
+      </figure>
+      <div class="intro">
+        <p class="eyebrow">Newcastle / Northern Ireland</p>
+        <p>
+          Shopfront letters, window graphics and vehicle wraps. Get the lettering in proportion before we
+          measure up.
+        </p>
+        <a class="action" href="#enquire">
+          Try your lettering <span aria-hidden="true">↓</span>
+        </a>
+      </div>
+    </section>
+    <section class="ink" id="enquire">
+      <div class="rail band pair">
+        <div class="stack">
+          <h2>Size up a sign</h2>
+          <p>
+            Try a single line of lettering on a rectangular panel. The scale drawing shows your proportions.
+            We’ll confirm type, spacing and fixings at survey.
+          </p>
+          <svg viewBox="0 0 400 240" width="100%" aria-label="Lettering layout preview" role="img">
+            <rect id="panel" x="10" y="60" width="380" height="120" fill="#ff6919" />
+            <text
+              id="word"
+              text-anchor="middle"
+              x="200"
+              y="120"
+              dominant-baseline="central"
+              fill="#191a18"
+              font-weight="700"
+            >
+              YOUR SHOP
+            </text>
+          </svg>
+        </div>
+        <div data-planner hidden>
+          <label>
+            Sign type
+            <select id="type">
+              <option>Shop fascia</option>
+              <option>Window graphic</option>
+              <option>Sponsor board</option>
+            </select>
+          </label>
+          <label>
+            Lettering
+            <input id="copy" placeholder="Your shop" maxlength="32" />
+          </label>
+          <div class="fields">
+            <label>
+              Width (cm)
+              <input type="number" id="wide" required value="240" min="10" max="2000" />
+            </label>
+            <label>
+              Height (cm)
+              <input type="number" id="high" required value="60" min="10" max="2000" />
+            </label>
+          </div>
+          <label>
+            Panel colour
+            <select id="colour">
+              <option>Orange</option>
+              <option>White</option>
+              <option>Pale blue</option>
+            </select>
+          </label>
+          <output aria-live="polite"></output>
+          <button class="action" type="button" data-review>
+            Review enquiry <span aria-hidden="true">→</span>
+          </button>
+          <p class="detail">
+            Review and copy your message or open it in your email app. Nothing is sent automatically.
+          </p>
+        </div>
+        <noscript>
+          <a href={`mailto:${business.email}`}>Email {business.email} to enquire</a>
+        </noscript>
+      </div>
+    </section>
+    <div class="rail band ledger" id="services">
+      <div>
+        <strong>01 / Shopfronts</strong>
+        <span>3D signs, illuminated signs, window vinyl and pavement boards.</span>
+      </div>
+      <div>
+        <strong>02 / On the road</strong>
+        <span>Vehicle graphics and full wraps for cars, vans and lorries.</span>
+      </div>
+      <div>
+        <strong>03 / Golf clubs</strong>
+        <span>Custom hole flags and tournament sponsor boards.</span>
+      </div>
+      <p>Ask us for a free initial survey and quote.</p>
+    </div>
+  </main>
+  <footer id="contact">
+    <div class="rail contact">
+      <div>
+        <h3>{business.name}</h3>
+        <span>{business.address}</span>
+      </div>
+      <div>
+        <a href={business.phoneHref}>{business.phone}</a>
+        <a href={`mailto:${business.email}`}>{business.email}</a>
+        <a href={business.website}>Visit {business.name} →</a>
+      </div>
+    </div>
+  </footer>
+  <script>
+    import { enquiryPlanner } from "../_shell/enquiry-planner";
+    import { business } from "./content";
+    enquiryPlanner(business.email, "Sign survey request", (value) => {
+      const w = +value("wide"),
+        h = +value("high");
+      const scale = Math.min(380 / w, 220 / h);
+      const panel = document.getElementById("panel")!;
+      const word = document.querySelector<SVGTextElement>("#word")!;
+      panel.setAttribute("x", String(200 - (w * scale) / 2));
+      panel.setAttribute("y", String(120 - (h * scale) / 2));
+      panel.setAttribute("width", String(w * scale));
+      panel.setAttribute("height", String(h * scale));
+      panel.setAttribute(
+        "fill",
+        value("colour") === "Orange" ? "#ff6919" : value("colour") === "White" ? "#ffffff" : "#a5e5ff",
+      );
+      word.textContent = value("copy") || "YOUR SHOP";
+      // Fit the actual glyphs, including wide strings such as "WWW".
+      word.setAttribute("font-size", "100");
+      const textWidth = Math.max(1, word.getComputedTextLength());
+      word.setAttribute("font-size", String(Math.min(h * scale * 0.72, w * scale * 88 / textWidth)));
+      return {
+        summary: [
+          value("type") + " · " + value("colour"),
+          w + " × " + h + " cm · " + ((w * h) / 10000).toFixed(2) + " m²",
+          value("copy") || "Wording to follow",
+        ].join("\n"),
+        question: "Can we arrange a free initial survey to check dimensions and discuss a quote?",
+      };
+    });
+  </script>
+</ConceptLayout>

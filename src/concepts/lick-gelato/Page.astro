@@ -1,0 +1,163 @@
+---
+import ConceptLayout from "../_shell/ConceptLayout.astro";
+import { business } from "./content";
+import "../_shell/visitor-tools.css";
+import "./styles.css";
+---
+
+<ConceptLayout
+  title="Lick Gelato | Gelato parlour & wholesale planner, Newcastle"
+  slug="lick-gelato"
+  bodyClass="concept-page vt lick-gelato"
+  businessName={business.name}
+  town={business.town}
+  fontHref="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;600;700&family=DM+Sans:wght@400;500;600;700&display=swap"
+  bannerNote="AI-generated scene for illustration only. Enquiries create a local draft only."
+>
+  <header>
+    <div class="rail mast-inner">
+      <a href="#top" class="brand">
+        <strong>Lick!</strong> Gelato
+      </a>
+      <nav aria-label="Primary">
+        <a href="#counter">Our counter</a>
+        <a href="#enquire">Wholesale</a>
+        <a href="#contact">Contact</a>
+      </nav>
+    </div>
+  </header>
+  <main id="top">
+    <section class="rail scoop">
+      <div class="intro">
+        <p class="eyebrow">Newcastle • Since 2015</p>
+        <h1>
+          A scoop by
+          <br /> the <mark>sea.</mark>
+        </h1>
+        <p>Handcrafted Italian-style gelato on Central Promenade. Come as you are, sandy shoes and all.</p>
+        <a class="action" href="#counter">
+          Find the counter ↓
+        </a>
+      </div>
+      <figure class="photo">
+        <picture>
+          <source
+            type="image/webp"
+            srcset="/media/concepts/lick-gelato/hero-310.webp 310w, /media/concepts/lick-gelato/hero-620.webp 620w"
+            sizes="(max-width: 800px) 100vw, 48vw"
+          />
+          <img
+            src="/media/concepts/lick-gelato/hero.jpg"
+            width="620"
+            height="620"
+            alt="A pink gelato cone against a bright blue sky"
+            loading="eager"
+            fetchpriority="high"
+          />
+        </picture>
+        <figcaption>AI illustration</figcaption>
+      </figure>
+      <b class="stamp">
+        10am
+        <br />
+        to 10pm
+        <br />
+        every day
+      </b>
+    </section>
+    <section id="counter" class="parade">
+      <div class="rail band pair">
+        <h2>
+          Cup’d, Cone’d
+          <br />
+          or Espresso’d?
+        </h2>
+        <div class="stack">
+          <p>
+            Take a cone along the promenade, stay for a shake or ask for Espresso’d. Check the counter for
+            today’s flavours and ask us about allergens before choosing.
+          </p>
+          <a href="https://www.google.com/maps/search/?api=1&amp;query=Lick+Gelato+BT33+0AA">
+            27 Central Promenade · Get directions →
+          </a>
+          <a href="#enquire">Stock Lick in your own shop ↓</a>
+        </div>
+      </div>
+    </section>
+    <section class="rail band pair" id="enquire">
+      <div class="stack">
+        <p class="eyebrow">Wholesale partners</p>
+        <h2>How busy is your counter?</h2>
+        <p>Give us your expected weekly demand. We’ll talk flavours, packs and freezer space with you.</p>
+      </div>
+      <div data-planner hidden>
+        <label>
+          Your business
+          <select id="outlet">
+            <option>Café</option>
+            <option>Restaurant</option>
+            <option>Retailer</option>
+          </select>
+        </label>
+        <div class="fields">
+          <label>
+            Servings a day
+            <input type="number" id="serves" required value="40" min="1" max="5000" />
+          </label>
+          <label>
+            Days open per week
+            <input type="number" id="days" required value="5" min="1" max="7" />
+          </label>
+        </div>
+        <label>
+          Delivery town
+          <input id="town" placeholder="Your town" maxlength="60" />
+        </label>
+        <output aria-live="polite"></output>
+        <button class="action" type="button" data-review>
+          Review enquiry <span aria-hidden="true">→</span>
+        </button>
+        <p class="detail">
+          Review and copy your message or open it in your email app. Nothing is sent automatically.
+        </p>
+      </div>
+      <noscript>
+        <a href={`mailto:${business.email}`}>Email {business.email} to enquire</a>
+      </noscript>
+    </section>
+  </main>
+  <footer id="contact">
+    <div class="rail contact">
+      <div>
+        <h3>{business.name}</h3>
+        <span>{business.address}</span>
+      </div>
+      <div>
+        <a href={business.phoneHref}>{business.phone}</a>
+        <a href={`mailto:${business.email}`}>{business.email}</a>
+        <a href={business.website}>Visit {business.name} →</a>
+      </div>
+    </div>
+  </footer>
+  <script>
+    import { enquiryPlanner } from "../_shell/enquiry-planner";
+    import { business } from "./content";
+    enquiryPlanner(business.email, "Wholesale gelato", (value) => {
+      const total = +value("serves") * +value("days");
+      return {
+        summary:
+          value("outlet") +
+          " · " +
+          (value("town") || "Location to follow") +
+          "\n" +
+          value("serves") +
+          " servings × " +
+          value("days") +
+          " days = " +
+          total +
+          " servings a week.",
+        question: "Which flavours and wholesale pack sizes would suit this volume?",
+      };
+    });
+  </script>
+</ConceptLayout>
