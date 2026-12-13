@@ -1,0 +1,154 @@
+---
+import ConceptLayout from "../_shell/ConceptLayout.astro";
+import { business } from "./content";
+import "../_shell/visitor-tools.css";
+import "./styles.css";
+---
+
+<ConceptLayout
+  title="Newry City AFC | Football ground & matchday guide, Newry"
+  slug="newry-city-afc"
+  bodyClass="concept-page vt newry-city-afc"
+  businessName={business.name}
+  town={business.town}
+  fontHref="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=DM+Sans:wght@400;500;600;700&display=swap"
+  bannerNote="AI-generated scene for illustration only. Enquiries create a local draft only."
+>
+  <header>
+    <div class="rail mast-inner">
+      <a href="#top" class="brand">
+        <strong>Newry City AFC</strong>
+      </a>
+      <nav aria-label="Primary">
+        <a href="#enquire">Matchday</a>
+        <a href="#news">Club news</a>
+        <a href="#contact">Contact</a>
+      </nav>
+    </div>
+  </header>
+  <main id="top">
+    <section class="rail programme">
+      <div class="fixture">
+        <p class="eyebrow">Matchday guide / The Showgrounds</p>
+        <h1>
+          Home
+          <br />
+          or <mark>away?</mark>
+        </h1>
+        <a class="action" href="#enquire">
+          Find your stand <span aria-hidden="true">↓</span>
+        </a>
+      </div>
+      <figure class="photo">
+        <picture>
+          <source
+            type="image/webp"
+            srcset="/media/concepts/newry-city-afc/hero-310.webp 310w, /media/concepts/newry-city-afc/hero-620.webp 620w"
+            sizes="(max-width: 800px) 100vw, 48vw"
+          />
+          <img
+            src="/media/concepts/newry-city-afc/hero.jpg"
+            width="620"
+            height="620"
+            alt="A blue and white corner flag under floodlights"
+            loading="eager"
+            fetchpriority="high"
+          />
+        </picture>
+        <figcaption>AI illustration</figcaption>
+      </figure>
+    </section>
+    <section class="ticker" id="news">
+      <div class="rail">
+        <a href="https://newrycityafc.co.uk/category/news/">Team news →</a>
+        <a href="https://newrycityafc.co.uk/tickets/">Tickets →</a>
+        <a href="https://newrycityafc.co.uk/shop/">Club shop →</a>
+      </div>
+    </section>
+    <section class="rail band pair" id="enquire">
+      <div class="stack">
+        <h2>In the stands</h2>
+        <p>
+          Choose your side and how you’d like to watch. These are stand capacities, not seats left for a
+          fixture. Check allocations with the club before travelling.
+        </p>
+        <a href="https://newrycityafc.co.uk/club-info/stadium/">Ground information →</a>
+      </div>
+      <div data-planner hidden>
+        <label>
+          Who are you supporting?
+          <select id="side">
+            <option>Newry City</option>
+            <option>Visiting team</option>
+          </select>
+        </label>
+        <label>
+          Where would you prefer to watch?
+          <select id="stand">
+            <option>Seated</option>
+            <option>Standing</option>
+          </select>
+        </label>
+        <div class="fields">
+          <label>
+            Supporters
+            <input type="number" id="fans" required value="2" min="1" max="5000" />
+          </label>
+          <label>
+            Fixture or date
+            <input id="fixture" placeholder="Who’s playing?" maxlength="60" />
+          </label>
+        </div>
+        <output aria-live="polite"></output>
+        <button class="action" type="button" data-review>
+          Review enquiry <span aria-hidden="true">→</span>
+        </button>
+        <p class="detail">
+          Review and copy your message or open it in your email app. Nothing is sent automatically.
+        </p>
+      </div>
+      <noscript>
+        <a href={`mailto:${business.email}`}>Email {business.email} to enquire</a>
+      </noscript>
+    </section>
+  </main>
+  <footer id="contact">
+    <div class="rail contact">
+      <div>
+        <h3>{business.name}</h3>
+        <span>{business.address}</span>
+      </div>
+      <div>
+        <a href={`mailto:${business.email}`}>{business.email}</a>
+        <a href={business.website}>Visit {business.name} →</a>
+      </div>
+    </div>
+  </footer>
+  <script>
+    import { enquiryPlanner } from "../_shell/enquiry-planner";
+    import { business } from "./content";
+    enquiryPlanner(business.email, "Showgrounds matchday enquiry", (value) => {
+      const away = value("side") === "Visiting team";
+      const seat = value("stand") === "Seated";
+      const area = seat
+        ? away
+          ? "Canal End · 600 seats"
+          : "Main Stand · 650 seats"
+        : away
+          ? "Uncovered away terracing"
+          : "Home standing areas by the Main Stand or Club House";
+      const large = seat && +value("fans") > (away ? 600 : 650);
+      return {
+        summary: [
+          value("fixture") || "Fixture to confirm",
+          value("side") + " · " + value("fans") + " supporters",
+          area,
+          large ? "Group exceeds stand capacity. Ask about alternatives." : "",
+        ]
+          .filter(Boolean)
+          .join("\n"),
+        question: "Please confirm ticket arrangements, access and the correct entrance for our group.",
+      };
+    });
+  </script>
+</ConceptLayout>

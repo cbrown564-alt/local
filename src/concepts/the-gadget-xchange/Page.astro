@@ -1,0 +1,166 @@
+---
+import ConceptLayout from "../_shell/ConceptLayout.astro";
+import { business, options } from "./content";
+import "../_shell/visitor-tools.css";
+import "./styles.css";
+---
+
+<ConceptLayout
+  title="The Gadget Xchange | Device repairs & branch finder, Downpatrick"
+  slug="the-gadget-xchange"
+  bodyClass="concept-page vt the-gadget-xchange"
+  businessName={business.name}
+  town={business.town}
+  fontHref="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&display=swap"
+  bannerNote="AI-generated scene for illustration only. Enquiries create a local draft only."
+>
+  <header>
+    <div class="rail mast-inner">
+      <a href="#top" class="brand">
+        <strong>Gadget Xchange</strong>
+      </a>
+      <nav aria-label="Primary">
+        <a href="#enquire">Repairs</a>
+        <a href="#stores">Stores</a>
+        <a href="#contact">Contact</a>
+      </nav>
+    </div>
+  </header>
+  <main id="top">
+    <section class="rail bench">
+      <div class="intro">
+        <p class="eyebrow">01 / Repairs + trade-ins</p>
+        <h1>
+          Cracked it?
+          <br />
+          <mark>Bring it in.</mark>
+        </h1>
+        <p>
+          Tell us what’s gone wrong with your phone, laptop, tablet or console. Choose your local repair desk.
+        </p>
+        <a class="action" href="#enquire">
+          Find a repair desk <span aria-hidden="true">↓</span>
+        </a>
+      </div>
+      <figure class="photo">
+        <picture>
+          <source
+            type="image/webp"
+            srcset="/media/concepts/the-gadget-xchange/hero-310.webp 310w, /media/concepts/the-gadget-xchange/hero-620.webp 620w"
+            sizes="(max-width: 800px) 100vw, 48vw"
+          />
+          <img
+            src="/media/concepts/the-gadget-xchange/hero.jpg"
+            width="620"
+            height="620"
+            alt="Cobalt, black and silver phone edges in close-up"
+            loading="eager"
+            fetchpriority="high"
+          />
+        </picture>
+        <figcaption>AI illustration</figcaption>
+      </figure>
+    </section>
+    <section id="enquire" class="rail band pair">
+      <div class="stack">
+        <h2>Start a repair</h2>
+        <p>Choose your device and a branch. We’ll confirm the fault, parts and price after assessment.</p>
+        <p>Keep passwords, unlock codes and personal files out of the message.</p>
+        <a id="local-phone" href={business.phoneHref}>
+          {business.phone}
+        </a>
+      </div>
+      <div data-planner hidden>
+        <label>
+          Repair desk
+          <select id="branch">
+            {options.map((o, i) => (
+              <option value={i}>{o.name}</option>
+            ))}
+          </select>
+        </label>
+        <label>
+          Device
+          <select id="device">
+            <option>Phone</option>
+            <option>Laptop</option>
+            <option>Tablet</option>
+            <option>Games console</option>
+          </select>
+        </label>
+        <label>
+          Make and model
+          <input id="model" placeholder="Model only, no serial number" maxlength="60" />
+        </label>
+        <label>
+          What’s happening?
+          <select id="issue">
+            <option>No power</option>
+            <option>Screen damage</option>
+            <option>Battery problem</option>
+            <option>Software issue</option>
+            <option>Something else</option>
+          </select>
+        </label>
+        <output aria-live="polite"></output>
+        <button class="action" type="button" data-review>
+          Review enquiry <span aria-hidden="true">→</span>
+        </button>
+        <p class="detail">
+          Review and copy your message or open it in your email app. Nothing is sent automatically.
+        </p>
+      </div>
+      <noscript>
+        <a href={`mailto:${business.email}`}>Email {business.email} to enquire</a>
+      </noscript>
+    </section>
+    <section class="rail ledger" id="stores">
+      <div>
+        <h2>Drop in</h2>
+        <strong>Mon–Sat · 9am–5.30pm</strong>
+      </div>
+      {options.map((b) => (
+        <div>
+          <strong>{b.name}</strong>
+          <span>{b.address}</span>
+          <a href={b.tel}>{b.phone}</a>
+        </div>
+      ))}
+      <a href="https://thegadgetxchange.co.uk/trade-in/">Prefer to trade in? Ask about a valuation →</a>
+    </section>
+  </main>
+  <footer id="contact">
+    <div class="rail contact">
+      <div>
+        <h3>{business.name}</h3>
+        <span>{business.address}</span>
+        <span>58A Main Street, Newcastle BT33 0AE</span>
+      </div>
+      <div>
+        <a href={`mailto:${business.email}`}>{business.email}</a>
+        <a href={business.website}>Visit {business.name} →</a>
+      </div>
+    </div>
+  </footer>
+  <script>
+    import { enquiryPlanner } from "../_shell/enquiry-planner";
+    import { business, options } from "./content";
+    enquiryPlanner(business.email, "Device assessment", (value) => {
+      const branch = options[+value("branch")];
+      const phone = document.querySelector<HTMLAnchorElement>("#local-phone")!;
+      phone.href = branch.tel;
+      // The shell builds a mobile call shortcut from the initial phone link.
+      const shortcut = document.querySelector<HTMLAnchorElement>('.mm-mobile-dock a[href^="tel:"]');
+      if (shortcut) shortcut.href = branch.tel;
+      phone.textContent = "Call " + branch.name + " · " + branch.phone;
+      return {
+        summary: [
+          branch.name + " desk · " + branch.address,
+          value("device") + " " + value("model"),
+          value("issue"),
+        ].join("\n"),
+        question: "What should I bring for an assessment and when could I call in?",
+      };
+    });
+  </script>
+</ConceptLayout>

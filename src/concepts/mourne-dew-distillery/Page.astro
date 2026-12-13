@@ -1,0 +1,147 @@
+---
+import ConceptLayout from "../_shell/ConceptLayout.astro";
+import { business } from "./content";
+import "../_shell/visitor-tools.css";
+import "./styles.css";
+---
+
+<ConceptLayout
+  title="Mourne Dew Distillery | Personalised spirits & label proof, Warrenpoint"
+  slug="mourne-dew-distillery"
+  bodyClass="concept-page vt mourne-dew-distillery"
+  businessName={business.name}
+  town={business.town}
+  fontHref="https://fonts.googleapis.com/css2?family=Bodoni+Moda:wght@500;600;700&family=Manrope:wght@400;500;600;700&display=swap"
+  bannerNote="AI-generated scene for illustration only. Bottle and label are illustrative. No orders are placed."
+>
+  <header>
+    <div class="rail mast-inner">
+      <a href="#top" class="brand">
+        <strong>Mourne Dew</strong> <small>Distillery</small>
+      </a>
+      <nav aria-label="Primary">
+        <a href="#enquire">Gift bottles</a>
+        <a href="#miniatures">Miniatures</a>
+        <a href="#contact">Contact</a>
+      </nav>
+    </div>
+  </header>
+  <main id="top">
+    <section class="rail cabinet">
+      <figure class="photo">
+        <picture>
+          <source
+            type="image/webp"
+            srcset="/media/concepts/mourne-dew-distillery/hero-310.webp 310w, /media/concepts/mourne-dew-distillery/hero-620.webp 620w"
+            sizes="(max-width: 800px) 100vw, 48vw"
+          />
+          <img
+            src="/media/concepts/mourne-dew-distillery/hero.jpg"
+            width="620"
+            height="620"
+            alt="Amber glass, ripe blackberries and rosemary"
+            loading="eager"
+            fetchpriority="high"
+          />
+        </picture>
+        <figcaption>AI illustration</figcaption>
+      </figure>
+      <div class="intro">
+        <p class="eyebrow">Warrenpoint · Spirits of Mourne · 18+</p>
+        <h1>
+          In your
+          <br />
+          <em>own words.</em>
+        </h1>
+        <p>Four Irish spirits. A few lines for someone you know by heart. Put their name on a 70cl bottle.</p>
+        <a class="action" href="#enquire">
+          Write the label <span aria-hidden="true">↓</span>
+        </a>
+      </div>
+    </section>
+    <section id="enquire" class="band rail pair">
+      <div class="stack">
+        <p class="eyebrow">A personalised gift</p>
+        <h2>The dedication</h2>
+        <div class="proof">
+          <small>MOURNE DEW</small>
+          <strong id="inscription"></strong>
+          <span id="signoff"></span>
+        </div>
+        <p class="detail">
+          A wording guide only. Check availability and final positioning on the{" "}
+          <a href="https://www.mournedew.com/products/personalised-bottle">personalised bottle page →</a>.
+        </p>
+      </div>
+      <div data-planner hidden>
+        <label>
+          Choose a spirit
+          <select id="spirit">
+            <option>Kilbroney Premium Irish Gin</option>
+            <option>Rostrevor Ruby Premium Irish Gin</option>
+            <option>Triple Distilled Irish Whiskey</option>
+            <option>The Pooka Hazelnut Irish Poitín</option>
+          </select>
+        </label>
+        <label>
+          Dedication
+          <input id="message" placeholder="Happy anniversary" maxlength="70" />
+        </label>
+        <label>
+          Sign off (optional)
+          <input id="from" placeholder="With love" maxlength="40" />
+        </label>
+        <output aria-live="polite"></output>
+        <button class="action" type="button" data-review>
+          Review enquiry <span aria-hidden="true">→</span>
+        </button>
+        <p class="detail">
+          Review and copy your message or open it in your email app. Nothing is sent automatically.
+        </p>
+      </div>
+      <noscript>
+        <a href={`mailto:${business.email}`}>Email {business.email} to enquire</a>
+      </noscript>
+    </section>
+    <section id="miniatures" class="rail ledger band">
+      <h2>Four smaller pours</h2>
+      <div>
+        <strong>Mourne Dew Favourites</strong>
+        <span>Rostrevor Ruby Gin, Kilbroney Gin, Pooka Hazelnut Poitín and Premium Vodka.</span>
+      </div>
+      <a href="https://www.mournedew.com/products/the-mourne-dew-miniature-gift-pack-1">
+        Explore miniature gift packs →
+      </a>
+      <p class="detail">For adults aged 18 and over. Please enjoy responsibly.</p>
+    </section>
+  </main>
+  <footer id="contact">
+    <div class="rail contact">
+      <div>
+        <h3>{business.name}</h3>
+        <span>{business.address}</span>
+      </div>
+      <div>
+        <a href={business.phoneHref}>{business.phone}</a>
+        <a href={`mailto:${business.email}`}>{business.email}</a>
+        <a href={business.website}>Visit {business.name} →</a>
+      </div>
+    </div>
+  </footer>
+  <script>
+    import { enquiryPlanner } from "../_shell/enquiry-planner";
+    import { business } from "./content";
+    enquiryPlanner(business.email, "Personalised 70cl bottle", (value) => {
+      const line = value("message");
+      document.getElementById("inscription")!.textContent = line || "Your words here";
+      document.getElementById("signoff")!.textContent = value("from");
+      return {
+        summary: line
+          ? [value("spirit") + " · 70cl", line, value("from")].filter(Boolean).join("\n")
+          : "Write a dedication to prepare your label.",
+        blocked: !line,
+        question: "Could you confirm stock, price and the layout of my message?",
+      };
+    });
+  </script>
+</ConceptLayout>

@@ -1,0 +1,165 @@
+---
+import ConceptLayout from "../_shell/ConceptLayout.astro";
+import { business, options } from "./content";
+import "../_shell/visitor-tools.css";
+import "./styles.css";
+---
+
+<ConceptLayout
+  title="Royal County Down Golf Club | Visitor days & green fees, Newcastle"
+  slug="royal-county-down-golf-club"
+  bodyClass="concept-page vt royal-county-down-golf-club"
+  businessName={business.name}
+  town={business.town}
+  fontHref="https://fonts.googleapis.com/css2?family=Newsreader:wght@500;600;700&family=Work+Sans:wght@400;500;600;700&display=swap"
+  bannerNote="AI-generated scene for illustration only. Imagined landscape, not a particular hole. No tee times are reserved."
+>
+  <header>
+    <div class="rail mast-inner">
+      <a href="#top" class="brand">
+        <strong>Royal County Down</strong>
+      </a>
+      <nav aria-label="Primary">
+        <a href="#enquire">Visitor fees</a>
+        <a href="#arrival">Arrival</a>
+        <a href="#contact">Contact</a>
+      </nav>
+    </div>
+  </header>
+  <main id="top">
+    <section class="links">
+      <figure class="photo">
+        <picture>
+          <source
+            type="image/webp"
+            srcset="/media/concepts/royal-county-down-golf-club/hero-623.webp 623w, /media/concepts/royal-county-down-golf-club/hero-1246.webp 1246w"
+            sizes="100vw"
+          />
+          <img
+            src="/media/concepts/royal-county-down-golf-club/hero.jpg"
+            width="1246"
+            height="620"
+            alt="A pin on a coastal green between dunes at sunset"
+            loading="eager"
+            fetchpriority="high"
+          />
+        </picture>
+        <figcaption>AI illustration</figcaption>
+      </figure>
+      <div class="rail intro">
+        <p class="eyebrow">Newcastle · County Down</p>
+        <h1>
+          Between the
+          <br />
+          dunes and sea.
+        </h1>
+        <p>
+          Two links at the foot of the Mournes. Find a visitor day and work out your green fees before you
+          enquire.
+        </p>
+        <a class="action" href="#enquire">
+          Plan a round <span aria-hidden="true">↓</span>
+        </a>
+      </div>
+    </section>
+    <section id="enquire" class="rail band pair">
+      <div class="stack">
+        <p class="eyebrow">19 April – 15 October 2027</p>
+        <h2>Visitor days</h2>
+        <div class="ledger">
+          {options.map((o) => (
+            <div>
+              <strong>
+                {o.name} · £{o.fee}
+              </strong>
+              <span>{o.days.join(", ")}</span>
+            </div>
+          ))}
+        </div>
+        <p>
+          Green fees per golfer. Allow for at least one £120 forecaddie, payable separately in cash. Ask us to
+          confirm caddie requirements. Club hire is £70 and electric trolleys are £40.
+        </p>
+        <a href={business.phoneHref}>Reservations · {business.phone}</a>
+        <a href="https://www.royalcountydown.org/enquiry">Official tee time request and terms →</a>
+      </div>
+      <div data-planner hidden>
+        <label>
+          Course
+          <select id="links">
+            {options.map((o, i) => (
+              <option value={i}>{o.name}</option>
+            ))}
+          </select>
+        </label>
+        <label>
+          Preferred date
+          <input type="date" id="date" required min="2027-04-19" max="2027-10-15" value="2027-04-19" />
+        </label>
+        <label>
+          Golfers
+          <input type="number" id="golfers" required value="2" min="1" max="100" />
+        </label>
+        <p class="detail">This checks visitor days only. No live tee times are shown.</p>
+        <output aria-live="polite"></output>
+        <button class="action" type="button" data-review>
+          Review enquiry <span aria-hidden="true">→</span>
+        </button>
+        <p class="detail">
+          Review and copy your message or open it in your email app. Nothing is sent automatically.
+        </p>
+      </div>
+      <noscript>
+        <a href={`mailto:${business.email}`}>Email {business.email} to enquire</a>
+      </noscript>
+    </section>
+    <section class="arrival" id="arrival">
+      <div class="rail band pair">
+        <h2>At the first tee</h2>
+        <div class="stack">
+          <p>
+            Check in at the Clubhouse and meet the Starter on the first tee at least ten minutes before your
+            time. Availability is limited. Wait for confirmation before making travel plans.
+          </p>
+          <a href="tel:+442843722419">Professional Shop · 028 4372 2419</a>
+        </div>
+      </div>
+    </section>
+  </main>
+  <footer id="contact">
+    <div class="rail contact">
+      <div>
+        <h3>{business.name}</h3>
+        <span>{business.address}</span>
+      </div>
+      <div>
+        <a href={business.phoneHref}>{business.phone}</a>
+        <a href={`mailto:${business.email}`}>{business.email}</a>
+        <a href={business.website}>Visit {business.name} →</a>
+      </div>
+    </div>
+  </footer>
+  <script>
+    import { enquiryPlanner } from "../_shell/enquiry-planner";
+    import { business, options } from "./content";
+    enquiryPlanner(business.email, "Visitor round enquiry", (value) => {
+      const course = options[+value("links")];
+      const date = new Date(value("date") + "T12:00:00Z");
+      const day = date.toLocaleDateString("en-GB", { weekday: "long", timeZone: "UTC" });
+      const available = course.days.some((d) => d === day);
+      const golfers = +value("golfers");
+      return {
+        blocked: !available,
+        summary: available
+          ? [
+              course.name + " · " + day + " " + date.toLocaleDateString("en-GB", { timeZone: "UTC" }),
+              golfers + " golfers × £" + course.fee + " = £" + golfers * course.fee + " green fees only.",
+              "Caddies and equipment excluded.",
+            ].join("\n")
+          : day + " is not a visitor day for " + course.name + ". Try " + course.days.join(", ") + ".",
+        question:
+          "Could you advise on tee times, caddies and the full cost? I understand a formal booking request is required.",
+      };
+    });
+  </script>
+</ConceptLayout>

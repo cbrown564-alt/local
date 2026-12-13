@@ -1,0 +1,164 @@
+---
+import ConceptLayout from "../_shell/ConceptLayout.astro";
+import { business, options } from "./content";
+import "../_shell/visitor-tools.css";
+import "./styles.css";
+---
+
+<ConceptLayout
+  title="Mourne Fishbox | Seafood delivery & portion calculator, Kilkeel"
+  slug="mourne-fishbox"
+  bodyClass="concept-page vt mourne-fishbox"
+  businessName={business.name}
+  town={business.town}
+  fontHref="https://fonts.googleapis.com/css2?family=Outfit:wght@500;600;700&family=Source+Sans+3:wght@400;500;600;700&display=swap"
+  bannerNote="AI-generated scene for illustration only. Enquiries create a local draft only."
+>
+  <header>
+    <div class="rail mast-inner">
+      <a href="#top" class="brand">
+        <strong>Mourne Fishbox</strong>
+      </a>
+      <nav aria-label="Primary">
+        <a href="#enquire">Choose a box</a>
+        <a href="#catch">The catch</a>
+        <a href="#contact">Contact</a>
+      </nav>
+    </div>
+  </header>
+  <main id="top">
+    <section class="rail catch">
+      <figure class="photo">
+        <picture>
+          <source
+            type="image/webp"
+            srcset="/media/concepts/mourne-fishbox/hero-310.webp 310w, /media/concepts/mourne-fishbox/hero-620.webp 620w"
+            sizes="(max-width: 800px) 100vw, 48vw"
+          />
+          <img
+            src="/media/concepts/mourne-fishbox/hero.jpg"
+            width="620"
+            height="620"
+            alt="Salmon and white fish with lemon and fresh dill"
+            loading="eager"
+            fetchpriority="high"
+          />
+        </picture>
+        <figcaption>AI illustration</figcaption>
+      </figure>
+      <div class="intro">
+        <p class="eyebrow">Packed in Kilkeel Harbour</p>
+        <h1>
+          How many
+          <br />
+          for <mark>fish?</mark>
+        </h1>
+        <p>
+          From a dinner for two to a freezer full of midweek suppers. Count the portions before you choose a
+          box.
+        </p>
+        <a class="action" href="#enquire">
+          Count my portions <span aria-hidden="true">↓</span>
+        </a>
+      </div>
+    </section>
+    <section id="enquire" class="school">
+      <div class="rail band pair">
+        <div class="stack">
+          <h2>One plate at a time</h2>
+          <p>
+            Allow one portion per person per meal. Compare whole boxes and see how many portions you’ll have
+            left.
+          </p>
+          <p class="detail">
+            Box prices exclude extras. Check availability, current prices and delivery dates before ordering.
+          </p>
+          <a id="product" href={options[0].url}>
+            View Daily Catch →
+          </a>
+        </div>
+        <div data-planner hidden>
+          <label>
+            Choose your fishbox
+            <select id="box">
+              {options.map((o, i) => (
+                <option value={i}>{o.name}</option>
+              ))}
+            </select>
+          </label>
+          <div class="fields">
+            <label>
+              People
+              <input type="number" id="people" required value="2" min="1" max="60" />
+            </label>
+            <label>
+              Meals per person
+              <input type="number" id="meals" required value="4" min="1" max="31" />
+            </label>
+          </div>
+          <output aria-live="polite"></output>
+          <button class="action" type="button" data-review>
+            Review enquiry <span aria-hidden="true">→</span>
+          </button>
+          <p class="detail">
+            Review and copy your message or open it in your email app. Nothing is sent automatically.
+          </p>
+        </div>
+        <noscript>
+          <a href={`mailto:${business.email}`}>Email {business.email} to enquire</a>
+        </noscript>
+      </div>
+    </section>
+    <section id="catch" class="rail band stack">
+      <h2>The catch</h2>
+      <div class="ledger">
+        {options.map((o) => (
+          <div>
+            <strong>{o.name}</strong>
+            <span>{o.fish}</span>
+            <b>
+              {o.portions} portions · £{o.price.toFixed(2)}
+            </b>
+          </div>
+        ))}
+      </div>
+      <p>
+        Daily Catch can vary with landings. Check the{" "}
+        <a href="https://www.mournefishbox.com/delivery/">delivery and storage guide →</a> before planning
+        your week.
+      </p>
+    </section>
+  </main>
+  <footer id="contact">
+    <div class="rail contact">
+      <div>
+        <h3>{business.name}</h3>
+        <span>{business.address}</span>
+      </div>
+      <div>
+        <a href={business.phoneHref}>{business.phone}</a>
+        <a href={`mailto:${business.email}`}>{business.email}</a>
+        <a href={business.website}>Visit {business.name} →</a>
+      </div>
+    </div>
+  </footer>
+  <script>
+    import { enquiryPlanner } from "../_shell/enquiry-planner";
+    import { business, options } from "./content";
+    enquiryPlanner(business.email, "Fishbox availability", (value) => {
+      const box = options[+value("box")];
+      const portions = +value("people") * +value("meals");
+      const boxes = Math.ceil(portions / box.portions);
+      const link = document.querySelector<HTMLAnchorElement>("#product")!;
+      link.href = box.url;
+      link.textContent = "View " + box.name + " →";
+      return {
+        summary: [
+          portions + " portions needed · " + (boxes * box.portions - portions) + " spare",
+          boxes + " × " + box.name + " at £" + box.price.toFixed(2) + " = £" + (boxes * box.price).toFixed(2),
+        ].join("\n"),
+        question: "Please confirm the contents and next delivery date.",
+      };
+    });
+  </script>
+</ConceptLayout>

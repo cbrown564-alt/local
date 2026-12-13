@@ -1,0 +1,160 @@
+---
+import ConceptLayout from "../_shell/ConceptLayout.astro";
+import { business } from "./content";
+import "../_shell/visitor-tools.css";
+import "./styles.css";
+---
+
+<ConceptLayout
+  title="Killeavy Castle Estate | Afternoon tea on the estate, Killeavy"
+  slug="killeavy-castle-estate"
+  bodyClass="concept-page vt killeavy-castle-estate"
+  businessName={business.name}
+  town={business.town}
+  fontHref="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Manrope:wght@400;500;600;700&display=swap"
+  bannerNote="AI-generated scene for illustration only. Enquiries create a local draft only."
+>
+  <header>
+    <div class="rail mast-inner">
+      <a href="#top" class="brand">
+        <strong>Killeavy Castle Estate</strong>
+      </a>
+      <nav aria-label="Primary">
+        <a href="#enquire">Afternoon tea</a>
+        <a href="#walks">Woodland walks</a>
+        <a href="#contact">Contact</a>
+      </nav>
+    </div>
+  </header>
+  <main id="top">
+    <section class="rail tea">
+      <div class="intro">
+        <p class="eyebrow">Killeavy · Slieve Gullion</p>
+        <h1>Time for tea</h1>
+        <p>Every afternoon, 12.30pm to 3.45pm</p>
+        <a class="action" href="#enquire">
+          Plan your table <span aria-hidden="true">↓</span>
+        </a>
+      </div>
+      <figure class="photo">
+        <picture>
+          <source
+            type="image/webp"
+            srcset="/media/concepts/killeavy-castle-estate/hero-623.webp 623w, /media/concepts/killeavy-castle-estate/hero-1246.webp 1246w"
+            sizes="100vw"
+          />
+          <img
+            src="/media/concepts/killeavy-castle-estate/hero.jpg"
+            width="1246"
+            height="620"
+            alt="A silver pot of tea, scones and cakes beside a woodland window"
+            loading="eager"
+            fetchpriority="high"
+          />
+        </picture>
+        <figcaption>AI illustration</figcaption>
+      </figure>
+    </section>
+    <section class="rail band pair" id="enquire">
+      <div class="stack">
+        <p class="eyebrow">From the hotel kitchen</p>
+        <h2>For the table</h2>
+        <p>
+          Begin with something savoury. Leave room for fruit scones with clotted cream, lemon curd and
+          strawberry jam, followed by the season’s little cakes.
+        </p>
+        <div class="ledger">
+          <div>
+            <strong>Classic tea</strong>
+            <span>£35 per person</span>
+          </div>
+          <div>
+            <strong>With prosecco · 18+</strong>
+            <span>£45 per person</span>
+          </div>
+        </div>
+        <p class="detail">
+          The menu changes with the seasons. Discuss dietary requirements in advance. Changes cannot be made
+          on the day.
+        </p>
+        <a href="https://www.killeavycastle.com/afternoon-tea.html">See the menu and book a table →</a>
+      </div>
+      <div data-planner hidden>
+        <div class="fields">
+          <label>
+            Classic teas
+            <input type="number" id="classic" required value="2" min="0" max="150" />
+          </label>
+          <label>
+            With prosecco
+            <input type="number" id="sparkling" required value="0" min="0" max="150" />
+          </label>
+        </div>
+        <label>
+          Preferred date
+          <input id="when" placeholder="e.g. Sunday in May" maxlength="60" />
+        </label>
+        <label>
+          Preferred time
+          <input type="time" id="time" min="12:30" max="15:45" value="13:00" required />
+        </label>
+        <output aria-live="polite"></output>
+        <button class="action" type="button" data-review>
+          Review enquiry <span aria-hidden="true">→</span>
+        </button>
+        <p class="detail">
+          Review and copy your message or open it in your email app. Nothing is sent automatically.
+        </p>
+      </div>
+      <noscript>
+        <a href={`mailto:${business.email}`}>Email {business.email} to enquire</a>
+      </noscript>
+    </section>
+    <section class="woods" id="walks">
+      <div class="rail band pair">
+        <h2>A walk before tea</h2>
+        <p>
+          Pick up a walking map at reception and explore the trails through our 365 acres of farm and woodland
+          on the lower slopes of Slieve Gullion.
+        </p>
+      </div>
+    </section>
+  </main>
+  <footer id="contact">
+    <div class="rail contact">
+      <div>
+        <h3>{business.name}</h3>
+        <span>{business.address}</span>
+      </div>
+      <div>
+        <a href={business.phoneHref}>{business.phone}</a>
+        <a href={`mailto:${business.email}`}>{business.email}</a>
+        <a href={business.website}>Visit {business.name} →</a>
+      </div>
+    </div>
+  </footer>
+  <script>
+    import { enquiryPlanner } from "../_shell/enquiry-planner";
+    import { business } from "./content";
+    enquiryPlanner(business.email, "Afternoon tea at Killeavy", (value) => {
+      const classic = +value("classic"),
+        sparkling = +value("sparkling");
+      return {
+        blocked: !classic && !sparkling,
+        summary:
+          classic + sparkling
+            ? [
+                classic + " classic × £35 + " + sparkling + " with prosecco × £45",
+                "Table for " +
+                  (classic + sparkling) +
+                  " · £" +
+                  (35 * classic + 45 * sparkling) +
+                  " before extras",
+                (value("when") || "Date flexible") + " at " + value("time"),
+              ].join("\n")
+            : "Add at least one tea to plan your table.",
+        question: "Is there a table available? Please confirm the menu and final price.",
+      };
+    });
+  </script>
+</ConceptLayout>
