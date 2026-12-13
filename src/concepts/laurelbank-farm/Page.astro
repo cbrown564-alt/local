@@ -1,0 +1,448 @@
+---
+import ConceptLayout from "../_shell/ConceptLayout.astro";
+import LocalAreaMap from "../_shell/LocalAreaMap.astro";
+import {
+  business,
+  enquiryPaths,
+  farmFacts,
+  farmImages,
+  farmMapMarkers,
+  farmOfferings,
+} from "./content";
+import "./styles.css";
+---
+
+<ConceptLayout
+  title="Laurelbank Farm — Organic CSA veg boxes, Saturday farm shop & Growing Academy, Saintfield"
+  slug="laurelbank-farm"
+  bodyClass="concept-page lbf-page"
+  fontHref="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Work+Sans:wght@400;500;600;700&display=swap"
+  businessName={business.name}
+  town={business.town}
+  bannerNote="AI-generated editorial illustrations of an organic Saintfield smallholding and seasonal vegetable crate. Contact Laurelbank Farm directly by email to confirm current veg box availability, course dates, and fees."
+>
+  <header class="lbf-header">
+    <div class="lbf-wrap lbf-header-inner">
+      <a href="#top" class="lbf-brand">
+        <strong>{business.shortName}</strong>
+        <span>Saintfield · BT24 7LS</span>
+      </a>
+      <nav class="lbf-nav" aria-label="Primary">
+        <a href="#harvest">Veg Boxes &amp; Courses</a>
+        <a href="#enquire">CSA &amp; Course Enquirer</a>
+        <a href="#visit">Middle Road &amp; Map</a>
+      </nav>
+      <div class="lbf-header-actions">
+        <a class="lbf-email-link" href={`mailto:${business.email}`}>{business.email}</a>
+        <a class="lbf-header-cta" href="#enquire">Enquire by email</a>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="lbf-hero" aria-label="Laurelbank Farm, Saintfield">
+      <div class="lbf-wrap">
+        <div class="lbf-masthead-grid">
+          <div>
+            <p class="lbf-kicker">121 Middle Road · Saintfield · County Down</p>
+            <h1>
+              Seven organic acres,
+              <br />
+              <em>grown for the table.</em>
+            </h1>
+          </div>
+          <div class="lbf-hero-aside">
+            <p class="lbf-hero-lead">
+              A 7-acre organic smallholding just outside Saintfield growing weekly CSA veg boxes,
+              hosting a Saturday Farm Shop, and running the 24-week Growing Academy, Willow Club,
+              and seasonal workshops.
+            </p>
+            <div class="lbf-hero-cta-row">
+              <a class="lbf-btn-primary" href="#enquire">
+                Enquire about boxes or courses <span aria-hidden="true">↓</span>
+              </a>
+              <a class="lbf-btn-secondary" href="#harvest">See weekly rhythm</a>
+            </div>
+          </div>
+        </div>
+
+        <figure class="lbf-horizon-plate">
+          <div class="lbf-horizon-frame">
+            <picture>
+              <source
+                type="image/webp"
+                srcset={`${farmImages.hero.webp640} 640w, ${farmImages.hero.webp1265} 1265w`}
+                sizes="(max-width: 900px) 100vw, 1140px"
+              />
+              <img
+                src={farmImages.hero.jpg}
+                width="1600"
+                height="900"
+                alt={farmImages.hero.alt}
+                loading="eager"
+                fetchpriority="high"
+              />
+            </picture>
+          </div>
+          <figcaption>
+            <span>{farmImages.hero.caption}</span>
+            <span class="lbf-plate-coord">54.451°N, 5.883°W · Saintfield</span>
+          </figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section class="lbf-facts-band" aria-label="At the farm">
+      <div class="lbf-wrap">
+        <dl class="lbf-facts-grid">
+          {farmFacts.map((item) => (
+            <div class="lbf-fact">
+              <dt>{item.label}</dt>
+              <dd>{item.value}</dd>
+            </div>
+          ))}
+        </dl>
+      </div>
+    </section>
+
+    <section class="lbf-band" id="harvest">
+      <div class="lbf-wrap">
+        <div class="lbf-section-head">
+          <p class="lbf-kicker">Field notes &amp; seasonal offerings</p>
+          <h2>From Wednesday veg shares to hands-on growing.</h2>
+          <p>
+            Everything at Laurelbank Farm centres on soil health, seasonal food, and sharing
+            practical skills with neighbours, families, and teachers across County Down.
+          </p>
+        </div>
+
+        <div class="lbf-harvest-layout">
+          <div class="lbf-detail-column">
+            <figure class="lbf-detail-plate">
+              <picture>
+                <source
+                  type="image/webp"
+                  srcset={`${farmImages.detail.webp640} 640w, ${farmImages.detail.webp1265} 1265w`}
+                  sizes="(max-width: 920px) 100vw, 42vw"
+                />
+                <img
+                  src={farmImages.detail.jpg}
+                  width="1600"
+                  height="1200"
+                  alt={farmImages.detail.alt}
+                  loading="lazy"
+                />
+              </picture>
+              <figcaption>{farmImages.detail.caption}</figcaption>
+            </figure>
+
+            <div class="lbf-field-note">
+              <h3>Wednesday pickup &amp; swap box</h3>
+              <p>
+                CSA veg boxes are packed with weekly recipes and ready for collection at the farm
+                from midday every Wednesday. Use the swap box if you would rather trade an item, and
+                bring children along in summer for pick-your-own garden peas.
+              </p>
+            </div>
+          </div>
+
+          <div class="lbf-offer-list">
+            {farmOfferings.map((offer) => (
+              <article class="lbf-offer-card">
+                <span class="lbf-offer-tag">{offer.tag}</span>
+                <h3>{offer.title}</h3>
+                <p>{offer.detail}</p>
+                <ul class="lbf-offer-points">
+                  {offer.highlights.map((point) => (
+                    <li>{point}</li>
+                  ))}
+                </ul>
+              </article>
+            ))}
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="lbf-band lbf-band--paper" id="enquire">
+      <div class="lbf-wrap">
+        <div class="lbf-enquire-grid">
+          <div class="lbf-enquire-aside">
+            <div class="lbf-section-head" style="margin-bottom: 0;">
+              <p class="lbf-kicker">Write to the farm</p>
+              <h2>CSA Veg Share &amp; Course Enquirer</h2>
+              <p>
+                Choose what you are interested in below to draft a clear email to Jo at Laurelbank
+                Farm. We do not publish a farm phone line — email is the quickest way to reach us
+                between field jobs.
+              </p>
+            </div>
+
+            <dl class="lbf-schedule-list">
+              <div class="lbf-schedule-row">
+                <dt>CSA Veg Box Pickup</dt>
+                <dd>Wednesdays from midday</dd>
+              </div>
+              <div class="lbf-schedule-row">
+                <dt>Saturday Farm Shop</dt>
+                <dd>Saturdays, 11am–2pm</dd>
+              </div>
+              <div class="lbf-schedule-row">
+                <dt>Growing Academy</dt>
+                <dd>24 weeks · 3-instalment option</dd>
+              </div>
+              <div class="lbf-schedule-row">
+                <dt>General &amp; Course Enquiries</dt>
+                <dd>{business.email}</dd>
+              </div>
+            </dl>
+
+            <p class="lbf-aside-note">
+              Already a CSA veg box member with an admin or holiday-hold query? You can also reach
+              membership admin on{" "}
+              <a href={`mailto:${business.csaEmail}`}>{business.csaEmail}</a>.
+            </p>
+          </div>
+
+          <form class="lbf-tool-card" id="lbf-enquirer" novalidate>
+            <fieldset class="lbf-path-group">
+              <legend>1. What would you like to enquire about?</legend>
+              <div class="lbf-path-grid">
+                {enquiryPaths.map((item, idx) => (
+                  <label class="lbf-radio-pill">
+                    <input
+                      type="radio"
+                      name="lbf-path"
+                      value={item.id}
+                      checked={idx === 0}
+                    />
+                    <strong>{item.shortLabel}</strong>
+                    <span>{item.summary}</span>
+                  </label>
+                ))}
+              </div>
+            </fieldset>
+
+            <div class="lbf-field-row">
+              <label class="lbf-field" for="lbf-detail">
+                <span data-secondary-label>{enquiryPaths[0].secondaryLabel}</span>
+                <select id="lbf-detail" name="detail">
+                  {enquiryPaths[0].secondaryOptions.map((opt) => (
+                    <option value={opt}>{opt}</option>
+                  ))}
+                </select>
+              </label>
+
+              <label class="lbf-field" for="lbf-name">
+                Your name *
+                <input
+                  id="lbf-name"
+                  name="name"
+                  type="text"
+                  required
+                  placeholder="e.g. Ciara Smyth"
+                  autocomplete="name"
+                />
+              </label>
+            </div>
+
+            <label class="lbf-field" for="lbf-note">
+              Seasonal interest or question (optional)
+              <textarea
+                id="lbf-note"
+                name="note"
+                placeholder="e.g. Hoping to start a veg share next month, or asking about the next Growing Academy dates."
+              ></textarea>
+            </label>
+
+            <p class="lbf-path-note" data-path-note>{enquiryPaths[0].note}</p>
+
+            <output class="lbf-output" aria-live="polite" data-preview></output>
+            <p class="lbf-error" role="alert" data-error hidden></p>
+
+            <button class="lbf-submit" type="submit">
+              Prepare email to {business.email} <span aria-hidden="true">→</span>
+            </button>
+            <p class="lbf-small-note">
+              Opens your prepared enquiry to copy or send via your email app. Nothing is submitted
+              automatically.
+            </p>
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <section class="lbf-band" id="visit">
+      <div class="lbf-wrap">
+        <div class="lbf-section-head">
+          <p class="lbf-kicker">Saintfield · County Down</p>
+          <h2>Finding 121 Middle Road.</h2>
+        </div>
+
+        <div class="lbf-visit-grid">
+          <LocalAreaMap
+            businessName={business.name}
+            address={business.address}
+            lat={business.lat}
+            lon={business.lon}
+            spanKm={10}
+            markers={farmMapMarkers}
+            caption="Set on Middle Road just west of Saintfield village and minutes from Rowallane Garden."
+          />
+
+          <div class="lbf-contact-card">
+            <h3>Farm Gate &amp; Email</h3>
+            <dl class="lbf-contact-dl">
+              <div>
+                <dt>Address</dt>
+                <dd>{business.address}</dd>
+              </div>
+              <div>
+                <dt>Saturday Farm Shop</dt>
+                <dd>Saturdays, 11am–2pm</dd>
+              </div>
+              <div>
+                <dt>CSA Veg Box Collection</dt>
+                <dd>Wednesdays from midday at the farm</dd>
+              </div>
+              <div>
+                <dt>Enquiries &amp; Courses</dt>
+                <dd>
+                  <a href={`mailto:${business.email}`}>{business.email}</a>
+                </dd>
+              </div>
+              <div>
+                <dt>CSA Membership Admin</dt>
+                <dd>
+                  <a href={`mailto:${business.csaEmail}`}>{business.csaEmail}</a>
+                </dd>
+              </div>
+              <div>
+                <dt>Website</dt>
+                <dd>
+                  <a href={business.website}>laurelbankfarm.org →</a>
+                </dd>
+              </div>
+            </dl>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="lbf-footer">
+    <div class="lbf-wrap lbf-footer-inner">
+      <div>
+        <h3>{business.name}</h3>
+        <p>{business.address}</p>
+      </div>
+      <div class="lbf-footer-links">
+        <a href={`mailto:${business.email}`}>General &amp; courses: {business.email}</a>
+        <a href={`mailto:${business.csaEmail}`}>CSA admin: {business.csaEmail}</a>
+        <a href={business.website}>Visit {business.name} →</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    import { business, enquiryPaths } from "./content";
+
+    const form = document.querySelector<HTMLFormElement>("#lbf-enquirer")!;
+    const detailSelect = form.querySelector<HTMLSelectElement>("#lbf-detail")!;
+    const secondaryLabel = form.querySelector<HTMLElement>("[data-secondary-label]")!;
+    const pathNote = form.querySelector<HTMLElement>("[data-path-note]")!;
+    const nameInput = form.querySelector<HTMLInputElement>("#lbf-name")!;
+    const noteInput = form.querySelector<HTMLTextAreaElement>("#lbf-note")!;
+    const preview = form.querySelector<HTMLElement>("[data-preview]")!;
+    const errorEl = form.querySelector<HTMLElement>("[data-error]")!;
+
+    let lastPathId = enquiryPaths[0].id;
+
+    const getSelectedPath = () => {
+      const checked = form.querySelector<HTMLInputElement>('input[name="lbf-path"]:checked');
+      return enquiryPaths.find((p) => p.id === checked?.value) ?? enquiryPaths[0];
+    };
+
+    const syncSecondaryOptions = (pathItem: (typeof enquiryPaths)[number]) => {
+      secondaryLabel.textContent = pathItem.secondaryLabel;
+      pathNote.textContent = pathItem.note;
+      detailSelect.innerHTML = "";
+      for (const opt of pathItem.secondaryOptions) {
+        const option = document.createElement("option");
+        option.value = opt;
+        option.textContent = opt;
+        detailSelect.appendChild(option);
+      }
+    };
+
+    const buildPayload = () => {
+      const pathItem = getSelectedPath();
+      const detail = detailSelect.value;
+      const name = nameInput.value.trim();
+      const extraNote = noteInput.value.trim();
+
+      const lines = [
+        `Hi Jo,`,
+        ``,
+        `I would like to enquire about ${pathItem.label} at Laurelbank Farm.`,
+        `${pathItem.secondaryLabel}: ${detail}`,
+      ];
+      if (pathItem.id === "academy") {
+        lines.push(`Please let me know upcoming dates, fees, and details on the 3-instalment option.`);
+      } else if (pathItem.id === "csa") {
+        lines.push(`Please let me know current Wednesday veg box share availability and pricing.`);
+      } else {
+        lines.push(`Could you share upcoming dates and how to get involved?`);
+      }
+      if (extraNote) {
+        lines.push(``, `Notes: ${extraNote}`);
+      }
+      lines.push(``, `Best wishes,`, name || "[Your name]");
+
+      const subject = `${pathItem.label} enquiry — Laurelbank Farm`;
+      const body = lines.join("\n");
+      const url = `mailto:${business.email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+      return {
+        to: business.email,
+        subject,
+        body,
+        label: `Email ${business.name}`,
+        url,
+      };
+    };
+
+    const updatePreview = () => {
+      const pathItem = getSelectedPath();
+      if (pathItem.id !== lastPathId) {
+        lastPathId = pathItem.id;
+        syncSecondaryOptions(pathItem);
+      }
+      const payload = buildPayload();
+      preview.textContent = `Subject: ${payload.subject}\n\n${payload.body}`;
+      if (nameInput.value.trim()) {
+        errorEl.hidden = true;
+        errorEl.textContent = "";
+      }
+    };
+
+    form.addEventListener("change", updatePreview);
+    form.addEventListener("input", updatePreview);
+    form.addEventListener("submit", (event) => {
+      event.preventDefault();
+      if (!nameInput.value.trim()) {
+        errorEl.textContent = "Please enter your name so Jo knows who to reply to.";
+        errorEl.hidden = false;
+        nameInput.focus();
+        return;
+      }
+      errorEl.hidden = true;
+      const detail = buildPayload();
+      const ev = new CustomEvent("mm:enquiry", { cancelable: true, detail });
+      if (window.dispatchEvent(ev)) {
+        preview.textContent = `${detail.body}\n\nSend to ${detail.to}`;
+      }
+    });
+
+    updatePreview();
+  </script>
+</ConceptLayout>
