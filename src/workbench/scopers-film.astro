@@ -1,0 +1,135 @@
+---
+import "@fontsource-variable/antonio";
+import "@fontsource-variable/manrope";
+import "@fontsource/yeseva-one/latin-400.css";
+import { dishes, directions, instagram, facebook } from "../concepts/scopers/content";
+import "./scopers-film.css";
+
+const files = import.meta.glob<string>("./scopers-media/*", { eager: true, query: "?url", import: "default" });
+const media = (file:string) => files["./scopers-media/"+file];
+const stories = [
+  {
+    key:"root", title:"Carrot", colour:"#ff863e", times:[.55,3.35,7.8,11.1],
+    steps:[
+      ["The whole","carrot.","One root from the Mourne patch. We use every bit, right down to the peel."],
+      ["Keep the","tops.","The leafy tops go into a green sauce. We curl the peel into ribbons."],
+      ["A little","char.","We let the heat catch the edges. That’s where the sweetness comes through."],
+      ["Pass the","carrots.","Sweet root, sharp greens and a tangle of peel. The trim goes into the stockpot."]
+    ]
+  },
+  {
+    key:"bread", title:"Bread", colour:"#ffbe61", times:[.55,2.95,4.7,7.45], mobile:[1.6,5.9,8,9.7],
+    steps:[
+      ["Flour","first.","Before the counter opens, we’ve a day’s worth of bread to bake."],
+      ["By","hand.","A little milk in the dough gives our burger buns their soft crumb."],
+      ["Let it","rise.","Give the dough time. We want a bun that springs back when you press it."],
+      ["Fresh","out.","A golden crust and a soft middle. Now for something to put inside."]
+    ]
+  },
+  {
+    key:"stack", title:"Chicken", colour:"#c5db7a", times:[.85,3.6,5.8,8.35],
+    steps:[
+      ["Wild","garlic.","We start with a cut milk bread bun and a good spoonful of our wild garlic mayo."],
+      ["That","crunch.","We marinate the chicken in buttermilk and bread it to order."],
+      ["Tomato","salsa.","A sharp spoonful over the hot chicken. Leave room for the lid."],
+      ["Both","hands.","Our buttermilk chicken burger. Mind the mayo on the way out."]
+    ]
+  },
+  {
+    key:"supper", title:"Supper", colour:"#ffb488", times:[.55,3.4,5.6,8.6],
+    steps:[
+      ["After","hours.","Every so often, we leave the counter behind and set a table somewhere in the Mournes."],
+      ["A secret","table.","We’ll tell you where to find us the week before supper."],
+      ["Course by","course.","Paul Cunningham cooks up to eleven courses from the Mourne Larder."],
+      ["Stay for","supper.","What we gather that week decides the menu. Ask us about the next supper club."]
+    ]
+  }
+];
+const number = (i:number) => String(i+1).padStart(2,"0");
+---
+<!doctype html>
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="robots" content="noindex" />
+  <link rel="icon" href="/favicon.svg" />
+  <title>Scopers · Hot food bar & supper club · Dundrum</title>
+</head>
+<body id="top">
+<main>
+<h1 class="sr">Scopers hot food bar and supper club, Dundrum</h1>
+<section id="story" aria-label="From the kitchen">
+  <div class="stage">
+    <aside>Independent concept · AI imagery & film <a href="/workbench/scopers-print/">Try print ↗</a></aside>
+    <header>
+      <a class="brand" href="#top">Scopers</a>
+      <span>Hot food bar　/　Dundrum, Co. Down</span>
+      <a href="#club">Supper club</a>
+      <a class="pill" href="#menu">Menu ↓</a>
+    </header>
+    {stories.map(({key,title,colour,times,mobile,steps},i)=>(
+      <div class={"scene "+key} style={"--accent:"+colour}>
+        <div class="picture" aria-hidden="true">
+          <img src={media(key+".webp")} alt="" />
+          <video muted playsinline preload="none" data-src={media(key+".mp4")} data-phone={mobile && media("bun.mp4")}></video>
+        </div>
+        <div class="words">
+          {steps.map(([first,last,copy],j)=>(
+            <article data-time={times[j]} data-phone={mobile?.[j]}>
+              <small>{number(i)} / 04　—　{title}　·　{number(j)}</small>
+              <h2>{first} <em>{last}</em></h2>
+              <p>{copy}</p>
+            </article>
+          ))}
+        </div>
+      </div>
+    ))}
+    <nav aria-label="Kitchen stories">
+      <span>↓　Scroll to cook</span>
+      {stories.map(({title},i)=><button type="button"><b>{number(i)}</b> {title}</button>)}
+    </nav>
+  </div>
+</section>
+<section id="menu" tabindex="-1">
+  <div class="intro">
+    <small>Hot food bar　/　Dundrum</small>
+    <h2>At the counter.</h2>
+    <p>A few favourites from our kitchen. The menu changes with the season.</p>
+    <div class="links"><a class="pill" href={instagram}>Today’s menu ↗</a><a href={facebook}>Opening hours ↗</a></div>
+  </div>
+  <div class="list">
+    {dishes.map((dish,i)=>(
+      <details name="dishes" open={i===0}>
+        <summary><img loading="lazy" src={dish.image.replace(".jpg","-640.webp")} alt={dish.alt}/><span>{dish.name}</span></summary>
+        <p>{dish.copy}</p>
+      </details>
+    ))}
+    <p>Food allergy? Speak to us at the counter before ordering.</p>
+  </div>
+</section>
+<section id="club" tabindex="-1">
+  <img loading="lazy" src="/media/concepts/scopers/scopers-generated-supper-table-1265.webp" alt="A long table set for supper" />
+  <div class="intro">
+    <small>By Paul Cunningham　/　Co. Down</small>
+    <h2>Supper club.</h2>
+    <p>Up to eleven courses from the Mourne Larder, gathered and cooked for one evening. We’ll send you the location the week before.</p>
+    <details class="enquiry">
+      <summary>Ask about places</summary>
+      <div class="compose">
+        <label>Guests <select>{Array.from({length:10},(_,i)=><option selected={i===1}>{i+1}</option>)}</select></label>
+        <label>Anything we should know? <input maxlength="180" placeholder="Occasion or dietary needs (optional)" /></label>
+        <label>Your message <textarea rows="4" readonly></textarea></label>
+        <button class="pill" type="button">Copy message</button>
+        <p role="status">Paste your message into Instagram or Facebook. We’ll reply to confirm availability.</p>
+      </div>
+      <div class="links"><a href={instagram} target="_blank" rel="noopener">Instagram ↗</a><a href={facebook} target="_blank" rel="noopener">Facebook ↗</a></div>
+    </details>
+    <a href={facebook}>Supper dates on Facebook ↗</a>
+  </div>
+</section>
+</main>
+<footer><a href="#top" class="brand">Scopers</a><a href={directions}>169 Main Street, Dundrum ↗</a><a href="#top">Back to top ↑</a></footer>
+<script src="./scopers-film.ts"></script>
+</body>
+</html>

@@ -9,6 +9,14 @@ const devOnlyWorkbench = {
     "astro:config:setup": ({ command, injectRoute }) => {
       if (command === "dev") {
         injectRoute({
+          pattern: "/workbench/scopers-print",
+          entrypoint: "./src/workbench/scopers.astro",
+        });
+        injectRoute({
+          pattern: "/workbench/scopers",
+          entrypoint: "./src/workbench/scopers-film.astro",
+        });
+        injectRoute({
           pattern: "/opportunities",
           entrypoint: "./src/workbench/opportunities.astro",
         });

@@ -1,0 +1,192 @@
+---
+import "@fontsource-variable/antonio";
+import "@fontsource-variable/manrope";
+import "@fontsource/yeseva-one/latin-400.css";
+import { dishes, directions, instagram } from "../concepts/scopers/content";
+const paper = Astro.url.pathname.includes("scopers-print");
+const scenes = [
+  ["Root", "The whole", "carrot.", "One root from the Mourne patch. We use every bit, right down to the peel.", 1.24],
+  ["Peel", "Keep the", "peel.", "The ribbons go on the plate. The leafy tops go into a green sauce.", 2.62],
+  ["Heat", "A little", "char.", "We glaze the root and let the heat catch the edges. That’s where the sweetness comes through.", 4.12],
+  ["Plate", "Pass the", "carrots.", "Sweet root, sharp greens and a tangle of peel. The last of the trim goes into the stockpot.", 6.85],
+] as const;
+const media = "/media/concepts/scopers/";
+---
+<!doctype html>
+<html lang="en-GB" class:list={{paper}}>
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="robots" content="noindex" />
+  <title>Scopers · The whole carrot</title>
+</head>
+<body>
+  <aside>Independent concept · AI imagery & film <a href={paper ? "/workbench/scopers/" : "/workbench/scopers-print/"}>{paper ? "Try cinema" : "Try print"} ↗</a></aside>
+  <header>
+    <a class="brand" href="#story">Scopers</a>
+    <span>Hot food bar &nbsp; / &nbsp; Dundrum, Co. Down</span>
+    <a class="pill" href="#food">More dishes ↓</a>
+  </header>
+  <main><h1 style="position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden">Scopers · The whole carrot</h1>
+    <section id="story" aria-label="The whole carrot">
+      <div class="stage">
+        <div class="picture">
+          <video muted playsinline preload="auto" aria-hidden="true" poster={media+"essence-video-seed-1265.webp"}>
+            <source src={media+"essence-whole-carrot.mp4"} />
+            <source src={media+"essence-whole-carrot.webm"} />
+          </video>
+        </div>
+        <div class="words" aria-live="polite">
+          {scenes.map(([name, first, last, copy, time], i) => (
+            <article data-time={time}>
+              <small>0{i+1} / 04　—　{name}</small>
+              <h2>{first}<br/><em>{last}</em></h2>
+              <p>{copy}</p>
+            </article>
+          ))}
+        </div>
+        <nav aria-label="Film chapters">
+          <span>↓　Scroll to cook</span>
+          {scenes.map(([name],i) => <button aria-current={i===0?"step":undefined}>0{i+1}　{name}</button>)}
+        </nav>
+      </div>
+    </section>
+    <section id="food">
+      <small>Scopers　/　169 Main Street, Dundrum</small>
+      <h2>From the kitchen.</h2>
+      <div class="dishes">
+        {dishes.slice(0,3).map(d => <figure><img src={d.image} alt={d.alt} loading="lazy"/><figcaption>{d.name}</figcaption><p>{d.note}</p></figure>)}
+      </div>
+      <footer><a class="pill" href={instagram}>See what’s on today ↗</a><a href={directions}>Get directions ↗</a><a href="#story">Back to top ↑</a></footer>
+    </section>
+  </main>
+  <script>
+    const story = document.querySelector<HTMLElement>("#story")!;
+    const stage = story.querySelector<HTMLElement>(".stage")!;
+    const video = stage.querySelector("video")!;
+    const chapters = [...story.querySelectorAll("article")];
+    const buttons = [...story.querySelectorAll("button")];
+    const times = chapters.map(c => Number(c.dataset.time));
+    const motion = matchMedia("(prefers-reduced-motion: reduce)");
+    let target = times[0];
+    let active = -1;
+    function seek() {
+      if (video.readyState && !video.seeking && Math.abs(video.currentTime-target) > .022)
+        video.currentTime = target;
+    }
+    function update() {
+      const distance = story.offsetHeight-stage.offsetHeight;
+      const progress = Math.max(0, Math.min(1, -story.getBoundingClientRect().top / distance));
+      const position = progress * (times.length - 1);
+      const index = Math.round(position);
+      if (index !== active) {
+        chapters.forEach((c,i) => {
+          c.hidden = i !== index;
+          if(i===index) buttons[i].setAttribute("aria-current","step");
+          else buttons[i].removeAttribute("aria-current");
+        });
+        active = index;
+      }
+      const n = Math.floor(position);
+      target = motion.matches ? times[index] : times[n] + (position-n)*((times[n+1] ?? times[n])-times[n]);
+      seek();
+    }
+    video.addEventListener("loadedmetadata",seek);
+    video.addEventListener("seeked",seek);
+    function fallback() {
+      story.classList.remove("interactive");
+      chapters.forEach(c => c.hidden = false);
+      window.removeEventListener("scroll",update);
+      window.removeEventListener("resize",update);
+      motion.removeEventListener("change",update);
+    }
+    buttons.forEach((button,i) => button.onclick = () => {
+      window.scrollTo({top:story.offsetTop + i*(story.offsetHeight-stage.offsetHeight)/(times.length-1),
+        behavior:motion.matches?"instant":"smooth"});
+    });
+    story.classList.add("interactive");
+    window.addEventListener("scroll",update,{passive:true});
+    window.addEventListener("resize",update);
+    motion.addEventListener("change",update);
+    update();
+    video.addEventListener("error",fallback);
+    if(video.error || video.networkState===3) fallback();
+    video.querySelector("source:last-child")?.addEventListener("error",fallback);
+  </script>
+</body>
+</html>
+<style>
+  *{box-sizing:border-box}
+  html{--ink:#fff5da;--accent:#ff853e;--pad:5vw;--bg:#141414;background:var(--bg);color:var(--ink);font:500 16px "Manrope Variable",sans-serif}
+  html.paper{--ink:#243c29;--accent:#aa4017;--bg:#f6edda}
+  body,h2,figure,p{margin:0}
+  a{color:inherit;text-underline-offset:4px}
+  aside,header,nav,footer{display:flex;align-items:center;justify-content:space-between}
+  aside,header{position:absolute;inset:0 0 auto;z-index:2;padding:0 var(--pad)}
+  aside{background:#272523;color:#fff4db;font-size:12px;height:32px}
+  header{top:32px;height:88px}
+  .brand,figcaption,.paper h2{font:400 2.2rem "Yeseva One",Georgia,serif;letter-spacing:-.05em;text-decoration:none}
+  .pill{border:1px solid;border-radius:4em;padding:12px 21px;text-decoration:none;font-size:14px;font-weight:800}
+  .pill:hover{background:var(--ink);color:var(--bg)}
+  header span,small,nav{font:bold 12px monospace;text-transform:uppercase;letter-spacing:.1em}
+  small{color:var(--accent)}
+  .stage{padding:130px var(--pad) 60px}
+  .interactive{height:360svh}
+  .interactive .stage{position:sticky;top:0;height:100svh;overflow:hidden;display:flex;align-items:center;padding-block:90px}
+  .picture{position:relative;width:55%}
+  video{width:100%;height:100%;object-fit:cover;display:block}
+  .interactive .picture{position:absolute;inset:0 0 0 29%;width:auto}
+  .picture:after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,var(--bg),transparent 40%),linear-gradient(#101010b3,transparent 23%,transparent 73%,#101010dc)}
+  .paper .picture:after{display:none}
+  .paper .interactive .picture{inset:19% 5% 18% 44%;border-radius:50% 50% 4px 4px / 22% 22% 4px 4px;overflow:hidden}
+  .words{position:relative}
+  article{margin:32px 0}
+  h2{font:700 min(9vw,15svh)/1 "Antonio Variable",sans-serif;text-transform:uppercase;letter-spacing:-.055em;margin:.16em 0 .28em}
+  em{color:var(--accent);font-style:normal}
+  .paper h2{font-size:min(6.6vw,11svh);line-height:.98;text-transform:none;margin:.25em 0}
+  p{max-width:32ch;line-height:1.55;font-size:clamp(16px,1.3vw,21px)}
+  nav{display:none;position:absolute;bottom:4%;left:var(--pad);right:var(--pad);gap:2vw}
+  .interactive nav{display:flex}
+  nav span{width:24%}
+  button{font:inherit;text-transform:inherit;text-align:left;background:none;color:inherit;cursor:pointer;flex:1;padding:16px 0;border:none;border-top:2px solid color-mix(in srgb,currentColor 40%,transparent)}
+  button:hover,button[aria-current]{color:var(--accent);border-color:currentColor}
+  #food{background:#f6edda;color:#22241c;padding:8vw var(--pad)}
+  #food small{color:#903911}
+  .dishes{display:grid;grid-template-columns:repeat(3,1fr);gap:2vw;margin:4vw 0}
+  img{width:100%;aspect-ratio:1.2;object-fit:cover}
+  figcaption{font-size:clamp(22px,2vw,36px);margin:14px 0 5px}
+  footer{flex-wrap:wrap;gap:22px;border-top:1px solid;padding-top:24px}
+  footer .pill{background:#22241c;color:#fff5da}
+  @media(max-aspect-ratio:1/1),(max-width:760px){
+    header span,nav span{display:none}
+    header{height:64px}
+    .brand{font-size:28px}
+    .pill{padding:9px 14px}
+    aside{font-size:11px}
+    .interactive .stage{align-items:flex-end;padding-bottom:max(12svh,94px)}
+    .interactive .picture,.paper .interactive .picture{inset:10% 0 40%;border-radius:0}
+    .picture:after{background:linear-gradient(var(--bg),transparent 14%,transparent 72%,var(--bg))}
+    .paper .interactive .picture{inset:13% 5% 46%;border-radius:50% 50% 0 0 / 24% 24% 0 0}
+    article{margin:0}
+    h2,.paper h2{font-size:min(11vw,7.3svh);margin:.2em 0 .3em}
+    .paper h2{font-size:min(8vw,6svh)}
+    br{display:none}
+    em:before{content:" "}
+    p{font-size:15px;max-width:42ch;min-height:4.7em}
+    nav{bottom:40px;font-size:11px}
+    .dishes{grid-template-columns:1fr}
+    .picture{width:100%}
+  }
+  @media(max-height:620px){
+    header{height:56px}
+    header span,nav span{display:none}
+    .brand{font-size:24px}
+    .pill{padding:7px 12px}
+    nav{bottom:30px}
+    .interactive .stage{padding-block:85px 75px}
+    p{font-size:14px;min-height:auto}
+    h2,.paper h2{font-size:8svh}
+    .words{max-width:43vw}
+    .interactive .picture,.paper .interactive .picture{inset:24% 0 22% 46%}
+  }
+</style>
