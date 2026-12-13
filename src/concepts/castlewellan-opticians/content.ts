@@ -30,15 +30,15 @@ export const CO_MEDIA = {
     src: "/media/concepts/castlewellan-opticians/optical-atelier-hero.jpg",
     srcset:
       "/media/concepts/castlewellan-opticians/optical-atelier-hero-640.webp 640w, /media/concepts/castlewellan-opticians/optical-atelier-hero-1265.webp 1265w",
-    alt: "Tortoiseshell, titanium, and cobalt acetate spectacle frames spaced along ash-wood and limestone dispensary shelves in daylight",
-    caption: "Editorial visualisation of the Castlewellan optical dispensary.",
+    alt: "Tortoiseshell, titanium, and cobalt acetate spectacle frames spaced along ash-wood and limestone dispensary shelves in daylight (AI-generated editorial illustration)",
+    caption: "AI-generated editorial illustration of the Castlewellan optical dispensary.",
   },
   lenses: {
     src: "/media/concepts/castlewellan-opticians/colorimeter-lens-craft.jpg",
     srcset:
       "/media/concepts/castlewellan-opticians/colorimeter-lens-craft-640.webp 640w, /media/concepts/castlewellan-opticians/colorimeter-lens-craft-1265.webp 1265w",
-    alt: "Precision optical trial lenses and subtle pastel-tinted glass discs beside a tortoiseshell frame on pale stone",
-    caption: "Editorial visualisation of precision-tinted lenses and optical instruments.",
+    alt: "Precision optical trial lenses and subtle pastel-tinted glass discs beside a tortoiseshell frame on pale stone (AI-generated editorial illustration)",
+    caption: "AI-generated editorial illustration of precision-tinted lenses and optical instruments.",
   },
 } as const;
 
@@ -99,11 +99,19 @@ export const CO_SERVICES: OpticalService[] = [
     includes: "Precision-tinted lenses individually spectrally checked by Cerium.",
     audience: "Reading glare & Meares-Irlen symptoms",
   },
+  {
+    id: "ear-care",
+    label: "Ear Care & Hearing Consultation",
+    price: "Consultation on enquiry",
+    summary: "Independent local ear and hearing care alongside our Castlewellan eye clinics.",
+    includes: "Dedicated ear care appointment at The Lodge; fee and availability confirmed when booking.",
+    audience: "Ear health & hearing checks",
+  },
 ];
 
 export const CO_MAP_MARKERS = [
-  { name: "Castlewellan Park", lon: -5.9592, lat: 54.2581, note: "2 min drive", side: "l" as const },
-  { name: "Newcastle", lon: -5.8897, lat: 54.2121, note: "8 min drive", side: "r" as const },
+  { name: "Dundrum", lon: -5.8442, lat: 54.2595, note: "6 min drive", side: "r" as const },
+  { name: "Newcastle", lon: -5.8897, lat: 54.2121, note: "8 min drive", side: "b" as const },
   { name: "Clough", lon: -5.8368, lat: 54.2908, note: "8 min drive", side: "r" as const },
-  { name: "Rathfriland", lon: -6.1592, lat: 54.2367, note: "18 min drive", side: "l" as const },
+  { name: "Rathfriland", lon: -6.1592, lat: 54.2367, note: "18 min drive", side: "r" as const },
 ];

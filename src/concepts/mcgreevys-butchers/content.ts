@@ -10,16 +10,16 @@ export interface McGreevyMenuItem {
 export const MG_CONTACT = {
   businessName: "McGreevy's Butchers, Deli & Bakery",
   shortName: "McGreevy's",
-  address: "Unit 2, Ballymote Centre, 40 Killough Road, Downpatrick, BT30 7UG",
+  address: "Unit 2, Ballymote Centre, 40 Killough Road, Downpatrick, BT30 6PY",
   town: "Downpatrick",
-  postcode: "BT30 7UG",
+  postcode: "BT30 6PY",
   phone: "028 4461 7163",
   phoneHref: "tel:+442844617163",
   butcherHours: "09:00 to 17:30",
   cafeHours: "08:30 to 16:00",
-  lat: 54.2565,
-  lon: -5.623503,
-  mapHref: "https://www.google.com/maps/search/?api=1&query=Ballymote+Centre+40+Killough+Road+Downpatrick+BT30+7UG",
+  lat: 54.31519,
+  lon: -5.709016,
+  mapHref: "https://www.google.com/maps/search/?api=1&query=Ballymote+Centre+40+Killough+Road+Downpatrick+BT30+6PY",
 } as const;
 
 export const MG_MEDIA = {
@@ -27,15 +27,15 @@ export const MG_MEDIA = {
     src: "/media/concepts/mcgreevys-butchers/butcher-bakery-counter-hero.jpg",
     srcset:
       "/media/concepts/mcgreevys-butchers/butcher-bakery-counter-hero-640.webp 640w, /media/concepts/mcgreevys-butchers/butcher-bakery-counter-hero-1265.webp 1265w",
-    alt: "Oak butcher block with dry-aged beef, rosemary sprigs, Irish wheaten bread, and flaky golden sausage rolls in morning light",
-    caption: "Editorial visualisation of the butcher, bakery, and deli counters.",
+    alt: "Oak butcher block with dry-aged beef, rosemary sprigs, Irish wheaten bread, and flaky golden sausage rolls in morning light (AI-generated editorial illustration)",
+    caption: "AI-generated editorial illustration of the butcher, bakery, and deli counters.",
   },
   cafe: {
     src: "/media/concepts/mcgreevys-butchers/morning-cafe-plate.jpg",
     srcset:
       "/media/concepts/mcgreevys-butchers/morning-cafe-plate-640.webp 640w, /media/concepts/mcgreevys-butchers/morning-cafe-plate-1265.webp 1265w",
-    alt: "Freshly baked scones with butter and jam beside a coffee and toasted steak ciabatta on a timber table",
-    caption: "Editorial visualisation of morning scones and café lunch plates.",
+    alt: "Freshly baked scones with butter and jam beside a coffee and toasted steak ciabatta on a timber table (AI-generated editorial illustration)",
+    caption: "AI-generated editorial illustration of morning scones and café lunch plates.",
   },
 } as const;
 
@@ -186,8 +186,8 @@ export const MG_VOICES = [
 ];
 
 export const MG_MAP_MARKERS = [
-  { name: "Downpatrick", lon: -5.7147, lat: 54.3283, note: "Town centre", side: "l" as const },
-  { name: "Killough", lon: -5.6408, lat: 54.2535, note: "6 min south", side: "b" as const },
-  { name: "Ardglass", lon: -5.6097, lat: 54.2608, note: "10 min coast", side: "r" as const },
-  { name: "Strangford", lon: -5.5553, lat: 54.3712, note: "15 min drive", side: "r" as const },
+  { name: "Downpatrick", lon: -5.718, lat: 54.329, note: "4 min town centre", side: "t" as const },
+  { name: "Killough", lon: -5.6408, lat: 54.2535, note: "10 min south", side: "l" as const },
+  { name: "Ardglass", lon: -5.6097, lat: 54.2608, note: "12 min coast", side: "r" as const },
+  { name: "Strangford", lon: -5.5553, lat: 54.3712, note: "15 min drive", side: "l" as const },
 ];

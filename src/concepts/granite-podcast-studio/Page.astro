@@ -30,7 +30,7 @@ import "./styles.css";
     <section class="rail mix">
       <div class="intro">
         <p class="eyebrow">
-          <i></i> Newry &nbsp; / &nbsp; Studio hire
+          <i aria-hidden="true"></i> Newry &nbsp; / &nbsp; Studio hire
         </p>
         <h1>
           Take the
@@ -56,7 +56,7 @@ import "./styles.css";
             src="/media/concepts/granite-podcast-studio/hero.jpg"
             width="620"
             height="620"
-            alt="Black microphone lit in violet against acoustic slats"
+            alt="Black microphone lit in violet against acoustic slats (AI-generated scene)"
             loading="eager"
             fetchpriority="high"
           />
@@ -105,11 +105,11 @@ import "./styles.css";
         <div class="fields">
           <label>
             Recording hours
-            <input type="number" id="record" required value="1" min="1" max="48" />
+            <input type="number" id="record" required value="1" min="1" max="48" step="0.5" />
           </label>
           <label>
             Editing hours
-            <input type="number" id="edit" required value="0" min="0" max="100" />
+            <input type="number" id="edit" required value="0" min="0" max="100" step="0.5" />
           </label>
         </div>
         <label>
@@ -145,6 +145,7 @@ import "./styles.css";
   <script>
     import { enquiryPlanner } from "../_shell/enquiry-planner";
     import { business, options } from "./content";
+    const money = (amount: number) => (Number.isInteger(amount) ? String(amount) : amount.toFixed(2));
     enquiryPlanner(business.email, "Studio session", (value) => {
       const format = options[Number(value("format"))];
       const record = Number(value("record")) * format.rate,
@@ -157,13 +158,13 @@ import "./styles.css";
           " in studio\nRecording (" +
           value("record") +
           "h) £" +
-          record +
+          money(record) +
           " + editing (" +
           value("edit") +
           "h) £" +
-          edit +
+          money(edit) +
           "\n£" +
-          (record + edit) +
+          money(record + edit) +
           " excluding VAT",
         question: "Can we check available slots and the time needed for editing?",
       };

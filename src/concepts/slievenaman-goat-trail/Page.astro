@@ -55,7 +55,7 @@ import "./styles.css";
               src="/media/concepts/slievenaman-goat-trail/hero.jpg"
               width="620"
               height="620"
-              alt="Curious young goat leaning towards the camera in a meadow"
+              alt="Curious young goat leaning towards the camera in a meadow (AI-generated scene)"
               loading="eager"
               fetchpriority="high"
             />
@@ -114,6 +114,12 @@ import "./styles.css";
           <span class="detail" role="status"></span>
         </div>
         <a href="https://www.slievenamanfarm.com/book-online">Check farm dates ↗</a>
+        <noscript>
+          <p class="detail">
+            Call <a href={business.phoneHref}>{business.phone}</a> to arrange a school or outdoor visit, or{" "}
+            <a href="https://www.slievenamanfarm.com/book-online">book farm dates online ↗</a>.
+          </p>
+        </noscript>
       </div>
     </section>
   </main>
@@ -145,17 +151,20 @@ import "./styles.css";
         return;
       }
       const farm = value("trip") === "At Slievenaman";
-      const total = Number(value("adults")) + Number(value("kids"));
+      const adults = Number(value("adults"));
+      const kids = Number(value("kids"));
+      const total = adults + kids;
+      const when = value("when").trim() || "Dates flexible";
       output.textContent =
         value("trip") +
         " · " +
         total +
-        " visitors (" +
-        value("adults") +
-        " adults, " +
-        value("kids") +
-        " children) · " +
-        (value("when") || "Dates flexible") +
+        (total === 1 ? " visitor (" : " visitors (") +
+        adults +
+        (adults === 1 ? " adult, " : " adults, ") +
+        kids +
+        (kids === 1 ? " child) · " : " children) · ") +
+        when +
         "\n" +
         (farm
           ? "Check the goat walk and barn calendar. Ask about ages and footwear before visiting."

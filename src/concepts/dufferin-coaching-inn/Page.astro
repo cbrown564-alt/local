@@ -100,7 +100,7 @@ import "./styles.css";
                 </div>
               </fieldset>
               <div class="dc-field">
-                <label for="dc-rooms-count">Bedrooms needed (1 to 7 en-suite rooms)</label>
+                <label for="dc-rooms-count">Bedrooms needed (1 to 7): <span data-dc-rooms-val>1 bedroom</span></label>
                 <input id="dc-rooms-count" type="range" min="1" max="7" value="1" data-dc-rooms />
               </div>
             </div>
@@ -135,15 +135,15 @@ import "./styles.css";
             <dl>
               <div>
                 <dt>Selection</dt>
-                <dd data-dc-out-selection>2 Nights B&amp;B + Dufferin Arms Meal Voucher</dd>
+                <dd data-dc-out-selection>2 Nights B&amp;B with Dufferin Arms Meal Voucher</dd>
               </div>
               <div>
                 <dt>Published guide</dt>
-                <dd data-dc-out-rate>£279 direct package (subject to dates)</dd>
+                <dd data-dc-out-rate>£279 direct break per room (phone for availability)</dd>
               </div>
               <div>
                 <dt>Capacity / rooms</dt>
-                <dd data-dc-out-cap>1 en-suite bedroom, locally sourced breakfast included</dd>
+                <dd data-dc-out-cap>1 en-suite bedroom (of 7), locally sourced breakfast included</dd>
               </div>
               <div>
                 <dt>Next step</dt>
@@ -181,8 +181,8 @@ import "./styles.css";
               <img
                 src={DC_MEDIA.suite.src}
                 alt={DC_MEDIA.suite.alt}
-                width="1200"
-                height="900"
+                width="1600"
+                height="1200"
                 loading="lazy"
                 decoding="async"
               />
@@ -243,7 +243,7 @@ import "./styles.css";
               address={DC_CONTACT.address}
               lon={DC_CONTACT.lon}
               lat={DC_CONTACT.lat}
-              spanKm={16}
+              spanKm={17}
               showFerry={true}
               markers={DC_MAP_MARKERS}
               mapHref={DC_CONTACT.mapHref}
@@ -300,6 +300,7 @@ import "./styles.css";
       const stayBox = root.querySelector("[data-dc-stay]");
       const hallBox = root.querySelector("[data-dc-hall]");
       const roomsRange = root.querySelector("[data-dc-rooms]");
+      const roomsVal = root.querySelector("[data-dc-rooms-val]");
       const guestsRange = root.querySelector("[data-dc-guests]");
       const guestsVal = root.querySelector("[data-dc-guests-val]");
       const blockCheck = root.querySelector("[data-dc-block]");
@@ -323,6 +324,7 @@ import "./styles.css";
         const s = state();
         if (stayBox) stayBox.hidden = s.mode !== "stay";
         if (hallBox) hallBox.hidden = s.mode !== "hall";
+        if (roomsVal) roomsVal.textContent = `${s.rooms} ${s.rooms === 1 ? "bedroom" : "bedrooms"}`;
         if (guestsVal) guestsVal.textContent = String(s.guests);
 
         if (s.mode === "stay") {
@@ -340,7 +342,7 @@ import "./styles.css";
                 : "Best direct rate confirmed by phone";
           }
           if (outCap) {
-            outCap.textContent = `${s.rooms} of 7 en-suite ${s.rooms === 1 ? "bedroom" : "bedrooms"}, locally sourced breakfast included`;
+            outCap.textContent = `${s.rooms} en-suite ${s.rooms === 1 ? "bedroom" : "bedrooms"} (of 7), locally sourced breakfast included`;
           }
         } else {
           if (outHeading) outHeading.textContent = "Dufferin Hall celebration summary";

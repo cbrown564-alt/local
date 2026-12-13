@@ -53,7 +53,7 @@ import "./styles.css";
             src="/media/concepts/newcastle-community-cinema/hero.jpg"
             width="620"
             height="620"
-            alt="Projector light over rows of red velvet seats"
+            alt="Projector light over rows of red velvet seats (AI-generated scene)"
             loading="eager"
             fetchpriority="high"
           />
@@ -89,11 +89,11 @@ import "./styles.css";
         <div class="fields">
           <label>
             Hire hours
-            <input type="number" id="hours" required value="3" min="1" max="24" />
+            <input type="number" id="hours" required value="3" min="1" max="24" step="0.5" />
           </label>
           <label>
             People expected
-            <input type="number" id="people" required value="30" min="1" max="1000" />
+            <input type="number" id="people" required value="30" min="1" max="250" />
           </label>
         </div>
         <label>
@@ -131,13 +131,21 @@ import "./styles.css";
     enquiryPlanner(business.email, "St Mary’s Hall hire", (value) => {
       const event = options[+value("event")];
       const hours = +value("hours");
+      const people = +value("people");
+      const capacityNote =
+        people > 70
+          ? "Larger groups depend on the hall layout — check suitability with us when booking."
+          : "";
       return {
         summary: [
-          event.name + " · " + value("people") + " people",
+          event.name + " · " + people + (people === 1 ? " person" : " people"),
           event.kit,
           value("when") || "Date flexible",
           hours + " h × £18.50 = from £" + (hours * 18.5).toFixed(2) + " before extras.",
-        ].join("\n"),
+          capacityNote,
+        ]
+          .filter(Boolean)
+          .join("\n"),
         question: "Can you confirm capacity, availability and the full hire charge?",
       };
     });

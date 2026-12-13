@@ -88,14 +88,15 @@ onto single-focus venues.
 
 ## 5. Structural invariants (enforced by automated checks)
 
-These recurring CSS/JS defects are checked automatically:
+These recurring CSS/JS/media defects are checked automatically by
+`tools/check/check-concept-craft.mjs`:
 
 1. **Defeat the `concept-shell.css` header flex-shrink trap & `1fr auto 1fr` clip trap:**
    `src/concepts/_shell/concept-shell.css` applies
    `:where(body.concept-page) > :where(header) { display: flex; justify-content: space-between; }`.
-   Whenever `<header>` wraps a single inner container (`.xx-wrap` or
-   `.xx-header-inner`), explicitly set `display: block;` on the header class
-   and give the inner container a definite `width: min(var(--max), calc(100% - gutter * 2))`.
+   Whenever `<header>` (with or without a class) wraps a single inner container
+   (`.xx-wrap` or `.xx-header-inner`), explicitly set `display: block;` on the
+   header and give the inner container a definite `width: min(var(--max), calc(100% - gutter * 2))`.
    Prefer `display: flex; justify-content: space-between;` over
    `grid-template-columns: 1fr auto 1fr` inside `.xx-header-inner` so wide brand
    or action groups never push nav CTAs off-screen at `1024px`–`1150px` laptop widths.
@@ -103,16 +104,36 @@ These recurring CSS/JS defects are checked automatically:
    On hero overlays (`class="xx-wrap xx-hero-inner"`), a later rule setting
    `width: 100%` silently cancels the `1240px` rail and pushes hero text flush
    against the left viewport edge.
-3. **Explicit `font-family` on `<h1>`:**
+3. **Explicit `font-family` on `<h1>` & true `ital` axis for `<em>`:**
    `global.css` sets a default display font on headings. Every concept's hero
-   `h1` must declare its own `font-family` token explicitly.
+   `h1` must declare its own `font-family` token explicitly, and any hero `<h1>`
+   using `<em>` italic emphasis must load the `ital` axis in its Google Fonts URL
+   so browsers never synthesise faux-oblique type.
 4. **Enquiry event bus uses `window`:**
    Dispatch `mm:enquiry` on `window.dispatchEvent(ev)`, never `document.dispatchEvent(ev)`.
+5. **No hidden inputs without `:focus-visible`:**
+   Whenever `styles.css` hides `<input>` controls with `opacity: 0` for custom
+   radios/checkboxes, it must declare a visible `:focus-visible` rule on the
+   adjacent control so keyboard navigation stays legible.
+6. **Retired single-chassis `visitor-tools.css` & `620×620` sliced-sheet patterns (Wave 19+):**
+   `src/concepts/_shell/visitor-tools.css` (`body.vt`) is **retired and frozen**
+   to the 18 grandfathered Wave 17–18 concepts (Royal County Down Golf Club and
+   Killeavy Castle Estate were elevated off it on 13 December 2026). All new
+   concepts must combine the best of Waves 16–18:
+   - **Keep from Waves 17–18:** crisp above-the-fold hero art direction, early
+     replayable Overture contact enrichment, and a Playwright E2E journey test
+     script (`tools/test/test-wave<N>.mjs`) exercising every `/concepts/` and
+     `/for/` route.
+   - **Restore from Wave 16:** bespoke per-concept multi-section layouts (`>= 3`
+     tailored `<section>` bands, never a shared chassis), and high-resolution
+     multi-image budgets (`>= 2` distinct image scenes per concept with hero
+     masters `>= 1000px` wide — recommended `1600px` master + `1265w`/`640w`
+     WebP derivatives; never `620×620` sliced contact sheets).
 
 ## 6. Verification workflow before pushing
 
 ```bash
-pnpm test:craft          # Fast static guard (home.astro + Page.astro) + portfolio typography mix
+pnpm test:craft          # Fast static guard (home.astro + Page.astro, retired chassis, media budget, italic axis, focus-visible) + portfolio typography mix
 pnpm test                # Build + 8 suites: request, guest-voice, craft, public-boundary, provenance, og, reviews, prose-counts
 pnpm audit:renders       # Headless Chromium check (0px desktop/mobile overflow, rails, <mark> overlap, 0 errors)
 pnpm test:cloudflare     # Workers runtime suite

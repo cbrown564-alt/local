@@ -21,7 +21,7 @@ const lunchItems = MG_MENU.filter((m) => m.section === "lunch");
   bodyClass="concept-page mg-page"
   businessName={MG_CONTACT.businessName}
   town={MG_CONTACT.town}
-  bannerNote="The counter and café photography are AI-generated editorial visualisations standing in until shop photography is supplied. Menu prices reflect the live website; orders are confirmed by phone on 028 4461 7163."
+  bannerNote="AI-generated editorial illustrations of the butcher, bakery, and deli counters stand in until shop photography is supplied. Menu prices reflect the live website; orders are confirmed by phone on 028 4461 7163."
 >
   <header class="mg-header">
     <div class="mg-header-inner">
@@ -58,7 +58,7 @@ const lunchItems = MG_MENU.filter((m) => m.section === "lunch");
       </figure>
       <div class="mg-wrap mg-hero-inner">
         <h1 id="mg-hero-title">
-          Locally sourced cuts, warm scones, and <mark>Downpatrick lunches.</mark>
+          Locally sourced cuts, warm scones, and<br /><mark>Downpatrick lunches.</mark>
         </h1>
         <p class="mg-hero-lead">
           Four counters under one roof at Ballymote Centre on the Killough Road: traditional family butchery, hot breakfast and deli café, and in-house baking.
@@ -189,8 +189,8 @@ const lunchItems = MG_MENU.filter((m) => m.section === "lunch");
               <img
                 src={MG_MEDIA.cafe.src}
                 alt={MG_MEDIA.cafe.alt}
-                width="1200"
-                height="900"
+                width="1600"
+                height="1200"
                 loading="lazy"
                 decoding="async"
               />
@@ -245,7 +245,7 @@ const lunchItems = MG_MENU.filter((m) => m.section === "lunch");
             address={MG_CONTACT.address}
             lon={MG_CONTACT.lon}
             lat={MG_CONTACT.lat}
-            spanKm={14}
+            spanKm={15}
             markers={MG_MAP_MARKERS}
             mapHref={MG_CONTACT.mapHref}
             caption="Unit 2, Ballymote Centre on the Killough Road, serving Downpatrick and the Lecale peninsula."
@@ -352,6 +352,14 @@ const lunchItems = MG_MENU.filter((m) => m.section === "lunch");
 
       root.querySelector("[data-mg-prepare]")?.addEventListener("click", () => {
         const { rows, total, note } = render();
+        if (rows.length === 0 && !note) {
+          if (statusEl) {
+            statusEl.textContent =
+              "Pick at least one café item or add a butcher counter note before preparing your slip.";
+          }
+          return;
+        }
+        if (statusEl) statusEl.textContent = "";
         const lines = [
           "McGreevy's collection list (Ballymote Centre, Downpatrick):",
           ...rows.map((r) => `- ${r.qty} x ${r.name} (£${r.sub.toFixed(2)})`),

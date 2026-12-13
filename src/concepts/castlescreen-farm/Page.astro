@@ -39,7 +39,7 @@ import "./styles.css";
             src="/media/concepts/castlescreen-farm/hero.jpg"
             width="620"
             height="620"
-            alt="Black cow standing in long grass above rolling fields"
+            alt="Black cow standing in long grass above rolling fields (AI-generated scene)"
             loading="eager"
             fetchpriority="high"
           />
@@ -58,7 +58,7 @@ import "./styles.css";
           roast.
         </p>
         <a class="action" href="#shop">
-          Visit the farm shop ↓
+          Visit the farm shop <span aria-hidden="true">↓</span>
         </a>
       </div>
     </section>
@@ -146,6 +146,13 @@ import "./styles.css";
     enquiryPlanner(business.email, "Private butchery", (value) => {
       const grams = Number(value("weight")) * 1000,
         size = Number(value("pack"));
+      if (size > grams)
+        return {
+          blocked: true,
+          summary: "Choose a pack size smaller than the total weight.",
+          question: "",
+        };
+      const packs = Math.floor(grams / size);
       const leftover = grams % size;
       return {
         summary:
@@ -153,8 +160,8 @@ import "./styles.css";
           " · " +
           value("weight") +
           " kg to pack\n" +
-          Math.floor(grams / size) +
-          " full packs of " +
+          packs +
+          (packs === 1 ? " full pack of " : " full packs of ") +
           size +
           " g" +
           (leftover ? " + " + leftover + " g left over" : "") +

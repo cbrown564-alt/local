@@ -154,9 +154,16 @@ function initEnquirySheet() {
 
   copyBtn.addEventListener("click", async () => {
     if (!currentPayload) return;
-    const text = `To: ${currentPayload.to}\nSubject: ${currentPayload.subject}\n\n${currentPayload.body}`;
+    const text = currentPayload.to
+      ? `To: ${currentPayload.to}\nSubject: ${currentPayload.subject}\n\n${currentPayload.body}`
+      : `${currentPayload.subject ? `${currentPayload.subject}\n\n` : ""}${currentPayload.body || ""}`.trim();
     const ok = await writeClipboard(text);
-    reportCopyState(copyBtn, statusEl, ok, "Copied message & email address");
+    reportCopyState(
+      copyBtn,
+      statusEl,
+      ok,
+      currentPayload.to ? "Copied message & email address" : "Copied note to clipboard",
+    );
   });
 
   dialog.addEventListener("close", () => {
@@ -164,22 +171,40 @@ function initEnquirySheet() {
     statusEl.textContent = "";
   });
 
-  const firstPhone = document.querySelector<HTMLAnchorElement>('main a[href^="tel:"], header a[href^="tel:"]');
+  const firstPhone = document.querySelector<HTMLAnchorElement>(
+    'main a[href^="tel:"], header a[href^="tel:"], footer a[href^="tel:"]',
+  );
 
   window.addEventListener("mm:enquiry", ((event: CustomEvent<EnquiryDetail>) => {
     const detail = event.detail;
-    if (!detail?.to) return;
+    if (!detail?.to && !detail?.body && !detail?.url) return;
     event.preventDefault();
 
+    const isEmail = Boolean(detail.to);
     const url =
       detail.url ||
-      `mailto:${detail.to}?subject=${encodeURIComponent(detail.subject || "Enquiry")}&body=${encodeURIComponent(detail.body || "")}`;
+      (isEmail
+        ? `mailto:${detail.to}?subject=${encodeURIComponent(detail.subject || "Enquiry")}&body=${encodeURIComponent(detail.body || "")}`
+        : "");
     currentPayload = { ...detail, url };
 
-    toEl.textContent = detail.to;
+    const telDisplay = !isEmail && url.startsWith("tel:") ? url.replace(/^tel:/, "") : "";
+    toEl.textContent = detail.to || telDisplay || "Prepared note";
     subjEl.textContent = detail.subject || "Enquiry";
     prevEl.textContent = detail.body || "";
-    mailLink.href = url;
+    if (url) {
+      mailLink.hidden = false;
+      mailLink.href = url;
+      mailLink.textContent = isEmail
+        ? "Open in Mail app →"
+        : url.startsWith("tel:")
+          ? "Call to place order →"
+          : "Continue →";
+    } else {
+      mailLink.hidden = true;
+      mailLink.removeAttribute("href");
+    }
+    copyBtn.textContent = isEmail ? "Copy message & address" : "Copy note";
     statusEl.textContent = "";
 
     if (firstPhone) {
@@ -213,7 +238,9 @@ function initMobileNavAndDock() {
     navLinks.push({ href, label });
   });
 
-  const telLink = document.querySelector<HTMLAnchorElement>('header a[href^="tel:"], main a[href^="tel:"]');
+  const telLink = document.querySelector<HTMLAnchorElement>(
+    'header a[href^="tel:"], main a[href^="tel:"], footer a[href^="tel:"]',
+  );
   const mapLink = document.querySelector<HTMLAnchorElement>('main a[href*="google.com/maps"]');
   const primarySection =
     document.querySelector<HTMLElement>("#enquire, #survey, #rates, #ticket, #book, #vouchers, #visit") ||
@@ -225,7 +252,7 @@ function initMobileNavAndDock() {
     const drawerId = "mm-mobile-drawer";
     const businessName =
       header.querySelector("[class*='brand'] strong, .yw-wordmark")?.textContent?.trim() ||
-      document.title.split("—")[0]?.trim() ||
+      document.title.split(/[—|]/)[0]?.trim() ||
       "Menu";
 
     const openBtn = document.createElement("button");

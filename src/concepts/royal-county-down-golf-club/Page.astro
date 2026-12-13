@@ -1,165 +1,456 @@
 ---
 import ConceptLayout from "../_shell/ConceptLayout.astro";
-import { business, options } from "./content";
-import "../_shell/visitor-tools.css";
+import LocalAreaMap from "../_shell/LocalAreaMap.astro";
+import { business, options, rcdExtras, rcdHandbook, rcdImages, rcdMapMarkers } from "./content";
 import "./styles.css";
 ---
 
 <ConceptLayout
-  title="Royal County Down Golf Club | Visitor days & green fees, Newcastle"
+  title="Royal County Down Golf Club — Visitor links, 2027 green fees & heritage, Newcastle"
   slug="royal-county-down-golf-club"
-  bodyClass="concept-page vt royal-county-down-golf-club"
+  bodyClass="concept-page rcd-page"
   businessName={business.name}
   town={business.town}
-  fontHref="https://fonts.googleapis.com/css2?family=Newsreader:wght@500;600;700&family=Work+Sans:wght@400;500;600;700&display=swap"
-  bannerNote="AI-generated scene for illustration only. Imagined landscape, not a particular hole. No tee times are reserved."
+  bannerNote="AI-generated editorial illustrations of the Mourne links landscape (imagined holes, not specific holes). Visitor fees reflect published 2027 rates; no tee times are held."
 >
-  <header>
-    <div class="rail mast-inner">
-      <a href="#top" class="brand">
-        <strong>Royal County Down</strong>
+  <header class="rcd-header">
+    <div class="rcd-wrap rcd-header-inner">
+      <a href="#top" class="rcd-brand">
+        <strong>{business.shortName}</strong>
+        <span>Est. {business.founded} · {business.town}</span>
       </a>
-      <nav aria-label="Primary">
-        <a href="#enquire">Visitor fees</a>
-        <a href="#arrival">Arrival</a>
-        <a href="#contact">Contact</a>
+      <nav class="rcd-nav" aria-label="Primary">
+        <a href="#courses">The Links</a>
+        <a href="#enquire">Visitor Planner</a>
+        <a href="#arrival">First Tee &amp; Dress</a>
+        <a href="#visit">Find the Club</a>
       </nav>
+      <div class="rcd-header-actions">
+        <a class="rcd-phone-link" href={business.phoneHref}>{business.phone}</a>
+        <a class="rcd-header-cta" href="#enquire">Plan a round</a>
+      </div>
     </div>
   </header>
+
   <main id="top">
-    <section class="links">
-      <figure class="photo">
+    <section class="rcd-hero" aria-label="Royal County Down Golf Club">
+      <figure class="rcd-hero-media photo">
         <picture>
           <source
             type="image/webp"
-            srcset="/media/concepts/royal-county-down-golf-club/hero-623.webp 623w, /media/concepts/royal-county-down-golf-club/hero-1246.webp 1246w"
+            srcset={`${rcdImages.hero.webp640} 640w, ${rcdImages.hero.webp1265} 1265w`}
             sizes="100vw"
           />
           <img
-            src="/media/concepts/royal-county-down-golf-club/hero.jpg"
-            width="1246"
-            height="620"
-            alt="A pin on a coastal green between dunes at sunset"
+            src={rcdImages.hero.jpg}
+            width="1600"
+            height="900"
+            alt={rcdImages.hero.alt}
             loading="eager"
             fetchpriority="high"
           />
         </picture>
-        <figcaption>AI illustration</figcaption>
+        <figcaption class="rcd-hero-caption">{rcdImages.hero.caption}</figcaption>
       </figure>
-      <div class="rail intro">
-        <p class="eyebrow">Newcastle · County Down</p>
-        <h1>
-          Between the
-          <br />
-          dunes and sea.
-        </h1>
-        <p>
-          Two links at the foot of the Mournes. Find a visitor day and work out your green fees before you
-          enquire.
-        </p>
-        <a class="action" href="#enquire">
-          Plan a round <span aria-hidden="true">↓</span>
-        </a>
+
+      <div class="rcd-wrap">
+        <div class="rcd-hero-content">
+          <p class="rcd-eyebrow">Founded {business.founded} · {business.town}, {business.county}</p>
+          <h1>
+            Between the dunes
+            <br />
+            <em>and Dundrum Bay.</em>
+          </h1>
+          <p class="rcd-hero-lead">
+            Two links courses shaped by Old Tom Morris and Harry Colt beneath Slieve Donard. Check 2027
+            visitor days, green fees, caddie allowances, and first-tee requirements before submitting your
+            official club request.
+          </p>
+          <div class="rcd-hero-cta-row">
+            <a class="rcd-btn-primary" href="#enquire">
+              Plan a 2027 round <span aria-hidden="true">↓</span>
+            </a>
+            <a class="rcd-btn-ghost" href={business.enquiryUrl}>Official tee time request ↗</a>
+          </div>
+        </div>
       </div>
     </section>
-    <section id="enquire" class="rail band pair">
-      <div class="stack">
-        <p class="eyebrow">19 April – 15 October 2027</p>
-        <h2>Visitor days</h2>
-        <div class="ledger">
-          {options.map((o) => (
-            <div>
-              <strong>
-                {o.name} · £{o.fee}
-              </strong>
-              <span>{o.days.join(", ")}</span>
+
+    <section class="rcd-facts-band" aria-label="Club overview">
+      <div class="rcd-wrap">
+        <dl class="rcd-facts-grid">
+          <div class="rcd-fact">
+            <dt>Founded</dt>
+            <dd>1889 · Old Tom Morris</dd>
+          </div>
+          <div class="rcd-fact">
+            <dt>Championship Links</dt>
+            <dd>Par 71 · £495</dd>
+          </div>
+          <div class="rcd-fact">
+            <dt>Annesley Links</dt>
+            <dd>Par 66 · £150</dd>
+          </div>
+          <div class="rcd-fact">
+            <dt>2027 Visitor Season</dt>
+            <dd>{business.seasonLabel}</dd>
+          </div>
+        </dl>
+      </div>
+    </section>
+
+    <section class="rcd-band" id="courses">
+      <div class="rcd-wrap">
+        <div class="rcd-section-head">
+          <p class="rcd-eyebrow rcd-eyebrow--dark">Thirty-six holes of coastal links</p>
+          <h2>Two courses shaped by sand, wind, and the Mournes.</h2>
+          <p>
+            Laid out in 1889 along the crescent of Dundrum Bay, Royal County Down pairs one of golf’s
+            sternest championship tests with the nimble, strategy-rich Annesley Links.
+          </p>
+        </div>
+
+        <div class="rcd-courses-layout">
+          <div class="rcd-course-cards">
+            {options.map((course) => (
+              <article class="rcd-course-card">
+                <div class="rcd-course-top">
+                  <h3>{course.name}</h3>
+                  <span class="rcd-fee-pill">£{course.fee} visitor fee</span>
+                </div>
+                <ul class="rcd-course-specs">
+                  <li>{course.par}</li>
+                  <li>{course.yardage}</li>
+                  <li>{course.architects}</li>
+                </ul>
+                <p>{course.summary}</p>
+                <p class="rcd-course-days">
+                  <strong>Visitor days ({business.seasonLabel}):</strong> {course.days.join(", ")}
+                </p>
+              </article>
+            ))}
+          </div>
+
+          <figure class="rcd-plate">
+            <picture>
+              <source
+                type="image/webp"
+                srcset={`${rcdImages.detail.webp640} 640w, ${rcdImages.detail.webp1265} 1265w`}
+                sizes="(max-width: 920px) 100vw, 44vw"
+              />
+              <img
+                src={rcdImages.detail.jpg}
+                width="1600"
+                height="1200"
+                alt={rcdImages.detail.alt}
+                loading="lazy"
+              />
+            </picture>
+            <figcaption>{rcdImages.detail.caption}</figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <section class="rcd-band rcd-band--alt" id="enquire">
+      <div class="rcd-wrap">
+        <div class="rcd-planner-grid">
+          <div class="rcd-planner-aside">
+            <div class="rcd-section-head" style="margin-bottom: 0;">
+              <p class="rcd-eyebrow rcd-eyebrow--dark">{business.seasonLabel}</p>
+              <h2>Visitor day &amp; round estimator</h2>
+              <p>
+                Check whether your target date falls on a visitor day for Championship or Annesley —
+                Tuesday visitor play is on the Championship Links only — and prepare a clean enquiry for
+                Reservations.
+              </p>
             </div>
+
+            <dl class="rcd-rate-list">
+              {options.map((o) => (
+                <div class="rcd-rate-row">
+                  <dt>{o.name}</dt>
+                  <dd>
+                    <strong>£{o.fee}</strong> · {o.days.join(", ")}
+                  </dd>
+                </div>
+              ))}
+              {rcdExtras.map((extra) => (
+                <div class="rcd-rate-row">
+                  <dt>{extra.label}</dt>
+                  <dd>
+                    <strong>£{extra.rate}</strong> · {extra.unit}
+                  </dd>
+                </div>
+              ))}
+            </dl>
+
+            <div class="rcd-aside-links">
+              <a href={business.phoneHref}>Reservations · {business.phone}</a>
+              <a href={business.enquiryUrl}>Official tee time request and terms →</a>
+            </div>
+          </div>
+
+          <div class="rcd-planner-box" data-planner hidden>
+            <label class="rcd-field">
+              Course
+              <select id="links">
+                {options.map((o, i) => (
+                  <option value={i}>{o.name}</option>
+                ))}
+              </select>
+            </label>
+
+            <div class="rcd-fields">
+              <label class="rcd-field">
+                Preferred date
+                <input type="date" id="date" required min="2027-04-19" max="2027-10-15" value="2027-04-19" />
+              </label>
+              <label class="rcd-field">
+                Golfers (1–16)
+                <input type="number" id="golfers" required value="2" min="1" max="16" />
+              </label>
+            </div>
+
+            <fieldset class="rcd-extras-fieldset">
+              <legend>Optional caddie &amp; Pro Shop guide allowance</legend>
+              <label class="rcd-check-row">
+                <input type="checkbox" id="opt-forecaddie" />
+                <span>
+                  Include 1 forecaddie per four-ball (£120 each, paid separately in cash)
+                  <small>Official visitor bookings allow for at least one forecaddie per group.</small>
+                </span>
+              </label>
+              <label class="rcd-check-row">
+                <input type="checkbox" id="opt-clubs" />
+                <span>
+                  Include club hire for each golfer (£70 per set · Pro Shop)
+                </span>
+              </label>
+              <label class="rcd-check-row">
+                <input type="checkbox" id="opt-trolley" />
+                <span>
+                  Include electric trolley for each golfer (£40 each · Pro Shop)
+                </span>
+              </label>
+            </fieldset>
+
+            <p class="rcd-note">
+              Checks published 2027 visitor days only. Live tee-time availability is confirmed directly by
+              the Reservations office.
+            </p>
+
+            <output class="rcd-output" aria-live="polite"></output>
+
+            <button class="rcd-btn-deep" type="button" data-review>
+              Review enquiry <span aria-hidden="true">→</span>
+            </button>
+            <p class="rcd-note">
+              Review and copy your enquiry or open it in your email app. Nothing is sent automatically.
+            </p>
+          </div>
+          <noscript>
+            <p class="rcd-note">
+              <a href={`mailto:${business.email}`}>Email {business.email}</a> or call{" "}
+              <a href={business.phoneHref}>{business.phone}</a> to enquire.
+            </p>
+          </noscript>
+        </div>
+      </div>
+    </section>
+
+    <section class="rcd-band rcd-band--deep" id="arrival">
+      <div class="rcd-wrap">
+        <div class="rcd-section-head">
+          <p class="rcd-eyebrow">Before you travel</p>
+          <h2>At the Clubhouse and first tee.</h2>
+          <p>
+            Everything visiting golfers need to know about check-in, caddies, equipment hire, and links
+            etiquette on Golf Links Road.
+          </p>
+        </div>
+
+        <div class="rcd-handbook-grid">
+          {rcdHandbook.map((item) => (
+            <article class="rcd-handbook-card">
+              <span class="rcd-handbook-step">{item.step}</span>
+              <h3>{item.title}</h3>
+              <p>{item.detail}</p>
+            </article>
           ))}
         </div>
-        <p>
-          Green fees per golfer. Allow for at least one £120 forecaddie, payable separately in cash. Ask us to
-          confirm caddie requirements. Club hire is £70 and electric trolleys are £40.
-        </p>
-        <a href={business.phoneHref}>Reservations · {business.phone}</a>
-        <a href="https://www.royalcountydown.org/enquiry">Official tee time request and terms →</a>
+
+        <div class="rcd-proshop-strip">
+          <span>
+            Equipment hire enquiries once your tee time is confirmed:{" "}
+            <a href={business.proShopPhoneHref}>Professional Shop · {business.proShopPhone}</a>
+          </span>
+          <a href={business.visitorInfoUrl}>Full visitor information on royalcountydown.org ↗</a>
+        </div>
       </div>
-      <div data-planner hidden>
-        <label>
-          Course
-          <select id="links">
-            {options.map((o, i) => (
-              <option value={i}>{o.name}</option>
-            ))}
-          </select>
-        </label>
-        <label>
-          Preferred date
-          <input type="date" id="date" required min="2027-04-19" max="2027-10-15" value="2027-04-19" />
-        </label>
-        <label>
-          Golfers
-          <input type="number" id="golfers" required value="2" min="1" max="100" />
-        </label>
-        <p class="detail">This checks visitor days only. No live tee times are shown.</p>
-        <output aria-live="polite"></output>
-        <button class="action" type="button" data-review>
-          Review enquiry <span aria-hidden="true">→</span>
-        </button>
-        <p class="detail">
-          Review and copy your message or open it in your email app. Nothing is sent automatically.
-        </p>
-      </div>
-      <noscript>
-        <a href={`mailto:${business.email}`}>Email {business.email} to enquire</a>
-      </noscript>
     </section>
-    <section class="arrival" id="arrival">
-      <div class="rail band pair">
-        <h2>At the first tee</h2>
-        <div class="stack">
-          <p>
-            Check in at the Clubhouse and meet the Starter on the first tee at least ten minutes before your
-            time. Availability is limited. Wait for confirmation before making travel plans.
-          </p>
-          <a href="tel:+442843722419">Professional Shop · 028 4372 2419</a>
+
+    <section class="rcd-band" id="visit">
+      <div class="rcd-wrap">
+        <div class="rcd-section-head">
+          <p class="rcd-eyebrow rcd-eyebrow--dark">Newcastle · County Down</p>
+          <h2>Finding the links beneath Slieve Donard.</h2>
+        </div>
+
+        <div class="rcd-visit-grid">
+          <LocalAreaMap
+            businessName={business.name}
+            address={business.address}
+            lat={business.lat}
+            lon={business.lon}
+            spanKm={16}
+            markers={rcdMapMarkers}
+            caption="Golf Links Road sits at the northern edge of Newcastle promenade where the Mourne Mountains meet Dundrum Bay."
+          />
+
+          <div class="rcd-contact-card">
+            <h3>Reservations &amp; Club Office</h3>
+            <dl class="rcd-contact-dl">
+              <div>
+                <dt>Address</dt>
+                <dd>{business.address}</dd>
+              </div>
+              <div>
+                <dt>Tee Time Reservations</dt>
+                <dd>
+                  <a href={business.phoneHref}>{business.phone}</a>
+                </dd>
+              </div>
+              <div>
+                <dt>Email</dt>
+                <dd>
+                  <a href={`mailto:${business.email}`}>{business.email}</a>
+                </dd>
+              </div>
+              <div>
+                <dt>Professional Shop</dt>
+                <dd>
+                  <a href={business.proShopPhoneHref}>{business.proShopPhone}</a>
+                </dd>
+              </div>
+              <div>
+                <dt>Official Website</dt>
+                <dd>
+                  <a href={business.website}>{business.website.replace(/^https?:\/\/(www\.)?/, "").replace(/\/$/, "")} →</a>
+                </dd>
+              </div>
+            </dl>
+          </div>
         </div>
       </div>
     </section>
   </main>
-  <footer id="contact">
-    <div class="rail contact">
+
+  <footer class="rcd-footer" id="contact">
+    <div class="rcd-wrap rcd-footer-inner">
       <div>
         <h3>{business.name}</h3>
-        <span>{business.address}</span>
+        <p>{business.address}</p>
       </div>
-      <div>
-        <a href={business.phoneHref}>{business.phone}</a>
+      <div class="rcd-footer-links">
+        <a href={business.phoneHref}>Reservations: {business.phone}</a>
         <a href={`mailto:${business.email}`}>{business.email}</a>
         <a href={business.website}>Visit {business.name} →</a>
       </div>
     </div>
   </footer>
+
   <script>
-    import { enquiryPlanner } from "../_shell/enquiry-planner";
     import { business, options } from "./content";
-    enquiryPlanner(business.email, "Visitor round enquiry", (value) => {
-      const course = options[+value("links")];
-      const date = new Date(value("date") + "T12:00:00Z");
+
+    const panel = document.querySelector<HTMLElement>("[data-planner]")!;
+    const summary = panel.querySelector<HTMLElement>("output")!;
+    const next = panel.querySelector<HTMLButtonElement>("[data-review]")!;
+    const controls = panel.querySelectorAll<HTMLInputElement | HTMLSelectElement>("input, select");
+    const val = (id: string) =>
+      panel.querySelector<HTMLInputElement | HTMLSelectElement>(`#${id}`)!.value.trim();
+    const checked = (id: string) =>
+      panel.querySelector<HTMLInputElement>(`#${id}`)?.checked ?? false;
+
+    const buildDraft = () => {
+      const course = options[+val("links")];
+      const rawDate = val("date");
+      const date = new Date(rawDate + "T12:00:00Z");
       const day = date.toLocaleDateString("en-GB", { weekday: "long", timeZone: "UTC" });
       const available = course.days.some((d) => d === day);
-      const golfers = +value("golfers");
+      const golfers = +val("golfers");
+      const greenFees = golfers * course.fee;
+      const groups = Math.ceil(golfers / 4);
+
+      if (!available) {
+        return {
+          blocked: true,
+          summary: `${day} is not a visitor day for ${course.name}. Try ${course.days.join(", ")}.`,
+          question: "",
+        };
+      }
+
+      const lines = [
+        `${course.name} · ${day} ${date.toLocaleDateString("en-GB", { timeZone: "UTC" })}`,
+        `${golfers} ${golfers === 1 ? "golfer" : "golfers"} × £${course.fee} = £${greenFees} green fees${
+          !checked("opt-forecaddie") && !checked("opt-clubs") && !checked("opt-trolley") ? " only." : ""
+        }`,
+      ];
+
+      const extraParts: string[] = [];
+      if (checked("opt-forecaddie")) {
+        extraParts.push(`${groups} forecaddie${groups === 1 ? "" : "s"} (£${groups * 120} cash)`);
+      }
+      if (checked("opt-clubs")) {
+        extraParts.push(`${golfers} club hire (£${golfers * 70})`);
+      }
+      if (checked("opt-trolley")) {
+        extraParts.push(`${golfers} electric trolley (£${golfers * 40})`);
+      }
+
+      if (extraParts.length > 0) {
+        lines.push(`Optional allowances: ${extraParts.join(" + ")}.`);
+      } else {
+        lines.push("Caddies and equipment excluded.");
+      }
+
       return {
-        blocked: !available,
-        summary: available
-          ? [
-              course.name + " · " + day + " " + date.toLocaleDateString("en-GB", { timeZone: "UTC" }),
-              golfers + " golfers × £" + course.fee + " = £" + golfers * course.fee + " green fees only.",
-              "Caddies and equipment excluded.",
-            ].join("\n")
-          : day + " is not a visitor day for " + course.name + ". Try " + course.days.join(", ") + ".",
+        blocked: false,
+        summary: lines.join("\n"),
         question:
           "Could you advise on tee times, caddies and the full cost? I understand a formal booking request is required.",
       };
+    };
+
+    const update = () => {
+      const invalid = Array.from(controls).find((field) => !field.validity.valid);
+      if (invalid) {
+        next.disabled = true;
+        summary.textContent = invalid.validationMessage;
+        return null;
+      }
+      const draft = buildDraft();
+      summary.textContent = draft.summary;
+      next.disabled = draft.blocked;
+      return draft;
+    };
+
+    panel.addEventListener("input", update);
+    panel.addEventListener("change", update);
+    next.addEventListener("click", () => {
+      const draft = update();
+      if (!draft || draft.blocked) return;
+      const body = [draft.summary, draft.question].join("\n\n");
+      const ev = new CustomEvent("mm:enquiry", {
+        cancelable: true,
+        detail: { to: business.email, subject: "Visitor round enquiry", body },
+      });
+      if (window.dispatchEvent(ev)) {
+        summary.textContent = `${body}\n\nEmail ${business.email} to enquire.`;
+      }
     });
+
+    update();
+    panel.hidden = false;
   </script>
 </ConceptLayout>

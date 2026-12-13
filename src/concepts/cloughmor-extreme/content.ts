@@ -23,15 +23,15 @@ export const CE_MEDIA = {
     src: "/media/concepts/cloughmor-extreme/mourne-coasteering-hero.jpg",
     srcset:
       "/media/concepts/cloughmor-extreme/mourne-coasteering-hero-640.webp 640w, /media/concepts/cloughmor-extreme/mourne-coasteering-hero-1265.webp 1265w",
-    alt: "Adventurers in dark wetsuits and amber helmets traversing wet granite sea cliffs above Carlingford Lough in late sunlight",
-    caption: "Editorial visualisation of coasteering along the Mourne coast.",
+    alt: "Adventurers in dark wetsuits and amber helmets traversing wet granite sea cliffs above Carlingford Lough in late sunlight (AI-generated editorial illustration)",
+    caption: "AI-generated editorial illustration of coasteering along the Mourne coast.",
   },
   gear: {
     src: "/media/concepts/cloughmor-extreme/climbing-ropes-granite.jpg",
     srcset:
       "/media/concepts/cloughmor-extreme/climbing-ropes-granite-640.webp 640w, /media/concepts/cloughmor-extreme/climbing-ropes-granite-1265.webp 1265w",
-    alt: "Coiled slate and amber climbing rope, aluminium carabiners, helmet, and archery bow resting on weathered Mourne granite and heather",
-    caption: "Editorial visualisation of granite climbing and land adventure kit.",
+    alt: "Coiled slate and amber climbing rope, aluminium carabiners, helmet, and archery bow resting on weathered Mourne granite and heather (AI-generated editorial illustration)",
+    caption: "AI-generated editorial illustration of granite climbing and land adventure kit.",
   },
 } as const;
 
@@ -70,5 +70,5 @@ export const CE_MAP_MARKERS = [
   { name: "Kilbroney Forest", lon: -6.1852, lat: 54.1066, note: "2 min trailhead", side: "r" as const },
   { name: "Warrenpoint", lon: -6.2547, lat: 54.1000, note: "6 min coast", side: "l" as const },
   { name: "Narrow Water", lon: -6.2835, lat: 54.1157, note: "10 min drive", side: "l" as const },
-  { name: "Kilkeel", lon: -6.0033, lat: 54.0640, note: "18 min coast", side: "r" as const },
+  { name: "Kilkeel", lon: -6.0033, lat: 54.0640, note: "18 min coast", side: "l" as const },
 ];

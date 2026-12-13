@@ -132,7 +132,7 @@ import "./styles.css";
             </fieldset>
           </div>
 
-          <aside class="dv-intake-card" aria-live="polite">
+          <aside class="dv-intake-card" data-dv-intake aria-live="polite">
             <h3>Visit summary</h3>
             <dl>
               <div>
@@ -149,6 +149,13 @@ import "./styles.css";
               </div>
             </dl>
             <p class="dv-intake-tip" data-dv-out-note>{DV_REASONS[0].note}</p>
+            <div class="dv-urgent-box" data-dv-urgent-box hidden>
+              <strong>Phone the clinic now rather than emailing</strong>
+              <p>Same-day illness, injury, or out-of-hours emergencies are triaged directly by telephone.</p>
+              <a class="dv-btn dv-btn--urgent" href={DV_CONTACT.phoneHref}>
+                Call {DV_CONTACT.phone} immediately
+              </a>
+            </div>
             <button class="dv-btn" type="button" data-dv-carry>
               Continue to booking enquiry
             </button>
@@ -180,8 +187,8 @@ import "./styles.css";
               <img
                 src={DV_MEDIA.cat.src}
                 alt={DV_MEDIA.cat.alt}
-                width="1200"
-                height="900"
+                width="1600"
+                height="1200"
                 loading="lazy"
                 decoding="async"
               />
@@ -205,7 +212,7 @@ import "./styles.css";
             address={DV_CONTACT.address}
             lon={DV_CONTACT.lon}
             lat={DV_CONTACT.lat}
-            spanKm={14}
+            spanKm={22}
             markers={DV_MAP_MARKERS}
             mapHref={DV_CONTACT.mapHref}
             caption="6 Dock Street, Warrenpoint, serving Carlingford Lough, Newry, and Mourne."
@@ -258,6 +265,9 @@ import "./styles.css";
       if (!root) return;
 
       const reasonSel = root.querySelector("[data-dv-reason]");
+      const intakeCard = root.querySelector("[data-dv-intake]");
+      const urgentBox = root.querySelector("[data-dv-urgent-box]");
+      const carryBtn = root.querySelector("[data-dv-carry]");
       const outSpecies = root.querySelector("[data-dv-out-species]");
       const outReason = root.querySelector("[data-dv-out-reason]");
       const outSlot = root.querySelector("[data-dv-out-slot]");
@@ -272,15 +282,19 @@ import "./styles.css";
 
       const render = () => {
         const s = current();
+        const isUrgent = Boolean(s.reasonObj.urgent);
         if (outSpecies) outSpecies.textContent = s.species;
         if (outReason) outReason.textContent = s.reasonObj.label;
-        if (outSlot) outSlot.textContent = s.slot;
+        if (outSlot) outSlot.textContent = isUrgent ? "Same-day telephone triage" : s.slot;
         if (outNote) outNote.textContent = s.reasonObj.note;
+        if (urgentBox) urgentBox.hidden = !isUrgent;
+        if (carryBtn) carryBtn.hidden = isUrgent;
+        intakeCard?.classList.toggle("is-urgent", isUrgent);
       };
 
       root.addEventListener("change", render);
 
-      root.querySelector("[data-dv-carry]")?.addEventListener("click", () => {
+      carryBtn?.addEventListener("click", () => {
         const s = current();
         const notesEl = form?.querySelector("#dv-notes");
         if (notesEl) {

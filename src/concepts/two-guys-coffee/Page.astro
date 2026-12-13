@@ -51,7 +51,7 @@ import "./styles.css";
             src="/media/concepts/two-guys-coffee/hero.jpg"
             width="620"
             height="620"
-            alt="Latte in a blue cup surrounded by scattered coffee beans"
+            alt="Latte in a blue cup surrounded by scattered coffee beans (AI-generated scene)"
             loading="eager"
             fetchpriority="high"
           />
@@ -102,6 +102,12 @@ import "./styles.css";
           <span class="detail" role="status"></span>
         </div>
         <a href="https://www.twoguyscoffee.co.uk/pages/wholesale">Open wholesale form ↗</a>
+        <noscript>
+          <p class="detail">
+            Enable JavaScript to use the weekly calculator, or go straight to our{" "}
+            <a href="https://www.twoguyscoffee.co.uk/pages/wholesale">wholesale application form ↗</a>.
+          </p>
+        </noscript>
       </div>
     </section>
   </main>
@@ -133,15 +139,16 @@ import "./styles.css";
       }
       const drinks = Number(value("days")) * Number(value("cups"));
       const grams = drinks * Number(value("dose"));
+      const bags = Math.ceil(grams / 1000);
       output.textContent =
         drinks +
-        " drinks × " +
+        (drinks === 1 ? " drink × " : " drinks × ") +
         value("dose") +
         " g = " +
         grams / 1000 +
         " kg a week.\nAllow " +
-        Math.ceil(grams / 1000) +
-        " × 1 kg bags before waste.";
+        bags +
+        (bags === 1 ? " × 1 kg bag before waste." : " × 1 kg bags before waste.");
     }
     panel.addEventListener("input", update);
     panel.addEventListener("change", update);

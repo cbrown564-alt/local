@@ -17,7 +17,7 @@ import "./styles.css";
   <header>
     <div class="rail mast-inner">
       <a href="#top" class="brand">
-        <strong>Gadget Xchange</strong>
+        <span class="brand-mark" aria-hidden="true">×</span><strong>Gadget Xchange</strong>
       </a>
       <nav aria-label="Primary">
         <a href="#enquire">Repairs</a>
@@ -53,7 +53,7 @@ import "./styles.css";
             src="/media/concepts/the-gadget-xchange/hero.jpg"
             width="620"
             height="620"
-            alt="Cobalt, black and silver phone edges in close-up"
+            alt="Cobalt, black and silver phone edges in close-up (AI-generated scene)"
             loading="eager"
             fetchpriority="high"
           />
@@ -114,18 +114,24 @@ import "./styles.css";
         <a href={`mailto:${business.email}`}>Email {business.email} to enquire</a>
       </noscript>
     </section>
-    <section class="rail ledger" id="stores">
-      <div>
-        <h2>Drop in</h2>
-        <strong>Mon–Sat · 9am–5.30pm</strong>
-      </div>
-      {options.map((b) => (
+    <section class="rail stack" id="stores">
+      <div class="ledger">
         <div>
-          <strong>{b.name}</strong>
-          <span>{b.address}</span>
-          <a href={b.tel}>{b.phone}</a>
+          <h2>Drop in</h2>
+          <strong>Mon–Sat · 9am–5.30pm</strong>
         </div>
-      ))}
+        {options.map((b) => (
+          <div>
+            <strong>{b.name}</strong>
+            <span>{b.address}</span>
+            <a href={b.tel}>{b.phone}</a>
+          </div>
+        ))}
+      </div>
+      <p class="detail">
+        Downpatrick and Newcastle are our local Newry, Mourne and Down branches; our Banbridge shop is also
+        listed on <a href={business.website}>thegadgetxchange.co.uk</a>.
+      </p>
       <a href="https://thegadgetxchange.co.uk/trade-in/">Prefer to trade in? Ask about a valuation →</a>
     </section>
   </main>
@@ -156,7 +162,7 @@ import "./styles.css";
       return {
         summary: [
           branch.name + " desk · " + branch.address,
-          value("device") + " " + value("model"),
+          [value("device"), value("model")].filter(Boolean).join(" "),
           value("issue"),
         ].join("\n"),
         question: "What should I bring for an assessment and when could I call in?",
