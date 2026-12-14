@@ -1,6 +1,7 @@
 ---
 import "@fontsource-variable/manrope";
-import Film from "./studies/Film.astro";
+import Film from "../films/studies/Film.astro";
+const files=import.meta.glob<string>("./studies/{clay,form,glaze}.{webp,mp4}",{eager:true,query:"?url",import:"default"});
 import tiles from "./studies/london-potters.webp?url";
 const gallery="https://londonpotters.com/members-gallery/";
 const join="https://londonpotters.com/join-london-potters/";
@@ -43,7 +44,7 @@ const studies=[
 <nav aria-label="Studio studies">{studies.map(([key,label],i)=><a href={"#"+key}><b>0{i+1}</b>{label}</a>)}</nav>
 {studies.map(([key,label,title,copy],i)=>(
 <article id={key}>
-  <Film name={key} title={label}/>
+  <Film files={files} name={key} title={label}/>
   <div class="detail"><small>Study 0{i+1}　/　{label}</small><h3>{title}</h3>
   <p>{copy}</p>
   <a class="next" href={i<2?"#"+studies[i+1][0]:gallery}>{i<2?"Next · "+studies[i+1][1]+" →":"Explore members’ work ↗"}</a></div>

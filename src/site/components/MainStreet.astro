@@ -1,10 +1,12 @@
 ---
 import portfolio from "../data/portfolio.json";
+import scopers from "../../films/scopers-preview.jpg?url";
+import chocolate from "../../films/nearynogs-preview.jpg?url";
 const shops = [
   {slug:"mourne-cycles", sign:"MOURNE CYCLES", colour:"#265771", trim:"#16394d", wall:"#ceebea", y:116, question:"Can I book my bike in for a repair?", answer:"Workshop bookings and bike hire each get a clear way in from the first screen."},
-  {slug:"scopers", sign:"Scopers", colour:"#ae4429", trim:"#752e21",wall:"#ffe3ac",y:81,question:"What’s cooking in Dundrum?",answer:"The counter menu and the supper club each have their own place, so you can find lunch or plan an evening."},
-  {slug:"nearynogs-chocolate", sign:"NearyNógs",colour:"#366659",trim:"#1a443d",wall:"#f4cba0",y:127,question:"Where can I see the chocolate being made?",answer:"The chocolate mill takes centre stage, with a direct route to tours and tastings."}
-].map(s=>({...s,entry:portfolio.find(p=>p.slug===s.slug)!}));
+  {slug:"scopers", film:"scopers", preview:scopers, sign:"Scopers", colour:"#ae4429", trim:"#752e21",wall:"#ffe3ac",y:81,question:"What’s cooking in Dundrum?",answer:"Follow a carrot from patch to plate, watch the bread rise or step inside the supper club."},
+  {slug:"nearynogs-chocolate", film:"nearynogs", preview:chocolate, sign:"NearyNógs",colour:"#366659",trim:"#1a443d",wall:"#f4cba0",y:127,question:"Where can I see the chocolate being made?",answer:"Follow the bean from cacao pod to finished bar, then plan a visit to the mill."}
+].map(s=>({...s,href:s.film ? "/films/"+s.film+"/" : "/concepts/"+s.slug+"/",entry:portfolio.find(p=>p.slug===s.slug)!}));
 ---
 <div class="street" data-street>
   <div class="panorama">
@@ -50,7 +52,7 @@ const shops = [
       </g>
       {shops.map((s,i)=>(
         <g transform={"translate("+(366+i*236)+" 0)"}>
-        <a href={"/concepts/"+s.slug+"/"} aria-label={"Preview the independent website concept for "+s.entry.name} data-shop={s.slug}>
+        <a href={s.href} aria-label={"Preview the independent website concept for "+s.entry.name} data-shop={s.slug}>
           <g class="building">
             <rect x="3" y={s.y+54} width="230" height={320-s.y} fill={s.wall}/>
             <rect x="177" y={s.y+3} width="24" height="58" fill="#984635"/><rect x="173" y={s.y} width="32" height="7" fill="#70382c"/>
@@ -81,15 +83,15 @@ const shops = [
   </div>
   <div class="street-key">
     <span>Pick a shopfront to see a website concept</span>
-    <div>{shops.map(s=><a href={"/concepts/"+s.slug+"/"} data-shop={s.slug}>{s.sign==="MOURNE CYCLES"?"Mourne Cycles":s.sign} ↗</a>)}</div>
+    <div>{shops.map(s=><a href={s.href} data-shop={s.slug}>{s.sign==="MOURNE CYCLES"?"Mourne Cycles":s.sign} ↗</a>)}</div>
   </div>
   <dialog aria-labelledby="street-name">
     <div class="preview-head"><span>Independent concept · Includes AI imagery</span><button aria-label="Close preview" type="button">×</button></div>
     {shops.map(s=><div hidden data-preview={s.slug}>
-      <img src={s.entry.tile} width="640" height="360" alt="" loading="lazy"/>
+      <img src={s.preview ?? s.entry.tile} width="640" height="360" alt="" loading="lazy"/>
       <div class="preview-copy">
         <p>{s.question}</p><p>{s.answer}</p>
-        <a class="button" href={"/concepts/"+s.slug+"/"}>Explore {s.entry.name} →</a>
+        <a class="button" href={s.href}>Explore {s.entry.name} →</a>
       </div>
     </div>)}
     <span class="sr-only" id="street-name">Independent website preview</span>

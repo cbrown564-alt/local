@@ -8,7 +8,8 @@ const devOnlyWorkbench = {
   hooks: {
     "astro:config:setup": ({ command, injectRoute }) => {
       if (command === "dev") {
-        for (const study of ["nearynogs", "london-potters", "montalto-estate"]) {
+        injectRoute({pattern: "/workbench/nearynogs", entrypoint: "./src/films/nearynogs.astro"});
+        for (const study of ["london-potters", "montalto-estate"]) {
           injectRoute({
             pattern: "/workbench/" + study,
             entrypoint: "./src/workbench/" + study + ".astro",
@@ -28,7 +29,7 @@ const devOnlyWorkbench = {
         });
         injectRoute({
           pattern: "/workbench/scopers",
-          entrypoint: "./src/workbench/scopers-film.astro",
+          entrypoint: "./src/films/scopers-film.astro",
         });
         injectRoute({
           pattern: "/opportunities",
@@ -85,6 +86,7 @@ export default defineConfig({
     devOnlyWorkbench,
     sitemap({
       filter: (page) =>
+        !page.includes("/films/") &&
         !page.includes("/concepts/") &&
         !page.includes("/for/") &&
         !page.includes("/prototypes/") &&
