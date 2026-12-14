@@ -1,3 +1,4 @@
+import {filmSource} from "./source";
 import {filmClock} from "./clock";
 const watch=document.querySelector<HTMLButtonElement>(".watch")!;
 const story = document.querySelector<HTMLElement>("#story")!;
@@ -15,6 +16,7 @@ const scenes = [...stage.querySelectorAll<HTMLElement>(".scene")].map((scene,i)=
   const context = canvas.getContext("2d", {alpha:false});
   const display = context ? canvas : video;
   if(context) video.after(canvas);
+  const load=filmSource(video);
   let target = 0;
   let source = "";
   let current = -1;
@@ -64,7 +66,9 @@ const scenes = [...stage.querySelectorAll<HTMLElement>(".scene")].map((scene,i)=
     if(target>=end-.05)clock.jump(time(0));
     clock.follow(end);
   }
-  video.addEventListener("error",()=>{if(activeBefore)watch.hidden=true;});
+  let failed=false;
+  video.addEventListener("error",()=>{failed=true;clock.cancel();if(activeBefore)watch.hidden=true;});
+  video.addEventListener("loadeddata",()=>{if(activeBefore)watch.hidden=false;});
   return (position:number, reset:boolean)=>{
     const delta = position-i;
     const active = delta>=0 && (delta<1 || i===buttons.length-1);
@@ -87,15 +91,15 @@ const scenes = [...stage.querySelectorAll<HTMLElement>(".scene")].map((scene,i)=
     const changed=src!==source;
     if(changed){
       display.classList.remove("ready");
-      video.src = source = src;
-      video.load();
+      failed=false;
+      void load(source=src);
     }
     const end=time(frames.length-1);
     const seconds=reduce.matches ? time(Math.round(progress*(frames.length-1))) : time(0)+progress*(end-time(0));
     if(!active){clock.jump(seconds);return;}
     if(!activeBefore || changed || reset){
       manual=running=false;
-      watch.hidden=!!video.error;
+      watch.hidden=failed || video.readyState<2;
       watch.textContent="▶ Play film";
       watch.onclick=toggle;
       activeBefore=true;

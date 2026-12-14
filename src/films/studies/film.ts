@@ -1,9 +1,11 @@
+import {filmSource} from "../source";
 import {filmClock} from "../clock";
 const reduce=matchMedia("(prefers-reduced-motion: reduce)");
 const narrow=matchMedia("(max-width: 700px)");
 const clamp=(x:number)=>Math.max(0,Math.min(x,1));
 const controllers = [...document.querySelectorAll<HTMLElement>("[data-film]")].map(root=>{
   const film=root.querySelector("video")!;
+  const load=filmSource(film);
   const canvas=root.querySelector("canvas")!;
   const ctx=canvas.getContext("2d",{alpha:false});
   const deck=root.querySelector<HTMLElement>(".deck")!;
@@ -56,10 +58,17 @@ const controllers = [...document.querySelectorAll<HTMLElement>("[data-film]")].m
     indicate(progress);
     seek();
   }
-  film.onloadeddata=()=>clock.jump(target*(film.duration-.05));
+  film.onloadeddata=()=>{
+    const duration=film.duration-.05;
+    const goal=target*duration;
+    if(chapter && !reduce.matches && goal>0 && goal<duration){
+      clock.jump(0);
+      clock.follow(goal);
+    }else clock.jump(goal);
+  };
   film.onseeked=()=>{draw();seek();};
   film.onended=()=>{pause();position(1);};
-  film.onerror=()=>{pause();canvas.classList.remove("drawn");deck.hidden=true;chapter?.classList.remove("scrub")};
+  film.onerror=()=>{clock.cancel();pause();canvas.classList.remove("drawn");deck.hidden=true;chapter?.classList.remove("scrub")};
   range.oninput=()=>{takeControl();position(Number(range.value)/1000);};
   button.onclick=async()=>{
     takeControl();
@@ -85,8 +94,7 @@ const controllers = [...document.querySelectorAll<HTMLElement>("[data-film]")].m
       pause();
       canvas.classList.remove("drawn");
       deck.hidden=true;
-      film.src=source=src;
-      film.load();
+      void load(source=src);
       last=-1;
     }
     const distance=chapter ? chapter.offsetHeight-chapter.firstElementChild!.clientHeight : 0;
