@@ -1,0 +1,364 @@
+---
+import ConceptLayout from "../_shell/ConceptLayout.astro";
+import LocalAreaMap from "../_shell/LocalAreaMap.astro";
+import { business, ccImages, ccMapMarkers, departments } from "./content";
+import "./styles.css";
+---
+
+<ConceptLayout
+  title="Cherry Cottage Nurseries & Garden Centre — Aughnamoira, Warrenpoint"
+  slug="cherry-cottage-garden-centre"
+  bodyClass="concept-page cc-page"
+  businessName={business.name}
+  town={business.town}
+  fontHref="https://fonts.googleapis.com/css2?family=Outfit:wght@500;600;700;800&family=DM+Sans:wght@400;500;600;700&display=swap"
+  bannerNote="AI-generated editorial illustrations of a County Down nursery greenhouse and potting bench beside a timber coffee cabin. Own-grown hanging baskets, Dan’s Sheds, CCN Landscape Contractors, 7-day heated Coffee Cabin, and phone contact details are verified; seasonal stock and shed quotes are confirmed by telephone."
+>
+  <header class="cc-header">
+    <div class="cc-wrap cc-header-inner">
+      <a href="#top" class="cc-brand">
+        <strong>{business.shortName}</strong>
+        <span>Nurseries, Garden Centre &amp; Coffee Cabin</span>
+      </a>
+      <nav class="cc-nav" aria-label="Primary">
+        <a href="#departments">Nursery &amp; Sheds</a>
+        <a href="#enquire">Visit Checklist</a>
+        <a href="#story">Aughnamoira</a>
+        <a href="#visit">Directions</a>
+      </nav>
+      <div class="cc-header-actions">
+        <a class="cc-phone-link" href={business.phoneHref}>{business.phone}</a>
+        <a class="cc-header-cta" href="#enquire">Plan a visit</a>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="cc-hero" aria-label="Cherry Cottage Nurseries and Garden Centre">
+      <div class="cc-wrap cc-hero-grid">
+        <div>
+          <h1>
+            Grown in the hills
+            <br />
+            <mark>above the Lough.</mark>
+          </h1>
+          <p class="cc-hero-lead">
+            A family-run plant nursery, gift shop, Dan’s Sheds display and heated Coffee Cabin open
+            seven days a week — signposted just off the Newry to Warrenpoint dual carriageway
+            overlooking Cooley and Flagstaff.
+          </p>
+          <div class="cc-hero-actions">
+            <a class="cc-btn-primary" href="#enquire">Prepare a nursery call slip →</a>
+            <a class="cc-btn-outline" href={business.phoneHref}>Call {business.phone}</a>
+          </div>
+        </div>
+
+        <figure class="cc-hero-plate">
+          <picture>
+            <source
+              type="image/webp"
+              srcset={`${ccImages.hero.webp640} 640w, ${ccImages.hero.webp1265} 1265w`}
+              sizes="(max-width: 960px) 100vw, 48vw"
+            />
+            <img
+              src={ccImages.hero.jpg}
+              width="1600"
+              height="900"
+              alt={ccImages.hero.alt}
+              loading="eager"
+              fetchpriority="high"
+            />
+          </picture>
+          <figcaption>{ccImages.hero.caption}</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section class="cc-band" id="departments">
+      <div class="cc-wrap">
+        <div class="cc-section-head">
+          <h2>Greenhouse bedding, specimen trees, Dan’s Sheds and fresh coffee.</h2>
+          <p>
+            Looking for a specific tree, hedge or hanging basket palette? Ask our nursery team — if
+            one of our Irish or British growers raises it, we will do our best to source it for you.
+          </p>
+        </div>
+
+        <div class="cc-dept-layout">
+          <figure class="cc-detail-plate">
+            <picture>
+              <source
+                type="image/webp"
+                srcset={`${ccImages.detail.webp640} 640w, ${ccImages.detail.webp1265} 1265w`}
+                sizes="(max-width: 960px) 100vw, 44vw"
+              />
+              <img
+                src={ccImages.detail.jpg}
+                width="1600"
+                height="1200"
+                alt={ccImages.detail.alt}
+                loading="lazy"
+              />
+            </picture>
+            <figcaption>{ccImages.detail.caption}</figcaption>
+          </figure>
+
+          <div class="cc-dept-grid">
+            {departments.map((dept) => (
+              <article class="cc-dept-card">
+                <span class="cc-dept-label">{dept.label}</span>
+                <h3>{dept.title}</h3>
+                <p>{dept.summary}</p>
+              </article>
+            ))}
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="cc-band cc-band--warm" id="enquire">
+      <div class="cc-wrap cc-tool-grid">
+        <div>
+          <div class="cc-section-head" style="margin-bottom: 0;">
+            <h2>Build your garden or shed call checklist.</h2>
+            <p>
+              Tick what you are pricing or planning — seasonal plants, hedging, landscaping stone
+              or a Dan’s Shed — to put together a quick checklist before calling the nursery desk.
+            </p>
+          </div>
+
+          <div class="cc-call-panel">
+            <strong>Direct Nursery Telephone</strong>
+            <a href={business.phoneHref}>{business.phone}</a>
+            <p>
+              Phone ahead to check current seasonal plant availability, delivery options or shed
+              display viewing at Aughnamoira.
+            </p>
+          </div>
+        </div>
+
+        <div class="cc-slip-box" data-cc-slip hidden>
+          <fieldset class="cc-fieldset">
+            <legend>1. What are you looking for?</legend>
+            <div class="cc-check-grid">
+              {departments.map((dept) => (
+                <label class="cc-check">
+                  <input
+                    type="checkbox"
+                    name="cc-dept"
+                    value={dept.title}
+                    checked={dept.defaultChecked}
+                  />
+                  <span>{dept.title}</span>
+                </label>
+              ))}
+            </div>
+          </fieldset>
+
+          <div class="cc-field-pair">
+            <label class="cc-field">
+              2. Garden site or aspect
+              <select id="cc-aspect">
+                <option value="Sunny coastal / sheltered patio">Sunny coastal / sheltered patio</option>
+                <option value="Exposed or rural hillside boundary">Exposed or rural hillside boundary</option>
+                <option value="Part-shade town garden">Part-shade town garden</option>
+                <option value="Shed / landscaping quote">Shed / landscaping quote</option>
+              </select>
+            </label>
+
+            <label class="cc-field">
+              3. Varieties, shed size or notes (optional)
+              <input
+                type="text"
+                id="cc-notes"
+                placeholder="e.g. 20m evergreen hedging and 8×6 garden shed"
+              />
+            </label>
+          </div>
+
+          <output class="cc-output" aria-live="polite"></output>
+
+          <button type="button" class="cc-btn-terra" data-cc-submit>
+            Open call checklist for {business.phone} →
+          </button>
+
+          <p class="cc-note">
+            Prepares a copyable telephone checklist for {business.phone}. Seasonal stock, shed
+            specs and delivery are confirmed directly by the nursery.
+          </p>
+        </div>
+
+        <noscript>
+          <p class="cc-note">
+            Call <a href={business.phoneHref}>{business.phone}</a> for current plant stock, Dan’s
+            Sheds and landscaping advice.
+          </p>
+        </noscript>
+      </div>
+    </section>
+
+    <section class="cc-band cc-band--leaf" id="story">
+      <div class="cc-wrap">
+        <div class="cc-section-head">
+          <h2>Just off the Newry–Warrenpoint dual carriageway.</h2>
+          <p>
+            Set on the sunny Aughnamoira hillside with views across to Cooley and Flagstaff,
+            combining a working family nursery with a warm everyday destination.
+          </p>
+        </div>
+
+        <div class="cc-trio-grid">
+          <div class="cc-trio-card">
+            <h3>Own Greenhouse Stock</h3>
+            <p>
+              Changing seasonal displays of home-grown hanging baskets, bedding trays and hardy
+              perennials ready to plant straight into County Down soil.
+            </p>
+          </div>
+          <div class="cc-trio-card">
+            <h3>Dan’s Sheds &amp; Landscaping</h3>
+            <p>
+              Timber sheds, playhouses, decorative gravel, bark mulch, outdoor lighting and CCN
+              Landscape Contractors all under one roof.
+            </p>
+          </div>
+          <div class="cc-trio-card">
+            <h3>Heated Coffee Cabin (7 Days)</h3>
+            <p>
+              Drop in seven days a week for coffee, farm-fresh daily vegetables and our independent
+              gift, craft and homeware shop.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="cc-band" id="visit">
+      <div class="cc-wrap">
+        <div class="cc-section-head">
+          <h2>Find Cherry Cottage on Aughnamoira Road.</h2>
+        </div>
+
+        <div class="cc-visit-grid">
+          <LocalAreaMap
+            businessName={business.name}
+            address={business.address}
+            lat={business.lat}
+            lon={business.lon}
+            spanKm={12}
+            markers={ccMapMarkers}
+            caption="20 Aughnamoira Road in Burren, signposted just off the main Newry to Warrenpoint dual carriageway."
+          />
+
+          <div class="cc-contact-card">
+            <h3>Nursery &amp; Coffee Cabin</h3>
+            <dl class="cc-contact-dl">
+              <div>
+                <dt>Address</dt>
+                <dd>{business.address}</dd>
+              </div>
+              <div>
+                <dt>Telephone</dt>
+                <dd><a href={business.phoneHref}>{business.phone}</a></dd>
+              </div>
+              <div>
+                <dt>Coffee Cabin</dt>
+                <dd>Heated Coffee Cabin open 7 days — call ahead to confirm seasonal nursery closing times</dd>
+              </div>
+              <div>
+                <dt>Website</dt>
+                <dd><a href={business.website}>cherrycottagegardencentre.com →</a></dd>
+              </div>
+            </dl>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="cc-footer" id="contact">
+    <div class="cc-wrap cc-footer-inner">
+      <div>
+        <h3>{business.name}</h3>
+        <p>{business.address}</p>
+      </div>
+      <div class="cc-footer-links">
+        <a href={business.phoneHref}>Telephone: {business.phone}</a>
+        <a href={business.website}>Visit cherrycottagegardencentre.com →</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    import { business } from "./content";
+
+    const box = document.querySelector<HTMLElement>("[data-cc-slip]")!;
+    const out = box.querySelector<HTMLElement>("output")!;
+    const btn = box.querySelector<HTMLButtonElement>("[data-cc-submit]")!;
+    const aspectSelect = box.querySelector<HTMLSelectElement>("#cc-aspect")!;
+    const notesInput = box.querySelector<HTMLInputElement>("#cc-notes")!;
+
+    const buildSlip = () => {
+      const items = Array.from(
+        box.querySelectorAll<HTMLInputElement>('input[name="cc-dept"]:checked'),
+      ).map((el) => el.value);
+      const aspect = aspectSelect.value;
+      const notes = notesInput.value.trim();
+
+      if (items.length === 0) {
+        return {
+          empty: true,
+          subject: "Cherry Cottage nursery checklist",
+          summary: "Select at least one nursery or shed department to build your telephone checklist.",
+          body: "",
+        };
+      }
+
+      const lines = [
+        `Cherry Cottage Nurseries & Garden Centre — Call Checklist`,
+        `Departments: ${items.join(", ")}`,
+        `Garden aspect / focus: ${aspect}`,
+        notes ? `Varieties / project notes: ${notes}` : "",
+        `Telephone desk: ${business.phone} (20 Aughnamoira Road, Burren, BT34 2PR).`,
+      ].filter(Boolean);
+
+      return {
+        empty: false,
+        subject: `Cherry Cottage call checklist — ${items[0]}`,
+        summary: lines.join("\n"),
+        body: lines.join("\n"),
+      };
+    };
+
+    const sync = () => {
+      const slip = buildSlip();
+      out.textContent = slip.summary;
+      btn.disabled = slip.empty;
+      return slip;
+    };
+
+    box.addEventListener("change", sync);
+    box.addEventListener("input", sync);
+
+    btn.addEventListener("click", () => {
+      const slip = sync();
+      if (slip.empty) return;
+      const ev = new CustomEvent("mm:enquiry", {
+        cancelable: true,
+        detail: {
+          to: "",
+          url: business.phoneHref,
+          subject: slip.subject,
+          body: slip.body,
+          label: "Prepare Cherry Cottage call slip",
+        },
+      });
+      if (window.dispatchEvent(ev)) {
+        out.textContent = `${slip.body}\n\nCall ${business.phone} to check current stock.`;
+      }
+    });
+
+    sync();
+    box.hidden = false;
+  </script>
+</ConceptLayout>

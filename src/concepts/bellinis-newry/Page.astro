@@ -1,0 +1,381 @@
+---
+import ConceptLayout from "../_shell/ConceptLayout.astro";
+import LocalAreaMap from "../_shell/LocalAreaMap.astro";
+import { bnImages, bnMapMarkers, business, routerSpaces, venues } from "./content";
+import "./styles.css";
+---
+
+<ConceptLayout
+  title="Bellini’s Newry — Café, Cocktail Bar, Dining & Weddings on Merchants Quay"
+  slug="bellinis-newry"
+  bodyClass="concept-page bn-page"
+  businessName={business.name}
+  town={business.town}
+  fontHref="https://fonts.googleapis.com/css2?family=Archivo:wght@600;700;800&family=Manrope:wght@400;500;600;700&display=swap"
+  bannerNote="AI-generated editorial illustrations of a Merchants Quay cocktail bar and plated bistro dishes. The Little Merchant, Bellini’s Bar, Whistling Donkey, opening hours, Renaissance (400) and Bellagio (150) wedding suite capacities, Diamond (£52.95pp) and Diamond Plus (£66.95pp) starting rates, and contact details are verified."
+>
+  <header class="bn-header">
+    <div class="bn-wrap bn-header-inner">
+      <a href="#top" class="bn-brand">
+        <strong>{business.name}</strong>
+        <span>25 Merchants Quay · Newry</span>
+      </a>
+      <nav class="bn-nav" aria-label="Primary">
+        <a href="#spaces">Four Spaces</a>
+        <a href="#enquire">Book &amp; Weddings</a>
+        <a href="#weddings">Event Suites</a>
+        <a href="#visit">Find Us</a>
+      </nav>
+      <div class="bn-header-actions">
+        <a class="bn-phone-link" href={business.phoneHref}>{business.phone}</a>
+        <a class="bn-header-cta" href="#enquire">Book a space</a>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="bn-hero" aria-label="Bellini's Newry">
+      <figure class="bn-hero-media">
+        <picture>
+          <source
+            type="image/webp"
+            srcset={`${bnImages.hero.webp640} 640w, ${bnImages.hero.webp1265} 1265w`}
+            sizes="100vw"
+          />
+          <img
+            src={bnImages.hero.jpg}
+            width="1600"
+            height="900"
+            alt={bnImages.hero.alt}
+            loading="eager"
+            fetchpriority="high"
+          />
+        </picture>
+        <div class="bn-hero-scrim" aria-hidden="true"></div>
+      </figure>
+
+      <div class="bn-wrap bn-hero-content">
+        <div class="bn-hero-copy">
+          <h1>
+            Morning coffee to late-night
+            <br />
+            <mark>on the Quay.</mark>
+          </h1>
+          <p class="bn-hero-lead">
+            One Newry address housing The Little Merchant Café &amp; Bistro, Bellini’s Cocktail Bar,
+            The Whistling Donkey for live sport and bands, and civil-licensed wedding suites for up
+            to 400 guests.
+          </p>
+          <div class="bn-hero-actions">
+            <a class="bn-btn-amber" href="#enquire">Plan a table, night out or wedding →</a>
+            <a class="bn-btn-outline" href={business.phoneHref}>Call {business.phone}</a>
+          </div>
+          <p class="bn-hero-caption">{bnImages.hero.caption}</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="bn-band" id="spaces">
+      <div class="bn-wrap">
+        <div class="bn-section-head">
+          <h2>Four distinct rooms under one roof in the centre of Newry.</h2>
+          <p>
+            Call in for an 8:00am flat white at The Little Merchant, meet friends for Steak &amp;
+            Sizzler Night or Sunday Lunch, or host your entire wedding day on the Quay.
+          </p>
+        </div>
+
+        <div class="bn-venues-layout">
+          <div class="bn-venues-grid">
+            {venues.map((v) => (
+              <article class="bn-venue-card">
+                <span class="bn-venue-tag">{v.tag}</span>
+                <h3>{v.name}</h3>
+                <p>{v.summary}</p>
+                <div class="bn-venue-hours">{v.hours}</div>
+              </article>
+            ))}
+          </div>
+
+          <figure class="bn-detail-plate">
+            <picture>
+              <source
+                type="image/webp"
+                srcset={`${bnImages.detail.webp640} 640w, ${bnImages.detail.webp1265} 1265w`}
+                sizes="(max-width: 960px) 100vw, 42vw"
+              />
+              <img
+                src={bnImages.detail.jpg}
+                width="1600"
+                height="1200"
+                alt={bnImages.detail.alt}
+                loading="lazy"
+              />
+            </picture>
+            <figcaption>{bnImages.detail.caption}</figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <section class="bn-band bn-band--surface" id="enquire">
+      <div class="bn-wrap bn-router-grid">
+        <div>
+          <div class="bn-section-head" style="margin-bottom: 0;">
+            <h2>Table, event &amp; wedding suite planner.</h2>
+            <p>
+              Pick the space and guest count to see verified wedding package guides or prepare a
+              dining and live-event enquiry directly for {business.email}.
+            </p>
+          </div>
+
+          <div class="bn-hours-card">
+            <strong>Complex Opening Hours</strong>
+            <p>Bellini’s Bar: Thu 10am–9pm · Fri &amp; Sat 9am–1am · Sun 10am–10pm (Open Bank Holidays)</p>
+            <p>The Little Merchant Coffee: Tue–Wed 8am–6pm · Thu–Sat 8am–8:30pm · Sun 10am–6pm</p>
+          </div>
+        </div>
+
+        <div class="bn-router-box" data-bn-router hidden>
+          <fieldset class="bn-fieldset">
+            <legend>1. Choose your space or package</legend>
+            <div class="bn-space-list">
+              {routerSpaces.map((sp, idx) => (
+                <label class="bn-space-opt">
+                  <input
+                    type="radio"
+                    name="bn-space"
+                    value={sp.id}
+                    checked={idx === 1}
+                  />
+                  <span>{sp.label}</span>
+                </label>
+              ))}
+            </div>
+          </fieldset>
+
+          <div class="bn-field-pair">
+            <label class="bn-field">
+              2. Estimated guest count
+              <input type="number" id="bn-guests" min="2" max="400" value="6" />
+            </label>
+
+            <label class="bn-field">
+              3. Preferred sitting or occasion
+              <select id="bn-occasion">
+                <option value="Evening dinner & cocktails">Evening dinner &amp; cocktails</option>
+                <option value="Sunday Lunch or Breakfast">Sunday Lunch or Breakfast</option>
+                <option value="Steak & Sizzler Night / £10 Menu">Steak &amp; Sizzler Night / £10 Menu</option>
+                <option value="Wedding consultation & brochure">Wedding consultation &amp; brochure</option>
+                <option value="Private function / Work night out">Private function / Work night out</option>
+              </select>
+            </label>
+          </div>
+
+          <label class="bn-field">
+            4. Preferred date or event notes (optional)
+            <input
+              type="text"
+              id="bn-notes"
+              placeholder="e.g. Saturday evening cocktails and dinner for 6, or autumn wedding"
+            />
+          </label>
+
+          <output class="bn-output" aria-live="polite"></output>
+
+          <button type="button" class="bn-btn-amber" data-bn-submit>
+            Review enquiry for {business.email} →
+          </button>
+
+          <p class="bn-note">
+            Table bookings, concert tickets and wedding quotes are confirmed directly by the
+            Bellini’s team on Merchants Quay. Nothing is sent automatically.
+          </p>
+        </div>
+
+        <noscript>
+          <p class="bn-note">
+            Email <a href={`mailto:${business.email}`}>{business.email}</a> or call{" "}
+            <a href={business.phoneHref}>{business.phone}</a> for bookings and events.
+          </p>
+        </noscript>
+      </div>
+    </section>
+
+    <section class="bn-band" id="weddings">
+      <div class="bn-wrap">
+        <div class="bn-section-head">
+          <h2>Civil ceremonies and receptions on Merchants Quay.</h2>
+          <p>
+            Fully licensed for civil ceremonies and civil partnerships, with flexible menus built
+            around your guest list.
+          </p>
+        </div>
+
+        <div class="bn-suites-grid">
+          <div class="bn-suite-card">
+            <h3>Renaissance Suite · Up to 400</h3>
+            <p>
+              Our largest banqueting room for grand receptions, concerts, charity galas and lively
+              celebrations with staging and resident DJ.
+            </p>
+          </div>
+          <div class="bn-suite-card">
+            <h3>Bellagio Suite · Up to 150</h3>
+            <p>
+              An intimate, dressed suite suited to family weddings, milestone anniversaries and
+              private corporate dinners.
+            </p>
+          </div>
+          <div class="bn-suite-card">
+            <h3>Diamond &amp; Diamond Plus</h3>
+            <p>
+              Published starting packages from £52.95pp (Diamond) and £66.95pp (Diamond Plus with
+              five-course silver service, fairylight backdrop and evening buffet).
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="bn-band bn-band--surface" id="visit">
+      <div class="bn-wrap">
+        <div class="bn-section-head">
+          <h2>Find Bellini’s at 25 Merchants Quay, Newry.</h2>
+        </div>
+
+        <div class="bn-visit-grid">
+          <LocalAreaMap
+            businessName={business.name}
+            address={business.address}
+            lat={business.lat}
+            lon={business.lon}
+            spanKm={10}
+            markers={bnMapMarkers}
+            caption="25 Merchants Quay overlooking Newry Canal in the heart of Newry City."
+          />
+
+          <div class="bn-contact-card">
+            <h3>Reservations &amp; Event Desk</h3>
+            <dl class="bn-contact-dl">
+              <div>
+                <dt>Address</dt>
+                <dd>{business.address}</dd>
+              </div>
+              <div>
+                <dt>Telephone</dt>
+                <dd><a href={business.phoneHref}>{business.phone}</a></dd>
+              </div>
+              <div>
+                <dt>Events &amp; Reception Email</dt>
+                <dd><a href={`mailto:${business.email}`}>{business.email}</a></dd>
+              </div>
+              <div>
+                <dt>Main Bar Hours</dt>
+                <dd>Thu 10am–9pm · Fri–Sat 9am–1am · Sun 10am–10pm · Open Bank Holidays</dd>
+              </div>
+              <div>
+                <dt>Website</dt>
+                <dd><a href={business.website}>bellinisnewry.com →</a></dd>
+              </div>
+            </dl>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="bn-footer" id="contact">
+    <div class="bn-wrap bn-footer-inner">
+      <div>
+        <h3>{business.name}</h3>
+        <p>{business.address}</p>
+      </div>
+      <div class="bn-footer-links">
+        <a href={business.phoneHref}>{business.phone}</a>
+        <a href={`mailto:${business.email}`}>{business.email}</a>
+        <a href={business.website}>Visit bellinisnewry.com →</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    import { business, routerSpaces } from "./content";
+
+    const box = document.querySelector<HTMLElement>("[data-bn-router]")!;
+    const out = box.querySelector<HTMLElement>("output")!;
+    const btn = box.querySelector<HTMLButtonElement>("[data-bn-submit]")!;
+    const guestsInput = box.querySelector<HTMLInputElement>("#bn-guests")!;
+    const occSelect = box.querySelector<HTMLSelectElement>("#bn-occasion")!;
+    const notesInput = box.querySelector<HTMLInputElement>("#bn-notes")!;
+
+    const buildBrief = () => {
+      const id =
+        box.querySelector<HTMLInputElement>('input[name="bn-space"]:checked')?.value ??
+        "bellinis-bar";
+      const sp = routerSpaces.find((s) => s.id === id) ?? routerSpaces[1];
+      const guests = Math.max(2, Math.min(400, Number.parseInt(guestsInput.value || "6", 10) || 6));
+      const occasion = occSelect.value;
+      const notes = notesInput.value.trim();
+
+      const suiteHint =
+        sp.perHead > 0
+          ? `Guide from £${(sp.perHead * guests).toLocaleString("en-GB", { minimumFractionDigits: 2, maximumFractionDigits: 2 })} (${guests} guests × £${sp.perHead.toFixed(2)}pp) · Recommended suite: ${guests <= 150 ? "Bellagio Suite (up to 150)" : "Renaissance Suite (up to 400)"}`
+          : `Party size: ${guests} guests · ${occasion}`;
+
+      const summary = [
+        `Space: ${sp.label}`,
+        suiteHint,
+        sp.note,
+      ].join("\n");
+
+      const body = [
+        `Hello Bellini’s Newry team,`,
+        ``,
+        `Space / package: ${sp.label}`,
+        `Estimated guests: ${guests}`,
+        `Occasion: ${occasion}`,
+        sp.perHead > 0 ? suiteHint : "",
+        notes ? `Date & notes: ${notes}` : "",
+        ``,
+        `Could you confirm availability and next steps?`,
+      ]
+        .filter((line, idx, arr) => !(line === "" && arr[idx - 1] === ""))
+        .join("\n");
+
+      return {
+        subject: `Bellini’s enquiry — ${sp.label} (${guests} guests)`,
+        summary,
+        body,
+      };
+    };
+
+    const sync = () => {
+      const brief = buildBrief();
+      out.textContent = brief.summary;
+      return brief;
+    };
+
+    box.addEventListener("change", sync);
+    box.addEventListener("input", sync);
+
+    btn.addEventListener("click", () => {
+      const brief = sync();
+      const ev = new CustomEvent("mm:enquiry", {
+        cancelable: true,
+        detail: {
+          to: business.email,
+          subject: brief.subject,
+          body: brief.body,
+          label: "Review Bellini’s Newry enquiry",
+        },
+      });
+      if (window.dispatchEvent(ev)) {
+        out.textContent = `${brief.body}\n\nEmail ${business.email} or call ${business.phone}.`;
+      }
+    });
+
+    sync();
+    box.hidden = false;
+  </script>
+</ConceptLayout>

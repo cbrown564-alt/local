@@ -1,0 +1,398 @@
+---
+import ConceptLayout from "../_shell/ConceptLayout.astro";
+import LocalAreaMap from "../_shell/LocalAreaMap.astro";
+import {
+  aaImages,
+  aaMapMarkers,
+  appointmentSlots,
+  business,
+  enquiryKinds,
+  services,
+} from "./content";
+import "./styles.css";
+---
+
+<ConceptLayout
+  title="Adam Annett & Sons — Estate Agents, Lettings & Valuers, Kilkeel, County Down"
+  slug="adam-annett-and-sons"
+  bodyClass="concept-page aa-page"
+  businessName={business.name}
+  town={business.town}
+  fontHref="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400;1,6..72,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+  bannerNote="AI-generated editorial illustrations of Mourne coastal homes and a valuer’s property desk. Fourth-generation Kilkeel heritage, c. 1982 Lower Square origins, Greencastle Street office, flexible non-9-to-5 appointment policy, and contact details are verified."
+>
+  <header class="aa-header">
+    <div class="aa-wrap aa-header-inner">
+      <a href="#top" class="aa-brand">
+        <strong>{business.name}</strong>
+        <span>Kilkeel · Estate Agents &amp; Valuers</span>
+      </a>
+      <nav class="aa-nav" aria-label="Primary">
+        <a href="#services">Services</a>
+        <a href="#enquire">Valuations</a>
+        <a href="#heritage">Four Generations</a>
+        <a href="#visit">Kilkeel Office</a>
+      </nav>
+      <div class="aa-header-actions">
+        <a class="aa-phone-link" href={business.phoneHref}>{business.phone}</a>
+        <a class="aa-header-cta" href="#enquire">Request valuation</a>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="aa-hero" aria-label="Adam Annett and Sons">
+      <div class="aa-wrap">
+        <div class="aa-hero-ledger">
+          <h1>
+            Four generations of
+            <br />
+            <em>South Down property advice.</em>
+          </h1>
+          <div class="aa-hero-note">
+            <p>
+              Straight-talking sales, rentals, land and valuation guidance from our Greencastle
+              Street office in Kilkeel — with early morning, evening and weekend appointments built
+              around your schedule.
+            </p>
+            <div class="aa-hero-actions">
+              <a class="aa-btn-primary" href="#enquire">Arrange a valuation or viewing →</a>
+              <a class="aa-btn-outline" href={business.phoneHref}>Call {business.phone}</a>
+            </div>
+          </div>
+        </div>
+
+        <figure class="aa-hero-plate">
+          <picture>
+            <source
+              type="image/webp"
+              srcset={`${aaImages.hero.webp640} 640w, ${aaImages.hero.webp1265} 1265w`}
+              sizes="(max-width: 960px) 100vw, 90vw"
+            />
+            <img
+              src={aaImages.hero.jpg}
+              width="1600"
+              height="900"
+              alt={aaImages.hero.alt}
+              loading="eager"
+              fetchpriority="high"
+            />
+          </picture>
+          <figcaption>{aaImages.hero.caption}</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section class="aa-band" id="services">
+      <div class="aa-wrap">
+        <div class="aa-section-head">
+          <h2>Homes, farms, commercial premises and development land.</h2>
+          <p>
+            Started by Adam Annett in Kilkeel’s Lower Square, the firm handles residential sales
+            and lettings alongside agricultural land, auctions and formal valuations.
+          </p>
+        </div>
+
+        <div class="aa-services-layout">
+          <div class="aa-services-grid">
+            {services.map((srv) => (
+              <article class="aa-service-card">
+                <span class="aa-service-cat">{srv.category}</span>
+                <h3>{srv.title}</h3>
+                <p>{srv.summary}</p>
+              </article>
+            ))}
+          </div>
+
+          <div>
+            <figure class="aa-detail-plate">
+              <picture>
+                <source
+                  type="image/webp"
+                  srcset={`${aaImages.detail.webp640} 640w, ${aaImages.detail.webp1265} 1265w`}
+                  sizes="(max-width: 960px) 100vw, 42vw"
+                />
+                <img
+                  src={aaImages.detail.jpg}
+                  width="1600"
+                  height="1200"
+                  alt={aaImages.detail.alt}
+                  loading="lazy"
+                />
+              </picture>
+              <figcaption>{aaImages.detail.caption}</figcaption>
+            </figure>
+
+            <div class="aa-promise-box">
+              <strong>We do not operate on a strict 9–5 clock.</strong> Early morning meetings,
+              after-work viewings and weekend appointments are part of how we look after clients
+              across Mourne.
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="aa-band aa-band--tint" id="enquire">
+      <div class="aa-wrap aa-tool-grid">
+        <div>
+          <div class="aa-section-head" style="margin-bottom: 0;">
+            <h2>Schedule a free valuation or viewing.</h2>
+            <p>
+              Tell us what kind of property you are selling, letting, valuing or searching for —
+              and choose a time window that fits your day to draft a note straight to{" "}
+              {business.email}.
+            </p>
+          </div>
+
+          <div class="aa-hours-note">
+            <strong>Direct Kilkeel Desk</strong>
+            <p>
+              Call <a href={business.phoneHref}>{business.phone}</a> or send your brief to{" "}
+              {business.email}. Where a RICS Red Book or bank valuation is needed, we arrange it at
+              a competitive fee.
+            </p>
+          </div>
+        </div>
+
+        <div class="aa-scheduler" data-aa-scheduler hidden>
+          <fieldset class="aa-fieldset">
+            <legend>1. What do you need help with?</legend>
+            <div class="aa-choice-list">
+              {enquiryKinds.map((kind, idx) => (
+                <label class="aa-choice">
+                  <input
+                    type="radio"
+                    name="aa-kind"
+                    value={kind}
+                    checked={idx === 0}
+                  />
+                  <span>{kind}</span>
+                </label>
+              ))}
+            </div>
+          </fieldset>
+
+          <div class="aa-field-pair">
+            <label class="aa-field">
+              2. Property type
+              <select id="aa-prop">
+                <option value="Detached or Rural House">Detached or Rural House</option>
+                <option value="Townhouse, Terrace or Flat">Townhouse, Terrace or Flat</option>
+                <option value="Farm, Smallholding or Land">Farm, Smallholding or Land</option>
+                <option value="Commercial Unit, Retail or Office">Commercial Unit, Retail or Office</option>
+                <option value="Development Site">Development Site</option>
+              </select>
+            </label>
+
+            <label class="aa-field">
+              3. Preferred appointment window
+              <select id="aa-slot">
+                {appointmentSlots.map((slot) => (
+                  <option value={slot}>{slot}</option>
+                ))}
+              </select>
+            </label>
+          </div>
+
+          <label class="aa-field">
+            4. Townland, road or brief details (optional)
+            <input
+              type="text"
+              id="aa-notes"
+              placeholder="e.g. 3-bed coastal home near Kilkeel harbour or Annalong"
+            />
+          </label>
+
+          <output class="aa-output" aria-live="polite"></output>
+
+          <button type="button" class="aa-btn-primary" data-aa-submit>
+            Review enquiry for {business.email} →
+          </button>
+
+          <p class="aa-note">
+            Market appraisals and viewing times are confirmed directly by Adam Annett &amp; Sons.
+            Nothing is sent automatically.
+          </p>
+        </div>
+
+        <noscript>
+          <p class="aa-note">
+            Email <a href={`mailto:${business.email}`}>{business.email}</a> or call{" "}
+            <a href={business.phoneHref}>{business.phone}</a> for valuations and property enquiries.
+          </p>
+        </noscript>
+      </div>
+    </section>
+
+    <section class="aa-band aa-band--navy" id="heritage">
+      <div class="aa-wrap">
+        <div class="aa-section-head">
+          <h2>Rooted in Kilkeel and South Down since c. 1982.</h2>
+          <p>
+            A family firm that understands local townlands, coastal demand, agricultural acreage
+            and how to keep both buyers and sellers informed at every step.
+          </p>
+        </div>
+
+        <div class="aa-gen-grid">
+          <div class="aa-gen-col">
+            <h3>Lower Square Origins</h3>
+            <p>
+              Founded by Adam Annett in Kilkeel’s Lower Square on local knowledge, straight-talking
+              advice and hard work.
+            </p>
+          </div>
+          <div class="aa-gen-col">
+            <h3>Full-Spectrum Property</h3>
+            <p>
+              Domestic sales and rentals alongside commercial units, land, auctions, probate and
+              matrimonial valuations.
+            </p>
+          </div>
+          <div class="aa-gen-col">
+            <h3>Available When You Are</h3>
+            <p>
+              Early morning meetings, evening viewings and weekend calls arranged without rigid
+              office-hour barriers.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="aa-band" id="visit">
+      <div class="aa-wrap">
+        <div class="aa-section-head">
+          <h2>Visit our office on Greencastle Street, Kilkeel.</h2>
+        </div>
+
+        <div class="aa-visit-grid">
+          <LocalAreaMap
+            businessName={business.name}
+            address={business.address}
+            lat={business.lat}
+            lon={business.lon}
+            spanKm={16}
+            markers={aaMapMarkers}
+            caption="40 Greencastle Street in the heart of Kilkeel, serving South Down from Annalong to Rostrevor and the Mourne foothills."
+          />
+
+          <div class="aa-contact-card">
+            <h3>Kilkeel Office</h3>
+            <dl class="aa-contact-dl">
+              <div>
+                <dt>Address</dt>
+                <dd>{business.address}</dd>
+              </div>
+              <div>
+                <dt>Telephone</dt>
+                <dd><a href={business.phoneHref}>{business.phone}</a></dd>
+              </div>
+              <div>
+                <dt>Email</dt>
+                <dd><a href={`mailto:${business.email}`}>{business.email}</a></dd>
+              </div>
+              <div>
+                <dt>Appointments</dt>
+                <dd>Flexible — early mornings, evenings and weekends by arrangement</dd>
+              </div>
+              <div>
+                <dt>Website</dt>
+                <dd><a href={business.website}>adamannett.co.uk →</a></dd>
+              </div>
+            </dl>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="aa-footer" id="contact">
+    <div class="aa-wrap aa-footer-inner">
+      <div>
+        <h3>{business.name}</h3>
+        <p>{business.address}</p>
+      </div>
+      <div class="aa-footer-links">
+        <a href={business.phoneHref}>{business.phone}</a>
+        <a href={`mailto:${business.email}`}>{business.email}</a>
+        <a href={business.website}>Visit adamannett.co.uk →</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    import { business } from "./content";
+
+    const box = document.querySelector<HTMLElement>("[data-aa-scheduler]")!;
+    const out = box.querySelector<HTMLElement>("output")!;
+    const btn = box.querySelector<HTMLButtonElement>("[data-aa-submit]")!;
+    const propSelect = box.querySelector<HTMLSelectElement>("#aa-prop")!;
+    const slotSelect = box.querySelector<HTMLSelectElement>("#aa-slot")!;
+    const notesInput = box.querySelector<HTMLInputElement>("#aa-notes")!;
+
+    const buildBrief = () => {
+      const kind =
+        box.querySelector<HTMLInputElement>('input[name="aa-kind"]:checked')?.value ??
+        "Free Sales Valuation";
+      const prop = propSelect.value;
+      const slot = slotSelect.value;
+      const notes = notesInput.value.trim();
+
+      const summary = [
+        `Enquiry: ${kind}`,
+        `Property type: ${prop}`,
+        `Preferred window: ${slot}`,
+        notes ? `Location / details: ${notes}` : "Add townland or brief property details above if helpful.",
+      ].join("\n");
+
+      const body = [
+        `Hello Adam Annett & Sons team,`,
+        ``,
+        `Enquiry: ${kind}`,
+        `Property type: ${prop}`,
+        `Preferred appointment window: ${slot}`,
+        notes ? `Location / details: ${notes}` : "",
+        ``,
+        `Could we arrange a time to speak or meet?`,
+      ]
+        .filter((line, idx, arr) => !(line === "" && arr[idx - 1] === ""))
+        .join("\n");
+
+      return {
+        subject: `Property enquiry — ${kind}`,
+        summary,
+        body,
+      };
+    };
+
+    const sync = () => {
+      const brief = buildBrief();
+      out.textContent = brief.summary;
+      return brief;
+    };
+
+    box.addEventListener("change", sync);
+    box.addEventListener("input", sync);
+
+    btn.addEventListener("click", () => {
+      const brief = sync();
+      const ev = new CustomEvent("mm:enquiry", {
+        cancelable: true,
+        detail: {
+          to: business.email,
+          subject: brief.subject,
+          body: brief.body,
+          label: "Review Adam Annett & Sons enquiry",
+        },
+      });
+      if (window.dispatchEvent(ev)) {
+        out.textContent = `${brief.body}\n\nEmail ${business.email} or call ${business.phone}.`;
+      }
+    });
+
+    sync();
+    box.hidden = false;
+  </script>
+</ConceptLayout>

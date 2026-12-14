@@ -279,4 +279,15 @@ export const conceptOgCards: Record<string, string> = {
   "mourne-yoga": "/media/og/mourne-yoga.jpg",
   "rostrevor-holidays": "/media/og/rostrevor-holidays.jpg",
   "accessorised-by-elite": "/media/og/accessorised-by-elite.jpg",
+  // NMDDC Wave 21 (10)
+  "jn-wine": "/media/og/jn-wine.jpg",
+  "hannaway-hilltown": "/media/og/hannaway-hilltown.jpg",
+  "enniskeen-country-house": "/media/og/enniskeen-country-house.jpg",
+  "saint-patrick-centre": "/media/og/saint-patrick-centre.jpg",
+  "down-jewellers": "/media/og/down-jewellers.jpg",
+  "mourne-archery": "/media/og/mourne-archery.jpg",
+  "adam-annett-and-sons": "/media/og/adam-annett-and-sons.jpg",
+  "cherry-cottage-garden-centre": "/media/og/cherry-cottage-garden-centre.jpg",
+  "bellinis-newry": "/media/og/bellinis-newry.jpg",
+  "saintfield-dental-care": "/media/og/saintfield-dental-care.jpg",
 };

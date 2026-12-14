@@ -1,0 +1,388 @@
+---
+import ConceptLayout from "../_shell/ConceptLayout.astro";
+import LocalAreaMap from "../_shell/LocalAreaMap.astro";
+import {
+  business,
+  ekImages,
+  ekMapMarkers,
+  experiences,
+  nearbyLandmarks,
+  stayTypes,
+} from "./content";
+import "./styles.css";
+---
+
+<ConceptLayout
+  title="Enniskeen Country House Hotel — Shimna Valley, Newcastle, County Down"
+  slug="enniskeen-country-house"
+  bodyClass="concept-page ek-page"
+  businessName={business.name}
+  town={business.town}
+  fontHref="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,400;1,500;1,600&family=DM+Sans:wght@400;500;600;700&display=swap"
+  bannerNote="AI-generated editorial illustrations of a Victorian Shimna Valley country house and afternoon tea table. Late-1890s Murray heritage, 12-acre estate, dining offerings, and contact details are verified; room tariffs and seasonal availability are confirmed directly by the hotel."
+>
+  <header class="ek-header">
+    <div class="ek-wrap ek-header-inner">
+      <a href="#top" class="ek-brand">
+        <strong>{business.shortName}</strong>
+        <span>Country House Hotel · Newcastle</span>
+      </a>
+      <nav class="ek-nav" aria-label="Primary">
+        <a href="#house">Stay &amp; Dine</a>
+        <a href="#enquire">Plan a Visit</a>
+        <a href="#history">1890s Estate</a>
+        <a href="#visit">Directions</a>
+      </nav>
+      <div class="ek-header-actions">
+        <a class="ek-phone-link" href={business.phoneHref}>{business.phone}</a>
+        <a class="ek-header-cta" href="#enquire">Enquire directly</a>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="ek-hero" aria-label="Enniskeen Country House Hotel">
+      <figure class="ek-hero-media">
+        <picture>
+          <source
+            type="image/webp"
+            srcset={`${ekImages.hero.webp640} 640w, ${ekImages.hero.webp1265} 1265w`}
+            sizes="100vw"
+          />
+          <img
+            src={ekImages.hero.jpg}
+            width="1600"
+            height="900"
+            alt={ekImages.hero.alt}
+            loading="eager"
+            fetchpriority="high"
+          />
+        </picture>
+        <div class="ek-hero-scrim" aria-hidden="true"></div>
+      </figure>
+
+      <div class="ek-wrap ek-hero-content">
+        <div class="ek-hero-inner">
+          <h1>
+            A mountainside hideaway
+            <br />
+            <em>above the Shimna Valley.</em>
+          </h1>
+          <p class="ek-hero-lead">
+            Set in twelve wooded acres outside Newcastle with views of Slieve Donard and the Irish
+            Sea — welcoming guests for quiet country house stays, Mourne Honey Afternoon Tea and
+            evenings beside the Brandy Pad lounge.
+          </p>
+          <div class="ek-hero-actions">
+            <a class="ek-btn-honey" href="#enquire">Plan your stay or table</a>
+            <a class="ek-btn-outline-light" href={business.phoneHref}>Call {business.phone}</a>
+          </div>
+          <p class="ek-hero-caption">{ekImages.hero.caption}</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="ek-band" id="house">
+      <div class="ek-wrap">
+        <div class="ek-section-head">
+          <h2>Twelve acres of woodland, local dining and unhurried coastal air.</h2>
+          <p>
+            Forty-five minutes south of Belfast and ninety minutes north of Dublin, Enniskeen sits
+            minutes from Royal County Down and Tollymore Forest Park.
+          </p>
+        </div>
+
+        <div class="ek-house-grid">
+          <figure class="ek-tea-plate">
+            <picture>
+              <source
+                type="image/webp"
+                srcset={`${ekImages.detail.webp640} 640w, ${ekImages.detail.webp1265} 1265w`}
+                sizes="(max-width: 960px) 100vw, 46vw"
+              />
+              <img
+                src={ekImages.detail.jpg}
+                width="1600"
+                height="1200"
+                alt={ekImages.detail.alt}
+                loading="lazy"
+              />
+            </picture>
+            <figcaption>{ekImages.detail.caption}</figcaption>
+          </figure>
+
+          <div class="ek-exp-list">
+            {experiences.map((item) => (
+              <article class="ek-exp-item">
+                <span class="ek-exp-label">{item.label}</span>
+                <h3>{item.title}</h3>
+                <p>{item.summary}</p>
+              </article>
+            ))}
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="ek-band ek-band--linen" id="enquire">
+      <div class="ek-wrap ek-planner-grid">
+        <div>
+          <div class="ek-section-head" style="margin-bottom: 0;">
+            <h2>Draft a direct enquiry to reception.</h2>
+            <p>
+              Choose whether you are planning an overnight break, a Royal County Down golf trip,
+              Mourne Honey Afternoon Tea or Sunday lunch — and prepare a clear message for{" "}
+              {business.email}.
+            </p>
+          </div>
+
+          <ul class="ek-nearby-list">
+            {nearbyLandmarks.map((spot) => (
+              <li>
+                <strong>{spot.name}</strong>
+                <span>{spot.detail}</span>
+              </li>
+            ))}
+          </ul>
+        </div>
+
+        <div class="ek-planner-box" data-ek-planner hidden>
+          <fieldset class="ek-fieldset">
+            <legend>1. What would you like to arrange?</legend>
+            <div class="ek-pill-grid">
+              {stayTypes.map((st, idx) => (
+                <label class="ek-pill">
+                  <input
+                    type="radio"
+                    name="ek-type"
+                    value={st.label}
+                    checked={idx === 0}
+                  />
+                  <span>{st.label}</span>
+                </label>
+              ))}
+            </div>
+          </fieldset>
+
+          <div class="ek-field-pair">
+            <label class="ek-field">
+              2. Party size
+              <select id="ek-guests">
+                <option value="2 guests" selected>2 guests</option>
+                <option value="4 guests">4 guests</option>
+                <option value="6–8 guests">6–8 guests</option>
+                <option value="Larger gathering / golf group">Larger gathering / golf group</option>
+              </select>
+            </label>
+
+            <label class="ek-field">
+              3. Stay length or sitting
+              <select id="ek-nights">
+                <option value="1 night">1 night</option>
+                <option value="2 nights" selected>2 nights</option>
+                <option value="3+ nights">3+ nights</option>
+                <option value="Daytime dining / Afternoon Tea">Daytime dining / Afternoon Tea</option>
+              </select>
+            </label>
+          </div>
+
+          <label class="ek-field">
+            4. Preferred dates or special notes (optional)
+            <input
+              type="text"
+              id="ek-notes"
+              placeholder="e.g. Friday arrival, sea-view room or honey afternoon tea"
+            />
+          </label>
+
+          <output class="ek-output" aria-live="polite"></output>
+
+          <button type="button" class="ek-btn-pine" data-ek-submit>
+            Review enquiry for {business.email} →
+          </button>
+
+          <p class="ek-note">
+            Room rates, menu availability and reservations are confirmed directly by reception at{" "}
+            {business.name}. Nothing is sent automatically.
+          </p>
+        </div>
+
+        <noscript>
+          <p class="ek-note">
+            Email <a href={`mailto:${business.email}`}>{business.email}</a> or call{" "}
+            <a href={business.phoneHref}>{business.phone}</a> for stays and dining tables.
+          </p>
+        </noscript>
+      </div>
+    </section>
+
+    <section class="ek-band ek-band--pine" id="history">
+      <div class="ek-wrap">
+        <div class="ek-section-head">
+          <h2>Built in the late 1890s, welcoming County Down guests ever since.</h2>
+          <p>
+            Enniskeen House was originally built as a private mountainside residence by {business.builder}
+            , principal of Murray Sons &amp; Co. Ltd and director of Belfast Ropeworks.
+          </p>
+        </div>
+
+        <div class="ek-history-grid">
+          <div class="ek-history-col">
+            <h3>The 1890s House</h3>
+            <p>
+              Retaining its period proportions, sweeping garden lawns and quiet lounges perched
+              high above the Shimna Valley.
+            </p>
+          </div>
+          <div class="ek-history-col">
+            <h3>The Brandy Pad Lounge</h3>
+            <p>
+              Named for the historic smuggler’s path through the Mournes — a calm post-dinner
+              fireside room to pause over a nightcap.
+            </p>
+          </div>
+          <div class="ek-history-col">
+            <h3>Woodland River Trail</h3>
+            <p>
+              Twelve private acres winding down through mature trees to the Shimna River, with
+              bike hire and Mourne cycle routes on the doorstep.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="ek-band" id="visit">
+      <div class="ek-wrap">
+        <div class="ek-section-head">
+          <h2>Find Enniskeen on the Bryansford Road.</h2>
+        </div>
+
+        <div class="ek-visit-grid">
+          <LocalAreaMap
+            businessName={business.name}
+            address={business.address}
+            lat={business.lat}
+            lon={business.lon}
+            spanKm={10}
+            markers={ekMapMarkers}
+            caption="98 Bryansford Road on the outskirts of Newcastle, nestled between Tollymore Forest Park and Dundrum Bay."
+          />
+
+          <div class="ek-contact-card">
+            <h3>Reception &amp; Reservations</h3>
+            <dl class="ek-contact-dl">
+              <div>
+                <dt>Address</dt>
+                <dd>{business.address}</dd>
+              </div>
+              <div>
+                <dt>Telephone</dt>
+                <dd><a href={business.phoneHref}>{business.phone}</a></dd>
+              </div>
+              <div>
+                <dt>Email</dt>
+                <dd><a href={`mailto:${business.email}`}>{business.email}</a></dd>
+              </div>
+              <div>
+                <dt>Distance</dt>
+                <dd>45 minutes from Belfast · 1 hour 30 minutes from Dublin</dd>
+              </div>
+              <div>
+                <dt>Website</dt>
+                <dd><a href={business.website}>enniskeenhotel.co.uk →</a></dd>
+              </div>
+            </dl>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="ek-footer" id="contact">
+    <div class="ek-wrap ek-footer-inner">
+      <div>
+        <h3>{business.name}</h3>
+        <p>{business.address}</p>
+      </div>
+      <div class="ek-footer-links">
+        <a href={business.phoneHref}>{business.phone}</a>
+        <a href={`mailto:${business.email}`}>{business.email}</a>
+        <a href={business.website}>Visit enniskeenhotel.co.uk →</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    import { business } from "./content";
+
+    const box = document.querySelector<HTMLElement>("[data-ek-planner]")!;
+    const out = box.querySelector<HTMLElement>("output")!;
+    const btn = box.querySelector<HTMLButtonElement>("[data-ek-submit]")!;
+    const guestsSelect = box.querySelector<HTMLSelectElement>("#ek-guests")!;
+    const nightsSelect = box.querySelector<HTMLSelectElement>("#ek-nights")!;
+    const notesInput = box.querySelector<HTMLInputElement>("#ek-notes")!;
+
+    const buildBrief = () => {
+      const visitType =
+        box.querySelector<HTMLInputElement>('input[name="ek-type"]:checked')?.value ??
+        "Overnight Stay / Short Break";
+      const guests = guestsSelect.value;
+      const nights = nightsSelect.value;
+      const notes = notesInput.value.trim();
+
+      const summary = [
+        `Enquiry: ${visitType}`,
+        `Party & duration: ${guests} · ${nights}`,
+        notes ? `Preferences: ${notes}` : "Add preferred dates or room/dining notes above if known.",
+      ].join("\n");
+
+      const body = [
+        `Hello Enniskeen Country House Hotel team,`,
+        ``,
+        `Enquiry type: ${visitType}`,
+        `Party size: ${guests}`,
+        `Duration / sitting: ${nights}`,
+        notes ? `Dates & notes: ${notes}` : "",
+        ``,
+        `Could you confirm availability and current rates?`,
+      ]
+        .filter((line, idx, arr) => !(line === "" && arr[idx - 1] === ""))
+        .join("\n");
+
+      return {
+        subject: `Enniskeen enquiry — ${visitType}`,
+        summary,
+        body,
+      };
+    };
+
+    const sync = () => {
+      const brief = buildBrief();
+      out.textContent = brief.summary;
+      return brief;
+    };
+
+    box.addEventListener("change", sync);
+    box.addEventListener("input", sync);
+
+    btn.addEventListener("click", () => {
+      const brief = sync();
+      const ev = new CustomEvent("mm:enquiry", {
+        cancelable: true,
+        detail: {
+          to: business.email,
+          subject: brief.subject,
+          body: brief.body,
+          label: "Review Enniskeen enquiry",
+        },
+      });
+      if (window.dispatchEvent(ev)) {
+        out.textContent = `${brief.body}\n\nEmail ${business.email} or call ${business.phone}.`;
+      }
+    });
+
+    sync();
+    box.hidden = false;
+  </script>
+</ConceptLayout>

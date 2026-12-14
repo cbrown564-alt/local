@@ -1,0 +1,390 @@
+---
+import ConceptLayout from "../_shell/ConceptLayout.astro";
+import LocalAreaMap from "../_shell/LocalAreaMap.astro";
+import {
+  appointmentTypes,
+  business,
+  djImages,
+  djMapMarkers,
+  openingHours,
+  specialisms,
+} from "./content";
+import "./styles.css";
+---
+
+<ConceptLayout
+  title="Down Jewellers — Fine Jewellery, Shaped Wedding Rings & Bespoke Design, Downpatrick"
+  slug="down-jewellers"
+  bodyClass="concept-page dj-page"
+  businessName={business.name}
+  town={business.town}
+  fontHref="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,400;1,500&family=Manrope:wght@400;500;600;700&display=swap"
+  bannerNote="AI-generated editorial illustrations of a jewellery atelier counter and bespoke engagement and wedding ring set. 1972 founding, St Patrick Square hours (closed Wednesdays and Sundays), bespoke remodelling services, and contact details are verified; piece prices are quoted in store."
+>
+  <header class="dj-header">
+    <div class="dj-wrap dj-header-inner">
+      <a href="#top" class="dj-brand">
+        <strong>{business.name}</strong>
+        <span>Est. {business.founded} · St Patrick Square</span>
+      </a>
+      <nav class="dj-nav" aria-label="Primary">
+        <a href="#craft">Rings &amp; Bespoke</a>
+        <a href="#enquire">Private Appointment</a>
+        <a href="#heritage">Since 1972</a>
+        <a href="#visit">Visit Store</a>
+      </nav>
+      <div class="dj-header-actions">
+        <a class="dj-phone-link" href={business.phoneHref}>{business.phone}</a>
+        <a class="dj-header-cta" href="#enquire">Book appointment</a>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="dj-hero" aria-label="Down Jewellers">
+      <figure class="dj-hero-media">
+        <picture>
+          <source
+            type="image/webp"
+            srcset={`${djImages.hero.webp640} 640w, ${djImages.hero.webp1265} 1265w`}
+            sizes="100vw"
+          />
+          <img
+            src={djImages.hero.jpg}
+            width="1600"
+            height="900"
+            alt={djImages.hero.alt}
+            loading="eager"
+            fetchpriority="high"
+          />
+        </picture>
+        <div class="dj-hero-scrim" aria-hidden="true"></div>
+      </figure>
+
+      <div class="dj-wrap dj-hero-body">
+        <div class="dj-hero-copy">
+          <h1>
+            Fine rings &amp; bespoke pieces,
+            <br />
+            <em>fitted in Downpatrick.</em>
+          </h1>
+          <p class="dj-hero-lead">
+            A family-run jewellers in St Patrick Square since 1972 — specialising in engagement
+            rings, custom-shaped wedding bands, heirloom remodelling, watches and valuations.
+          </p>
+          <div class="dj-hero-actions">
+            <a class="dj-btn-gold" href="#enquire">Book a private appointment</a>
+            <a class="dj-btn-ghost" href={business.phoneHref}>Call {business.phone}</a>
+          </div>
+          <p class="dj-hero-caption">{djImages.hero.caption}</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="dj-band" id="craft">
+      <div class="dj-wrap">
+        <div class="dj-section-head">
+          <h2>Wedding bands contoured to fit, and heirlooms given a second life.</h2>
+          <p>
+            Whether selecting a diamond solitaire or reshaping an existing family ring into a new
+            design, our team works with you face to face from first sketch to finished setting.
+          </p>
+        </div>
+
+        <div class="dj-craft-grid">
+          <div class="dj-spec-list">
+            {specialisms.map((item) => (
+              <article class="dj-spec-item">
+                <span class="dj-spec-label">{item.label}</span>
+                <h3>{item.title}</h3>
+                <p>{item.summary}</p>
+              </article>
+            ))}
+          </div>
+
+          <div>
+            <figure class="dj-detail-plate">
+              <picture>
+                <source
+                  type="image/webp"
+                  srcset={`${djImages.detail.webp640} 640w, ${djImages.detail.webp1265} 1265w`}
+                  sizes="(max-width: 960px) 100vw, 44vw"
+                />
+                <img
+                  src={djImages.detail.jpg}
+                  width="1600"
+                  height="1200"
+                  alt={djImages.detail.alt}
+                  loading="lazy"
+                />
+              </picture>
+              <figcaption>{djImages.detail.caption}</figcaption>
+            </figure>
+
+            <div class="dj-bespoke-note">
+              <strong>Bringing an unusual engagement ring?</strong> Bring it along to St Patrick
+              Square so we can measure the profile and craft a wedding or eternity band that sits
+              cleanly beside the setting.
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="dj-band dj-band--surface" id="enquire">
+      <div class="dj-wrap dj-desk-grid">
+        <div>
+          <div class="dj-section-head" style="margin-bottom: 0;">
+            <h2>Arrange a quiet showroom appointment.</h2>
+            <p>
+              Tell us what you are looking for — engagement, shaped wedding ring, remodelling or
+              valuation — and draft a direct appointment note to {business.email}.
+            </p>
+          </div>
+
+          <dl class="dj-hours-dl">
+            {openingHours.map((slot) => (
+              <div class={`dj-hours-row ${slot.hours === "Closed" ? "dj-hours-row--closed" : ""}`}>
+                <dt>{slot.day}</dt>
+                <dd>{slot.hours}</dd>
+              </div>
+            ))}
+          </dl>
+        </div>
+
+        <div class="dj-form-box" data-dj-desk hidden>
+          <fieldset class="dj-fieldset">
+            <legend>1. How can we help?</legend>
+            <div class="dj-choice-grid">
+              {appointmentTypes.map((type, idx) => (
+                <label class="dj-choice">
+                  <input
+                    type="radio"
+                    name="dj-service"
+                    value={type}
+                    checked={idx === 0}
+                  />
+                  <span>{type}</span>
+                </label>
+              ))}
+            </div>
+          </fieldset>
+
+          <div class="dj-field-pair">
+            <label class="dj-field">
+              2. Metal or stone preference
+              <select id="dj-metal">
+                <option value="Yellow Gold">Yellow Gold</option>
+                <option value="White Gold or Platinum">White Gold or Platinum</option>
+                <option value="Rose Gold or Mixed Metals">Rose Gold or Mixed Metals</option>
+                <option value="Celtic / Diamond-Cut Pattern">Celtic / Diamond-Cut Pattern</option>
+                <option value="Coloured Gemstone / Existing Heirloom">Coloured Gemstone / Existing Heirloom</option>
+              </select>
+            </label>
+
+            <label class="dj-field">
+              3. Preferred showroom day (closed Wed &amp; Sun)
+              <select id="dj-day">
+                <option value="Monday or Tuesday (9am–5pm)">Monday or Tuesday (9am–5pm)</option>
+                <option value="Thursday or Friday (9am–5pm)" selected>Thursday or Friday (9am–5pm)</option>
+                <option value="Saturday (9am–5pm)">Saturday (9am–5pm)</option>
+              </select>
+            </label>
+          </div>
+
+          <label class="dj-field">
+            4. Design notes, ring size or wedding date (optional)
+            <input
+              type="text"
+              id="dj-notes"
+              placeholder="e.g. Curved band to match oval sapphire ring for September wedding"
+            />
+          </label>
+
+          <output class="dj-output" aria-live="polite"></output>
+
+          <button type="button" class="dj-btn-gold" data-dj-submit>
+            Review appointment note for {business.email} →
+          </button>
+
+          <p class="dj-note">
+            Private appointments, valuations and bespoke quotes are confirmed directly by Down
+            Jewellers in St Patrick Square.
+          </p>
+        </div>
+
+        <noscript>
+          <p class="dj-note">
+            Email <a href={`mailto:${business.email}`}>{business.email}</a> or call{" "}
+            <a href={business.phoneHref}>{business.phone}</a> to book an appointment.
+          </p>
+        </noscript>
+      </div>
+    </section>
+
+    <section class="dj-band" id="heritage">
+      <div class="dj-wrap">
+        <div class="dj-section-head">
+          <h2>Over five decades on St Patrick Square.</h2>
+        </div>
+
+        <div class="dj-pillars-grid">
+          <div class="dj-pillar">
+            <h3>Family-Run Since 1972</h3>
+            <p>
+              Generations of County Down couples have chosen their engagement and wedding rings
+              with unhurried, honest advice in Downpatrick.
+            </p>
+          </div>
+          <div class="dj-pillar">
+            <h3>Bespoke &amp; Remodelling</h3>
+            <p>
+              From concept sketches to resetting sentimental family stones into a fresh piece built
+              to be worn every day.
+            </p>
+          </div>
+          <div class="dj-pillar">
+            <h3>Christmas Club &amp; Care</h3>
+            <p>
+              Seasonal savings club alongside sterling silver jewellery, watches, repairs and
+              formal jewellery valuations.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="dj-band dj-band--surface" id="visit">
+      <div class="dj-wrap">
+        <div class="dj-section-head">
+          <h2>Visit Down Jewellers in St Patrick Square.</h2>
+        </div>
+
+        <div class="dj-visit-grid">
+          <LocalAreaMap
+            businessName={business.name}
+            address={business.address}
+            lat={business.lat}
+            lon={business.lon}
+            spanKm={10}
+            markers={djMapMarkers}
+            caption="Located in St Patrick Square just off Market Street in Downpatrick, opposite The Saint Patrick Centre."
+          />
+
+          <div class="dj-contact-card">
+            <h3>Showroom Details</h3>
+            <dl class="dj-contact-dl">
+              <div>
+                <dt>Address</dt>
+                <dd>{business.address}</dd>
+              </div>
+              <div>
+                <dt>Telephone</dt>
+                <dd><a href={business.phoneHref}>{business.phone}</a></dd>
+              </div>
+              <div>
+                <dt>Email</dt>
+                <dd><a href={`mailto:${business.email}`}>{business.email}</a></dd>
+              </div>
+              <div>
+                <dt>Opening Hours</dt>
+                <dd>Mon, Tue, Thu, Fri &amp; Sat: 9:00am – 5:00pm · Closed Wed &amp; Sun</dd>
+              </div>
+              <div>
+                <dt>Website</dt>
+                <dd><a href={business.website}>downjewellers.co.uk →</a></dd>
+              </div>
+            </dl>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="dj-footer" id="contact">
+    <div class="dj-wrap dj-footer-inner">
+      <div>
+        <h3>{business.name}</h3>
+        <p>{business.address}</p>
+      </div>
+      <div class="dj-footer-links">
+        <a href={business.phoneHref}>{business.phone}</a>
+        <a href={`mailto:${business.email}`}>{business.email}</a>
+        <a href={business.website}>Visit downjewellers.co.uk →</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    import { business } from "./content";
+
+    const box = document.querySelector<HTMLElement>("[data-dj-desk]")!;
+    const out = box.querySelector<HTMLElement>("output")!;
+    const btn = box.querySelector<HTMLButtonElement>("[data-dj-submit]")!;
+    const metalSelect = box.querySelector<HTMLSelectElement>("#dj-metal")!;
+    const daySelect = box.querySelector<HTMLSelectElement>("#dj-day")!;
+    const notesInput = box.querySelector<HTMLInputElement>("#dj-notes")!;
+
+    const buildNote = () => {
+      const service =
+        box.querySelector<HTMLInputElement>('input[name="dj-service"]:checked')?.value ??
+        "Shaped Wedding Band Fitting";
+      const metal = metalSelect.value;
+      const day = daySelect.value;
+      const notes = notesInput.value.trim();
+
+      const summary = [
+        `Appointment: ${service}`,
+        `Preference: ${metal} · Preferred day: ${day}`,
+        notes ? `Details: ${notes}` : "Open Mon, Tue, Thu, Fri & Sat 9am–5pm (closed Wed & Sun).",
+      ].join("\n");
+
+      const body = [
+        `Hello Down Jewellers team,`,
+        ``,
+        `Appointment request: ${service}`,
+        `Metal / stone preference: ${metal}`,
+        `Preferred showroom day: ${day}`,
+        notes ? `Additional details: ${notes}` : "",
+        ``,
+        `Could you let me know a convenient time to call into St Patrick Square?`,
+      ]
+        .filter((line, idx, arr) => !(line === "" && arr[idx - 1] === ""))
+        .join("\n");
+
+      return {
+        subject: `Appointment enquiry — ${service}`,
+        summary,
+        body,
+      };
+    };
+
+    const sync = () => {
+      const note = buildNote();
+      out.textContent = note.summary;
+      return note;
+    };
+
+    box.addEventListener("change", sync);
+    box.addEventListener("input", sync);
+
+    btn.addEventListener("click", () => {
+      const note = sync();
+      const ev = new CustomEvent("mm:enquiry", {
+        cancelable: true,
+        detail: {
+          to: business.email,
+          subject: note.subject,
+          body: note.body,
+          label: "Review Down Jewellers appointment",
+        },
+      });
+      if (window.dispatchEvent(ev)) {
+        out.textContent = `${note.body}\n\nEmail ${business.email} or call ${business.phone}.`;
+      }
+    });
+
+    sync();
+    box.hidden = false;
+  </script>
+</ConceptLayout>

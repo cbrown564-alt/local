@@ -1,0 +1,383 @@
+---
+import ConceptLayout from "../_shell/ConceptLayout.astro";
+import LocalAreaMap from "../_shell/LocalAreaMap.astro";
+import {
+  bookingModes,
+  business,
+  clubHighlights,
+  maImages,
+  maMapMarkers,
+  sessionSteps,
+} from "./content";
+import "./styles.css";
+---
+
+<ConceptLayout
+  title="Mourne Archery — Castlewellan Target Range & Family Coaching, County Down"
+  slug="mourne-archery"
+  bodyClass="concept-page ma-page"
+  businessName={business.name}
+  town={business.town}
+  fontHref="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=DM+Sans:wght@400;500;600;700&display=swap"
+  bannerNote="AI-generated editorial illustrations of a County Down countryside archery range and straw target arrows. 2009 founding, £15 per person 1 hour 50 minute session format, group sizes, member shoot days, and contact details are verified."
+>
+  <header class="ma-header">
+    <div class="ma-wrap ma-header-inner">
+      <a href="#top" class="ma-brand">
+        <strong>{business.name}</strong>
+        <span>Burrenreagh Road · Castlewellan</span>
+      </a>
+      <nav class="ma-nav" aria-label="Primary">
+        <a href="#session">How It Works</a>
+        <a href="#enquire">Session Calculator</a>
+        <a href="#club">Club &amp; Membership</a>
+        <a href="#visit">Find Us</a>
+      </nav>
+      <div class="ma-header-actions">
+        <a class="ma-phone-link" href={business.phoneHref}>{business.phone}</a>
+        <a class="ma-header-cta" href="#enquire">Book a session</a>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="ma-hero" aria-label="Mourne Archery">
+      <div class="ma-wrap">
+        <div class="ma-hero-frame">
+          <div class="ma-hero-split">
+            <div class="ma-hero-copy">
+              <h1>
+                Coached archery
+                <br />
+                <mark>in Castlewellan.</mark>
+              </h1>
+              <p class="ma-hero-lead">
+                Family-run on the outskirts of Castlewellan since 2009 — hands-on 1 hour 50 minute
+                sessions at £15 per person with all bows, arrows, safety coaching and target games
+                included.
+              </p>
+              <div class="ma-hero-actions">
+                <a class="ma-btn-primary" href="#enquire">Calculate &amp; request a session →</a>
+                <a class="ma-btn-secondary" href={business.phoneHref}>Call {business.phone}</a>
+              </div>
+            </div>
+
+            <figure class="ma-hero-media">
+              <picture>
+                <source
+                  type="image/webp"
+                  srcset={`${maImages.hero.webp640} 640w, ${maImages.hero.webp1265} 1265w`}
+                  sizes="(max-width: 960px) 100vw, 48vw"
+                />
+                <img
+                  src={maImages.hero.jpg}
+                  width="1600"
+                  height="900"
+                  alt={maImages.hero.alt}
+                  loading="eager"
+                  fetchpriority="high"
+                />
+              </picture>
+              <figcaption>{maImages.hero.caption}</figcaption>
+            </figure>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="ma-band" id="session">
+      <div class="ma-wrap">
+        <div class="ma-section-head">
+          <h2>What happens in your 1 hour 50 minute session.</h2>
+          <p>
+            No previous experience needed. Katy and the team adapt every session to suit children,
+            families, small groups and returning archers with steady one-to-one coaching.
+          </p>
+        </div>
+
+        <div class="ma-session-layout">
+          <div class="ma-step-grid">
+            {sessionSteps.map((item) => (
+              <article class="ma-step-cell">
+                <h3>{item.step}</h3>
+                <p>{item.detail}</p>
+              </article>
+            ))}
+          </div>
+
+          <figure class="ma-detail-figure">
+            <picture>
+              <source
+                type="image/webp"
+                srcset={`${maImages.detail.webp640} 640w, ${maImages.detail.webp1265} 1265w`}
+                sizes="(max-width: 960px) 100vw, 40vw"
+              />
+              <img
+                src={maImages.detail.jpg}
+                width="1600"
+                height="1200"
+                alt={maImages.detail.alt}
+                loading="lazy"
+              />
+            </picture>
+            <figcaption>{maImages.detail.caption}</figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <section class="ma-band ma-band--white" id="enquire">
+      <div class="ma-wrap ma-calc-grid">
+        <div>
+          <div class="ma-section-head" style="margin-bottom: 0;">
+            <h2>Session calculator &amp; booking request.</h2>
+            <p>
+              Booking is essential because we tailor each slot around your group. Pick your group
+              format and headcount to see the £15 per-person total and send your preferred timing
+              to Katy and the team.
+            </p>
+          </div>
+
+          <div class="ma-rate-card">
+            <span class="ma-rate-price">£15 / person</span>
+            <p>
+              Includes 1 hour 50 minutes of range time, coaching, bow, arrows, bracer, target games
+              and on-site parking at 11 Burrenreagh Road.
+            </p>
+          </div>
+        </div>
+
+        <div class="ma-calc-box" data-ma-calc hidden>
+          <fieldset class="ma-fieldset">
+            <legend>1. Choose session type</legend>
+            <div class="ma-mode-list">
+              {bookingModes.map((mode, idx) => (
+                <label class="ma-mode">
+                  <input
+                    type="radio"
+                    name="ma-mode"
+                    value={mode.id}
+                    checked={idx === 0}
+                  />
+                  <span>{mode.label}</span>
+                </label>
+              ))}
+            </div>
+          </fieldset>
+
+          <div class="ma-field-pair">
+            <label class="ma-field">
+              2. Number of archers
+              <input type="number" id="ma-count" min="1" max="24" value="4" />
+            </label>
+
+            <label class="ma-field">
+              3. Preferred time window
+              <select id="ma-slot">
+                <option value="Weekend morning or afternoon">Weekend morning or afternoon</option>
+                <option value="Weekday daytime">Weekday daytime</option>
+                <option value="Wednesday or Friday evening (Member session)">Wednesday or Friday evening (Member session)</option>
+                <option value="Saturday afternoon (Member session)">Saturday afternoon (Member session)</option>
+              </select>
+            </label>
+          </div>
+
+          <label class="ma-field">
+            4. Preferred dates, ages or accessibility notes (optional)
+            <input
+              type="text"
+              id="ma-notes"
+              placeholder="e.g. Family of four including two beginners, Saturday afternoon"
+            />
+          </label>
+
+          <output class="ma-output" aria-live="polite"></output>
+
+          <button type="button" class="ma-btn-primary" data-ma-submit>
+            Review booking request →
+          </button>
+
+          <p class="ma-note">
+            We will reply with open session times to match your group. Nothing is sent
+            automatically.
+          </p>
+        </div>
+
+        <noscript>
+          <p class="ma-note">
+            Email <a href={`mailto:${business.email}`}>{business.email}</a> or call{" "}
+            <a href={business.phoneHref}>{business.phone}</a> to book your archery session.
+          </p>
+        </noscript>
+      </div>
+    </section>
+
+    <section class="ma-band ma-band--forest" id="club">
+      <div class="ma-wrap">
+        <div class="ma-section-head">
+          <h2>Built for first-timers and regular club archers alike.</h2>
+          <p>
+            Once you have trained with us, membership opens relaxed weekly club shoots for games,
+            accuracy drills and friendly competition.
+          </p>
+        </div>
+
+        <div class="ma-club-grid">
+          {clubHighlights.map((item) => (
+            <article class="ma-club-card">
+              <h3>{item.title}</h3>
+              <p>{item.detail}</p>
+            </article>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <section class="ma-band" id="visit">
+      <div class="ma-wrap">
+        <div class="ma-section-head">
+          <h2>Find Mourne Archery on Burrenreagh Road.</h2>
+        </div>
+
+        <div class="ma-visit-grid">
+          <LocalAreaMap
+            businessName={business.name}
+            address={business.address}
+            lat={business.lat}
+            lon={business.lon}
+            spanKm={12}
+            markers={maMapMarkers}
+            caption="11 Burrenreagh Road on the outskirts of Castlewellan, with convenient on-site parking minutes from Tollymore and Newcastle."
+          />
+
+          <div class="ma-contact-card">
+            <h3>Range Contact &amp; Bookings</h3>
+            <dl class="ma-contact-dl">
+              <div>
+                <dt>Company</dt>
+                <dd>{business.legalName}</dd>
+              </div>
+              <div>
+                <dt>Address</dt>
+                <dd>{business.address}</dd>
+              </div>
+              <div>
+                <dt>Telephone</dt>
+                <dd><a href={business.phoneHref}>{business.phone}</a></dd>
+              </div>
+              <div>
+                <dt>Session Bookings</dt>
+                <dd><a href={`mailto:${business.email}`}>{business.email}</a></dd>
+              </div>
+              <div>
+                <dt>Membership Enquiries</dt>
+                <dd><a href={`mailto:${business.membershipEmail}`}>{business.membershipEmail}</a></dd>
+              </div>
+              <div>
+                <dt>Website</dt>
+                <dd><a href={business.website}>mournearchery.co.uk →</a></dd>
+              </div>
+            </dl>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="ma-footer" id="contact">
+    <div class="ma-wrap ma-footer-inner">
+      <div>
+        <h3>{business.name}</h3>
+        <p>{business.legalName} · {business.address}</p>
+      </div>
+      <div class="ma-footer-links">
+        <a href={business.phoneHref}>{business.phone}</a>
+        <a href={`mailto:${business.email}`}>{business.email}</a>
+        <a href={business.website}>Visit mournearchery.co.uk →</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    import { bookingModes, business } from "./content";
+
+    const box = document.querySelector<HTMLElement>("[data-ma-calc]")!;
+    const out = box.querySelector<HTMLElement>("output")!;
+    const btn = box.querySelector<HTMLButtonElement>("[data-ma-submit]")!;
+    const countInput = box.querySelector<HTMLInputElement>("#ma-count")!;
+    const slotSelect = box.querySelector<HTMLSelectElement>("#ma-slot")!;
+    const notesInput = box.querySelector<HTMLInputElement>("#ma-notes")!;
+
+    const buildRequest = () => {
+      const id =
+        box.querySelector<HTMLInputElement>('input[name="ma-mode"]:checked')?.value ?? "small-group";
+      const mode = bookingModes.find((m) => m.id === id) ?? bookingModes[0];
+      const count = Math.max(mode.min, Math.min(mode.max, Number.parseInt(countInput.value || String(mode.defaultCount), 10) || mode.defaultCount));
+      const recipient = mode.route === "membership" ? business.membershipEmail : business.email;
+      const slot = slotSelect.value;
+      const notes = notesInput.value.trim();
+
+      const totalLine =
+        mode.route === "membership"
+          ? `Membership enquiry for ${count} archer${count === 1 ? "" : "s"} · Wed & Fri evenings + Sat afternoons`
+          : `Session guide: £${count * business.pricePerPerson} total (${count} × £${business.pricePerPerson} pp · ${business.duration})`;
+
+      const summary = [
+        `${mode.label}`,
+        totalLine,
+        `Preferred slot: ${slot}`,
+        mode.note,
+      ].join("\n");
+
+      const body = [
+        `Hello Mourne Archery team,`,
+        ``,
+        `Enquiry: ${mode.label}`,
+        `Number of archers: ${count}`,
+        totalLine,
+        `Preferred timing: ${slot}`,
+        notes ? `Notes: ${notes}` : "",
+        ``,
+        `Could you suggest available session times?`,
+      ]
+        .filter((line, idx, arr) => !(line === "" && arr[idx - 1] === ""))
+        .join("\n");
+
+      return {
+        to: recipient,
+        subject: `Mourne Archery enquiry — ${mode.label} (${count})`,
+        summary,
+        body,
+      };
+    };
+
+    const sync = () => {
+      const req = buildRequest();
+      out.textContent = req.summary;
+      btn.textContent = `Review request for ${req.to} →`;
+      return req;
+    };
+
+    box.addEventListener("change", sync);
+    box.addEventListener("input", sync);
+
+    btn.addEventListener("click", () => {
+      const req = sync();
+      const ev = new CustomEvent("mm:enquiry", {
+        cancelable: true,
+        detail: {
+          to: req.to,
+          subject: req.subject,
+          body: req.body,
+          label: "Review Mourne Archery request",
+        },
+      });
+      if (window.dispatchEvent(ev)) {
+        out.textContent = `${req.body}\n\nEmail ${req.to} or call ${business.phone}.`;
+      }
+    });
+
+    sync();
+    box.hidden = false;
+  </script>
+</ConceptLayout>

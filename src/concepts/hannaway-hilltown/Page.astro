@@ -1,0 +1,398 @@
+---
+import ConceptLayout from "../_shell/ConceptLayout.astro";
+import LocalAreaMap from "../_shell/LocalAreaMap.astro";
+import {
+  business,
+  collections,
+  hhImages,
+  hhMapMarkers,
+  partnerRanges,
+  scopeOptions,
+  showroomHours,
+  teamMembers,
+} from "./content";
+import "./styles.css";
+---
+
+<ConceptLayout
+  title="Hannaway Hilltown — Bespoke Handmade Kitchens & Home Fitouts, County Down"
+  slug="hannaway-hilltown"
+  bodyClass="concept-page hh-page"
+  businessName={business.name}
+  town={business.town}
+  fontHref="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@600;700;800&family=Inter:wght@400;500;600;700&display=swap"
+  bannerNote="AI-generated editorial illustrations of a bespoke kitchen showroom and handmade oak joinery. Collections, 1970 founding, Hilltown showroom hours, team names, and contact details are verified; project quotations are prepared individually following design consultation."
+>
+  <header class="hh-header">
+    <div class="hh-wrap hh-header-inner">
+      <a href="#top" class="hh-brand">
+        <strong>{business.name}</strong>
+        <span>Est. {business.founded} · Main Street, Hilltown</span>
+      </a>
+      <nav class="hh-nav" aria-label="Primary">
+        <a href="#collections">Collections</a>
+        <a href="#enquire">Design Appointment</a>
+        <a href="#team">Our Team</a>
+        <a href="#visit">Showroom</a>
+      </nav>
+      <div class="hh-header-actions">
+        <a class="hh-phone-link" href={business.phoneHref}>{business.phone}</a>
+        <a class="hh-header-cta" href="#enquire">Book design visit</a>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="hh-hero" aria-label="Hannaway Hilltown">
+      <div class="hh-wrap">
+        <div class="hh-hero-top">
+          <h1>
+            Bespoke kitchens
+            <br />
+            <mark>made in Hilltown.</mark>
+          </h1>
+          <div class="hh-hero-side">
+            <p>
+              Over fifty years of family-run kitchen manufacturing and whole-home cabinetry in the
+              Mourne foothills — designed, crafted and fitted across Northern Ireland and the
+              Republic of Ireland.
+            </p>
+            <a class="hh-btn-primary" href="#enquire">Book a showroom appointment →</a>
+          </div>
+        </div>
+
+        <figure class="hh-hero-figure">
+          <picture>
+            <source
+              type="image/webp"
+              srcset={`${hhImages.hero.webp640} 640w, ${hhImages.hero.webp1265} 1265w`}
+              sizes="(max-width: 960px) 100vw, 90vw"
+            />
+            <img
+              src={hhImages.hero.jpg}
+              width="1600"
+              height="900"
+              alt={hhImages.hero.alt}
+              loading="eager"
+              fetchpriority="high"
+            />
+          </picture>
+          <figcaption>{hhImages.hero.caption}</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section class="hh-band" id="collections">
+      <div class="hh-wrap">
+        <div class="hh-section-head">
+          <h2>Six signature cabinetry collections, built to your room.</h2>
+          <p>
+            Explore contemporary, handleless and classic in-frame kitchens in our Main Street
+            showroom alongside Sub-Zero &amp; Wolf appliances and XTone architectural stone.
+          </p>
+        </div>
+
+        <div class="hh-col-layout">
+          <div class="hh-col-grid">
+            {collections.map((col) => (
+              <article class="hh-col-cell">
+                <h3>{col.name}</h3>
+                <span class="hh-col-char">{col.character}</span>
+                <p>{col.summary}</p>
+              </article>
+            ))}
+          </div>
+
+          <div>
+            <figure class="hh-detail-figure">
+              <picture>
+                <source
+                  type="image/webp"
+                  srcset={`${hhImages.detail.webp640} 640w, ${hhImages.detail.webp1265} 1265w`}
+                  sizes="(max-width: 960px) 100vw, 40vw"
+                />
+                <img
+                  src={hhImages.detail.jpg}
+                  width="1600"
+                  height="1200"
+                  alt={hhImages.detail.alt}
+                  loading="lazy"
+                />
+              </picture>
+              <figcaption>{hhImages.detail.caption}</figcaption>
+            </figure>
+
+            <ul class="hh-partners-list">
+              {partnerRanges.map((item) => (
+                <li>
+                  <strong>{item.title}</strong>
+                  <span>{item.detail}</span>
+                </li>
+              ))}
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="hh-band hh-band--stone" id="enquire">
+      <div class="hh-wrap hh-planner-grid">
+        <div>
+          <div class="hh-section-head" style="margin-bottom: 0;">
+            <h2>Plan your Hilltown showroom consultation.</h2>
+            <p>
+              Share your project scope, favourite collection and preferred showroom day — including
+              Thursday late opening until 8:00pm — to draft a direct appointment note to{" "}
+              {business.email}.
+            </p>
+          </div>
+
+          <dl class="hh-hours-list">
+            {showroomHours.map((slot) => (
+              <div class="hh-hours-row">
+                <dt>{slot.days}</dt>
+                <dd>{slot.hours}</dd>
+              </div>
+            ))}
+          </dl>
+        </div>
+
+        <div class="hh-form-card" data-hh-planner hidden>
+          <fieldset class="hh-fieldset">
+            <legend>1. Project scope</legend>
+            <div class="hh-choice-row">
+              {scopeOptions.map((opt, idx) => (
+                <label class="hh-choice">
+                  <input
+                    type="radio"
+                    name="hh-scope"
+                    value={opt.label}
+                    checked={idx === 0}
+                  />
+                  <span>{opt.label}</span>
+                </label>
+              ))}
+            </div>
+          </fieldset>
+
+          <div class="hh-field-pair">
+            <label class="hh-field">
+              2. Collection of interest
+              <select id="hh-collection">
+                <option value="Undecided — guide me in the showroom">Undecided — guide me in the showroom</option>
+                {collections.map((col) => (
+                  <option value={col.name}>{col.name}</option>
+                ))}
+              </select>
+            </label>
+
+            <label class="hh-field">
+              3. Preferred showroom slot
+              <select id="hh-slot">
+                <option value="Weekday morning (Mon–Fri 9am–1pm)">Weekday morning (Mon–Fri 9am–1pm)</option>
+                <option value="Thursday late evening (until 8pm)">Thursday late evening (until 8pm)</option>
+                <option value="Saturday showroom (10am–4pm)">Saturday showroom (10am–4pm)</option>
+              </select>
+            </label>
+          </div>
+
+          <div class="hh-field-pair">
+            <label class="hh-field">
+              4. Appliance &amp; surface interest
+              <select id="hh-spec">
+                <option value="Standard kitchen consultation">Standard kitchen consultation</option>
+                <option value="Sub-Zero & Wolf appliance integration">Sub-Zero &amp; Wolf appliance integration</option>
+                <option value="XTone porcelain / stone surfaces">XTone porcelain / stone surfaces</option>
+                <option value="Both Sub-Zero & Wolf and XTone">Both Sub-Zero &amp; Wolf and XTone</option>
+              </select>
+            </label>
+
+            <label class="hh-field">
+              5. County or town (NI &amp; ROI covered)
+              <input type="text" id="hh-town" placeholder="e.g. Newry, Belfast, Dublin" />
+            </label>
+          </div>
+
+          <output class="hh-output" aria-live="polite"></output>
+
+          <button type="button" class="hh-btn-primary" data-hh-submit>
+            Review appointment brief for {business.email} →
+          </button>
+
+          <p class="hh-note">
+            Design appointments and project quotations are arranged directly with the Hilltown
+            design team. Nothing is submitted automatically.
+          </p>
+        </div>
+
+        <noscript>
+          <p class="hh-note">
+            Email <a href={`mailto:${business.email}`}>{business.email}</a> or call{" "}
+            <a href={business.phoneHref}>{business.phone}</a> to book a design appointment.
+          </p>
+        </noscript>
+      </div>
+    </section>
+
+    <section class="hh-band hh-band--sage" id="team">
+      <div class="hh-wrap">
+        <div class="hh-section-head">
+          <h2>Designed and fitted by our own Hilltown craftsmen.</h2>
+          <p>
+            From initial room layout to final installation, you work directly with our in-house
+            designers and kitchen fitters.
+          </p>
+        </div>
+
+        <div class="hh-team-grid">
+          {teamMembers.map((member) => (
+            <div class="hh-team-card">
+              <strong>{member.name}</strong>
+              <span>{member.role}</span>
+            </div>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <section class="hh-band" id="visit">
+      <div class="hh-wrap">
+        <div class="hh-section-head">
+          <h2>Visit the showroom on Main Street, Hilltown.</h2>
+        </div>
+
+        <div class="hh-visit-grid">
+          <LocalAreaMap
+            businessName={business.name}
+            address={business.address}
+            lat={business.lat}
+            lon={business.lon}
+            spanKm={16}
+            markers={hhMapMarkers}
+            caption="44 Main Street in Hilltown, set in the Mourne foothills with direct access from Newry, Rathfriland, Rostrevor and Belfast."
+          />
+
+          <div class="hh-contact-card">
+            <h3>Hilltown Showroom &amp; Workshop</h3>
+            <dl class="hh-contact-dl">
+              <div>
+                <dt>Address</dt>
+                <dd>{business.address}</dd>
+              </div>
+              <div>
+                <dt>Northern Ireland</dt>
+                <dd><a href={business.phoneHref}>{business.phone}</a></dd>
+              </div>
+              <div>
+                <dt>Dublin / ROI Line</dt>
+                <dd>{business.roiPhone}</dd>
+              </div>
+              <div>
+                <dt>Email</dt>
+                <dd><a href={`mailto:${business.email}`}>{business.email}</a></dd>
+              </div>
+              <div>
+                <dt>Service Area</dt>
+                <dd>All Northern Ireland &amp; Republic of Ireland (Newry, Belfast, Lisburn, Dublin, Galway, Cork &amp; nationwide).</dd>
+              </div>
+              <div>
+                <dt>Website</dt>
+                <dd><a href={business.website}>hannawaysofhilltown.com →</a></dd>
+              </div>
+            </dl>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="hh-footer" id="contact">
+    <div class="hh-wrap hh-footer-inner">
+      <div>
+        <h3>{business.name}</h3>
+        <p>{business.legalName} · {business.address}</p>
+      </div>
+      <div class="hh-footer-links">
+        <a href={business.phoneHref}>{business.phone}</a>
+        <a href={`mailto:${business.email}`}>{business.email}</a>
+        <a href={business.website}>Visit hannawaysofhilltown.com →</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    import { business } from "./content";
+
+    const box = document.querySelector<HTMLElement>("[data-hh-planner]")!;
+    const out = box.querySelector<HTMLElement>("output")!;
+    const btn = box.querySelector<HTMLButtonElement>("[data-hh-submit]")!;
+    const colSelect = box.querySelector<HTMLSelectElement>("#hh-collection")!;
+    const slotSelect = box.querySelector<HTMLSelectElement>("#hh-slot")!;
+    const specSelect = box.querySelector<HTMLSelectElement>("#hh-spec")!;
+    const townInput = box.querySelector<HTMLInputElement>("#hh-town")!;
+
+    const buildBrief = () => {
+      const scope =
+        box.querySelector<HTMLInputElement>('input[name="hh-scope"]:checked')?.value ??
+        "New-Build Kitchen";
+      const collection = colSelect.value;
+      const slot = slotSelect.value;
+      const spec = specSelect.value;
+      const town = townInput.value.trim();
+
+      const summary = [
+        `Scope: ${scope} · Collection: ${collection}`,
+        `Focus: ${spec}`,
+        `Preferred showroom visit: ${slot}${town ? ` · Project in ${town}` : ""}`,
+      ].join("\n");
+
+      const body = [
+        `Hello Hannaway Hilltown design team,`,
+        ``,
+        `Project scope: ${scope}`,
+        `Collection of interest: ${collection}`,
+        `Appliance / surface interest: ${spec}`,
+        `Preferred Hilltown showroom visit: ${slot}`,
+        town ? `Project location: ${town}` : "",
+        ``,
+        `Could we arrange a design consultation at your Main Street showroom?`,
+      ]
+        .filter((line, idx, arr) => !(line === "" && arr[idx - 1] === ""))
+        .join("\n");
+
+      return {
+        subject: `Design appointment enquiry — ${scope}`,
+        summary,
+        body,
+      };
+    };
+
+    const sync = () => {
+      const brief = buildBrief();
+      out.textContent = brief.summary;
+      return brief;
+    };
+
+    box.addEventListener("change", sync);
+    box.addEventListener("input", sync);
+
+    btn.addEventListener("click", () => {
+      const brief = sync();
+      const ev = new CustomEvent("mm:enquiry", {
+        cancelable: true,
+        detail: {
+          to: business.email,
+          subject: brief.subject,
+          body: brief.body,
+          label: "Review design appointment enquiry",
+        },
+      });
+      if (window.dispatchEvent(ev)) {
+        out.textContent = `${brief.body}\n\nEmail ${business.email} or call ${business.phone}.`;
+      }
+    });
+
+    sync();
+    box.hidden = false;
+  </script>
+</ConceptLayout>

@@ -1,0 +1,373 @@
+---
+import ConceptLayout from "../_shell/ConceptLayout.astro";
+import LocalAreaMap from "../_shell/LocalAreaMap.astro";
+import {
+  business,
+  experiences,
+  spImages,
+  spMapMarkers,
+  visitorFacilities,
+} from "./content";
+import "./styles.css";
+---
+
+<ConceptLayout
+  title="The Saint Patrick Centre — Downpatrick Exhibition & Pilgrim Trailhead"
+  slug="saint-patrick-centre"
+  bodyClass="concept-page sp-page"
+  businessName={business.name}
+  town={business.town}
+  fontHref="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;700;800&family=DM+Sans:wght@400;500;600;700&display=swap"
+  bannerNote="AI-generated editorial illustrations of a Downpatrick heritage gallery and pilgrim trail waymarker. Opening hours, Ciarán Hinds narration, published £8.75 exhibition and £55.00 Camino starting rates, 82-mile Saint Patrick’s Way details, and contact details are verified."
+>
+  <header class="sp-header">
+    <div class="sp-wrap sp-header-inner">
+      <a href="#top" class="sp-brand">
+        <strong>{business.name}</strong>
+        <span>Downpatrick · Beside Saint Patrick’s Grave</span>
+      </a>
+      <nav class="sp-nav" aria-label="Primary">
+        <a href="#experiences">Experiences</a>
+        <a href="#enquire">Plan Your Visit</a>
+        <a href="#facilities">Café &amp; Craft</a>
+        <a href="#visit">Find Us</a>
+      </nav>
+      <div class="sp-header-actions">
+        <a class="sp-phone-link" href={business.phoneHref}>{business.phone}</a>
+        <a class="sp-header-cta" href="#enquire">Plan a visit</a>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="sp-hero" aria-label="The Saint Patrick Centre">
+      <div class="sp-wrap sp-hero-grid">
+        <div>
+          <h1>
+            Ireland’s story starts
+            <br />
+            <mark>in Downpatrick.</mark>
+          </h1>
+          <p class="sp-hero-lead">
+            The world’s only permanent exhibition dedicated to Ireland’s Patron Saint — narrated in
+            Patrick’s own words by Ciarán Hinds, steps from Saint Patrick’s Grave, with our Craft
+            Store and Garden Café open seven days a week.
+          </p>
+          <div class="sp-hero-actions">
+            <a class="sp-btn-gold" href="#enquire">Plan exhibition or Camino →</a>
+            <a class="sp-btn-outline" href={business.phoneHref}>Call {business.phone}</a>
+          </div>
+        </div>
+
+        <figure class="sp-hero-figure">
+          <picture>
+            <source
+              type="image/webp"
+              srcset={`${spImages.hero.webp640} 640w, ${spImages.hero.webp1265} 1265w`}
+              sizes="(max-width: 960px) 100vw, 48vw"
+            />
+            <img
+              src={spImages.hero.jpg}
+              width="1600"
+              height="900"
+              alt={spImages.hero.alt}
+              loading="eager"
+              fetchpriority="high"
+            />
+          </picture>
+          <figcaption>{spImages.hero.caption}</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section class="sp-band" id="experiences">
+      <div class="sp-wrap">
+        <div class="sp-section-head">
+          <h2>Exhibition, guided Camino walks and the 82-mile Pilgrim Trail.</h2>
+          <p>
+            Begin your journey inside the multimedia gallery or set out across the rolling drumlins
+            of Lecale with an official Saint Patrick’s Way Pilgrim’s Passport.
+          </p>
+        </div>
+
+        <div class="sp-exp-layout">
+          <div class="sp-exp-grid">
+            {experiences.map((item) => (
+              <article class="sp-exp-card">
+                <span class="sp-exp-price">{item.priceLabel}</span>
+                <h3>{item.title}</h3>
+                <p>{item.summary}</p>
+                <div class="sp-exp-meta">{item.note}</div>
+              </article>
+            ))}
+          </div>
+
+          <figure class="sp-detail-figure">
+            <picture>
+              <source
+                type="image/webp"
+                srcset={`${spImages.detail.webp640} 640w, ${spImages.detail.webp1265} 1265w`}
+                sizes="(max-width: 960px) 100vw, 40vw"
+              />
+              <img
+                src={spImages.detail.jpg}
+                width="1600"
+                height="1200"
+                alt={spImages.detail.alt}
+                loading="lazy"
+              />
+            </picture>
+            <figcaption>{spImages.detail.caption}</figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <section class="sp-band sp-band--tint" id="enquire">
+      <div class="sp-wrap sp-planner-grid">
+        <div>
+          <div class="sp-section-head" style="margin-bottom: 0;">
+            <h2>Plan your tickets, Camino date or group visit.</h2>
+            <p>
+              Select an experience and party size to see our published starting guide and prepare a
+              booking or group enquiry straight to {business.email}.
+            </p>
+          </div>
+
+          <div class="sp-hours-box">
+            <strong>Daily Opening Hours</strong>
+            <p>Centre &amp; Craft Store: Monday – Sunday, 9:00am – 5:00pm (Exhibition closes 4:00pm)</p>
+            <p>Garden Café: Monday – Sunday, 9:00am – 4:00pm</p>
+          </div>
+        </div>
+
+        <div class="sp-planner" data-sp-planner hidden>
+          <fieldset class="sp-fieldset">
+            <legend>1. Choose your experience</legend>
+            <div class="sp-radio-grid">
+              {experiences.map((exp, idx) => (
+                <label class="sp-radio">
+                  <input
+                    type="radio"
+                    name="sp-exp"
+                    value={exp.id}
+                    checked={idx === 0}
+                  />
+                  <span>{exp.title}</span>
+                </label>
+              ))}
+            </div>
+          </fieldset>
+
+          <div class="sp-field-pair">
+            <label class="sp-field">
+              2. Number of visitors
+              <input type="number" id="sp-visitors" min="1" max="80" value="4" />
+            </label>
+
+            <label class="sp-field">
+              3. Preferred date or Camino slot
+              <select id="sp-date">
+                <option value="General daytime visit (Mon–Sun 9am–4pm)">General daytime visit (Mon–Sun 9am–4pm)</option>
+                <option value="Camino 2027 — 26 June 2027">Camino 2027 — 26 June 2027</option>
+                <option value="Camino 2027 — 24 July 2027">Camino 2027 — 24 July 2027</option>
+                <option value="Camino 2027 — 28 August 2027">Camino 2027 — 28 August 2027</option>
+                <option value="Pilgrim Passport / Certificate collection">Pilgrim Passport / Certificate collection</option>
+              </select>
+            </label>
+          </div>
+
+          <label class="sp-field">
+            4. Group notes, Garden Café lunch or accessibility needs (optional)
+            <input
+              type="text"
+              id="sp-notes"
+              placeholder="e.g. Visiting from Dublin, stopping for Garden Café lunch"
+            />
+          </label>
+
+          <output class="sp-output" aria-live="polite"></output>
+
+          <button type="button" class="sp-btn-cobalt" data-sp-submit>
+            Review visit enquiry for {business.email} →
+          </button>
+
+          <p class="sp-note">
+            Starting ticket guides reflect published rates (Exhibition from £8.75 pp, Camino
+            Downpatrick from £55.00 pp); concessions and group terms are confirmed by visitor
+            services.
+          </p>
+        </div>
+
+        <noscript>
+          <p class="sp-note">
+            Email <a href={`mailto:${business.email}`}>{business.email}</a> or call{" "}
+            <a href={business.phoneHref}>{business.phone}</a> for tickets and group visits.
+          </p>
+        </noscript>
+      </div>
+    </section>
+
+    <section class="sp-band sp-band--moss" id="facilities">
+      <div class="sp-wrap">
+        <div class="sp-section-head">
+          <h2>Make a full Downpatrick afternoon of it.</h2>
+          <p>
+            Thirty-five minutes south of Belfast and two hours north of Dublin, right in Saint
+            Patrick’s Square.
+          </p>
+        </div>
+
+        <div class="sp-fac-grid">
+          {visitorFacilities.map((fac) => (
+            <article class="sp-fac-card">
+              <span class="sp-fac-hours">{fac.hours}</span>
+              <h3>{fac.title}</h3>
+              <p>{fac.detail}</p>
+            </article>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <section class="sp-band" id="visit">
+      <div class="sp-wrap">
+        <div class="sp-section-head">
+          <h2>Find us in Saint Patrick’s Square, Downpatrick.</h2>
+        </div>
+
+        <div class="sp-visit-grid">
+          <LocalAreaMap
+            businessName={business.name}
+            address={business.address}
+            lat={business.lat}
+            lon={business.lon}
+            spanKm={12}
+            markers={spMapMarkers}
+            caption="Saint Patrick’s Square on Market Street in Downpatrick, directly below Down Cathedral and Saint Patrick’s Grave."
+          />
+
+          <div class="sp-contact-card">
+            <h3>Visitor Services Desk</h3>
+            <dl class="sp-contact-dl">
+              <div>
+                <dt>Address</dt>
+                <dd>{business.address}</dd>
+              </div>
+              <div>
+                <dt>Telephone</dt>
+                <dd><a href={business.phoneHref}>{business.phone}</a></dd>
+              </div>
+              <div>
+                <dt>Email</dt>
+                <dd><a href={`mailto:${business.email}`}>{business.email}</a></dd>
+              </div>
+              <div>
+                <dt>Opening Hours</dt>
+                <dd>Monday – Sunday, 9:00am – 5:00pm (Exhibition closes 4:00pm; Café 9:00am – 4:00pm)</dd>
+              </div>
+              <div>
+                <dt>Website</dt>
+                <dd><a href={business.website}>saintpatrickcentre.com →</a></dd>
+              </div>
+            </dl>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="sp-footer" id="contact">
+    <div class="sp-wrap sp-footer-inner">
+      <div>
+        <h3>{business.name}</h3>
+        <p>{business.address}</p>
+      </div>
+      <div class="sp-footer-links">
+        <a href={business.phoneHref}>{business.phone}</a>
+        <a href={`mailto:${business.email}`}>{business.email}</a>
+        <a href={business.website}>Visit saintpatrickcentre.com →</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    import { business, experiences } from "./content";
+
+    const box = document.querySelector<HTMLElement>("[data-sp-planner]")!;
+    const out = box.querySelector<HTMLElement>("output")!;
+    const btn = box.querySelector<HTMLButtonElement>("[data-sp-submit]")!;
+    const visitorsInput = box.querySelector<HTMLInputElement>("#sp-visitors")!;
+    const dateSelect = box.querySelector<HTMLSelectElement>("#sp-date")!;
+    const notesInput = box.querySelector<HTMLInputElement>("#sp-notes")!;
+
+    const buildPlan = () => {
+      const id =
+        box.querySelector<HTMLInputElement>('input[name="sp-exp"]:checked')?.value ?? "exhibition";
+      const exp = experiences.find((e) => e.id === id) ?? experiences[0];
+      const count = Math.max(1, Math.min(80, Number.parseInt(visitorsInput.value || "1", 10) || 1));
+      const slot = dateSelect.value;
+      const notes = notesInput.value.trim();
+
+      const guideLine =
+        exp.perPerson > 0
+          ? `Published guide: from £${(exp.perPerson * count).toFixed(2)} for ${count} visitor${count === 1 ? "" : "s"} (£${exp.perPerson.toFixed(2)} pp)`
+          : `Pilgrim’s Passport & 82-mile trail certificate handled at Downpatrick reception`;
+
+      const summary = [
+        `Selected: ${exp.title}`,
+        guideLine,
+        `Timing: ${slot}`,
+        exp.note,
+      ].join("\n");
+
+      const body = [
+        `Hello Saint Patrick Centre team,`,
+        ``,
+        `Experience: ${exp.title}`,
+        `Visitors: ${count}`,
+        `Preferred timing: ${slot}`,
+        guideLine,
+        notes ? `Notes: ${notes}` : "",
+        ``,
+        `Could you confirm booking availability and any group or concession details?`,
+      ]
+        .filter((line, idx, arr) => !(line === "" && arr[idx - 1] === ""))
+        .join("\n");
+
+      return {
+        subject: `Visitor enquiry — ${exp.title} (${count})`,
+        summary,
+        body,
+      };
+    };
+
+    const sync = () => {
+      const plan = buildPlan();
+      out.textContent = plan.summary;
+      return plan;
+    };
+
+    box.addEventListener("change", sync);
+    box.addEventListener("input", sync);
+
+    btn.addEventListener("click", () => {
+      const plan = sync();
+      const ev = new CustomEvent("mm:enquiry", {
+        cancelable: true,
+        detail: {
+          to: business.email,
+          subject: plan.subject,
+          body: plan.body,
+          label: "Review Saint Patrick Centre enquiry",
+        },
+      });
+      if (window.dispatchEvent(ev)) {
+        out.textContent = `${plan.body}\n\nEmail ${business.email} or call ${business.phone}.`;
+      }
+    });
+
+    sync();
+    box.hidden = false;
+  </script>
+</ConceptLayout>

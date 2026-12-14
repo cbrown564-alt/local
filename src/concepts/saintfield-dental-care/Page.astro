@@ -1,0 +1,423 @@
+---
+import ConceptLayout from "../_shell/ConceptLayout.astro";
+import LocalAreaMap from "../_shell/LocalAreaMap.astro";
+import {
+  bookingReasons,
+  business,
+  clinicians,
+  feeGuide,
+  sdImages,
+  sdMapMarkers,
+  surgeryHours,
+} from "./content";
+import "./styles.css";
+---
+
+<ConceptLayout
+  title="Saintfield Dental Care — Main Street Family & Cosmetic Dentists, County Down"
+  slug="saintfield-dental-care"
+  bodyClass="concept-page sd-page"
+  businessName={business.name}
+  town={business.town}
+  fontHref="https://fonts.googleapis.com/css2?family=Manrope:wght@600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+  bannerNote="AI-generated editorial illustrations of a Georgian townhouse dental reception and minimalist consultation suite. 1996 opening, 6-dentist clinical team, surgery hours including Tuesday and Wednesday 7:00pm evenings, published private/NHS fee guide, and contact details are verified."
+>
+  <header class="sd-header">
+    <div class="sd-wrap sd-header-inner">
+      <a href="#top" class="sd-brand">
+        <strong>{business.name}</strong>
+        <span>16–18 Main Street · Saintfield</span>
+      </a>
+      <nav class="sd-nav" aria-label="Primary">
+        <a href="#fees">Fee Guide</a>
+        <a href="#enquire">Book Appointment</a>
+        <a href="#team">Our Team</a>
+        <a href="#visit">Find Us</a>
+      </nav>
+      <div class="sd-header-actions">
+        <a class="sd-phone-link" href={business.phoneHref}>{business.phone}</a>
+        <a class="sd-header-cta" href="#enquire">Request appointment</a>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="sd-hero" aria-label="Saintfield Dental Care">
+      <div class="sd-wrap">
+        <div class="sd-hero-head">
+          <h1>
+            Unhurried dental care
+            <br />
+            <mark>on Main Street.</mark>
+          </h1>
+          <p class="sd-hero-lead">
+            Six dentists, a Friday-morning hygienist, late-evening Tuesday and Wednesday clinics
+            until 7:00pm, and calm waiting areas with a dedicated Kids Zone — welcoming new private
+            patients alongside long-standing local families.
+          </p>
+          <div class="sd-hero-actions">
+            <a class="sd-btn-primary" href="#enquire">Request an appointment →</a>
+            <a class="sd-btn-outline" href={business.phoneHref}>Call {business.phone}</a>
+          </div>
+        </div>
+
+        <figure class="sd-hero-plate">
+          <picture>
+            <source
+              type="image/webp"
+              srcset={`${sdImages.hero.webp640} 640w, ${sdImages.hero.webp1265} 1265w`}
+              sizes="(max-width: 960px) 100vw, 90vw"
+            />
+            <img
+              src={sdImages.hero.jpg}
+              width="1600"
+              height="900"
+              alt={sdImages.hero.alt}
+              loading="eager"
+              fetchpriority="high"
+            />
+          </picture>
+          <figcaption>{sdImages.hero.caption}</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section class="sd-band" id="fees">
+      <div class="sd-wrap">
+        <div class="sd-section-head">
+          <h2>Published treatment fee guide — private and NHS.</h2>
+          <p>
+            Filter by treatment area below. Fees are published as a clear guide; your dentist always
+            confirms a written treatment plan before proceeding.
+          </p>
+        </div>
+
+        <div class="sd-fee-layout">
+          <div>
+            <div class="sd-fee-filter" role="radiogroup" aria-label="Filter fee guide">
+              <label class="sd-tab">
+                <input type="radio" name="sd-cat" value="all" checked />
+                <span>All treatments</span>
+              </label>
+              <label class="sd-tab">
+                <input type="radio" name="sd-cat" value="Routine & Hygiene" />
+                <span>Routine &amp; Hygiene</span>
+              </label>
+              <label class="sd-tab">
+                <input type="radio" name="sd-cat" value="Restorative & Crowns" />
+                <span>Restorative &amp; Crowns</span>
+              </label>
+              <label class="sd-tab">
+                <input type="radio" name="sd-cat" value="Cosmetic & Aligners" />
+                <span>Cosmetic &amp; Aligners</span>
+              </label>
+            </div>
+
+            <div class="sd-table-wrap">
+              <table class="sd-fee-table" data-sd-table>
+                <thead>
+                  <tr>
+                    <th scope="col">Treatment</th>
+                    <th scope="col">Private</th>
+                    <th scope="col">NHS</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {feeGuide.map((row) => (
+                    <tr data-cat={row.category}>
+                      <td>{row.treatment}</td>
+                      <td>{row.privateFee}</td>
+                      <td>{row.nhsFee}</td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <div>
+            <figure class="sd-detail-plate">
+              <picture>
+                <source
+                  type="image/webp"
+                  srcset={`${sdImages.detail.webp640} 640w, ${sdImages.detail.webp1265} 1265w`}
+                  sizes="(max-width: 960px) 100vw, 40vw"
+                />
+                <img
+                  src={sdImages.detail.jpg}
+                  width="1600"
+                  height="1200"
+                  alt={sdImages.detail.alt}
+                  loading="lazy"
+                />
+              </picture>
+              <figcaption>{sdImages.detail.caption}</figcaption>
+            </figure>
+
+            <div class="sd-kids-note">
+              <strong>Calm visits for younger patients:</strong> Both our downstairs and upstairs
+              waiting areas feature a well-equipped Kids Zone alongside subtle lighting and leather
+              seating.
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="sd-band sd-band--sage" id="enquire">
+      <div class="sd-wrap sd-tool-grid">
+        <div>
+          <div class="sd-section-head" style="margin-bottom: 0;">
+            <h2>Request an appointment or new-patient check-up.</h2>
+            <p>
+              Choose your visit type and preferred clinic slot — including late Tuesday and
+              Wednesday evenings until 7:00pm — to draft an enquiry to {business.email}.
+            </p>
+          </div>
+
+          <dl class="sd-hours-dl">
+            {surgeryHours.map((slot) => (
+              <div class="sd-hours-row">
+                <dt>{slot.day}</dt>
+                <dd>{slot.hours}</dd>
+              </div>
+            ))}
+          </dl>
+        </div>
+
+        <div class="sd-form-card" data-sd-form hidden>
+          <fieldset class="sd-fieldset">
+            <legend>1. What kind of appointment do you need?</legend>
+            <div class="sd-reason-list">
+              {bookingReasons.map((reason, idx) => (
+                <label class="sd-reason">
+                  <input
+                    type="radio"
+                    name="sd-reason"
+                    value={reason.id}
+                    checked={idx === 0}
+                  />
+                  <span>{reason.label}</span>
+                </label>
+              ))}
+            </div>
+          </fieldset>
+
+          <div class="sd-field-pair">
+            <label class="sd-field">
+              2. Preferred appointment time
+              <select id="sd-slot">
+                <option value="Morning (8:30am–12:30pm)">Morning (8:30am–12:30pm)</option>
+                <option value="Afternoon (1:30pm–5:30pm)">Afternoon (1:30pm–5:30pm)</option>
+                <option value="Tuesday or Wednesday late evening (5:30pm–7:00pm)">Tuesday or Wednesday late evening (5:30pm–7:00pm)</option>
+                <option value="Friday morning (Hygienist / Dentist)">Friday morning (Hygienist / Dentist)</option>
+              </select>
+            </label>
+
+            <label class="sd-field">
+              3. Patient status
+              <select id="sd-status">
+                <option value="New Private Patient">New Private Patient</option>
+                <option value="Existing Registered Patient">Existing Registered Patient</option>
+                <option value="Family / Child Appointment">Family / Child Appointment</option>
+              </select>
+            </label>
+          </div>
+
+          <label class="sd-field">
+            4. Preferred dentist or helpful note (optional)
+            <input
+              type="text"
+              id="sd-notes"
+              placeholder="e.g. Nervous patient, would prefer Tuesday evening after work"
+            />
+          </label>
+
+          <output class="sd-output" aria-live="polite"></output>
+
+          <button type="button" class="sd-btn-primary" data-sd-submit>
+            Review appointment request for {business.email} →
+          </button>
+
+          <p class="sd-note">
+            For urgent toothache during surgery hours, please telephone reception directly on{" "}
+            {business.phone}. Nothing is sent automatically.
+          </p>
+        </div>
+
+        <noscript>
+          <p class="sd-note">
+            Call <a href={business.phoneHref}>{business.phone}</a> or email{" "}
+            <a href={`mailto:${business.email}`}>{business.email}</a> to book an appointment.
+          </p>
+        </noscript>
+      </div>
+    </section>
+
+    <section class="sd-band sd-band--teal" id="team">
+      <div class="sd-wrap">
+        <div class="sd-section-head">
+          <h2>Six dentists, dedicated hygienist and practice management team.</h2>
+          <p>
+            First opened in 1996, led by Dr Peter Thompson since 2001, and purpose-fitted at 16–18
+            Main Street since September 2009.
+          </p>
+        </div>
+
+        <div class="sd-team-grid">
+          {clinicians.map((person) => (
+            <div class="sd-team-card">
+              <strong>{person.name}</strong>
+              <span>{person.qual}</span>
+            </div>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <section class="sd-band" id="visit">
+      <div class="sd-wrap">
+        <div class="sd-section-head">
+          <h2>Find Saintfield Dental Care on Main Street.</h2>
+        </div>
+
+        <div class="sd-visit-grid">
+          <LocalAreaMap
+            businessName={business.name}
+            address={business.address}
+            lat={business.lat}
+            lon={business.lon}
+            spanKm={12}
+            markers={sdMapMarkers}
+            caption="16–18 Main Street in Saintfield, convenient to Ballynahinch, Crossgar, Carryduff and Downpatrick."
+          />
+
+          <div class="sd-contact-card">
+            <h3>Practice Reception</h3>
+            <dl class="sd-contact-dl">
+              <div>
+                <dt>Address</dt>
+                <dd>{business.address}</dd>
+              </div>
+              <div>
+                <dt>Telephone</dt>
+                <dd><a href={business.phoneHref}>{business.phone}</a></dd>
+              </div>
+              <div>
+                <dt>Email</dt>
+                <dd><a href={`mailto:${business.email}`}>{business.email}</a></dd>
+              </div>
+              <div>
+                <dt>Late Evening Clinics</dt>
+                <dd>Tuesdays &amp; Wednesdays open until 7:00pm · Hygienist Friday mornings</dd>
+              </div>
+              <div>
+                <dt>Website</dt>
+                <dd><a href={business.website}>saintfielddentalcare.co.uk →</a></dd>
+              </div>
+            </dl>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="sd-footer" id="contact">
+    <div class="sd-wrap sd-footer-inner">
+      <div>
+        <h3>{business.name}</h3>
+        <p>{business.address}</p>
+      </div>
+      <div class="sd-footer-links">
+        <a href={business.phoneHref}>{business.phone}</a>
+        <a href={`mailto:${business.email}`}>{business.email}</a>
+        <a href={business.website}>Visit saintfielddentalcare.co.uk →</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    import { bookingReasons, business } from "./content";
+
+    // Interactive fee category filter
+    const feeRows = Array.from(document.querySelectorAll<HTMLTableRowElement>("[data-sd-table] tbody tr"));
+    document.querySelectorAll<HTMLInputElement>('input[name="sd-cat"]').forEach((radio) => {
+      radio.addEventListener("change", () => {
+        const val = radio.value;
+        feeRows.forEach((tr) => {
+          tr.hidden = val !== "all" && tr.dataset.cat !== val;
+        });
+      });
+    });
+
+    // Interactive appointment brief builder
+    const box = document.querySelector<HTMLElement>("[data-sd-form]")!;
+    const out = box.querySelector<HTMLElement>("output")!;
+    const btn = box.querySelector<HTMLButtonElement>("[data-sd-submit]")!;
+    const slotSelect = box.querySelector<HTMLSelectElement>("#sd-slot")!;
+    const statusSelect = box.querySelector<HTMLSelectElement>("#sd-status")!;
+    const notesInput = box.querySelector<HTMLInputElement>("#sd-notes")!;
+
+    const buildBrief = () => {
+      const id =
+        box.querySelector<HTMLInputElement>('input[name="sd-reason"]:checked')?.value ?? "new-adult";
+      const reason = bookingReasons.find((r) => r.id === id) ?? bookingReasons[0];
+      const slot = slotSelect.value;
+      const status = statusSelect.value;
+      const notes = notesInput.value.trim();
+
+      const summary = [
+        `Request: ${reason.label}`,
+        `Patient: ${status} · Preferred time: ${slot}`,
+        reason.note,
+      ].join("\n");
+
+      const body = [
+        `Hello Saintfield Dental Care reception,`,
+        ``,
+        `Appointment request: ${reason.label}`,
+        `Patient status: ${status}`,
+        `Preferred time window: ${slot}`,
+        notes ? `Notes: ${notes}` : "",
+        ``,
+        `Could you let me know the next suitable appointment slot?`,
+      ]
+        .filter((line, idx, arr) => !(line === "" && arr[idx - 1] === ""))
+        .join("\n");
+
+      return {
+        subject: `Appointment request — ${reason.label}`,
+        summary,
+        body,
+      };
+    };
+
+    const sync = () => {
+      const brief = buildBrief();
+      out.textContent = brief.summary;
+      return brief;
+    };
+
+    box.addEventListener("change", sync);
+    box.addEventListener("input", sync);
+
+    btn.addEventListener("click", () => {
+      const brief = sync();
+      const ev = new CustomEvent("mm:enquiry", {
+        cancelable: true,
+        detail: {
+          to: business.email,
+          subject: brief.subject,
+          body: brief.body,
+          label: "Review Saintfield Dental Care request",
+        },
+      });
+      if (window.dispatchEvent(ev)) {
+        out.textContent = `${brief.body}\n\nEmail ${business.email} or call ${business.phone}.`;
+      }
+    });
+
+    sync();
+    box.hidden = false;
+  </script>
+</ConceptLayout>

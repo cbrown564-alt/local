@@ -1,0 +1,408 @@
+---
+import ConceptLayout from "../_shell/ConceptLayout.astro";
+import LocalAreaMap from "../_shell/LocalAreaMap.astro";
+import {
+  business,
+  deliveryRegions,
+  departments,
+  heritageNotes,
+  jnImages,
+  jnMapMarkers,
+  occasions,
+  shopHours,
+  stylePreferences,
+} from "./content";
+import "./styles.css";
+---
+
+<ConceptLayout
+  title="JN Wine — James Nicholson Wine Merchant, Crossgar, County Down"
+  slug="jn-wine"
+  bodyClass="concept-page jn-page"
+  businessName={business.name}
+  town={business.town}
+  fontHref="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400..700;1,9..144,400..600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+  bannerNote="AI-generated editorial illustrations of a County Down wine cellar and tasting bench. Crossgar shop hours, nearly 50-year heritage, free 12-bottle NI & ROI delivery threshold, and contact details are verified; bottle prices and vintages are confirmed directly by JN Wine."
+>
+  <header class="jn-header">
+    <div class="jn-wrap jn-header-inner">
+      <a href="#top" class="jn-brand">
+        <strong>{business.name}</strong>
+        <span>Crossgar · County Down</span>
+      </a>
+      <nav class="jn-nav" aria-label="Primary">
+        <a href="#cellar">The Cellar</a>
+        <a href="#enquire">Case Builder</a>
+        <a href="#heritage">Since 1977</a>
+        <a href="#visit">Visit Crossgar</a>
+      </nav>
+      <div class="jn-header-actions">
+        <a class="jn-phone-link" href={business.phoneHref}>{business.phone}</a>
+        <a class="jn-header-cta" href="#enquire">Build a case</a>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="jn-hero" aria-label="JN Wine">
+      <div class="jn-wrap">
+        <div class="jn-hero-head">
+          <h1>
+            Independent wines,
+            <br />
+            <em>chosen in the vineyard.</em>
+          </h1>
+          <p class="jn-hero-lead">
+            For nearly fifty years, James Nicholson Wine Merchant has sourced small-parcel bottles
+            directly from family growers for our Killyleagh Street shop in Crossgar and cellars
+            across Ireland.
+          </p>
+          <div class="jn-hero-actions">
+            <a class="jn-btn-primary" href="#enquire">Request a hand-picked case</a>
+            <a class="jn-btn-ghost" href={business.phoneHref}>Call {business.phone}</a>
+          </div>
+        </div>
+
+        <figure class="jn-hero-plate">
+          <picture>
+            <source
+              type="image/webp"
+              srcset={`${jnImages.hero.webp640} 640w, ${jnImages.hero.webp1265} 1265w`}
+              sizes="(max-width: 960px) 100vw, 90vw"
+            />
+            <img
+              src={jnImages.hero.jpg}
+              width="1600"
+              height="900"
+              alt={jnImages.hero.alt}
+              loading="eager"
+              fetchpriority="high"
+            />
+          </picture>
+          <figcaption>{jnImages.hero.caption}</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section class="jn-band" id="cellar">
+      <div class="jn-wrap">
+        <div class="jn-section-head">
+          <h2>From a single weeknight bottle to in-bond Bordeaux.</h2>
+          <p>
+            Every wine on the Crossgar shelves is tasted and selected by our team — spanning
+            everyday discovery cases, certified organic parcels, fine wine broking and hospitality
+            lists.
+          </p>
+        </div>
+
+        <div class="jn-cellar-grid">
+          <div class="jn-dept-list">
+            {departments.map((dept) => (
+              <article class="jn-dept">
+                <span class="jn-dept-tag">{dept.tag}</span>
+                <h3>{dept.title}</h3>
+                <p>{dept.summary}</p>
+                <div class="jn-dept-foot">{dept.highlight}</div>
+              </article>
+            ))}
+          </div>
+
+          <div>
+            <figure class="jn-detail-plate">
+              <picture>
+                <source
+                  type="image/webp"
+                  srcset={`${jnImages.detail.webp640} 640w, ${jnImages.detail.webp1265} 1265w`}
+                  sizes="(max-width: 960px) 100vw, 42vw"
+                />
+                <img
+                  src={jnImages.detail.jpg}
+                  width="1600"
+                  height="1200"
+                  alt={jnImages.detail.alt}
+                  loading="lazy"
+                />
+              </picture>
+              <figcaption>{jnImages.detail.caption}</figcaption>
+            </figure>
+
+            <div class="jn-hours-card">
+              <h3>Crossgar Shop Hours</h3>
+              <dl class="jn-hours-dl">
+                {shopHours.map((slot) => (
+                  <div class="jn-hours-row">
+                    <dt>{slot.days}</dt>
+                    <dd>{slot.hours}</dd>
+                  </div>
+                ))}
+              </dl>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="jn-band jn-band--soft" id="enquire">
+      <div class="jn-wrap jn-tool-grid">
+        <div>
+          <div class="jn-section-head" style="margin-bottom: 0;">
+            <h2>Brief the Crossgar wine team.</h2>
+            <p>
+              Tell us the occasion, preferred wine style and delivery region to draft a clear note
+              straight to our retail desk ({business.email}) or wholesale team ({business.tradeEmail}).
+            </p>
+          </div>
+          <ul class="jn-tool-notes">
+            <li>
+              <strong>Free delivery on 12×75cl or more</strong>
+              <span>Applies across Northern Ireland and the Republic of Ireland.</span>
+            </li>
+            <li>
+              <strong>Sterling &amp; Euro accounts</strong>
+              <span>UK &amp; NI orders billed in GBP £; ROI orders dispatched and billed in EUR €.</span>
+            </li>
+            <li>
+              <strong>Direct phone ordering</strong>
+              <span>UK {business.phone} · ROI Lo-Call {business.roiPhone}.</span>
+            </li>
+          </ul>
+        </div>
+
+        <div class="jn-builder" data-jn-builder hidden>
+          <fieldset class="jn-fieldset">
+            <legend>1. What are you buying for?</legend>
+            <div class="jn-radio-grid">
+              {occasions.map((occ, idx) => (
+                <label class="jn-radio-opt">
+                  <input
+                    type="radio"
+                    name="jn-occasion"
+                    value={occ.id}
+                    checked={idx === 0}
+                  />
+                  <span>{occ.label}</span>
+                </label>
+              ))}
+            </div>
+          </fieldset>
+
+          <div class="jn-field-row">
+            <label class="jn-field">
+              2. Preferred wine style
+              <select id="jn-style">
+                {stylePreferences.map((style) => (
+                  <option value={style}>{style}</option>
+                ))}
+              </select>
+            </label>
+
+            <label class="jn-field">
+              3. Delivery or collection
+              <select id="jn-region">
+                {deliveryRegions.map((reg) => (
+                  <option value={reg.id}>{reg.label}</option>
+                ))}
+              </select>
+            </label>
+          </div>
+
+          <label class="jn-field">
+            4. Dishes, budget per bottle or favourite grapes (optional)
+            <input
+              type="text"
+              id="jn-notes"
+              placeholder="e.g. Dry Burgundy whites and left-bank Bordeaux for Sunday dinner"
+            />
+          </label>
+
+          <output class="jn-output" aria-live="polite"></output>
+
+          <button type="button" class="jn-btn-primary" data-jn-submit>
+            Review wine enquiry <span aria-hidden="true">→</span>
+          </button>
+
+          <p class="jn-note">
+            Current vintage availability and exact bottle prices are confirmed directly by{" "}
+            {business.legalName}. Nothing is sent automatically.
+          </p>
+        </div>
+
+        <noscript>
+          <p class="jn-note">
+            Email <a href={`mailto:${business.email}`}>{business.email}</a> or call{" "}
+            <a href={business.phoneHref}>{business.phone}</a> for mixed cases and cellar advice.
+          </p>
+        </noscript>
+      </div>
+    </section>
+
+    <section class="jn-band jn-band--dark" id="heritage">
+      <div class="jn-wrap">
+        <div class="jn-section-head">
+          <h2>We travel, we taste, we deliberate — then we buy.</h2>
+          <p>
+            Approaching fifty years in County Down, {business.legalName} remains independent,
+            nippy and led by people who know the growers personally.
+          </p>
+        </div>
+
+        <div class="jn-heritage-grid">
+          {heritageNotes.map((item) => (
+            <article class="jn-heritage-card">
+              <span class="jn-heritage-label">{item.label}</span>
+              <h3>{item.title}</h3>
+              <p>{item.detail}</p>
+            </article>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <section class="jn-band" id="visit">
+      <div class="jn-wrap">
+        <div class="jn-section-head">
+          <h2>Visit the Crossgar shop on Killyleagh Street.</h2>
+        </div>
+
+        <div class="jn-visit-grid">
+          <LocalAreaMap
+            businessName={business.name}
+            address={business.address}
+            lat={business.lat}
+            lon={business.lon}
+            spanKm={12}
+            markers={jnMapMarkers}
+            caption="Located on Killyleagh Street in Crossgar, ten minutes north of Downpatrick and close to Strangford Lough."
+          />
+
+          <div class="jn-contact-card">
+            <h3>Shop &amp; Trade Contacts</h3>
+            <dl class="jn-contact-dl">
+              <div>
+                <dt>Crossgar Shop</dt>
+                <dd>{business.address}</dd>
+              </div>
+              <div>
+                <dt>Dublin Warehouse</dt>
+                <dd>{business.dublinWarehouse}</dd>
+              </div>
+              <div>
+                <dt>Telephone</dt>
+                <dd>
+                  <a href={business.phoneHref}>{business.phone}</a> (UK) · {business.roiPhone} (ROI)
+                </dd>
+              </div>
+              <div>
+                <dt>Private Customers</dt>
+                <dd>
+                  <a href={`mailto:${business.email}`}>{business.email}</a>
+                </dd>
+              </div>
+              <div>
+                <dt>Hospitality Trade</dt>
+                <dd>
+                  <a href={`mailto:${business.tradeEmail}`}>{business.tradeEmail}</a>
+                </dd>
+              </div>
+              <div>
+                <dt>Website</dt>
+                <dd>
+                  <a href={business.website}>jnwine.com →</a>
+                </dd>
+              </div>
+            </dl>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="jn-footer" id="contact">
+    <div class="jn-wrap jn-footer-inner">
+      <div>
+        <h3>{business.name}</h3>
+        <p>{business.legalName} · {business.address}</p>
+      </div>
+      <div class="jn-footer-links">
+        <a href={business.phoneHref}>{business.phone}</a>
+        <a href={`mailto:${business.email}`}>{business.email}</a>
+        <a href={business.website}>Visit jnwine.com →</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    import { business, deliveryRegions, occasions } from "./content";
+
+    const box = document.querySelector<HTMLElement>("[data-jn-builder]")!;
+    const out = box.querySelector<HTMLElement>("output")!;
+    const btn = box.querySelector<HTMLButtonElement>("[data-jn-submit]")!;
+    const styleSelect = box.querySelector<HTMLSelectElement>("#jn-style")!;
+    const regionSelect = box.querySelector<HTMLSelectElement>("#jn-region")!;
+    const notesInput = box.querySelector<HTMLInputElement>("#jn-notes")!;
+
+    const buildBrief = () => {
+      const checked = box.querySelector<HTMLInputElement>('input[name="jn-occasion"]:checked');
+      const occasion = occasions.find((o) => o.id === checked?.value) ?? occasions[0];
+      const region = deliveryRegions.find((r) => r.id === regionSelect.value) ?? deliveryRegions[0];
+      const recipient = occasion.route === "trade" ? business.tradeEmail : business.email;
+      const notes = notesInput.value.trim();
+
+      const summary = [
+        `Desk: ${recipient} (${occasion.label})`,
+        `Style focus: ${styleSelect.value}`,
+        `Delivery: ${region.label}`,
+        occasion.guidance,
+      ].join("\n");
+
+      const body = [
+        `Hello JN Wine team,`,
+        ``,
+        `Enquiry: ${occasion.label}`,
+        `Style preference: ${styleSelect.value}`,
+        `Delivery / collection: ${region.label}`,
+        notes ? `Tasting notes / budget: ${notes}` : "",
+        ``,
+        `Could you suggest a selection and confirm current availability?`,
+      ]
+        .filter((line, idx, arr) => !(line === "" && arr[idx - 1] === ""))
+        .join("\n");
+
+      return {
+        to: recipient,
+        subject: `JN Wine enquiry — ${occasion.label}`,
+        summary,
+        body,
+      };
+    };
+
+    const sync = () => {
+      const brief = buildBrief();
+      out.textContent = brief.summary;
+      btn.textContent = `Review enquiry for ${brief.to} →`;
+      return brief;
+    };
+
+    box.addEventListener("change", sync);
+    box.addEventListener("input", sync);
+
+    btn.addEventListener("click", () => {
+      const brief = sync();
+      const ev = new CustomEvent("mm:enquiry", {
+        cancelable: true,
+        detail: {
+          to: brief.to,
+          subject: brief.subject,
+          body: brief.body,
+          label: "Review JN Wine enquiry",
+        },
+      });
+      if (window.dispatchEvent(ev)) {
+        out.textContent = `${brief.body}\n\nEmail ${brief.to} or call ${business.phone}.`;
+      }
+    });
+
+    sync();
+    box.hidden = false;
+  </script>
+</ConceptLayout>
