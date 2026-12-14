@@ -1,0 +1,146 @@
+---
+import "@fontsource-variable/manrope";
+import Film from "./studies/Film.astro";
+import cover from "./studies/montalto-estate.webp?url";
+import {NAMED_TRAILS,ESTATE_CONTACT as estate} from "../concepts/montalto-estate-front-door/estate-data";
+---
+<!doctype html>
+<html lang="en-GB"><head><meta charset="utf-8"/><meta name="viewport" content="width=device-width, initial-scale=1"/><meta name="robots" content="noindex"/><title>Montalto Estate · A walk in the woods</title></head>
+<body id="top">
+<aside>Independent concept · AI paper scenes <a href={estate.estateHref}>Official site ↗</a></aside>
+<main>
+<section class="cover" style={"--cover:url("+cover+")"}>
+  <header><a class="brand" href="#top">Montalto <span>Estate</span></a><a href="#walks">Choose a walk</a><a class="tickets" href={estate.ticketsHref}>Tickets ↗</a></header>
+  <div class="title">
+    <small>Ballynahinch　·　County Down</small>
+    <h1>A walk in<br/>the woods.</h1>
+    <p>Five paths through the gardens, parkland and woods of Montalto Estate.</p>
+    <a class="open" href="#book">Open the book <span>↓</span></a>
+  </div>
+</section>
+<section id="book" data-scroll-film><div class="page">
+  <Film name="woods" phone="book" title="The unfolding woodland"/>
+  <div class="text"><small>Chapter I　/　Woodland</small>
+    <h2>Into the trees</h2>
+    <p>Follow the turn of the path through birch and beech. The Woodland Trail runs for 2.2 km, with a stop for play among the trees.</p>
+    <a href="#year">Turn the page ↓</a>　<a href="#walks">All walks ↓</a>
+  </div>
+</div></section>
+<section id="year" data-scroll-film><div class="page">
+  <Film name="season" title="A garden year"/>
+  <div class="text"><small>Chapter II　/　Gardens</small>
+    <h2>A garden year</h2>
+    <p>Spring brings the azaleas into flower. On a winter walk, look beneath the branches for hellebores.</p>
+    <a href="#walks">Choose your walk ↓</a>
+  </div>
+</div></section>
+<section id="walks">
+  <div class="plan">
+    <small>Plan your visit</small><h2>Which way?</h2>
+    <p>Pick one or more trails to estimate your walking time. Allow extra time for the play area and café.</p>
+    <div class="total" hidden>
+      <output aria-live="polite"></output>
+      <button type="button">Clear walks</button>
+    </div>
+    <a class="tickets" href={estate.ticketsHref}>Check tickets ↗</a>
+  </div>
+  <div>
+  {NAMED_TRAILS.map(t=>(
+    <details>
+      <summary>{t.name}<span>{t.id==="lake-trail"?"1.1 km":t.distance.split(" (")[0]}</span></summary>
+      <p>{t.summary}</p>
+      <p>{t.duration} · {t.accessibility}</p>
+      <label hidden><input type="checkbox" value={t.minutes} aria-label={"Include "+t.name}/> Include in my walk</label>
+    </details>
+  ))}
+  <p>For path conditions and access, call <a href={estate.phoneHref}>{estate.phone}</a> before you travel.</p>
+  </div>
+</section>
+</main>
+<footer><a href={estate.mapsHref}>{estate.address} ↗</a><a href={estate.estateHref}>Opening times ↗</a><a href="#top">Back to top ↑</a></footer>
+<script>
+ const walks=document.querySelector<HTMLElement>("#walks")!;
+ const choices=[...walks.querySelectorAll("input")];
+ const clear=walks.querySelector("button")!;
+ const estimate=walks.querySelector("output")!;
+ function total(){
+   const selected=choices.filter(input=>input.checked);
+   const minutes=selected.reduce((sum,input)=>sum+Number(input.value),0);
+   estimate.textContent=minutes ? selected.length+" trail"+(selected.length===1?"":"s")+" · Allow "+minutes+" min" : "Choose a trail below";
+   clear.disabled=!minutes;
+   choices.forEach(input=>input.closest("details")!.classList.toggle("picked",input.checked));
+ }
+ clear.onclick=()=>{choices.forEach(input=>input.checked=false);total();};
+ walks.addEventListener("change",total);
+ walks.querySelectorAll<HTMLElement>("[hidden]").forEach(el=>el.hidden=false);
+ total();
+</script>
+</body></html>
+<style>
+*{box-sizing:border-box}
+html{font:550 17px/1.6 "Manrope Variable",sans-serif;--pad:6vw;--accent:#f2d092;--ink:#163328;--paper:#f9f2dd;background:var(--paper);color:var(--ink)}
+body,h1,h2,p{margin:0}
+a,button{color:inherit;text-underline-offset:5px;font-weight:750;font-size:15px}
+aside,header,footer,summary,.total:not([hidden]){display:flex;align-items:center;justify-content:space-between}
+aside,footer{padding:7px var(--pad);background:#10241f;color:var(--paper)}
+aside,aside a{font-size:11px}
+.cover{min-height:calc(100svh - 31px);position:relative;display:flex;align-items:center;padding:115px var(--pad);color:var(--paper);background:linear-gradient(90deg,#131c1cf5,transparent 71%),linear-gradient(#111c1ed9,transparent 24%),var(--cover) 69% center/cover}
+header{position:absolute;inset:0 var(--pad) auto;height:104px;gap:3vw}
+header a,.open,.tickets{text-decoration:none}
+.brand{font:400 2.15rem/1 Georgia,serif;letter-spacing:.03em;margin-right:auto;text-align:center}
+.brand span{display:block;font:600 10px "Manrope Variable",sans-serif;letter-spacing:.55em;text-transform:uppercase;margin-top:8px}
+.tickets,.open{background:var(--accent);color:var(--ink);border-radius:3px;padding:13px 22px;display:inline-block}
+.tickets:hover,.open:hover{background:white}
+.open span{margin-left:20px}
+small{font-size:12px;letter-spacing:.14em;text-transform:uppercase;font-weight:750}
+.title small{color:var(--accent)}
+h1,h2{font:400 min(9.2vw,15svh)/.95 Georgia,serif;letter-spacing:-.055em;margin:.2em 0 .28em -.04em}
+p{max-width:36ch;margin-bottom:1.55em;text-wrap:pretty}
+.title p{font-size:clamp(17px,1.5vw,24px)}
+.page{display:grid;grid-template-columns:58fr 42fr;align-items:center;background:#201e19;color:var(--paper);min-height:100svh}
+.page :global(.film){height:100svh;--focus:74% center}
+#year .page{background:#20382b;grid-template-columns:42fr 58fr}
+#year .text{grid-area:1/1}
+.text{padding:5vw}
+.text small,.text a{color:var(--accent)}
+h2{font-size:clamp(48px,6.3vw,100px)}
+#walks{display:grid;align-items:start;grid-template-columns:4fr 6fr;gap:6vw;padding:8vw var(--pad)}
+.plan{position:sticky;top:8vh}
+.total{border-block:1px solid #16332855;padding:20px 0;margin-bottom:26px;font-weight:bold}
+button{background:none;border:none;text-decoration:underline;cursor:pointer}
+button:disabled{opacity:.55}
+details{border-top:1px solid #16332855}
+summary{font:400 clamp(22px,2.2vw,36px) Georgia,serif;letter-spacing:-.03em;padding:24px 0;cursor:pointer;gap:12px;list-style:none}
+summary span{font:700 14px "Manrope Variable",sans-serif;letter-spacing:0;margin-left:auto;white-space:nowrap}
+summary:after{content:"+"}
+[open] summary:after{content:"−"}
+.picked summary span:before{content:"✓ ";color:#25674b}
+details p{max-width:48ch;margin-bottom:12px}
+details+p{border-top:1px solid #16332855;padding:22px 0;font-size:15px}
+label:not([hidden]){display:flex;gap:12px;align-items:center;cursor:pointer;padding:14px 0 24px;font-weight:800}
+input{width:22px;height:22px;accent-color:var(--ink)}
+footer{gap:20px;flex-wrap:wrap;padding-block:38px 52px}
+@media(min-height:670px) and (prefers-reduced-motion:no-preference){
+ .scrub{height:235svh}
+ .scrub .page{position:sticky;top:0}
+}
+@media(max-width:700px){
+ .cover{align-items:flex-end;background:linear-gradient(#101917b3,transparent 24%,#131c1c22 38%,#131c1cea 60%,#131c1c 93%),var(--cover) 74% top/auto 65% no-repeat,#131c1c;padding:38svh var(--pad) 54px}
+ header{height:82px}
+ header a:not(.brand){font-size:12px}
+ .brand{font-size:21px}
+ .brand span{font-size:8px}
+ .tickets{padding:10px 12px}
+ h1{font-size:15vw}
+ aside,aside a{font-size:10px}
+ small{font-size:10px}
+ .page,#year .page{display:flex;flex-direction:column;justify-content:center;align-items:stretch}
+ .page :global(.film){height:49svh}
+ #book :global(.film){--focus:center}
+ .text{padding:26px var(--pad) 54px}
+ h2{font-size:11vw}
+ #walks{display:block;padding-block:54px}
+ .plan{position:static;margin-bottom:30px}
+ .total{font-size:14px}
+}
+</style>

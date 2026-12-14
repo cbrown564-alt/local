@@ -1,0 +1,110 @@
+---
+import "@fontsource-variable/manrope";
+import "@fontsource/yeseva-one/latin-400.css";
+import Film from "./studies/Film.astro";
+import cover from "./studies/nearynogs.webp?url";
+const shop="https://www.nearynogs.com/collections/chocolate-bars";
+const tours="https://www.nearynogs.com/pages/craft-chocolate-factory-tour";
+const journey=[
+ ["pod","Cacao","Inside the pod.","Cacao beans grow tucked into pale pulp. Once fermented and dried at origin, the beans travel to our workshop in Kilkeel.","We sort by hand, roast gently and separate the husks from the nibs.","69%"],
+ ["mill","Grind","Under stone.","The nibs still hold their cocoa butter. As the stones turn, the butter flows and the crunchy pieces give way to a smooth ribbon.","We give each batch time to rest before tempering.","64%"],
+ ["pour","Pour","Into the mould.","Tempering is a matter of temperature and movement. Get it right and the chocolate sets with a gloss.","Look for the thin line of light across the surface.","76%"],
+ ["snap","Snap","The first bite.","Break off a square. Let it melt slowly and notice which flavour stays with you.","Taste the next square alongside a bar from a different origin.","50%"]
+];
+---
+<!doctype html>
+<html lang="en-GB"><head><meta charset="utf-8"/><meta name="viewport" content="width=device-width, initial-scale=1"/><meta name="robots" content="noindex"/><title>NearyNógs · From cacao to chocolate</title></head>
+<body id="top">
+<aside>Independent concept · AI imagery & films <a href="https://www.nearynogs.com/">Official site ↗</a></aside>
+<main>
+<section class="hero" style={"--cover:url("+cover+")"}>
+  <header><a href="#top" class="brand">NearyNógs</a><a href="#visit">Visit us</a><a class="shop" href={shop}>Shop bars ↗</a></header>
+  <div class="opening"><small>Stoneground chocolate · Kilkeel</small>
+    <h1>From cacao<br/>to <em>chocolate.</em></h1>
+    <p>Follow a bean through our stone mill on the Mourne coast.</p>
+    <a class="button" href="#pod">Follow the bean ↓</a>
+  </div>
+  <nav>{journey.map(([key,name],i)=><a href={"#"+key}><span>0{i+1}</span> {name}</a>)}</nav>
+</section>
+{journey.map(([key,name,title,copy,note,focus],i)=>(
+  <section id={key} data-scroll-film style={"--focus:"+focus+" center"}>
+    <div class="step">
+      <Film name={key} title={name}/>
+      <div class="copy">
+        <small>0{i+1} / 04　·　{name}</small>
+        <h2>{title}</h2><p>{copy}</p><p>{note}</p>
+        <a href={"#"+(journey[i+1]?.[0]??"visit")}>{journey[i+1]?"Next · "+journey[i+1][1]:"Taste it in Kilkeel"} ↓</a>
+      </div>
+    </div>
+  </section>
+))}
+<section id="visit">
+  <small>19 Ballymaderfy Road · Kilkeel · BT34 4SW</small>
+  <h2>Come for a <em>taste.</em></h2>
+  <p>Join us for a chocolate tour and tasting, or choose a bar to enjoy at home.</p>
+  <div class="actions"><a class="button" href={tours}>Tour dates & booking ↗</a><a href={shop}>Shop chocolate bars ↗</a></div>
+  <footer><a href="https://www.nearynogs.com/pages/contact-us">Opening hours ↗</a><a href="#top">Back to the bean ↑</a></footer>
+</section>
+</main></body></html>
+<style>
+*{box-sizing:border-box}
+html{--pad:6vw;--cream:#fff0d6;--accent:#ffb16d;color:var(--cream);background:#291511;font:550 17px/1.55 "Manrope Variable",sans-serif}
+body,h1,h2,p{margin:0}
+a{color:inherit;text-underline-offset:5px;font-weight:750;font-size:15px}
+aside,header,nav,footer,.actions{display:flex;align-items:center;justify-content:space-between}
+aside{padding:6px var(--pad);background:#211311}
+aside,aside a{font-size:12px}
+.hero{background:linear-gradient(90deg,#23120caa,transparent 72%),linear-gradient(transparent 62%,#21100dd9),var(--cover) 68% center/cover;display:flex;flex-direction:column;justify-content:space-between;min-height:calc(100svh - 31px);padding:0 var(--pad)}
+header{height:94px;gap:3vw}
+header a,nav a,.button{text-decoration:none}
+.brand,h1,h2{font:400 clamp(23px,2.7vw,46px)/1.02 "Yeseva One",Georgia,serif;letter-spacing:-.06em}
+.brand{margin-right:auto}
+.shop,.button{border-radius:3em;border:1px solid;padding:12px 22px}
+.button{background:var(--accent);border-color:transparent;color:#311612;display:inline-block}
+.button:hover,.shop:hover{color:#311612;background:var(--cream)}
+small{font-size:12px;text-transform:uppercase;letter-spacing:.13em;color:var(--accent);font-weight:800}
+h1{font-size:min(8.7vw,14svh);margin:.21em 0}
+em{font-style:normal;color:var(--accent)}
+p{max-width:36ch;margin-bottom:1em;text-wrap:pretty}
+.opening p{font-size:clamp(17px,1.55vw,24px);margin-bottom:1.4em}
+.opening{padding-block:36px}
+nav{display:grid;grid-template-columns:repeat(4,1fr);gap:3vw;padding:26px 0 42px}
+nav a{border-top:1px solid #fff4;padding:14px 0;font-size:18px}
+nav span{color:var(--accent);margin-right:12px;font-size:12px}
+nav a:hover{border-color:var(--accent)}
+.step{display:grid;grid-template-columns:56fr 44fr;align-items:center;min-height:100svh;background:#3a201b}
+.step :global(.film){height:100svh}
+.copy{padding:5vw}
+h2{font-size:clamp(46px,6.1vw,104px);margin:.34em 0}
+.copy a{display:inline-block;margin-top:18px;color:var(--accent)}
+#mill .step,#snap .step{background:#ffdfb7;color:#371912;--accent:#863413;grid-template-columns:44fr 56fr}
+#mill .copy,#snap .copy{grid-area:1/1}
+#snap :global(.film){--accent:#ffd5ab}
+#visit{padding:9vw var(--pad) 50px}
+.actions{justify-content:start;flex-wrap:wrap;gap:24px;margin-top:30px}
+footer{border-top:1px solid #fff5;padding-top:24px;margin-top:8vw}
+@media(min-height:660px) and (prefers-reduced-motion:no-preference){
+ .scrub{height:215svh}
+ .scrub .step{position:sticky;top:0}
+}
+@media(max-width:700px){
+ .hero{background:linear-gradient(#1b0c0ab0,transparent 28%,#291511ed 64%,#291511 87%),var(--cover) 93% top/auto 60% no-repeat}
+ header{gap:15px;height:68px}
+ header a:not(.brand){font-size:12px}
+ .shop{padding:9px 13px}
+ aside,aside a{font-size:10px}
+ .opening{margin-top:24svh;padding-block:20px}
+ h1{font-size:13.6vw}
+ small{font-size:10px}
+ nav a{font-size:14px}
+ nav span{display:block}
+ nav{padding:4px 0 35px}
+ .step,#mill .step,#snap .step{display:flex;flex-direction:column;align-items:stretch;justify-content:center}
+ .step :global(.film){height:46svh;min-height:240px}
+ .copy{padding:26px var(--pad) 52px;font-size:15px}
+ h2{font-size:10vw}
+ .copy a{margin-top:0}
+ #visit{padding-top:64px}
+ footer{margin-top:60px}
+}
+</style>

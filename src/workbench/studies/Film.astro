@@ -1,0 +1,29 @@
+---
+interface Props { name:string; title:string; phone?:string; }
+const {name,title,phone}=Astro.props;
+const files=import.meta.glob<string>("./*.{webp,mp4}",{eager:true,query:"?url",import:"default"});
+const url=(key:string)=>files["./"+key];
+---
+<div class="film" data-film={name}>
+  <div class="screen" aria-hidden="true">
+    <picture>
+      {phone && <source media="(max-width: 700px)" srcset={url(phone+".webp")}/>}
+      <img alt="" src={url(name+".webp")} />
+    </picture>
+    <video muted playsinline preload="none" data-src={url(name+".mp4")} data-phone={phone && url(phone+".mp4")}></video>
+    <canvas></canvas>
+  </div>
+  <div class="deck" hidden>
+    <button aria-label={"Play "+title} data-title={title} type="button">▶</button>
+    <input type="range" min="0" max="1000" value="0" aria-label={title+" film position"}/>
+  </div>
+</div>
+<style>
+  .film{position:relative;overflow:hidden;background:#261912}
+  .screen,.screen img,canvas{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:var(--focus,center)}
+  video,canvas:not(.drawn){display:none}
+  .deck:not([hidden]){display:flex;align-items:center;gap:14px;position:absolute;inset:auto 0 0;padding:40px 6% 20px;background:linear-gradient(transparent,#120c09aa);z-index:2}
+  .deck button{border:1px solid #fff9;border-radius:50%;background:#15141259;color:white;width:44px;height:44px;flex-shrink:0;cursor:pointer;font:15px sans-serif}
+  .deck input{width:100%;min-width:0;height:38px;accent-color:var(--accent,#ffe3a2);cursor:pointer}
+</style>
+<script src="./film.ts"></script>

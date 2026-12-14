@@ -1,0 +1,118 @@
+---
+import "@fontsource-variable/manrope";
+import "./hugh-anthony/workshop.css";
+const files = import.meta.glob<string>("./hugh-anthony/*.{mp4,webp}", { eager:true, query:"?url", import:"default" });
+const asset = (file:string)=>files["./hugh-anthony/"+file];
+const site="https://www.hughanthony.co.uk";
+const studies=[
+  {id:"gold",short:"Gilding",title:"Water gilding",note:"Watch the edge of the leaf. At first it bridges the hollows of the rosette. As the brush settles it into the carving, the petals catch the light again.",marks:["Red ground","Laying the leaf","Relief in gold"],focus:"72%"},
+  {id:"sash",short:"Sash windows",title:"Inside a sash",note:"The two glazed frames slide past one another in different planes. Here they lift clear of the box so you can see how the meeting rails line up.",marks:["Box frame","Upper sash","Lower sash"],focus:"70%"},
+  {id:"paint",short:"Paint layers",title:"Paint archaeology",note:"Follow the same moulding through successive colours. At the cut edge, the finishes sit one above another, a small record of the room’s changing taste.",marks:["Chalk & ochre","Red & blue","The cut edge"],focus:"58%"},
+  {id:"plaster",short:"Plasterwork",title:"A missing profile",note:"Look along the ridges of the cornice. A new section picks up the rhythm of the old one, carrying the line of shadow across the break.",marks:["Broken edge","New section","Continuous line"],focus:"60%"}
+];
+const projects=[
+  ["Stornoway House","Repairs to timber sashes, terrace decking, railings and exterior decoration."],
+  ["Vestry Hall, St Martin-in-the-Fields","Mineral paint finish to the façade using Keim paints."],
+  ["The Albany","Sash repairs, replacement glazing and exterior decoration."],
+  ["Grosvenor Place","Signwriting on the columns and redecoration of the façade."]
+];
+const roman=["I","II","III","IV"];
+---
+<!doctype html>
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="robots" content="noindex"/>
+  <title>Hugh Anthony Interiors · The restoration workshop</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%23271f18'/%3E%3Ctext x='5' y='45' fill='%23ebcd91' font-size='36'%3EHA%3C/text%3E%3C/svg%3E"/>
+</head>
+<body id="top">
+  <aside>Independent concept · AI imagery & films <a href={site}>Official site ↗</a></aside>
+  <header>
+    <a class="brand" href="#top">
+      <svg viewBox="0 0 65 54" aria-hidden="true" fill="none" stroke="currentColor">
+        <path stroke-width="3.3" d="M9 5V43M33 5V43M9 23H33M43 12L57 49"/>
+        <path stroke-width="1.5" d="M2 5H16M26 5H40M2 43H16M26 43H40M28 49L43 11L57 49M33 36H53M22 49H34M50 49H64"/>
+      </svg>
+      <span>Hugh Anthony<small>Interiors Ltd</small></span>
+    </a>
+    <nav><a href="#gold">Workshop</a><a href="#work">Selected work</a></nav>
+    <a class="contact" href="#enquire">Enquire <span>↗</span></a>
+  </header>
+  <main>
+    <section class="cover">
+      <img src={asset("leaf.webp")} alt="" fetchpriority="high"/>
+      <div class="opening">
+        <div class="eyebrow">London & the South East <i>◆</i> Est. 2000</div>
+        <h1>The art of<br/><em>restoration.</em></h1>
+        <p>Specialist painting, decorating and joinery for historic buildings.</p>
+        <a class="enter" href="#gold"><span>↓</span> Enter the workshop</a>
+      </div>
+      <div class="index">
+        {studies.map((s,i)=><a href={"#"+s.id}><b>{roman[i]}</b>{s.short}<span>↘</span></a>)}
+      </div>
+    </section>
+    <div id="workshop">
+      {studies.map((s,i)=>(
+        <section class="study" id={s.id} aria-labelledby={s.id+"-title"}>
+          <div class="plate">
+            <div class="caption">
+              <div class="eyebrow">Workshop study <i>◆</i> {roman[i]} of IV</div>
+              <h2 id={s.id+"-title"}>{s.title}</h2>
+              <p>{s.note}</p>
+              <a class="next" href={i<3?"#"+studies[i+1].id:"#work"}>{i<3?"Next · "+studies[i+1].short:"Selected work"} ↓</a>
+            </div>
+            <figure>
+              <div class="frame" style={"--focus:"+s.focus} aria-hidden="true">
+                <img src={asset(s.id+".webp")} alt=""/>
+                <video src={asset(s.id+".mp4")} playsinline muted preload="none"></video>
+                <canvas width="1280" height="720"></canvas>
+              </div>
+              <figcaption>
+                <div class="labels">{s.marks.map(m=><span>{m}</span>)}</div>
+                <div class="controls" hidden>
+                  <button type="button" aria-label={"Play "+s.title}>▶</button>
+                  <input aria-label={"Film position for "+s.title} type="range" min="0" max="1000" value="0"/>
+                  <button type="button" class="zoom" aria-pressed="false" aria-label={"Magnify "+s.title}>2×</button>
+                </div>
+                <small class="fallback">Illustrative study</small>
+              </figcaption>
+            </figure>
+          </div>
+        </section>
+      ))}
+    </div>
+    <section id="work">
+      <div class="eyebrow">Hugh Anthony Interiors Ltd</div>
+      <h2>Selected <em>work</em></h2>
+      <p>We’re a family business based in Orpington. We work with main contractors on restoration and refurbishment across London and the South East.</p>
+      <div class="register">
+        {projects.map(([name,detail])=><article><h3>{name}</h3><p>{detail}</p></article>)}
+      </div>
+      <a class="more" href={site+"/portfolio"}>See project photographs ↗</a>
+    </section>
+    <section id="enquire">
+      <div>
+        <div class="eyebrow">Project enquiries</div>
+        <h2>Tell us about<br/><em>your building.</em></h2>
+        <p>For a tender or an initial conversation, contact our team in Orpington.</p>
+        <a href="tel:+442088554555">020 8855 4555</a>
+        <a href="mailto:info@hughanthony.co.uk">info@hughanthony.co.uk</a>
+      </div>
+      <div class="brief" hidden>
+        <label>Scope of work
+          <select>{["General enquiry","Gilding and signwriting","Sash and casement windows","Interior decoration","Exterior decoration","Several trades"].map(x=><option>{x}</option>)}</select>
+        </label>
+        <label>Building or location <input placeholder="Town or project name" maxlength="100"/></label>
+        <label>Project notes <textarea placeholder="A brief description and any key dates" rows="3" maxlength="600"></textarea></label>
+        <div class="actions"><a href="mailto:info@hughanthony.co.uk">Open email ↗</a><button type="button">Copy brief</button></div>
+        <p role="status">Review your draft and attach photographs in your email app.</p>
+        <textarea class="manual" readonly hidden aria-label="Select and copy your brief"></textarea>
+      </div>
+    </section>
+  </main>
+  <footer><span>Hugh Anthony Interiors Ltd · 3979960</span><a href="#top">Back to top ↑</a></footer>
+  <script src="./hugh-anthony/workshop.ts"></script>
+</body>
+</html>

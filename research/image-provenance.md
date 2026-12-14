@@ -2,6 +2,33 @@
 
 ## Internal Flow studies — 13 December 2026
 
+The private studies in `src/workbench/studies/` use silent H.264 edits
+and WebP stills from the Flow projects linked below. The cover images
+`nearynogs.webp`, `london-potters.webp` and `montalto-estate.webp` are
+copies of the corresponding art direction A studies. The films illustrate
+processes and imaginary paper scenes. They are not factory records, member
+artworks, or maps of the grounds. Original take IDs and cut lengths follow.
+
+- NearyNógs, Food and makers — pod 98374db7 (13.8 s), mill aff4e629 (8.6 s),
+  pour eeb18083 (7.1 s), snap 3040c7e7 (8.24 s).
+- London Potters, Food and makers — clay 099d777d (7.4 s), form ced2ef7e
+  (9 s), glaze e38bad09 (9 s).
+- Montalto, Heritage and landscape — woods 445e73cb (9.2 s), book 2096330d
+  (7.3 s), season 1853aaf9 (8.5 s).
+
+The private Hugh Anthony Interiors workshop in `src/workbench/hugh-anthony/`
+uses the `hugh-anthony-interiors-a.webp` study as `leaf.webp`. Four silent
+cuts from the heritage and landscape project have matching WebP stills.
+These are `gold` (b0bad7bb, 1.25–11.55 s), `sash` (1fd5e3f7, 0–6.1 s),
+`paint` (f894fea0, 0–13.4 s) and `plaster` (23ca9230, 2.4–11 s).
+All are illustrative models, separate from the text-only commission list.
+
+The private Newry Foot Clinic preview uses `src/workbench/newry-walk.mp4`
+and `newry-walk.webp`, a silent 1280 × 720 encode and a still from the
+`newry-foot-clinic-alt.mp4` walking study (Flow c7ddd326). The coastal
+walk illustrates everyday movement. It depicts neither a patient nor a
+treatment result.
+
 The private cinema preview uses silent H.264 cuts and matching WebP frames
 in `src/workbench/scopers-media/`. The [food and makers project](https://flow.google.com/u/1/project/4c289a12-dde9-4a64-b660-c01d631a6a54)
 supplied `root` (2e6bfe52), `bun` (5a82ac7f, repeated flour removed),
@@ -57,7 +84,7 @@ holds 74 food, ceramics, printing and ornamental iron studies.
 
 The four projects total 207 video takes across 70 shot briefs. Net usage
 was 10,050 Flow credits including the 50 daily credits. Gallery checks
-confirm generation only. The four pilot files and the four additional Scopers takes listed above were imported.
+confirm generation only. Imported selections are recorded above.
 
 ## Homepage clay phone film — 12 August 2026
 

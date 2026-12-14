@@ -1,0 +1,269 @@
+---
+import "@fontsource-variable/manrope";
+import walk from "./newry-walk.mp4?url";
+import poster from "./newry-walk.webp?url";
+
+const site = "https://www.newryfootclinic.co.uk/";
+const request = site+"contact-us";
+const phone = "tel:+442830278141";
+const map = "https://www.google.com/maps/search/?api=1&query=Newry+Foot+Clinic+7+John+Mitchel+Place+Newry+BT34+2BP";
+// Service names and fees checked on the linked clinic pages, 13 Dec 2026.
+const services = [
+  ["Routine podiatry","routine","£50 first visit · £45 return","Skin and nail care, including appointments for corns, calluses and thickened nails."],
+  ["Gait analysis & Footscan®","gait-analysis-and-footscan","£70","We examine your feet and use a pressure plate to see how you stand and walk. We’ll talk through your results together."],
+  ["Diabetic foot assessment","diabetic-foot-assessment","£50","An appointment to check your feet and discuss looking after them when you have diabetes."],
+  ["Toenail reconstruction","toenail-reconstruction","£55 one nail · £65 two nails","We use a specialist gel to rebuild the shape of a damaged toenail."],
+  ["Nail surgery","nail-surgery","£350","For ingrown toenails. We’ll discuss the procedure and your medical history before treatment."],
+  ["Phits 3D orthotics","phits-3d-printed-orthotics","","Custom insoles made from measurements taken during your walking assessment."],
+  ["Shock wave therapy","shockwavetherapy","","Contact the clinic to discuss assessment and the number of sessions involved."],
+  ["Podiatric acupuncture","podiatric-acupuncture","","Speak with a podiatrist about what happens during an acupuncture appointment."]
+];
+---
+<!doctype html>
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="robots" content="noindex"/>
+  <title>Newry Foot Clinic · Podiatry on John Mitchel Place</title>
+  <link rel="icon" href="/favicon.svg"/>
+</head>
+<body id="top">
+<aside>Independent concept · AI walking film <a href={site}>Official clinic site ↗</a></aside>
+<header>
+  <a class="brand" href="#top">
+    <svg viewBox="0 0 52 54" fill="none" stroke="currentColor" stroke-width="3.3" stroke-linecap="round" aria-hidden="true">
+      <path d="M4 42C16 39 13 10 23 10S31 42 46 39M5 32C10 30 9 5 20 3M17 46C23 41 22 33 24 31M26 48C31 43 38 51 46 45"/>
+      <circle cx="38" cy="14" r="5" fill="#c9673c" stroke="none"/>
+    </svg>
+    <span>Newry <span class="clinic">Foot Clinic</span></span>
+  </a>
+  <nav><a href="#care">Treatments & fees</a><a href="#visit">Find us</a></nav>
+  <a class="call" href={phone}>028 3027 8141</a>
+  <a class="pill" href={request}>Request <span>an </span>appointment ↗</a>
+</header>
+<main>
+  <section class="walk" aria-labelledby="headline">
+    <div class="pinned">
+    <div class="hero">
+      <div class="film" aria-hidden="true">
+        <img src={poster} alt=""/>
+        <video muted playsinline preload="auto" src={walk}></video>
+        <canvas width="1280" height="720"></canvas>
+      </div>
+      <div class="intro">
+        <div class="label">Podiatry in Newry</div>
+        <h1 id="headline">For the way<br/><em>you walk.</em></h1>
+        <p>From everyday nail care to a closer look at your stride, meet our family-run team on John Mitchel Place.</p>
+        <a class="pill" href="#care">Find an appointment <span aria-hidden="true">↓</span></a>
+      </div>
+      <button class="replay" hidden><span aria-hidden="true">▶</span> Play walk</button>
+    </div>
+      <div class="strip">
+        <a href="#visit">7 John Mitchel Place, Newry <span>↘</span></a>
+        <span>Monday to Friday · 9am–5pm</span>
+        <a href={phone}>Call 028 3027 8141 ↗</a>
+      </div>
+    </div>
+  </section>
+  <section id="care">
+    <div class="about">
+      <div class="label">Appointments</div>
+      <h2>Treatments <em>& fees</em></h2>
+      <p>Choose a treatment to see what’s involved. If you’re unsure which appointment to request, call us on <a href={phone}>028 3027 8141</a>.</p>
+      <p>Our online form sends an enquiry. We’ll be in touch to arrange a time.</p>
+      <a href={request} class="pill">Request an appointment ↗</a>
+    </div>
+    <div class="options">
+      {services.map(([name,slug,fee,copy],i)=>(
+        <details name="care" open={i===0}>
+          <summary>{name}</summary>
+          <div class="info">
+            <strong>{fee || "Call us for fees"}</strong>
+            <p>{copy}</p>
+            <div class="actions">
+              <a href={site+slug}>Treatment details ↗</a>
+              <a href={request}>Send an enquiry ↗</a>
+            </div>
+          </div>
+        </details>
+      ))}
+    </div>
+  </section>
+  <section id="visit">
+    <div>
+      <div class="label">Visiting us</div>
+      <h2>John Mitchel <em>Place</em></h2>
+      <p>Find us opposite John Mitchel Health Centre, about five minutes on foot from Newry Bus Station. The clinic is on the ground floor with step-free access.</p>
+      <a class="pill" href={map}>Get directions ↗</a>
+    </div>
+    <div class="address">
+      <p>7 John Mitchel Place<br/>Newry, Co. Down BT34 2BP</p>
+      <p>Monday to Friday · 9am–5pm<br/>Closed Saturday and Sunday</p>
+      <a href={phone}>028 3027 8141</a><br/>
+      <a href="mailto:enquiries@newryfootclinic.co.uk">enquiries@newryfootclinic.co.uk</a>
+    </div>
+  </section>
+</main>
+<footer><a href="#top">Newry Foot Clinic ↑</a><a href={request}>Request an appointment ↗</a></footer>
+<script>
+  const area = document.querySelector<HTMLElement>(".walk")!;
+  const film = area.querySelector("video")!;
+  const still = area.querySelector("canvas")!;
+  const ctx = still.getContext("2d",{alpha:false});
+  const play = area.querySelector("button")!;
+  const reduced = matchMedia("(prefers-reduced-motion: reduce)");
+  let target = 0;
+  let playing = false;
+  function paint(){
+    if(!ctx || film.readyState<2 || film.error) return;
+    ctx.drawImage(film,0,0,still.width,still.height);
+    still.style.opacity="1";
+    play.hidden=false;
+  }
+  function seek(){
+    if(film.readyState && !film.seeking && !film.error && Math.abs(film.currentTime-target)>.022)
+      film.currentTime=target;
+  }
+  function stop(){
+    playing=false;
+    film.pause();
+    play.lastChild!.textContent=" Play walk";
+    play.querySelector("span")!.textContent="▶";
+  }
+  function scrollFrame(){
+    if(playing) stop();
+    const distance = area.offsetHeight-area.firstElementChild!.clientHeight || area.offsetHeight*.36;
+    const progress = Math.max(0,Math.min(1,(window.scrollY-area.offsetTop)/distance));
+    target = reduced.matches ? 1.22 : .08+progress*3.06;
+    seek();
+  }
+  function draw(){
+    if(!playing) return;
+    paint();
+    requestAnimationFrame(draw);
+  }
+  play.onclick=async()=>{
+    if(playing){stop();return;}
+    playing=true;
+    film.currentTime=0;
+    play.lastChild!.textContent=" Pause walk";
+    play.querySelector("span")!.textContent="Ⅱ";
+    try {await film.play();draw();}
+    catch {stop();scrollFrame();}
+  };
+  film.addEventListener("loadedmetadata",scrollFrame);
+  film.addEventListener("loadeddata",paint);
+  film.addEventListener("seeked",()=>{paint();if(!playing) seek();});
+  film.addEventListener("ended",()=>{paint();stop();});
+  film.addEventListener("error",()=>{stop();play.hidden=true;still.style.opacity="0";});
+  window.addEventListener("scroll",scrollFrame,{passive:true});
+  window.addEventListener("resize",scrollFrame);
+  reduced.addEventListener("change",scrollFrame);
+  scrollFrame();
+</script>
+</body>
+</html>
+<style>
+  *{box-sizing:border-box}
+  html{--ink:#123b40;--teal:#08655c;--paper:#fbfaf4;--mist:#e8f0ea;--pad:5.4vw;--bar:88px;font:550 16px/1.58 "Manrope Variable",sans-serif;background:var(--paper);color:var(--ink);scroll-padding-top:var(--bar)}
+  body,h1,h2,p{margin:0}
+  a{color:inherit;font-weight:750;text-underline-offset:4px}
+  aside,header,nav,.strip,footer,.actions{display:flex;align-items:center;justify-content:space-between}
+  aside,header,.strip,footer{padding-inline:var(--pad)}
+  aside{font-size:12px;background:var(--ink);color:white;min-height:32px}
+  header{gap:2.6vw;height:var(--bar);position:sticky;top:0;background:var(--paper);z-index:3;border-bottom:1px solid #163b401a;font-size:14px}
+  nav{gap:2.6vw;margin:auto}
+  header a,.strip a,footer a{text-decoration:none}
+  header a:hover,.strip a:hover,footer a:hover{text-decoration:underline}
+  .brand{display:flex;align-items:center;gap:10px;font:600 clamp(20px,2.1vw,36px) Georgia,serif;letter-spacing:-.055em}
+  svg{width:1.75em;color:var(--teal)}
+  .pill{display:inline-block;color:white;background:var(--teal);font-size:15px;border-radius:99px;padding:15px 24px;text-decoration:none}
+  .pill:hover{background:var(--ink);text-decoration:none}
+  .walk{height:calc(152svh - var(--bar) - 32px);min-height:780px}
+  .pinned{position:sticky;top:var(--bar)}
+  .hero{position:relative;height:calc(100svh - var(--bar) - 108px);min-height:515px;display:flex;align-items:center;isolation:isolate;background:#f3f1e8}
+  .film{position:absolute;inset:0 0 0 31%;z-index:-1;mask-image:linear-gradient(90deg,transparent,#000 38%)}
+  .film>*{position:absolute;width:100%;height:100%;object-fit:cover;object-position:45% center}
+  video{display:none}
+  canvas{opacity:0}
+  .intro{padding:42px var(--pad)}
+  .label{font-size:12px;font-weight:850;letter-spacing:.14em;text-transform:uppercase;display:flex;align-items:center;gap:12px}
+  .label:before{content:"";width:32px;height:2px;background:#be5939}
+  h1,h2{font:400 min(8.15vw,13svh)/.99 Georgia,serif;letter-spacing:-.068em;margin:.22em 0 .28em -.04em}
+  em{color:var(--teal)}
+  p{max-width:39ch;font-size:clamp(16px,1.3vw,20px);text-wrap:pretty}
+  .intro p{max-width:min(36vw,37ch)}
+  p+p{margin-top:18px}
+  p+.pill{margin-top:28px}
+  .intro .pill span{margin-left:18px}
+  .replay{position:absolute;bottom:28px;right:var(--pad);background:var(--paper);border:0;color:var(--ink);cursor:pointer;font:750 13px "Manrope Variable",sans-serif;padding:13px 18px;border-radius:40px}
+  .replay span{margin-right:6px}
+  .strip{min-height:76px;background:var(--mist);font-size:15px;position:relative}
+  .strip span:nth-child(2){border-inline:1px solid #123b4050;padding-inline:6vw}
+  #care,#visit{display:grid;grid-template-columns:1fr 1.15fr;gap:7vw;padding:8vw var(--pad);align-items:start}
+  h2{font-size:clamp(50px,5.1vw,100px)}
+  .about{position:sticky;top:calc(var(--bar) + 35px)}
+  .options{border-top:1px solid #123b4050}
+  details{border-bottom:1px solid #123b4050;scroll-margin-top:18px}
+  summary{cursor:pointer;list-style:none;padding:20px 0;display:flex;justify-content:space-between;align-items:center;gap:16px;font-size:clamp(17px,1.5vw,25px);letter-spacing:-.025em;font-weight:720}
+  summary::-webkit-details-marker{display:none}
+  summary:after{content:"+";font:400 27px/1 sans-serif}
+  details[open] summary:after{content:"−"}
+  details[open] summary,summary:hover{color:var(--teal)}
+  .info{padding:0 0 24px}
+  .info p{max-width:50ch;margin:12px 0;font-size:16px}
+  .actions{justify-content:flex-start;gap:24px;flex-wrap:wrap;font-size:14px}
+  #visit{background:var(--mist);align-items:center}
+  .address{padding-left:5vw;border-left:1px solid #123b4050;overflow-wrap:anywhere}
+  .address p{margin-bottom:20px}
+  footer{padding-block:40px 58px;font-size:14px}
+  @media(max-width:1050px){
+    nav{display:none}
+    .brand{margin-right:auto}
+    .strip span:nth-child(2){padding-inline:3vw}
+    .strip{font-size:13px}
+    .film{left:30%;mask-image:linear-gradient(90deg,transparent,#000 53%)}
+    #care,#visit{gap:4vw}
+  }
+  @media(max-width:800px){
+    html{--bar:72px}
+    .call,.pill span:not([aria-hidden]){display:none}
+    .pill{font-size:14px;padding:13px 18px}
+    .strip{padding-block:20px;gap:10px;flex-wrap:wrap}
+    .strip span:nth-child(2){border:none;padding:0}
+    #care,#visit{grid-template-columns:1fr;gap:36px;padding-block:60px}
+    .about{position:static}
+    .address{border:0;padding:0}
+    p{max-width:50ch}
+    details{scroll-margin-top:10px}
+  }
+  @media(max-width:680px),(max-aspect-ratio:4/5){
+    aside{font-size:10px}
+    .brand{font-size:clamp(16px,4.6vw,24px);gap:5px}
+    header .pill{font-size:12px;padding:12px 14px}
+    .walk{height:auto;min-height:0}
+    .hero{position:relative;top:0;display:flex;flex-direction:column;align-items:stretch;min-height:0;height:auto}
+    .intro{padding-block:34px 0}
+    .film{position:relative;inset:auto;order:2;height:clamp(285px,76vw,530px);margin-top:-22px;mask-image:linear-gradient(transparent,black 28%)}
+    .film>*{object-position:center}
+    h1{font-size:min(16vw,100px)}
+    .intro p{max-width:38ch}
+    p+.pill{margin-top:20px}
+    .replay{bottom:15px;font-size:12px}
+    .strip{display:grid;gap:6px;font-size:15px}
+    .label{font-size:11px}
+    footer{font-size:12px;gap:10px}
+    .actions{gap:16px}
+  }
+  @media(max-width:400px){
+    .brand{line-height:1.02}
+    .clinic{display:block;white-space:nowrap}
+    .brand svg{flex-shrink:0}
+    header .pill{font-size:11px;padding-inline:11px}
+  }
+  @media(prefers-reduced-motion:reduce),(max-height:640px){
+    .walk{height:auto;min-height:0}
+    .hero{position:relative;top:0}
+  }
+</style>
