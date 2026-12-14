@@ -1,0 +1,510 @@
+---
+import ConceptLayout from "../_shell/ConceptLayout.astro";
+import LocalAreaMap from "../_shell/LocalAreaMap.astro";
+import {
+  business,
+  craftPillars,
+  glImages,
+  glMapMarkers,
+  menuFamilies,
+  serviceHours,
+  visitDays,
+  visitSittings,
+} from "./content";
+import "./styles.css";
+---
+
+<ConceptLayout
+  title="The Galley Annalong | Fresh Fish & Chips Restaurant & Takeaway, County Down"
+  slug="the-galley-annalong"
+  bodyClass="concept-page gl-page"
+  businessName={business.name}
+  town={business.town}
+  fontHref="https://fonts.googleapis.com/css2?family=Outfit:wght@500;600;700;800&family=Manrope:wght@400;500;600;700&display=swap"
+  bannerNote="AI-generated editorial illustrations of Annalong harbour and morning-cut fish, home-chipped potatoes and local crab meat. Kilkeel Road address, trading since 1990, sustainable vessel sourcing, own-caught crab takeaway, five menu families, separate Restaurant and Takeaway opening hours, telephone and email are verified; individual menu prices are confirmed in store or by phone."
+>
+  <header class="gl-header">
+    <div class="gl-wrap gl-header-inner">
+      <a href="#top" class="gl-brand">
+        <strong>{business.name}</strong>
+        <span>Annalong · Since {business.since}</span>
+      </a>
+      <nav class="gl-nav" aria-label="Primary">
+        <a href="#menus">Menus</a>
+        <a href="#catch">Fresh Catch</a>
+        <a href="#order-planner">Hours &amp; Plan</a>
+        <a href="#visit">Find Us</a>
+      </nav>
+      <div class="gl-header-actions">
+        <a class="gl-phone-link" href={business.phoneHref}>{business.phone}</a>
+        <a class="gl-header-cta" href="#order-planner">Plan a visit</a>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="gl-hero" aria-label="The Galley Annalong">
+      <div class="gl-hero-grid">
+        <div class="gl-hero-copy">
+          <h1>
+            Annalong fish &amp; chips
+            <br />
+            <mark>cut fresh each morning.</mark>
+          </h1>
+          <p class="gl-hero-lead">
+            Serving Annalong and the Mourne Coast since {business.since} from our sit-in Restaurant
+            and Takeaway counter at 43 Kilkeel Road, with hand-cut fish, home-chipped potatoes and
+            fresh locally caught crab meat to take away.
+          </p>
+
+          <div class="gl-hero-hours" data-gl-hero-hours>
+            <div class="gl-hours-tabs" role="group" aria-label="Switch opening hours view">
+              <button
+                type="button"
+                class="gl-hours-tab"
+                data-gl-hero-tab="takeaway"
+                aria-pressed="true"
+              >
+                Takeaway Counter
+              </button>
+              <button
+                type="button"
+                class="gl-hours-tab"
+                data-gl-hero-tab="restaurant"
+                aria-pressed="false"
+              >
+                Sit-in Restaurant
+              </button>
+            </div>
+            <ul class="gl-hours-list" data-gl-hero-hours-list>
+              {serviceHours.takeaway.rows.map((row) => (
+                <li>
+                  <span>{row.days}</span>
+                  <strong>{row.hours}</strong>
+                </li>
+              ))}
+            </ul>
+          </div>
+
+          <div class="gl-hero-actions">
+            <a class="gl-btn-gold" href="#order-planner">Build a table or takeaway brief</a>
+            <a class="gl-btn-outline" href={business.phoneHref}>Call {business.phone}</a>
+          </div>
+        </div>
+
+        <figure class="gl-hero-media">
+          <picture>
+            <source
+              type="image/webp"
+              srcset={`${glImages.hero.webp640} 640w, ${glImages.hero.webp1265} 1265w`}
+              sizes="(max-width: 980px) 100vw, 48vw"
+            />
+            <img
+              src={glImages.hero.jpg}
+              width="1600"
+              height="900"
+              alt={glImages.hero.alt}
+              loading="eager"
+              fetchpriority="high"
+            />
+          </picture>
+          <figcaption>{glImages.hero.caption}</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section class="gl-band gl-band--slate" id="menus">
+      <div class="gl-wrap">
+        <div class="gl-section-head">
+          <h2>Five menus across counter and dining room.</h2>
+          <p>
+            Drop in for a 9:00am breakfast, sit down for lunch or supper, or order at the takeaway
+            counter on your way past the harbour. Current dish prices are confirmed in store or on{" "}
+            {business.phone}.
+          </p>
+        </div>
+
+        <div class="gl-menu-grid">
+          {menuFamilies.map((menu, idx) => (
+            <article class={`gl-menu-card${idx < 2 ? " gl-menu-card--wide" : ""}`}>
+              <span class="gl-menu-area">{menu.area}</span>
+              <h3>{menu.name}</h3>
+              <p>{menu.summary}</p>
+              <div class="gl-menu-note">{menu.pricingNote}</div>
+            </article>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <section class="gl-band" id="catch">
+      <div class="gl-wrap">
+        <div class="gl-section-head">
+          <h2>Prepared from scratch before the doors open.</h2>
+          <p>
+            Good fish and chips starts hours before service, with careful morning prep, trusted
+            vessels and our own locally caught crab.
+          </p>
+        </div>
+
+        <div class="gl-catch-split">
+          <figure class="gl-detail-plate">
+            <picture>
+              <source
+                type="image/webp"
+                srcset={`${glImages.detail.webp640} 640w, ${glImages.detail.webp1265} 1265w`}
+                sizes="(max-width: 980px) 100vw, 48vw"
+              />
+              <img
+                src={glImages.detail.jpg}
+                width="1600"
+                height="1200"
+                alt={glImages.detail.alt}
+                loading="lazy"
+              />
+            </picture>
+            <figcaption>{glImages.detail.caption}</figcaption>
+          </figure>
+
+          <div class="gl-pillars">
+            {craftPillars.map((pillar) => (
+              <article class="gl-pillar">
+                <h3>{pillar.title}</h3>
+                <p>{pillar.detail}</p>
+              </article>
+            ))}
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="gl-band gl-band--navy" id="order-planner">
+      <div class="gl-wrap">
+        <div class="gl-section-head">
+          <h2>Restaurant table &amp; takeaway brief builder.</h2>
+          <p>
+            Switch between our sit-in Restaurant and Counter Takeaway to check live opening hours,
+            pick the menus you are interested in and send a clear enquiry to the team.
+          </p>
+        </div>
+
+        <div class="gl-planner-grid" data-gl-tool hidden>
+          <div class="gl-planner-panel">
+            <fieldset class="gl-fieldset">
+              <legend>Choose service mode</legend>
+              <div class="gl-mode-grid">
+                <label class="gl-mode-opt">
+                  <input type="radio" name="gl-mode" value="restaurant" checked />
+                  <span class="gl-mode-card">
+                    <strong>Dine-in Restaurant</strong>
+                    <span>Breakfast, lunch, mains &amp; kids plates</span>
+                  </span>
+                </label>
+                <label class="gl-mode-opt">
+                  <input type="radio" name="gl-mode" value="takeaway" />
+                  <span class="gl-mode-card">
+                    <strong>Counter Takeaway</strong>
+                    <span>Fish &amp; chips, chicken &amp; local crab meat</span>
+                  </span>
+                </label>
+              </div>
+            </fieldset>
+
+            <fieldset class="gl-fieldset">
+              <legend>Select menus or counter items</legend>
+              <div class="gl-choice-grid" data-gl-choices></div>
+            </fieldset>
+
+            <div class="gl-inputs-row">
+              <label class="gl-field">
+                Party size
+                <input type="number" id="gl-guests" min="1" max="30" value="4" />
+              </label>
+
+              <label class="gl-field">
+                Preferred day
+                <select id="gl-day">
+                  {visitDays.map((day) => (
+                    <option value={day}>{day}</option>
+                  ))}
+                </select>
+              </label>
+
+              <label class="gl-field">
+                Preferred time
+                <select id="gl-time">
+                  {visitSittings.map((slot) => (
+                    <option value={slot}>{slot}</option>
+                  ))}
+                </select>
+              </label>
+            </div>
+
+            <label class="gl-field">
+              Notes, crab meat enquiry or dietary requests (optional)
+              <input
+                type="text"
+                id="gl-notes"
+                placeholder="e.g. Table near window, or checking fresh crab meat availability"
+              />
+            </label>
+          </div>
+
+          <div class="gl-planner-aside">
+            <div class="gl-live-hours-card">
+              <h3 data-gl-hours-heading>Dine-in Restaurant Hours</h3>
+              <table class="gl-live-hours-table" aria-label="Selected service opening hours">
+                <tbody data-gl-hours-body></tbody>
+              </table>
+            </div>
+
+            <div class="gl-output-card">
+              <output class="gl-output" aria-live="polite"></output>
+              <button type="button" class="gl-btn-gold" data-gl-submit>
+                Prepare enquiry for The Galley <span aria-hidden="true">→</span>
+              </button>
+              <p class="gl-planner-note">
+                Prepares an enquiry addressed to {business.email}. Daily menu prices and fresh crab
+                availability are confirmed in store or on {business.phone}.
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <noscript>
+          <p class="gl-planner-note">
+            Call <a href={business.phoneHref}>{business.phone}</a> or email{" "}
+            <a href={`mailto:${business.email}`}>{business.email}</a> to enquire about Restaurant
+            tables, group takeaways or fresh local crab meat.
+          </p>
+        </noscript>
+      </div>
+    </section>
+
+    <section class="gl-band" id="visit">
+      <div class="gl-wrap">
+        <div class="gl-section-head">
+          <h2>Right on the Kilkeel Road in Annalong.</h2>
+          <p>
+            Easy coastal stop between Newcastle and Kilkeel, minutes from Annalong Cornmill and a
+            short drive below Silent Valley.
+          </p>
+        </div>
+
+        <div class="gl-visit-grid">
+          <LocalAreaMap
+            businessName={business.name}
+            address={business.address}
+            lat={business.lat}
+            lon={business.lon}
+            spanKm={16}
+            markers={glMapMarkers}
+            kicker="Annalong & Mourne Coast"
+            caption="43 Kilkeel Road, Annalong, right on the A2 coast road between Newcastle and Kilkeel Harbour."
+          />
+
+          <div class="gl-contact-card">
+            <h3>Opening Hours &amp; Contact</h3>
+            <dl class="gl-contact-dl">
+              <div>
+                <dt>Address</dt>
+                <dd>{business.address}</dd>
+              </div>
+              <div>
+                <dt>Takeaway Hours</dt>
+                <dd>Mon to Thu 9am to 8pm · Fri &amp; Sat 9am to 9pm · Sun 12pm to 8pm</dd>
+              </div>
+              <div>
+                <dt>Restaurant Hours</dt>
+                <dd>Mon &amp; Tue 9am to 7pm · Wed to Sat 9am to 8pm · Sun 12pm to 7pm</dd>
+              </div>
+              <div>
+                <dt>Telephone</dt>
+                <dd>
+                  <a href={business.phoneHref}>{business.phone}</a>
+                </dd>
+              </div>
+              <div>
+                <dt>Email</dt>
+                <dd>
+                  <a href={`mailto:${business.email}`}>{business.email}</a>
+                </dd>
+              </div>
+              <div>
+                <dt>Website</dt>
+                <dd>
+                  <a href={business.website}>thegalleyannalong.co.uk →</a>
+                </dd>
+              </div>
+            </dl>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="gl-footer" id="contact">
+    <div class="gl-wrap gl-footer-inner">
+      <div>
+        <h3>{business.name}</h3>
+        <p>{business.address} · Serving Annalong since {business.since}</p>
+      </div>
+      <div class="gl-footer-links">
+        <a href={business.phoneHref}>{business.phone}</a>
+        <a href={`mailto:${business.email}`}>{business.email}</a>
+        <a href={business.website}>Visit thegalleyannalong.co.uk →</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    import { business, serviceHours, type ServiceMode } from "./content";
+
+    // Hero live-hours switcher
+    const heroSwitch = document.querySelector<HTMLElement>("[data-gl-hero-hours]");
+    if (heroSwitch) {
+      const tabs = heroSwitch.querySelectorAll<HTMLButtonElement>("[data-gl-hero-tab]");
+      const list = heroSwitch.querySelector<HTMLUListElement>("[data-gl-hero-hours-list]");
+      const renderHeroHours = (mode: ServiceMode) => {
+        if (!list) return;
+        list.innerHTML = "";
+        for (const row of serviceHours[mode].rows) {
+          const li = document.createElement("li");
+          const daysSpan = document.createElement("span");
+          daysSpan.textContent = row.days;
+          const hoursStrong = document.createElement("strong");
+          hoursStrong.textContent = row.hours;
+          li.append(daysSpan, hoursStrong);
+          list.append(li);
+        }
+        tabs.forEach((btn) => {
+          btn.setAttribute("aria-pressed", String(btn.dataset.glHeroTab === mode));
+        });
+      };
+
+      tabs.forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const next = btn.dataset.glHeroTab === "restaurant" ? "restaurant" : "takeaway";
+          renderHeroHours(next);
+        });
+      });
+    }
+
+    // Planner tool
+    const box = document.querySelector<HTMLElement>("[data-gl-tool]")!;
+    const choicesWrap = box.querySelector<HTMLElement>("[data-gl-choices]")!;
+    const hoursHeading = box.querySelector<HTMLElement>("[data-gl-hours-heading]")!;
+    const hoursBody = box.querySelector<HTMLElement>("[data-gl-hours-body]")!;
+    const out = box.querySelector<HTMLElement>("output")!;
+    const btn = box.querySelector<HTMLButtonElement>("[data-gl-submit]")!;
+    const guestsInput = box.querySelector<HTMLInputElement>("#gl-guests")!;
+    const daySelect = box.querySelector<HTMLSelectElement>("#gl-day")!;
+    const timeSelect = box.querySelector<HTMLSelectElement>("#gl-time")!;
+    const notesInput = box.querySelector<HTMLInputElement>("#gl-notes")!;
+
+    let activeMode: ServiceMode = "restaurant";
+
+    const renderModeControls = (mode: ServiceMode) => {
+      activeMode = mode;
+      const cfg = serviceHours[mode];
+      hoursHeading.textContent = `${cfg.label} Hours`;
+      hoursBody.innerHTML = "";
+      for (const row of cfg.rows) {
+        const tr = document.createElement("tr");
+        const tdDays = document.createElement("td");
+        tdDays.textContent = row.days;
+        const tdHours = document.createElement("td");
+        tdHours.textContent = row.hours;
+        tr.append(tdDays, tdHours);
+        hoursBody.append(tr);
+      }
+
+      choicesWrap.innerHTML = "";
+      cfg.menuOptions.forEach((opt, idx) => {
+        const label = document.createElement("label");
+        label.className = "gl-choice-opt";
+
+        const input = document.createElement("input");
+        input.type = "checkbox";
+        input.name = "gl-choice";
+        input.value = opt.label;
+        if (idx === 0) input.checked = true;
+
+        const pill = document.createElement("span");
+        pill.className = "gl-choice-pill";
+        const strong = document.createElement("strong");
+        strong.textContent = opt.label;
+        const span = document.createElement("span");
+        span.textContent = opt.detail;
+        pill.append(strong, span);
+
+        label.append(input, pill);
+        choicesWrap.append(label);
+      });
+    };
+
+    const buildBrief = () => {
+      const cfg = serviceHours[activeMode];
+      const guests = Math.min(30, Math.max(1, Number.parseInt(guestsInput.value, 10) || 4));
+      const picked = Array.from(
+        box.querySelectorAll<HTMLInputElement>('input[name="gl-choice"]:checked'),
+      ).map((el) => el.value);
+      const selectedMenus = picked.length > 0 ? picked.join(", ") : cfg.menuOptions[0].label;
+      const day = daySelect.value;
+      const time = timeSelect.value;
+      const notes = notesInput.value.trim();
+
+      const hoursSummary = cfg.rows.map((r) => `${r.days}: ${r.hours}`).join(" | ");
+      const lines = [
+        `Service: ${cfg.label} (${guests} guest${guests === 1 ? "" : "s"})`,
+        `Menus / items: ${selectedMenus}`,
+        `Preferred visit: ${day}, ${time}`,
+        `${cfg.shortLabel} hours: ${hoursSummary}`,
+        notes ? `Notes: ${notes}` : "",
+        `Prices and daily catch availability confirmed in store or on ${business.phone}.`,
+      ].filter(Boolean);
+
+      return {
+        subject: `The Galley ${cfg.shortLabel} enquiry (${guests} guests, ${day})`,
+        body: lines.join("\n"),
+      };
+    };
+
+    const sync = () => {
+      const brief = buildBrief();
+      out.textContent = brief.body;
+      return brief;
+    };
+
+    box.addEventListener("change", (event) => {
+      const target = event.target as HTMLInputElement | null;
+      if (target?.name === "gl-mode") {
+        renderModeControls(target.value === "takeaway" ? "takeaway" : "restaurant");
+      }
+      sync();
+    });
+
+    box.addEventListener("input", sync);
+
+    btn.addEventListener("click", () => {
+      const brief = sync();
+      const ev = new CustomEvent("mm:enquiry", {
+        cancelable: true,
+        detail: {
+          to: business.email,
+          url: `mailto:${business.email}`,
+          subject: brief.subject,
+          body: brief.body,
+          label: "Prepare enquiry for The Galley",
+        },
+      });
+      if (window.dispatchEvent(ev)) {
+        out.textContent = `${brief.body}\n\nEmail ${business.email} or call ${business.phone}.`;
+      }
+    });
+
+    renderModeControls("restaurant");
+    sync();
+    box.hidden = false;
+  </script>
+</ConceptLayout>

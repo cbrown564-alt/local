@@ -1,0 +1,460 @@
+---
+import ConceptLayout from "../_shell/ConceptLayout.astro";
+import LocalAreaMap from "../_shell/LocalAreaMap.astro";
+import {
+  business,
+  cabins,
+  calculatorOptions,
+  communalFeatures,
+  ptImages,
+  ptMapMarkers,
+  stayEssentials,
+} from "./content";
+import "./styles.css";
+---
+
+<ConceptLayout
+  title="Pine Tree Hollow Glamping | Family Glamping Cabins near Castlewellan, County Down"
+  slug="pine-tree-hollow-glamping"
+  bodyClass="concept-page pt-page"
+  businessName={business.name}
+  town={business.town}
+  fontHref="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,600;0,9..144,700;1,9..144,400;1,9..144,500&family=DM+Sans:wght@400;500;600;700&display=swap"
+  bannerNote="AI-generated editorial illustrations of a Scots pine glamping meadow and a wooden yurt interior with stargazing roof dome. Leitrim address, Bridie Smyth host details, Four In A Bed win, cabin capacities, starting rates from £85/night, add-on fees, check-in hours and contact details are verified; live date availability is confirmed directly by Pine Tree Hollow Glamping."
+>
+  <header class="pt-header">
+    <div class="pt-wrap pt-header-inner">
+      <a href="#top" class="pt-brand">
+        <strong>{business.name}</strong>
+        <span>Leitrim, Castlewellan · County Down</span>
+      </a>
+      <nav class="pt-nav" aria-label="Primary">
+        <a href="#cabins">The Cabins</a>
+        <a href="#cabin-calculator">Stay Calculator</a>
+        <a href="#site">The Shack &amp; Site</a>
+        <a href="#visit">Find Us</a>
+      </nav>
+      <div class="pt-header-actions">
+        <a class="pt-phone-link" href={business.phoneHref}>{business.phone}</a>
+        <a class="pt-header-cta" href="#cabin-calculator">Plan your stay</a>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="pt-hero" aria-label="Pine Tree Hollow Glamping">
+      <div class="pt-wrap">
+        <div class="pt-hero-head">
+          <h1>Campfires, pine trees &amp; <em>real family time.</em></h1>
+          <p class="pt-hero-lead">
+            A small, pet-friendly family glamping hollow bordered by 100-year-old Scots pines in
+            Leitrim near Castlewellan and Slieve Croob, hosted by {business.host}.
+          </p>
+          <div class="pt-hero-cta-row">
+            <a class="pt-btn-ember" href="#cabin-calculator">Calculate your stay &amp; packing list</a>
+            <ul class="pt-almanac-strip">
+              <li>3 unique cabins from £85/night</li>
+              <li>Sleeps up to 17 total</li>
+              <li>Pet friendly on leads</li>
+              <li>Deliberately Wi-Fi free</li>
+            </ul>
+          </div>
+        </div>
+
+        <figure class="pt-hero-plate">
+          <div class="pt-hero-frame">
+            <picture>
+              <source
+                type="image/webp"
+                srcset={`${ptImages.hero.webp640} 640w, ${ptImages.hero.webp1265} 1265w`}
+                sizes="(max-width: 1180px) 100vw, 1160px"
+              />
+              <img
+                src={ptImages.hero.jpg}
+                width="1600"
+                height="900"
+                alt={ptImages.hero.alt}
+                loading="eager"
+                fetchpriority="high"
+              />
+            </picture>
+          </div>
+          <figcaption>{ptImages.hero.caption}</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section class="pt-band" id="cabins">
+      <div class="pt-wrap">
+        <div class="pt-section-head pt-section-head--center">
+          <h2>Three hand-built cabins beneath the Scots pines.</h2>
+          <p>
+            Book a single unit from £85 per cabin per night, or take the whole site for family
+            gatherings up to 17 guests. Every pitch has its own outdoor kitchen and fire pit.
+          </p>
+        </div>
+
+        <div class="pt-cabin-grid">
+          {cabins.map((cabin) => (
+            <article class="pt-cabin-card">
+              <div class="pt-cabin-top">
+                <h3>{cabin.name}</h3>
+                <span class="pt-cabin-rate">From £{cabin.priceFrom}/night</span>
+              </div>
+              <span class="pt-cabin-meta">{cabin.sleepsLabel} · {cabin.highlight}</span>
+              <p>{cabin.summary}</p>
+              <dl class="pt-cabin-specs">
+                <div>
+                  <dt>Sleeping setup</dt>
+                  <dd>{cabin.beds}</dd>
+                </div>
+                <div>
+                  <dt>Cooking &amp; kitchen</dt>
+                  <dd>{cabin.kitchen}</dd>
+                </div>
+                <div>
+                  <dt>Warmth &amp; campfire</dt>
+                  <dd>{cabin.heating}</dd>
+                </div>
+              </dl>
+            </article>
+          ))}
+        </div>
+
+        <div class="pt-hearth-split">
+          <figure class="pt-detail-plate">
+            <picture>
+              <source
+                type="image/webp"
+                srcset={`${ptImages.detail.webp640} 640w, ${ptImages.detail.webp1265} 1265w`}
+                sizes="(max-width: 960px) 100vw, 50vw"
+              />
+              <img
+                src={ptImages.detail.jpg}
+                width="1600"
+                height="1200"
+                alt={ptImages.detail.alt}
+                loading="lazy"
+              />
+            </picture>
+            <figcaption>{ptImages.detail.caption}</figcaption>
+          </figure>
+
+          <div class="pt-ledger">
+            <h3>Good to know before you pack</h3>
+            <ul class="pt-ledger-list">
+              {stayEssentials.map((item) => (
+                <li>
+                  <strong>{item.label}</strong>
+                  <span>{item.detail}</span>
+                </li>
+              ))}
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="pt-band pt-band--meadow" id="cabin-calculator">
+      <div class="pt-wrap">
+        <div class="pt-section-head">
+          <h2>Cabin &amp; campfire stay calculator.</h2>
+          <p>
+            Choose your cabin, nights and optional extras to estimate your stay from our starting
+            rates and build your arrival packing checklist for {business.host}.
+          </p>
+        </div>
+
+        <div class="pt-calc-shell" data-pt-tool hidden>
+          <div class="pt-calc-form">
+            <fieldset class="pt-fieldset">
+              <legend>Choose your cabin or whole-site stay</legend>
+              <div class="pt-unit-grid">
+                {calculatorOptions.map((opt, idx) => (
+                  <label class="pt-unit-opt">
+                    <input
+                      type="radio"
+                      name="pt-unit"
+                      value={opt.id}
+                      checked={idx === 0}
+                    />
+                    <span class="pt-unit-card">
+                      <strong>{opt.label}</strong>
+                      <span>{opt.sublabel}</span>
+                    </span>
+                  </label>
+                ))}
+              </div>
+            </fieldset>
+
+            <div class="pt-inputs-grid">
+              <label class="pt-field">
+                Number of nights
+                <input type="number" id="pt-nights" min="1" max="14" value="2" />
+                <small>Starting cabin rate from £85/night</small>
+              </label>
+
+              <label class="pt-field">
+                Sleeping bag hire (£10/person/stay)
+                <input type="number" id="pt-bags" min="0" max="17" value="0" />
+                <small>Leave at 0 if bringing your own</small>
+              </label>
+
+              <label class="pt-field">
+                Dogs coming along (£15/dog/stay)
+                <input type="number" id="pt-dogs" min="0" max="4" value="0" />
+                <small>Dogs welcome on leads</small>
+              </label>
+
+              <label class="pt-field">
+                Extra log tubs (£5 per tub)
+                <input type="number" id="pt-logs" min="0" max="6" value="1" />
+                <small>First tub included; extras before 6:30pm</small>
+              </label>
+
+              <label class="pt-field pt-field--full">
+                Preferred dates, group details or Bike Mourne e-bike interest (optional)
+                <input
+                  type="text"
+                  id="pt-notes"
+                  placeholder="e.g. Friday to Sunday in May, 2 adults and 2 children"
+                />
+              </label>
+            </div>
+          </div>
+
+          <div class="pt-calc-summary">
+            <h3>Indicative total &amp; packing checklist</h3>
+            <output class="pt-output" aria-live="polite"></output>
+            <button type="button" class="pt-btn-ember" data-pt-submit>
+              Prepare enquiry for {business.host} <span aria-hidden="true">→</span>
+            </button>
+            <p class="pt-calc-note">
+              Prepares an email brief addressed to {business.email}. Final seasonal rates and live
+              availability are confirmed directly by {business.name}.
+            </p>
+          </div>
+        </div>
+
+        <noscript>
+          <p>
+            Email <a href={`mailto:${business.email}`}>{business.email}</a> or call{" "}
+            <a href={business.phoneHref}>{business.phone}</a> to enquire about The Beehive, The
+            Wagon, The Yurt or whole-site stays.
+          </p>
+        </noscript>
+      </div>
+    </section>
+
+    <section class="pt-band" id="site">
+      <div class="pt-wrap">
+        <div class="pt-section-head">
+          <h2>The Shack, warm wet rooms and room to roam.</h2>
+          <p>
+            Designed for easy, screen-free family weekends where everyone can gather around an
+            indoor or outdoor fire whatever the Mourne forecast brings.
+          </p>
+        </div>
+
+        <div class="pt-site-grid">
+          {communalFeatures.map((feat, idx) => (
+            <article class={`pt-site-card${idx === 0 ? " pt-site-card--featured" : ""}`}>
+              <h3>{feat.title}</h3>
+              <p>{feat.summary}</p>
+              <div class="pt-site-foot">{feat.detail}</div>
+            </article>
+          ))}
+        </div>
+
+        <div class="pt-award-strip">
+          <p>
+            <strong>Winner of Channel 4&apos;s Four In A Bed (October 2022).</strong> Run personally
+            by {business.host} in the peaceful countryside of Leitrim, 10 minutes from Newcastle and
+            close to Castlewellan Forest Park.
+          </p>
+          <a class="pt-btn-ember" href={business.phoneHref}>Call {business.phone}</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="pt-band pt-band--meadow" id="visit">
+      <div class="pt-wrap">
+        <div class="pt-section-head">
+          <h2>Between Castlewellan and Slieve Croob.</h2>
+          <p>
+            Quiet County Down lanes, big skies over Slieve Croob and easy drives to Castlewellan
+            Forest Park, Tollymore and Newcastle.
+          </p>
+        </div>
+
+        <div class="pt-visit-grid">
+          <LocalAreaMap
+            businessName={business.name}
+            address={business.address}
+            lat={business.lat}
+            lon={business.lon}
+            spanKm={16}
+            markers={ptMapMarkers}
+            kicker="Leitrim & Slieve Croob"
+            caption="Located on Ballydrumman Road in Leitrim, between Slieve Croob and Castlewellan Forest Park, 10 minutes from Newcastle."
+          />
+
+          <div class="pt-contact-card">
+            <h3>Arrival &amp; Contact Details</h3>
+            <dl class="pt-contact-dl">
+              <div>
+                <dt>Address</dt>
+                <dd>{business.address}</dd>
+              </div>
+              <div>
+                <dt>Host</dt>
+                <dd>{business.host}</dd>
+              </div>
+              <div>
+                <dt>Check-in &amp; Check-out</dt>
+                <dd>
+                  Check-in {business.checkIn} · Check-out {business.checkOut}
+                </dd>
+              </div>
+              <div>
+                <dt>Site Access</dt>
+                <dd>50m stone path from the car park to the glamping hollow (bring a torch for dusk)</dd>
+              </div>
+              <div>
+                <dt>Telephone</dt>
+                <dd>
+                  <a href={business.phoneHref}>{business.phone}</a>
+                </dd>
+              </div>
+              <div>
+                <dt>Email</dt>
+                <dd>
+                  <a href={`mailto:${business.email}`}>{business.email}</a>
+                </dd>
+              </div>
+              <div>
+                <dt>Website</dt>
+                <dd>
+                  <a href={business.website}>pinetreehollowglamping.com →</a>
+                </dd>
+              </div>
+            </dl>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="pt-footer" id="contact">
+    <div class="pt-wrap pt-footer-inner">
+      <div>
+        <h3>{business.name}</h3>
+        <p>{business.address}</p>
+      </div>
+      <div class="pt-footer-links">
+        <a href={business.phoneHref}>{business.phone}</a>
+        <a href={`mailto:${business.email}`}>{business.email}</a>
+        <a href={business.website}>Visit pinetreehollowglamping.com →</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    import { business, calculatorOptions } from "./content";
+
+    const box = document.querySelector<HTMLElement>("[data-pt-tool]")!;
+    const out = box.querySelector<HTMLElement>("output")!;
+    const btn = box.querySelector<HTMLButtonElement>("[data-pt-submit]")!;
+    const nightsInput = box.querySelector<HTMLInputElement>("#pt-nights")!;
+    const bagsInput = box.querySelector<HTMLInputElement>("#pt-bags")!;
+    const dogsInput = box.querySelector<HTMLInputElement>("#pt-dogs")!;
+    const logsInput = box.querySelector<HTMLInputElement>("#pt-logs")!;
+    const notesInput = box.querySelector<HTMLInputElement>("#pt-notes")!;
+
+    const clampInt = (raw: string, min: number, max: number, fallback: number) => {
+      const parsed = Number.parseInt(raw, 10);
+      if (Number.isNaN(parsed)) return fallback;
+      return Math.min(max, Math.max(min, parsed));
+    };
+
+    const buildStayBrief = () => {
+      const checked = box.querySelector<HTMLInputElement>('input[name="pt-unit"]:checked');
+      const unit = calculatorOptions.find((o) => o.id === checked?.value) ?? calculatorOptions[0];
+      const nights = clampInt(nightsInput.value, 1, 14, 2);
+      const bags = clampInt(bagsInput.value, 0, 17, 0);
+      const dogs = clampInt(dogsInput.value, 0, 4, 0);
+      const logs = clampInt(logsInput.value, 0, 6, 0);
+      const notes = notesInput.value.trim();
+
+      const cabinBase = unit.nightlyFrom * nights;
+      const bagsCost = bags * 10;
+      const dogsCost = dogs * 15;
+      const logsCost = logs * 5;
+      const totalFrom = cabinBase + bagsCost + dogsCost + logsCost;
+
+      const addons: string[] = [];
+      if (bags > 0) addons.push(`Sleeping bag hire: ${bags} x £10 (£${bagsCost})`);
+      if (dogs > 0) addons.push(`Dogs on leads: ${dogs} x £15 (£${dogsCost})`);
+      if (logs > 0) addons.push(`Extra log tubs: ${logs} x £5 (£${logsCost}, first tub included)`);
+
+      const packing: string[] = [
+        bags > 0
+          ? `Fitted sheets, pillows & ${bags} hired sleeping bag${bags === 1 ? "" : "s"} sorted (bring extra duvets/sleeping bags for remaining guests)`
+          : "Sleeping bags or duvets (fitted sheets and pillows are supplied)",
+        "Towels for the shared wet rooms",
+        "Torch for the 50m stone path from the car park",
+      ];
+      if (dogs > 0) {
+        packing.push("Dog bed, towel and lead (dogs must remain on leads on site)");
+      }
+      packing.push("Check-in between 3:30pm and 6:30pm (extra log tubs collected before 6:30pm)");
+
+      const lines = [
+        `Stay: ${unit.label} (sleeps up to ${unit.sleeps}) for ${nights} night${nights === 1 ? "" : "s"}`,
+        `Indicative total: from £${totalFrom} (cabin base from £${cabinBase}${addons.length ? ` + £${bagsCost + dogsCost + logsCost} extras` : ""})`,
+        ...(addons.length ? addons : ["Add-ons: First tub of logs included; no paid extras selected"]),
+        "",
+        "Packing & arrival checklist:",
+        ...packing.map((item) => `• ${item}`),
+        ...(unit.id === "whole-site"
+          ? ["• Single-sex groups of 8+ are welcome under this whole-site booking."]
+          : []),
+        ...(notes ? ["", `Guest notes: ${notes}`] : []),
+      ];
+
+      return {
+        subject: `Pine Tree Hollow stay enquiry: ${unit.label} (${nights} night${nights === 1 ? "" : "s"})`,
+        body: lines.join("\n"),
+      };
+    };
+
+    const sync = () => {
+      const brief = buildStayBrief();
+      out.textContent = brief.body;
+      return brief;
+    };
+
+    box.addEventListener("input", sync);
+    box.addEventListener("change", sync);
+
+    btn.addEventListener("click", () => {
+      const brief = sync();
+      const ev = new CustomEvent("mm:enquiry", {
+        cancelable: true,
+        detail: {
+          to: business.email,
+          url: `mailto:${business.email}`,
+          subject: brief.subject,
+          body: brief.body,
+          label: `Prepare enquiry for ${business.host}`,
+        },
+      });
+      if (window.dispatchEvent(ev)) {
+        out.textContent = `${brief.body}\n\nEmail ${business.email} or call ${business.phone} to check dates.`;
+      }
+    });
+
+    sync();
+    box.hidden = false;
+  </script>
+</ConceptLayout>

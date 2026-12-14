@@ -1,0 +1,482 @@
+---
+import ConceptLayout from "../_shell/ConceptLayout.astro";
+import LocalAreaMap from "../_shell/LocalAreaMap.astro";
+import {
+  business,
+  lodgeFacilities,
+  lodgeHighlights,
+  mlImages,
+  mlMapMarkers,
+  roomTiers,
+} from "./content";
+import "./styles.css";
+---
+
+<ConceptLayout
+  title="The Mourne Lodge | Atticall Accommodation Between Spelga Dam & Silent Valley"
+  slug="the-mourne-lodge"
+  bodyClass="concept-page ml-page"
+  businessName={business.name}
+  town={business.town}
+  fontHref="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;700;800&family=DM+Sans:wght@400;500;600;700&display=swap"
+  bannerNote="AI-generated editorial illustrations of a Mourne valley lodge near Atticall and a hearth lounge. Bog Road address, telephone numbers, email, room tariffs, continental breakfast inclusion, accessible ground-floor rooms, facilities and Gold Green Tourism Award are verified; room availability and exclusive-use bookings are confirmed directly by The Mourne Lodge."
+>
+  <header class="ml-header">
+    <div class="ml-wrap ml-header-inner">
+      <a href="#top" class="ml-brand">
+        <strong>{business.name}</strong>
+        <span>Atticall, County Down</span>
+      </a>
+      <nav class="ml-nav" aria-label="Primary">
+        <a href="#rooms">Rooms &amp; Rates</a>
+        <a href="#stay-planner">Stay Estimator</a>
+        <a href="#lodge-life">Lodge Facilities</a>
+        <a href="#visit">Atticall Map</a>
+      </nav>
+      <div class="ml-header-actions">
+        <a class="ml-phone-link" href={business.phoneHref}>{business.phone}</a>
+        <a class="ml-header-cta" href="#stay-planner">Plan your stay</a>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="ml-hero" aria-label="The Mourne Lodge">
+      <div class="ml-hero-stage">
+        <figure class="ml-hero-plate">
+          <div class="ml-hero-media">
+            <picture>
+              <source
+                type="image/webp"
+                srcset={`${mlImages.hero.webp640} 640w, ${mlImages.hero.webp1265} 1265w`}
+                sizes="100vw"
+              />
+              <img
+                src={mlImages.hero.jpg}
+                width="1600"
+                height="900"
+                alt={mlImages.hero.alt}
+                loading="eager"
+                fetchpriority="high"
+              />
+            </picture>
+          </div>
+          <figcaption>{mlImages.hero.caption}</figcaption>
+        </figure>
+
+        <div class="ml-wrap ml-hero-overlay">
+          <div class="ml-hero-copy">
+            <h1>
+              Between Spelga Dam
+              <br />
+              <mark>&amp; Silent Valley.</mark>
+            </h1>
+            <p class="ml-hero-lead">
+              Purpose-built social enterprise lodge in Atticall with private en-suite rooms, group
+              quarters, continental breakfast and direct access to the high Mournes.
+            </p>
+            <a class="ml-btn-amber" href="#stay-planner">Estimate your stay</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="ml-ribbon">
+        <div class="ml-wrap">
+          <ul class="ml-ribbon-list">
+            {lodgeHighlights.map((item) => (
+              <li>{item}</li>
+            ))}
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="ml-band" id="rooms">
+      <div class="ml-wrap">
+        <div class="ml-section-head">
+          <h2>Private rooms and en-suite group quarters with breakfast included.</h2>
+          <p>
+            Every booking at The Mourne Lodge includes continental breakfast. Private rooms sleep
+            couples, twins and triples, while four-bed and eight-bed en-suite rooms welcome
+            families, walking clubs and outdoor groups.
+          </p>
+        </div>
+
+        <div class="ml-rooms-grid">
+          {roomTiers.map((tier) => (
+            <article class="ml-room-card">
+              <h3>{tier.label}</h3>
+              <p class="ml-room-cap">{tier.capacityNote}</p>
+              <div class="ml-rate-strip">
+                <div>
+                  <span>Midweek</span>
+                  <strong>{tier.midweekLabel}</strong>
+                </div>
+                <div>
+                  <span>Weekend</span>
+                  <strong>{tier.weekendLabel}</strong>
+                </div>
+              </div>
+              <p>{tier.summary}</p>
+              <p class="ml-room-rule">{tier.bookingRule}</p>
+            </article>
+          ))}
+        </div>
+
+        <div class="ml-access-banner">
+          <p>
+            <strong>Accessible &amp; Allergy-Friendly Refurbishment:</strong> Two ground-floor
+            accessible rooms include shower seats, and bedrooms are finished with hardwood floors,
+            blinds, hypoallergenic bedding and natural ventilation.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <section class="ml-band ml-band--stone" id="stay-planner">
+      <div class="ml-wrap">
+        <div class="ml-section-head">
+          <h2>Stay and group tariff estimator.</h2>
+          <p>
+            Choose your room type, stay window, nights and party size to calculate your lodge
+            tariff and prepare an enquiry for Atticall reception.
+          </p>
+        </div>
+
+        <div class="ml-planner-shell" data-ml-tool hidden>
+          <div class="ml-planner-controls">
+            <fieldset class="ml-fieldset">
+              <legend>Room type</legend>
+              <div class="ml-pill-grid">
+                <label class="ml-radio-opt">
+                  <input type="radio" name="ml-room" value="private" checked />
+                  <span>
+                    Private Room
+                    <small>Double, Twin &amp; Triple</small>
+                  </span>
+                </label>
+                <label class="ml-radio-opt">
+                  <input type="radio" name="ml-room" value="group-4" />
+                  <span>
+                    4-Bed En-suite
+                    <small>Family &amp; Group</small>
+                  </span>
+                </label>
+                <label class="ml-radio-opt">
+                  <input type="radio" name="ml-room" value="group-8" />
+                  <span>
+                    8-Bed En-suite
+                    <small>Group Quarters</small>
+                  </span>
+                </label>
+              </div>
+            </fieldset>
+
+            <fieldset class="ml-fieldset">
+              <legend>Stay window</legend>
+              <div class="ml-pill-grid ml-pill-grid--two">
+                <label class="ml-radio-opt">
+                  <input type="radio" name="ml-window" value="midweek" checked />
+                  <span>
+                    Midweek
+                    <small>£130 private · £60 pp group</small>
+                  </span>
+                </label>
+                <label class="ml-radio-opt">
+                  <input type="radio" name="ml-window" value="weekend" />
+                  <span>
+                    Weekend
+                    <small>£140 private · £70 pp group</small>
+                  </span>
+                </label>
+              </div>
+            </fieldset>
+
+            <div class="ml-field-row">
+              <label class="ml-field">
+                Nights
+                <input type="number" id="ml-nights" min="1" max="14" value="2" />
+              </label>
+
+              <label class="ml-field">
+                Guests
+                <input type="number" id="ml-guests" min="1" max="32" value="2" />
+              </label>
+            </div>
+
+            <fieldset class="ml-fieldset">
+              <legend>Lodge extras &amp; room requests</legend>
+              <div class="ml-check-grid">
+                <label class="ml-check-opt">
+                  <input type="checkbox" id="ml-car-pass" />
+                  <span>Silent Valley car pass (£2)</span>
+                </label>
+                <label class="ml-check-opt">
+                  <input type="checkbox" id="ml-accessible" />
+                  <span>Accessible ground-floor room</span>
+                </label>
+                <label class="ml-check-opt">
+                  <input type="checkbox" id="ml-bike-yard" />
+                  <span>Secure bike yard</span>
+                </label>
+                <label class="ml-check-opt">
+                  <input type="checkbox" id="ml-evening-meal" />
+                  <span>Evening meal enquiry</span>
+                </label>
+              </div>
+            </fieldset>
+
+            <label class="ml-field">
+              Dates, room split or dietary notes (optional)
+              <input
+                type="text"
+                id="ml-notes"
+                placeholder="e.g. Friday arrival, exclusive family room, vegetarian supper"
+              />
+            </label>
+          </div>
+
+          <div class="ml-summary-card">
+            <h3>Estimated Stay Summary</h3>
+            <output class="ml-output" aria-live="polite"></output>
+            <button type="button" class="ml-btn-amber" data-ml-submit>
+              Send stay enquiry <span aria-hidden="true">→</span>
+            </button>
+            <p class="ml-summary-note">
+              Prepares an email enquiry addressed to {business.email}. Final availability, triple
+              occupancies and exclusive-use group layouts are confirmed directly by reception.
+            </p>
+            <div class="ml-direct-lines">
+              <span>
+                Lodge desk: <a href={business.phoneHref}>{business.phone}</a>
+              </span>
+              <span>
+                Mobile: <a href={business.mobileHref}>{business.mobile}</a>
+              </span>
+              <span>
+                Email: <a href={business.emailHref}>{business.email}</a>
+              </span>
+            </div>
+          </div>
+        </div>
+
+        <noscript>
+          <p class="ml-summary-note" style="color: var(--ml-muted);">
+            Call <a href={business.phoneHref}>{business.phone}</a> or email{" "}
+            <a href={business.emailHref}>{business.email}</a> to check availability and rates.
+          </p>
+        </noscript>
+      </div>
+    </section>
+
+    <section class="ml-band ml-band--pine" id="lodge-life">
+      <div class="ml-wrap">
+        <div class="ml-section-head">
+          <h2>Built for walkers, cyclists, families and mountain gatherings.</h2>
+          <p>
+            From home-cooked dinners featuring Kilkeel produce to a roaring wood-burning stove,
+            drying room and 40-person conference room, everything sits under one roof in Atticall.
+          </p>
+        </div>
+
+        <div class="ml-hearth-layout">
+          <figure class="ml-detail-plate">
+            <picture>
+              <source
+                type="image/webp"
+                srcset={`${mlImages.detail.webp640} 640w, ${mlImages.detail.webp1265} 1265w`}
+                sizes="(max-width: 960px) 100vw, 46vw"
+              />
+              <img
+                src={mlImages.detail.jpg}
+                width="1600"
+                height="1200"
+                alt={mlImages.detail.alt}
+                loading="lazy"
+              />
+            </picture>
+            <figcaption>{mlImages.detail.caption}</figcaption>
+          </figure>
+
+          <div class="ml-facility-list">
+            {lodgeFacilities.map((fac) => (
+              <article class="ml-facility-card">
+                <h3>{fac.title}</h3>
+                <p>{fac.detail}</p>
+                <div class="ml-facility-meta">{fac.highlight}</div>
+              </article>
+            ))}
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="ml-band" id="visit">
+      <div class="ml-wrap">
+        <div class="ml-section-head">
+          <h2>On Bog Road in Atticall, minutes from Silent Valley and Spelga Dam.</h2>
+          <p>
+            A quiet upland base with a supermarket right next door, ten minutes north of Kilkeel
+            Harbour and well placed for both the eastern and western Mournes.
+          </p>
+        </div>
+
+        <div class="ml-visit-grid">
+          <LocalAreaMap
+            businessName={business.name}
+            address={business.address}
+            lat={business.lat}
+            lon={business.lon}
+            spanKm={22}
+            markers={mlMapMarkers}
+            caption="Set on Bog Road in Atticall between Spelga Dam, Silent Valley Reservoir, Kilkeel Harbour and Rostrevor."
+          />
+
+          <div class="ml-contact-card">
+            <h3>Reception &amp; Directions</h3>
+            <dl class="ml-contact-dl">
+              <div>
+                <dt>Address</dt>
+                <dd>{business.address}</dd>
+              </div>
+              <div>
+                <dt>Telephone</dt>
+                <dd>
+                  <a href={business.phoneHref}>{business.phone}</a>
+                </dd>
+              </div>
+              <div>
+                <dt>Mobile</dt>
+                <dd>
+                  <a href={business.mobileHref}>{business.mobile}</a>
+                </dd>
+              </div>
+              <div>
+                <dt>Email</dt>
+                <dd>
+                  <a href={business.emailHref}>{business.email}</a>
+                </dd>
+              </div>
+              <div>
+                <dt>Nearby Essentials</dt>
+                <dd>Supermarket next door · £2 Silent Valley car pass available on site</dd>
+              </div>
+              <div>
+                <dt>Website</dt>
+                <dd>
+                  <a href={business.website}>{business.websiteLabel} →</a>
+                </dd>
+              </div>
+            </dl>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="ml-footer" id="contact">
+    <div class="ml-wrap ml-footer-inner">
+      <div>
+        <h3>{business.name}</h3>
+        <p>{business.address}</p>
+      </div>
+      <div class="ml-footer-links">
+        <a href={business.phoneHref}>{business.phone}</a>
+        <a href={business.mobileHref}>{business.mobile}</a>
+        <a href={business.emailHref}>{business.email}</a>
+        <a href={business.website}>{business.websiteLabel} →</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    import { business, roomTiers } from "./content";
+
+    const box = document.querySelector<HTMLElement>("[data-ml-tool]")!;
+    const out = box.querySelector<HTMLElement>("output")!;
+    const btn = box.querySelector<HTMLButtonElement>("[data-ml-submit]")!;
+    const nightsInput = box.querySelector<HTMLInputElement>("#ml-nights")!;
+    const guestsInput = box.querySelector<HTMLInputElement>("#ml-guests")!;
+    const carPassInput = box.querySelector<HTMLInputElement>("#ml-car-pass")!;
+    const accessibleInput = box.querySelector<HTMLInputElement>("#ml-accessible")!;
+    const bikeYardInput = box.querySelector<HTMLInputElement>("#ml-bike-yard")!;
+    const mealInput = box.querySelector<HTMLInputElement>("#ml-evening-meal")!;
+    const notesInput = box.querySelector<HTMLInputElement>("#ml-notes")!;
+
+    const buildEstimate = () => {
+      const roomValue =
+        box.querySelector<HTMLInputElement>('input[name="ml-room"]:checked')?.value ?? "private";
+      const windowValue =
+        box.querySelector<HTMLInputElement>('input[name="ml-window"]:checked')?.value ?? "midweek";
+      const tier = roomTiers.find((r) => r.id === roomValue) ?? roomTiers[0];
+      const isWeekend = windowValue === "weekend";
+      const nights = Math.max(1, Number.parseInt(nightsInput.value, 10) || 1);
+      const guests = Math.max(1, Number.parseInt(guestsInput.value, 10) || 1);
+
+      const unitRate = isWeekend ? tier.weekendPrice : tier.midweekPrice;
+      const roomTotal =
+        tier.unit === "room" ? unitRate * nights : unitRate * guests * nights;
+      const carPassCost = carPassInput.checked ? 2 : 0;
+      const grandTotal = roomTotal + carPassCost;
+
+      const rateBreakdown =
+        tier.unit === "room"
+          ? `£${unitRate}/room/night × ${nights} ${nights === 1 ? "night" : "nights"} = £${roomTotal}`
+          : `£${unitRate}pp/night × ${guests} ${guests === 1 ? "guest" : "guests"} × ${nights} ${nights === 1 ? "night" : "nights"} = £${roomTotal}`;
+
+      const extras: string[] = [];
+      if (carPassInput.checked) extras.push("Silent Valley car pass (+£2)");
+      if (accessibleInput.checked) extras.push("Accessible ground-floor room requested");
+      if (bikeYardInput.checked) extras.push("Secure bike yard access");
+      if (mealInput.checked) extras.push("Evening meal enquiry (advance booking)");
+
+      const notes = notesInput.value.trim();
+
+      const lines = [
+        `${tier.label} (${isWeekend ? "Weekend" : "Midweek"})`,
+        `Stay: ${nights} ${nights === 1 ? "night" : "nights"} · ${guests} ${guests === 1 ? "guest" : "guests"}`,
+        `Tariff: ${rateBreakdown}`,
+        carPassCost > 0 ? `Estimated Total (incl. £2 car pass): £${grandTotal}` : `Estimated Total: £${grandTotal}`,
+        "Continental breakfast included for all guests.",
+        tier.unit === "room"
+          ? "Standard private rate covers 2 people per room."
+          : "Private-room family bookings reserve all beds in the room; shared rooms operate as mixed dorm unless exclusive use is arranged.",
+        extras.length > 0 ? `Extras: ${extras.join(", ")}` : "",
+        notes ? `Notes: ${notes}` : "",
+      ].filter(Boolean);
+
+      return {
+        subject: `Stay enquiry: ${tier.shortLabel} (${nights} ${nights === 1 ? "night" : "nights"}, ${guests} ${guests === 1 ? "guest" : "guests"})`,
+        body: lines.join("\n"),
+      };
+    };
+
+    const sync = () => {
+      const est = buildEstimate();
+      out.textContent = est.body;
+      return est;
+    };
+
+    box.addEventListener("change", sync);
+    box.addEventListener("input", sync);
+
+    btn.addEventListener("click", () => {
+      const est = sync();
+      const ev = new CustomEvent("mm:enquiry", {
+        cancelable: true,
+        detail: {
+          to: business.email,
+          subject: est.subject,
+          body: est.body,
+          label: "Send stay enquiry",
+        },
+      });
+      if (window.dispatchEvent(ev)) {
+        out.textContent = `${est.body}\n\nReady to email ${business.email} or call ${business.phone}.`;
+      }
+    });
+
+    sync();
+    box.hidden = false;
+  </script>
+</ConceptLayout>

@@ -1,0 +1,458 @@
+---
+import ConceptLayout from "../_shell/ConceptLayout.astro";
+import LocalAreaMap from "../_shell/LocalAreaMap.astro";
+import {
+  business,
+  ccImages,
+  ccMapMarkers,
+  coastalLandmarks,
+  parkRules,
+  pitchFacilities,
+  pitchTiers,
+  seasonDates,
+  stayPeriods,
+  vehicleTypes,
+} from "./content";
+import "./styles.css";
+---
+
+<ConceptLayout
+  title="Cranfield Caravan Park | 5-Star Seafront Touring Pitches on Cranfield Beach, Kilkeel"
+  slug="cranfield-caravan-park"
+  bodyClass="concept-page cc-page"
+  businessName={business.name}
+  town={business.town}
+  fontHref="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=DM+Sans:wght@400;500;600;700&display=swap"
+  bannerNote="AI-generated editorial illustrations of south-facing Cranfield Beach, Haulbowline Lighthouse and a seafront touring pitch. Cranfield Road address, 5-Star NITB and BH&HPA rating, 33 serviced pitches, 2026 season dates, £44 front-row and £38 standard touring tariffs, £15 off-peak storage, no-awning rules, minimum-night holiday windows, Chestnutt family heritage and office hours are verified; live pitch availability is confirmed directly by Cranfield Caravan Park."
+>
+  <header class="cc-header">
+    <div class="cc-wrap cc-header-inner">
+      <a href="#top" class="cc-brand">
+        <strong>{business.name}</strong>
+        <span>Kilkeel · {business.award}</span>
+      </a>
+      <nav class="cc-nav" aria-label="Primary">
+        <a href="#pitches">Pitches &amp; Season</a>
+        <a href="#pitch-calculator">2026 Calculator</a>
+        <a href="#coast">Cranfield Coast</a>
+        <a href="#visit">Directions</a>
+      </nav>
+      <div class="cc-header-actions">
+        <a class="cc-phone-link" href={business.phoneHref}>{business.phone}</a>
+        <a class="cc-header-cta" href="#pitch-calculator">2026 Pitch Rates</a>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="cc-hero" aria-label="Cranfield Caravan Park">
+      <div class="cc-hero-stage">
+        <figure class="cc-hero-plate">
+          <div class="cc-hero-media">
+            <picture>
+              <source
+                type="image/webp"
+                srcset={`${ccImages.hero.webp640} 640w, ${ccImages.hero.webp1265} 1265w`}
+                sizes="100vw"
+              />
+              <img
+                src={ccImages.hero.jpg}
+                width="1600"
+                height="900"
+                alt={ccImages.hero.alt}
+                loading="eager"
+                fetchpriority="high"
+              />
+            </picture>
+          </div>
+          <figcaption>{ccImages.hero.caption}</figcaption>
+        </figure>
+
+        <div class="cc-wrap cc-hero-overlay">
+          <div class="cc-hero-copy">
+            <h1>
+              South-facing seafront pitches
+              <br />
+              <mark>on Cranfield Beach.</mark>
+            </h1>
+            <p class="cc-hero-lead">
+              33 fully serviced hardstanding pitches at Northern Ireland's most southerly point,
+              overlooking 1800s Haulbowline Lighthouse with direct inclusive beach access · 5-Star
+              NITB &amp; BH&amp;HPA award.
+            </p>
+            <div class="cc-hero-actions">
+              <a class="cc-btn-sun" href="#pitch-calculator">Calculate your 2026 stay</a>
+              <a class="cc-btn-glass" href={business.phoneHref}>Call {business.phone}</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="cc-band" id="pitches">
+      <div class="cc-wrap">
+        <div class="cc-section-head">
+          <h2>33 fully serviced seafront pitches for the 2026 season.</h2>
+          <p>
+            Every touring caravan, motorhome and campervan pitch includes 16amp electric hook-up,
+            fresh water and waste points right on Carlingford Lough.
+          </p>
+        </div>
+
+        <dl class="cc-season-strip">
+          {seasonDates.map((item) => (
+            <div class="cc-season-card">
+              <dt>{item.label}</dt>
+              <dd>
+                <strong>{item.value}</strong>
+                <span>{item.detail}</span>
+              </dd>
+            </div>
+          ))}
+        </dl>
+
+        <div class="cc-pitches-layout">
+          <figure class="cc-detail-plate">
+            <picture>
+              <source
+                type="image/webp"
+                srcset={`${ccImages.detail.webp640} 640w, ${ccImages.detail.webp1265} 1265w`}
+                sizes="(max-width: 980px) 100vw, 48vw"
+              />
+              <img
+                src={ccImages.detail.jpg}
+                width="1600"
+                height="1200"
+                alt={ccImages.detail.alt}
+                loading="lazy"
+              />
+            </picture>
+            <figcaption>{ccImages.detail.caption}</figcaption>
+          </figure>
+
+          <div class="cc-facility-grid">
+            {pitchFacilities.map((item) => (
+              <article class="cc-facility-card">
+                <h3>{item.title}</h3>
+                <p>{item.detail}</p>
+              </article>
+            ))}
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="cc-band cc-band--surf" id="pitch-calculator">
+      <div class="cc-wrap">
+        <div class="cc-section-head">
+          <h2>2026 touring pitch and season calculator.</h2>
+          <p>
+            Check exact 2026 nightly tariffs, seasonal minimum stays and optional off-peak midweek
+            van storage before sending your booking enquiry.
+          </p>
+        </div>
+
+        <div class="cc-calc-layout">
+          <div class="cc-tool-card" data-cc-tool hidden>
+            <fieldset class="cc-fieldset">
+              <legend>Pitch location</legend>
+              <div class="cc-tier-grid">
+                {pitchTiers.map((tier, idx) => (
+                  <label class="cc-tier-opt">
+                    <input
+                      type="radio"
+                      name="cc-tier"
+                      value={tier.id}
+                      checked={idx === 0}
+                    />
+                    <span>
+                      <strong>{tier.shortLabel}</strong>
+                      <small>£{tier.nightlyRate} per night · electric included</small>
+                    </span>
+                  </label>
+                ))}
+              </div>
+            </fieldset>
+
+            <div class="cc-field-row">
+              <label class="cc-field">
+                Vehicle type
+                <select id="cc-vehicle">
+                  {vehicleTypes.map((type) => (
+                    <option value={type}>{type}</option>
+                  ))}
+                </select>
+              </label>
+
+              <label class="cc-field">
+                Nights staying
+                <input type="number" id="cc-nights" min="1" max="28" value="3" />
+              </label>
+            </div>
+
+            <div class="cc-field-row">
+              <label class="cc-field">
+                2026 stay period
+                <select id="cc-period">
+                  {stayPeriods.map((period) => (
+                    <option value={period.id}>{period.label}</option>
+                  ))}
+                </select>
+              </label>
+
+              <label class="cc-field">
+                Off-peak unoccupied midweek storage (£15/nt)
+                <select id="cc-storage">
+                  <option value="0">0 nights (none)</option>
+                  <option value="1">1 night (£15)</option>
+                  <option value="2">2 nights (£30)</option>
+                  <option value="3">3 nights (£45)</option>
+                  <option value="4">4 nights (£60)</option>
+                </select>
+              </label>
+            </div>
+
+            <label class="cc-field">
+              Arrival date or booking notes (optional)
+              <input
+                type="text"
+                id="cc-notes"
+                placeholder="e.g. Arriving Friday 15 May, disabled/family suite access needed"
+              />
+            </label>
+
+            <output class="cc-output" aria-live="polite"></output>
+
+            <div class="cc-tool-foot">
+              <button type="button" class="cc-btn-turquoise" data-cc-submit>
+                Send 2026 pitch enquiry <span aria-hidden="true">→</span>
+              </button>
+              <p class="cc-note">
+                Prepares a detailed enquiry for {business.email}. Live pitch availability is
+                confirmed directly by the Cranfield Caravan Park office on {business.phone}.
+              </p>
+            </div>
+          </div>
+
+          <noscript>
+            <p class="cc-note">
+              Call <a href={business.phoneHref}>{business.phone}</a> or email{" "}
+              <a href={`mailto:${business.email}`}>{business.email}</a> to enquire about 2026
+              seafront touring pitches (£44 Front Row Pitches 1 to 10; £38 Pitches 11 to 33).
+            </p>
+          </noscript>
+
+          <aside class="cc-rules-card" aria-label="2026 Park guidelines and office hours">
+            <h3>2026 Park Guidelines</h3>
+            <ul class="cc-rules-list">
+              {parkRules.map((rule) => (
+                <li>{rule}</li>
+              ))}
+            </ul>
+
+            <div class="cc-office-box">
+              <strong>Summer Office Hours</strong>
+              <p>
+                Monday to Thursday: 9:00am to 8:00pm
+                <br />
+                Friday &amp; Saturday: 9:00am to 9:00pm
+                <br />
+                Sunday: 10:00am to 4:00pm
+              </p>
+              <a href={business.phoneHref}>{business.phone}</a>
+            </div>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <section class="cc-band cc-band--marine" id="coast">
+      <div class="cc-wrap">
+        <div class="cc-section-head">
+          <h2>At Northern Ireland's most southerly point.</h2>
+          <p>
+            Step straight from your hardstanding pitch onto south-facing sands facing Haulbowline
+            Lighthouse, Anglo-Norman Greencastle and the Mourne skyline.
+          </p>
+        </div>
+
+        <div class="cc-landmarks-grid">
+          {coastalLandmarks.map((spot) => (
+            <article class="cc-landmark-card">
+              <h3>{spot.title}</h3>
+              <p>{spot.detail}</p>
+            </article>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <section class="cc-band" id="visit">
+      <div class="cc-wrap">
+        <div class="cc-section-head">
+          <h2>Find us on Cranfield Road, four miles south of Kilkeel.</h2>
+        </div>
+
+        <div class="cc-visit-grid">
+          <LocalAreaMap
+            businessName={business.name}
+            address={business.address}
+            lat={business.lat}
+            lon={business.lon}
+            spanKm={18}
+            tone="light"
+            kicker="Carlingford Lough & Mourne Coast"
+            markers={ccMapMarkers}
+            caption="123 Cranfield Road at Cranfield Point, overlooking Haulbowline Lighthouse with direct access to south-facing Cranfield Beach."
+          />
+
+          <div class="cc-contact-card">
+            <h3>Park Office &amp; Contact</h3>
+            <dl class="cc-contact-dl">
+              <div>
+                <dt>Address</dt>
+                <dd>{business.address}</dd>
+              </div>
+              <div>
+                <dt>Classification</dt>
+                <dd>{business.award} Coastal Touring &amp; Holiday Park</dd>
+              </div>
+              <div>
+                <dt>2026 Seasons</dt>
+                <dd>
+                  Touring Park: 27 March to 27 September
+                  <br />
+                  Holiday Park: 17 March to 31 October
+                </dd>
+              </div>
+              <div>
+                <dt>Summer Office Hours</dt>
+                <dd>
+                  Mon to Thu 9:00am to 8:00pm · Fri &amp; Sat 9:00am to 9:00pm · Sun 10:00am to
+                  4:00pm
+                </dd>
+              </div>
+              <div>
+                <dt>Telephone &amp; Email</dt>
+                <dd>
+                  <a href={business.phoneHref}>{business.phone}</a> ·{" "}
+                  <a href={`mailto:${business.email}`}>{business.email}</a>
+                </dd>
+              </div>
+              <div>
+                <dt>Website</dt>
+                <dd>
+                  <a href={business.website} rel="noopener noreferrer">
+                    cranfieldcaravanpark.com →
+                  </a>
+                </dd>
+              </div>
+            </dl>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="cc-footer" id="contact">
+    <div class="cc-wrap cc-footer-inner">
+      <div>
+        <h3>{business.name}</h3>
+        <p>{business.address}</p>
+        <p>{business.award} · Welcoming families to Cranfield Point for over 50 years</p>
+      </div>
+      <div class="cc-footer-links">
+        <a href={business.phoneHref}>Tel: {business.phone}</a>
+        <a href={`mailto:${business.email}`}>{business.email}</a>
+        <a href={business.website} rel="noopener noreferrer">cranfieldcaravanpark.com →</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    import {
+      STORAGE_RATE_PER_NIGHT,
+      business,
+      pitchTiers,
+      stayPeriods,
+    } from "./content";
+
+    const box = document.querySelector<HTMLElement>("[data-cc-tool]")!;
+    const out = box.querySelector<HTMLElement>("output")!;
+    const submitBtn = box.querySelector<HTMLButtonElement>("[data-cc-submit]")!;
+    const vehicleSelect = box.querySelector<HTMLSelectElement>("#cc-vehicle")!;
+    const nightsInput = box.querySelector<HTMLInputElement>("#cc-nights")!;
+    const periodSelect = box.querySelector<HTMLSelectElement>("#cc-period")!;
+    const storageSelect = box.querySelector<HTMLSelectElement>("#cc-storage")!;
+    const notesInput = box.querySelector<HTMLInputElement>("#cc-notes")!;
+
+    const buildEstimate = () => {
+      const tierChecked = box.querySelector<HTMLInputElement>('input[name="cc-tier"]:checked');
+      const tier = pitchTiers.find((t) => t.id === tierChecked?.value) ?? pitchTiers[0];
+      const period = stayPeriods.find((p) => p.id === periodSelect.value) ?? stayPeriods[0];
+      const vehicle = vehicleSelect.value;
+      const requestedNights = Math.max(1, Number.parseInt(nightsInput.value, 10) || 1);
+      const effectiveNights = Math.max(requestedNights, period.minNights);
+      const minAdjusted = requestedNights < period.minNights;
+      const storageNights = Math.max(
+        0,
+        Math.min(4, Number.parseInt(storageSelect.value, 10) || 0),
+      );
+      const notes = notesInput.value.trim();
+
+      const pitchTotal = effectiveNights * tier.nightlyRate;
+      const storageTotal = storageNights * STORAGE_RATE_PER_NIGHT;
+      const grandTotal = pitchTotal + storageTotal;
+
+      const tariffLine =
+        storageNights > 0
+          ? `Estimate: ${effectiveNights} ${effectiveNights === 1 ? "night" : "nights"} x £${tier.nightlyRate} = £${pitchTotal} + ${storageNights} off-peak storage ${storageNights === 1 ? "night" : "nights"} x £${STORAGE_RATE_PER_NIGHT} = £${storageTotal} (Total £${grandTotal})`
+          : `Estimate: ${effectiveNights} ${effectiveNights === 1 ? "night" : "nights"} x £${tier.nightlyRate} = £${pitchTotal}`;
+
+      const lines = [
+        `Cranfield Caravan Park 2026 Touring Enquiry (${tier.shortLabel})`,
+        `Unit: ${vehicle} · Period: ${period.label}`,
+        minAdjusted
+          ? `Minimum stay applied: ${period.ruleText} Adjusted from ${requestedNights} to ${effectiveNights} nights.`
+          : period.ruleText,
+        tariffLine,
+        "16amp electric, fresh water and grey waste hook-up included on every pitch.",
+        "Park rule reminder: Large or small awnings, tents and gazebos are not permitted (max block booking 3 pitches; 14 days' written cancellation notice with £15 admin fee).",
+        notes ? `Notes: ${notes}` : "",
+      ].filter(Boolean);
+
+      return {
+        subject: `Cranfield Caravan Park 2026 enquiry: ${tier.shortLabel} (${effectiveNights} nights, ${vehicle})`,
+        body: lines.join("\n"),
+      };
+    };
+
+    const sync = () => {
+      const estimate = buildEstimate();
+      out.textContent = estimate.body;
+      return estimate;
+    };
+
+    box.addEventListener("change", sync);
+    box.addEventListener("input", sync);
+
+    submitBtn.addEventListener("click", () => {
+      const estimate = sync();
+      const ev = new CustomEvent("mm:enquiry", {
+        cancelable: true,
+        detail: {
+          to: business.email,
+          subject: estimate.subject,
+          body: estimate.body,
+          label: "Send Cranfield Caravan Park enquiry",
+        },
+      });
+      if (window.dispatchEvent(ev)) {
+        out.textContent = `${estimate.body}\n\nEmail ${business.email} or call ${business.phone} to check live availability.`;
+      }
+    });
+
+    sync();
+    box.hidden = false;
+  </script>
+</ConceptLayout>

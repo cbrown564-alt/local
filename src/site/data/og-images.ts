@@ -301,4 +301,15 @@ export const conceptOgCards: Record<string, string> = {
   "maginns-bar": "/media/og/maginns-bar.jpg",
   "farrell-accountants": "/media/og/farrell-accountants.jpg",
   "lily-bain-bathrooms": "/media/og/lily-bain-bathrooms.jpg",
+  // NMDDC Wave 23 (10)
+  "the-mourne-lodge": "/media/og/the-mourne-lodge.jpg",
+  "the-anchor-bar": "/media/og/the-anchor-bar.jpg",
+  "pine-tree-hollow-glamping": "/media/og/pine-tree-hollow-glamping.jpg",
+  "the-galley-annalong": "/media/og/the-galley-annalong.jpg",
+  "newry-veterinary-centre": "/media/og/newry-veterinary-centre.jpg",
+  "lecale-clinic": "/media/og/lecale-clinic.jpg",
+  "ashfield-golf-club": "/media/og/ashfield-golf-club.jpg",
+  "mccoubreys-ballynahinch": "/media/og/mccoubreys-ballynahinch.jpg",
+  "hanratty-jewellers": "/media/og/hanratty-jewellers.jpg",
+  "cranfield-caravan-park": "/media/og/cranfield-caravan-park.jpg",
 };

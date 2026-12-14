@@ -1,0 +1,479 @@
+---
+import ConceptLayout from "../_shell/ConceptLayout.astro";
+import LocalAreaMap from "../_shell/LocalAreaMap.astro";
+import {
+  abImages,
+  abMapMarkers,
+  business,
+  lighthouseEvents,
+  pubGrubMenu,
+  tavernRhythms,
+} from "./content";
+import "./styles.css";
+---
+
+<ConceptLayout
+  title="The Anchor Bar | Newcastle Pub Grub, Local Draughts & Live at the Lighthouse"
+  slug="the-anchor-bar"
+  bodyClass="concept-page ab-page"
+  businessName={business.name}
+  town={business.town}
+  fontHref="https://fonts.googleapis.com/css2?family=Syne:wght@600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+  bannerNote="AI-generated editorial illustrations of a coastal timber tavern interior and a candlelit pub grub table. Bryansford Road address, telephone, email, Pub Grub dishes and prices, local draught breweries, Happy Hour, kitchen and Sunday Carvery hours, group deposit policy and Live at the Lighthouse dates are verified; table availability and show tickets are confirmed directly by The Anchor Bar."
+>
+  <header class="ab-header">
+    <div class="ab-wrap ab-header-inner">
+      <a href="#top" class="ab-brand">
+        <strong>{business.name}</strong>
+        <span>Bryansford Road, Newcastle</span>
+      </a>
+      <nav class="ab-nav" aria-label="Primary">
+        <a href="#taproom">Taproom &amp; Kitchen</a>
+        <a href="#table-planner">Menu &amp; Tables</a>
+        <a href="#lighthouse">Lighthouse Gigs</a>
+        <a href="#visit">Find Us</a>
+      </nav>
+      <div class="ab-header-actions">
+        <a class="ab-phone-link" href={business.phoneHref}>{business.phone}</a>
+        <a class="ab-header-cta" href="#table-planner">Book a table</a>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="ab-hero" aria-label="The Anchor Bar">
+      <div class="ab-wrap ab-hero-grid">
+        <div class="ab-hero-copy">
+          <h1>
+            Pub grub, stout &amp;
+            <br />
+            <mark>Live at the Lighthouse.</mark>
+          </h1>
+          <p class="ab-hero-lead">
+            Traditional coastal tavern beneath the Mournes pouring Whitewater, Mourne Mountains
+            Brewery and Brew Hut draughts, daily 5-7pm Happy Hour, live sport and upstairs comedy
+            and music nights.
+          </p>
+          <div class="ab-hero-actions">
+            <a class="ab-btn-amber" href="#table-planner">Menu &amp; table planner</a>
+            <a class="ab-btn-ghost" href="#lighthouse">See Lighthouse gigs</a>
+          </div>
+        </div>
+
+        <figure class="ab-hero-plate">
+          <div class="ab-hero-media">
+            <picture>
+              <source
+                type="image/webp"
+                srcset={`${abImages.hero.webp640} 640w, ${abImages.hero.webp1265} 1265w`}
+                sizes="(max-width: 820px) 100vw, 72vw"
+              />
+              <img
+                src={abImages.hero.jpg}
+                width="1600"
+                height="900"
+                alt={abImages.hero.alt}
+                loading="eager"
+                fetchpriority="high"
+              />
+            </picture>
+          </div>
+          <figcaption>{abImages.hero.caption}</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section class="ab-band ab-band--snug" id="taproom">
+      <div class="ab-wrap">
+        <div class="ab-section-head">
+          <h2>County Down taps, roaring fire and hearty coastal pub grub.</h2>
+          <p>
+            Steps from Newcastle Promenade on Bryansford Road, serving battered haddock, Portavogie
+            langoustine tails, Lisdergan beef burgers and Sunday Carvery alongside local pints.
+          </p>
+        </div>
+
+        <div class="ab-taproom-grid">
+          <figure class="ab-detail-plate">
+            <picture>
+              <source
+                type="image/webp"
+                srcset={`${abImages.detail.webp640} 640w, ${abImages.detail.webp1265} 1265w`}
+                sizes="(max-width: 980px) 100vw, 46vw"
+              />
+              <img
+                src={abImages.detail.jpg}
+                width="1600"
+                height="1200"
+                alt={abImages.detail.alt}
+                loading="lazy"
+              />
+            </picture>
+            <figcaption>{abImages.detail.caption}</figcaption>
+          </figure>
+
+          <div class="ab-rhythm-stack">
+            {tavernRhythms.map((card) => (
+              <article class="ab-rhythm-card">
+                <h3>{card.title}</h3>
+                <p>{card.detail}</p>
+                <div class="ab-rhythm-meta">{card.meta}</div>
+              </article>
+            ))}
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="ab-band" id="table-planner">
+      <div class="ab-wrap">
+        <div class="ab-section-head">
+          <h2>Pub Grub menu and table planner.</h2>
+          <p>
+            Filter Starters, Mains, Kids and Desserts below, then plan your Pub Grub table, Sunday
+            Carvery sitting or pre-event dinner ahead of a Lighthouse show.
+          </p>
+        </div>
+
+        <div class="ab-planner-layout">
+          <div class="ab-menu-panel" data-ab-menu>
+            <div class="ab-menu-head">
+              <h3>Pub Grub Menu</h3>
+              <div class="ab-filter-bar" role="group" aria-label="Filter menu by course">
+                <button type="button" class="ab-filter-btn" data-ab-cat="all" aria-pressed="true">
+                  All
+                </button>
+                <button type="button" class="ab-filter-btn" data-ab-cat="starters" aria-pressed="false">
+                  Starters
+                </button>
+                <button type="button" class="ab-filter-btn" data-ab-cat="mains" aria-pressed="false">
+                  Mains
+                </button>
+                <button
+                  type="button"
+                  class="ab-filter-btn"
+                  data-ab-cat="kids-desserts"
+                  aria-pressed="false"
+                >
+                  Kids &amp; Desserts
+                </button>
+              </div>
+            </div>
+
+            <ul class="ab-menu-list">
+              {pubGrubMenu.map((item) => (
+                <li class="ab-menu-item" data-ab-item-cat={item.category}>
+                  <strong>{item.name}</strong>
+                  <span class="ab-menu-price">{item.price}</span>
+                  <p>{item.detail}</p>
+                </li>
+              ))}
+            </ul>
+
+            <p class="ab-menu-footnote">
+              Kitchen serves Thu-Sat 12pm-7pm, Mon-Wed 12pm-5pm in summer (closed winter), and
+              Sunday Carvery 12pm-4pm. Kids menu £5-£9 (Baby Bowl £1); Desserts £6-£8.
+            </p>
+          </div>
+
+          <div class="ab-tool-box" data-ab-tool hidden>
+            <h3>Table &amp; Lighthouse Night Planner</h3>
+
+            <fieldset class="ab-fieldset">
+              <legend>Booking type</legend>
+              <div class="ab-radio-grid">
+                <label class="ab-radio-opt">
+                  <input type="radio" name="ab-type" value="pub-grub" checked />
+                  <span>Pub Grub</span>
+                </label>
+                <label class="ab-radio-opt">
+                  <input type="radio" name="ab-type" value="carvery" />
+                  <span>Sunday Carvery</span>
+                </label>
+                <label class="ab-radio-opt">
+                  <input type="radio" name="ab-type" value="lighthouse" />
+                  <span>Pre-Event &amp; Show</span>
+                </label>
+              </div>
+            </fieldset>
+
+            <label class="ab-field">
+              Lighthouse event (optional)
+              <select id="ab-event">
+                <option value="">No show (dining only)</option>
+                {lighthouseEvents.map((ev) => (
+                  <option value={ev.id}>
+                    {ev.title} ({ev.date})
+                  </option>
+                ))}
+              </select>
+            </label>
+
+            <div class="ab-discount-pill" id="ab-discount-note" hidden>
+              10% off pre-event food applies when dining beforehand for a Live at the Lighthouse
+              show.
+            </div>
+
+            <label class="ab-field">
+              Guests
+              <input type="number" id="ab-guests" min="1" max="40" value="4" />
+            </label>
+
+            <label class="ab-field">
+              Preferred time, dietary notes or match request (optional)
+              <input
+                type="text"
+                id="ab-notes"
+                placeholder="e.g. Saturday 6pm, gluten-free request, rugby on screen"
+              />
+            </label>
+
+            <output class="ab-output" aria-live="polite"></output>
+
+            <button type="button" class="ab-btn-amber" data-ab-submit>
+              Send table enquiry <span aria-hidden="true">→</span>
+            </button>
+
+            <p class="ab-note">
+              Online tables accommodate up to 8 guests; groups over 8 require a £10 per person
+              deposit. Prepares an email enquiry for {business.email}.
+            </p>
+          </div>
+
+          <noscript>
+            <p class="ab-note">
+              Call <a href={business.phoneHref}>{business.phone}</a> or email{" "}
+              <a href={business.emailHref}>{business.email}</a> to reserve a table or enquire about
+              group bookings over 8 guests.
+            </p>
+          </noscript>
+        </div>
+      </div>
+    </section>
+
+    <section class="ab-band ab-band--hearth" id="lighthouse">
+      <div class="ab-wrap">
+        <div class="ab-section-head">
+          <h2>Live at the Lighthouse calendar.</h2>
+          <p>
+            Irish folk sessions, eighties club nights and headline stand-up comedy right upstairs
+            at The Anchor Bar.
+          </p>
+        </div>
+
+        <div class="ab-bill-banner">
+          <strong>Pre-event dining perk:</strong> Book a table before any Lighthouse show for 10%
+          off pre-event food.
+        </div>
+
+        <div class="ab-events-grid">
+          {lighthouseEvents.map((ev) => (
+            <article class="ab-event-card">
+              <span class="ab-event-date">{ev.date}</span>
+              <h3>{ev.title}</h3>
+              <p class="ab-event-kind">{ev.kind}</p>
+              <p>{ev.note}</p>
+              <button type="button" class="ab-event-pick" data-ab-pick={ev.id}>
+                Plan pre-event table →
+              </button>
+            </article>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <section class="ab-band ab-band--snug" id="visit">
+      <div class="ab-wrap">
+        <div class="ab-section-head">
+          <h2>On Bryansford Road, minutes from Newcastle Promenade and the Mournes.</h2>
+        </div>
+
+        <div class="ab-visit-grid">
+          <LocalAreaMap
+            tone="dark"
+            businessName={business.name}
+            address={business.address}
+            lat={business.lat}
+            lon={business.lon}
+            spanKm={16}
+            markers={abMapMarkers}
+            caption="Located at 9-11 Bryansford Road in Newcastle, close to the Promenade, Royal County Down, Tollymore Forest Park and Murlough Beach."
+          />
+
+          <div class="ab-contact-card">
+            <h3>Hours &amp; Contact</h3>
+            <dl class="ab-contact-dl">
+              <div>
+                <dt>Address</dt>
+                <dd>{business.address}</dd>
+              </div>
+              <div>
+                <dt>Telephone</dt>
+                <dd>
+                  <a href={business.phoneHref}>{business.phone}</a>
+                </dd>
+              </div>
+              <div>
+                <dt>Email</dt>
+                <dd>
+                  <a href={business.emailHref}>{business.email}</a>
+                </dd>
+              </div>
+              <div>
+                <dt>Kitchen Hours</dt>
+                <dd>Thu-Sat 12pm-7pm · Mon-Wed 12pm-5pm summer (closed winter)</dd>
+              </div>
+              <div>
+                <dt>Sunday Carvery &amp; Happy Hour</dt>
+                <dd>Sunday Carvery 12pm-4pm · Daily Happy Hour 5-7pm</dd>
+              </div>
+              <div>
+                <dt>Group Bookings</dt>
+                <dd>Online tables up to 8 guests · Groups over 8 require £10pp deposit</dd>
+              </div>
+              <div>
+                <dt>Website</dt>
+                <dd>
+                  <a href={business.website}>{business.websiteLabel} →</a>
+                </dd>
+              </div>
+            </dl>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="ab-footer" id="contact">
+    <div class="ab-wrap ab-footer-inner">
+      <div>
+        <h3>{business.name}</h3>
+        <p>{business.address}</p>
+      </div>
+      <div class="ab-footer-links">
+        <a href={business.phoneHref}>{business.phone}</a>
+        <a href={business.emailHref}>{business.email}</a>
+        <a href={business.website}>{business.websiteLabel} →</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    import { business, lighthouseEvents } from "./content";
+
+    // Menu category filter
+    const menuPanel = document.querySelector<HTMLElement>("[data-ab-menu]");
+    if (menuPanel) {
+      const buttons = Array.from(menuPanel.querySelectorAll<HTMLButtonElement>("[data-ab-cat]"));
+      const items = Array.from(menuPanel.querySelectorAll<HTMLElement>("[data-ab-item-cat]"));
+
+      const applyCategory = (cat: string) => {
+        buttons.forEach((b) => {
+          b.setAttribute("aria-pressed", String(b.dataset.abCat === cat));
+        });
+        items.forEach((el) => {
+          el.hidden = cat !== "all" && el.dataset.abItemCat !== cat;
+        });
+      };
+
+      buttons.forEach((b) => {
+        b.addEventListener("click", () => applyCategory(b.dataset.abCat ?? "all"));
+      });
+    }
+
+    // Table & Lighthouse Night Planner
+    const box = document.querySelector<HTMLElement>("[data-ab-tool]")!;
+    const out = box.querySelector<HTMLElement>("output")!;
+    const btn = box.querySelector<HTMLButtonElement>("[data-ab-submit]")!;
+    const eventSelect = box.querySelector<HTMLSelectElement>("#ab-event")!;
+    const discountNote = box.querySelector<HTMLElement>("#ab-discount-note")!;
+    const guestsInput = box.querySelector<HTMLInputElement>("#ab-guests")!;
+    const notesInput = box.querySelector<HTMLInputElement>("#ab-notes")!;
+
+    const typeLabels: Record<string, string> = {
+      "pub-grub": "Pub Grub Table",
+      carvery: "Sunday Carvery (12pm-4pm)",
+      lighthouse: "Pre-Event Dining & Lighthouse Show",
+    };
+
+    const buildPlan = () => {
+      const typeVal =
+        box.querySelector<HTMLInputElement>('input[name="ab-type"]:checked')?.value ?? "pub-grub";
+      const guests = Math.max(1, Number.parseInt(guestsInput.value, 10) || 1);
+      const selectedEvent = lighthouseEvents.find((e) => e.id === eventSelect.value);
+      const hasShow = typeVal === "lighthouse" || Boolean(selectedEvent);
+      discountNote.hidden = !hasShow;
+
+      const overEight = guests > 8;
+      const depositTotal = guests * 10;
+      const depositLine = overEight
+        ? `Group deposit required (> 8 guests): £10pp deposit = £${depositTotal}`
+        : "Standard online table (up to 8 guests, no deposit required).";
+
+      const notes = notesInput.value.trim();
+
+      const lines = [
+        `Booking: ${typeLabels[typeVal] ?? "Pub Grub Table"}`,
+        `Party size: ${guests} ${guests === 1 ? "guest" : "guests"}`,
+        selectedEvent
+          ? `Lighthouse Show: ${selectedEvent.title} (${selectedEvent.date})`
+          : hasShow
+            ? "Lighthouse Show: Select your preferred show date with the bar team"
+            : "",
+        hasShow ? "Pre-event perk: 10% off pre-event food when dining beforehand." : "",
+        depositLine,
+        typeVal === "carvery"
+          ? "Service window: Sunday Carvery 12pm-4pm."
+          : "Kitchen: Thu-Sat 12pm-7pm · Mon-Wed 12pm-5pm summer (closed winter). Daily Happy Hour 5-7pm.",
+        notes ? `Notes: ${notes}` : "",
+      ].filter(Boolean);
+
+      return {
+        subject: `Table enquiry: ${typeLabels[typeVal] ?? "Pub Grub"} (${guests} ${guests === 1 ? "guest" : "guests"})`,
+        body: lines.join("\n"),
+      };
+    };
+
+    const sync = () => {
+      const plan = buildPlan();
+      out.textContent = plan.body;
+      return plan;
+    };
+
+    box.addEventListener("change", sync);
+    box.addEventListener("input", sync);
+
+    // Quick-pick buttons on the Live at the Lighthouse gig cards
+    document.querySelectorAll<HTMLButtonElement>("[data-ab-pick]").forEach((pickBtn) => {
+      pickBtn.addEventListener("click", () => {
+        const eventId = pickBtn.dataset.abPick ?? "";
+        const lhRadio = box.querySelector<HTMLInputElement>(
+          'input[name="ab-type"][value="lighthouse"]',
+        );
+        if (lhRadio) lhRadio.checked = true;
+        eventSelect.value = eventId;
+        sync();
+        box.scrollIntoView({ behavior: "smooth", block: "center" });
+      });
+    });
+
+    btn.addEventListener("click", () => {
+      const plan = sync();
+      const ev = new CustomEvent("mm:enquiry", {
+        cancelable: true,
+        detail: {
+          to: business.email,
+          subject: plan.subject,
+          body: plan.body,
+          label: "Send table enquiry",
+        },
+      });
+      if (window.dispatchEvent(ev)) {
+        out.textContent = `${plan.body}\n\nReady to email ${business.email} or call ${business.phone}.`;
+      }
+    });
+
+    sync();
+    box.hidden = false;
+  </script>
+</ConceptLayout>
