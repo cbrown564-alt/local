@@ -1,0 +1,400 @@
+---
+import ConceptLayout from "../_shell/ConceptLayout.astro";
+import LocalAreaMap from "../_shell/LocalAreaMap.astro";
+import {
+  business,
+  clinicalServices,
+  eyewearPillars,
+  fdImages,
+  fdMapMarkers,
+  openingHours,
+  practiceHighlights,
+} from "./content";
+import "./styles.css";
+---
+
+<ConceptLayout
+  title="Faith Donaldson Opticians | Independent Opticians on Greencastle Street, Kilkeel"
+  slug="faith-donaldson-opticians"
+  bodyClass="concept-page fd-page"
+  businessName={business.name}
+  town={business.town}
+  fontHref="https://fonts.googleapis.com/css2?family=Outfit:wght@500;600;700;800&family=Inter:wght@400;500;600;700&display=swap"
+  bannerNote="AI-generated editorial illustrations of a coastal Kilkeel optical gallery and bespoke eyewear dispensing tray. 23 Greencastle Street address, telephone 028 4176 9393, email info@faithdonaldson.com, opening hours (including Wednesday late evening until 8:00pm and Saturday 9:00am–1:00pm), Private and NHS examinations, Visual Stress Clinic, Dry Eye Clinic, Myopia Management, Night Lenses, Eye Emergency appointments, Children's Eye Care, Private Referrals and eyewear categories are verified; clinical availability and fee details are confirmed directly by Faith Donaldson Opticians."
+>
+  <header class="fd-header">
+    <div class="fd-wrap fd-header-inner">
+      <a href="#top" class="fd-brand">
+        <strong>{business.name}</strong>
+        <span>23 Greencastle Street, Kilkeel</span>
+      </a>
+      <nav class="fd-nav" aria-label="Primary">
+        <a href="#clinical-care">Clinical Care</a>
+        <a href="#appointments">Appointments</a>
+        <a href="#eyewear">Eyewear</a>
+        <a href="#visit">Find Us</a>
+      </nav>
+      <div class="fd-header-actions">
+        <a class="fd-phone-link" href={business.phoneHref}>{business.phone}</a>
+        <a class="fd-header-cta" href="#appointments">Book visit</a>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="fd-hero" aria-label="Faith Donaldson Opticians">
+      <div class="fd-wrap">
+        <div class="fd-hero-top">
+          <div class="fd-hero-copy">
+            <h1>
+              Independent optical care
+              <br />
+              <mark>in the heart of Kilkeel.</mark>
+            </h1>
+            <p class="fd-hero-lead">
+              Private and NHS eye examinations, Visual Stress and Dry Eye clinics, Night Lenses and
+              one-to-one frame styling on Greencastle Street.
+            </p>
+            <a class="fd-btn-primary" href="#appointments">Arrange an eye care appointment</a>
+          </div>
+
+          <aside class="fd-hero-facts" aria-label="Opening times and practice desk">
+            <p class="fd-hero-facts-title">Kilkeel practice hours</p>
+            <ul class="fd-hours-mini">
+              {openingHours.map((row) => (
+                <li class={row.days.includes("Wednesday") ? "is-late" : undefined}>
+                  <span>{row.days}</span>
+                  <span>{row.time}</span>
+                </li>
+              ))}
+            </ul>
+            <p class="fd-hero-tel">
+              Urgent eye symptoms? Call <a href={business.phoneHref}>{business.phone}</a>
+            </p>
+          </aside>
+        </div>
+
+        <figure class="fd-hero-plate">
+          <picture>
+            <source
+              type="image/webp"
+              srcset={`${fdImages.hero.webp640} 640w, ${fdImages.hero.webp1265} 1265w`}
+              sizes="(max-width: 1240px) 100vw, 1240px"
+            />
+            <img
+              src={fdImages.hero.jpg}
+              width="1600"
+              height="900"
+              alt={fdImages.hero.alt}
+              loading="eager"
+              fetchpriority="high"
+            />
+          </picture>
+          <figcaption>{fdImages.hero.caption}</figcaption>
+        </figure>
+      </div>
+
+      <div class="fd-ribbon">
+        <div class="fd-wrap">
+          <ul class="fd-ribbon-list">
+            {practiceHighlights.map((item) => (
+              <li>{item}</li>
+            ))}
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="fd-band" id="clinical-care">
+      <div class="fd-wrap">
+        <div class="fd-section-head">
+          <h2>Thorough clinical care from pre-school checks to specialist clinics.</h2>
+          <p>
+            Every examination is led with time and continuity, backed by dedicated clinics for
+            Visual Stress, Dry Eye, Myopia Management, Night Lenses and urgent eye care.
+          </p>
+        </div>
+
+        <div class="fd-clinical-layout">
+          <div class="fd-service-grid">
+            {clinicalServices.map((service) => (
+              <article class="fd-service-card">
+                <div class="fd-service-top">
+                  <h3>{service.title}</h3>
+                  <span class="fd-service-tag">{service.tag}</span>
+                </div>
+                <p>{service.summary}</p>
+              </article>
+            ))}
+          </div>
+
+          <figure class="fd-detail-figure">
+            <picture>
+              <source
+                type="image/webp"
+                srcset={`${fdImages.detail.webp640} 640w, ${fdImages.detail.webp1265} 1265w`}
+                sizes="(max-width: 960px) 100vw, 40vw"
+              />
+              <img
+                src={fdImages.detail.jpg}
+                width="1600"
+                height="1200"
+                alt={fdImages.detail.alt}
+                loading="lazy"
+              />
+            </picture>
+            <figcaption>{fdImages.detail.caption}</figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <section class="fd-band fd-band-mist" id="appointments">
+      <div class="fd-wrap">
+        <div class="fd-section-head">
+          <h2>Kilkeel eye care and clinic appointment router.</h2>
+          <p>
+            Select your examination, specialist clinic or styling session and choose a preferred
+            window, including Wednesday late evening appointments until 8:00pm.
+          </p>
+        </div>
+
+        <div class="fd-router" data-fd-tool>
+          <div>
+            <fieldset class="fd-field-group">
+              <legend>Clinical or eyewear service</legend>
+              <div class="fd-segment">
+                <label>
+                  <input type="radio" name="fd-service" value="exam" checked />
+                  <span>Eye Examination (NHS / Private)</span>
+                </label>
+                <label>
+                  <input type="radio" name="fd-service" value="clinic" />
+                  <span>Specialist Clinic (Visual Stress / Dry Eye / Myopia)</span>
+                </label>
+                <label>
+                  <input type="radio" name="fd-service" value="eyewear" />
+                  <span>Frame Styling &amp; Contact Lenses / Night Lenses</span>
+                </label>
+              </div>
+            </fieldset>
+
+            <div class="fd-grid-2">
+              <div>
+                <label class="fd-label" for="fd-slot">Preferred opening window</label>
+                <select id="fd-slot" class="fd-select">
+                  <option value="Wednesday late evening (until 8pm)">
+                    Wednesday late evening (until 8pm)
+                  </option>
+                  <option value="Weekday morning (9am–12pm)">Weekday morning (9am–12pm)</option>
+                  <option value="Weekday afternoon (1pm–5pm)">Weekday afternoon (1pm–5pm)</option>
+                  <option value="Saturday morning (9am–1pm)">Saturday morning (9am–1pm)</option>
+                </select>
+              </div>
+              <div>
+                <label class="fd-label" for="fd-patient">Patient category</label>
+                <select id="fd-patient" class="fd-select">
+                  <option value="Adult examination">Adult examination</option>
+                  <option value="Children's eye care">Children's eye care</option>
+                  <option value="Senior citizen examination">Senior citizen examination</option>
+                  <option value="Urgent / Eye Emergency query">Urgent / Eye Emergency query</option>
+                </select>
+              </div>
+            </div>
+
+            <div>
+              <label class="fd-label" for="fd-notes">Clinic notes or preferred time</label>
+              <input
+                id="fd-notes"
+                class="fd-input"
+                type="text"
+                placeholder="e.g. Wednesday 6pm appointment for Visual Stress assessment"
+              />
+            </div>
+          </div>
+
+          <div class="fd-summary-box">
+            <div>
+              <h3>Appointment brief</h3>
+              <output class="fd-output" aria-live="polite"></output>
+            </div>
+            <button type="button" class="fd-btn-primary" data-fd-submit>
+              Draft appointment enquiry
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="fd-band" id="eyewear">
+      <div class="fd-wrap">
+        <div class="fd-section-head">
+          <h2>Independent dispensing tailored to your face and prescription.</h2>
+          <p>
+            From accessible NHS-subsidised frames to leading eyewear designers, contact lenses and
+            protective sports glazing, every dispensing appointment is one to one.
+          </p>
+        </div>
+
+        <div class="fd-pillars-grid">
+          {eyewearPillars.map((pillar) => (
+            <article class="fd-pillar-card">
+              <h3>{pillar.title}</h3>
+              <p class="fd-pillar-meta">{pillar.meta}</p>
+              <p>{pillar.body}</p>
+            </article>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <section class="fd-band fd-band-mist" id="visit">
+      <div class="fd-wrap">
+        <div class="fd-section-head">
+          <h2>Visit us on Greencastle Street in Kilkeel.</h2>
+          <p>
+            Serving Kilkeel, Annalong, Rostrevor and the Mourne coast with daytime, Wednesday late
+            evening and Saturday morning clinics.
+          </p>
+        </div>
+
+        <div class="fd-visit-grid">
+          <LocalAreaMap
+            id="fd-map"
+            businessName={business.name}
+            address={business.address}
+            lon={business.lon}
+            lat={business.lat}
+            spanKm={16}
+            markers={fdMapMarkers}
+            kicker="Kilkeel & Mourne Coast"
+            caption="23 Greencastle Street sits in the centre of Kilkeel, minutes from Kilkeel Harbour along the A2."
+          />
+
+          <dl class="fd-dl">
+            <div>
+              <dt>Practice Address</dt>
+              <dd>{business.address}</dd>
+            </div>
+            <div>
+              <dt>Opening Times</dt>
+              <dd>
+                Mon, Tue, Thu &amp; Fri 9:00am – 5:00pm · Wednesday late evening 9:00am – 8:00pm ·
+                Saturday 9:00am – 1:00pm · Sunday closed
+              </dd>
+            </div>
+            <div>
+              <dt>Telephone &amp; Eye Emergencies</dt>
+              <dd>
+                <a href={business.phoneHref}>{business.phone}</a>
+              </dd>
+            </div>
+            <div>
+              <dt>Email</dt>
+              <dd>
+                <a href={business.emailHref}>{business.email}</a>
+              </dd>
+            </div>
+            <div>
+              <dt>Website</dt>
+              <dd>
+                <a href={business.website}>{business.websiteLabel} →</a>
+              </dd>
+            </div>
+          </dl>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="fd-footer" id="contact">
+    <div class="fd-wrap fd-footer-inner">
+      <div>
+        <h3>{business.name}</h3>
+        <p>{business.address}</p>
+      </div>
+      <div class="fd-footer-links">
+        <a href={business.phoneHref}>{business.phone}</a>
+        <a href={business.emailHref}>{business.email}</a>
+        <a href={business.website}>{business.websiteLabel} →</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    import { appointmentPathways, business } from "./content";
+
+    const box = document.querySelector<HTMLElement>("[data-fd-tool]")!;
+    const out = box.querySelector<HTMLElement>("output")!;
+    const btn = box.querySelector<HTMLButtonElement>("[data-fd-submit]")!;
+    const slotEl = box.querySelector<HTMLSelectElement>("#fd-slot")!;
+    const patientEl = box.querySelector<HTMLSelectElement>("#fd-patient")!;
+    const notesEl = box.querySelector<HTMLInputElement>("#fd-notes")!;
+
+    type ServiceKey = keyof typeof appointmentPathways;
+
+    const buildBrief = () => {
+      const checked =
+        (box.querySelector<HTMLInputElement>('input[name="fd-service"]:checked')
+          ?.value as ServiceKey | undefined) ?? "exam";
+      const pathway = appointmentPathways[checked] ?? appointmentPathways.exam;
+      const slot = slotEl.value;
+      const patient = patientEl.value;
+      const notes = notesEl.value.trim();
+
+      const hoursLine =
+        slot.startsWith("Wednesday")
+          ? "Kilkeel opening window: Wednesday late evening 9:00am – 8:00pm."
+          : slot.startsWith("Saturday")
+            ? "Kilkeel opening window: Saturday morning 9:00am – 1:00pm."
+            : "Kilkeel opening window: Mon, Tue, Thu & Fri 9:00am – 5:00pm (Wednesday open until 8:00pm).";
+
+      const emergencyLine =
+        patient === "Urgent / Eye Emergency query"
+          ? `Urgent eye emergency? Please telephone ${business.phone} directly for immediate triage rather than waiting on email.`
+          : `For urgent eye emergencies, always telephone ${business.phone} directly.`;
+
+      const lines = [
+        `Pathway: ${pathway.label}`,
+        `Patient: ${patient}`,
+        `Preferred window: ${slot}`,
+        hoursLine,
+        pathway.summary,
+        emergencyLine,
+        notes ? `Notes: ${notes}` : "",
+      ].filter(Boolean);
+
+      return {
+        subject: `Faith Donaldson Opticians enquiry: ${pathway.label} (${slot})`,
+        body: lines.join("\n"),
+      };
+    };
+
+    const sync = () => {
+      const brief = buildBrief();
+      out.textContent = brief.body;
+      return brief;
+    };
+
+    box.addEventListener("change", sync);
+    box.addEventListener("input", sync);
+
+    btn.addEventListener("click", () => {
+      const brief = sync();
+      const ev = new CustomEvent("mm:enquiry", {
+        cancelable: true,
+        detail: {
+          to: business.email,
+          subject: brief.subject,
+          body: brief.body,
+          label: "Send appointment enquiry",
+        },
+      });
+      if (window.dispatchEvent(ev)) {
+        out.textContent = `${brief.body}\n\nReady to email ${business.email} or call ${business.phone}.`;
+      }
+    });
+
+    sync();
+  </script>
+</ConceptLayout>

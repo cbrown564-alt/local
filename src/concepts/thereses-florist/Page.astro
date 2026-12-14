@@ -1,0 +1,406 @@
+---
+import ConceptLayout from "../_shell/ConceptLayout.astro";
+import LocalAreaMap from "../_shell/LocalAreaMap.astro";
+import {
+  business,
+  deliveryZones,
+  occasionsList,
+  offerings,
+  shopHighlights,
+  shopPillars,
+  tfImages,
+  tfMapMarkers,
+  verifiedDeliveryTowns,
+} from "./content";
+import "./styles.css";
+---
+
+<ConceptLayout
+  title="Therese's Florist | Hand-Tied Bouquets, Weddings & Sympathy Flowers at 10 Corn Market, Newry"
+  slug="thereses-florist"
+  bodyClass="concept-page tf-page"
+  businessName={business.name}
+  town={business.town}
+  fontHref="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,400;1,500;1,600&family=DM+Sans:wght@400;500;600;700&display=swap"
+  bannerNote="AI-generated editorial illustrations of a Newry florist workbench and a seasonal hand-tied bouquet. 10 Corn Market address (BT35 8BG), telephone 028 3026 5486, email flowers@theresesflorists.co.uk, established 1990, family team including Andrea and Jacqueline, Mon–Sat 9:00am–5:00pm hours, Interflora membership, hand-tied bouquets from £42, 5-star rating across 89 reviews and local delivery towns across South Down and South Armagh are verified; daily stem availability and bespoke quotes are confirmed directly by Therese's Florist."
+>
+  <header class="tf-header">
+    <div class="tf-wrap tf-header-inner">
+      <a href="#top" class="tf-brand">
+        <strong>{business.name}</strong>
+        <span>{business.shortAddress}</span>
+      </a>
+      <nav class="tf-nav" aria-label="Primary">
+        <a href="#occasions">Occasions</a>
+        <a href="#order-brief">Order Brief</a>
+        <a href="#story">Our Shop</a>
+        <a href="#visit">Visit</a>
+      </nav>
+      <div class="tf-header-actions">
+        <a class="tf-phone-link" href={business.phoneHref}>{business.phone}</a>
+        <a class="tf-header-cta" href="#order-brief">Order flowers</a>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="tf-hero" aria-label="Therese's Florist">
+      <div class="tf-hero-split">
+        <figure class="tf-hero-media">
+          <picture>
+            <source
+              type="image/webp"
+              srcset={`${tfImages.hero.webp640} 640w, ${tfImages.hero.webp1265} 1265w`}
+              sizes="(max-width: 980px) 100vw, 58vw"
+            />
+            <img
+              src={tfImages.hero.jpg}
+              width="1600"
+              height="900"
+              alt={tfImages.hero.alt}
+              loading="eager"
+              fetchpriority="high"
+            />
+          </picture>
+          <figcaption>{tfImages.hero.caption}</figcaption>
+        </figure>
+
+        <div class="tf-hero-copy">
+          <h1>
+            Hand-tied on Corn Market
+            <br />
+            <em>since 1990.</em>
+          </h1>
+          <p class="tf-hero-lead">
+            Seasonal bouquets from £42, wedding flowers and thoughtful sympathy tributes arranged
+            daily in Newry for local delivery and Interflora worldwide.
+          </p>
+          <div class="tf-hero-actions">
+            <a class="tf-btn-primary" href="#order-brief">Start a flower order</a>
+            <a class="tf-hero-tel" href={business.phoneHref}>Call {business.phone}</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="tf-ribbon">
+        <div class="tf-wrap">
+          <ul class="tf-ribbon-list">
+            {shopHighlights.map((item) => (
+              <li>{item}</li>
+            ))}
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="tf-band" id="occasions">
+      <div class="tf-wrap">
+        <div class="tf-section-head">
+          <h2>Seasonal bouquets, wedding florals and farewell tributes.</h2>
+          <p>
+            Every stem is conditioned fresh each morning at 10 Corn Market. Call in, telephone the
+            shop with card payment, or arrange Interflora delivery further afield.
+          </p>
+        </div>
+
+        <div class="tf-offerings-layout">
+          <div>
+            <div class="tf-ledger">
+              {offerings.map((item) => (
+                <article class="tf-ledger-item">
+                  <div class="tf-ledger-top">
+                    <h3>{item.title}</h3>
+                    <span class="tf-ledger-guide">{item.guide}</span>
+                  </div>
+                  <p>{item.summary}</p>
+                </article>
+              ))}
+            </div>
+
+            <div class="tf-occasions-strip">
+              <h3>Occasions arranged to order</h3>
+              <ul class="tf-tag-list">
+                {occasionsList.map((occasion) => (
+                  <li>{occasion}</li>
+                ))}
+              </ul>
+            </div>
+          </div>
+
+          <figure class="tf-detail-figure">
+            <picture>
+              <source
+                type="image/webp"
+                srcset={`${tfImages.detail.webp640} 640w, ${tfImages.detail.webp1265} 1265w`}
+                sizes="(max-width: 980px) 100vw, 44vw"
+              />
+              <img
+                src={tfImages.detail.jpg}
+                width="1600"
+                height="1200"
+                alt={tfImages.detail.alt}
+                loading="lazy"
+              />
+            </picture>
+            <figcaption>{tfImages.detail.caption}</figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <section class="tf-band tf-band-blush" id="order-brief">
+      <div class="tf-wrap">
+        <div class="tf-section-head">
+          <h2>Same-day delivery and bespoke bouquet brief.</h2>
+          <p>
+            Choose your occasion, local town or shop collection and timing below to prepare a clear
+            order note for Andrea, Jacqueline and the team.
+          </p>
+        </div>
+
+        <div class="tf-planner" data-tf-tool>
+          <div>
+            <fieldset class="tf-field-group">
+              <legend>Arrangement type</legend>
+              <div class="tf-segment">
+                <label>
+                  <input type="radio" name="tf-occasion" value="bouquet" checked />
+                  <span>Seasonal Bouquet (from £42)</span>
+                </label>
+                <label>
+                  <input type="radio" name="tf-occasion" value="wedding" />
+                  <span>Weddings &amp; Events</span>
+                </label>
+                <label>
+                  <input type="radio" name="tf-occasion" value="sympathy" />
+                  <span>Sympathy &amp; Funeral Tributes</span>
+                </label>
+              </div>
+            </fieldset>
+
+            <div class="tf-grid-2">
+              <div>
+                <label class="tf-label" for="tf-town">Delivery area or collection</label>
+                <select id="tf-town" class="tf-select">
+                  {deliveryZones.map((zone) => (
+                    <option value={zone.id}>{zone.label}</option>
+                  ))}
+                </select>
+              </div>
+              <div>
+                <label class="tf-label" for="tf-timing">Preferred timing</label>
+                <select id="tf-timing" class="tf-select">
+                  <option value="Same-day local delivery">Same-day local delivery</option>
+                  <option value="Next-day morning delivery">Next-day morning delivery</option>
+                  <option value="Specific date (noted below)">Specific date (noted below)</option>
+                </select>
+              </div>
+            </div>
+
+            <div>
+              <label class="tf-label" for="tf-notes">Colours, stems, date or card message</label>
+              <input
+                id="tf-notes"
+                class="tf-input"
+                type="text"
+                placeholder="Soft pastel roses and eucalyptus for anniversary"
+              />
+            </div>
+          </div>
+
+          <div class="tf-summary-box">
+            <div>
+              <h3>Your flower brief</h3>
+              <output class="tf-output" aria-live="polite"></output>
+            </div>
+            <button type="button" class="tf-btn-primary" data-tf-submit>
+              Send flower enquiry
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="tf-band" id="story">
+      <div class="tf-wrap">
+        <div class="tf-section-head">
+          <h2>Over thirty-five years on Corn Market.</h2>
+          <p>
+            From quick birthday bouquets collected on your lunch break to full church and reception
+            flowers, our family shop has served Newry and the surrounding parishes since 1990.
+          </p>
+        </div>
+
+        <div class="tf-pillars-grid">
+          {shopPillars.map((pillar) => (
+            <article class="tf-pillar">
+              <h3>{pillar.title}</h3>
+              <p class="tf-pillar-meta">{pillar.detail}</p>
+              <p>{pillar.body}</p>
+            </article>
+          ))}
+        </div>
+
+        <div class="tf-towns-panel">
+          <h3>Local towns and villages we deliver to</h3>
+          <p>
+            Our own delivery rounds cover Newry, South Down and South Armagh Monday to Saturday,
+            with national and international deliveries arranged through Interflora.
+          </p>
+          <ul class="tf-towns-list">
+            {verifiedDeliveryTowns.map((town) => (
+              <li>{town}</li>
+            ))}
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="tf-band tf-band-blush" id="visit">
+      <div class="tf-wrap">
+        <div class="tf-section-head">
+          <h2>Visit 10 Corn Market or telephone the shop.</h2>
+          <p>
+            Open Monday to Saturday from 9:00am to 5:00pm. Telephone orders are welcome with credit
+            and debit card payment.
+          </p>
+        </div>
+
+        <div class="tf-visit-grid">
+          <LocalAreaMap
+            id="tf-map"
+            businessName={business.name}
+            address={business.address}
+            lon={business.lon}
+            lat={business.lat}
+            spanKm={20}
+            radiusKm={14}
+            radiusLabel="Local delivery rounds"
+            markers={tfMapMarkers}
+            kicker="Newry, South Down & South Armagh"
+            caption="10 Corn Market sits in central Newry, despatching local deliveries across Carlingford Lough, Mourne foothills and South Armagh."
+          />
+
+          <dl class="tf-dl">
+            <div>
+              <dt>Shop Address</dt>
+              <dd>{business.address}</dd>
+            </div>
+            <div>
+              <dt>Opening Hours</dt>
+              <dd>{business.hours}</dd>
+            </div>
+            <div>
+              <dt>Telephone Orders</dt>
+              <dd>
+                <a href={business.phoneHref}>{business.phone}</a> · Credit &amp; debit cards accepted
+              </dd>
+            </div>
+            <div>
+              <dt>Email</dt>
+              <dd>
+                <a href={business.emailHref}>{business.email}</a>
+              </dd>
+            </div>
+            <div>
+              <dt>Website &amp; Network</dt>
+              <dd>
+                <a href={business.website}>{business.websiteLabel} →</a> · Interflora member
+              </dd>
+            </div>
+          </dl>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="tf-footer" id="contact">
+    <div class="tf-wrap tf-footer-inner">
+      <div>
+        <h3>{business.name}</h3>
+        <p>{business.address} · Est. {business.established}</p>
+      </div>
+      <div class="tf-footer-links">
+        <a href={business.phoneHref}>{business.phone}</a>
+        <a href={business.emailHref}>{business.email}</a>
+        <a href={business.website}>{business.websiteLabel} →</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    import { business, deliveryZones } from "./content";
+
+    const box = document.querySelector<HTMLElement>("[data-tf-tool]")!;
+    const out = box.querySelector<HTMLElement>("output")!;
+    const btn = box.querySelector<HTMLButtonElement>("[data-tf-submit]")!;
+    const townEl = box.querySelector<HTMLSelectElement>("#tf-town")!;
+    const timingEl = box.querySelector<HTMLSelectElement>("#tf-timing")!;
+    const notesEl = box.querySelector<HTMLInputElement>("#tf-notes")!;
+
+    const occasionDetails: Record<string, { label: string; guide: string }> = {
+      bouquet: {
+        label: "Seasonal Hand-Tied Bouquet",
+        guide: "Guide starting price: from £42 (hand-tied in water and gift-wrapped).",
+      },
+      wedding: {
+        label: "Weddings & Events",
+        guide: "Guide: bespoke wedding & event quote prepared with Andrea, Jacqueline and the team.",
+      },
+      sympathy: {
+        label: "Sympathy & Funeral Tributes",
+        guide: "Guide: traditional wreaths, sprays and family tributes quoted directly by the shop.",
+      },
+    };
+
+    const buildBrief = () => {
+      const occKey =
+        box.querySelector<HTMLInputElement>('input[name="tf-occasion"]:checked')?.value ?? "bouquet";
+      const occ = occasionDetails[occKey] ?? occasionDetails.bouquet;
+      const zone = deliveryZones.find((z) => z.id === townEl.value) ?? deliveryZones[0];
+      const timing = timingEl.value;
+      const notes = notesEl.value.trim();
+
+      const lines = [
+        `Occasion: ${occ.label}`,
+        occ.guide,
+        `Delivery / Collection: ${zone.label} (${zone.towns})`,
+        `Timing: ${timing}`,
+        "Shop hours: Mon–Sat 9:00am – 5:00pm (Sunday closed). Interflora delivery also available nationwide and abroad.",
+        notes ? `Preferences: ${notes}` : "",
+      ].filter(Boolean);
+
+      return {
+        subject: `Flower order enquiry: ${occ.label} (${zone.label})`,
+        body: lines.join("\n"),
+      };
+    };
+
+    const sync = () => {
+      const brief = buildBrief();
+      out.textContent = brief.body;
+      return brief;
+    };
+
+    box.addEventListener("change", sync);
+    box.addEventListener("input", sync);
+
+    btn.addEventListener("click", () => {
+      const brief = sync();
+      const ev = new CustomEvent("mm:enquiry", {
+        cancelable: true,
+        detail: {
+          to: business.email,
+          subject: brief.subject,
+          body: brief.body,
+          label: "Send flower order enquiry",
+        },
+      });
+      if (window.dispatchEvent(ev)) {
+        out.textContent = `${brief.body}\n\nReady to email ${business.email} or telephone ${business.phone}.`;
+      }
+    });
+
+    sync();
+  </script>
+</ConceptLayout>

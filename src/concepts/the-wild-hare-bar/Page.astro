@@ -1,0 +1,370 @@
+---
+import ConceptLayout from "../_shell/ConceptLayout.astro";
+import LocalAreaMap from "../_shell/LocalAreaMap.astro";
+import {
+  barHighlights,
+  barOfferings,
+  business,
+  houseNotes,
+  openDays,
+  visitFocusOptions,
+  visitVibes,
+  whImages,
+  whMapMarkers,
+} from "./content";
+import "./styles.css";
+---
+
+<ConceptLayout
+  title="The Wild Hare Bar | Central Promenade Snug, Cocktails & Gin Lane Beer Garden"
+  slug="the-wild-hare-bar"
+  bodyClass="concept-page wh-page"
+  businessName={business.name}
+  town={business.town}
+  fontHref="https://fonts.googleapis.com/css2?family=Syne:wght@600;700;800&family=Work+Sans:wght@400;500;600;700&display=swap"
+  bannerNote="AI-generated editorial illustrations of a Newcastle Central Promenade snug bar and the Gin Lane Beer Garden courtyard. Address 93 Central Promenade BT33 0HH, telephone 028 437 22253, email info@thewildharebar.com, Wednesday to Sunday opening, relaxed first-come-first-served seating in The Wild Hare and Gin Lane Beer Garden, classic cocktails, 50ml gin perfect serves, pizza menu, Guinness, local Mourne Mountains Brewery Maggies Leap, world wines and spirits, and post-walk hot drinks are verified; daily opening times and menu availability are confirmed directly by The Wild Hare Bar."
+>
+  <header class="wh-header">
+    <div class="wh-wrap wh-header-inner">
+      <a href="#top" class="wh-brand">
+        <strong>{business.name}</strong>
+        <span>93 Central Promenade, Newcastle</span>
+      </a>
+      <nav class="wh-nav" aria-label="Primary">
+        <a href="#drinks">Drinks &amp; Pizza</a>
+        <a href="#plan-visit">Visit &amp; Enquiries</a>
+        <a href="#atmosphere">Gin Lane</a>
+        <a href="#visit">Find Us</a>
+      </nav>
+      <div class="wh-header-actions">
+        <a class="wh-phone-link" href={business.phoneHref}>{business.phone}</a>
+        <a class="wh-header-cta" href="#plan-visit">Plan a drop-in</a>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="wh-hero" aria-label="The Wild Hare Bar">
+      <div class="wh-hero-stage">
+        <figure class="wh-hero-plate">
+          <picture>
+            <source
+              type="image/webp"
+              srcset={`${whImages.hero.webp640} 640w, ${whImages.hero.webp1265} 1265w`}
+              sizes="100vw"
+            />
+            <img
+              src={whImages.hero.jpg}
+              width="1600"
+              height="900"
+              alt={whImages.hero.alt}
+              loading="eager"
+              fetchpriority="high"
+            />
+          </picture>
+          <figcaption>{whImages.hero.caption}</figcaption>
+        </figure>
+
+        <div class="wh-wrap wh-hero-overlay">
+          <div class="wh-hero-copy">
+            <h1>
+              Snug pours &amp; Gin Lane
+              <br />
+              <mark>on the Promenade.</mark>
+            </h1>
+            <p class="wh-hero-lead">
+              Cocktails, 50ml gin perfect serves, pizza and local draught beneath the Mourne
+              Mountains. Relaxed first come, first served, Wednesday to Sunday.
+            </p>
+            <a class="wh-btn-primary" href="#plan-visit">Plan a visit or group note</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="wh-ribbon">
+        <div class="wh-wrap">
+          <ul class="wh-ribbon-list">
+            {barHighlights.map((item) => (
+              <li>{item}</li>
+            ))}
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="wh-band" id="drinks">
+      <div class="wh-wrap">
+        <div class="wh-section-head">
+          <h2>50ml gin perfect serves, cocktails, pizzas and local draught.</h2>
+          <p>
+            From Guinness and Mourne Mountains Brewery Maggies Leap on tap to classic cocktails,
+            pizzas and warming post-walk coffee, everything is served across the snug and Gin Lane
+            Beer Garden.
+          </p>
+        </div>
+
+        <div class="wh-bar-layout">
+          <div class="wh-offerings-grid">
+            {barOfferings.map((item) => (
+              <article class="wh-offering-card">
+                <div class="wh-offering-top">
+                  <h3>{item.title}</h3>
+                  <span class="wh-offering-tag">{item.tag}</span>
+                </div>
+                <p>{item.description}</p>
+              </article>
+            ))}
+          </div>
+
+          <figure class="wh-detail-figure">
+            <picture>
+              <source
+                type="image/webp"
+                srcset={`${whImages.detail.webp640} 640w, ${whImages.detail.webp1265} 1265w`}
+                sizes="(max-width: 920px) 100vw, 42vw"
+              />
+              <img
+                src={whImages.detail.jpg}
+                width="1600"
+                height="1200"
+                alt={whImages.detail.alt}
+                loading="lazy"
+              />
+            </picture>
+            <figcaption>{whImages.detail.caption}</figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <section class="wh-band wh-band-peat" id="plan-visit">
+      <div class="wh-wrap">
+        <div class="wh-section-head">
+          <h2>Drop straight in, or draft a group or dietary note.</h2>
+          <p>
+            No table reservations are needed in The Wild Hare or Gin Lane Beer Garden. Pick your
+            spot and day below to check our walk-in policy or send a quick question to{" "}
+            {business.email}.
+          </p>
+        </div>
+
+        <div class="wh-planner" data-wh-tool>
+          <div>
+            <fieldset class="wh-field-group">
+              <legend>Where are you heading?</legend>
+              <div class="wh-segment">
+                {visitVibes.map((vibe, idx) => (
+                  <label>
+                    <input
+                      type="radio"
+                      name="wh-vibe"
+                      value={vibe.id}
+                      checked={idx === 0}
+                    />
+                    <span>{vibe.label}</span>
+                  </label>
+                ))}
+              </div>
+            </fieldset>
+
+            <div class="wh-grid-2">
+              <div>
+                <label class="wh-label" for="wh-focus">What brings you in?</label>
+                <select id="wh-focus" class="wh-select">
+                  {visitFocusOptions.map((opt) => (
+                    <option value={opt}>{opt}</option>
+                  ))}
+                </select>
+              </div>
+              <div>
+                <label class="wh-label" for="wh-day">Preferred day (Wed – Sun)</label>
+                <select id="wh-day" class="wh-select">
+                  {openDays.map((day) => (
+                    <option value={day}>{day}</option>
+                  ))}
+                </select>
+              </div>
+            </div>
+
+            <div>
+              <label class="wh-label" for="wh-notes">Group, pizza or enquiry notes</label>
+              <input
+                id="wh-notes"
+                class="wh-input"
+                type="text"
+                placeholder="e.g. Saturday afternoon after Slieve Donard climb"
+              />
+            </div>
+          </div>
+
+          <div class="wh-summary-box">
+            <div>
+              <h3>Visit &amp; enquiry note</h3>
+              <output class="wh-output" aria-live="polite"></output>
+            </div>
+            <button type="button" class="wh-btn-primary" data-wh-submit>
+              Draft enquiry to The Wild Hare
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="wh-band" id="atmosphere">
+      <div class="wh-wrap">
+        <div class="wh-section-head">
+          <h2>Built for relaxed walks off the seafront and long evenings.</h2>
+          <p>
+            Sitting right on Newcastle Central Promenade with the Mourne peaks rising behind the
+            town, The Wild Hare keeps things unhurried from afternoon coffees to late-night pours.
+          </p>
+        </div>
+
+        <div class="wh-notes-grid">
+          {houseNotes.map((item) => (
+            <article class="wh-note-card">
+              <h3>{item.title}</h3>
+              <p class="wh-note-meta">{item.meta}</p>
+              <p>{item.body}</p>
+            </article>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <section class="wh-band wh-band-peat" id="visit">
+      <div class="wh-wrap">
+        <div class="wh-section-head">
+          <h2>Find us at 93 Central Promenade, Newcastle.</h2>
+          <p>
+            Steps from Newcastle seafront and minutes from Donard Park trailhead, open Wednesday
+            through Sunday with walk-in seating inside and in Gin Lane Beer Garden.
+          </p>
+        </div>
+
+        <div class="wh-visit-grid">
+          <LocalAreaMap
+            id="wh-map"
+            businessName={business.name}
+            address={business.address}
+            lon={business.lon}
+            lat={business.lat}
+            spanKm={12}
+            markers={whMapMarkers}
+            tone="dark"
+            kicker="Central Promenade & Mourne Foot"
+            caption="93 Central Promenade sits at the foot of the Mourne Mountains on Newcastle seafront."
+          />
+
+          <dl class="wh-dl">
+            <div>
+              <dt>Address</dt>
+              <dd>{business.address}</dd>
+            </div>
+            <div>
+              <dt>Opening Days</dt>
+              <dd>{business.openingDays} (Central Promenade, Newcastle)</dd>
+            </div>
+            <div>
+              <dt>Seating Policy</dt>
+              <dd>{business.policySummary} (no reservations needed)</dd>
+            </div>
+            <div>
+              <dt>Telephone</dt>
+              <dd>
+                <a href={business.phoneHref}>{business.phone}</a>
+              </dd>
+            </div>
+            <div>
+              <dt>Email</dt>
+              <dd>
+                <a href={business.emailHref}>{business.email}</a>
+              </dd>
+            </div>
+            <div>
+              <dt>Website</dt>
+              <dd>
+                <a href={business.website}>{business.websiteLabel} →</a>
+              </dd>
+            </div>
+          </dl>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="wh-footer" id="contact">
+    <div class="wh-wrap wh-footer-inner">
+      <div>
+        <h3>{business.name}</h3>
+        <p>{business.address}</p>
+      </div>
+      <div class="wh-footer-links">
+        <a href={business.phoneHref}>{business.phone}</a>
+        <a href={business.emailHref}>{business.email}</a>
+        <a href={business.website}>{business.websiteLabel} →</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    import { business, visitVibes } from "./content";
+
+    const box = document.querySelector<HTMLElement>("[data-wh-tool]")!;
+    const out = box.querySelector<HTMLElement>("output")!;
+    const btn = box.querySelector<HTMLButtonElement>("[data-wh-submit]")!;
+    const focusEl = box.querySelector<HTMLSelectElement>("#wh-focus")!;
+    const dayEl = box.querySelector<HTMLSelectElement>("#wh-day")!;
+    const notesEl = box.querySelector<HTMLInputElement>("#wh-notes")!;
+
+    const buildBrief = () => {
+      const vibeId =
+        box.querySelector<HTMLInputElement>('input[name="wh-vibe"]:checked')?.value ?? "gin-lane";
+      const vibe = visitVibes.find((v) => v.id === vibeId) ?? visitVibes[0];
+      const focus = focusEl.value;
+      const day = dayEl.value;
+      const notes = notesEl.value.trim();
+
+      const lines = [
+        `Spot: ${vibe.label}`,
+        `Day: ${day} (The Wild Hare is open Wednesday – Sunday)`,
+        `Focus: ${focus}`,
+        `Seating policy: Relaxed first come, first served in The Wild Hare and Gin Lane Beer Garden — no booking required, simply drop in.`,
+        notes ? `Enquiry / group note: ${notes}` : "",
+        `For group questions, pizza or dietary queries, or private enquiries, email ${business.email} or call ${business.phone}.`,
+      ].filter(Boolean);
+
+      return {
+        subject: `The Wild Hare Bar enquiry: ${vibe.label} (${day})`,
+        body: lines.join("\n"),
+      };
+    };
+
+    const sync = () => {
+      const brief = buildBrief();
+      out.textContent = brief.body;
+      return brief;
+    };
+
+    box.addEventListener("change", sync);
+    box.addEventListener("input", sync);
+
+    btn.addEventListener("click", () => {
+      const brief = sync();
+      const ev = new CustomEvent("mm:enquiry", {
+        cancelable: true,
+        detail: {
+          to: business.email,
+          subject: brief.subject,
+          body: brief.body,
+          label: "Send enquiry to The Wild Hare",
+        },
+      });
+      if (window.dispatchEvent(ev)) {
+        out.textContent = `${brief.body}\n\nReady to email ${business.email} or call ${business.phone}.`;
+      }
+    });
+
+    sync();
+  </script>
+</ConceptLayout>

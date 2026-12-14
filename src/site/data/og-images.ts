@@ -323,4 +323,15 @@ export const conceptOgCards: Record<string, string> = {
   "bay-interiors": "/media/og/bay-interiors.jpg",
   "zen-orthodontics": "/media/og/zen-orthodontics.jpg",
   "cherryhill-lodge": "/media/og/cherryhill-lodge.jpg",
+  // NMDDC Wave 25 (10)
+  "escape-glamping": "/media/og/escape-glamping.jpg",
+  "nutgrove-house": "/media/og/nutgrove-house.jpg",
+  "the-wild-hare-bar": "/media/og/the-wild-hare-bar.jpg",
+  "aspire-newcastle": "/media/og/aspire-newcastle.jpg",
+  "faith-donaldson-opticians": "/media/og/faith-donaldson-opticians.jpg",
+  "rockvale-equestrian": "/media/og/rockvale-equestrian.jpg",
+  "thereses-florist": "/media/og/thereses-florist.jpg",
+  "crockard-building-design": "/media/og/crockard-building-design.jpg",
+  "fastyre-downpatrick": "/media/og/fastyre-downpatrick.jpg",
+  "quaypoint-locksmiths": "/media/og/quaypoint-locksmiths.jpg",
 };
