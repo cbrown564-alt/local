@@ -9,8 +9,9 @@ interface Props {
   /** Ask who the appointment is for; used where booking for a relative is a first-class path. */
   askWho?: boolean;
   submitLabel?: string;
+  withCalendar?: boolean;
 }
-const { askWho = false, submitLabel = "Review your email" } = Astro.props;
+const { askWho = false, withCalendar = false, submitLabel = "Review your email" } = Astro.props;
 ---
 
 <form class="rq" data-rq data-recipient={CLINIC.email} method="post">
@@ -39,10 +40,18 @@ const { askWho = false, submitLabel = "Review your email" } = Astro.props;
         {REQUEST_OPTIONS.map((o) => <option value={o}>{o}</option>)}
       </select>
     </label>
+    {withCalendar && (
+      <div class="rq-date">
+        <input type="hidden" name="preferredDate" value="Any weekday" />
+        <span>Preferred dates</span>
+        <strong data-date-summary aria-live="polite">Any weekday</strong>
+        <a href="#preferred-date" data-date-edit>Choose dates</a>
+      </div>
+    )}
     <label class="rq-field">
-      <span>Best time</span>
+      <span>Preferred time</span>
       <select name="when">
-        <option>First available</option>
+        <option>Any time</option>
         <option>Mornings</option>
         <option>Afternoons</option>
       </select>
@@ -76,7 +85,8 @@ const { askWho = false, submitLabel = "Review your email" } = Astro.props;
         `Phone: ${fd.get("phone")}`,
         fd.get("who") ? `For: ${fd.get("who")}` : "",
         `Appointment: ${fd.get("appointment")}`,
-        `Best time: ${fd.get("when")}`,
+        fd.has("preferredDate") ? `Preferred dates: ${fd.get("preferredDate")}` : "",
+        `Preferred time: ${fd.get("when")}`,
       ]
         .filter(Boolean)
         .join("\n");

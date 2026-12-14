@@ -1,0 +1,275 @@
+<section class="calendar" id="preferred-date" aria-label="Preferred dates" hidden>
+  <div class="month-nav">
+    <h3 aria-live="polite"></h3>
+    <button type="button" aria-label="Previous month" data-prev>
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m15 6-6 6 6 6"/></svg>
+    </button>
+    <button type="button" aria-label="Next month" data-next>
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg>
+    </button>
+  </div>
+  <div class="week" aria-hidden="true">
+    {["Mo", "Tu", "We", "Th", "Fr", "Sa", "Su"].map(day => <span>{day}</span>)}
+  </div>
+  <div class="days" role="group" aria-label="Choose a weekday" aria-describedby="date-instructions"></div>
+  <div class="choice">
+    <span data-choice>Any weekday</span>
+    <button type="button" data-clear hidden>Clear</button>
+  </div>
+  <p id="date-instructions" aria-live="polite"></p>
+</section>
+
+<script>
+  // Calendar days use UTC arithmetic. Only the clinic's local clock determines today.
+  const london = new Intl.DateTimeFormat("sv-SE", { timeZone: "Europe/London" });
+  const today = () => Date.parse(london.format(new Date()) + "T00:00:00Z");
+  const day = 86400000;
+  const full = new Intl.DateTimeFormat("en-GB", { dateStyle: "full", timeZone: "UTC" });
+  const month = new Intl.DateTimeFormat("en-GB", { month: "long", year: "numeric", timeZone: "UTC" });
+  const start = (date: number, offset = 0) => {
+    const d = new Date(date);
+    return Date.UTC(d.getUTCFullYear(), d.getUTCMonth() + offset, 1);
+  };
+  const column = (date: number) => (new Date(date).getUTCDay() + 6) % 7;
+  const weekday = (date: number, step = 1) => {
+    while (column(date) > 4) date += step * day;
+    return date;
+  };
+
+  const short = new Intl.DateTimeFormat("en-GB", { weekday: "short", day: "numeric", month: "short", timeZone: "UTC" });
+  const root = document.querySelector<HTMLElement>("#preferred-date");
+  const input = document.querySelector<HTMLInputElement>('[data-rq] [name="preferredDate"]');
+  if (root && input) {
+    const field = input;
+    const form = field.form!;
+    const days = root.querySelector<HTMLElement>(".days")!;
+    const title = root.querySelector("h3")!;
+    const prev = root.querySelector<HTMLButtonElement>("[data-prev]")!;
+    const next = root.querySelector<HTMLButtonElement>("[data-next]")!;
+    const clear = root.querySelector<HTMLButtonElement>("[data-clear]")!;
+    const choice = root.querySelector<HTMLElement>("[data-choice]")!;
+    const summary = form.querySelector<HTMLElement>("[data-date-summary]")!;
+    const edit = form.querySelector<HTMLAnchorElement>("[data-date-edit]")!;
+    const help = root.querySelector<HTMLElement>("#date-instructions")!;
+    let selected: number | null = null;
+    let last: number | null = null;
+    // A second click can extend the first date, up to Friday or two days later.
+    const limit = (date: number) => date + Math.min(2, 4 - column(date)) * day;
+    const canExtend = (date: number) => selected !== null && last === selected && date > selected && date <= limit(selected);
+    let first = weekday(today());
+    let shown = start(first);
+
+    function render(focus?: number) {
+      title.textContent = month.format(shown);
+      prev.disabled = shown <= start(first);
+      const active = focus ?? (selected && start(selected) === shown ? selected : weekday(Math.max(first, shown)));
+      const fragment = document.createDocumentFragment();
+      const current = today();
+      const end = start(shown, 1);
+      for (let date = shown; date < end; date += day) {
+        const button = document.createElement("button");
+        button.type = "button";
+        button.dataset.day = String(date);
+        button.textContent = String(new Date(date).getUTCDate());
+        button.setAttribute("aria-label", full.format(date));
+        const inRange = selected !== null && last !== null && date >= selected && date <= last;
+        button.setAttribute("aria-pressed", String(inRange));
+        if (canExtend(date)) button.className = "extend";
+        if (inRange && selected !== last) {
+          button.className = date === selected ? "range-start" : date === last ? "range-end" : "range-middle";
+        }
+        if (date === current) button.setAttribute("aria-current", "date");
+        if (date === shown) button.style.gridColumnStart = String(column(date) + 1);
+        button.disabled = date < first || column(date) > 4;
+        button.tabIndex = date === active ? 0 : -1;
+        fragment.append(button);
+      }
+      days.replaceChildren(fragment);
+      if (focus !== undefined) days.querySelector<HTMLButtonElement>('[tabindex="0"]')?.focus({ preventScroll: true });
+    }
+
+    function choose(date: number | null) {
+      if (date !== null && canExtend(date)) {
+        last = date;
+      } else {
+        selected = last = date;
+      }
+      let label = "Any weekday";
+      if (selected !== null && last !== null) {
+        label = selected === last
+          ? full.format(selected)
+          : short.format(selected) + " to " + short.format(last) + " " + new Date(last).getUTCFullYear();
+      }
+      field.value = summary.textContent = choice.textContent = label;
+      form.querySelector<HTMLElement>("[data-rq-status]")!.textContent = "";
+      edit.textContent = selected ? "Change dates" : "Choose dates";
+      clear.hidden = !selected;
+      help.textContent = selected && last === selected && limit(selected) > selected
+        ? "For a range, choose an end date up to " + short.format(limit(selected)) + "."
+        : selected ? "Choose another day to start again." : "Select a date to start. Weekends are closed.";
+      render(date ?? weekday(Math.max(first, shown)));
+    }
+
+    prev.onclick = () => {
+      shown = start(shown, -1);
+      render();
+      if (prev.disabled) next.focus({ preventScroll: true });
+    };
+    next.onclick = () => { shown = start(shown, 1); render(); };
+    clear.onclick = () => choose(null);
+    edit.onclick = event => {
+      event.preventDefault();
+      shown = start(selected ?? first);
+      render(selected ?? first);
+      root.scrollIntoView({ block: "center" });
+    };
+    days.onclick = event => {
+      const date = Number((event.target as HTMLElement).dataset.day);
+      if (date >= first && column(date) < 5) choose(date);
+    };
+    days.onkeydown = event => {
+      const date = Number((event.target as HTMLElement).dataset.day);
+      let target: number;
+      switch (event.key) {
+        case "ArrowLeft": target = weekday(date - day, -1); break;
+        case "ArrowRight": target = weekday(date + day); break;
+        case "ArrowUp": target = date - 7 * day; break;
+        case "ArrowDown": target = date + 7 * day; break;
+        case "Home": target = date - column(date) * day; break;
+        case "End": target = date + (4 - column(date)) * day; break;
+        case "PageUp": target = weekday(start(date, -1)); break;
+        case "PageDown": target = weekday(start(date, 1)); break;
+        default: return;
+      }
+      event.preventDefault();
+      target = Math.max(first, target);
+      shown = start(target);
+      render(target);
+    };
+    form.addEventListener("submit", event => {
+      first = weekday(today());
+      if (selected && selected < first) {
+        event.preventDefault();
+        event.stopImmediatePropagation();
+        shown = start(first);
+        choose(null);
+        summary.textContent = "That date has passed. Please choose again.";
+        root.scrollIntoView({ block: "center" });
+      }
+    }, true);
+    root.hidden = false;
+    help.textContent = "Select a date to start. Weekends are closed.";
+    render();
+  }
+</script>
+
+<style>
+  .calendar {
+    margin-top: 24px;
+    scroll-margin-top: 110px;
+    color: var(--na-ink);
+    font-variant-numeric: tabular-nums;
+  }
+  .month-nav, .choice {
+    display: flex;
+    gap: 8px;
+    align-items: center;
+  }
+  h3 {
+    font: 400 clamp(1.4rem, 2.2vw, 2rem)/1.2 var(--na-display);
+    margin: 0 auto 0 0;
+  }
+  .calendar :global(button) {
+    background: transparent;
+    border: 0;
+    padding: 0;
+    color: inherit;
+    font: inherit;
+    cursor: pointer;
+    border-radius: 50%;
+  }
+  .month-nav button {
+    flex: 0 0 40px;
+    height: 40px;
+    border: 1px solid var(--na-line);
+    display: grid;
+    place-items: center;
+  }
+  svg { width: 20px; fill: none; stroke: currentColor; stroke-width: 1.7; }
+  .week, .days {
+    display: grid;
+    grid-template-columns: repeat(7, minmax(0, 1fr));
+    justify-items: center;
+    text-align: center;
+  }
+  .week {
+    margin: 16px 0 6px;
+    padding-top: 14px;
+    border-top: 1px solid var(--na-line);
+    font-size: .875rem;
+    color: var(--na-muted);
+  }
+  .days { row-gap: 3px; container-type: inline-size; isolation: isolate; }
+  .days :global(button) {
+    width: min(100%, 44px);
+    aspect-ratio: 1;
+    position: relative;
+    font-weight: 600;
+  }
+  .calendar :global(button:disabled) { color: #9994aa; cursor: default; font-weight: 400; }
+  .calendar :global(button:enabled:hover) { background: var(--na-card); }
+  .days :global(button[aria-pressed="true"]:enabled) { background: var(--na-violet); color: white; }
+  .days :global(.extend) { box-shadow: inset 0 0 0 1px var(--na-violet); }
+  .days :global(button.range-middle:enabled) {
+    background: #d3efaa;
+    color: var(--na-ink);
+    border-radius: 0;
+    width: 100%;
+    aspect-ratio: auto;
+  }
+  .days :global(button.range-start::before),
+  .days :global(button.range-end::before) {
+    content: "";
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    width: calc(100cqi / 14);
+    z-index: -1;
+    background: #d3efaa;
+  }
+  .days :global(.range-start::before) { left: 50%; }
+  .days :global(.range-end::before) { right: 50%; }
+  .days :global(button[aria-current]::after) {
+    content: "";
+    position: absolute;
+    width: 5px;
+    height: 5px;
+    border-radius: 50%;
+    bottom: 8%;
+    left: calc(50% - 2.5px);
+    background: var(--na-green);
+  }
+  .calendar :global(button:focus-visible) { outline: 2px solid var(--na-violet); outline-offset: 1px; }
+  .choice {
+    justify-content: space-between;
+    margin-top: 12px;
+    padding-top: 10px;
+    min-height: 46px;
+    border-top: 1px solid var(--na-line);
+    font-weight: 600;
+  }
+  #date-instructions {
+    margin: 4px 0 0;
+    font-size: .875rem;
+    color: var(--na-muted);
+  }
+  .choice button {
+    color: var(--na-violet);
+    text-decoration: underline;
+    text-underline-offset: 3px;
+    font-size: .875rem;
+    border-radius: 2px;
+    min-height: 36px;
+    flex-shrink: 0;
+  }
+</style>
