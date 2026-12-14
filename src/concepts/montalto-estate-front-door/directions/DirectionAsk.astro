@@ -1,0 +1,349 @@
+---
+/* Homepage direction: the page asks one question and becomes the answer.
+
+   "What brings you to Montalto?" Five answers, one for each kind of visitor
+   the estate looks after. Choosing one changes the whole first screen in
+   place: the plate behind, the three facts that visitor needs first, and the
+   one action that is theirs. The choice is kept in the address, so a link to
+   the weddings answer opens on weddings, and remembered for a return visit.
+
+   Without scripting the five answers simply follow one another down the page. */
+import MontaltoShell from "../MontaltoShell.astro";
+import MfPlate from "../MfPlate.astro";
+import MfWhatsOn from "../MfWhatsOn.astro";
+import { BASE_ROUTE, ESTATE_CONTACT, SEASONAL_HOURS } from "../estate-data";
+import "./ask.css";
+
+const HOME = `${BASE_ROUTE}/directions/what-brings-you/`;
+
+type Action =
+  | { label: string; href: string; external?: boolean }
+  | { label: string; enquiry: string };
+
+interface Answer {
+  id: "trails" | "cafe" | "weddings" | "corporate" | "visit";
+  choice: string;
+  headline: string;
+  facts: { value: string; label: string }[];
+  note?: string;
+  /** Shows today's opening line in place of a fixed note. */
+  today?: boolean;
+  primary: Action;
+  secondary: Action;
+  plate: "s2-scene" | "s3-scene" | "s4-scene" | "s6-corporate" | "s5-scene";
+  alt: string;
+  /* The page colour, lifted to read against the dark stage. */
+  accent: string;
+}
+
+const answers: Answer[] = [
+  {
+    id: "trails",
+    choice: "A walk",
+    headline: "Five marked trails and three restored gardens.",
+    facts: [
+      { value: "0.9 to 2.7km", label: "Five routes, from the fully accessible Garden Walk to the History Trail" },
+      { value: "£9.10", label: "Adult day ticket. Children £6.10" },
+      { value: "Dogs welcome", label: "On leads, throughout the trails" },
+    ],
+    today: true,
+    primary: { label: "Book tickets", href: ESTATE_CONTACT.ticketsHref, external: true },
+    secondary: { label: "See the trails and gardens", href: `${BASE_ROUTE}/trails-and-gardens/` },
+    plate: "s2-scene",
+    alt: "Indicative walled garden gravel path leading toward a timber footbridge and lakeside woodland",
+    accent: "#9fd0ae",
+  },
+  {
+    id: "cafe",
+    choice: "Something to eat",
+    headline: "Walk in for breakfast, lunch or Afternoon Tea.",
+    facts: [
+      { value: "No entrance fee", label: "For The Café or The Shop, and no booking needed" },
+      { value: "From 9:30am", label: `Breakfast to ${SEASONAL_HOURS.winter.cafeBreakfast.split(" to ")[1]}, lunch ${SEASONAL_HOURS.winter.cafeLunch}` },
+      { value: "£35", label: "Afternoon Tea, Fridays and Saturdays, booked ahead" },
+    ],
+    note: "Open seven days a week.",
+    primary: { label: "See The Café", href: `${BASE_ROUTE}/the-cafe/` },
+    secondary: { label: "Book Afternoon Tea", href: ESTATE_CONTACT.ticketsHref, external: true },
+    plate: "s3-scene",
+    alt: "Indicative sunlit stone courtyard outside The Café at Montalto with climbing white roses",
+    accent: "#eeb58b",
+  },
+  {
+    id: "weddings",
+    choice: "A wedding",
+    headline: "The Carriage Rooms and all their grounds, yours alone.",
+    facts: [
+      { value: "One a day", label: "The Carriage Rooms hold a single celebration each day" },
+      { value: "Up to 180", label: "Guests, including the wedding party" },
+      { value: "Two weeks", label: "A date is held provisionally while you decide" },
+    ],
+    note: "Viewings are by appointment.",
+    primary: { label: "Arrange a viewing", href: `${BASE_ROUTE}/weddings/#wedding-enquiry` },
+    secondary: { label: "See the wedding day", href: `${BASE_ROUTE}/weddings/` },
+    plate: "s4-scene",
+    alt: "Indicative twilight view of Georgian Montalto House with candlelit windows and courtyard lights",
+    accent: "#efafbd",
+  },
+  {
+    id: "corporate",
+    choice: "A meeting or event",
+    headline: "Montalto House and The Carriage Rooms for meetings, private stays and group days.",
+    facts: [
+      { value: "24 hours", label: "Our events team replies to venue hire enquiries within a day" },
+      { value: "30 minutes", label: "South of Belfast, with free coach and car parking" },
+      { value: "House or courtyard", label: "Boardrooms, private dining, accommodation and group tours" },
+    ],
+    note: "Film and TV location hire is arranged through the same team.",
+    primary: { label: "Start an enquiry", enquiry: "Private & Corporate Events" },
+    secondary: { label: "See private and corporate", href: `${BASE_ROUTE}/private-and-corporate/` },
+    plate: "s6-corporate",
+    alt: "Indicative Georgian boardroom and private dining room inside Montalto House looking across parkland",
+    accent: "#a9c9e8",
+  },
+  {
+    id: "visit",
+    choice: "A first visit",
+    headline: "Open seven days a week, with free parking off Spa Road.",
+    facts: [
+      { value: "From 9:30am", label: "Last admission is an hour before the grounds close" },
+      { value: "Free parking", label: "On site, with five accessible spaces 24m from the Visitor Centre" },
+      { value: "BT24 8PT", label: "Spa Road, Ballynahinch, County Down" },
+    ],
+    today: true,
+    primary: { label: "Plan your visit", href: `${BASE_ROUTE}/plan-your-visit/` },
+    secondary: { label: "Get directions", href: ESTATE_CONTACT.mapsHref, external: true },
+    plate: "s5-scene",
+    alt: "Indicative twilight panorama across the estate lake, woodland and distant County Down hills",
+    accent: "#e6c988",
+  },
+];
+
+const STAGE_SIZES = "max(100vw, 178vh)";
+/* Phones show the plate as a band above the question, and take the lighter
+   upright crop for it. */
+const PHONE = "(max-width: 760px)";
+---
+
+<MontaltoShell
+  title="Montalto Estate: What Brings You to Montalto?"
+  activePage="home"
+  pageAccent="#1B3D2D"
+  overlayHeader={true}
+  direction="ask"
+  homeHref={HOME}
+  fontHref="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,600;12..96,700&family=DM+Sans:wght@400;500;600;700&display=swap"
+  bannerNote="Homepage direction 3 of 3, led by the visitor: one question, five answers, and the first screen becomes the answer chosen. Imagery is indicative."
+>
+  <section class="ak" aria-labelledby="ak-h1" data-ak data-audience="trails" style={`--ak-accent: ${answers[0].accent};`}>
+    <div class="ak-stage">
+      {answers.map((answer, index) => (
+        <div
+          class:list={["ak-plate", index === 0 && "is-active"]}
+          data-ak-plate={answer.id}
+          hidden={index !== 0}
+        >
+          <MfPlate
+            stem={answer.plate}
+            class="ak-plate-img"
+            alt={answer.alt}
+            sizes={STAGE_SIZES}
+            upright="crop"
+            uprightMedia={PHONE}
+            uprightSizes="100vw"
+            priority={index === 0}
+            lazy={index !== 0}
+          />
+        </div>
+      ))}
+    </div>
+
+    <div class="ak-rail ak-inner">
+      <h1 id="ak-h1">What brings you to <mark>Montalto</mark>?</h1>
+
+      <div class="ak-choices" role="tablist" aria-labelledby="ak-h1" data-mf-surface="ask">
+        {answers.map((answer, index) => (
+          <button
+            type="button"
+            class="ak-choice"
+            role="tab"
+            id={`ak-tab-${answer.id}`}
+            aria-controls={`ak-panel-${answer.id}`}
+            aria-selected={index === 0 ? "true" : "false"}
+            tabindex={index === 0 ? 0 : -1}
+            data-ak-tab={answer.id}
+            data-accent={answer.accent}
+          >
+            {answer.choice}
+          </button>
+        ))}
+      </div>
+
+      <div class="ak-panels">
+        {answers.map((answer, index) => (
+          <div
+            class="ak-panel"
+            role="tabpanel"
+            id={`ak-panel-${answer.id}`}
+            aria-labelledby={`ak-tab-${answer.id}`}
+            data-ak-panel={answer.id}
+            data-active={index === 0 ? "true" : "false"}
+            data-mf-surface="ask"
+            data-mf-journey={answer.id}
+            style={`--ak-accent: ${answer.accent};`}
+          >
+            <h2>{answer.headline}</h2>
+            <dl class="ak-facts">
+              {answer.facts.map((fact) => (
+                <div>
+                  <dt>{fact.value}</dt>
+                  <dd>{fact.label}</dd>
+                </div>
+              ))}
+            </dl>
+            <div class="ak-actions">
+              {[answer.primary, answer.secondary].map((action, position) =>
+                "enquiry" in action ? (
+                  <button
+                    type="button"
+                    class={position === 0 ? "ak-btn ak-btn-solid" : "ak-btn ak-btn-line"}
+                    data-mf-open-enquiry={action.enquiry}
+                  >
+                    {action.label}
+                  </button>
+                ) : (
+                  <a
+                    class={position === 0 ? "ak-btn ak-btn-solid" : "ak-btn ak-btn-line"}
+                    href={action.href}
+                    target={action.external ? "_blank" : undefined}
+                    rel={action.external ? "noopener noreferrer" : undefined}
+                  >
+                    {action.label}
+                  </a>
+                ),
+              )}
+              {answer.today ? (
+                <p class="ak-note" data-mf-today>Open 7 days a week from 9:30am.</p>
+              ) : (
+                <p class="ak-note">{answer.note}</p>
+              )}
+            </div>
+          </div>
+        ))}
+      </div>
+    </div>
+
+    {/* Runs as the section is parsed, so a remembered or linked answer is in
+        place before anything is painted. */}
+    <script is:inline>
+      (() => {
+        const root = document.currentScript.parentElement;
+        const tabs = [...root.querySelectorAll("[data-ak-tab]")];
+        const panels = [...root.querySelectorAll("[data-ak-panel]")];
+        const plates = [...root.querySelectorAll("[data-ak-plate]")];
+        const ids = tabs.map((tab) => tab.dataset.akTab);
+        const KEY = "mf-visit-reason";
+        root.classList.add("is-live");
+
+        const bringForward = (id) => {
+          const plate = plates.find((item) => item.dataset.akPlate === id);
+          if (!plate) return;
+          plate.hidden = false;
+          const img = plate.querySelector("img");
+          const swap = () => {
+            if (root.dataset.audience !== id) return;
+            plates.forEach((item) => item.classList.toggle("is-active", item === plate));
+          };
+          if (!img || (img.complete && img.naturalWidth > 0)) requestAnimationFrame(swap);
+          else {
+            img.addEventListener("load", swap, { once: true });
+            img.addEventListener("error", swap, { once: true });
+          }
+        };
+
+        const select = (id, byVisitor) => {
+          if (!ids.includes(id)) return;
+          root.dataset.audience = id;
+          tabs.forEach((tab) => {
+            const on = tab.dataset.akTab === id;
+            tab.setAttribute("aria-selected", on ? "true" : "false");
+            tab.tabIndex = on ? 0 : -1;
+            if (on) root.style.setProperty("--ak-accent", tab.dataset.accent);
+          });
+          panels.forEach((panel) => {
+            panel.dataset.active = panel.dataset.akPanel === id ? "true" : "false";
+          });
+          bringForward(id);
+          if (!byVisitor) return;
+          try {
+            localStorage.setItem(KEY, id);
+          } catch {
+            /* Private browsing: the choice still holds for this page. */
+          }
+          history.replaceState(null, "", `#for-${id}`);
+          const payload = { event: "mf_journey_select", page: "home", surface: "ask", audience: id };
+          (window.dataLayer = window.dataLayer || []).push(payload);
+          window.dispatchEvent(new CustomEvent("mf:journey", { detail: payload }));
+        };
+
+        tabs.forEach((tab) => tab.addEventListener("click", () => select(tab.dataset.akTab, true)));
+        window.addEventListener("hashchange", () => select(location.hash.replace("#for-", ""), false));
+
+        let remembered = null;
+        try {
+          remembered = localStorage.getItem(KEY);
+        } catch {
+          /* No storage: open on the first answer. */
+        }
+        const linked = location.hash.startsWith("#for-") ? location.hash.slice(5) : null;
+        const opening = ids.includes(linked) ? linked : ids.includes(remembered) ? remembered : null;
+        if (opening && opening !== ids[0]) select(opening, false);
+      })();
+    </script>
+  </section>
+
+  <MfWhatsOn limit={4} />
+
+  <section class="mf-section mf-section-linen" aria-labelledby="ak-essentials-title">
+    <div class="mf-wrap">
+      <div class="mf-section-head">
+        <h2 id="ak-essentials-title">Whatever brings you, three things to know</h2>
+      </div>
+
+      <div class="mf-grid-3">
+        <div class="mf-item-block" style="--item-accent: #1E5638;">
+          <h3>Open 7 days a week</h3>
+          <p class="mf-item-meta" data-mf-today>{SEASONAL_HOURS.winter.dates}</p>
+          <p>
+            Grounds open 9:30am to 4:00pm (last admission 3:00pm) in autumn and winter, extending to 5:00pm from 6 April to 31 August.
+          </p>
+        </div>
+
+        <div class="mf-item-block" style="--item-accent: #964B22;">
+          <h3>Free entry to The Café &amp; Shop</h3>
+          <p class="mf-item-meta">No pre-booking required</p>
+          <p>
+            Trails &amp; Gardens admission is £9.10 adult, £6.10 child. The Café, Deli Counter and Shop need no ticket.
+          </p>
+        </div>
+
+        <div class="mf-item-block" style="--item-accent: #8E681E;">
+          <h3>Easy access off Spa Road</h3>
+          <p class="mf-item-meta">BT24 8PT · Free on-site parking</p>
+          <p>
+            Five accessible parking spaces lead via a flat 24m path to the Visitor Centre, with lift access to The Shop.
+          </p>
+        </div>
+      </div>
+
+      <div class="mf-band-actions" style="margin-top: 28px;">
+        <a class="mf-btn-solid" href={`${BASE_ROUTE}/plan-your-visit/`} style="--btn-bg: #1B3D2D;">
+          Opening times, prices and access in full
+        </a>
+        <a class="mf-btn-outline-dark" href={ESTATE_CONTACT.mapsHref} target="_blank" rel="noopener noreferrer">
+          Get directions
+        </a>
+      </div>
+    </div>
+  </section>
+</MontaltoShell>

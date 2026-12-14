@@ -1,0 +1,118 @@
+---
+/* Homepage direction: the least the page can be.
+
+   One screen. The estate's name, one sentence, one plate, the five ways in,
+   and whether the gates are open today. Nothing scrolls on a desktop but the
+   footer line. The index is the navigation, so the header bar stands down on
+   this page. */
+import MontaltoShell from "../MontaltoShell.astro";
+import MfPlate from "../MfPlate.astro";
+import { BASE_ROUTE, ESTATE_CONTACT, NAV_PAGES } from "../estate-data";
+import "./minimal.css";
+
+const HOME = `${BASE_ROUTE}/directions/minimal/`;
+
+/* The plate each way in brings forward while it is under the pointer. */
+const plates = {
+  trails: "s2-scene",
+  cafe: "s3-scene",
+  weddings: "s4-scene",
+  corporate: "s6-corporate",
+  visit: "s5-scene",
+} as const;
+
+const PLATE_SIZES = "(max-width: 900px) 100vw, 58vw";
+---
+
+<MontaltoShell
+  title="Montalto Estate, Ballynahinch, County Down"
+  activePage="home"
+  pageAccent="#1B3D2D"
+  direction="minimal"
+  homeHref={HOME}
+  bannerNote="Homepage direction 2 of 3, the minimal form: one screen, one plate and the five ways in. Imagery is indicative."
+>
+  <section class="mn" aria-labelledby="mn-h1" data-mn>
+    <div class="mn-mast">
+      <h1 class="mn-wordmark" id="mn-h1">Montalto Estate</h1>
+      <p class="mn-line">
+        Four hundred acres of gardens, woodland trails and a Georgian house at Ballynahinch, County Down.
+      </p>
+    </div>
+
+    <div class="mn-plate">
+      <MfPlate
+        stem="s1-scene"
+        class="mn-plate-img"
+        alt="Indicative morning view across the estate lake toward Georgian Montalto House"
+        sizes={PLATE_SIZES}
+        priority
+      />
+      {/* Brought in once the page has settled, and only where a pointer can hover. */}
+      <div class="mn-alts" data-mn-alts hidden>
+        {NAV_PAGES.map((page) => (
+          <div class="mn-alt" data-mn-alt={page.id}>
+            <MfPlate stem={plates[page.id as keyof typeof plates]} class="mn-plate-img" sizes={PLATE_SIZES} lazy />
+          </div>
+        ))}
+      </div>
+    </div>
+
+    <nav class="mn-index" aria-label="Choose your visit" data-mf-surface="doors">
+      <ul>
+        {NAV_PAGES.map((page) => (
+          <li>
+            <a href={page.href} data-mn-door={page.id} style={`--door-accent: ${page.accent};`}>
+              <span class="mn-name">{page.label}</span>
+              <span class="mn-fact">{page.fact}</span>
+            </a>
+          </li>
+        ))}
+      </ul>
+    </nav>
+
+    <div class="mn-foot" data-mf-surface="cover" data-mf-journey="trails">
+      <p class="mn-today" data-mf-today>Open 7 days a week from 9:30am.</p>
+      <ul class="mn-links">
+        <li>
+          <a class="mn-book" href={ESTATE_CONTACT.ticketsHref} target="_blank" rel="noopener noreferrer">Book tickets</a>
+        </li>
+        <li><a href={`${BASE_ROUTE}/plan-your-visit/#whats-on`}>What's on</a></li>
+        <li><a href={ESTATE_CONTACT.mapsHref} target="_blank" rel="noopener noreferrer">Directions</a></li>
+        <li><a href={ESTATE_CONTACT.phoneHref}>{ESTATE_CONTACT.phone}</a></li>
+      </ul>
+    </div>
+  </section>
+</MontaltoShell>
+
+<script>
+  /* Each way in brings its own plate forward under the pointer or keyboard
+     focus. The five alternates are fetched only on screens wide enough to show
+     the plate beside the index, and only after the page has loaded. */
+  const root = document.querySelector<HTMLElement>("[data-mn]");
+  const alts = root?.querySelector<HTMLElement>("[data-mn-alts]");
+  const wide = window.matchMedia("(hover: hover) and (min-width: 901px)");
+
+  if (root && alts) {
+    const show = (id: string | null) => {
+      alts.querySelectorAll<HTMLElement>("[data-mn-alt]").forEach((alt) => {
+        alt.classList.toggle("is-shown", alt.dataset.mnAlt === id);
+      });
+    };
+    const arm = () => {
+      if (!wide.matches || !alts.hidden) return;
+      alts.hidden = false;
+      root.querySelectorAll<HTMLAnchorElement>("[data-mn-door]").forEach((door) => {
+        const id = door.dataset.mnDoor ?? null;
+        door.addEventListener("pointerenter", () => show(id));
+        door.addEventListener("focus", () => show(id));
+        door.addEventListener("blur", () => show(null));
+      });
+      root.querySelector(".mn-index")?.addEventListener("pointerleave", () => show(null));
+    };
+    const whenSettled = () => ("requestIdleCallback" in window ? requestIdleCallback(arm) : setTimeout(arm, 600));
+    if (document.readyState === "complete") whenSettled();
+    else window.addEventListener("load", whenSettled, { once: true });
+    wide.addEventListener("change", arm);
+  }
+</script>

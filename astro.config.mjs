@@ -8,6 +8,12 @@ const devOnlyWorkbench = {
   hooks: {
     "astro:config:setup": ({ command, injectRoute }) => {
       if (command === "dev") {
+        for (const path of ["minimal", "understated-upgrade", "what-brings-you"]) {
+          injectRoute({
+            pattern: "/for/montalto-estate-front-door/directions/" + path,
+            entrypoint: "./src/workbench/montalto-directions/" + path + "/index.astro",
+          });
+        }
         const clinic = "/for/newry-foot-clinic-n6f2/next";
         injectRoute({ pattern: clinic, entrypoint: "./src/workbench/newry-directions.astro" });
         for (const study of ["plate", "stride"]) {
