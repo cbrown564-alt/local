@@ -312,4 +312,15 @@ export const conceptOgCards: Record<string, string> = {
   "mccoubreys-ballynahinch": "/media/og/mccoubreys-ballynahinch.jpg",
   "hanratty-jewellers": "/media/og/hanratty-jewellers.jpg",
   "cranfield-caravan-park": "/media/og/cranfield-caravan-park.jpg",
+  // NMDDC Wave 24 (10)
+  "seaview-guesthouse": "/media/og/seaview-guesthouse.jpg",
+  "quinns-bar-newcastle": "/media/og/quinns-bar-newcastle.jpg",
+  "mourne-veterinary-clinic": "/media/og/mourne-veterinary-clinic.jpg",
+  "whytes-of-crossgar": "/media/og/whytes-of-crossgar.jpg",
+  "mayobridge-golf-club": "/media/og/mayobridge-golf-club.jpg",
+  "mullan-gallagher-dental": "/media/og/mullan-gallagher-dental.jpg",
+  "top-floor-art": "/media/og/top-floor-art.jpg",
+  "bay-interiors": "/media/og/bay-interiors.jpg",
+  "zen-orthodontics": "/media/og/zen-orthodontics.jpg",
+  "cherryhill-lodge": "/media/og/cherryhill-lodge.jpg",
 };

@@ -1,0 +1,362 @@
+---
+import ConceptLayout from "../_shell/ConceptLayout.astro";
+import LocalAreaMap from "../_shell/LocalAreaMap.astro";
+import {
+  business,
+  chImages,
+  chMapMarkers,
+  localHighlights,
+  lodgeHighlights,
+  rooms,
+} from "./content";
+import "./styles.css";
+---
+
+<ConceptLayout
+  title="Cherryhill Lodge | Mourne Foothill Bed & Breakfast and Studio Loft in Newcastle"
+  slug="cherryhill-lodge"
+  bodyClass="concept-page ch-page"
+  businessName={business.name}
+  town={business.town}
+  fontHref="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@600;700&family=DM+Sans:wght@400;500;600;700&display=swap"
+  bannerNote="AI-generated editorial illustrations of sunlit timber decking facing the Mourne Mountains and an upstairs loft studio suite. Tullybrannigan Road address, telephone 028 4372 4866, email stay@cherryhill-lodge.com, October 2012 opening by hosts John and Patricia, three rooms with published nightly rates (The Front Room £120, The Garden Room £120, The Loft £130 B&B or self-catering), cooked breakfast, gift vouchers and 6-minute drive to Royal County Down are verified; dates and availability are confirmed directly by Cherryhill Lodge."
+>
+  <header class="ch-header">
+    <div class="ch-wrap ch-header-inner">
+      <a href="#top" class="ch-brand">
+        <strong>{business.name}</strong>
+        <span>Tullybrannigan Road, Newcastle</span>
+      </a>
+      <nav class="ch-nav" aria-label="Primary">
+        <a href="#rooms">Rooms &amp; Rates</a>
+        <a href="#stay-estimator">Stay Estimator</a>
+        <a href="#setting">Mourne Setting</a>
+        <a href="#visit">Find Us</a>
+      </nav>
+      <div class="ch-header-actions">
+        <a class="ch-phone-link" href={business.phoneHref}>{business.phone}</a>
+        <a class="ch-header-cta" href="#stay-estimator">Estimate stay</a>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="ch-hero" aria-label="Cherryhill Lodge">
+      <div class="ch-hero-stage">
+        <figure class="ch-hero-plate">
+          <picture>
+            <source
+              type="image/webp"
+              srcset={`${chImages.hero.webp640} 640w, ${chImages.hero.webp1265} 1265w`}
+              sizes="100vw"
+            />
+            <img
+              src={chImages.hero.jpg}
+              width="1600"
+              height="900"
+              alt={chImages.hero.alt}
+              loading="eager"
+              fetchpriority="high"
+            />
+          </picture>
+          <figcaption>{chImages.hero.caption}</figcaption>
+        </figure>
+
+        <div class="ch-wrap ch-hero-overlay">
+          <div class="ch-hero-copy">
+            <h1>
+              Mourne foothill stays
+              <br />
+              <mark>six minutes from RCD.</mark>
+            </h1>
+            <p class="ch-hero-lead">
+              Contemporary family-run Bed &amp; Breakfast and open-plan studio loft on Tullybrannigan
+              Road, hosted by John and Patricia since 2012.
+            </p>
+            <a class="ch-btn-primary" href="#stay-estimator">Calculate your stay</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="ch-ribbon">
+        <div class="ch-wrap">
+          <ul class="ch-ribbon-list">
+            {lodgeHighlights.map((item) => (
+              <li>{item}</li>
+            ))}
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="ch-band" id="rooms">
+      <div class="ch-wrap">
+        <div class="ch-section-head">
+          <h2>Three quiet rooms with direct Mourne Mountain views.</h2>
+          <p>
+            Choose Bed &amp; Breakfast in The Front Room or The Garden Room (£120 per night), or
+            spread out in The Loft open-plan studio apartment (£130 per night, B&amp;B or
+            self-catering).
+          </p>
+        </div>
+
+        <div class="ch-rooms-layout">
+          <div class="ch-rooms-list">
+            {rooms.map((room) => (
+              <article class="ch-room-card">
+                <div class="ch-room-top">
+                  <h3>{room.name}</h3>
+                  <span class="ch-room-rate">{room.rateLabel}</span>
+                </div>
+                <p class="ch-room-board">{room.boardOptions}</p>
+                <p>{room.summary}</p>
+                <ul class="ch-room-feats">
+                  {room.features.map((f) => (
+                    <li>{f}</li>
+                  ))}
+                </ul>
+              </article>
+            ))}
+          </div>
+
+          <figure class="ch-detail-figure">
+            <picture>
+              <source
+                type="image/webp"
+                srcset={`${chImages.detail.webp640} 640w, ${chImages.detail.webp1265} 1265w`}
+                sizes="(max-width: 920px) 100vw, 44vw"
+              />
+              <img
+                src={chImages.detail.jpg}
+                width="1600"
+                height="1200"
+                alt={chImages.detail.alt}
+                loading="lazy"
+              />
+            </picture>
+            <figcaption>{chImages.detail.caption}</figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <section class="ch-band ch-band-granite" id="stay-estimator">
+      <div class="ch-wrap">
+        <div class="ch-section-head">
+          <h2>Estimate your nights and message John &amp; Patricia directly.</h2>
+          <p>
+            Pick your preferred room, stay length and board preference to see the exact nightly
+            tariff and draft a direct reservation request to Cherryhill Lodge.
+          </p>
+        </div>
+
+        <div class="ch-planner" data-ch-tool>
+          <div>
+            <fieldset class="ch-field-group">
+              <legend>Room choice</legend>
+              <div class="ch-segment">
+                <label>
+                  <input type="radio" name="ch-room" value="front-room" checked />
+                  <span>Front Room (£120)</span>
+                </label>
+                <label>
+                  <input type="radio" name="ch-room" value="garden-room" />
+                  <span>Garden Room (£120)</span>
+                </label>
+                <label>
+                  <input type="radio" name="ch-room" value="the-loft" />
+                  <span>The Loft (£130)</span>
+                </label>
+              </div>
+            </fieldset>
+
+            <div class="ch-grid-2">
+              <div>
+                <label class="ch-label" for="ch-nights">Nights</label>
+                <input id="ch-nights" class="ch-input" type="number" min="1" max="14" value="2" />
+              </div>
+              <div>
+                <label class="ch-label" for="ch-board">Stay basis</label>
+                <select id="ch-board" class="ch-select">
+                  <option value="Bed & Breakfast (cooked breakfast)">Bed &amp; Breakfast (cooked breakfast)</option>
+                  <option value="Self-Catering (The Loft studio)">Self-Catering (The Loft studio)</option>
+                  <option value="Gift Voucher enquiry">Gift Voucher enquiry</option>
+                </select>
+              </div>
+            </div>
+
+            <div>
+              <label class="ch-label" for="ch-notes">Preferred dates, golf tee times or arrival notes</label>
+              <input
+                id="ch-notes"
+                class="ch-input"
+                type="text"
+                placeholder="e.g. Two nights for Royal County Down tee time on Friday morning"
+              />
+            </div>
+          </div>
+
+          <div class="ch-summary-box">
+            <div>
+              <h3>Stay cost &amp; enquiry</h3>
+              <output class="ch-output" aria-live="polite"></output>
+            </div>
+            <button type="button" class="ch-btn-slate" data-ch-submit>
+              Draft stay enquiry
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="ch-band" id="setting">
+      <div class="ch-wrap">
+        <div class="ch-section-head">
+          <h2>Quiet Mourne countryside minutes from golf, forest and sea.</h2>
+          <p>
+            Set beneath the granite slopes on Tullybrannigan Road, Cherryhill Lodge pairs a peaceful
+            rural night's sleep with quick access to everything Newcastle offers.
+          </p>
+        </div>
+
+        <div class="ch-highlights-grid">
+          {localHighlights.map((h) => (
+            <article class="ch-highlight-card">
+              <h3>{h.title}</h3>
+              <p>{h.body}</p>
+            </article>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <section class="ch-band ch-band-granite" id="visit">
+      <div class="ch-wrap">
+        <div class="ch-section-head">
+          <h2>Find us on Tullybrannigan Road, Newcastle.</h2>
+          <p>
+            Four minutes from Tollymore Forest Park, five minutes from Newcastle town centre and six
+            minutes from Royal County Down Golf Club.
+          </p>
+        </div>
+
+        <div class="ch-visit-grid">
+          <LocalAreaMap
+            id="ch-map"
+            businessName={business.name}
+            address={business.address}
+            lon={business.lon}
+            lat={business.lat}
+            spanKm={12}
+            markers={chMapMarkers}
+            kicker="Newcastle & Mourne Foothills"
+            caption="98 Tullybrannigan Road sits between Tollymore Forest Park and Royal County Down."
+          />
+
+          <dl class="ch-dl">
+            <div>
+              <dt>Address</dt>
+              <dd>{business.address}</dd>
+            </div>
+            <div>
+              <dt>Telephone</dt>
+              <dd>
+                <a href={business.phoneHref}>{business.phone}</a>
+              </dd>
+            </div>
+            <div>
+              <dt>Email</dt>
+              <dd>
+                <a href={business.emailHref}>{business.email}</a>
+              </dd>
+            </div>
+            <div>
+              <dt>Hosts &amp; Rooms</dt>
+              <dd>John &amp; Patricia · The Front Room (£120), The Garden Room (£120), The Loft (£130)</dd>
+            </div>
+            <div>
+              <dt>Website</dt>
+              <dd>
+                <a href={business.website}>{business.websiteLabel} →</a>
+              </dd>
+            </div>
+          </dl>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="ch-footer" id="contact">
+    <div class="ch-wrap ch-footer-inner">
+      <div>
+        <h3>{business.name}</h3>
+        <p>{business.address}</p>
+      </div>
+      <div class="ch-footer-links">
+        <a href={business.phoneHref}>{business.phone}</a>
+        <a href={business.emailHref}>{business.email}</a>
+        <a href={business.website}>{business.websiteLabel} →</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    import { business, rooms } from "./content";
+
+    const box = document.querySelector<HTMLElement>("[data-ch-tool]")!;
+    const out = box.querySelector<HTMLElement>("output")!;
+    const btn = box.querySelector<HTMLButtonElement>("[data-ch-submit]")!;
+    const nightsEl = box.querySelector<HTMLInputElement>("#ch-nights")!;
+    const boardEl = box.querySelector<HTMLSelectElement>("#ch-board")!;
+    const notesEl = box.querySelector<HTMLInputElement>("#ch-notes")!;
+
+    const buildBrief = () => {
+      const roomId =
+        box.querySelector<HTMLInputElement>('input[name="ch-room"]:checked')?.value ?? "front-room";
+      const room = rooms.find((r) => r.id === roomId) ?? rooms[0];
+      const nights = Math.max(1, Number.parseInt(nightsEl.value, 10) || 1);
+      const total = room.rate * nights;
+      const notes = notesEl.value.trim();
+
+      const lines = [
+        `Room: ${room.name} (${room.rateLabel})`,
+        `Stay: ${nights} ${nights === 1 ? "night" : "nights"} · Estimated total £${total}`,
+        `Basis: ${boardEl.value}`,
+        notes ? `Notes: ${notes}` : "",
+        "Direct dates and availability confirmed by John & Patricia at Cherryhill Lodge.",
+      ].filter(Boolean);
+
+      return {
+        subject: `Cherryhill Lodge enquiry: ${room.name} (${nights} ${nights === 1 ? "night" : "nights"}, £${total})`,
+        body: lines.join("\n"),
+      };
+    };
+
+    const sync = () => {
+      const brief = buildBrief();
+      out.textContent = brief.body;
+      return brief;
+    };
+
+    box.addEventListener("change", sync);
+    box.addEventListener("input", sync);
+
+    btn.addEventListener("click", () => {
+      const brief = sync();
+      const ev = new CustomEvent("mm:enquiry", {
+        cancelable: true,
+        detail: {
+          to: business.email,
+          subject: brief.subject,
+          body: brief.body,
+          label: "Send stay enquiry",
+        },
+      });
+      if (window.dispatchEvent(ev)) {
+        out.textContent = `${brief.body}\n\nReady to email ${business.email} or call ${business.phone}.`;
+      }
+    });
+
+    sync();
+  </script>
+</ConceptLayout>

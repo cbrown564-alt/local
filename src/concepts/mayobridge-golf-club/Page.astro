@@ -1,0 +1,343 @@
+---
+import ConceptLayout from "../_shell/ConceptLayout.astro";
+import LocalAreaMap from "../_shell/LocalAreaMap.astro";
+import {
+  business,
+  clubHighlights,
+  golfPackages,
+  membershipBenefits,
+  mgImages,
+  mgMapMarkers,
+} from "./content";
+import "./styles.css";
+---
+
+<ConceptLayout
+  title="Mayobridge Golf Club & The Oak Tree Restaurant | 18-Hole Parkland Near Newry"
+  slug="mayobridge-golf-club"
+  bodyClass="concept-page mg-page"
+  businessName={business.name}
+  town={business.town}
+  fontHref="https://fonts.googleapis.com/css2?family=Outfit:wght@600;700;800&family=Source+Sans+3:wght@400;500;600;700&display=swap"
+  bannerNote="AI-generated editorial illustrations of a County Down parkland golf fairway and a glass-walled clubhouse sunset terrace. Crossan Road address, telephone 028 3085 0295, WhatsApp 077 6540 7930, free-draining 18-hole parkland course with no temporary greens, winter green fees from £20, society packages (£23 golf / £40 golf + main course), buggy (£25) and trolley (£4) hire, Oak Tree Restaurant hours and function tariffs are verified; tee times and society bookings are confirmed directly by Mayobridge Golf Club."
+>
+  <header class="mg-header">
+    <div class="mg-wrap mg-header-inner">
+      <a href="#top" class="mg-brand">
+        <strong>{business.name}</strong>
+        <span>Mayobridge · The Oak Tree</span>
+      </a>
+      <nav class="mg-nav" aria-label="Primary">
+        <a href="#course">Course &amp; Oak Tree</a>
+        <a href="#society-estimator">Fees &amp; Societies</a>
+        <a href="#visit">Find Us</a>
+      </nav>
+      <div class="mg-header-actions">
+        <a class="mg-phone-link" href={business.phoneHref}>{business.phone}</a>
+        <a class="mg-header-cta" href="#society-estimator">Cost a round</a>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="mg-hero" aria-label="Mayobridge Golf Club">
+      <div class="mg-hero-stage">
+        <figure class="mg-hero-plate">
+          <picture>
+            <source
+              type="image/webp"
+              srcset={`${mgImages.hero.webp640} 640w, ${mgImages.hero.webp1265} 1265w`}
+              sizes="100vw"
+            />
+            <img
+              src={mgImages.hero.jpg}
+              width="1600"
+              height="900"
+              alt={mgImages.hero.alt}
+              loading="eager"
+              fetchpriority="high"
+            />
+          </picture>
+          <figcaption>{mgImages.hero.caption}</figcaption>
+        </figure>
+
+        <div class="mg-wrap mg-hero-overlay">
+          <div class="mg-hero-copy">
+            <h1>
+              Great golf, open fire &amp;
+              <br />
+              <mark>no temporary greens.</mark>
+            </h1>
+            <p class="mg-hero-lead">
+              Free-draining 18-hole parkland course ten minutes from Newry, paired with The Oak Tree
+              Restaurant and Sunset Terrace overlooking the Mourne countryside.
+            </p>
+            <a class="mg-btn-primary" href="#society-estimator">Estimate green fees or society day</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="mg-ribbon">
+        <div class="mg-wrap">
+          <ul class="mg-ribbon-list">
+            {clubHighlights.map((item) => (
+              <li>{item}</li>
+            ))}
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="mg-band" id="course">
+      <div class="mg-wrap">
+        <div class="mg-section-head">
+          <h2>Year-round County Down parkland with Friday-to-Sunday clubhouse dining.</h2>
+          <p>
+            Built on a family farm on Crossan Road, Mayobridge welcomes daily visitors, golfing
+            societies and new members — with a brisk fourball pace around three and a half hours and
+            a warm welcome in The Oak Tree afterwards.
+          </p>
+        </div>
+
+        <div class="mg-club-grid">
+          <div class="mg-benefits">
+            {membershipBenefits.map((b) => (
+              <article class="mg-benefit-card">
+                <h3>{b.title}</h3>
+                <p>{b.body}</p>
+              </article>
+            ))}
+          </div>
+
+          <figure class="mg-detail-figure">
+            <picture>
+              <source
+                type="image/webp"
+                srcset={`${mgImages.detail.webp640} 640w, ${mgImages.detail.webp1265} 1265w`}
+                sizes="(max-width: 920px) 100vw, 46vw"
+              />
+              <img
+                src={mgImages.detail.jpg}
+                width="1600"
+                height="1200"
+                alt={mgImages.detail.alt}
+                loading="lazy"
+              />
+            </picture>
+            <figcaption>{mgImages.detail.caption}</figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <section class="mg-band mg-band-sand" id="society-estimator">
+      <div class="mg-wrap">
+        <div class="mg-section-head">
+          <h2>Estimate a visitor round, society package or Oak Tree gathering.</h2>
+          <p>
+            Calculate published visitor green fees, 16-player society packages with 24-hour
+            slow-cooked Dromara beef, buggy or trolley hire, then ring or WhatsApp Shane directly.
+          </p>
+        </div>
+
+        <div class="mg-planner" data-mg-tool>
+          <div>
+            <div>
+              <label class="mg-label" for="mg-package">Golf or dining package</label>
+              <select id="mg-package" class="mg-select">
+                {golfPackages.map((pkg) => (
+                  <option value={pkg.id}>
+                    {pkg.label} ({pkg.priceLabel})
+                  </option>
+                ))}
+              </select>
+            </div>
+
+            <div class="mg-grid-2">
+              <div>
+                <label class="mg-label" for="mg-players">Golfers / Guests</label>
+                <input id="mg-players" class="mg-input" type="number" min="1" max="80" value="4" />
+              </div>
+              <div>
+                <label class="mg-label" for="mg-buggies">Petrol buggies (£25 each)</label>
+                <input id="mg-buggies" class="mg-input" type="number" min="0" max="12" value="0" />
+              </div>
+            </div>
+
+            <div class="mg-checks">
+              <label class="mg-check">
+                <input id="mg-trolleys" type="checkbox" />
+                <span>Add trolley hire for the group (£4 per golfer)</span>
+              </label>
+              <label class="mg-check">
+                <input id="mg-dessert" type="checkbox" />
+                <span>Add dessert course for function menu (+£5 pp)</span>
+              </label>
+            </div>
+
+            <div>
+              <label class="mg-label" for="mg-notes">Preferred date, tee time or dining notes</label>
+              <input
+                id="mg-notes"
+                class="mg-input"
+                type="text"
+                placeholder="e.g. Saturday morning 16-man society with Oak Tree dinner"
+              />
+            </div>
+          </div>
+
+          <div class="mg-summary-box">
+            <div>
+              <h3>Mayobridge call &amp; booking guide</h3>
+              <output class="mg-output" aria-live="polite"></output>
+            </div>
+            <button type="button" class="mg-btn-forest" data-mg-submit>
+              Prepare Pro Shop call brief
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="mg-band" id="visit">
+      <div class="mg-wrap">
+        <div class="mg-section-head">
+          <h2>Ten minutes from Newry on Crossan Road, Mayobridge.</h2>
+          <p>
+            Golf runs daily from 7:00am to dusk, with The Oak Tree Restaurant open to both public
+            and members on Fridays, Saturdays and all day Sunday.
+          </p>
+        </div>
+
+        <div class="mg-visit-grid">
+          <LocalAreaMap
+            id="mg-map"
+            businessName={business.name}
+            address={business.address}
+            lon={business.lon}
+            lat={business.lat}
+            spanKm={16}
+            markers={mgMapMarkers}
+            kicker="Mayobridge & South Down"
+            caption="50 Crossan Road sits ten minutes east of Newry between Hilltown and Warrenpoint."
+          />
+
+          <dl class="mg-dl">
+            <div>
+              <dt>Address</dt>
+              <dd>{business.address}</dd>
+            </div>
+            <div>
+              <dt>Pro Shop &amp; Clubhouse</dt>
+              <dd>
+                <a href={business.phoneHref}>{business.phone}</a> · WhatsApp{" "}
+                <a href={business.whatsappHref}>{business.whatsapp}</a>
+              </dd>
+            </div>
+            <div>
+              <dt>Golf Hours</dt>
+              <dd>Daily 7:00am – dusk (visitors welcome every day)</dd>
+            </div>
+            <div>
+              <dt>The Oak Tree Restaurant</dt>
+              <dd>Friday 5pm – 9pm · Saturday 11am – 9pm · Sunday Midday – 8pm</dd>
+            </div>
+            <div>
+              <dt>Website</dt>
+              <dd>
+                <a href={business.website}>{business.websiteLabel} →</a>
+              </dd>
+            </div>
+          </dl>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="mg-footer" id="contact">
+    <div class="mg-wrap mg-footer-inner">
+      <div>
+        <h3>{business.name} &amp; The Oak Tree Restaurant</h3>
+        <p>{business.address}</p>
+      </div>
+      <div class="mg-footer-links">
+        <a href={business.phoneHref}>Tel: {business.phone}</a>
+        <a href={business.whatsappHref}>WhatsApp: {business.whatsapp}</a>
+        <a href={business.website}>{business.websiteLabel} →</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    import { business, golfPackages } from "./content";
+
+    const box = document.querySelector<HTMLElement>("[data-mg-tool]")!;
+    const out = box.querySelector<HTMLElement>("output")!;
+    const btn = box.querySelector<HTMLButtonElement>("[data-mg-submit]")!;
+    const pkgEl = box.querySelector<HTMLSelectElement>("#mg-package")!;
+    const playersEl = box.querySelector<HTMLInputElement>("#mg-players")!;
+    const buggiesEl = box.querySelector<HTMLInputElement>("#mg-buggies")!;
+    const trolleysEl = box.querySelector<HTMLInputElement>("#mg-trolleys")!;
+    const dessertEl = box.querySelector<HTMLInputElement>("#mg-dessert")!;
+    const notesEl = box.querySelector<HTMLInputElement>("#mg-notes")!;
+
+    const buildBrief = () => {
+      const pkg = golfPackages.find((p) => p.id === pkgEl.value) ?? golfPackages[0];
+      const players = Math.max(1, Number.parseInt(playersEl.value, 10) || 1);
+      const buggies = Math.max(0, Number.parseInt(buggiesEl.value, 10) || 0);
+      const trolleyCost = trolleysEl.checked ? players * 4 : 0;
+      const dessertCost = dessertEl.checked && pkg.id === "christening" ? players * 5 : 0;
+      const baseCost = pkg.unitPrice * players;
+      const buggyCost = buggies * 25;
+      const total = baseCost + buggyCost + trolleyCost + dessertCost;
+      const notes = notesEl.value.trim();
+
+      const extras: string[] = [];
+      if (buggies > 0) extras.push(`${buggies} petrol ${buggies === 1 ? "buggy" : "buggies"} (£${buggyCost})`);
+      if (trolleyCost > 0) extras.push(`${players} trolleys (£${trolleyCost})`);
+      if (dessertCost > 0) extras.push(`Dessert course (+£${dessertCost})`);
+
+      const lines = [
+        `Package: ${pkg.label} (£${pkg.unitPrice}pp × ${players} = £${baseCost})`,
+        extras.length > 0 ? `Extras: ${extras.join(", ")}` : "",
+        `Indicative Total: £${total}`,
+        pkg.detail,
+        notes ? `Notes: ${notes}` : "",
+        `Ring ${business.phone} or WhatsApp Shane on ${business.whatsapp} to confirm tee times.`,
+      ].filter(Boolean);
+
+      return {
+        subject: `Mayobridge Golf Club: ${pkg.label} (${players} guests, £${total})`,
+        body: lines.join("\n"),
+      };
+    };
+
+    const sync = () => {
+      const brief = buildBrief();
+      out.textContent = brief.body;
+      return brief;
+    };
+
+    box.addEventListener("change", sync);
+    box.addEventListener("input", sync);
+
+    btn.addEventListener("click", () => {
+      const brief = sync();
+      const ev = new CustomEvent("mm:enquiry", {
+        cancelable: true,
+        detail: {
+          to: "",
+          url: business.phoneHref,
+          subject: brief.subject,
+          body: brief.body,
+          label: "Call Mayobridge Golf Club",
+        },
+      });
+      if (window.dispatchEvent(ev)) {
+        out.textContent = `${brief.body}\n\nCall ${business.phone} or WhatsApp ${business.whatsapp}.`;
+      }
+    });
+
+    sync();
+  </script>
+</ConceptLayout>

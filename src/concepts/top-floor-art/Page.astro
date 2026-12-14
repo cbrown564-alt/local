@@ -1,0 +1,345 @@
+---
+import ConceptLayout from "../_shell/ConceptLayout.astro";
+import LocalAreaMap from "../_shell/LocalAreaMap.astro";
+import {
+  business,
+  collectiveNotes,
+  galleryHighlights,
+  residentStudios,
+  tfaImages,
+  tfaMapMarkers,
+} from "./content";
+import "./styles.css";
+---
+
+<ConceptLayout
+  title="Top Floor Art | Contemporary Gallery & Open Studios on Main Street, Saintfield"
+  slug="top-floor-art"
+  bodyClass="concept-page tfa-page"
+  businessName={business.name}
+  town={business.town}
+  fontHref="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,500;0,6..72,600;1,6..72,500&family=DM+Sans:wght@400;500;600;700&display=swap"
+  bannerNote="AI-generated editorial illustrations of a sunlit Saintfield upstairs art gallery and a textile and fine-art studio bench. Main Street address, telephone 028 9751 9266, mobile 078 2857 0837, email info@topfloorart.co.uk, 2010 founding by Emma Whitehead and Stephen McClean, 35+ Northern Ireland artists, resident studio days (Jaele McColgan, Emma Whitehead, Stephen McClean), 2nd & 4th Tuesday Craft Circle and gallery hours (Wed–Sat 11am–5pm) are verified; workshop dates and commissions are confirmed directly by Top Floor Art."
+>
+  <header class="tfa-header">
+    <div class="tfa-wrap tfa-header-inner">
+      <a href="#top" class="tfa-brand">
+        <strong>{business.name}</strong>
+        <span>Gallery &amp; Open Studios, Saintfield</span>
+      </a>
+      <nav class="tfa-nav" aria-label="Primary">
+        <a href="#studios">Open Studios</a>
+        <a href="#visit-planner">Visits &amp; Commissions</a>
+        <a href="#visit">Saintfield Map</a>
+      </nav>
+      <div class="tfa-header-actions">
+        <a class="tfa-phone-link" href={business.phoneHref}>{business.phone}</a>
+        <a class="tfa-header-cta" href="#visit-planner">Plan a visit</a>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="tfa-hero" aria-label="Top Floor Art">
+      <div class="tfa-wrap">
+        <div class="tfa-hero-top">
+          <h1>
+            Northern Ireland art &amp;
+            <br />
+            <em>working open studios.</em>
+          </h1>
+          <p class="tfa-hero-lead">
+            Visual arts and crafts gallery at 92 Main Street showcasing over thirty-five Northern
+            Ireland artists, makers and poets — founded in 2010 by Emma Whitehead and Stephen
+            McClean.
+          </p>
+          <a class="tfa-btn-primary" href="#visit-planner">Plan a studio visit or commission</a>
+        </div>
+
+        <figure class="tfa-hero-figure">
+          <picture>
+            <source
+              type="image/webp"
+              srcset={`${tfaImages.hero.webp640} 640w, ${tfaImages.hero.webp1265} 1265w`}
+              sizes="(max-width: 1220px) 100vw, 1220px"
+            />
+            <img
+              src={tfaImages.hero.jpg}
+              width="1600"
+              height="900"
+              alt={tfaImages.hero.alt}
+              loading="eager"
+              fetchpriority="high"
+            />
+          </picture>
+          <figcaption>{tfaImages.hero.caption}</figcaption>
+        </figure>
+      </div>
+
+      <div class="tfa-ribbon">
+        <div class="tfa-wrap">
+          <ul class="tfa-ribbon-list">
+            {galleryHighlights.map((item) => (
+              <li>{item}</li>
+            ))}
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="tfa-band" id="studios">
+      <div class="tfa-wrap">
+        <div class="tfa-section-head">
+          <h2>Call in, see work in progress and speak directly with the artists.</h2>
+          <p>
+            Our gallery opens Wednesday to Saturday (11am to 5pm), while the working studios run
+            Tuesday through Saturday. Drop by for a chat, commission a one-off piece or join our
+            twice-monthly Craft Circle.
+          </p>
+        </div>
+
+        <div class="tfa-studio-layout">
+          <div>
+            <div class="tfa-roster">
+              {residentStudios.map((r) => (
+                <article class="tfa-roster-row">
+                  <p class="tfa-roster-day">{r.day}</p>
+                  <h3>
+                    {r.artist} — {r.discipline}
+                  </h3>
+                  <p>{r.note}</p>
+                </article>
+              ))}
+            </div>
+
+            <div class="tfa-collective-grid">
+              {collectiveNotes.map((c) => (
+                <article class="tfa-collective-card">
+                  <h3>{c.title}</h3>
+                  <p>{c.body}</p>
+                </article>
+              ))}
+            </div>
+          </div>
+
+          <figure class="tfa-detail-figure">
+            <picture>
+              <source
+                type="image/webp"
+                srcset={`${tfaImages.detail.webp640} 640w, ${tfaImages.detail.webp1265} 1265w`}
+                sizes="(max-width: 920px) 100vw, 46vw"
+              />
+              <img
+                src={tfaImages.detail.jpg}
+                width="1600"
+                height="1200"
+                alt={tfaImages.detail.alt}
+                loading="lazy"
+              />
+            </picture>
+            <figcaption>{tfaImages.detail.caption}</figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <section class="tfa-band tfa-band-linen" id="visit-planner">
+      <div class="tfa-wrap">
+        <div class="tfa-section-head">
+          <h2>Arrange an open-studio visit, Craft Circle seat or bespoke commission.</h2>
+          <p>
+            Let Emma and Stephen know whether you would like to meet a specific resident artist,
+            join the 2nd &amp; 4th Tuesday Craft Circle or discuss a custom piece of fine art,
+            textiles, glass, ceramics or turned wood.
+          </p>
+        </div>
+
+        <div class="tfa-planner" data-tfa-tool>
+          <div>
+            <fieldset class="tfa-field-group">
+              <legend>Enquiry type</legend>
+              <div class="tfa-segment">
+                <label>
+                  <input type="radio" name="tfa-mode" value="studio-visit" checked />
+                  <span>Open Studio Visit</span>
+                </label>
+                <label>
+                  <input type="radio" name="tfa-mode" value="commission" />
+                  <span>Bespoke Commission</span>
+                </label>
+                <label>
+                  <input type="radio" name="tfa-mode" value="craft-circle" />
+                  <span>Craft Circle / Workshop</span>
+                </label>
+              </div>
+            </fieldset>
+
+            <div>
+              <label class="tfa-label" for="tfa-focus">Preferred day or medium</label>
+              <select id="tfa-focus" class="tfa-select">
+                <option value="Tuesday — Jaele McColgan (Yarn & Mixed Media)">Tuesday — Jaele McColgan (Yarn &amp; Mixed Media)</option>
+                <option value="Wednesday or Saturday — Emma Whitehead (3D Textiles & Embroidery)">Wednesday or Saturday — Emma Whitehead (3D Textiles &amp; Embroidery)</option>
+                <option value="Thursday or Friday — Stephen McClean (Fine Art)">Thursday or Friday — Stephen McClean (Fine Art)</option>
+                <option value="Bespoke glass, ceramics or locally sourced turned wood">Bespoke glass, ceramics or locally sourced turned wood</option>
+                <option value="Emerging artist submission or workshop enquiry">Emerging artist submission or workshop enquiry</option>
+              </select>
+            </div>
+
+            <div>
+              <label class="tfa-label" for="tfa-notes">Tell us about your visit or idea</label>
+              <input
+                id="tfa-notes"
+                class="tfa-input"
+                type="text"
+                placeholder="e.g. Hoping to visit Saturday afternoon to discuss a textile piece"
+              />
+            </div>
+          </div>
+
+          <div class="tfa-summary-box">
+            <div>
+              <h3>Gallery note for Emma &amp; Stephen</h3>
+              <output class="tfa-output" aria-live="polite"></output>
+            </div>
+            <button type="button" class="tfa-btn-primary" data-tfa-submit>
+              Draft gallery enquiry
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="tfa-band" id="visit">
+      <div class="tfa-wrap">
+        <div class="tfa-section-head">
+          <h2>Find us at 92 Main Street, Saintfield.</h2>
+          <p>
+            Minutes from Rowallane Garden in the heart of Saintfield village. Do call ahead if you
+            specifically want to meet Emma, Stephen or Jaele in their working studios.
+          </p>
+        </div>
+
+        <div class="tfa-visit-grid">
+          <LocalAreaMap
+            id="tfa-map"
+            businessName={business.name}
+            address={business.address}
+            lon={business.lon}
+            lat={business.lat}
+            spanKm={16}
+            markers={tfaMapMarkers}
+            kicker="Saintfield & Mid Down"
+            caption="92 Main Street sits at the centre of Saintfield village, three minutes from Rowallane Garden."
+          />
+
+          <dl class="tfa-dl">
+            <div>
+              <dt>Address</dt>
+              <dd>{business.address}</dd>
+            </div>
+            <div>
+              <dt>Gallery &amp; Studio Hours</dt>
+              <dd>Gallery: Wed – Sat 11:00am – 5:00pm · Open Studios: Tue – Sat</dd>
+            </div>
+            <div>
+              <dt>Telephone &amp; Mobile</dt>
+              <dd>
+                <a href={business.phoneHref}>{business.phone}</a> ·{" "}
+                <a href={business.mobileHref}>{business.mobile}</a>
+              </dd>
+            </div>
+            <div>
+              <dt>Email</dt>
+              <dd>
+                <a href={business.emailHref}>{business.email}</a>
+              </dd>
+            </div>
+            <div>
+              <dt>Website</dt>
+              <dd>
+                <a href={business.website}>{business.websiteLabel} →</a>
+              </dd>
+            </div>
+          </dl>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="tfa-footer" id="contact">
+    <div class="tfa-wrap tfa-footer-inner">
+      <div>
+        <h3>{business.name} Gallery &amp; Open Studios</h3>
+        <p>{business.address}</p>
+      </div>
+      <div class="tfa-footer-links">
+        <a href={business.phoneHref}>{business.phone}</a>
+        <a href={business.emailHref}>{business.email}</a>
+        <a href={business.website}>{business.websiteLabel} →</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    import { business } from "./content";
+
+    const box = document.querySelector<HTMLElement>("[data-tfa-tool]")!;
+    const out = box.querySelector<HTMLElement>("output")!;
+    const btn = box.querySelector<HTMLButtonElement>("[data-tfa-submit]")!;
+    const focusEl = box.querySelector<HTMLSelectElement>("#tfa-focus")!;
+    const notesEl = box.querySelector<HTMLInputElement>("#tfa-notes")!;
+
+    const modeLabels: Record<string, string> = {
+      "studio-visit": "Open Studio Visit",
+      commission: "Bespoke Commission Enquiry",
+      "craft-circle": "Craft Circle (2nd & 4th Tuesdays, 4pm–7pm) / Workshop",
+    };
+
+    const buildBrief = () => {
+      const modeVal =
+        box.querySelector<HTMLInputElement>('input[name="tfa-mode"]:checked')?.value ??
+        "studio-visit";
+      const modeLabel = modeLabels[modeVal] ?? modeLabels["studio-visit"];
+      const notes = notesEl.value.trim();
+
+      const lines = [
+        `Enquiry: ${modeLabel}`,
+        `Artist / focus: ${focusEl.value}`,
+        "Gallery hours: Wed–Sat 11am–5pm · Open Studios Tue–Sat at 92 Main Street, Saintfield.",
+        notes ? `Details: ${notes}` : "",
+      ].filter(Boolean);
+
+      return {
+        subject: `Top Floor Art: ${modeLabel}`,
+        body: lines.join("\n"),
+      };
+    };
+
+    const sync = () => {
+      const brief = buildBrief();
+      out.textContent = brief.body;
+      return brief;
+    };
+
+    box.addEventListener("change", sync);
+    box.addEventListener("input", sync);
+
+    btn.addEventListener("click", () => {
+      const brief = sync();
+      const ev = new CustomEvent("mm:enquiry", {
+        cancelable: true,
+        detail: {
+          to: business.email,
+          subject: brief.subject,
+          body: brief.body,
+          label: "Send gallery enquiry",
+        },
+      });
+      if (window.dispatchEvent(ev)) {
+        out.textContent = `${brief.body}\n\nReady to email ${business.email} or call ${business.phone}.`;
+      }
+    });
+
+    sync();
+  </script>
+</ConceptLayout>

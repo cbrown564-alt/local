@@ -1,0 +1,312 @@
+---
+import ConceptLayout from "../_shell/ConceptLayout.astro";
+import LocalAreaMap from "../_shell/LocalAreaMap.astro";
+import {
+  business,
+  deliveryOptions,
+  departments,
+  showroomHighlights,
+  wcImages,
+  wcMapMarkers,
+} from "./content";
+import "./styles.css";
+---
+
+<ConceptLayout
+  title="Whytes of Crossgar | Family Furniture Showroom on Killyleagh Street Since 1899"
+  slug="whytes-of-crossgar"
+  bodyClass="concept-page wc-page"
+  businessName={business.name}
+  town={business.town}
+  fontHref="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,600;1,9..144,500&family=Manrope:wght@400;500;600;700&display=swap"
+  bannerNote="AI-generated editorial illustrations of a sunlit Crossgar furniture gallery and walnut and upholstery craftsmanship. Killyleagh Street address, telephone 028 4483 2880, email whytesofcrossgar@gmail.com, 1899 founding heritage, six showroom departments, Rauch wardrobe prices (Marl £379, Subito £599, Koblenz £648, Stuttgart £895) and NI/ROI own-transport delivery tariffs (£29.99 / £59.99 / £17.99 / £24.99 / Free Collect) are verified; stock availability and lead times are confirmed directly by Whytes of Crossgar."
+>
+  <header class="wc-header">
+    <div class="wc-wrap wc-header-inner">
+      <a href="#top" class="wc-brand">
+        <strong>{business.name}</strong>
+        <span>Crossgar · Est. 1899</span>
+      </a>
+      <nav class="wc-nav" aria-label="Primary">
+        <a href="#departments">Departments</a>
+        <a href="#delivery-planner">Delivery &amp; Enquiry</a>
+        <a href="#visit">Crossgar Showroom</a>
+      </nav>
+      <div class="wc-header-actions">
+        <a class="wc-phone-link" href={business.phoneHref}>{business.phone}</a>
+        <a class="wc-header-cta" href="#delivery-planner">Check delivery</a>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="wc-hero" aria-label="Whytes of Crossgar">
+      <div class="wc-wrap">
+        <div class="wc-hero-monograph">
+          <h1>
+            Quality furniture for
+            <br />
+            <em>over 125 years.</em>
+          </h1>
+          <p class="wc-hero-lead">
+            Family-run furniture specialists on Killyleagh Street since 1899, serving bedrooms,
+            dining rooms and living spaces across Northern Ireland and the Republic of Ireland.
+          </p>
+          <a class="wc-btn-primary" href="#delivery-planner">Estimate NI &amp; ROI delivery</a>
+        </div>
+
+        <figure class="wc-hero-plate">
+          <picture>
+            <source
+              type="image/webp"
+              srcset={`${wcImages.hero.webp640} 640w, ${wcImages.hero.webp1265} 1265w`}
+              sizes="(max-width: 1220px) 100vw, 1220px"
+            />
+            <img
+              src={wcImages.hero.jpg}
+              width="1600"
+              height="900"
+              alt={wcImages.hero.alt}
+              loading="eager"
+              fetchpriority="high"
+            />
+          </picture>
+          <figcaption>{wcImages.hero.caption}</figcaption>
+        </figure>
+      </div>
+
+      <div class="wc-ribbon">
+        <div class="wc-wrap">
+          <ul class="wc-ribbon-list">
+            {showroomHighlights.map((item) => (
+              <li>{item}</li>
+            ))}
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="wc-band" id="departments">
+      <div class="wc-wrap">
+        <div class="wc-section-head">
+          <h2>Six rooms of crafted timber, German wardrobes and upholstery.</h2>
+          <p>
+            Browse room by room online or walk the Killyleagh Street showroom floors to compare
+            finishes, test mattress firmness and choose fabrics with our family team.
+          </p>
+        </div>
+
+        <div class="wc-dept-layout">
+          <div class="wc-dept-grid">
+            {departments.map((dept) => (
+              <article class="wc-dept-card">
+                <h3>{dept.title}</h3>
+                <p>{dept.summary}</p>
+              </article>
+            ))}
+          </div>
+
+          <figure class="wc-detail-figure">
+            <picture>
+              <source
+                type="image/webp"
+                srcset={`${wcImages.detail.webp640} 640w, ${wcImages.detail.webp1265} 1265w`}
+                sizes="(max-width: 920px) 100vw, 42vw"
+              />
+              <img
+                src={wcImages.detail.jpg}
+                width="1600"
+                height="1200"
+                alt={wcImages.detail.alt}
+                loading="lazy"
+              />
+            </picture>
+            <figcaption>{wcImages.detail.caption}</figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <section class="wc-band wc-band-stone" id="delivery-planner">
+      <div class="wc-wrap">
+        <div class="wc-section-head">
+          <h2>Check NI &amp; ROI delivery rates or reserve a Crossgar showroom visit.</h2>
+          <p>
+            We deliver across Northern Ireland and the Republic of Ireland using our own transport
+            fleet, or hold orders for free in-store collection from Killyleagh Street.
+          </p>
+        </div>
+
+        <div class="wc-planner" data-wc-tool>
+          <div>
+            <div>
+              <label class="wc-label" for="wc-dept">Room or furniture department</label>
+              <select id="wc-dept" class="wc-select">
+                {departments.map((d) => (
+                  <option value={d.id}>{d.title}</option>
+                ))}
+              </select>
+            </div>
+
+            <div>
+              <label class="wc-label" for="wc-delivery">Delivery or collection option</label>
+              <select id="wc-delivery" class="wc-select">
+                {deliveryOptions.map((opt) => (
+                  <option value={opt.id}>
+                    {opt.label} ({opt.costLabel})
+                  </option>
+                ))}
+              </select>
+            </div>
+
+            <div>
+              <label class="wc-label" for="wc-notes">Range, dimensions or town</label>
+              <input
+                id="wc-notes"
+                class="wc-input"
+                type="text"
+                placeholder="e.g. Rauch Stuttgart sliding wardrobe, delivery to Downpatrick"
+              />
+            </div>
+          </div>
+
+          <div class="wc-summary-box">
+            <div>
+              <h3>Showroom &amp; delivery brief</h3>
+              <output class="wc-output" aria-live="polite"></output>
+            </div>
+            <button type="button" class="wc-btn-primary" data-wc-submit>
+              Draft showroom enquiry
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="wc-band" id="visit">
+      <div class="wc-wrap">
+        <div class="wc-section-head">
+          <h2>Visit our showroom on Killyleagh Street, Crossgar.</h2>
+          <p>
+            Ten minutes north of Downpatrick and ten minutes south of Saintfield, with easy rural
+            parking and direct own-fleet delivery across every county in NI and ROI.
+          </p>
+        </div>
+
+        <div class="wc-visit-grid">
+          <LocalAreaMap
+            id="wc-map"
+            businessName={business.name}
+            address={business.address}
+            lon={business.lon}
+            lat={business.lat}
+            spanKm={16}
+            markers={wcMapMarkers}
+            kicker="Crossgar & Mid Down"
+            caption="47–55 Killyleagh Street sits in Crossgar village between Downpatrick, Saintfield and Killyleagh."
+          />
+
+          <dl class="wc-dl">
+            <div>
+              <dt>Showroom Address</dt>
+              <dd>{business.address}</dd>
+            </div>
+            <div>
+              <dt>Telephone</dt>
+              <dd>
+                <a href={business.phoneHref}>{business.phone}</a>
+              </dd>
+            </div>
+            <div>
+              <dt>Email</dt>
+              <dd>
+                <a href={business.emailHref}>{business.email}</a>
+              </dd>
+            </div>
+            <div>
+              <dt>Delivery Coverage</dt>
+              <dd>Own-fleet NI (£29.99) &amp; ROI (£59.99) large furniture delivery · Free store collection</dd>
+            </div>
+            <div>
+              <dt>Website</dt>
+              <dd>
+                <a href={business.website}>{business.websiteLabel} →</a>
+              </dd>
+            </div>
+          </dl>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="wc-footer" id="contact">
+    <div class="wc-wrap wc-footer-inner">
+      <div>
+        <h3>{business.name}</h3>
+        <p>{business.address}</p>
+      </div>
+      <div class="wc-footer-links">
+        <a href={business.phoneHref}>{business.phone}</a>
+        <a href={business.emailHref}>{business.email}</a>
+        <a href={business.website}>{business.websiteLabel} →</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    import { business, deliveryOptions, departments } from "./content";
+
+    const box = document.querySelector<HTMLElement>("[data-wc-tool]")!;
+    const out = box.querySelector<HTMLElement>("output")!;
+    const btn = box.querySelector<HTMLButtonElement>("[data-wc-submit]")!;
+    const deptEl = box.querySelector<HTMLSelectElement>("#wc-dept")!;
+    const deliveryEl = box.querySelector<HTMLSelectElement>("#wc-delivery")!;
+    const notesEl = box.querySelector<HTMLInputElement>("#wc-notes")!;
+
+    const buildBrief = () => {
+      const dept = departments.find((d) => d.id === deptEl.value) ?? departments[0];
+      const del = deliveryOptions.find((o) => o.id === deliveryEl.value) ?? deliveryOptions[0];
+      const notes = notesEl.value.trim();
+
+      const lines = [
+        `Department: ${dept.title}`,
+        `Delivery method: ${del.label}`,
+        `Published delivery charge: ${del.costLabel}`,
+        del.detail,
+        notes ? `Details: ${notes}` : "",
+      ].filter(Boolean);
+
+      return {
+        subject: `Whytes of Crossgar enquiry: ${dept.title} (${del.costLabel})`,
+        body: lines.join("\n"),
+      };
+    };
+
+    const sync = () => {
+      const brief = buildBrief();
+      out.textContent = brief.body;
+      return brief;
+    };
+
+    box.addEventListener("change", sync);
+    box.addEventListener("input", sync);
+
+    btn.addEventListener("click", () => {
+      const brief = sync();
+      const ev = new CustomEvent("mm:enquiry", {
+        cancelable: true,
+        detail: {
+          to: business.email,
+          subject: brief.subject,
+          body: brief.body,
+          label: "Send showroom enquiry",
+        },
+      });
+      if (window.dispatchEvent(ev)) {
+        out.textContent = `${brief.body}\n\nReady to email ${business.email} or call ${business.phone}.`;
+      }
+    });
+
+    sync();
+  </script>
+</ConceptLayout>

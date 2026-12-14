@@ -1,0 +1,398 @@
+---
+import ConceptLayout from "../_shell/ConceptLayout.astro";
+import LocalAreaMap from "../_shell/LocalAreaMap.astro";
+import {
+  business,
+  farmServices,
+  healthPlans,
+  mvImages,
+  mvMapMarkers,
+  practiceHighlights,
+  routineFees,
+} from "./content";
+import "./styles.css";
+---
+
+<ConceptLayout
+  title="Mourne Veterinary Clinic | 24/7 Pet & Farm Vets on Newcastle Road, Kilkeel"
+  slug="mourne-veterinary-clinic"
+  bodyClass="concept-page mv-page"
+  businessName={business.name}
+  town={business.town}
+  fontHref="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@600;700;800&family=Inter:wght@400;500;600;700&display=swap"
+  bannerNote="AI-generated editorial illustrations of a sunlit Kilkeel veterinary consultation room and County Down pastures beneath the Mourne Mountains. Newcastle Road address, telephone 028 4176 2537, routine clinic hours, 24/7 in-house emergency cover, 15-minute consultations, published consultation/vaccination/dental/Pet Health Plan fees and beef, dairy, sheep and smallholder farm services are verified; appointments and farm visits are confirmed directly by Mourne Veterinary Clinic."
+>
+  <header class="mv-header">
+    <div class="mv-wrap mv-header-inner">
+      <a href="#top" class="mv-brand">
+        <strong>{business.name}</strong>
+        <span>Kilkeel, County Down</span>
+      </a>
+      <nav class="mv-nav" aria-label="Primary">
+        <a href="#fees">Pet Care &amp; Fees</a>
+        <a href="#planner">Plan &amp; Call Brief</a>
+        <a href="#farm">Farm Services</a>
+        <a href="#visit">Kilkeel Clinic</a>
+      </nav>
+      <div class="mv-header-actions">
+        <a class="mv-phone-link" href={business.phoneHref}>{business.phone}</a>
+        <a class="mv-header-cta" href="#planner">Prepare a call</a>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="mv-hero" aria-label="Mourne Veterinary Clinic">
+      <div class="mv-wrap">
+        <div class="mv-hero-head">
+          <h1>
+            Kilkeel pet &amp; farm vets
+            <br />
+            <mark>on call 24/7.</mark>
+          </h1>
+          <p class="mv-hero-lead">
+            Mixed veterinary practice on Newcastle Road with 15-minute consultations, on-site
+            surgery and lab diagnostics, and round-the-clock farm and companion emergency cover.
+          </p>
+          <a class="mv-btn-primary" href="#planner">Check fees &amp; prepare a call</a>
+        </div>
+
+        <figure class="mv-hero-figure">
+          <picture>
+            <source
+              type="image/webp"
+              srcset={`${mvImages.hero.webp640} 640w, ${mvImages.hero.webp1265} 1265w`}
+              sizes="(max-width: 1220px) 100vw, 1220px"
+            />
+            <img
+              src={mvImages.hero.jpg}
+              width="1600"
+              height="900"
+              alt={mvImages.hero.alt}
+              loading="eager"
+              fetchpriority="high"
+            />
+          </picture>
+          <figcaption>{mvImages.hero.caption}</figcaption>
+        </figure>
+      </div>
+
+      <div class="mv-ribbon">
+        <div class="mv-wrap">
+          <ul class="mv-ribbon-list">
+            {practiceHighlights.map((item) => (
+              <li>{item}</li>
+            ))}
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="mv-band" id="fees">
+      <div class="mv-wrap">
+        <div class="mv-section-head">
+          <h2>Transparent small-animal fees and on-site diagnostics.</h2>
+          <p>
+            Every pet appointment runs for 15 minutes as standard, backed by on-site digital X-ray,
+            biochemistry, haematology and surgical theatre so patients rarely need transfer to a
+            distant branch.
+          </p>
+        </div>
+
+        <div class="mv-fees-grid">
+          {routineFees.map((fee) => (
+            <article class="mv-fee-row">
+              <div class="mv-fee-top">
+                <h3>{fee.label}</h3>
+                <span class="mv-fee-price">{fee.priceLabel}</span>
+              </div>
+              <p>{fee.detail}</p>
+            </article>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <section class="mv-band mv-band-sage" id="planner">
+      <div class="mv-wrap">
+        <div class="mv-section-head">
+          <h2>Price a routine visit, Pet Health Plan or farm call before ringing Kilkeel.</h2>
+          <p>
+            Use our fee guide to check published small-animal prices, compare monthly Pet Health
+            Plan tiers or note a farm ambulatory visit, then prepare a call brief for{" "}
+            {business.phone}.
+          </p>
+        </div>
+
+        <div class="mv-planner" data-mv-tool>
+          <div>
+            <fieldset class="mv-field-group">
+              <legend>Care route</legend>
+              <div class="mv-segment">
+                <label>
+                  <input type="radio" name="mv-mode" value="routine" checked />
+                  <span>Pet Visit &amp; Fees</span>
+                </label>
+                <label>
+                  <input type="radio" name="mv-mode" value="plan" />
+                  <span>Pet Health Plan</span>
+                </label>
+                <label>
+                  <input type="radio" name="mv-mode" value="farm" />
+                  <span>Farm Callout</span>
+                </label>
+              </div>
+            </fieldset>
+
+            <div data-mv-routine-wrap>
+              <label class="mv-label" for="mv-fee-select">Routine service</label>
+              <select id="mv-fee-select" class="mv-select">
+                {routineFees.map((f) => (
+                  <option value={f.id}>
+                    {f.label} ({f.priceLabel})
+                  </option>
+                ))}
+              </select>
+            </div>
+
+            <div data-mv-plan-wrap hidden>
+              <label class="mv-label" for="mv-plan-select">Pet Health Plan tier (monthly)</label>
+              <select id="mv-plan-select" class="mv-select">
+                {healthPlans.map((p) => (
+                  <option value={p.id}>
+                    {p.label} — £{p.monthly.toFixed(2)} / month
+                  </option>
+                ))}
+              </select>
+            </div>
+
+            <div data-mv-farm-wrap hidden>
+              <label class="mv-label" for="mv-farm-select">Farm department</label>
+              <select id="mv-farm-select" class="mv-select">
+                {farmServices.map((s) => (
+                  <option value={s.id}>{s.title}</option>
+                ))}
+              </select>
+            </div>
+
+            <div>
+              <label class="mv-label" for="mv-notes">Pet or herd details</label>
+              <input
+                id="mv-notes"
+                class="mv-input"
+                type="text"
+                placeholder="e.g. Border collie annual booster or Saturday morning check-up"
+              />
+            </div>
+          </div>
+
+          <div class="mv-summary-box">
+            <div>
+              <h3>Kilkeel clinic call brief</h3>
+              <output class="mv-output" aria-live="polite"></output>
+            </div>
+            <button type="button" class="mv-btn-primary" data-mv-submit>
+              Prepare clinic call brief
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="mv-band" id="farm">
+      <div class="mv-wrap">
+        <div class="mv-section-head">
+          <h2>Dedicated mixed practitioners serving Mourne farms day and night.</h2>
+          <p>
+            Every vet on our out-of-hours rota is a genuine mixed practitioner equipped to handle
+            both large-animal and companion emergencies 365 days a year.
+          </p>
+        </div>
+
+        <div class="mv-farm-grid">
+          <figure class="mv-detail-figure">
+            <picture>
+              <source
+                type="image/webp"
+                srcset={`${mvImages.detail.webp640} 640w, ${mvImages.detail.webp1265} 1265w`}
+                sizes="(max-width: 920px) 100vw, 46vw"
+              />
+              <img
+                src={mvImages.detail.jpg}
+                width="1600"
+                height="1200"
+                alt={mvImages.detail.alt}
+                loading="lazy"
+              />
+            </picture>
+            <figcaption>{mvImages.detail.caption}</figcaption>
+          </figure>
+
+          <div class="mv-farm-list">
+            {farmServices.map((svc) => (
+              <article class="mv-farm-card">
+                <h3>{svc.title}</h3>
+                <p>{svc.body}</p>
+              </article>
+            ))}
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="mv-band mv-band-sage" id="visit">
+      <div class="mv-wrap">
+        <div class="mv-section-head">
+          <h2>Find us on Newcastle Road, Kilkeel.</h2>
+          <p>
+            Easy access from Kilkeel town, Annalong, Atticall and Cranfield, with front-of-house
+            veterinary advice and round-the-clock emergency response.
+          </p>
+        </div>
+
+        <div class="mv-visit-grid">
+          <LocalAreaMap
+            id="mv-map"
+            businessName={business.name}
+            address={business.address}
+            lon={business.lon}
+            lat={business.lat}
+            spanKm={14}
+            markers={mvMapMarkers}
+            kicker="Kilkeel & Mourne Coast"
+            caption="2 Newcastle Road serves pets and working farms across Kilkeel, Annalong and the Mourne valleys."
+          />
+
+          <dl class="mv-dl">
+            <div>
+              <dt>Address</dt>
+              <dd>{business.address}</dd>
+            </div>
+            <div>
+              <dt>Clinic &amp; 24/7 Emergency Line</dt>
+              <dd>
+                <a href={business.phoneHref}>{business.phone}</a>
+              </dd>
+            </div>
+            <div>
+              <dt>Opening Times</dt>
+              <dd>Monday – Friday 9:00am – 6:00pm · Saturday 9:00am – 12:00pm (24/7 emergency cover)</dd>
+            </div>
+            <div>
+              <dt>Out-of-Hours Consultations</dt>
+              <dd>6pm – 10pm £84.00 · 10pm – 6am £140.00 (registered practice clients)</dd>
+            </div>
+            <div>
+              <dt>Website</dt>
+              <dd>
+                <a href={business.website}>{business.websiteLabel} →</a>
+              </dd>
+            </div>
+          </dl>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="mv-footer" id="contact">
+    <div class="mv-wrap mv-footer-inner">
+      <div>
+        <h3>{business.name}</h3>
+        <p>{business.address}</p>
+      </div>
+      <div class="mv-footer-links">
+        <a href={business.phoneHref}>Telephone: {business.phone}</a>
+        <a href={business.website}>{business.websiteLabel} →</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    import { business, farmServices, healthPlans, routineFees } from "./content";
+
+    const box = document.querySelector<HTMLElement>("[data-mv-tool]")!;
+    const out = box.querySelector<HTMLElement>("output")!;
+    const btn = box.querySelector<HTMLButtonElement>("[data-mv-submit]")!;
+    const routineWrap = box.querySelector<HTMLElement>("[data-mv-routine-wrap]")!;
+    const planWrap = box.querySelector<HTMLElement>("[data-mv-plan-wrap]")!;
+    const farmWrap = box.querySelector<HTMLElement>("[data-mv-farm-wrap]")!;
+    const feeSelect = box.querySelector<HTMLSelectElement>("#mv-fee-select")!;
+    const planSelect = box.querySelector<HTMLSelectElement>("#mv-plan-select")!;
+    const farmSelect = box.querySelector<HTMLSelectElement>("#mv-farm-select")!;
+    const notesEl = box.querySelector<HTMLInputElement>("#mv-notes")!;
+
+    const buildBrief = () => {
+      const mode =
+        box.querySelector<HTMLInputElement>('input[name="mv-mode"]:checked')?.value ?? "routine";
+      routineWrap.hidden = mode !== "routine";
+      planWrap.hidden = mode !== "plan";
+      farmWrap.hidden = mode !== "farm";
+
+      const notes = notesEl.value.trim();
+      let lines: string[] = [];
+      let subject = "";
+
+      if (mode === "plan") {
+        const plan = healthPlans.find((p) => p.id === planSelect.value) ?? healthPlans[2];
+        subject = `Mourne Veterinary Clinic Pet Health Plan: ${plan.label}`;
+        lines = [
+          `Pet Health Plan: ${plan.label}`,
+          `Published monthly cost: £${plan.monthly.toFixed(2)} / month`,
+          `Includes: ${plan.note}`,
+          notes ? `Notes: ${notes}` : "",
+          `Telephone ${business.phone} to register your pet and set up your plan.`,
+        ].filter(Boolean);
+      } else if (mode === "farm") {
+        const svc = farmServices.find((s) => s.id === farmSelect.value) ?? farmServices[0];
+        subject = `Mourne Veterinary Clinic Farm Callout: ${svc.title}`;
+        lines = [
+          `Farm Department: ${svc.title}`,
+          svc.body,
+          "24-hour ambulatory farm cover across Kilkeel and County Down.",
+          notes ? `Notes: ${notes}` : "",
+          `Telephone ${business.phone} directly for routine or urgent farm visits.`,
+        ].filter(Boolean);
+      } else {
+        const fee = routineFees.find((f) => f.id === feeSelect.value) ?? routineFees[0];
+        subject = `Mourne Veterinary Clinic Appointment: ${fee.label}`;
+        lines = [
+          `Service: ${fee.label}`,
+          `Published guide fee: ${fee.priceLabel}`,
+          fee.detail,
+          notes ? `Notes: ${notes}` : "",
+          `Hours: ${business.hoursSummary}. Telephone ${business.phone}.`,
+        ].filter(Boolean);
+      }
+
+      return { subject, body: lines.join("\n") };
+    };
+
+    const sync = () => {
+      const brief = buildBrief();
+      out.textContent = brief.body;
+      return brief;
+    };
+
+    box.addEventListener("change", sync);
+    box.addEventListener("input", sync);
+
+    btn.addEventListener("click", () => {
+      const brief = sync();
+      const ev = new CustomEvent("mm:enquiry", {
+        cancelable: true,
+        detail: {
+          to: "",
+          url: business.phoneHref,
+          subject: brief.subject,
+          body: brief.body,
+          label: "Call Mourne Veterinary Clinic",
+        },
+      });
+      if (window.dispatchEvent(ev)) {
+        out.textContent = `${brief.body}\n\nCall ${business.phone} to speak with the Kilkeel team.`;
+      }
+    });
+
+    sync();
+  </script>
+</ConceptLayout>

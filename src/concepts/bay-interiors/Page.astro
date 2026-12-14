@@ -1,0 +1,333 @@
+---
+import ConceptLayout from "../_shell/ConceptLayout.astro";
+import LocalAreaMap from "../_shell/LocalAreaMap.astro";
+import {
+  biImages,
+  biMapMarkers,
+  business,
+  collections,
+  showroomHighlights,
+} from "./content";
+import "./styles.css";
+---
+
+<ConceptLayout
+  title="Bay Interiors | Furniture & Custom Upholstery Showroom at 13 Seaview, Warrenpoint"
+  slug="bay-interiors"
+  bodyClass="concept-page bi-page"
+  businessName={business.name}
+  town={business.town}
+  fontHref="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+  bannerNote="AI-generated editorial illustrations of a sunlit Warrenpoint coastal interiors showroom and an upholstery swatch consultation table. 13 Seaview address, telephone 028 4177 4074, email info@bay-interiors.com, over 30 years' family-run experience, showroom departments, Custom Irish Upholstery, Fama Spanish Upholstery and Delaney, Marsden and Faversham collections are verified; stock availability, lead times and current promotions are confirmed directly by Bay Interiors."
+>
+  <header class="bi-header">
+    <div class="bi-wrap bi-header-inner">
+      <a href="#top" class="bi-brand">
+        <strong>{business.name}</strong>
+        <span>13 Seaview, Warrenpoint</span>
+      </a>
+      <nav class="bi-nav" aria-label="Primary">
+        <a href="#collections">Collections</a>
+        <a href="#consultation">Showroom Advice</a>
+        <a href="#visit">Warrenpoint Map</a>
+      </nav>
+      <div class="bi-header-actions">
+        <a class="bi-phone-link" href={business.phoneHref}>{business.phone}</a>
+        <a class="bi-header-cta" href="#consultation">Plan a visit</a>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="bi-hero" aria-label="Bay Interiors">
+      <div class="bi-hero-stage">
+        <figure class="bi-hero-plate">
+          <picture>
+            <source
+              type="image/webp"
+              srcset={`${biImages.hero.webp640} 640w, ${biImages.hero.webp1265} 1265w`}
+              sizes="100vw"
+            />
+            <img
+              src={biImages.hero.jpg}
+              width="1600"
+              height="900"
+              alt={biImages.hero.alt}
+              loading="eager"
+              fetchpriority="high"
+            />
+          </picture>
+          <figcaption>{biImages.hero.caption}</figcaption>
+        </figure>
+
+        <div class="bi-wrap bi-hero-overlay">
+          <div class="bi-hero-copy">
+            <h1>
+              Rooms shaped for
+              <br />
+              <em>living well.</em>
+            </h1>
+            <p class="bi-hero-lead">
+              Thoughtfully chosen furniture, Custom Irish Upholstery and Fama Spanish seating with
+              personal showroom advice at 13 Seaview, Warrenpoint.
+            </p>
+            <a class="bi-btn-primary" href="#consultation">Arrange showroom advice</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="bi-ribbon">
+        <div class="bi-wrap">
+          <ul class="bi-ribbon-list">
+            {showroomHighlights.map((item) => (
+              <li>{item}</li>
+            ))}
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="bi-band" id="collections">
+      <div class="bi-wrap">
+        <div class="bi-section-head">
+          <h2>Find a coherent thread from the living room to the bedroom.</h2>
+          <p>
+            Drawing on over thirty years of family experience, our Warrenpoint team pairs custom
+            upholstery and heritage timber collections with lighting, rugs and in-store artwork.
+          </p>
+        </div>
+
+        <div class="bi-col-layout">
+          <div class="bi-col-list">
+            {collections.map((col) => (
+              <article class="bi-col-card">
+                <div class="bi-col-top">
+                  <h3>{col.title}</h3>
+                  <span class="bi-col-accent">{col.accent}</span>
+                </div>
+                <p>{col.summary}</p>
+              </article>
+            ))}
+          </div>
+
+          <figure class="bi-detail-figure">
+            <picture>
+              <source
+                type="image/webp"
+                srcset={`${biImages.detail.webp640} 640w, ${biImages.detail.webp1265} 1265w`}
+                sizes="(max-width: 920px) 100vw, 44vw"
+              />
+              <img
+                src={biImages.detail.jpg}
+                width="1600"
+                height="1200"
+                alt={biImages.detail.alt}
+                loading="lazy"
+              />
+            </picture>
+            <figcaption>{biImages.detail.caption}</figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <section class="bi-band bi-band-mist" id="consultation">
+      <div class="bi-wrap">
+        <div class="bi-section-head">
+          <h2>Prepare a Warrenpoint showroom brief or upholstery enquiry.</h2>
+          <p>
+            Tell our showroom team which room or range you are exploring so we can pull fabric
+            books, check stock availability or talk through delivery and payment options.
+          </p>
+        </div>
+
+        <div class="bi-planner" data-bi-tool>
+          <div>
+            <div>
+              <label class="bi-label" for="bi-dept">Department</label>
+              <select id="bi-dept" class="bi-select">
+                {collections.map((c) => (
+                  <option value={c.title}>
+                    {c.title} ({c.accent})
+                  </option>
+                ))}
+              </select>
+            </div>
+
+            <div>
+              <label class="bi-label" for="bi-range">Range or upholstery focus</label>
+              <select id="bi-range" class="bi-select">
+                <option value="Custom Irish Upholstery">Custom Irish Upholstery</option>
+                <option value="Fama Spanish Upholstery">Fama Spanish Upholstery</option>
+                <option value="Delaney Collection">Delaney Collection</option>
+                <option value="Marsden Collection">Marsden Collection</option>
+                <option value="Faversham Collection">Faversham Collection</option>
+                <option value="Lamps, Rugs, Cushions & Gift Vouchers">Lamps, Rugs, Cushions &amp; Gift Vouchers</option>
+              </select>
+            </div>
+
+            <div class="bi-checks">
+              <label class="bi-check">
+                <input id="bi-swatches" type="checkbox" checked />
+                <span>Looking to compare upholstery fabric swatches in-store</span>
+              </label>
+              <label class="bi-check">
+                <input id="bi-delivery" type="checkbox" />
+                <span>Ask about local delivery and showroom payment options</span>
+              </label>
+            </div>
+
+            <div>
+              <label class="bi-label" for="bi-notes">Room dimensions, colour palette or pieces</label>
+              <input
+                id="bi-notes"
+                class="bi-input"
+                type="text"
+                placeholder="e.g. Corner sofa in oatmeal linen for a 4.2m bay window wall"
+              />
+            </div>
+          </div>
+
+          <div class="bi-summary-box">
+            <div>
+              <h3>Showroom consultation note</h3>
+              <output class="bi-output" aria-live="polite"></output>
+            </div>
+            <button type="button" class="bi-btn-primary" data-bi-submit>
+              Draft showroom enquiry
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="bi-band" id="visit">
+      <div class="bi-wrap">
+        <div class="bi-section-head">
+          <h2>At home at 13 Seaview, Warrenpoint.</h2>
+          <p>
+            Overlooking Carlingford Lough in Warrenpoint — six minutes from Rostrevor and twelve
+            minutes from Newry.
+          </p>
+        </div>
+
+        <div class="bi-visit-grid">
+          <LocalAreaMap
+            id="bi-map"
+            businessName={business.name}
+            address={business.address}
+            lon={business.lon}
+            lat={business.lat}
+            spanKm={14}
+            markers={biMapMarkers}
+            kicker="Warrenpoint & Carlingford Lough"
+            caption="13 Seaview sits directly along the Warrenpoint waterfront overlooking Carlingford Lough."
+          />
+
+          <dl class="bi-dl">
+            <div>
+              <dt>Showroom Address</dt>
+              <dd>{business.address}</dd>
+            </div>
+            <div>
+              <dt>Telephone</dt>
+              <dd>
+                <a href={business.phoneHref}>{business.phone}</a>
+              </dd>
+            </div>
+            <div>
+              <dt>Email</dt>
+              <dd>
+                <a href={business.emailHref}>{business.email}</a>
+              </dd>
+            </div>
+            <div>
+              <dt>Services</dt>
+              <dd>Personal showroom guidance, bespoke fabric swatches, delivery &amp; gift vouchers</dd>
+            </div>
+            <div>
+              <dt>Website</dt>
+              <dd>
+                <a href={business.website}>{business.websiteLabel} →</a>
+              </dd>
+            </div>
+          </dl>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="bi-footer" id="contact">
+    <div class="bi-wrap bi-footer-inner">
+      <div>
+        <h3>{business.name}</h3>
+        <p>{business.address}</p>
+      </div>
+      <div class="bi-footer-links">
+        <a href={business.phoneHref}>{business.phone}</a>
+        <a href={business.emailHref}>{business.email}</a>
+        <a href={business.website}>{business.websiteLabel} →</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    import { business } from "./content";
+
+    const box = document.querySelector<HTMLElement>("[data-bi-tool]")!;
+    const out = box.querySelector<HTMLElement>("output")!;
+    const btn = box.querySelector<HTMLButtonElement>("[data-bi-submit]")!;
+    const deptEl = box.querySelector<HTMLSelectElement>("#bi-dept")!;
+    const rangeEl = box.querySelector<HTMLSelectElement>("#bi-range")!;
+    const swatchesEl = box.querySelector<HTMLInputElement>("#bi-swatches")!;
+    const deliveryEl = box.querySelector<HTMLInputElement>("#bi-delivery")!;
+    const notesEl = box.querySelector<HTMLInputElement>("#bi-notes")!;
+
+    const buildBrief = () => {
+      const extras: string[] = [];
+      if (swatchesEl.checked) extras.push("Compare upholstery swatches in Warrenpoint showroom");
+      if (deliveryEl.checked) extras.push("Check delivery & payment options");
+      const notes = notesEl.value.trim();
+
+      const lines = [
+        `Department: ${deptEl.value}`,
+        `Range focus: ${rangeEl.value}`,
+        extras.length > 0 ? `Showroom requests: ${extras.join("; ")}` : "",
+        notes ? `Room notes: ${notes}` : "",
+        `Showroom: 13 Seaview, Warrenpoint · Tel ${business.phone}.`,
+      ].filter(Boolean);
+
+      return {
+        subject: `Bay Interiors enquiry: ${rangeEl.value}`,
+        body: lines.join("\n"),
+      };
+    };
+
+    const sync = () => {
+      const brief = buildBrief();
+      out.textContent = brief.body;
+      return brief;
+    };
+
+    box.addEventListener("change", sync);
+    box.addEventListener("input", sync);
+
+    btn.addEventListener("click", () => {
+      const brief = sync();
+      const ev = new CustomEvent("mm:enquiry", {
+        cancelable: true,
+        detail: {
+          to: business.email,
+          subject: brief.subject,
+          body: brief.body,
+          label: "Send showroom enquiry",
+        },
+      });
+      if (window.dispatchEvent(ev)) {
+        out.textContent = `${brief.body}\n\nReady to email ${business.email} or call ${business.phone}.`;
+      }
+    });
+
+    sync();
+  </script>
+</ConceptLayout>
