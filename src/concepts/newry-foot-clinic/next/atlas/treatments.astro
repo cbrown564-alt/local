@@ -1,0 +1,99 @@
+---
+/* The Atlas — treatments and fees. One page, anchored: a priced index that
+   stays in view on the left, and each treatment written out on the right. */
+import AtlasShell from "./AtlasShell.astro";
+import { FEES, SURGERY_QA, treatment } from "../clinic-data";
+
+const items = FEES.map((f) => ({ fee: f, detail: treatment(f.id) }));
+---
+
+<AtlasShell
+  title="Treatments and 2026 fees | Newry Foot Clinic"
+  activePage="treatments"
+  bannerNote="Treatments and fees are as published by the clinic on 9 December 2026."
+  requestHeading="Request a treatment."
+>
+  <section class="na-page-head" aria-labelledby="na-h1">
+    <div class="na-wrap">
+      <h1 class="na-h1 na-h1-page" id="na-h1">Treatments and <mark>fees.</mark></h1>
+      <p class="na-lead">
+        Every treatment we offer and every price we charge in 2026. If you are not sure which
+        one you need, start with an initial assessment.
+      </p>
+    </div>
+  </section>
+
+  <section class="na-treat" aria-label="Treatments">
+    <div class="na-wrap na-treat-grid">
+      <nav class="na-index" aria-label="Treatments on this page">
+        <ol>
+          {items.map(({ fee }) => (
+            <li>
+              <a href={`#${fee.id}`}>
+                <span>{fee.name}</span>
+                <i aria-hidden="true"></i>
+                <b>{fee.from ? "from " : ""}{fee.price}</b>
+              </a>
+            </li>
+          ))}
+        </ol>
+      </nav>
+
+      <div class="na-treat-list">
+        {items.map(({ fee, detail }, i) => (
+          <article class="na-treat-item" id={fee.id} aria-labelledby={`na-t-${fee.id}`}>
+            <header class="na-treat-head">
+              <span class="na-treat-n" aria-hidden="true">{String(i + 1).padStart(2, "0")}</span>
+              <h2 id={`na-t-${fee.id}`}>{fee.name}</h2>
+              <p class="na-treat-price">{fee.from ? "from " : ""}{fee.price}</p>
+            </header>
+
+            {detail.body.map((p) => <p>{p}</p>)}
+
+            {detail.goodFor && (
+              <div class="na-treat-for">
+                <h3>Often used for</h3>
+                <ul class="na-focus">
+                  {detail.goodFor.map((g) => <li>{g}</li>)}
+                </ul>
+              </div>
+            )}
+
+            {detail.know && (
+              <ul class="na-know">
+                {detail.know.map((k) => <li>{k}</li>)}
+              </ul>
+            )}
+
+            {detail.prices && (
+              <dl class="na-prices">
+                {detail.prices.map((p) => (
+                  <div>
+                    <dt>{p.label}</dt>
+                    <dd>{p.price}</dd>
+                  </div>
+                ))}
+              </dl>
+            )}
+
+            {fee.id === "surgery" && (
+              <dl class="na-qa">
+                {SURGERY_QA.map((s) => (
+                  <div>
+                    <dt>{s.q}</dt>
+                    <dd>{s.a}</dd>
+                  </div>
+                ))}
+              </dl>
+            )}
+
+            <p class="na-treat-actions">
+              <a class="na-btn" href="#request" data-request={fee.option}>Request this</a>
+              {detail.more && <a class="na-link" href={detail.more.href}>{detail.more.label}</a>}
+            </p>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+</AtlasShell>

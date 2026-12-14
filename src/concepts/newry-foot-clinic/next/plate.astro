@@ -1,0 +1,353 @@
+---
+/* Direction A — "The Plate". The clinic's own instrument is the art
+   direction: a Footscan® pressure reading, drawn live, on a dark plate. Leads
+   with gait analysis and orthotics, the highest-value work the clinic does. */
+import ConceptLayout from "../../_shell/ConceptLayout.astro";
+import FootFinder from "./FootFinder.astro";
+import RequestForm from "./RequestForm.astro";
+import { ACCESS, CLINIC, FEES, GAIT_STEPS, PHITS_FACTS, TEAM, fee } from "./clinic-data";
+import { FOOT_LENGTH, contourPath, fieldAt, insoleAt, silhouetteAt } from "./foot-field";
+import "./plate.css";
+
+const fontHref =
+  "https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@400;500&display=swap";
+
+const L = FOOT_LENGTH * 100;
+const insole = contourPath(insoleAt, 0.5);
+/* An insole is reinforced under the ball and heel, not under each toe. */
+const underfoot = (x: number, y: number) => (y > 0.45 ? fieldAt(x, y) : 0);
+const loaded = contourPath(underfoot, 0.47);
+const peak = contourPath(underfoot, 0.86);
+
+/* Printed-lattice hatch: two families of lines, clipped to the insole. */
+const hatch = (gap: number) => {
+  let d = "";
+  for (let c = -L; c < L + 140; c += gap) {
+    d += `M${-14} ${c.toFixed(1)}L${114} ${(c + 128 * 0.72).toFixed(1)}`;
+    d += `M${-14} ${(c + 128 * 0.72).toFixed(1)}L${114} ${c.toFixed(1)}`;
+  }
+  return d;
+};
+
+const stance = [
+  {
+    id: "land",
+    at: "0–20%",
+    title: "Landing",
+    body: "Heel strike. A heavy or uneven landing is where heel pain and plantar fasciitis often begin.",
+    fee: fee("shockwave"),
+    cta: "Shockwave therapy",
+  },
+  {
+    id: "carry",
+    at: "20–60%",
+    title: "Carrying",
+    body: "Mid-stance. Your arch takes your full weight. We read how far it drops and how long it stays loaded.",
+    fee: fee("gait"),
+    cta: "Gait analysis",
+  },
+  {
+    id: "push",
+    at: "60–100%",
+    title: "Pushing off",
+    body: "Toe-off. Pressure moves to the ball of the foot and the big toe. Where it stays high, hard skin and corns keep coming back.",
+    fee: fee("routine"),
+    cta: "Routine podiatry",
+  },
+];
+---
+
+<ConceptLayout
+  title="Newry Foot Clinic: Gait Analysis, Orthotics and Podiatry, Newry"
+  slug="newry-foot-clinic"
+  bodyClass="concept-page concept-nfc-plate"
+  businessName="Newry Foot Clinic"
+  town="Newry"
+  fontHref={fontHref}
+  bannerNote="Direction A of three: The Plate. The moving pressure reading is a drawn illustration of a Footscan plate, not a patient recording. Fees, hours and team are as published by the clinic on 9 December 2026."
+>
+  <header class="np-header">
+    <div class="np-header-inner">
+      <a class="np-brand" href="#top">Newry Foot Clinic</a>
+      <nav class="np-nav" aria-label="Primary">
+        <a href="#gait">Gait analysis</a>
+        <a href="#orthotics">Orthotics</a>
+        <a href="#find">Where it hurts</a>
+        <a href="#fees">Fees</a>
+        <a href="#team">Team</a>
+      </nav>
+      <div class="np-header-actions">
+        <a class="np-tel" href={CLINIC.phoneHref}>{CLINIC.phone}</a>
+        <a class="np-cta" href="#request">Request appointment</a>
+      </div>
+    </div>
+  </header>
+
+  <main id="top" class="np-main">
+    <section class="np-hero" aria-labelledby="np-h1">
+      <div class="np-hero-plate" aria-hidden="true">
+        <svg class="np-hero-fallback" viewBox={`-80 -20 300 ${L + 40}`} focusable="false">
+          <path d={contourPath(silhouetteAt, 0.13, { mirror: true, ox: -70, oy: 26 })}></path>
+          <path d={contourPath(silhouetteAt, 0.13, { ox: 70 })}></path>
+        </svg>
+        <canvas class="np-canvas" data-np-walk></canvas>
+        <p class="np-readout np-readout-l"><span>L</span><b data-np-read="0">Heel strike</b></p>
+        <p class="np-readout np-readout-r"><span>R</span><b data-np-read="1">Swing</b></p>
+      </div>
+
+      <div class="np-wrap np-hero-inner">
+        <h1 class="np-h1" id="np-h1">See how you<br />really <mark>walk.</mark></h1>
+        <p class="np-lead">
+          Our Footscan® plate reads the pressure under every part of your foot, through every
+          step. Three HCPC-registered podiatrists turn that reading into a plan.
+        </p>
+        <div class="np-actions">
+          <a class="np-btn" href="#request" data-request={fee("gait").option}>Book gait analysis · £70</a>
+          <a class="np-btn np-btn-ghost" href="#find">Where does it hurt?</a>
+        </div>
+      </div>
+
+      <dl class="np-wrap np-strip">
+        <div><dt>Gait analysis</dt><dd>£70</dd></div>
+        <div><dt>Phits orthotics</dt><dd>from £295</dd></div>
+        <div><dt>Open</dt><dd>Mon–Fri, 9–5</dd></div>
+        <div><dt>Find us</dt><dd>John Mitchel Place</dd></div>
+      </dl>
+    </section>
+
+    <section class="np-stance" id="gait" data-np-stance aria-labelledby="np-stance-h">
+      <div class="np-stance-sticky">
+        <div class="np-wrap np-stance-head">
+          <h2 class="np-h2" id="np-stance-h">One step, read three ways.</h2>
+          <p class="np-sub">
+            A gait analysis takes a detailed history, a clinical examination and a Footscan®
+            reading of how you stand, balance and walk.
+          </p>
+        </div>
+        <div class="np-stance-stage" aria-hidden="true">
+          <canvas class="np-canvas" data-np-scrub></canvas>
+        </div>
+        <ol class="np-wrap np-stance-list">
+          {stance.map((s, i) => (
+            <li class:list={["np-stance-item", i === 0 && "is-on"]} data-np-step={i}>
+              <span class="np-mono">{s.at} of stance</span>
+              <h3>{s.title}</h3>
+              <p>{s.body}</p>
+              <a href="#request" data-request={s.fee.option}>
+                {s.cta} · {s.fee.price}
+              </a>
+            </li>
+          ))}
+        </ol>
+      </div>
+    </section>
+
+    <section class="np-section np-insole" id="orthotics" aria-labelledby="np-insole-h">
+      <div class="np-wrap np-insole-grid">
+        <div class="np-insole-art" aria-hidden="true">
+          <svg viewBox={`-14 -14 128 ${L + 28}`} focusable="false">
+            <defs>
+              <clipPath id="np-clip-sil"><path d={insole}></path></clipPath>
+              <clipPath id="np-clip-load"><path d={loaded}></path></clipPath>
+              <clipPath id="np-clip-peak"><path d={peak}></path></clipPath>
+            </defs>
+            <path class="np-lat np-lat-1" d={hatch(9)} clip-path="url(#np-clip-sil)"></path>
+            <g clip-path="url(#np-clip-sil)">
+              <path class="np-lat np-lat-2" d={hatch(4.5)} clip-path="url(#np-clip-load)"></path>
+              <path class="np-lat np-lat-3" d={hatch(2.25)} clip-path="url(#np-clip-peak)"></path>
+            </g>
+            <path class="np-lat-edge" d={insole}></path>
+          </svg>
+        </div>
+        <div class="np-insole-copy">
+          <h2 class="np-h2" id="np-insole-h">From your reading to an insole printed for you.</h2>
+          <p class="np-sub">
+            Phits orthotics are 3D-printed from the dynamic data in your own Footscan®, with
+            support and cushioning placed where your reading says you need it.
+          </p>
+          <ol class="np-steps">
+            {GAIT_STEPS.map((s, i) => (
+              <li>
+                <span class="np-mono">{String(i + 1).padStart(2, "0")}</span>
+                <div>
+                  <h3>{s.title}</h3>
+                  <p>{s.detail}</p>
+                </div>
+              </li>
+            ))}
+          </ol>
+          <dl class="np-facts">
+            {PHITS_FACTS.map((f) => (
+              <div>
+                <dt>{f.figure}</dt>
+                <dd>{f.label}</dd>
+              </div>
+            ))}
+          </dl>
+          <a class="np-btn" href="#request" data-request={fee("phits").option}>
+            Ask about Phits orthotics · from £295
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <section class="np-section np-find" id="find" aria-labelledby="np-find-h">
+      <div class="np-wrap">
+        <h2 class="np-h2" id="np-find-h">Not here for gait analysis? Start where it hurts.</h2>
+        <p class="np-sub">Choose the part of your foot. You'll see what it often is, what we do and what it costs.</p>
+        <FootFinder id="np-finder" />
+      </div>
+    </section>
+
+    <section class="np-section np-fees" id="fees" aria-labelledby="np-fees-h">
+      <div class="np-wrap">
+        <h2 class="np-h2" id="np-fees-h">2026 fees, in full.</h2>
+        <ul class="np-fee-list">
+          {FEES.map((f) => (
+            <li>
+              <h3>{f.name}</h3>
+              <p>{f.note}</p>
+              <span class="np-price">{f.from && <small>from</small>}{f.price}</span>
+              <a href="#request" data-request={f.option} aria-label={`Request ${f.name}`}>Request</a>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </section>
+
+    <section class="np-section np-team" id="team" aria-labelledby="np-team-h">
+      <div class="np-wrap">
+        <h2 class="np-h2" id="np-team-h">Three podiatrists. All HCPC registered.</h2>
+        <ul class="np-team-list">
+          {TEAM.map((t) => (
+            <li>
+              <span class="np-mono">{t.role}</span>
+              <h3>{t.name}</h3>
+              <p class="np-letters">{t.letters}</p>
+              <p>{t.line}</p>
+              <p class="np-focus">{t.focus.join(" · ")}</p>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </section>
+
+    <section class="np-section np-request" id="request" aria-labelledby="np-request-h">
+      <div class="np-wrap np-request-grid">
+        <div>
+          <h2 class="np-h2" id="np-request-h">Request an appointment.</h2>
+          <p class="np-sub">Tell us what you need and when suits. We'll ring you back to confirm a time.</p>
+          <dl class="np-visit">
+            <div><dt>Call</dt><dd><a href={CLINIC.phoneHref}>{CLINIC.phone}</a></dd></div>
+            <div><dt>Find</dt><dd><a href={CLINIC.mapsHref} target="_blank" rel="noopener noreferrer">{CLINIC.address}</a></dd></div>
+            <div><dt>Open</dt><dd>{CLINIC.hours}</dd></div>
+            {ACCESS.slice(0, 3).map((a) => (
+              <div><dt>{a.label}</dt><dd>{a.detail}</dd></div>
+            ))}
+          </dl>
+        </div>
+        <RequestForm />
+      </div>
+    </section>
+  </main>
+
+  <footer class="np-footer">
+    <div class="np-wrap np-footer-inner">
+      <p><strong>Newry Foot Clinic</strong><br />{CLINIC.address}</p>
+      <p>
+        <a href={CLINIC.phoneHref}>{CLINIC.phone}</a><br />
+        <a href={`mailto:${CLINIC.email}`}>{CLINIC.email}</a>
+      </p>
+      <p>{CLINIC.hours}<br />{CLINIC.closed}</p>
+    </div>
+  </footer>
+</ConceptLayout>
+
+<script>
+  import { mountPressurePlate, type PlateHandle } from "../../../site/scripts/pressure-plate";
+
+  const label = (p: number) =>
+    p < 0 ? "Swing" : p < 0.2 ? "Heel strike" : p < 0.6 ? "Mid-stance" : p < 0.9 ? "Push-off" : "Toe-off";
+
+  const walk = document.querySelector<HTMLCanvasElement>("[data-np-walk]");
+  const reads = [...document.querySelectorAll<HTMLElement>("[data-np-read]")];
+  const narrow = window.matchMedia("(max-width: 900px)");
+  let walkPlate: PlateHandle | null = null;
+  let scrubPlate: PlateHandle | null = null;
+
+  const mountWalk = () => {
+    walkPlate?.destroy();
+    if (!walk) return;
+    const last = ["", ""];
+    walkPlate = mountPressurePlate(walk, {
+      mode: "walk",
+      pointer: true,
+      stride: 3.6,
+      feet: narrow.matches
+        ? [
+            { x: 0.3, y: 0.54, size: 0.82, mirror: true, turn: -7, offset: 0 },
+            { x: 0.7, y: 0.46, size: 0.82, turn: 7, offset: 0.5 },
+          ]
+        : [
+            { x: 0.635, y: 0.56, size: 0.66, mirror: true, turn: -7, offset: 0 },
+            { x: 0.835, y: 0.46, size: 0.66, turn: 7, offset: 0.5 },
+          ],
+      onFrame: ({ phase }) => {
+        phase.forEach((p, i) => {
+          const text = label(p);
+          if (text !== last[i] && reads[i]) {
+            last[i] = text;
+            reads[i].textContent = text;
+          }
+        });
+      },
+    });
+  };
+
+  const scrub = document.querySelector<HTMLCanvasElement>("[data-np-scrub]");
+  const mountScrub = () => {
+    scrubPlate?.destroy();
+    if (!scrub) return;
+    scrubPlate = mountPressurePlate(scrub, {
+      mode: "scrub",
+      cell: 12,
+      feet: narrow.matches
+        ? [{ x: 0.5, y: 0.5, size: 2.2, sizeBy: "width" }]
+        : [{ x: 0.5, y: 0.5, size: 0.78, sizeBy: "width", turn: 90 }],
+    });
+    onScroll();
+  };
+
+  const section = document.querySelector<HTMLElement>("[data-np-stance]");
+  const steps = [...document.querySelectorAll<HTMLElement>("[data-np-step]")];
+  const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  let queued = false;
+  function onScroll() {
+    queued = false;
+    if (!section) return;
+    const r = section.getBoundingClientRect();
+    const travel = Math.max(1, r.height - window.innerHeight);
+    const p = Math.max(0, Math.min(1, -r.top / travel));
+    const phase = 0.06 + p * 0.82;
+    scrubPlate?.setPhase(0, phase);
+    const active = phase < 0.24 ? 0 : phase < 0.58 ? 1 : 2;
+    steps.forEach((el, i) => el.classList.toggle("is-on", reduced || i === active));
+  }
+  window.addEventListener(
+    "scroll",
+    () => {
+      if (!queued) {
+        queued = true;
+        requestAnimationFrame(onScroll);
+      }
+    },
+    { passive: true },
+  );
+
+  mountWalk();
+  mountScrub();
+  narrow.addEventListener("change", () => {
+    mountWalk();
+    mountScrub();
+  });
+</script>

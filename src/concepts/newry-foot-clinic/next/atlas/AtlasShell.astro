@@ -1,0 +1,109 @@
+---
+/* Shared frame for the Atlas pages: header with real navigation, the request
+   band every page ends on, and the footer. Each page supplies its own <main>
+   content through the default slot. On small screens the concept shell builds
+   its drawer from the header nav, so there is no second menu here. */
+import ConceptLayout from "../../../_shell/ConceptLayout.astro";
+import RequestForm from "../RequestForm.astro";
+import { ACCESS, ATLAS_NAV, ATLAS_ROUTE, CLINIC, type AtlasPage } from "../clinic-data";
+import "./atlas.css";
+
+interface Props {
+  title: string;
+  activePage: AtlasPage;
+  bannerNote?: string;
+  /** Heading over the request band. */
+  requestHeading?: string;
+}
+
+const {
+  title,
+  activePage,
+  bannerNote = "The foot is a drawn relief, not a medical image, and the guidance beside it is not a diagnosis. Fees, hours and team are as published by the clinic on 9 December 2026.",
+  requestHeading = "Request an appointment.",
+} = Astro.props;
+
+const fontHref =
+  "https://fonts.googleapis.com/css2?family=Gloock&family=Hanken+Grotesk:wght@400;500;600;700&display=swap";
+---
+
+<ConceptLayout
+  title={title}
+  slug="newry-foot-clinic"
+  bodyClass={`concept-page concept-nfc-atlas na-page-${activePage}`}
+  businessName="Newry Foot Clinic"
+  town="Newry"
+  fontHref={fontHref}
+  bannerNote={bannerNote}
+>
+  <header class="na-header">
+    <div class="na-header-inner">
+      <a class="na-brand" href={`${ATLAS_ROUTE}/`} aria-current={activePage === "home" ? "page" : undefined}>
+        <strong>Newry Foot Clinic</strong>
+      </a>
+      <nav class="na-nav" aria-label="Primary">
+        {ATLAS_NAV.map((item) => (
+          <a href={item.href} aria-current={activePage === item.id ? "page" : undefined}>
+            {item.label}
+          </a>
+        ))}
+      </nav>
+      <div class="na-header-actions">
+        <a class="na-tel" href={CLINIC.phoneHref}>{CLINIC.phone}</a>
+        <a class="na-cta" href="#request">Request<span class="na-cta-more"> appointment</span></a>
+      </div>
+    </div>
+  </header>
+
+  <main id="top" class="na-main">
+    <slot />
+
+    <section class="na-section na-visit" id="request" aria-labelledby="na-request-h">
+      <div class="na-wrap na-visit-grid">
+        <div>
+          <h2 class="na-h2" id="na-request-h">{requestHeading}</h2>
+          <p class="na-sub">
+            Tell us what you need and when suits. We reply during clinic hours, or you can call us
+            on <a href={CLINIC.phoneHref}>{CLINIC.phone}</a>.
+          </p>
+          <ul class="na-access">
+            {ACCESS.map((a) => (
+              <li>
+                <strong>{a.label}</strong>
+                <span>{a.detail}</span>
+              </li>
+            ))}
+          </ul>
+          <p class="na-hours">{CLINIC.address}. {CLINIC.hours}.</p>
+        </div>
+        <div class="na-request" id="enquire">
+          <RequestForm askWho />
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="na-footer">
+    <div class="na-wrap na-footer-inner">
+      <div>
+        <p class="na-footer-mark">Newry Foot Clinic</p>
+        <p class="na-footer-reg">
+          Every podiatrist is registered with the Health and Care Professions Council and is a
+          member of the Royal College of Podiatry.
+        </p>
+      </div>
+      <nav class="na-footer-nav" aria-label="Footer">
+        <a href={`${ATLAS_ROUTE}/`}>Where it hurts</a>
+        {ATLAS_NAV.map((item) => <a href={item.href}>{item.label}</a>)}
+      </nav>
+      <p>
+        {CLINIC.street}<br />{CLINIC.town}, {CLINIC.postcode}<br />{CLINIC.hours}
+      </p>
+      <p>
+        <a href={CLINIC.phoneHref}>{CLINIC.phone}</a><br />
+        <a href={`mailto:${CLINIC.email}`}>{CLINIC.email}</a><br />
+        <a href={CLINIC.mapsHref} target="_blank" rel="noopener noreferrer">Directions</a>
+      </p>
+    </div>
+  </footer>
+</ConceptLayout>

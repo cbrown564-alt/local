@@ -1,0 +1,188 @@
+---
+/* The foot as the way in: pick the part that hurts, see what it usually is,
+   what the clinic does about it and what it costs, then request that
+   appointment. The drawn plate is a pointer convenience and is aria-hidden;
+   the numbered buttons beside it are the real control. Skinned per direction
+   through the --ff-* custom properties. */
+import { CLINIC, WHOLE_FOOT, ZONES, fee } from "./clinic-data";
+import { FOOT_LENGTH, contourPath, fieldAt, silhouetteAt } from "./foot-field";
+import "./foot-finder.css";
+
+interface Props {
+  id: string;
+  /** Contour levels drawn inside the foot, low to high. */
+  levels?: number[];
+  requestHref?: string;
+  /** Short caption under the plate, to say which foot and which side is shown. */
+  caption?: string;
+}
+
+const { id, levels = [0.14, 0.3, 0.48, 0.68, 0.88, 1.08], requestHref = "#request", caption } = Astro.props;
+
+const L = FOOT_LENGTH * 100;
+const silhouette = contourPath(silhouetteAt, 0.13);
+const bands = levels.map((level) => contourPath((x, y) => fieldAt(x, y), level));
+
+const regions: Record<string, { x: number; y: number; w: number; h: number; px: number; py: number }> = {
+  nails: { x: -12, y: -12, w: 124, h: 56, px: 23.5, py: 21 },
+  toes: { x: -12, y: 44, w: 52, h: 50, px: 24, py: 67 },
+  ball: { x: 40, y: 44, w: 72, h: 54, px: 62, py: 66 },
+  arch: { x: -12, y: 98, w: 124, h: 76, px: 72, py: 132 },
+  heel: { x: -12, y: 174, w: 124, h: L - 162, px: 52, py: 212 },
+  achilles: { x: 0, y: 0, w: 0, h: 0, px: 52, py: L + 14 },
+};
+
+const entries = [
+  ...ZONES.map((z) => ({ ...z, kind: "zone" as const })),
+  ...WHOLE_FOOT.map((w) => ({
+    id: w.id,
+    n: 0,
+    label: w.label,
+    where: "",
+    often: [] as string[],
+    care: [w.first],
+    first: w.first,
+    line: w.line,
+    kind: "whole" as const,
+  })),
+];
+---
+
+<div class="ff" data-ff id={id}>
+  <div class="ff-plate" data-ff-plate aria-hidden="true">
+    <svg viewBox={`-14 -14 128 ${L + 44}`} class="ff-svg" focusable="false">
+      <defs>
+        <clipPath id={`${id}-clip`}><path d={silhouette}></path></clipPath>
+        <pattern id={`${id}-hatch`} width="3.2" height="3.2" patternUnits="userSpaceOnUse" patternTransform="rotate(38)">
+          <line class="ff-hatch-line" x1="0" y1="0" x2="0" y2="3.2"></line>
+        </pattern>
+      </defs>
+      <g class="ff-layer" data-ff-depth="0">
+        <path class="ff-sil" d={silhouette}></path>
+      </g>
+      {bands.map((d, i) => (
+        <g class="ff-layer" data-ff-depth={i + 1}>
+          <path class={`ff-band ff-band-${i}`} d={d}></path>
+        </g>
+      ))}
+      <g clip-path={`url(#${id}-clip)`} class="ff-regions">
+        {ZONES.filter((z) => regions[z.id].w > 0).map((z) => {
+          const r = regions[z.id];
+          return <rect class="ff-region" data-ff-pick={z.id} x={r.x} y={r.y} width={r.w} height={r.h}></rect>;
+        })}
+      </g>
+      <path class="ff-tendon" d={`M52 ${L - 6} C52 ${L + 2} 52 ${L + 6} 52 ${L + 8}`}></path>
+      {ZONES.map((z) => {
+        const r = regions[z.id];
+        return (
+          <g class="ff-pin" data-ff-pick={z.id} transform={`translate(${r.px} ${r.py})`}>
+            <circle class="ff-pin-halo" r="11"></circle>
+            <circle class="ff-pin-dot" r="6.4"></circle>
+            <text class="ff-pin-n" text-anchor="middle" dy="2.5">{z.n}</text>
+          </g>
+        );
+      })}
+    </svg>
+    {caption && <p class="ff-caption">{caption}</p>}
+  </div>
+
+  <div class="ff-side">
+    <slot name="intro" />
+    <div class="ff-keys" role="group" aria-label="Where does it hurt?">
+      {ZONES.map((z, i) => (
+        <button type="button" class="ff-key" data-ff-pick={z.id} aria-pressed={i === 4 ? "true" : "false"}>
+          <span class="ff-key-n" aria-hidden="true">{z.n}</span>
+          <span class="ff-key-label">{z.label}</span>
+        </button>
+      ))}
+      {WHOLE_FOOT.map((w) => (
+        <button type="button" class="ff-key ff-key-whole" data-ff-pick={w.id} aria-pressed="false">
+          <span class="ff-key-label">{w.label}</span>
+        </button>
+      ))}
+    </div>
+
+    <div class="ff-panels" aria-live="polite">
+      {entries.map((z) => {
+        const first = fee(z.first);
+        return (
+          <article class="ff-panel" data-ff-panel={z.id} hidden={z.id !== "heel"}>
+            <h3 class="ff-panel-title">{z.label}</h3>
+            {z.where && <p class="ff-panel-where">{z.where}</p>}
+            {z.often.length > 0 && (
+              <ul class="ff-often" aria-label="Often">
+                {z.often.map((o) => <li>{o}</li>)}
+              </ul>
+            )}
+            <p class="ff-panel-line">{z.line}</p>
+            <dl class="ff-care">
+              {z.care.map((c) => {
+                const f = fee(c);
+                return (
+                  <div>
+                    <dt>{f.name}</dt>
+                    <dd>{f.from ? "from " : ""}{f.price}</dd>
+                  </div>
+                );
+              })}
+            </dl>
+            <div class="ff-actions">
+              <a class="ff-btn" href={requestHref} data-request={first.option}>
+                Request {first.name.toLowerCase()} · {first.from ? "from " : ""}{first.price}
+              </a>
+              <a class="ff-link" href={CLINIC.phoneHref}>or call {CLINIC.phone}</a>
+            </div>
+          </article>
+        );
+      })}
+    </div>
+  </div>
+</div>
+
+<script>
+  const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  document.querySelectorAll<HTMLElement>("[data-ff]").forEach((root) => {
+    const pick = (id: string | null) => {
+      if (!id) return;
+      root.dataset.ffActive = id;
+      root.querySelectorAll<HTMLElement>("[data-ff-pick]").forEach((el) => {
+        const on = el.dataset.ffPick === id;
+        el.classList.toggle("is-on", on);
+        if (el.tagName === "BUTTON") el.setAttribute("aria-pressed", on ? "true" : "false");
+      });
+      root.querySelectorAll<HTMLElement>("[data-ff-panel]").forEach((panel) => {
+        panel.hidden = panel.dataset.ffPanel !== id;
+      });
+    };
+    root.querySelectorAll<HTMLElement>("[data-ff-pick]").forEach((el) => {
+      el.addEventListener("click", () => pick(el.dataset.ffPick ?? null));
+    });
+    pick("heel");
+
+    // Each contour level sits a little nearer the viewer than the one below it.
+    const plate = root.querySelector<HTMLElement>("[data-ff-plate]");
+    const layers = [...root.querySelectorAll<SVGGElement>("[data-ff-depth]")];
+    if (!plate || reduced || !window.matchMedia("(pointer: fine)").matches) return;
+    let tx = 0, ty = 0, x = 0, y = 0, raf = 0;
+    const tick = () => {
+      x += (tx - x) * 0.09;
+      y += (ty - y) * 0.09;
+      for (const layer of layers) {
+        const depth = Number(layer.dataset.ffDepth);
+        layer.style.transform = `translate(${(x * depth * 0.55).toFixed(2)}px, ${(y * depth * 0.55).toFixed(2)}px)`;
+      }
+      raf = Math.abs(tx - x) + Math.abs(ty - y) > 0.01 ? requestAnimationFrame(tick) : 0;
+    };
+    window.addEventListener(
+      "pointermove",
+      (e) => {
+        const r = plate.getBoundingClientRect();
+        if (r.bottom < 0 || r.top > window.innerHeight) return;
+        tx = ((e.clientX - (r.left + r.width / 2)) / window.innerWidth) * -2.4;
+        ty = ((e.clientY - (r.top + r.height / 2)) / window.innerHeight) * -2.4;
+        if (!raf) raf = requestAnimationFrame(tick);
+      },
+      { passive: true },
+    );
+  });
+</script>
