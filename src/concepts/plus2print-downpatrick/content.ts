@@ -26,15 +26,15 @@ export const P2_MEDIA = {
     src: "/media/concepts/plus2print-downpatrick/printshop-embroidery-hero.jpg",
     srcset:
       "/media/concepts/plus2print-downpatrick/printshop-embroidery-hero-640.webp 640w, /media/concepts/plus2print-downpatrick/printshop-embroidery-hero-1265.webp 1265w",
-    alt: "Stacked matte paper stocks, colour swatch fans, spools of navy, crimson, and gold thread, and a folded workwear polo on a birch worktable",
-    caption: "Editorial visualisation of the Downpatrick print and embroidery bench.",
+    alt: "Stacked matte paper stocks, colour swatch fans, spools of navy, crimson, and gold thread, and a folded workwear polo on a birch worktable (AI-generated editorial illustration)",
+    caption: "AI-generated editorial illustration of the Downpatrick print and embroidery bench.",
   },
   stitch: {
     src: "/media/concepts/plus2print-downpatrick/stitch-thread-detail.jpg",
     srcset:
       "/media/concepts/plus2print-downpatrick/stitch-thread-detail-640.webp 640w, /media/concepts/plus2print-downpatrick/stitch-thread-detail-1265.webp 1265w",
-    alt: "Multi-needle embroidery heads stitching satin thread cleanly onto dark canvas workwear fabric",
-    caption: "Editorial visualisation of in-house garment embroidery stitching.",
+    alt: "Multi-needle embroidery heads stitching satin thread cleanly onto dark canvas workwear fabric (AI-generated editorial illustration)",
+    caption: "AI-generated editorial illustration of in-house garment embroidery stitching.",
   },
 } as const;
 
@@ -97,7 +97,7 @@ export const P2_SECTORS = [
 ];
 
 export const P2_MAP_MARKERS = [
-  { name: "St Patrick’s Sq", lon: -5.7165, lat: 54.3271, note: "2 min walk", side: "l" as const },
+  { name: "Ardglass", lon: -5.6097, lat: 54.2608, note: "12 min coast", side: "r" as const },
   { name: "Crossgar", lon: -5.7641, lat: 54.4005, note: "10 min drive", side: "l" as const },
   { name: "Killyleagh", lon: -5.6518, lat: 54.4008, note: "12 min drive", side: "r" as const },
   { name: "Strangford", lon: -5.5553, lat: 54.3712, note: "15 min drive", side: "r" as const },

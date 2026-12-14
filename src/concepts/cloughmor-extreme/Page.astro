@@ -11,6 +11,9 @@ import {
   CE_QUALIFICATIONS,
 } from "./content";
 import "./styles.css";
+
+const waterActivities = CE_ACTIVITIES.filter((a) => a.domain === "water");
+const landActivities = CE_ACTIVITIES.filter((a) => a.domain === "land");
 ---
 
 <ConceptLayout
@@ -101,10 +104,26 @@ import "./styles.css";
 
             <fieldset class="ce-fieldset">
               <legend>Choose activities (pick 1 to 4)</legend>
+              <p class="ce-act-cap" data-ce-act-cap aria-live="polite">2 of 4 activities selected.</p>
+
+              <p class="ce-domain-label">Water activities</p>
               <div class="ce-activity-cols">
-                {CE_ACTIVITIES.map((act, idx) => (
+                {waterActivities.map((act) => (
                   <label class="ce-act-item">
-                    <input type="checkbox" name="ce-act" value={act.name} checked={idx === 0 || idx === 4} />
+                    <input type="checkbox" name="ce-act" value={act.name} checked={act.id === "coasteering"} />
+                    <span>
+                      <strong>{act.name}</strong>
+                      <small>{act.note}</small>
+                    </span>
+                  </label>
+                ))}
+              </div>
+
+              <p class="ce-domain-label">Land activities</p>
+              <div class="ce-activity-cols">
+                {landActivities.map((act) => (
+                  <label class="ce-act-item">
+                    <input type="checkbox" name="ce-act" value={act.name} checked={act.id === "climbing"} />
                     <span>
                       <strong>{act.name}</strong>
                       <small>{act.note}</small>
@@ -138,6 +157,7 @@ import "./styles.css";
             <button class="ce-btn" type="button" data-ce-send>
               Load itinerary into quote form
             </button>
+            <p class="ce-brief-status" data-ce-brief-status role="status" aria-live="polite"></p>
           </aside>
         </div>
       </div>
@@ -167,8 +187,8 @@ import "./styles.css";
               <img
                 src={CE_MEDIA.gear.src}
                 alt={CE_MEDIA.gear.alt}
-                width="1200"
-                height="900"
+                width="1600"
+                height="1200"
                 loading="lazy"
                 decoding="async"
               />
@@ -248,31 +268,57 @@ import "./styles.css";
       const outGroup = root.querySelector("[data-ce-out-group]");
       const outDur = root.querySelector("[data-ce-out-dur]");
       const outActs = root.querySelector("[data-ce-out-acts]");
+      const capEl = root.querySelector("[data-ce-act-cap]");
+      const briefStatus = root.querySelector("[data-ce-brief-status]");
+      const actBoxes = [...root.querySelectorAll('input[name="ce-act"]')];
+      const MAX_ACTS = 4;
 
       const state = () => {
         const group = root.querySelector('input[name="ce-group"]:checked')?.value || "";
         const dur = root.querySelector('input[name="ce-dur"]:checked')?.value || "";
-        const acts = [...root.querySelectorAll('input[name="ce-act"]:checked')].map((el) => el.value);
+        const acts = actBoxes.filter((el) => el.checked).map((el) => el.value);
         return { group, dur, acts };
       };
 
       const render = () => {
         const s = state();
+        const atCap = s.acts.length >= MAX_ACTS;
+        actBoxes.forEach((box) => {
+          const disabled = atCap && !box.checked;
+          box.disabled = disabled;
+          box.closest(".ce-act-item")?.classList.toggle("is-disabled", disabled);
+        });
+        if (capEl) {
+          capEl.textContent =
+            s.acts.length === 0
+              ? "Pick between 1 and 4 activities."
+              : atCap
+                ? `${MAX_ACTS} of ${MAX_ACTS} activities selected — untick one to swap.`
+                : `${s.acts.length} of ${MAX_ACTS} activities selected.`;
+        }
         if (outGroup) outGroup.textContent = s.group;
         if (outDur) outDur.textContent = s.dur;
-        if (outActs) outActs.textContent = s.acts.length ? s.acts.join(", ") : "Select at least one land or water activity";
+        if (outActs) outActs.textContent = s.acts.length ? s.acts.join(", ") : "Select 1 to 4 land or water activities";
+        if (briefStatus && s.acts.length > 0) briefStatus.textContent = "";
       };
 
       root.addEventListener("change", render);
 
       root.querySelector("[data-ce-send]")?.addEventListener("click", () => {
         const s = state();
+        if (s.acts.length === 0) {
+          if (briefStatus) {
+            briefStatus.textContent = "Choose between 1 and 4 activities before loading your itinerary.";
+          }
+          return;
+        }
+        if (briefStatus) briefStatus.textContent = "";
         const notesEl = form?.querySelector("#ce-notes");
         if (notesEl) {
           notesEl.value = [
             `Group type: ${s.group}`,
             `Format: ${s.dur}`,
-            `Activities requested: ${s.acts.length ? s.acts.join(", ") : "Open to instructor advice"}`,
+            `Activities requested: ${s.acts.join(", ")}`,
           ].join("\n");
         }
         form?.scrollIntoView({ behavior: "smooth", block: "start" });

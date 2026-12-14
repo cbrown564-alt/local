@@ -17,7 +17,7 @@ import "./styles.css";
   bodyClass="concept-page ss-page"
   businessName={SS_CONTACT.businessName}
   town={SS_CONTACT.town}
-  bannerNote="The crushed-ice seafood counter and harbour trawler scenes are AI-generated editorial visualisations standing in until shop photography is supplied. Daily landed species and prices vary with the boats; phone the fishmonger on 028 4176 3444 or 07542 849758 to place collection or NI DPD courier orders."
+  bannerNote="The crushed-ice seafood counter and harbour trawler scenes are AI-generated editorial illustrations standing in until shop photography is supplied. Daily landed species and prices vary with the boats; pre-order enquiries prepare an email for office@seasource.com or a call note for 028 4176 3444 / 07542 849758."
 >
   <header class="ss-header">
     <div class="ss-header-inner">
@@ -128,15 +128,15 @@ import "./styles.css";
           </div>
 
           <aside class="ss-order-sheet" aria-live="polite">
-            <h3>Fishmonger call checklist</h3>
+            <h3>Fishmonger pre-order checklist</h3>
             <dl>
               <div>
                 <dt>Fulfilment</dt>
-                <dd data-ss-out-method>In-store collection, 20 Newcastle Street, Kilkeel</dd>
+                <dd data-ss-out-method>In-store collection, 20 Newcastle Street, Kilkeel (Tue–Sat)</dd>
               </div>
               <div>
                 <dt>Catch list</dt>
-                <dd data-ss-out-items>Kilkeel Nephrops, Daily Landed Whitefish Fillets</dd>
+                <dd data-ss-out-items>Kilkeel Nephrops (Irish Sea prawns), Daily Landed Whitefish Fillets</dd>
               </div>
               <div>
                 <dt>Table size</dt>
@@ -148,10 +148,10 @@ import "./styles.css";
               </div>
             </dl>
             <p class="ss-order-note">
-              Ring the shop counter on {SS_CONTACT.phone} or {SS_CONTACT.mobile} to confirm weights, prices, and collection or DPD slot.
+              Prepare an email for <a href={`mailto:${SS_CONTACT.email}`}>{SS_CONTACT.email}</a>, or ring the shop counter on <a href={SS_CONTACT.phoneHref}>{SS_CONTACT.phone}</a> / <a href={SS_CONTACT.mobileHref}>{SS_CONTACT.mobile}</a> to confirm weights, prices, and collection or DPD slot.
             </p>
             <button class="ss-btn" type="button" data-ss-prepare>
-              Prepare order summary for shop call
+              Prepare pre-order email or call note
             </button>
             <p class="ss-status" data-ss-status role="status"></p>
           </aside>
@@ -183,8 +183,8 @@ import "./styles.css";
               <img
                 src={SS_MEDIA.harbour.src}
                 alt={SS_MEDIA.harbour.alt}
-                width="1200"
-                height="900"
+                width="1600"
+                height="1200"
                 loading="lazy"
                 decoding="async"
               />
@@ -213,6 +213,10 @@ import "./styles.css";
                 <dt>Shop telephone</dt>
                 <dd><a href={SS_CONTACT.phoneHref}>{SS_CONTACT.phone}</a> · <a href={SS_CONTACT.mobileHref}>{SS_CONTACT.mobile}</a></dd>
               </div>
+              <div>
+                <dt>Shop email</dt>
+                <dd><a href={`mailto:${SS_CONTACT.email}`}>{SS_CONTACT.email}</a></dd>
+              </div>
               {SS_CONTACT.hours.map((h) => (
                 <div>
                   <dt>{h.day}</dt>
@@ -228,7 +232,7 @@ import "./styles.css";
             address={SS_CONTACT.address}
             lon={SS_CONTACT.lon}
             lat={SS_CONTACT.lat}
-            spanKm={16}
+            spanKm={18}
             markers={SS_MAP_MARKERS}
             mapHref={SS_CONTACT.mapHref}
             caption="20 Newcastle Street, Kilkeel, minutes from Kilkeel Harbour in the Kingdom of Mourne."
@@ -245,7 +249,7 @@ import "./styles.css";
         <p>{SS_CONTACT.address}</p>
       </div>
       <div>
-        <p>Orders: <a href={SS_CONTACT.phoneHref}>{SS_CONTACT.phone}</a> · <a href={SS_CONTACT.mobileHref}>{SS_CONTACT.mobile}</a></p>
+        <p>Orders: <a href={SS_CONTACT.phoneHref}>{SS_CONTACT.phone}</a> · <a href={SS_CONTACT.mobileHref}>{SS_CONTACT.mobile}</a> · <a href={`mailto:${SS_CONTACT.email}`}>{SS_CONTACT.email}</a></p>
         <p>Owned by Northern Ireland fishermen (ANIFPO / Sea Source Group).</p>
       </div>
     </div>
@@ -291,19 +295,27 @@ import "./styles.css";
               ? "Remember Tuesday 5pm cutoff for DPD delivery"
               : "Ask for today’s landed specials when calling";
         }
+        if (statusEl && s.items.length > 0) statusEl.textContent = "";
       };
 
       root.addEventListener("change", render);
 
       root.querySelector("[data-ss-prepare]")?.addEventListener("click", () => {
         const s = state();
+        if (s.items.length === 0) {
+          if (statusEl) {
+            statusEl.textContent = "Tick at least one catch group above before preparing your pre-order note.";
+          }
+          return;
+        }
+        if (statusEl) statusEl.textContent = "";
         const subject = `Sea Source Seafood Shop order note (${s.method === "dpd" ? "NI DPD Delivery" : "Kilkeel Collection"})`;
         const body = [
           `Fulfilment: ${s.method === "dpd" ? "NI DPD home delivery (before Tuesday 5pm cutoff)" : "In-store collection at 20 Newcastle Street, Kilkeel"}`,
           `Table size: ${s.people}`,
-          `Items of interest: ${s.items.length ? s.items.join(", ") : "Today's fresh catch"}`,
+          `Items of interest: ${s.items.join(", ")}`,
           s.needsPreorder ? "Note: Includes crab/lobster pre-order request." : "",
-          `Shop counter phones: ${SS_PHONE} / ${SS_MOBILE}.`,
+          `Or call ${SS_PHONE} / ${SS_MOBILE}.`,
         ].filter(Boolean).join("\n");
         const ev = new CustomEvent("mm:enquiry", {
           cancelable: true,
@@ -316,7 +328,7 @@ import "./styles.css";
         });
         const unhandled = window.dispatchEvent(ev);
         if (unhandled && statusEl) {
-          statusEl.textContent = `Checklist ready. Ring the Kilkeel shop on ${SS_PHONE} or ${SS_MOBILE}.`;
+          statusEl.textContent = `Pre-order note ready for ${SS_EMAIL}, or call ${SS_PHONE} / ${SS_MOBILE}.`;
         }
       });
 

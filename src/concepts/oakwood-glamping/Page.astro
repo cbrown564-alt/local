@@ -54,7 +54,7 @@ import "./styles.css";
             src="/media/concepts/oakwood-glamping/hero.jpg"
             width="620"
             height="620"
-            alt="Steam rising from a hot tub at dusk with mountains beyond"
+            alt="Steam rising from a hot tub at dusk with mountains beyond (AI-generated scene)"
             loading="eager"
             fetchpriority="high"
           />
@@ -84,16 +84,16 @@ import "./styles.css";
         <div class="fields">
           <label>
             Arrive
-            <input required type="date" id="arrival" />
+            <input type="date" id="arrival" />
           </label>
           <label>
             Leave
-            <input required type="date" id="departure" />
+            <input type="date" id="departure" />
           </label>
         </div>
         <label>
           Guests
-          <input type="number" id="guests" required value="2" min="1" max="100" />
+          <input type="number" id="guests" required value="2" min="1" max="12" />
         </label>
         <output aria-live="polite"></output>
         <button class="action" type="button" data-review>
@@ -124,23 +124,34 @@ import "./styles.css";
   <script>
     import { enquiryPlanner } from "../_shell/enquiry-planner";
     import { business } from "./content";
+    const today = new Intl.DateTimeFormat("sv-SE", { timeZone: "Europe/London" }).format(new Date());
+    const arrivalInput = document.getElementById("arrival") as HTMLInputElement | null;
+    const departureInput = document.getElementById("departure") as HTMLInputElement | null;
+    if (arrivalInput) arrivalInput.min = today;
+    if (departureInput) departureInput.min = today;
     enquiryPlanner(business.email, "Cabin dates", (value) => {
       const start = value("arrival"),
         end = value("departure");
-      const today = new Intl.DateTimeFormat("sv-SE", { timeZone: "Europe/London" }).format(new Date());
+      if (!start || !end)
+        return {
+          blocked: true,
+          summary: "Choose arrival and departure dates to check your stay length.",
+          question: "",
+        };
       if (start < today) return { blocked: true, summary: "Choose today or a later arrival.", question: "" };
       const nights = (Date.parse(end) - Date.parse(start)) / 86400000;
       if (nights <= 0)
         return { blocked: true, summary: "Departure needs to be after arrival.", question: "" };
       const format = (day: string) =>
         new Date(day).toLocaleDateString("en-GB", { dateStyle: "medium", timeZone: "UTC" });
+      const guests = Number(value("guests"));
       return {
         summary:
           nights +
           (nights === 1 ? " night" : " nights") +
           " · " +
-          value("guests") +
-          " guest(s)\n" +
+          (guests === 1 ? "1 guest" : `${guests} guests`) +
+          "\n" +
           format(start) +
           " to " +
           format(end),

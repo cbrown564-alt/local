@@ -22,15 +22,15 @@ export const BBS_MEDIA = {
     src: "/media/concepts/ballynahinch-building-supplies/timber-yard-elevation-hero.jpg",
     srcset:
       "/media/concepts/ballynahinch-building-supplies/timber-yard-elevation-hero-640.webp 640w, /media/concepts/ballynahinch-building-supplies/timber-yard-elevation-hero-1265.webp 1265w",
-    alt: "Stacked pressure-treated structural softwood joists, battens, and birch plywood sheets under a steel roof overhang in early morning light",
-    caption: "Editorial visualisation of the covered timber and panel yard.",
+    alt: "Stacked pressure-treated structural softwood joists, battens, and birch plywood sheets under a steel roof overhang in early morning light (AI-generated editorial illustration)",
+    caption: "AI-generated editorial illustration of the covered timber and panel yard.",
   },
   materials: {
     src: "/media/concepts/ballynahinch-building-supplies/roofing-masonry-materials.jpg",
     srcset:
       "/media/concepts/ballynahinch-building-supplies/roofing-masonry-materials-640.webp 640w, /media/concepts/ballynahinch-building-supplies/roofing-masonry-materials-1265.webp 1265w",
-    alt: "Blue-grey roofing slates, planed softwood, primed MDF moulding, sandstone paving, and brass hinges arranged on a concrete bench",
-    caption: "Editorial visualisation of roofing, joinery, paving, and hardware stock.",
+    alt: "Blue-grey roofing slates, planed softwood, primed MDF moulding, sandstone paving, and brass hinges arranged on a concrete bench (AI-generated editorial illustration)",
+    caption: "AI-generated editorial illustration of roofing, joinery, paving, and hardware stock.",
   },
 } as const;
 
@@ -56,8 +56,8 @@ export const BBS_REVIEWS = [
 ];
 
 export const BBS_MAP_MARKERS = [
-  { name: "Ballynahinch", lon: -5.8962, lat: 54.4034, note: "2 min drive", side: "r" as const },
+  { name: "Dromara", lon: -5.9896, lat: 54.3775, note: "8 min west", side: "l" as const },
   { name: "Saintfield", lon: -5.8294, lat: 54.4594, note: "10 min drive", side: "r" as const },
   { name: "Crossgar", lon: -5.7641, lat: 54.4005, note: "10 min drive", side: "r" as const },
-  { name: "Downpatrick", lon: -5.7147, lat: 54.3283, note: "16 min drive", side: "r" as const },
+  { name: "Downpatrick", lon: -5.7147, lat: 54.3283, note: "16 min drive", side: "l" as const },
 ];

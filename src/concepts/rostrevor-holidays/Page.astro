@@ -1,0 +1,453 @@
+---
+import ConceptLayout from "../_shell/ConceptLayout.astro";
+import LocalAreaMap from "../_shell/LocalAreaMap.astro";
+import {
+  business,
+  cottageDirectory,
+  rhImages,
+  rhMapMarkers,
+  stayFilters,
+  stayModes,
+} from "./content";
+import "./styles.css";
+
+const fontHref =
+  "https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;1,9..144,400;1,9..144,500&family=Work+Sans:wght@400;500;600;700&display=swap";
+---
+
+<ConceptLayout
+  title="Rostrevor Holidays — Self-catering cottages in the Kilbroney Valley, Rostrevor"
+  slug="rostrevor-holidays"
+  bodyClass="concept-page rh-page"
+  fontHref={fontHref}
+  businessName={business.name}
+  town={business.town}
+  bannerNote="AI-generated editorial illustrations of Kilbroney Valley cottages and a hearth living room. Family history since 1989, named cottages, and Kilbroney Road location reflect verified details; confirm cottage availability, rates, and specific bedroom configurations directly with Didi."
+>
+  <header class="rh-header">
+    <div class="rh-wrap rh-header-inner">
+      <a href="#top" class="rh-brand">
+        <strong>{business.name}</strong>
+        <span>Est. {business.founded} · Kilbroney Valley</span>
+      </a>
+      <nav class="rh-nav" aria-label="Primary">
+        <a href="#cottages">The Cottages</a>
+        <a href="#enquire">Stay Matcher</a>
+        <a href="#visit">Kilbroney Valley</a>
+      </nav>
+      <div class="rh-header-actions">
+        <a class="rh-phone" href={business.phoneHref}>{business.phone}</a>
+        <a class="rh-header-cta" href="#enquire">Plan a stay</a>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="rh-hero" aria-label="Rostrevor Holidays">
+      <figure class="rh-hero-media photo">
+        <picture>
+          <source
+            type="image/webp"
+            srcset={`${rhImages.hero.webp640} 640w, ${rhImages.hero.webp1265} 1265w`}
+            sizes="100vw"
+          />
+          <img
+            src={rhImages.hero.jpg}
+            width="1600"
+            height="900"
+            alt={rhImages.hero.alt}
+            loading="eager"
+            fetchpriority="high"
+          />
+        </picture>
+        <figcaption class="rh-hero-caption">{rhImages.hero.caption}</figcaption>
+      </figure>
+
+      <div class="rh-wrap">
+        <div class="rh-hero-content">
+          <p class="rh-eyebrow">Kilbroney Valley · Along the Yellow Water River · Est. {business.founded}</p>
+          <h1>
+            Wildflower meadows,
+            <br />
+            <em>valley cottages.</em>
+          </h1>
+          <p class="rh-hero-lead">
+            Family-run self-catering holiday cottages set up by {business.founders} in{" "}
+            {business.founded} and managed today by their daughter {business.manager} — two miles
+            past Rostrevor towards Hilltown, with mountain views and riverside walks from the door.
+          </p>
+          <div class="rh-hero-actions">
+            <a class="rh-btn-primary" href="#enquire">
+              Match a cottage or group stay <span aria-hidden="true">↓</span>
+            </a>
+            <a class="rh-btn-ghost" href={business.phoneHref}>Call {business.phone}</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="rh-facts-band" aria-label="Cottage estate summary">
+      <div class="rh-wrap">
+        <dl class="rh-facts-grid">
+          <div class="rh-fact">
+            <dt>Family-Run Since</dt>
+            <dd>{business.founded} · Baxter Family</dd>
+          </div>
+          <div class="rh-fact">
+            <dt>Cottage Sizes</dt>
+            <dd>1-Bed to 4-Bed Houses</dd>
+          </div>
+          <div class="rh-fact">
+            <dt>Gathering Space</dt>
+            <dd>The Ceili House (No. 6)</dd>
+          </div>
+          <div class="rh-fact">
+            <dt>Setting</dt>
+            <dd>Yellow Water River</dd>
+          </div>
+        </dl>
+      </div>
+    </section>
+
+    <section class="rh-band" id="cottages">
+      <div class="rh-wrap">
+        <div class="rh-section-head">
+          <p class="rh-eyebrow rh-eyebrow--dark">The Kilbroney Valley collection</p>
+          <h2>Named after the peaks and townlands above the river.</h2>
+          <p>
+            From cosy 1-bedroom stays for two in Crotlieve to 4-bedroom houses and multi-cottage
+            gatherings centred on The Ceili House — welcoming couples, families, reunions, retreats,
+            mountain bikers, dogs, and longer business stays.
+          </p>
+        </div>
+
+        <div class="rh-journal-grid">
+          <div class="rh-cottage-list">
+            {cottageDirectory.map((cottage) => (
+              <article
+                class={`rh-cottage-card ${
+                  cottage.name === "Crotlieve" || cottage.name === "The Ceili House"
+                    ? "rh-cottage-card--highlight"
+                    : ""
+                }`}
+              >
+                <span class="rh-cottage-num">{cottage.number}</span>
+                <h3>{cottage.name}</h3>
+                <p>{cottage.tag}</p>
+              </article>
+            ))}
+          </div>
+
+          <div class="rh-journal-side">
+            <figure class="rh-plate">
+              <picture>
+                <source
+                  type="image/webp"
+                  srcset={`${rhImages.detail.webp640} 640w, ${rhImages.detail.webp1265} 1265w`}
+                  sizes="(max-width: 980px) 100vw, 42vw"
+                />
+                <img
+                  src={rhImages.detail.jpg}
+                  width="1600"
+                  height="1200"
+                  alt={rhImages.detail.alt}
+                  loading="lazy"
+                />
+              </picture>
+              <figcaption class="rh-figcaption">{rhImages.detail.caption}</figcaption>
+            </figure>
+
+            <div class="rh-heritage-note">
+              <h3>Two miles above Rostrevor</h3>
+              <p>
+                Set 500 metres past the Benedictine Abbey along Kilbroney Road, the cottages sit in
+                wildflower meadows beside the Yellow Water River — a calm starting point for
+                riverside strolls, Mourne mountain biking, and gathering together.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="rh-band rh-band--surface" id="enquire">
+      <div class="rh-wrap">
+        <div class="rh-matcher-grid">
+          <div class="rh-matcher-aside">
+            <div class="rh-section-head" style="margin-bottom: 0;">
+              <p class="rh-eyebrow rh-eyebrow--dark">Kilbroney cottage &amp; group stay matcher</p>
+              <h2>Tailor your stay enquiry for {business.manager}.</h2>
+              <p>
+                Choose individual cottage living, a multi-cottage reunion with The Ceili House, or a
+                longer business stay, then note whether you are bringing dogs, mountain bikes, or
+                need step-free access.
+              </p>
+            </div>
+
+            <ul class="rh-highlight-list">
+              <li>
+                <strong>Dog-friendly cottages</strong>
+                Selected cottages welcome well-behaved dogs — let us know when enquiring so we match
+                the right house.
+              </li>
+              <li>
+                <strong>Mountain-bike friendly facilities</strong>
+                Set right in the Kilbroney Valley for riders exploring the local trails.
+              </li>
+              <li>
+                <strong>Multi-cottage reunions &amp; retreats</strong>
+                Combine adjoining cottages with The Ceili House (No. 6) shared gathering space.
+              </li>
+            </ul>
+          </div>
+
+          <form class="rh-form" data-rh-matcher novalidate>
+            <fieldset class="rh-fieldset">
+              <legend>Stay style</legend>
+              <div class="rh-mode-grid">
+                {stayModes.map((mode, idx) => (
+                  <label class="rh-pill">
+                    <input
+                      type="radio"
+                      name="rh-mode"
+                      value={mode.id}
+                      checked={idx === 0}
+                    />
+                    <strong>{mode.label}</strong>
+                    <small>{mode.suggested}</small>
+                  </label>
+                ))}
+              </div>
+            </fieldset>
+
+            <fieldset class="rh-fieldset">
+              <legend>Cottage preferences (optional)</legend>
+              <div class="rh-filter-grid">
+                {stayFilters.map((flt) => (
+                  <label class="rh-pill">
+                    <input type="checkbox" name="rh-filter" value={flt.label} />
+                    <strong>{flt.label}</strong>
+                  </label>
+                ))}
+              </div>
+            </fieldset>
+
+            <div class="rh-field-row">
+              <label class="rh-field">
+                Guests
+                <input type="number" id="rh-guests" name="guests" min="1" max="40" value="2" required />
+              </label>
+              <label class="rh-field">
+                Nights
+                <input type="number" id="rh-nights" name="nights" min="1" max="90" value="3" required />
+              </label>
+              <label class="rh-field">
+                Your name *
+                <input
+                  type="text"
+                  id="rh-name"
+                  name="name"
+                  required
+                  placeholder="e.g. Ciaran Doyle"
+                  autocomplete="name"
+                />
+              </label>
+            </div>
+
+            <label class="rh-field">
+              Preferred dates &amp; cottage notes (optional)
+              <textarea
+                id="rh-notes"
+                name="notes"
+                placeholder="Share your target dates, whether you need multiple cottages together, or any bedroom/access preferences..."
+              ></textarea>
+            </label>
+
+            <output class="rh-output" data-rh-preview aria-live="polite"></output>
+            <p class="rh-error" data-rh-error hidden role="alert"></p>
+
+            <button class="rh-btn-primary" type="submit">
+              Review stay enquiry <span aria-hidden="true">→</span>
+            </button>
+            <p class="rh-note">
+              Prepares an enquiry email to {business.email}. Live dates, cottage pairing, and tariff
+              are confirmed directly by Rostrevor Holidays.
+            </p>
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <section class="rh-band" id="visit">
+      <div class="rh-wrap">
+        <div class="rh-section-head">
+          <p class="rh-eyebrow rh-eyebrow--dark">Kilbroney Road · Rostrevor · BT34 3BW</p>
+          <h2>Where the Yellow Water River runs down from the Mournes.</h2>
+        </div>
+
+        <div class="rh-visit-grid">
+          <LocalAreaMap
+            businessName={business.name}
+            address={business.address}
+            lat={business.lat}
+            lon={business.lon}
+            spanKm={10}
+            markers={rhMapMarkers}
+            mapHref={business.mapHref}
+            caption="Located on Kilbroney Road, two miles past Rostrevor towards Hilltown and 500 metres past the Benedictine Abbey."
+          />
+
+          <div class="rh-contact-card">
+            <h3>Bookings &amp; Valley Contact</h3>
+            <dl class="rh-contact-dl">
+              <div>
+                <dt>Managed By</dt>
+                <dd>{business.manager} (Baxter family, est. {business.founded})</dd>
+              </div>
+              <div>
+                <dt>Address</dt>
+                <dd>{business.address}</dd>
+              </div>
+              <div>
+                <dt>Directions Landmark</dt>
+                <dd>{business.directionsNote}.</dd>
+              </div>
+              <div>
+                <dt>Telephone</dt>
+                <dd><a href={business.phoneHref}>{business.phone}</a></dd>
+              </div>
+              <div>
+                <dt>Email</dt>
+                <dd><a href={`mailto:${business.email}`}>{business.email}</a></dd>
+              </div>
+              <div>
+                <dt>Website</dt>
+                <dd><a href={business.website}>rostrevorholidays.com →</a></dd>
+              </div>
+            </dl>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="rh-footer">
+    <div class="rh-wrap rh-footer-inner">
+      <div>
+        <h3>{business.name}</h3>
+        <p>{business.address}</p>
+      </div>
+      <div class="rh-footer-links">
+        <a href={business.phoneHref}>{business.phone}</a>
+        <a href={`mailto:${business.email}`}>{business.email}</a>
+        <a href={business.website}>Visit rostrevorholidays.com →</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    import { business, stayModes } from "./content";
+
+    const form = document.querySelector<HTMLFormElement>("[data-rh-matcher]");
+    if (form) {
+      const guestsEl = form.querySelector<HTMLInputElement>("#rh-guests")!;
+      const nightsEl = form.querySelector<HTMLInputElement>("#rh-nights")!;
+      const nameEl = form.querySelector<HTMLInputElement>("#rh-name")!;
+      const notesEl = form.querySelector<HTMLTextAreaElement>("#rh-notes")!;
+      const previewEl = form.querySelector<HTMLElement>("[data-rh-preview]")!;
+      const errorEl = form.querySelector<HTMLElement>("[data-rh-error]")!;
+
+      const getMode = () => {
+        const id = form.querySelector<HTMLInputElement>('input[name="rh-mode"]:checked')?.value;
+        return stayModes.find((m) => m.id === id) ?? stayModes[0];
+      };
+
+      const getFilters = () =>
+        Array.from(form.querySelectorAll<HTMLInputElement>('input[name="rh-filter"]:checked')).map(
+          (el) => el.value,
+        );
+
+      const buildDraft = () => {
+        const mode = getMode();
+        const filters = getFilters();
+        const guests = Math.max(1, Number(guestsEl.value) || 1);
+        const nights = Math.max(1, Number(nightsEl.value) || 1);
+        const name = nameEl.value.trim();
+        const notes = notesEl.value.trim();
+
+        const lines = [
+          `Stay type: ${mode.label}`,
+          `Suggested match: ${mode.suggested}`,
+          `Party & duration: ${guests} ${guests === 1 ? "guest" : "guests"} · ${nights} ${nights === 1 ? "night" : "nights"}`,
+        ];
+        if (filters.length > 0) {
+          lines.push(`Preferences: ${filters.join(" · ")}`);
+        }
+        if (name) lines.push(`Enquiry from: ${name}`);
+        if (notes) lines.push(`Dates / notes: ${notes}`);
+        lines.push("", "Could you confirm cottage availability, suitability, and rates for this stay?");
+
+        return { mode, body: lines.join("\n") };
+      };
+
+      const render = () => {
+        previewEl.textContent = buildDraft().body;
+        if (nameEl.value.trim()) {
+          errorEl.hidden = true;
+          errorEl.textContent = "";
+        }
+      };
+
+      form.querySelectorAll<HTMLInputElement>('input[name="rh-mode"]').forEach((radio) => {
+        radio.addEventListener("change", () => {
+          const mode = getMode();
+          guestsEl.value = String(mode.defaultGuests);
+          nightsEl.value = String(mode.defaultNights);
+          render();
+        });
+      });
+
+      form.addEventListener("input", render);
+      form.addEventListener("change", render);
+
+      form.addEventListener("submit", (e) => {
+        e.preventDefault();
+        if (!nameEl.value.trim()) {
+          errorEl.hidden = false;
+          errorEl.textContent = "Please enter your name so Didi knows who to reply to.";
+          nameEl.focus();
+          return;
+        }
+        const guests = Number(guestsEl.value);
+        const nights = Number(nightsEl.value);
+        if (!Number.isFinite(guests) || guests < 1 || !Number.isFinite(nights) || nights < 1) {
+          errorEl.hidden = false;
+          errorEl.textContent = "Please enter a valid number of guests and nights.";
+          return;
+        }
+        errorEl.hidden = true;
+        errorEl.textContent = "";
+
+        const draft = buildDraft();
+        const subject = `Stay enquiry — ${draft.mode.suggested} (${guests} guests, ${nights} nights)`;
+        const url = `mailto:${business.email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(draft.body)}`;
+
+        const ev = new CustomEvent("mm:enquiry", {
+          cancelable: true,
+          detail: {
+            to: business.email,
+            subject,
+            body: draft.body,
+            label: "Send stay enquiry",
+            url,
+          },
+        });
+        if (window.dispatchEvent(ev)) {
+          previewEl.textContent = `${draft.body}\n\nEmail ${business.email} or call ${business.phone}.`;
+        }
+      });
+
+      render();
+    }
+  </script>
+</ConceptLayout>

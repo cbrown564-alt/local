@@ -24,15 +24,15 @@ export const WG_MEDIA = {
     src: "/media/concepts/warrenpoint-golf-club/parkland-fairway-horizon-hero.jpg",
     srcset:
       "/media/concepts/warrenpoint-golf-club/parkland-fairway-horizon-hero-640.webp 640w, /media/concepts/warrenpoint-golf-club/parkland-fairway-horizon-hero-1265.webp 1265w",
-    alt: "Tree-lined emerald parkland golf fairway curving toward an undulating green with the Mourne Mountains and Carlingford Lough in morning mist",
-    caption: "Editorial visualisation of the parkland fairways beneath the Mournes.",
+    alt: "Tree-lined emerald parkland golf fairway curving toward an undulating green with the Mourne Mountains and Carlingford Lough in morning mist (AI-generated editorial illustration)",
+    caption: "AI-generated editorial illustration of the parkland fairways beneath the Mournes.",
   },
   clubhouse: {
     src: "/media/concepts/warrenpoint-golf-club/clubhouse-terrace-still.jpg",
     srcset:
       "/media/concepts/warrenpoint-golf-club/clubhouse-terrace-still-640.webp 640w, /media/concepts/warrenpoint-golf-club/clubhouse-terrace-still-1265.webp 1265w",
-    alt: "Classic stitched leather golf bag with forged irons beside an oak terrace bench and morning coffee overlooking mature parkland trees",
-    caption: "Editorial visualisation of the clubhouse terrace before a morning round.",
+    alt: "Classic stitched leather golf bag with forged irons beside an oak terrace bench and morning coffee overlooking mature parkland trees (AI-generated editorial illustration)",
+    caption: "AI-generated editorial illustration of the clubhouse terrace before a morning round.",
   },
 } as const;
 

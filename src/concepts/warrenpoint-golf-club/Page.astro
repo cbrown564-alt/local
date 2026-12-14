@@ -93,6 +93,10 @@ import "./styles.css";
                     <option value={opt.id}>{opt.label} (£{opt.fee})</option>
                   ))}
                 </select>
+                <p class="wg-rate-note" data-wg-rate-note>{WG_GREEN_FEES[0].note}</p>
+                <p class="wg-rate-footnote">
+                  Member’s Guest 9-hole rates: £16 Mon–Fri · £19 Weekend. Website bookings save £2–£3 on 18-hole visitor rounds.
+                </p>
               </div>
               <div class="wg-field">
                 <label for="wg-players">Players in your group: <span data-wg-players-val>4</span></label>
@@ -111,7 +115,7 @@ import "./styles.css";
             </div>
 
             <fieldset class="wg-fieldset">
-              <legend>Pro Shop equipment hire (confirm availability in advance)</legend>
+              <legend>Pro Shop equipment hire (1× per item guide; confirm quantities in advance)</legend>
               <div class="wg-rental-grid">
                 {WG_RENTALS.map((r) => (
                   <label class="wg-rental-opt">
@@ -119,7 +123,7 @@ import "./styles.css";
                       <input type="checkbox" name="wg-rental" value={r.name} data-wg-rprice={r.price} />
                       {" "}{r.name}
                     </span>
-                    <span>£{r.price}</span>
+                    <span>£{r.price} each</span>
                   </label>
                 ))}
               </div>
@@ -131,7 +135,7 @@ import "./styles.css";
             <dl>
               <div>
                 <dt>Booking</dt>
-                <dd data-wg-out-rate>Visitor Mon–Fri, 18 Holes (Website booking)</dd>
+                <dd data-wg-out-rate>Visitor Mon–Fri, 18 Holes (Website booking) (£36/player)</dd>
               </div>
               <div>
                 <dt>Players</dt>
@@ -143,7 +147,7 @@ import "./styles.css";
               </div>
               <div>
                 <dt>Guide total</dt>
-                <dd data-wg-out-total>£144</dd>
+                <dd data-wg-out-total>£144 guide total (green fees + selected hire)</dd>
               </div>
               <div>
                 <dt>Routing</dt>
@@ -183,8 +187,8 @@ import "./styles.css";
               <img
                 src={WG_MEDIA.clubhouse.src}
                 alt={WG_MEDIA.clubhouse.alt}
-                width="1200"
-                height="900"
+                width="1600"
+                height="1200"
                 loading="lazy"
                 decoding="async"
               />
@@ -266,6 +270,7 @@ import "./styles.css";
       const visBox = root.querySelector("[data-wg-visitor]");
       const socBox = root.querySelector("[data-wg-society]");
       const rateSel = root.querySelector("[data-wg-rate]");
+      const rateNoteEl = root.querySelector("[data-wg-rate-note]");
       const playersRange = root.querySelector("[data-wg-players]");
       const playersVal = root.querySelector("[data-wg-players-val]");
       const socRange = root.querySelector("[data-wg-soc-players]");
@@ -295,11 +300,12 @@ import "./styles.css";
         const s = state();
         if (visBox) visBox.hidden = s.mode !== "visitor";
         if (socBox) socBox.hidden = s.mode !== "society";
+        if (rateNoteEl) rateNoteEl.textContent = s.rate.note;
         if (playersVal) playersVal.textContent = String(s.players);
         if (socVal) socVal.textContent = String(s.socPlayers);
 
         const hireText = s.rentals.length
-          ? `${s.rentals.map((r) => `${r.name} (£${r.price})`).join(", ")}`
+          ? `${s.rentals.map((r) => `${r.name} × 1 (£${r.price})`).join(", ")}`
           : "None selected";
         if (outHire) outHire.textContent = hireText;
 
@@ -334,12 +340,12 @@ import "./styles.css";
                   `Visitor tee time enquiry:`,
                   `Rate: ${s.rate.label} (£${s.rate.fee}/player)`,
                   `Players: ${s.players}`,
-                  `Pro Shop hire: ${s.rentals.length ? s.rentals.map((r) => r.name).join(", ") : "None"}`,
+                  `Pro Shop hire (1× guide each): ${s.rentals.length ? s.rentals.map((r) => `${r.name} × 1 (£${r.price})`).join(", ") : "None"}`,
                 ].join("\n")
               : [
                   `Society / group outing quotation request:`,
                   `Estimated golfers: ${s.socPlayers}`,
-                  `Pro Shop hire requested: ${s.rentals.length ? s.rentals.map((r) => r.name).join(", ") : "None"}`,
+                  `Pro Shop hire requested (confirm quantities): ${s.rentals.length ? s.rentals.map((r) => r.name).join(", ") : "None"}`,
                   `Clubhouse dining / post-round food needed: (please specify)`,
                 ].join("\n");
         }

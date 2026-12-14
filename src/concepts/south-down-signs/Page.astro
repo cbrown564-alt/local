@@ -44,7 +44,7 @@ import "./styles.css";
             src="/media/concepts/south-down-signs/hero.jpg"
             width="620"
             height="620"
-            alt="Bold raised orange letters on a graphite fascia"
+            alt="Bold raised orange letters on a graphite fascia (AI-generated scene)"
             loading="eager"
             fetchpriority="high"
           />
@@ -129,21 +129,24 @@ import "./styles.css";
         </noscript>
       </div>
     </section>
-    <div class="rail band ledger" id="services">
-      <div>
-        <strong>01 / Shopfronts</strong>
-        <span>3D signs, illuminated signs, window vinyl and pavement boards.</span>
-      </div>
-      <div>
-        <strong>02 / On the road</strong>
-        <span>Vehicle graphics and full wraps for cars, vans and lorries.</span>
-      </div>
-      <div>
-        <strong>03 / Golf clubs</strong>
-        <span>Custom hole flags and tournament sponsor boards.</span>
+    <section class="rail band stack" id="services">
+      <h2>What we make</h2>
+      <div class="ledger">
+        <div>
+          <strong>01 / Shopfronts</strong>
+          <span>3D signs, illuminated signs, window vinyl and pavement boards.</span>
+        </div>
+        <div>
+          <strong>02 / On the road</strong>
+          <span>Vehicle graphics and full wraps for cars, vans and lorries.</span>
+        </div>
+        <div>
+          <strong>03 / Golf clubs</strong>
+          <span>Custom hole flags and tournament sponsor boards.</span>
+        </div>
       </div>
       <p>Ask us for a free initial survey and quote.</p>
-    </div>
+    </section>
   </main>
   <footer id="contact">
     <div class="rail contact">
@@ -161,6 +164,13 @@ import "./styles.css";
   <script>
     import { enquiryPlanner } from "../_shell/enquiry-planner";
     import { business } from "./content";
+    const fitWord = (w: number, h: number, scale: number, word: SVGTextElement) => {
+      // Fit the actual glyphs, including wide strings such as "WWW".
+      word.setAttribute("font-size", "100");
+      const textWidth = Math.max(1, word.getComputedTextLength());
+      word.setAttribute("font-size", String(Math.min(h * scale * 0.72, (w * scale * 88) / textWidth)));
+    };
+    let refit = () => {};
     enquiryPlanner(business.email, "Sign survey request", (value) => {
       const w = +value("wide"),
         h = +value("high");
@@ -176,10 +186,8 @@ import "./styles.css";
         value("colour") === "Orange" ? "#ff6919" : value("colour") === "White" ? "#ffffff" : "#a5e5ff",
       );
       word.textContent = value("copy") || "YOUR SHOP";
-      // Fit the actual glyphs, including wide strings such as "WWW".
-      word.setAttribute("font-size", "100");
-      const textWidth = Math.max(1, word.getComputedTextLength());
-      word.setAttribute("font-size", String(Math.min(h * scale * 0.72, w * scale * 88 / textWidth)));
+      refit = () => fitWord(w, h, scale, word);
+      refit();
       return {
         summary: [
           value("type") + " · " + value("colour"),
@@ -189,5 +197,6 @@ import "./styles.css";
         question: "Can we arrange a free initial survey to check dimensions and discuss a quote?",
       };
     });
+    document.fonts?.ready.then(() => refit());
   </script>
 </ConceptLayout>

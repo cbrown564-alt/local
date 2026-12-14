@@ -18,15 +18,15 @@ export const DC_MEDIA = {
     src: "/media/concepts/dufferin-coaching-inn/coaching-hall-dusk-hero.jpg",
     srcset:
       "/media/concepts/dufferin-coaching-inn/coaching-hall-dusk-hero-640.webp 640w, /media/concepts/dufferin-coaching-inn/coaching-hall-dusk-hero-1265.webp 1265w",
-    alt: "Refurbished Georgian stone banqueting hall at dusk with wrought-iron balustrades, carriage lamps, and candlelit linen tables",
-    caption: "Editorial visualisation of the 1803 banqueting hall set for an evening dinner.",
+    alt: "Refurbished Georgian stone banqueting hall at dusk with wrought-iron balustrades, carriage lamps, and candlelit linen tables (AI-generated editorial illustration)",
+    caption: "AI-generated editorial illustration of the 1803 banqueting hall set for an evening dinner.",
   },
   suite: {
     src: "/media/concepts/dufferin-coaching-inn/georgian-bedroom-suite.jpg",
     srcset:
       "/media/concepts/dufferin-coaching-inn/georgian-bedroom-suite-640.webp 640w, /media/concepts/dufferin-coaching-inn/georgian-bedroom-suite-1265.webp 1265w",
-    alt: "Bright Georgian guesthouse bedroom with crisp Irish linen bedding, wool throw, and tall shuttered sash window",
-    caption: "Editorial visualisation of one of the seven en-suite guesthouse bedrooms.",
+    alt: "Bright Georgian guesthouse bedroom with crisp Irish linen bedding, wool throw, and tall shuttered sash window (AI-generated editorial illustration)",
+    caption: "AI-generated editorial illustration of one of the seven en-suite guesthouse bedrooms.",
   },
 } as const;
 
@@ -56,7 +56,7 @@ export const DC_LOCAL_STOPS = [
 ];
 
 export const DC_MAP_MARKERS = [
-  { name: "Strangford Lough", lon: -5.605, lat: 54.422, note: "2 min walk", side: "r" as const },
+  { name: "Strangford Lough shore", lon: -5.628, lat: 54.402, note: "2 min walk to Killyleagh harbour", side: "r" as const },
   { name: "Downpatrick", lon: -5.7147, lat: 54.3283, note: "12 min drive", side: "l" as const },
   { name: "Crossgar", lon: -5.7641, lat: 54.4005, note: "10 min drive", side: "l" as const },
   { name: "Strangford Ferry", lon: -5.5553, lat: 54.3712, note: "18 min drive", side: "r" as const },

@@ -26,15 +26,15 @@ export const SS_MEDIA = {
     src: "/media/concepts/sea-source-kilkeel/harbour-ice-counter-hero.jpg",
     srcset:
       "/media/concepts/sea-source-kilkeel/harbour-ice-counter-hero-640.webp 640w, /media/concepts/sea-source-kilkeel/harbour-ice-counter-hero-1265.webp 1265w",
-    alt: "Harbour fishmonger ice display with wild-caught Irish Sea langoustines, brown crab, mackerel, and fresh cod fillets",
-    caption: "Editorial visualisation of the daily crushed-ice fish counter.",
+    alt: "Harbour fishmonger ice display with wild-caught Irish Sea langoustines, brown crab, mackerel, and fresh cod fillets (AI-generated editorial illustration)",
+    caption: "AI-generated editorial illustration of the daily crushed-ice fish counter.",
   },
   harbour: {
     src: "/media/concepts/sea-source-kilkeel/kilkeel-harbour-trawlers.jpg",
     srcset:
       "/media/concepts/sea-source-kilkeel/kilkeel-harbour-trawlers-640.webp 640w, /media/concepts/sea-source-kilkeel/kilkeel-harbour-trawlers-1265.webp 1265w",
-    alt: "Traditional Irish fishing trawlers moored in a granite harbour with coiled ropes, creel pots, and misty Mourne peaks behind",
-    caption: "Editorial visualisation of Kilkeel Harbour fleet heritage.",
+    alt: "Traditional Irish fishing trawlers moored in a granite harbour with coiled ropes, creel pots, and misty Mourne peaks behind (AI-generated editorial illustration)",
+    caption: "AI-generated editorial illustration of Kilkeel Harbour fleet heritage.",
   },
 } as const;
 
@@ -84,8 +84,8 @@ export const SS_PROVENANCE = [
 ];
 
 export const SS_MAP_MARKERS = [
-  { name: "Kilkeel Harbour", lon: -5.9935, lat: 54.0585, note: "2 min from shop", side: "r" as const },
   { name: "Annalong", lon: -5.9012, lat: 54.1078, note: "10 min coast", side: "r" as const },
-  { name: "Rostrevor", lon: -6.2033, lat: 54.1070, note: "18 min coast", side: "l" as const },
-  { name: "Newcastle", lon: -5.8897, lat: 54.2121, note: "22 min drive", side: "t" as const },
+  { name: "Cranfield Point", lon: -6.065, lat: 54.0228, note: "8 min south", side: "r" as const },
+  { name: "Greencastle", lon: -6.1035, lat: 54.041, note: "10 min lough", side: "l" as const },
+  { name: "Rostrevor", lon: -6.2033, lat: 54.107, note: "18 min coast", side: "r" as const },
 ];

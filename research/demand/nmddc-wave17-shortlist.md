@@ -89,9 +89,9 @@ The vehicle teaser on the homepage repeats office and shop wording. Dedicated pa
 
 ### 9. Royal County Down Golf Club
 
-36 Golf Links Road, Newcastle BT33 0AN · 028 4372 3314 · golf@royalcountydown.org
+36 Golf Links Road, Newcastle BT33 0AN · 028 4372 3314 · golf@royalcountydown.org · Pro Shop 028 4372 2419
 
-19 April to 15 October 2027. Championship £495 Mon/Tue/Thu/Fri/Sun. Annesley £150 Mon/Thu/Fri/Sun. The official form requests at least one forecaddie (£120), paid separately in cash. Club hire £70, electric trolley £40. Estimate green fees alone and direct visitors to the official form. Ask reservations how often Tuesday requests are for the wrong course. Refresh before the 2028 season.
+Founded 1889 (Old Tom Morris, with later contributions from Harry Colt; Donald Steel, Tom MacKenzie & Martin Ebert on Annesley). Championship Links Par 71 (7,186–7,206 yds Blue / 6,878 yds White); Annesley Links Par 66 (4,617 yds). 2027 visitor season: 19 April to 15 October 2027. Championship £495 Mon/Tue/Thu/Fri/Sun. Annesley £150 Mon/Thu/Fri/Sun. The official form requests at least one forecaddie (£120), paid separately in cash. Club hire £70, electric trolley £40. Smart golf attire required (collared shirts tucked in, tailored shorts permitted; no denim, collarless tops, tracksuits or trainers); check in at the Clubhouse and report to the Starter at least ten minutes before tee time. Elevated 13 December 2026 off `visitor-tools.css` with bespoke multi-section links dossier, optional caddie/hire allowances, two high-resolution plates, and `LocalAreaMap`. Refresh before the 2028 season.
 
 [Website](https://www.royalcountydown.org/) · [Contact](https://www.royalcountydown.org/contact) · [Enquiry](https://www.royalcountydown.org/enquiry) · [Visitor_info](https://www.royalcountydown.org/visitor_info)
 
@@ -99,9 +99,9 @@ The vehicle teaser on the homepage repeats office and shop wording. Dedicated pa
 
 12 Ballintemple Road, Killeavy, Newry BT35 8LQ · 028 3044 4888 · info@killeavycastle.com
 
-Daily tea 12.30pm–3.45pm. Classic £35, with prosecco £45. No day-of menu changes. The estate lists 365 acres and walking maps at reception. A mixed table gets one total before opening the booking page. No assumption of available tables or a fixed seasonal menu. Ask the dining team about mixed-party quotation requests.
+Four-star luxury castle estate on 365 acres of mixed farmland and woodland in the Ring of Gullion AONB / UNESCO Global Geopark, 10 minutes from Newry and one hour from Belfast and Dublin airports ("Get closer to what's important"). Restored 19th-century Castle (exclusive hire, 4 guestrooms for up to 8 guests, 52 windows, Foxall Suite in easterly turret, Circular Library, Drawing Room, Castle Dining Room for up to 16, linked via servants' tunnel), 45-guestroom boutique Hotel (70 minutes complimentary spa access for resident guests), self-catering Residences (3-room Gatelodge, 5-room Woodside Residence, 1-room Woodside Cottage), 2 AA Rosette Farm-to-Fork Gullion Restaurant, Calliagh Berra Bistro & Bar, Garden Lounge overlooking the Walled Garden, working farm (long-horned cattle, sheep, bees), and hydrotherapy/thermal Spa overlooking the Mourne Mountains. Daily Afternoon Tea 12.30pm–3.45pm: Classic £35, with prosecco £45; no day-of menu changes; seasonal indicative menus; walking maps at reception. Elevated 13 December 2026 off `visitor-tools.css` with bespoke multi-section estate dossier, two-mode Afternoon Tea + Stay/Castle/Spa/Events planner, three high-resolution plates, and `LocalAreaMap`.
 
-[Website](https://www.killeavycastle.com/) · [Afternoon tea](https://www.killeavycastle.com/afternoon-tea.html) · [Estate experiences](https://www.killeavycastle.com/estate-experiences.html)
+[Website](https://www.killeavycastle.com/) · [Afternoon tea](https://www.killeavycastle.com/afternoon-tea.html) · [Dining](https://www.killeavycastle.com/dining.html) · [Spa](https://www.killeavycastle.com/spa.html) · [Castle](https://www.killeavycastle.com/accommodation_castle-hotel.html) · [Estate experiences](https://www.killeavycastle.com/estate-experiences.html)
 
 ## Verification
 

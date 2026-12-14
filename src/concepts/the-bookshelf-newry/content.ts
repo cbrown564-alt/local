@@ -32,15 +32,15 @@ export const BK_MEDIA = {
     src: "/media/concepts/the-bookshelf-newry/reading-table-hero.jpg",
     srcset:
       "/media/concepts/the-bookshelf-newry/reading-table-hero-640.webp 640w, /media/concepts/the-bookshelf-newry/reading-table-hero-1265.webp 1265w",
-    alt: "Warm sunlit timber bookshelves and an oak reading table stocked with clothbound books inside a neighbourhood bookshop",
-    caption: "Editorial visualisation of the reading room and browse tables.",
+    alt: "Warm sunlit timber bookshelves and an oak reading table stocked with clothbound books inside a neighbourhood bookshop (AI-generated editorial illustration)",
+    caption: "AI-generated editorial illustration of the reading room and browse tables.",
   },
   parcel: {
     src: "/media/concepts/the-bookshelf-newry/book-parcel-counter.jpg",
     srcset:
       "/media/concepts/the-bookshelf-newry/book-parcel-counter-640.webp 640w, /media/concepts/the-bookshelf-newry/book-parcel-counter-1265.webp 1265w",
-    alt: "A freshly ordered hardback wrapped in brown kraft paper tied with crimson twine beside a brass paper knife on a wooden counter",
-    caption: "Editorial visualisation of an in-store collection parcel wrapped at the counter.",
+    alt: "A freshly ordered hardback wrapped in brown kraft paper tied with crimson twine beside a brass paper knife on a wooden counter (AI-generated editorial illustration)",
+    caption: "AI-generated editorial illustration of an in-store collection parcel wrapped at the counter.",
   },
 } as const;
 
@@ -107,8 +107,8 @@ export const BK_FORMATS = [
 ] as const;
 
 export const BK_MAP_MARKERS = [
-  { name: "Newry Buscentre", lon: -6.3411, lat: 54.1753, note: "2 min walk", side: "r" as const },
-  { name: "Canal Court", lon: -6.3389, lat: 54.1763, note: "3 min walk", side: "t" as const },
-  { name: "Warrenpoint", lon: -6.2547, lat: 54.1000, note: "12 min drive", side: "r" as const },
   { name: "Bessbrook", lon: -6.3961, lat: 54.1981, note: "8 min drive", side: "l" as const },
+  { name: "Camlough", lon: -6.4153, lat: 54.1718, note: "8 min west", side: "l" as const },
+  { name: "Warrenpoint", lon: -6.2547, lat: 54.1000, note: "12 min drive", side: "l" as const },
+  { name: "Rostrevor", lon: -6.2033, lat: 54.1070, note: "16 min coast", side: "r" as const },
 ];

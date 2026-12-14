@@ -43,7 +43,7 @@ import "./styles.css";
               src="/media/concepts/down-tents/hero.jpg"
               width="620"
               height="620"
-              alt="Tables laid beneath a marquee canopy with festoon lights"
+              alt="Tables laid beneath a marquee canopy with festoon lights (AI-generated scene)"
               loading="eager"
               fetchpriority="high"
             />
@@ -70,6 +70,10 @@ import "./styles.css";
       <div>
         <h3>Inside the tent</h3>
         <span>Tables, chairs, lighting, flooring, bars and a place to dance.</span>
+      </div>
+      <div>
+        <h3>Hot tub hire</h3>
+        <span>Hot tubs available to hire alongside a marquee or on their own from Down Tents &amp; Hot Tub Hire.</span>
       </div>
     </section>
     <section id="enquire" class="band">
@@ -144,21 +148,26 @@ import "./styles.css";
       const guests = Number(value("guests")),
         seats = Number(value("seats"));
       const tables = Math.ceil(guests / seats),
+        fullTables = Math.floor(guests / seats),
         low = Math.floor(guests / tables),
         extra = guests % tables;
       const split = tables - extra + " × " + low + (extra ? " and " + extra + " × " + (low + 1) : "");
+      const maxPerTable = extra ? low + 1 : low;
       return {
         summary:
           tables +
-          " tables · " +
+          (tables === 1 ? " table" : " tables") +
+          " · " +
           guests +
-          " chairs · " +
-          Math.floor(guests / seats) +
-          " full tables at " +
+          (guests === 1 ? " chair" : " chairs") +
+          " · " +
+          fullTables +
+          (fullTables === 1 ? " full table" : " full tables") +
+          " at " +
           seats +
           " seats\nBalanced layout: " +
           split +
-          " guests per table\n" +
+          (maxPerTable === 1 ? " guest per table\n" : " guests per table\n") +
           value("extras") +
           " · " +
           (value("venue") || "Location to follow"),

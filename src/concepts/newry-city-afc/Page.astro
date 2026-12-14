@@ -50,7 +50,7 @@ import "./styles.css";
             src="/media/concepts/newry-city-afc/hero.jpg"
             width="620"
             height="620"
-            alt="A blue and white corner flag under floodlights"
+            alt="A blue and white corner flag under floodlights (AI-generated scene)"
             loading="eager"
             fetchpriority="high"
           />
@@ -130,6 +130,7 @@ import "./styles.css";
     enquiryPlanner(business.email, "Showgrounds matchday enquiry", (value) => {
       const away = value("side") === "Visiting team";
       const seat = value("stand") === "Seated";
+      const fans = +value("fans");
       const area = seat
         ? away
           ? "Canal End · 600 seats"
@@ -137,13 +138,19 @@ import "./styles.css";
         : away
           ? "Uncovered away terracing"
           : "Home standing areas by the Main Stand or Club House";
-      const large = seat && +value("fans") > (away ? 600 : 650);
+      const note = seat
+        ? fans > (away ? 600 : 650)
+          ? "Group exceeds stand capacity. Ask about alternatives."
+          : ""
+        : fans > 600
+          ? "Large standing group — contact the club in advance to confirm matchday allocation."
+          : "";
       return {
         summary: [
           value("fixture") || "Fixture to confirm",
-          value("side") + " · " + value("fans") + " supporters",
+          value("side") + " · " + fans + (fans === 1 ? " supporter" : " supporters"),
           area,
-          large ? "Group exceeds stand capacity. Ask about alternatives." : "",
+          note,
         ]
           .filter(Boolean)
           .join("\n"),

@@ -1,160 +1,480 @@
 ---
 import ConceptLayout from "../_shell/ConceptLayout.astro";
-import { business } from "./content";
-import "../_shell/visitor-tools.css";
+import LocalAreaMap from "../_shell/LocalAreaMap.astro";
+import {
+  business,
+  estateEnquiryModes,
+  estatePillars,
+  killeavyImages,
+  killeavyMapMarkers,
+} from "./content";
 import "./styles.css";
 ---
 
 <ConceptLayout
-  title="Killeavy Castle Estate | Afternoon tea on the estate, Killeavy"
+  title="Killeavy Castle Estate — Castle, 4-star hotel, spa & dining in Slieve Gullion"
   slug="killeavy-castle-estate"
-  bodyClass="concept-page vt killeavy-castle-estate"
+  bodyClass="concept-page kce-page"
   businessName={business.name}
   town={business.town}
-  fontHref="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Manrope:wght@400;500;600;700&display=swap"
-  bannerNote="AI-generated scene for illustration only. Enquiries create a local draft only."
+  bannerNote="AI-generated editorial illustrations of Killeavy Castle Estate scenes. Afternoon tea and stay planners create a local enquiry draft only; no table or room is reserved."
 >
-  <header>
-    <div class="rail mast-inner">
-      <a href="#top" class="brand">
-        <strong>Killeavy Castle Estate</strong>
+  <header class="kce-header">
+    <div class="kce-wrap kce-header-inner">
+      <a href="#top" class="kce-brand">
+        <strong>{business.name}</strong>
+        <span>Slieve Gullion</span>
       </a>
-      <nav aria-label="Primary">
-        <a href="#enquire">Afternoon tea</a>
-        <a href="#walks">Woodland walks</a>
-        <a href="#contact">Contact</a>
+      <nav class="kce-nav" aria-label="Primary">
+        <a href="#estate">The Estate</a>
+        <a href="#dining-spa">Dining &amp; Spa</a>
+        <a href="#enquire">Plan a Visit</a>
+        <a href="#visit">Directions</a>
       </nav>
+      <div class="kce-header-actions">
+        <a class="kce-phone-link" href={business.phoneHref}>{business.phone}</a>
+        <a class="kce-header-cta" href="#enquire">Plan your visit</a>
+      </div>
     </div>
   </header>
+
   <main id="top">
-    <section class="rail tea">
-      <div class="intro">
-        <p class="eyebrow">Killeavy · Slieve Gullion</p>
-        <h1>Time for tea</h1>
-        <p>Every afternoon, 12.30pm to 3.45pm</p>
-        <a class="action" href="#enquire">
-          Plan your table <span aria-hidden="true">↓</span>
-        </a>
-      </div>
-      <figure class="photo">
-        <picture>
-          <source
-            type="image/webp"
-            srcset="/media/concepts/killeavy-castle-estate/hero-623.webp 623w, /media/concepts/killeavy-castle-estate/hero-1246.webp 1246w"
-            sizes="100vw"
-          />
-          <img
-            src="/media/concepts/killeavy-castle-estate/hero.jpg"
-            width="1246"
-            height="620"
-            alt="A silver pot of tea, scones and cakes beside a woodland window"
-            loading="eager"
-            fetchpriority="high"
-          />
-        </picture>
-        <figcaption>AI illustration</figcaption>
-      </figure>
-    </section>
-    <section class="rail band pair" id="enquire">
-      <div class="stack">
-        <p class="eyebrow">From the hotel kitchen</p>
-        <h2>For the table</h2>
-        <p>
-          Begin with something savoury. Leave room for fruit scones with clotted cream, lemon curd and
-          strawberry jam, followed by the season’s little cakes.
-        </p>
-        <div class="ledger">
-          <div>
-            <strong>Classic tea</strong>
-            <span>£35 per person</span>
-          </div>
-          <div>
-            <strong>With prosecco · 18+</strong>
-            <span>£45 per person</span>
+    <section class="kce-hero" aria-label="Killeavy Castle Estate">
+      <div class="kce-wrap kce-hero-grid">
+        <div class="kce-hero-copy">
+          <p class="kce-eyebrow">365 Acres · {business.region}</p>
+          <h1>
+            A 19th-century castle
+            <br />
+            <em>on the slopes of Gullion.</em>
+          </h1>
+          <blockquote class="kce-motto">“{business.motto}”</blockquote>
+          <p class="kce-hero-lead">
+            A restored four-star castle estate ten minutes from Newry and an hour from Belfast or
+            Dublin — pairing a 45-room boutique hotel, private castle hire, 2 AA Rosette farm-to-fork
+            dining, hydrotherapy spa, and daily afternoon tea.
+          </p>
+          <div class="kce-hero-actions">
+            <a class="kce-btn-primary" href="#enquire">
+              Plan your visit <span aria-hidden="true">↓</span>
+            </a>
+            <a class="kce-link-inline" href={business.website}>Book direct on killeavycastle.com ↗</a>
           </div>
         </div>
-        <p class="detail">
-          The menu changes with the seasons. Discuss dietary requirements in advance. Changes cannot be made
-          on the day.
-        </p>
-        <a href="https://www.killeavycastle.com/afternoon-tea.html">See the menu and book a table →</a>
+
+        <figure class="kce-hero-figure photo">
+          <picture>
+            <source
+              type="image/webp"
+              srcset={`${killeavyImages.hero.webp640} 640w, ${killeavyImages.hero.webp1265} 1265w`}
+              sizes="(max-width: 920px) 100vw, 52vw"
+            />
+            <img
+              src={killeavyImages.hero.jpg}
+              width="1600"
+              height="900"
+              alt={killeavyImages.hero.alt}
+              loading="eager"
+              fetchpriority="high"
+            />
+          </picture>
+          <figcaption>{killeavyImages.hero.caption}</figcaption>
+        </figure>
       </div>
-      <div data-planner hidden>
-        <div class="fields">
-          <label>
-            Classic teas
-            <input type="number" id="classic" required value="2" min="0" max="150" />
-          </label>
-          <label>
-            With prosecco
-            <input type="number" id="sparkling" required value="0" min="0" max="150" />
-          </label>
-        </div>
-        <label>
-          Preferred date
-          <input id="when" placeholder="e.g. Sunday in May" maxlength="60" />
-        </label>
-        <label>
-          Preferred time
-          <input type="time" id="time" min="12:30" max="15:45" value="13:00" required />
-        </label>
-        <output aria-live="polite"></output>
-        <button class="action" type="button" data-review>
-          Review enquiry <span aria-hidden="true">→</span>
-        </button>
-        <p class="detail">
-          Review and copy your message or open it in your email app. Nothing is sent automatically.
-        </p>
-      </div>
-      <noscript>
-        <a href={`mailto:${business.email}`}>Email {business.email} to enquire</a>
-      </noscript>
     </section>
-    <section class="woods" id="walks">
-      <div class="rail band pair">
-        <h2>A walk before tea</h2>
-        <p>
-          Pick up a walking map at reception and explore the trails through our 365 acres of farm and woodland
-          on the lower slopes of Slieve Gullion.
-        </p>
+
+    <section class="kce-ribbon" aria-label="Estate highlights">
+      <div class="kce-wrap">
+        <dl class="kce-ribbon-list">
+          <div class="kce-ribbon-item">
+            <dt>Accommodation</dt>
+            <dd>45-Room Hotel &amp; 19th-C. Castle</dd>
+          </div>
+          <div class="kce-ribbon-item">
+            <dt>Dining</dt>
+            <dd>2 AA Rosette Farm-to-Fork</dd>
+          </div>
+          <div class="kce-ribbon-item">
+            <dt>The Spa</dt>
+            <dd>70 Min Hotel Guest Access</dd>
+          </div>
+          <div class="kce-ribbon-item">
+            <dt>Grounds</dt>
+            <dd>365 Acres · Working Farm</dd>
+          </div>
+        </dl>
+      </div>
+    </section>
+
+    <section class="kce-band" id="estate">
+      <div class="kce-wrap">
+        <div class="kce-section-head">
+          <p class="kce-eyebrow">One estate, four ways to gather</p>
+          <h2>Stay in the hotel, hire the castle, or spend the afternoon.</h2>
+          <p>
+            Set within the Ring of Gullion Area of Outstanding Natural Beauty and UNESCO Global
+            Geopark, every corner of Killeavy draws directly from its working farm and surrounding
+            woodlands.
+          </p>
+        </div>
+
+        <div class="kce-pillars-grid">
+          {estatePillars.map((pillar) => (
+            <article class="kce-pillar">
+              <span class="kce-pillar-num">{pillar.index}</span>
+              <h3>{pillar.title}</h3>
+              <p class="kce-pillar-sub">{pillar.subtitle}</p>
+              <p>{pillar.body}</p>
+              <a href={pillar.href}>{pillar.linkLabel}</a>
+            </article>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <section class="kce-band kce-band--deep" id="dining-spa">
+      <div class="kce-wrap">
+        <div class="kce-section-head">
+          <p class="kce-eyebrow kce-eyebrow--light">From the estate kitchen &amp; thermal suite</p>
+          <h2>Walled-garden tables and quiet mountain views.</h2>
+          <p>
+            Whether you arrive for daily afternoon tea overlooking the walled garden, dinner in
+            Gullion Restaurant, or a unhurried day in the thermal spa, every experience is rooted in
+            the surrounding landscape.
+          </p>
+        </div>
+
+        <div class="kce-plates-grid">
+          <article class="kce-plate-card">
+            <figure>
+              <picture>
+                <source
+                  type="image/webp"
+                  srcset={`${killeavyImages.dining.webp640} 640w, ${killeavyImages.dining.webp1265} 1265w`}
+                  sizes="(max-width: 920px) 100vw, 46vw"
+                />
+                <img
+                  src={killeavyImages.dining.jpg}
+                  width="1600"
+                  height="1200"
+                  alt={killeavyImages.dining.alt}
+                  loading="lazy"
+                />
+              </picture>
+              <figcaption>{killeavyImages.dining.caption}</figcaption>
+            </figure>
+            <h3>Farm-to-Fork Dining &amp; Afternoon Tea</h3>
+            <p>
+              Served daily from 12.30pm to 3.45pm (£35 Classic · £45 with prosecco), alongside
+              evening dining in our 2 AA Rosette restaurant, Calliagh Berra Bistro and Bar, and Slow
+              Roast Sunday.
+            </p>
+            <a href={business.afternoonTeaUrl}>View seasonal afternoon tea &amp; book →</a>
+          </article>
+
+          <article class="kce-plate-card">
+            <figure>
+              <picture>
+                <source
+                  type="image/webp"
+                  srcset={`${killeavyImages.spa.webp640} 640w, ${killeavyImages.spa.webp1265} 1265w`}
+                  sizes="(max-width: 920px) 100vw, 46vw"
+                />
+                <img
+                  src={killeavyImages.spa.jpg}
+                  width="1600"
+                  height="1200"
+                  alt={killeavyImages.spa.alt}
+                  loading="lazy"
+                />
+              </picture>
+              <figcaption>{killeavyImages.spa.caption}</figcaption>
+            </figure>
+            <h3>The Spa at Killeavy Castle</h3>
+            <p>
+              Hydrotherapy pool, thermal facilities, and tailored facials and body treatments
+              overlooking the Mourne Mountains and walled garden. Resident hotel guests receive 70
+              minutes complimentary spa access.
+            </p>
+            <a href={business.spaUrl}>Browse day spa experiences &amp; treatments →</a>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="kce-band kce-band--surface" id="enquire">
+      <div class="kce-wrap">
+        <div class="kce-planner-grid">
+          <div class="kce-planner-aside">
+            <div class="kce-section-head" style="margin-bottom: 0;">
+              <p class="kce-eyebrow">Plan your visit</p>
+              <h2>Afternoon tea table or estate enquiry</h2>
+              <p>
+                Work out a mixed afternoon tea table total before you book — or switch to our Estate
+                Enquiry mode for hotel stays, exclusive castle hire, day spa visits, and private
+                gatherings.
+              </p>
+            </div>
+
+            <dl class="kce-tea-rates">
+              <div>
+                <dt>Classic Afternoon Tea (12.30pm–3.45pm daily)</dt>
+                <dd>£35 per person</dd>
+              </div>
+              <div>
+                <dt>Afternoon Tea with Prosecco (18+)</dt>
+                <dd>£45 per person</dd>
+              </div>
+              <div>
+                <dt>Estate walking trails (365 acres)</dt>
+                <dd>Walking maps at reception</dd>
+              </div>
+            </dl>
+
+            <p class="kce-note">
+              Afternoon tea menus are seasonal and indicative. Please note any dietary requirements
+              in advance — changes cannot be made on the day.
+            </p>
+            <a class="kce-link-inline" href={business.afternoonTeaUrl}>
+              See the seasonal menu and book online →
+            </a>
+          </div>
+
+          <div class="kce-planner-panel" data-planner hidden>
+            <div class="kce-mode-tabs" role="group" aria-label="Enquiry type">
+              <button type="button" class="kce-mode-tab" data-mode="tea" aria-pressed="true">
+                Afternoon tea table
+              </button>
+              <button type="button" class="kce-mode-tab" data-mode="estate" aria-pressed="false">
+                Stay, castle, spa &amp; events
+              </button>
+            </div>
+
+            <div class="kce-mode-block" data-mode-panel="tea">
+              <div class="kce-fields">
+                <label class="kce-field">
+                  Classic teas (£35)
+                  <input type="number" id="classic" required value="2" min="0" max="24" />
+                </label>
+                <label class="kce-field">
+                  With prosecco (£45)
+                  <input type="number" id="sparkling" required value="0" min="0" max="24" />
+                </label>
+              </div>
+              <div class="kce-fields">
+                <label class="kce-field">
+                  Preferred date
+                  <input id="when" placeholder="e.g. Sunday in May" maxlength="60" />
+                </label>
+                <label class="kce-field">
+                  Preferred time (12:30–15:45)
+                  <input type="time" id="time" min="12:30" max="15:45" value="13:00" required />
+                </label>
+              </div>
+            </div>
+
+            <div class="kce-mode-block" data-mode-panel="estate" hidden>
+              <label class="kce-field">
+                What are you planning?
+                <select id="estate-kind">
+                  {estateEnquiryModes.map((m, i) => (
+                    <option value={i}>{m.label}</option>
+                  ))}
+                </select>
+              </label>
+              <div class="kce-fields">
+                <label class="kce-field">
+                  Party size
+                  <input type="number" id="estate-guests" value="2" min="1" max="120" />
+                </label>
+                <label class="kce-field">
+                  Preferred dates / season
+                  <input id="estate-dates" placeholder="e.g. Autumn weekend" maxlength="60" />
+                </label>
+              </div>
+            </div>
+
+            <output class="kce-output" aria-live="polite"></output>
+
+            <button class="kce-btn-primary" type="button" data-review>
+              Review enquiry <span aria-hidden="true">→</span>
+            </button>
+            <p class="kce-note">
+              Review and copy your message or open it in your email app. Nothing is sent
+              automatically.
+            </p>
+          </div>
+          <noscript>
+            <p class="kce-note">
+              <a href={`mailto:${business.email}`}>Email {business.email}</a> or call{" "}
+              <a href={business.phoneHref}>{business.phone}</a> to enquire.
+            </p>
+          </noscript>
+        </div>
+      </div>
+    </section>
+
+    <section class="kce-band" id="visit">
+      <div class="kce-wrap">
+        <div class="kce-section-head">
+          <p class="kce-eyebrow">Ballintemple Road · Ring of Gullion</p>
+          <h2>Ten minutes from Newry, one hour from Belfast or Dublin.</h2>
+        </div>
+
+        <div class="kce-visit-grid">
+          <LocalAreaMap
+            businessName={business.name}
+            address={business.address}
+            lat={business.lat}
+            lon={business.lon}
+            spanKm={16}
+            markers={killeavyMapMarkers}
+            caption="Set on the lower slopes of Slieve Gullion in South Armagh with estate walking maps available from hotel reception."
+          />
+
+          <div class="kce-contact-card">
+            <h3>Estate Reception &amp; Reservations</h3>
+            <dl class="kce-contact-dl">
+              <div>
+                <dt>Address</dt>
+                <dd>{business.address}</dd>
+              </div>
+              <div>
+                <dt>Telephone</dt>
+                <dd>
+                  <a href={business.phoneHref}>{business.phone}</a>
+                </dd>
+              </div>
+              <div>
+                <dt>Email</dt>
+                <dd>
+                  <a href={`mailto:${business.email}`}>{business.email}</a>
+                </dd>
+              </div>
+              <div>
+                <dt>Afternoon Tea Service</dt>
+                <dd>Daily, 12.30pm – 3.45pm</dd>
+              </div>
+              <div>
+                <dt>Official Website</dt>
+                <dd>
+                  <a href={business.website}>killeavycastle.com →</a>
+                </dd>
+              </div>
+            </dl>
+          </div>
+        </div>
       </div>
     </section>
   </main>
-  <footer id="contact">
-    <div class="rail contact">
+
+  <footer class="kce-footer" id="contact">
+    <div class="kce-wrap kce-footer-inner">
       <div>
         <h3>{business.name}</h3>
-        <span>{business.address}</span>
+        <p>{business.address}</p>
       </div>
-      <div>
+      <div class="kce-footer-links">
         <a href={business.phoneHref}>{business.phone}</a>
         <a href={`mailto:${business.email}`}>{business.email}</a>
         <a href={business.website}>Visit {business.name} →</a>
       </div>
     </div>
   </footer>
+
   <script>
-    import { enquiryPlanner } from "../_shell/enquiry-planner";
-    import { business } from "./content";
-    enquiryPlanner(business.email, "Afternoon tea at Killeavy", (value) => {
-      const classic = +value("classic"),
-        sparkling = +value("sparkling");
+    import { business, estateEnquiryModes } from "./content";
+
+    const panel = document.querySelector<HTMLElement>("[data-planner]")!;
+    const summary = panel.querySelector<HTMLElement>("output")!;
+    const next = panel.querySelector<HTMLButtonElement>("[data-review]")!;
+    const tabs = Array.from(panel.querySelectorAll<HTMLButtonElement>("[data-mode]"));
+    const teaBlock = panel.querySelector<HTMLElement>('[data-mode-panel="tea"]')!;
+    const estateBlock = panel.querySelector<HTMLElement>('[data-mode-panel="estate"]')!;
+    const val = (id: string) =>
+      panel.querySelector<HTMLInputElement | HTMLSelectElement>(`#${id}`)!.value.trim();
+
+    let mode: "tea" | "estate" = "tea";
+
+    const setMode = (nextMode: "tea" | "estate") => {
+      mode = nextMode;
+      teaBlock.hidden = mode !== "tea";
+      estateBlock.hidden = mode !== "estate";
+      tabs.forEach((t) => t.setAttribute("aria-pressed", String(t.dataset.mode === mode)));
+      update();
+    };
+
+    tabs.forEach((tab) => {
+      tab.addEventListener("click", () => setMode(tab.dataset.mode === "estate" ? "estate" : "tea"));
+    });
+
+    const buildDraft = () => {
+      if (mode === "estate") {
+        const kind = estateEnquiryModes[+val("estate-kind")] || estateEnquiryModes[0];
+        const guests = +val("estate-guests");
+        const dates = val("estate-dates") || "Dates flexible";
+        return {
+          blocked: !(guests >= 1),
+          subject: "Estate visit enquiry — Killeavy Castle Estate",
+          summary: [
+            kind.label,
+            `${guests} ${guests === 1 ? "guest" : "guests"} · ${dates}`,
+          ].join("\n"),
+          question: kind.question,
+        };
+      }
+
+      const classic = +val("classic");
+      const sparkling = +val("sparkling");
+      const totalGuests = classic + sparkling;
+      const totalPrice = 35 * classic + 45 * sparkling;
       return {
         blocked: !classic && !sparkling,
-        summary:
-          classic + sparkling
-            ? [
-                classic + " classic × £35 + " + sparkling + " with prosecco × £45",
-                "Table for " +
-                  (classic + sparkling) +
-                  " · £" +
-                  (35 * classic + 45 * sparkling) +
-                  " before extras",
-                (value("when") || "Date flexible") + " at " + value("time"),
-              ].join("\n")
-            : "Add at least one tea to plan your table.",
+        subject: "Afternoon tea at Killeavy",
+        summary: totalGuests
+          ? [
+              `${classic} classic × £35 + ${sparkling} with prosecco × £45`,
+              `Table for ${totalGuests} · £${totalPrice} before extras`,
+              `${val("when") || "Date flexible"} at ${val("time")}`,
+            ].join("\n")
+          : "Add at least one tea to plan your table.",
         question: "Is there a table available? Please confirm the menu and final price.",
       };
+    };
+
+    const update = () => {
+      const activeBlock = mode === "tea" ? teaBlock : estateBlock;
+      const activeControls = activeBlock.querySelectorAll<HTMLInputElement | HTMLSelectElement>(
+        "input, select",
+      );
+      const invalid = Array.from(activeControls).find((field) => !field.validity.valid);
+      if (invalid) {
+        next.disabled = true;
+        summary.textContent = invalid.validationMessage;
+        return null;
+      }
+      const draft = buildDraft();
+      summary.textContent = draft.summary;
+      next.disabled = draft.blocked;
+      return draft;
+    };
+
+    panel.addEventListener("input", update);
+    panel.addEventListener("change", update);
+    next.addEventListener("click", () => {
+      const draft = update();
+      if (!draft || draft.blocked) return;
+      const body = [draft.summary, draft.question].join("\n\n");
+      const ev = new CustomEvent("mm:enquiry", {
+        cancelable: true,
+        detail: { to: business.email, subject: draft.subject, body },
+      });
+      if (window.dispatchEvent(ev)) {
+        summary.textContent = `${body}\n\nEmail ${business.email} to enquire.`;
+      }
     });
+
+    update();
+    panel.hidden = false;
   </script>
 </ConceptLayout>

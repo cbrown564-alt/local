@@ -38,13 +38,15 @@ Pair this skill with `gemini-frontend-design` and `docs/concept-craft-standards.
 - **Structural invariants (enforced by `pnpm test:craft`):**
   1. Override `concept-shell.css`'s `header { display: flex }` with `display: block` (or explicit inner wrapper width) on `<header>` elements wrapping a single `.xx-wrap` / `.xx-header-inner` container. Use `display: flex; justify-content: space-between;` (not `grid-template-columns: 1fr auto 1fr`, which doubles the wider side column and clips CTAs at `1024px`) and hide duplicate header phone links below `1140px`.
   2. Never put `width: 100%` on a secondary class paired with a `*-wrap` rail class.
-  3. Explicitly declare `font-family` on hero `h1` and load the font via `ConceptLayout` (`conceptFonts` or `fontHref`).
+  3. Explicitly declare `font-family` on hero `h1`, load the font via `ConceptLayout` (`conceptFonts` or `fontHref`), and include the `ital` axis whenever `<h1>` uses `<em>`.
   4. Dispatch `mm:enquiry` on `window.dispatchEvent(ev)`, never `document.dispatchEvent(ev)`.
   5. Keep solid/bordered `<mark>` highlights on a single unbroken line with `box-decoration-break: clone`.
+  6. Never hide `<input>` controls with `opacity: 0` without declaring a `:focus-visible` rule on the adjacent styled control.
+  7. **Retired single-chassis pattern (Wave 19+):** Do **not** import `src/concepts/_shell/visitor-tools.css` (`body.vt`) on new concepts. Keep Waves 17–18's crisp above-the-fold hero art direction, early replayable Overture enrichment, and per-wave Playwright E2E journey tests (`tools/test/test-wave<N>.mjs`), while restoring Wave 16's bespoke multi-section layouts (`>= 3` `<section>` bands) and high-resolution multi-image budgets.
 
 ## 4. Media, Provenance & Open Graph Cards
 
-1. **Responsive derivatives & proven Nano Banana 3 patterns:** ship lightweight WebP/AVIF derivatives (`-640`, `-1265`, or art-directed AVIFs) and set `loading="eager"` on the hero plate. When using `gemini-nano-banana-3`, prefer the **three commercially proven patterns** (see `research/nano-banana-3-capabilities.md`):
+1. **High-resolution multi-image budget & proven Nano Banana 3 patterns (enforced by `pnpm test:craft`):** Every new concept must ship **`>= 2` distinct bespoke scenes** (hero + supporting detail/interior plate) with hero masters **`>= 1000px` wide** (recommended `1600×900` hero + `1600×1200` supporting plates with `-1265.webp` and `-640.webp` derivatives) and `loading="eager"` on the hero plate. **Never** slice `620×620` multi-panel contact sheets. When using `gemini-nano-banana-3`, prefer the **three commercially proven patterns** (see `research/nano-banana-3-capabilities.md`):
    - **Pixel-locked multi-turn state & HEX configurators** (`StateMorphStage.astro`) for lighting warmth, stove/hearth states, dawn-to-twilight atmosphere, or architectural material/finish swaps.
    - **Box-free native 4-channel RGBA cutouts** (`background: "transparent"`) floating directly on editorial paper/slate surfaces with contour `drop-shadow()` to power basket, hamper, cut, or trade-grade builders.
    - **Interactive inline `SVG_LAYERING` diagrams** (`task: "SVG_LAYERING"`) with any embedded base64 wash extracted to a small `.webp` backdrop and semantic `<g>` nodes wired to live click/tab states.
@@ -66,6 +68,7 @@ Run all checks and resolve every failure:
 pnpm test                              # astro check + build + 8 static verification suites
 pnpm audit:renders <slug1> <slug2> ... # headless Chromium: 0px desktop/mobile overflow, rail symmetry, <mark> overlap, 0 pageerrors
 pnpm audit:renders <slug1> --check-og  # also verifies OG card exists and is > 10 KB
+node tools/test/test-wave<N>.mjs       # Playwright E2E journey test covering every /concepts/ and /for/ route in the wave
 ```
 
 For waves touching Cloudflare Worker code or deployment packaging, also run `pnpm test:cloudflare`. Visually inspect captured desktop/mobile renders (`--capture=.scratch/review`, gitignored) before pushing.

@@ -51,7 +51,7 @@ import "./styles.css";
             src="/media/concepts/seahorse-polo/hero.jpg"
             width="1246"
             height="620"
-            alt="Two riders on horseback along wet sand in the evening light"
+            alt="Two riders on horseback along wet sand in the evening light (AI-generated scene)"
             loading="eager"
             fetchpriority="high"
           />
@@ -149,6 +149,10 @@ import "./styles.css";
         boots = Number(value("boots"));
       if (boots > riders)
         return { blocked: true, summary: "Choose no more pairs than riders.", question: "" };
+      const footwear =
+        boots > 0
+          ? " + £" + 5 * boots + " footwear (" + boots + (boots === 1 ? " pair)" : " pairs)")
+          : "";
       return {
         summary:
           activity.name +
@@ -160,11 +164,8 @@ import "./styles.css";
           riders +
           " × £" +
           activity.rate +
-          " + £" +
-          5 * boots +
-          " footwear (" +
-          boots +
-          " pairs)\n£" +
+          footwear +
+          "\n£" +
           (riders * activity.rate + boots * 5) +
           " total",
         question: "Could you confirm suitability and dates for this group?",

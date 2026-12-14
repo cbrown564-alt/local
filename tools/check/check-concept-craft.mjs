@@ -2,17 +2,26 @@
 /**
  * Static craft & structural guard for concept packs in src/concepts/.
  *
- * Enforces objective mechanical invariants learned from Waves 1–5 without
- * imposing a single layout template:
+ * Enforces objective mechanical invariants without imposing a single template:
  *   1. mm:enquiry events must dispatch on `window`, never `document`.
  *   2. Elements combining a `*-wrap` rail class with a second class must not
  *      have that second class override width with `width: 100%`.
- *   3. Concept headers wrapping a single `.xx-wrap` / `.xx-header-inner` child
- *      must override concept-shell.css's `header { display: flex }` (with
- *      `display: block` or `display: grid`) or give the inner wrapper explicit
- *      `width` so flex item sizing does not shrink-wrap the header.
+ *   3. Concept headers (with or without a class) wrapping a single inner
+ *      wrapper must override concept-shell.css's `header { display: flex }`
+ *      (with `display: block` or `display: grid`) or give the inner wrapper
+ *      explicit `width` so flex item sizing does not shrink-wrap the header.
  *   4. Hero `h1` rules in styles.css should declare an explicit `font-family`
  *      so they never silently inherit global.css's fallback display font.
+ *   5. RETIRED CHASSIS GUARD (Wave 19+): `visitor-tools.css` / `body.vt` is
+ *      frozen to grandfathered Wave 17–18 concepts only; new concepts must ship
+ *      bespoke multi-section layouts (>= 3 `<section>` bands).
+ *   6. MEDIA BUDGET GUARD (Wave 19+): New concepts must ship >= 2 distinct
+ *      image bases in `public/media/concepts/<slug>/` with hero/primary width
+ *      >= 1000px (retiring `620×620` sliced contact sheets).
+ *   7. ITALIC FONT AXIS GUARD: Hero `<h1>` using `<em>` must load an `ital`
+ *      axis in its Google Fonts URL (preventing faux-oblique synthesis).
+ *   8. HIDDEN INPUT FOCUS GUARD: Concepts hiding `<input>` with `opacity: 0`
+ *      must declare a `:focus-visible` rule in `styles.css`.
  *
  * Also prints a non-blocking portfolio typography diversity report (serif vs.
  * sans-serif display faces, `<mark>` vs. `<em>` headline emphasis).
@@ -24,7 +33,94 @@ import path from "node:path";
 import { projectRoot } from "../lib/public-slugs.mjs";
 
 const conceptsRoot = path.join(projectRoot, "src", "concepts");
+const mediaConceptsRoot = path.join(projectRoot, "public", "media", "concepts");
+const layoutSrc = readFileSync(path.join(conceptsRoot, "_shell", "ConceptLayout.astro"), "utf8");
 const strictAll = process.argv.includes("--all");
+
+// Frozen grandfathered allowlists (13 December 2026) — never add new Wave 19+ slugs.
+// Remove slugs as legacy concepts are elevated (as done for royal-county-down-golf-club
+// and killeavy-castle-estate).
+const LEGACY_VT_SLUGS = new Set([
+  // Wave 17 (8 remaining; royal-county-down-golf-club & killeavy-castle-estate elevated)
+  "hillen-architects",
+  "lick-gelato",
+  "mourne-dew-distillery",
+  "mourne-fishbox",
+  "newcastle-community-cinema",
+  "newry-city-afc",
+  "south-down-signs",
+  "the-gadget-xchange",
+  // Wave 18 (10)
+  "castlescreen-farm",
+  "down-tents",
+  "granite-podcast-studio",
+  "muddy-hands-pottery",
+  "oakwood-glamping",
+  "old-court-strangford",
+  "seahorse-polo",
+  "slievenaman-goat-trail",
+  "strangford-sailing-club",
+  "two-guys-coffee",
+]);
+
+const LEGACY_LOW_RES_HERO_SLUGS = new Set([
+  "castlescreen-farm",
+  "down-tents",
+  "granite-podcast-studio",
+  "hillen-architects",
+  "lick-gelato",
+  "mourne-dew-distillery",
+  "mourne-fishbox",
+  "muddy-hands-pottery",
+  "newcastle-community-cinema",
+  "newry-city-afc",
+  "oakwood-glamping",
+  "old-court-strangford",
+  "slievenaman-goat-trail",
+  "south-down-signs",
+  "the-gadget-xchange",
+  "two-guys-coffee",
+]);
+
+const LEGACY_SINGLE_IMAGE_SLUGS = new Set([
+  "castlescreen-farm",
+  "charles-digney-and-sons",
+  "down-tents",
+  "downpatrick-racecourse",
+  "east-coast-coaches",
+  "g-smyth-boats",
+  "gilmores-garage",
+  "granite-podcast-studio",
+  "hillen-architects",
+  "joseph-walls",
+  "lick-gelato",
+  "mark-skip-hire",
+  "mourne-dew-distillery",
+  "mourne-fishbox",
+  "muddy-hands-pottery",
+  "newcastle-community-cinema",
+  "newry-city-afc",
+  "nicola-campbell-school-of-ballet",
+  "oakwood-glamping",
+  "old-court-strangford",
+  "seahorse-polo",
+  "slievenaman-goat-trail",
+  "south-down-signs",
+  "strangford-sailing-club",
+  "the-gadget-xchange",
+  "two-guys-coffee",
+]);
+
+const LEGACY_SHALLOW_SECTION_SLUGS = new Set([
+  "lee-opticians",
+  "marine-wellness",
+  "montalto-estate-front-door",
+  "newcastle-chamber",
+  "newcastle-community-cinema",
+]);
+
+const LEGACY_MISSING_ITALIC_SLUGS = new Set(["kent-amusements", "scopers"]);
+const LEGACY_HIDDEN_INPUT_FOCUS_SLUGS = new Set(["binghams-menswear", "petals-and-pots"]);
 
 const stripCssComments = (css) => css.replace(/\/\*[\s\S]*?\*\//g, "");
 const stripCodeComments = (src) =>
@@ -46,6 +142,43 @@ const parseCssBlocks = (css) => {
     blocks.push({ selectors, body: match[2] });
   }
   return blocks;
+};
+
+/** Pure-Node binary header width reader for JPEG, PNG, and WebP. */
+const readImageWidth = (filePath) => {
+  const buf = readFileSync(filePath);
+  const ext = path.extname(filePath).toLowerCase();
+  if (ext === ".png" && buf.length >= 24) {
+    return buf.readUInt32BE(16);
+  }
+  if (ext === ".jpg" || ext === ".jpeg") {
+    let i = 2;
+    while (i + 9 < buf.length) {
+      while (i < buf.length && buf[i] !== 0xff) i++;
+      while (i < buf.length && buf[i] === 0xff) i++;
+      const marker = buf[i++];
+      if (marker === 0xc0 || marker === 0xc1 || marker === 0xc2 || marker === 0xc3) {
+        return buf.readUInt16BE(i + 5);
+      }
+      if (i + 2 > buf.length) break;
+      const len = buf.readUInt16BE(i);
+      if (len < 2) break;
+      i += len;
+    }
+  }
+  if (ext === ".webp" && buf.length >= 30) {
+    const chunk = buf.toString("ascii", 12, 16);
+    if (chunk === "VP8X") {
+      return 1 + (buf[24] | (buf[25] << 8) | (buf[26] << 16));
+    }
+    if (chunk === "VP8 ") {
+      return buf.readUInt16LE(26) & 0x3fff;
+    }
+    if (chunk === "VP8L") {
+      return (buf.readUInt32LE(21) & 0x3fff) + 1;
+    }
+  }
+  return null;
 };
 
 const entryFileFor = (slug) => {
@@ -81,6 +214,7 @@ for (const slug of conceptDirs) {
     });
   }
 }
+
 const stats = {
   total: 0,
   serif: 0,
@@ -89,18 +223,36 @@ const stats = {
   withMark: 0,
   withEm: 0,
   plain: 0,
+  legacyVt: 0,
 };
 
 for (const slug of slugs) {
   const dir = path.join(conceptsRoot, slug);
   const homePath = entryFileFor(slug);
   const cssPath = path.join(dir, "styles.css");
+  const relHome = path.relative(projectRoot, homePath);
   const relCss = path.relative(projectRoot, cssPath);
 
   const homeRaw = readFileSync(homePath, "utf8");
   const home = stripCodeComments(homeRaw);
   const css = existsSync(cssPath) ? readFileSync(cssPath, "utf8") : "";
   const cssBlocks = css ? parseCssBlocks(css) : [];
+  const usesVt =
+    /visitor-tools\.css/.test(home) ||
+    /visitor-tools\.css/.test(css) ||
+    /bodyClass="[^"]*\bvt\b[^"]*"/.test(home);
+
+  if (usesVt) {
+    stats.legacyVt++;
+    if (!LEGACY_VT_SLUGS.has(slug)) {
+      errors.push({
+        file: relHome,
+        rule: "no-shared-vt-chassis",
+        message:
+          "`visitor-tools.css` / `body.vt` is retired and frozen to grandfathered Wave 17–18 concepts. Build a bespoke multi-section layout and stylesheet for this business (see docs/concept-craft-standards.md).",
+      });
+    }
+  }
 
   // 1. Check mm:enquiry event target across all .astro/.ts files in the concept folder
   for (const file of readdirSync(dir).filter((f) => f.endsWith(".astro") || f.endsWith(".ts"))) {
@@ -150,16 +302,23 @@ for (const slug of slugs) {
     }
   }
 
-  // 3. Check for <header class="xx-header"> wrapping a single inner container
+  // 3. Check for <header> (with or without class) wrapping a single inner container
   //    without overriding concept-shell.css's `header { display: flex }`
-  const headerMatch = home.match(/<header\b[^>]*class="([^"]+)"[^>]*>([\s\S]*?)<\/header>/i);
-  if (headerMatch && cssBlocks.length > 0) {
-    const headerClasses = headerMatch[1].trim().split(/\s+/);
+  const headerMatch = home.match(/<header\b([^>]*)>([\s\S]*?)<\/header>/i);
+  if (headerMatch && cssBlocks.length > 0 && !usesVt) {
+    const headerAttrs = headerMatch[1] || "";
+    const classMatch = headerAttrs.match(/class="([^"]+)"/i);
+    const headerClasses = classMatch ? classMatch[1].trim().split(/\s+/) : [];
     const innerHtml = headerMatch[2].trim();
     const startsWithSingleWrapper =
-      /^<div\b[^>]*class="[^"]*(?:wrap|inner|grid)[^"]*"[^>]*>/i.test(innerHtml);
+      /^<div\b[^>]*class="[^"]*(?:wrap|inner|grid|rail)[^"]*"[^>]*>/i.test(innerHtml);
     if (startsWithSingleWrapper) {
-      const hasDisplayOverride = headerClasses.some((cls) => {
+      const hasTagDisplayOverride = cssBlocks.some(
+        (b) =>
+          b.selectors.some((s) => /(?:^|\s|>)header$/.test(s)) &&
+          /(?:^|;)\s*display\s*:\s*(?:block|grid)\b/.test(b.body),
+      );
+      const hasClassDisplayOverride = headerClasses.some((cls) => {
         const escaped = cls.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
         const selRe = new RegExp(`(?:^|\\s)\\.${escaped}$`);
         return cssBlocks.some(
@@ -168,7 +327,6 @@ for (const slug of slugs) {
             /(?:^|;)\s*display\s*:\s*(?:block|grid)\b/.test(b.body),
         );
       });
-      // Also accept if the inner wrapper itself explicitly sets width: min(...) or width: 100%
       const innerClassMatch = innerHtml.match(/^<div\b[^>]*class="([^"]+)"/i);
       const innerClasses = innerClassMatch ? innerClassMatch[1].trim().split(/\s+/) : [];
       const innerHasExplicitWidth = innerClasses.some((cls) => {
@@ -181,17 +339,17 @@ for (const slug of slugs) {
         );
       });
 
-      if (!hasDisplayOverride && !innerHasExplicitWidth) {
+      if (!hasTagDisplayOverride && !hasClassDisplayOverride && !innerHasExplicitWidth) {
         errors.push({
           file: relCss,
           rule: "header-flex-shrink",
-          message: `<header class="${headerMatch[1]}"> wraps a single inner container without \`display: block\` (or explicit inner \`width\`), causing concept-shell.css to shrink-wrap it.`,
+          message: `<header${classMatch ? ` class="${classMatch[1]}"` : ""}> wraps a single inner container without \`display: block\` (or explicit inner \`width\`), causing concept-shell.css to shrink-wrap it.`,
         });
       }
     }
   }
 
-  // 4. Typography & H1 emphasis stats + font-family check
+  // 4. Typography & H1 emphasis stats + font-family & italic-axis check
   const h1Match = home.match(/<h1\b[^>]*>([\s\S]*?)<\/h1>/i);
   if (h1Match) {
     stats.total++;
@@ -202,7 +360,6 @@ for (const slug of slugs) {
     else if (hasEm) stats.withEm++;
     else stats.plain++;
 
-    // Find H1 font-family in CSS
     const h1Blocks = cssBlocks.filter((b) =>
       b.selectors.some((s) => /\bh1\b/.test(s) && !/\bh1\s+(?:em|mark|span)\b/.test(s)),
     );
@@ -223,6 +380,22 @@ for (const slug of slugs) {
         message:
           "Hero `h1` rule does not explicitly declare `font-family` and may silently inherit `global.css`'s fallback display font.",
       });
+    }
+
+    // 7. Italic font axis check when hero H1 uses <em>
+    if (hasEm) {
+      const inlineFont = home.match(/fontHref="([^"]+)"/)?.[1];
+      const regFont = layoutSrc.match(new RegExp(`"${slug}"\\s*:\\s*"([^"]+)"`))?.[1];
+      const fontUrl = inlineFont || regFont || "";
+      if (fontUrl && !/ital/i.test(fontUrl)) {
+        const target = strictAll || !LEGACY_MISSING_ITALIC_SLUGS.has(slug) ? errors : warnings;
+        target.push({
+          file: relHome,
+          rule: "missing-italic-font-axis",
+          message:
+            "Hero `<h1>` uses `<em>` italic emphasis, but its Google Fonts URL omits the `ital` axis (causing faux-oblique browser synthesis).",
+        });
+      }
     }
 
     // Resolve CSS custom property if var(--...)
@@ -248,6 +421,73 @@ for (const slug of slugs) {
       stats.monoOrUnknown++;
     }
   }
+
+  // 5b. Multi-section depth guard (>= 3 <section> elements on new concepts)
+  const sectionCount = (home.match(/<section\b/gi) || []).length;
+  if (sectionCount < 3 && !LEGACY_SHALLOW_SECTION_SLUGS.has(slug)) {
+    errors.push({
+      file: relHome,
+      rule: "shallow-section-depth",
+      message: `Concept renders only ${sectionCount} <section> band(s). New concepts require >= 3 tailored sections for genuine business depth.`,
+    });
+  }
+
+  // 6. Media resolution & multi-image budget guard (retires 620×620 single-image contact sheets)
+  const mediaDir = path.join(mediaConceptsRoot, slug);
+  if (existsSync(mediaDir)) {
+    const rasterFiles = readdirSync(mediaDir).filter((f) =>
+      /\.(jpe?g|png|webp|avif)$/i.test(f),
+    );
+    if (rasterFiles.length > 0) {
+      const bases = new Set(
+        rasterFiles.map((f) =>
+          f
+            .replace(
+              /-(310|320|480|620|623|640|768|800|960|1024|1200|1246|1265|1440|1600)\.(webp|avif|jpe?g|png)$/i,
+              "",
+            )
+            .replace(/\.(webp|avif|jpe?g|png)$/i, ""),
+        ),
+      );
+
+      if (bases.size < 2 && !LEGACY_SINGLE_IMAGE_SLUGS.has(slug)) {
+        errors.push({
+          file: path.relative(projectRoot, mediaDir),
+          rule: "single-image-budget",
+          message: `Found only ${bases.size} unique image base in public/media/concepts/${slug}/. New concepts require >= 2 bespoke scenes (hero + supporting plate).`,
+        });
+      }
+
+      let maxWidth = 0;
+      for (const file of rasterFiles) {
+        const w = readImageWidth(path.join(mediaDir, file));
+        if (w && w > maxWidth) maxWidth = w;
+      }
+      if (maxWidth > 0 && maxWidth < 1000 && !LEGACY_LOW_RES_HERO_SLUGS.has(slug)) {
+        errors.push({
+          file: path.relative(projectRoot, mediaDir),
+          rule: "hero-resolution-too-low",
+          message: `Widest concept image is only ${maxWidth}px wide. Sliced 620×620 contact sheets are retired; hero imagery must be >= 1000px wide (recommended 1600px master + 1265w/640w WebP).`,
+        });
+      }
+    }
+  }
+
+  // 8. Hidden input keyboard focus guard
+  const hasHiddenInput = cssBlocks.some(
+    (b) =>
+      b.selectors.some((s) => /\binput\b/i.test(s)) &&
+      /(?:^|;)\s*opacity\s*:\s*0(?:\s*;|\s*$)/i.test(b.body),
+  );
+  if (hasHiddenInput && !/:focus-visible\b/.test(css)) {
+    const target = strictAll || !LEGACY_HIDDEN_INPUT_FOCUS_SLUGS.has(slug) ? errors : warnings;
+    target.push({
+      file: relCss,
+      rule: "hidden-input-missing-focus",
+      message:
+        "Stylesheet hides `<input>` controls with `opacity: 0` without declaring a `:focus-visible` rule for keyboard navigation.",
+    });
+  }
 }
 
 if (warnings.length > 0) {
@@ -259,7 +499,9 @@ if (warnings.length > 0) {
 }
 
 if (errors.length > 0) {
-  console.error(`Concept craft check failed (${errors.length} defect${errors.length === 1 ? "" : "s"}):\n`);
+  console.error(
+    `Concept craft check failed (${errors.length} defect${errors.length === 1 ? "" : "s"}):\n`,
+  );
   for (const e of errors) {
     console.error(`  [error:${e.rule}] ${e.file}\n    ${e.message}\n`);
   }
@@ -270,7 +512,7 @@ const serifPct = stats.total ? Math.round((stats.serif / stats.total) * 100) : 0
 const sansPct = stats.total ? Math.round((stats.sans / stats.total) * 100) : 0;
 
 console.log(
-  `Concept craft check passed (${slugs.length} concepts · 0 defects${warnings.length ? `, ${warnings.length} legacy h1-font warnings` : ""}).`,
+  `Concept craft check passed (${slugs.length} concepts · 0 defects${warnings.length ? `, ${warnings.length} legacy warnings` : ""}; ${stats.legacyVt} grandfathered legacy visitor-tools concepts).`,
 );
 console.log(
   `Typography mix (${stats.total} H1s): ${stats.serif} serif (${serifPct}%), ${stats.sans} sans-serif (${sansPct}%)${stats.monoOrUnknown ? `, ${stats.monoOrUnknown} other` : ""} · emphasis: ${stats.withMark} <mark>, ${stats.withEm} <em>, ${stats.plain} plain.`,

@@ -1,0 +1,434 @@
+---
+import ConceptLayout from "../_shell/ConceptLayout.astro";
+import LocalAreaMap from "../_shell/LocalAreaMap.astro";
+import {
+  areaOptions,
+  artsImages,
+  artsMapMarkers,
+  business,
+  disciplines,
+  groupTypes,
+  recentProjects,
+  teamMembers,
+} from "./content";
+import "./styles.css";
+---
+
+<ConceptLayout
+  title="Down Community Arts — Participative community arts & workshops, Downpatrick"
+  slug="down-community-arts"
+  bodyClass="concept-page dca-page"
+  fontHref="https://fonts.googleapis.com/css2?family=Archivo:wght@600;700;800&family=DM+Sans:wght@400;500;600;700&display=swap"
+  businessName={business.name}
+  town={business.town}
+  bannerNote="AI-generated editorial illustrations of a community arts workshop studio and linocut print table. Contact Down Community Arts directly to discuss current programmes, funding windows, and workshop availability."
+>
+  <header class="dca-header">
+    <div class="dca-wrap dca-header-inner">
+      <a href="#top" class="dca-brand">
+        <span class="dca-stamp">Est. {business.founded}</span>
+        <strong>{business.shortName}</strong>
+      </a>
+      <nav class="dca-nav" aria-label="Primary">
+        <a href="#projects">Recent Projects</a>
+        <a href="#enquire">Workshop Brief Builder</a>
+        <a href="#visit">Down Arts Centre</a>
+      </nav>
+      <div class="dca-header-actions">
+        <a class="dca-phone-link" href={business.phoneHref}>{business.phone}</a>
+        <a class="dca-header-cta" href="#enquire">Build a brief</a>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="dca-hero" aria-label="Down Community Arts">
+      <div class="dca-wrap">
+        <div class="dca-broadsheet-grid">
+          <div class="dca-hero-copy">
+            <p class="dca-kicker">Down Arts Centre · 2–6 Irish Street, Downpatrick</p>
+            <h1>
+              Participative arts for
+              <mark>every age, background and ability</mark>
+              across Down.
+            </h1>
+            <p class="dca-hero-lead">
+              Established in 1992 and based at Down Arts Centre, Down Community Arts collaborates
+              with communities, schools, and local groups across Downpatrick, Rowallane, and Lecale
+              — supported by Arts Council of Northern Ireland and PeacePLUS Changemaker funding.
+            </p>
+            <div class="dca-hero-cta-row">
+              <a class="dca-btn-cobalt" href="#enquire">
+                Build a project brief <span aria-hidden="true">↓</span>
+              </a>
+              <a class="dca-btn-outline" href={business.phoneHref}>Call {business.phone}</a>
+            </div>
+          </div>
+
+          <figure class="dca-hero-plate-wrap">
+            <div class="dca-hero-frame">
+              <picture>
+                <source
+                  type="image/webp"
+                  srcset={`${artsImages.hero.webp640} 640w, ${artsImages.hero.webp1265} 1265w`}
+                  sizes="(max-width: 960px) 100vw, 48vw"
+                />
+                <img
+                  src={artsImages.hero.jpg}
+                  width="1600"
+                  height="900"
+                  alt={artsImages.hero.alt}
+                  loading="eager"
+                  fetchpriority="high"
+                />
+              </picture>
+            </div>
+            <figcaption>
+              <span>{artsImages.hero.caption}</span>
+              <strong>Est. 1992 · Downpatrick</strong>
+            </figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <section class="dca-facts-band" aria-label="Organisation overview">
+      <div class="dca-wrap">
+        <dl class="dca-facts-grid">
+          <div class="dca-fact">
+            <dt>Established</dt>
+            <dd>1992 · Down Area</dd>
+          </div>
+          <div class="dca-fact">
+            <dt>Home Base</dt>
+            <dd>Down Arts Centre, Irish St</dd>
+          </div>
+          <div class="dca-fact">
+            <dt>Supported By</dt>
+            <dd>Arts Council NI &amp; PeacePLUS</dd>
+          </div>
+          <div class="dca-fact">
+            <dt>Who Can Take Part</dt>
+            <dd>All Ages &amp; Abilities</dd>
+          </div>
+        </dl>
+      </div>
+    </section>
+
+    <section class="dca-band" id="projects">
+      <div class="dca-wrap">
+        <div class="dca-section-head">
+          <p class="dca-kicker">Community work in action</p>
+          <h2>Recent projects rooted in local people and place.</h2>
+          <p>
+            From mapping shared heritage in Saul to cross-community creative gatherings in Crossgar,
+            every project is shaped with the people taking part.
+          </p>
+        </div>
+
+        <div class="dca-projects-layout">
+          <div class="dca-print-column">
+            <figure class="dca-detail-plate">
+              <picture>
+                <source
+                  type="image/webp"
+                  srcset={`${artsImages.detail.webp640} 640w, ${artsImages.detail.webp1265} 1265w`}
+                  sizes="(max-width: 960px) 100vw, 44vw"
+                />
+                <img
+                  src={artsImages.detail.jpg}
+                  width="1600"
+                  height="1200"
+                  alt={artsImages.detail.alt}
+                  loading="lazy"
+                />
+              </picture>
+              <figcaption>{artsImages.detail.caption}</figcaption>
+            </figure>
+
+            <div class="dca-team-box">
+              <h3>Project Team</h3>
+              <ul class="dca-team-list">
+                {teamMembers.map((person) => (
+                  <li>
+                    <strong>{person.name}</strong>
+                    <span>{person.role}</span>
+                  </li>
+                ))}
+              </ul>
+              <p class="dca-funding-note">
+                Supported by Arts Council of Northern Ireland and PeacePLUS Changemaker funding.
+              </p>
+            </div>
+          </div>
+
+          <div class="dca-project-stack">
+            {recentProjects.map((project) => (
+              <article class="dca-project-card">
+                <div class="dca-project-meta">
+                  <span class="dca-project-num">PROJECT {project.number}</span>
+                  <span class="dca-project-tag">{project.tag}</span>
+                </div>
+                <h3>{project.title}</h3>
+                <p>{project.summary}</p>
+              </article>
+            ))}
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="dca-band dca-band--paper" id="enquire">
+      <div class="dca-wrap">
+        <div class="dca-brief-grid">
+          <div class="dca-brief-aside">
+            <div class="dca-section-head" style="margin-bottom: 0;">
+              <p class="dca-kicker">Plan a collaboration</p>
+              <h2>Community Project &amp; Workshop Brief Builder</h2>
+              <p>
+                Have an idea for a community group, school, older adults club, or cross-community
+                partnership? Outline your group, creative discipline, and area below to send a clear
+                first brief to Philip Campbell.
+              </p>
+            </div>
+
+            <div class="dca-funder-card">
+              <strong>No prior art experience needed</strong>
+              Down Community Arts works with people of all ages, backgrounds, and abilities across
+              Downpatrick, Rowallane, and Lecale. Reach the team on{" "}
+              <a href={business.phoneHref}>{business.phone}</a> or prepare an email brief alongside.
+            </div>
+          </div>
+
+          <form class="dca-brief-form" id="dca-brief" novalidate>
+            <fieldset class="dca-fieldset">
+              <legend>1. Select your group type</legend>
+              <div class="dca-group-grid">
+                {groupTypes.map((group, idx) => (
+                  <label class="dca-radio-card">
+                    <input
+                      type="radio"
+                      name="dca-group"
+                      value={group.label}
+                      checked={idx === 0}
+                    />
+                    <strong>{group.label}</strong>
+                    <span>{group.note}</span>
+                  </label>
+                ))}
+              </div>
+            </fieldset>
+
+            <div class="dca-field-row">
+              <label class="dca-field" for="dca-discipline">
+                Creative discipline
+                <select id="dca-discipline" name="discipline">
+                  {disciplines.map((d) => (
+                    <option value={d}>{d}</option>
+                  ))}
+                </select>
+              </label>
+
+              <label class="dca-field" for="dca-area">
+                Location / area
+                <select id="dca-area" name="area">
+                  {areaOptions.map((a) => (
+                    <option value={a}>{a}</option>
+                  ))}
+                </select>
+              </label>
+            </div>
+
+            <div class="dca-field-row">
+              <label class="dca-field" for="dca-name">
+                Your name &amp; group *
+                <input
+                  id="dca-name"
+                  name="name"
+                  type="text"
+                  required
+                  placeholder="e.g. Maeve Tumelty — Crossgar Group"
+                />
+              </label>
+
+              <label class="dca-field" for="dca-size">
+                Approx. participants (optional)
+                <input
+                  id="dca-size"
+                  name="size"
+                  type="text"
+                  placeholder="e.g. 12–18 people"
+                />
+              </label>
+            </div>
+
+            <label class="dca-field" for="dca-idea">
+              Project idea, access needs or preferred dates (optional)
+              <textarea
+                id="dca-idea"
+                name="idea"
+                placeholder="Tell Philip what your group hopes to make, explore, or celebrate together."
+              ></textarea>
+            </label>
+
+            <output class="dca-output" aria-live="polite" data-preview></output>
+            <p class="dca-error" role="alert" data-error hidden></p>
+
+            <button class="dca-submit" type="submit">
+              Prepare brief for {business.email} <span aria-hidden="true">→</span>
+            </button>
+            <p class="dca-note">
+              Opens your drafted project brief to copy or send via your email app. Nothing is sent
+              automatically.
+            </p>
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <section class="dca-band" id="visit">
+      <div class="dca-wrap">
+        <div class="dca-section-head">
+          <p class="dca-kicker">Downpatrick · County Down</p>
+          <h2>Find us at Down Arts Centre.</h2>
+        </div>
+
+        <div class="dca-visit-grid">
+          <LocalAreaMap
+            businessName={business.name}
+            address={business.address}
+            lat={business.lat}
+            lon={business.lon}
+            spanKm={9}
+            markers={artsMapMarkers}
+            caption="Based at Down Arts Centre on Irish Street in the centre of Downpatrick, serving communities across Lecale and Rowallane."
+          />
+
+          <div class="dca-contact-card">
+            <h3>Office &amp; Project Contacts</h3>
+            <dl class="dca-contact-dl">
+              <div>
+                <dt>Address</dt>
+                <dd>{business.address}</dd>
+              </div>
+              <div>
+                <dt>Telephone</dt>
+                <dd>
+                  <a href={business.phoneHref}>{business.phone}</a>
+                </dd>
+              </div>
+              <div>
+                <dt>Email (Project Manager)</dt>
+                <dd>
+                  <a href={`mailto:${business.email}`}>{business.email}</a>
+                </dd>
+              </div>
+              <div>
+                <dt>Team</dt>
+                <dd>Philip Campbell (Project Manager) · Leontia Haldenby (Project Officer)</dd>
+              </div>
+              <div>
+                <dt>Website</dt>
+                <dd>
+                  <a href={business.website}>downcommunityarts.com →</a>
+                </dd>
+              </div>
+            </dl>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="dca-footer">
+    <div class="dca-wrap dca-footer-inner">
+      <div>
+        <h3>{business.name}</h3>
+        <p>{business.address}</p>
+      </div>
+      <div class="dca-footer-links">
+        <a href={business.phoneHref}>Telephone: {business.phone}</a>
+        <a href={`mailto:${business.email}`}>{business.email}</a>
+        <a href={business.website}>Visit {business.name} →</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    import { business } from "./content";
+
+    const form = document.querySelector<HTMLFormElement>("#dca-brief")!;
+    const disciplineSelect = form.querySelector<HTMLSelectElement>("#dca-discipline")!;
+    const areaSelect = form.querySelector<HTMLSelectElement>("#dca-area")!;
+    const nameInput = form.querySelector<HTMLInputElement>("#dca-name")!;
+    const sizeInput = form.querySelector<HTMLInputElement>("#dca-size")!;
+    const ideaInput = form.querySelector<HTMLTextAreaElement>("#dca-idea")!;
+    const previewEl = form.querySelector<HTMLElement>("[data-preview]")!;
+    const errorEl = form.querySelector<HTMLElement>("[data-error]")!;
+
+    const getGroup = () =>
+      form.querySelector<HTMLInputElement>('input[name="dca-group"]:checked')?.value ??
+      "Community Association";
+
+    const buildBrief = () => {
+      const group = getGroup();
+      const discipline = disciplineSelect.value;
+      const area = areaSelect.value;
+      const name = nameInput.value.trim();
+      const size = sizeInput.value.trim();
+      const idea = ideaInput.value.trim();
+
+      const lines = [
+        `Hi Philip,`,
+        ``,
+        `We would like to discuss a community arts project or workshop with Down Community Arts:`,
+        `Group type: ${group}`,
+        `Creative discipline: ${discipline}`,
+        `Area: ${area}`,
+      ];
+      if (size) lines.push(`Approximate participants: ${size}`);
+      if (idea) lines.push(``, `Project outline & notes:`, idea);
+      lines.push(
+        ``,
+        `Could we arrange a quick chat about how this might work and any current programme opportunities?`,
+        ``,
+        `Best regards,`,
+        name || "[Your name & group]",
+      );
+
+      const subject = `Workshop brief (${group} — ${discipline}) · Down Community Arts`;
+      const body = lines.join("\n");
+      const url = `mailto:${business.email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+      return { to: business.email, subject, body, label: `Email ${business.name}`, url };
+    };
+
+    const update = () => {
+      const payload = buildBrief();
+      previewEl.textContent = `Subject: ${payload.subject}\n\n${payload.body}`;
+      if (nameInput.value.trim()) {
+        errorEl.hidden = true;
+        errorEl.textContent = "";
+      }
+    };
+
+    form.addEventListener("input", update);
+    form.addEventListener("change", update);
+    form.addEventListener("submit", (event) => {
+      event.preventDefault();
+      if (!nameInput.value.trim()) {
+        errorEl.textContent = "Please add your name (and group name if applicable) before preparing the brief.";
+        errorEl.hidden = false;
+        nameInput.focus();
+        return;
+      }
+      errorEl.hidden = true;
+      const detail = buildBrief();
+      const ev = new CustomEvent("mm:enquiry", { cancelable: true, detail });
+      if (window.dispatchEvent(ev)) {
+        previewEl.textContent = `${detail.body}\n\nEmail ${detail.to} or call ${business.phone}.`;
+      }
+    });
+
+    update();
+  </script>
+</ConceptLayout>

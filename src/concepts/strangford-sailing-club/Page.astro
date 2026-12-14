@@ -39,7 +39,7 @@ import "./styles.css";
             src="/media/concepts/strangford-sailing-club/hero.jpg"
             width="1246"
             height="620"
-            alt="Two dinghies with white sails on blue water near a green shore"
+            alt="Two dinghies with white sails on blue water near a green shore (AI-generated scene)"
             loading="eager"
             fetchpriority="high"
           />
@@ -48,7 +48,7 @@ import "./styles.css";
       </figure>
       <div class="rail">
         <div class="intro">
-          <p class="eyebrow">Castleward Bay / Est. 1946</p>
+          <p class="eyebrow">Castleward Bay · Est. 1946</p>
           <h1>
             OUT ON THE
             <br />
@@ -79,7 +79,7 @@ import "./styles.css";
             ))}
           </select>
         </label>
-        <label>
+        <label data-sailor-field>
           Experience
           <select id="experience">
             <option>New to sailing</option>
@@ -87,7 +87,7 @@ import "./styles.css";
             <option>Regular sailor</option>
           </select>
         </label>
-        <label>
+        <label data-sailor-field>
           Boat or class, if known
           <input id="boat" placeholder="For example, RS 400" maxlength="60" />
         </label>
@@ -130,17 +130,21 @@ import "./styles.css";
   <script>
     import { enquiryPlanner } from "../_shell/enquiry-planner";
     import { business, options } from "./content";
+    const sailorFields = Array.from(document.querySelectorAll<HTMLElement>("[data-sailor-field]"));
     enquiryPlanner(business.email, "Sailing club enquiry", (value) => {
       const fleet = options[Number(value("fleet"))];
+      const visiting = fleet.name === "Visiting by water";
+      for (const field of sailorFields) field.hidden = visiting;
       return {
-        summary:
-          fleet.name +
-          " — " +
-          fleet.guide +
-          "\n" +
-          value("experience") +
-          " · " +
-          (value("boat") || "Boat to discuss"),
+        summary: visiting
+          ? fleet.name + " — " + fleet.guide
+          : fleet.name +
+            " — " +
+            fleet.guide +
+            "\n" +
+            value("experience") +
+            " · " +
+            (value("boat") || "Boat to discuss"),
         question: fleet.ask,
       };
     });

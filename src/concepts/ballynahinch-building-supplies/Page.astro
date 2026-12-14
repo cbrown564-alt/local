@@ -147,6 +147,7 @@ import "./styles.css";
             <button class="bbs-btn" type="button" data-bbs-carry>
               Load list into enquiry form
             </button>
+            <p class="bbs-slip-status" data-bbs-slip-status role="status" aria-live="polite"></p>
           </aside>
         </div>
       </div>
@@ -171,8 +172,8 @@ import "./styles.css";
               <img
                 src={BBS_MEDIA.materials.src}
                 alt={BBS_MEDIA.materials.alt}
-                width="1200"
-                height="900"
+                width="1600"
+                height="1200"
                 loading="lazy"
                 decoding="async"
               />
@@ -227,7 +228,7 @@ import "./styles.css";
               address={BBS_CONTACT.address}
               lon={BBS_CONTACT.lon}
               lat={BBS_CONTACT.lat}
-              spanKm={16}
+              spanKm={18}
               markers={BBS_MAP_MARKERS}
               mapHref={BBS_CONTACT.mapHref}
               caption="20 Riverside Road, Ballynahinch, serving Mid Down contractors, self-builds, and DIY."
@@ -283,6 +284,7 @@ import "./styles.css";
       const outBuyer = root.querySelector("[data-bbs-out-buyer]");
       const outFulfil = root.querySelector("[data-bbs-out-fulfil]");
       const outDepts = root.querySelector("[data-bbs-out-depts]");
+      const slipStatus = root.querySelector("[data-bbs-slip-status]");
 
       const state = () => {
         const buyer = root.querySelector('input[name="bbs-buyer"]:checked')?.value || "";
@@ -296,18 +298,26 @@ import "./styles.css";
         if (outBuyer) outBuyer.textContent = s.buyer;
         if (outFulfil) outFulfil.textContent = s.fulfil;
         if (outDepts) outDepts.textContent = s.depts.length ? s.depts.join(", ") : "Select at least one department";
+        if (slipStatus && s.depts.length > 0) slipStatus.textContent = "";
       };
 
       root.addEventListener("change", render);
 
       root.querySelector("[data-bbs-carry]")?.addEventListener("click", () => {
         const s = state();
+        if (s.depts.length === 0) {
+          if (slipStatus) {
+            slipStatus.textContent = "Tick at least one department before loading your list into the form.";
+          }
+          return;
+        }
+        if (slipStatus) slipStatus.textContent = "";
         const notesEl = form?.querySelector("#bbs-notes");
         if (notesEl) {
           notesEl.value = [
             `Customer type: ${s.buyer}`,
             `Fulfilment: ${s.fulfil}`,
-            `Departments: ${s.depts.length ? s.depts.join(", ") : "General materials"}`,
+            `Departments: ${s.depts.join(", ")}`,
             "Items / quantities: ",
           ].join("\n");
         }
@@ -318,13 +328,21 @@ import "./styles.css";
       form?.addEventListener("submit", (e) => {
         e.preventDefault();
         if (!form.reportValidity()) return;
+        const s = state();
         const fd = new FormData(form);
         const name = String(fd.get("name") || "").trim();
+        const postcode = String(fd.get("postcode") || "").trim();
+        const isDelivery = s.fulfil.toLowerCase().includes("delivery");
+        const fulfilSummary = postcode
+          ? `${s.fulfil} (postcode: ${postcode})`
+          : isDelivery
+            ? `${s.fulfil} (delivery postcode to be confirmed)`
+            : s.fulfil;
         const subject = `Ballynahinch Building Supplies quote list (${name})`;
         const body = [
           `Name / company: ${name}`,
           `Contact: ${fd.get("contact") || ""}`,
-          `Collection / delivery postcode: ${fd.get("postcode") || "Ring & Collect"}`,
+          `Fulfilment: ${fulfilSummary}`,
           "",
           String(fd.get("notes") || ""),
         ].join("\n");
