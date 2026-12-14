@@ -1,12 +1,29 @@
 ---
+import { regions } from "../data/gallery-regions";
 import sites from "../data/portfolio.json";
 
 const { featuredOnly = false } = Astro.props;
 const picks = [
   "oakwood-glamping", "lick-gelato", "hillen-architects",
   "muddy-hands-pottery", "bike-mourne", "dock-street-vets",
-  "royal-county-down-golf-club", "mourne-fishbox", "killeavy-castle-estate",
+  "bay-interiors", "threadmark-newry", "down-community-arts",
 ];
+const captions: Record<string,string> = {
+  "oakwood-glamping":"Choose a cabin and plan your stay",
+  "lick-gelato":"Find a flavour or order for your café",
+  "hillen-architects":"Start a brief for your building project",
+  "muddy-hands-pottery":"Find a handmade gift",
+  "bike-mourne":"Pick a trail and hire the right bike",
+  "dock-street-vets":"Register your pet or request an appointment",
+  "bay-interiors":"Explore furniture before visiting the showroom",
+  "threadmark-newry":"Choose workwear for your team",
+  "down-community-arts":"Find a local arts workshop",
+};
+const phones: Record<string,string> = {
+  "oakwood-glamping":"/media/home/oakwood-glamping-mobile.webp",
+  "lick-gelato":"/media/home/lick-gelato-mobile.webp",
+  "hillen-architects":"/media/home/hillen-architects-mobile.webp",
+};
 const featured = picks.map(slug => {
   const site = sites.find(item => item.slug === slug);
   if (!site) throw new Error("Missing gallery selection " + slug);
@@ -18,13 +35,13 @@ const entries = featuredOnly ? featured.slice(0,3) : [
     a.trade.localeCompare(b.trade) || a.name.localeCompare(b.name)),
 ];
 ---
-<ul class="designs">
+<ul class:list={["designs", { showcase: featuredOnly }]}>
   {entries.map(site => (
-    <li data-trade={site.trade} data-place={site.place}>
+    <li data-trade={site.trade} data-town={site.town} data-line={site.line} data-place={site.place} data-area={regions.find(r=>r.places.includes(site.place))?.name}>
       <a href={`/concepts/${site.slug}/`}>
-        <div><img src={site.tile} width="640" height="360" alt="" loading="lazy" /></div>
+        <div><img src={site.tile} width="640" height="360" alt="" loading="lazy" />{phones[site.slug] && <img class="phone" src={phones[site.slug]} alt="" width="390" height="756" loading="lazy" />}</div>
         <strong>{site.name} <span aria-hidden="true">↗</span></strong>
-        <small>{site.line} · {site.town}</small>
+        <small>{captions[site.slug] || site.line} · {site.town}</small>
       </a>
     </li>
   ))}
@@ -41,4 +58,15 @@ const entries = featuredOnly ? featured.slice(0,3) : [
   @media(prefers-reduced-motion:no-preference){a:is(:hover,:focus-visible) img{transform:scale(1.035)}}
   @media(max-width:940px){.designs{grid-template-columns:repeat(2,minmax(0,1fr))}}
   @media(max-width:620px){.designs{grid-template-columns:1fr;gap:28px}}
+  .phone {display:none}
+  .showcase li:first-child .phone,li.lead .phone {display:block;position:absolute;bottom:0;right:3%;width:21%;border:4px solid #132029;border-radius:12% / 6%;box-shadow:0 7px 22px #13202944}
+  .showcase li:first-child div,li.lead:has(.phone) div {position:relative;padding:4% 12% 5% 0;overflow:visible;background:none;box-shadow:none}
+  .showcase li:first-child img:first-child,li.lead img:first-child {border-radius:10px;box-shadow:0 8px 24px #13202922}
+  @media(min-width:941px){
+    .showcase li:first-child,li.lead {grid-column:span 2;grid-row:span 2;align-self:center}
+    .showcase li:first-child strong,li.lead strong {font:500 32px/1.1 Besley,Georgia,serif}
+    .showcase li:first-child small,li.lead small {font-size:18px}
+  }
+  @media(min-width:621px) and (max-width:940px){.showcase li:first-child,li.lead {grid-column:1/-1}}
+  @media(max-width:620px){.showcase li:first-child .phone,li.lead .phone{border-width:2px}}
 </style>

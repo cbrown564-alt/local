@@ -1,4 +1,5 @@
 ---
+import ConceptLinks from "../../site/components/ConceptLinks.astro";
 import {
   publicTransformationSlugs,
   transformationCandidates,
@@ -262,8 +263,6 @@ const candidate = transformationCandidates.find((item) => item.slug === slug);
 const businessName =
   businessNameProp ?? transformation?.name ?? candidate?.name ?? slug;
 const town = townProp ?? transformation?.town ?? candidate?.town ?? "";
-const caseStudy = `/transformations/${slug}/`;
-const claimUrl = `/request/?business=${encodeURIComponent(businessName)}&town=${encodeURIComponent(town)}&source=concept`;
 
 /**
  * A concept link is shared far more often than it is searched for — it goes
@@ -299,7 +298,7 @@ const ogImage = noRasterConcepts.has(slug)
   : hasOwnCard
     ? transformationOgImage(slug)
     : customConceptCard ?? ogImages.studio;
-const description = `Independent, uncommissioned website concept for ${businessName}, clearly labelled and linked to its source-backed case study.`;
+const description = `Independent, uncommissioned website concept for ${businessName}, created by Mourne Made.`;
 /* Phrased without a possessive: trading names ending in s ("Scopers") and in an
    accent ("Cúpla") both read badly with one bolted on. */
 const ogImageAlt = hasOwnCard
@@ -366,11 +365,7 @@ const ogImageUrl = ogImage ? new URL(ogImage, publicOrigin).href : null;
           </>
         )}
       </div>
-      <nav aria-label="Concept actions">
-        {transformation && <a href={caseStudy}>See the case study</a>}
-        <a class="mm-concept-claim" href={claimUrl}>Is this your business? Let's talk →</a>
-        <button class="mm-concept-back" type="button" data-concept-back>← Back</button>
-      </nav>
+      <ConceptLinks name={businessName} town={town} />
     </aside>
     <slot />
   </body>
@@ -400,14 +395,4 @@ const ogImageUrl = ogImage ? new URL(ogImage, publicOrigin).href : null;
     link.classList.add("concept-link-inert");
   });
 
-  document.querySelectorAll<HTMLButtonElement>("[data-concept-back]").forEach((button) => {
-    button.addEventListener("click", () => {
-      const previous = document.referrer ? new URL(document.referrer) : null;
-      if (previous?.origin === window.location.origin) {
-        window.history.back();
-      } else {
-        window.location.assign("/transformations/");
-      }
-    });
-  });
 </script>

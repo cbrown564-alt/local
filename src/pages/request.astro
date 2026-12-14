@@ -22,8 +22,8 @@ import "../site/styles/request.css";
   >
     <div class="request-copy" data-request-copy>
       <div class="request-side" data-request-intro>
-        <h1>Get a free homepage preview</h1>
-        <p class="request-side-lede">I’ll show you your current page beside a new design. No obligation, and no paid work until you agree a written quote.</p>
+        <h1>See your new homepage</h1>
+        <p class="request-side-lede">I’ll put your current page beside a new design, free of charge. You decide whether to go further.</p>
       </div>
       <div class="claim-side" data-claim-side hidden>
         <h1>Let’s talk about your website</h1>
@@ -62,7 +62,7 @@ import "../site/styles/request.css";
       <div class="field">
         <label for="email">Email <span class="field-optional">(optional)</span></label>
         <input id="email" name="email" type="email" autocomplete="email" aria-describedby="reply-method" />
-        <small id="reply-method">I’ll reply here. Without an email I’ll try the business’s public contact details, but I may not be able to reach you.</small>
+        <small id="reply-method">Add your email for a direct reply. Otherwise I’ll try your public business contact details.</small>
       </div>
       <details class="request-optional" data-optional-fields>
         <summary>Add more details (optional)</summary>
@@ -85,10 +85,15 @@ import "../site/styles/request.css";
     </form>
     <figure class="request-sample">
       <figcaption>Example from a client project · Elizabeth Norman International</figcaption>
-      <div>
-        <a href="/#client-work"><img src="/media/home/eni-before.webp" width="1280" height="581" alt="Original homepage with a search form" />Before</a>
-        <a href="/#client-work"><img src="/media/home/eni-after.webp" width="1280" height="581" alt="Redesign with routes for job seekers and employers" />After</a>
-      </div>
+      <fieldset class="sample-toggle">
+        <legend class="request-visually-hidden">Compare client homepages</legend>
+        {["Before","After"].map(label => (
+          <label><input type="radio" name="sample" value={label} checked={label==="After"} /><span>{label}</span></label>
+        ))}
+        <img class="original" src="/media/home/eni-before.webp" width="1280" height="581" alt="Original homepage with a search form" />
+        <img class="revised" src="/media/home/eni-after.webp" width="1280" height="581" alt="Redesign with routes for job seekers and employers" />
+      </fieldset>
+      <a href="/#client-work">Read about the changes →</a>
     </figure>
     <div class="request-confirmation" data-request-confirmation hidden tabindex="-1">
       <p class="eyebrow">Sent</p>
@@ -148,6 +153,14 @@ import "../site/styles/request.css";
   if (requestedBusiness && businessInput instanceof HTMLInputElement) {
     businessInput.value = requestedBusiness;
     businessInput.defaultValue = requestedBusiness;
+  }
+  const town = form?.querySelector<HTMLInputElement>("#town");
+  if (town) town.value = town.defaultValue = params.get("town")?.trim().slice(0,120) || "";
+  const inspiration = params.get("example")?.trim().slice(0,120);
+  if (requestSource === "gallery" && inspiration && ideaField) {
+    ideaField.value = ideaField.defaultValue = "I liked the design for " + inspiration + ".";
+    const details = ideaField.closest("details");
+    if (details) details.open = true;
   }
   const sourceInput = form?.elements.namedItem("source");
   if (requestSource && form) {

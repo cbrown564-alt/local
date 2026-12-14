@@ -1,5 +1,7 @@
 ---
 import GalleryGrid from "../site/components/GalleryGrid.astro";
+import Dusk from "../site/components/Dusk.astro";
+import { projectGuide } from "../site/data/project-guide";
 import MainStreet from "../site/components/MainStreet.astro";
 import BaseLayout from "../site/layouts/BaseLayout.astro";
 import ArrowIcon from "../site/components/ArrowIcon.astro";
@@ -13,7 +15,7 @@ import "../site/styles/home.css";
 const steps = [
   {
     title: "See yours first",
-    body: "I make a free before-and-after of your own homepage. You see the change before you decide anything, and there’s no obligation to go further.",
+    body: projectGuide.preview + " You can stop there.",
   },
   {
     title: "A fixed price, in writing",
@@ -44,7 +46,9 @@ const proofNotes = [
     <section class="front-hero" aria-labelledby="front-hero-title">
       <div class="shell">
         <h1 id="front-hero-title">Websites for the businesses on our own <em>doorstep.</em></h1>
-        <p class="front-lede"><img src="/media/studio/conor-avatar.webp" alt="" width="40" height="40" /> I’m {siteDetails.founderFirstName}, a web designer in Dundrum. See a new design for your homepage before you spend a penny.</p>
+        <div class="front-lede"><img src="/media/studio/conor-avatar.webp" alt="" width="56" height="56" />
+          <p>I’m {siteDetails.founderFirstName}, a web designer in Dundrum.<br />I’ll show you a new homepage for free.</p>
+        </div>
         <div class="button-row front-actions">
           <a class="button" href="/request/">Get a free before-and-after <ArrowIcon /></a>
           <a class="text-link" href="/gallery/">Browse the gallery</a>
@@ -68,10 +72,10 @@ const proofNotes = [
       <div class="shell">
         <div class="front-proof-head">
           <div>
-            <h2 id="front-proof-title">Two ways into a recruitment site</h2>
-            <p>Elizabeth Norman International asked visitors to start with a job search. I gave employers their own way in, too.</p>
+            <h2 id="front-proof-title">One website for employers and job seekers</h2>
+            <p>The old homepage opened with a job search. Employers looking to hire had to find their own way. Now both groups can start straight away.</p>
           </div>
-          <p class="front-proof-meta"><strong>Client work</strong><br />Elizabeth Norman International, London</p>
+          <p class="front-proof-meta"><strong>Client work · London</strong><br /><a href="https://elizabethnorman.com/">Elizabeth Norman International ↗</a></p>
         </div>
 
         <div class="front-proof-stage">
@@ -86,8 +90,9 @@ const proofNotes = [
         </div>
 
         <ol class="front-proof-notes">
-          {proofNotes.map(([label, note]) => <li><strong>{label}</strong>{note}</li>)}
+          {proofNotes.map(([label, note],i) => <li><button type="button" aria-pressed="false" data-highlight={i}>{label}</button>{note}</li>)}
         </ol>
+        <a class="button proof-invite" href="/request/">Get my free preview <ArrowIcon /></a>
       </div>
     </section>
 
@@ -122,6 +127,10 @@ const proofNotes = [
             </li>
           ))}
         </ol>
+        <div class="project-guide">
+          <p>{projectGuide.price} {projectGuide.duration}</p>
+          <a class="text-link" href="/about/#working-together">Costs, timing and ongoing support →</a>
+        </div>
       </div>
     </section>
 
@@ -165,7 +174,29 @@ const proofNotes = [
           <a class="button" href="/request/">Get a free before-and-after <ArrowIcon /></a>
         </div>
       </div>
-      <div inert aria-hidden="true" class="evening"><svg viewBox="0 0 1440 384"><use href="#street-scene" width="1440" height="415" /></svg></div>
+      <Dusk />
     </section>
   </div>
 </BaseLayout>
+
+<script>
+  const proof = document.querySelector<HTMLElement>(".front-proof-stage")!;
+  const stage = proof.querySelector<HTMLElement>(".comparison-stage")!;
+  const notes = document.querySelectorAll<HTMLButtonElement>("[data-highlight]");
+  function clearHighlight() {
+    delete proof.dataset.focus;
+    notes.forEach(note=>note.setAttribute("aria-pressed","false"));
+  }
+  proof.addEventListener("comparison:change",clearHighlight,true);
+  for (const note of notes) {
+    note.onclick = () => {
+      const wasSelected = note.getAttribute("aria-pressed")==="true";
+      clearHighlight();
+      if (wasSelected) return;
+      proof.querySelector<HTMLButtonElement>('[data-comparison-view="after"]')?.click();
+      proof.dataset.focus=note.dataset.highlight;
+      note.setAttribute("aria-pressed","true");
+      stage.scrollIntoView({block:"center",behavior:matchMedia("(prefers-reduced-motion: reduce)").matches?"instant":"smooth"});
+    };
+  }
+</script>

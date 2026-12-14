@@ -527,6 +527,17 @@ function start(root: HTMLElement) {
     showCaption(site);
   });
   world.addEventListener("focusout", hideCaption);
+  world.addEventListener("keydown", event => {
+    const link = (event.target as HTMLElement).closest<HTMLAnchorElement>(".pf-tile");
+    if (!link || event.altKey || event.metaKey || event.ctrlKey) return;
+    const order = arrangement.order;
+    const current = order.indexOf(Number(link.dataset.index));
+    const next = event.key === "Home" ? 0 : event.key === "End" ? order.length - 1
+      : event.key === "ArrowRight" ? current+1 : event.key === "ArrowLeft" ? current-1 : null;
+    if (next === null) return;
+    event.preventDefault();
+    sites[order[(next+order.length)%order.length]].link.focus({preventScroll:true});
+  });
 
   /* ---------- moving about ---------- */
 
@@ -700,6 +711,8 @@ function start(root: HTMLElement) {
     field("trade").textContent = site.trade;
     field("built").textContent = site.month;
     viewOpen.href = site.link.href;
+    const request = view.querySelector<HTMLAnchorElement>("[data-view-request]");
+    if (request) request.href = "/request/?" + new URLSearchParams({ source:"gallery", example:site.name });
     history.replaceState(null, "", `#${site.slug}`);
   }
 

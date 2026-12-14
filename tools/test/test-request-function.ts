@@ -88,6 +88,8 @@ const deliveredSource = async (source?: string) => {
 };
 
 assert.equal(await deliveredSource(), "Direct");
+assert.equal(await deliveredSource("gallery"), "Gallery inspiration");
+assert.equal(await deliveredSource("concept"), "Business owner enquiry");
 assert.equal(await deliveredSource(""), "Direct");
 assert.equal(await deliveredSource("transformation"), "Case study");
 assert.equal(await deliveredSource("map-correction"), "Directory update (/the-map/)");

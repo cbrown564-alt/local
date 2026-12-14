@@ -53,7 +53,7 @@ const shops = [
       {shops.map((s,i)=>(
         <g transform={"translate("+(366+i*236)+" 0)"}>
         <a href={s.href} aria-label={"Preview the independent website concept for "+s.entry.name} data-shop={s.slug}>
-          <g class="building">
+          <g class="building" id={"shop-"+i}>
             <rect x="3" y={s.y+54} width="230" height={320-s.y} fill={s.wall}/>
             <rect x="177" y={s.y+3} width="24" height="58" fill="#984635"/><rect x="173" y={s.y} width="32" height="7" fill="#70382c"/>
             <path d={"M-3 "+(s.y+61)+"l22-44h198l22 44Z"} fill="url(#slates)"/>
@@ -82,8 +82,7 @@ const shops = [
     </svg>
   </div>
   <div class="street-key">
-    <span>Choose a shopfront for a preview</span>
-    <div>{shops.map(s=><a href={s.href} data-shop={s.slug}>{s.sign==="MOURNE CYCLES"?"Mourne Cycles":s.sign} ↗</a>)}</div>
+    <span>Choose a shopfront to explore a design</span>
   </div>
   <dialog aria-labelledby="street-name">
     <div class="preview-head"><span>Independent concept · Includes AI imagery</span><button aria-label="Close preview" type="button">×</button></div>
@@ -128,9 +127,7 @@ const shops = [
 .panorama a:is(:hover,:focus-visible) .lamps{filter:drop-shadow(0 3px 6px #ffc459)}
 .panorama a:focus-visible .building{outline:4px solid #16394d;outline-offset:3px}
 .street-key{background:var(--blue-deep);display:flex;align-items:center;color:white;justify-content:center;gap:4vw;padding:16px 20px;font-size:16px}
-.street-key div{display:flex;gap:2vw;flex-wrap:wrap;justify-content:center}
-.street-key a{font-weight:700;text-decoration-thickness:1px;text-underline-offset:4px}
-.street-key a:focus-visible,.preview-head button:focus-visible{outline-color:white}
+.preview-head button:focus-visible{outline-color:white}
 dialog{background:var(--foam);color:var(--ink);border:0;width:min(92vw,850px);padding:0;text-align:left;max-height:90svh;overscroll-behavior:contain;border-radius:16px;box-shadow:0 24px 70px #12253842}
 dialog::backdrop{background:#10222dd9}
 .preview-head{display:flex;align-items:center;justify-content:space-between;background:var(--blue-deep);color:white;padding:6px 12px 6px 24px;gap:12px;font-size:14px}
@@ -144,20 +141,18 @@ dialog img{display:block;width:100%;height:auto;max-height:52svh;object-fit:cont
 @media(max-width:860px){
  .street{margin-top:4px}
  .street-key{flex-direction:column;gap:6px;font-size:15px}
- .street-key div{gap:4vw}
+
  .panorama svg{width:147%;margin-left:-23.5%}
 }
 @media(max-width:560px){
  .panorama svg{width:190%;margin-left:-45%}
  .street-key{font-size:14px;padding:15px 10px 24px}
- .street-key div{gap:10px}
- .street-key a{padding:6px 0}
  .preview-copy .button{font-size:16px}
 }
 @media(prefers-reduced-motion:no-preference){
  .door{transform-box:fill-box;transform-origin:left center;transition:transform .4s ease}
  .panorama a:is(:hover,:focus-visible) .door{transform:perspective(220px) rotateY(-49deg)}
- .building{animation:unfold .8s cubic-bezier(.2,.8,.2,1) backwards}
+ .building{animation:unfold .48s cubic-bezier(.2,.8,.2,1) backwards}
  [data-shop="scopers"] .building{animation-delay:.12s}
  [data-shop="nearynogs-chocolate"] .building{animation-delay:.24s}
  dialog[open]{animation:open-shop .22s ease-out}

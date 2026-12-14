@@ -46,7 +46,7 @@ const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 const publicSlugs = new Set<string>(publicTransformationSlugs);
 const normaliseSource = (value: string) => {
   if (!value) return "direct";
-  if (value === "direct" || value === "transformation" || value === "lights-correction" || value === "map-correction") return value;
+  if (value === "gallery" || value === "concept" || value === "direct" || value === "transformation" || value === "lights-correction" || value === "map-correction") return value;
   const onesheet = /^onesheet-([a-z][a-z\d-]*)$/.exec(value);
   if (onesheet && publicSlugs.has(onesheet[1])) return value;
   return "unrecognised";
@@ -64,6 +64,8 @@ const titleCaseSlug = (slug: string) =>
     .join(" ");
 
 const describeSource = (source: string) => {
+  if (source === "gallery") return "Gallery inspiration";
+  if (source === "concept") return "Business owner enquiry";
   if (source === "direct") return "Direct";
   if (source === "transformation") return "Case study";
   if (source === "map-correction" || source === "lights-correction") return "Directory update (/the-map/)";

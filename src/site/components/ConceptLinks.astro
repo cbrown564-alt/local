@@ -1,0 +1,40 @@
+---
+interface Props { name: string; town: string; film?: boolean }
+const { name, town, film } = Astro.props;
+const claim = new URLSearchParams({ business: name, town, source: "concept" });
+const similar = new URLSearchParams({ example: name, source: "gallery" });
+---
+<div class:list={["studio-links", { film }]} role="navigation" aria-label="Mourne Made">
+  <a href="/gallery/" target="_top" data-gallery-return>← Gallery</a>
+  <a class="owner" target="_top" href={`/request/?${claim}`}>Own this business?</a>
+  <a class="similar" target="_top" href={`/request/?${similar}`}>Get a design like this →</a>
+</div>
+<script>
+  // Preserve the filtered URL, including when a concept opens in another tab.
+  if (document.referrer) {
+    const from = new URL(document.referrer);
+    if (from.origin === location.origin && from.pathname === "/gallery/") {
+      document.querySelectorAll<HTMLAnchorElement>("[data-gallery-return]").forEach(link => {
+        link.href = from.href;
+        link.addEventListener("click", event => {
+          if (window === top && history.length > 1 && !location.hash && !event.ctrlKey && !event.metaKey && !event.shiftKey && !event.altKey) {
+            event.preventDefault();
+            history.back();
+          }
+        });
+      });
+    }
+  }
+</script>
+<style>
+  .studio-links {display:flex;align-items:center;justify-content:space-between;gap:6px 16px;flex-wrap:wrap;color:white;font:700 14px/1.35 Arial,sans-serif;letter-spacing:normal;text-transform:none;text-align:left}
+  .studio-links.film {background:#132029;padding:6px 4vw;justify-content:center;gap:6px 3vw}
+  .studio-links a {display:inline-flex;align-items:center;min-height:36px;font:inherit;color:white;text-decoration:underline;text-underline-offset:3px}
+  .studio-links a.similar {padding:5px 10px;color:#132029;background:#ffe287;text-decoration:none}
+  .studio-links a:focus-visible {outline:3px solid white;outline-offset:3px}
+  @media(max-width:760px){
+    .studio-links,.studio-links.film {width:100%;display:grid;grid-template-columns:auto auto;gap:0 10px;justify-content:space-between;font-size:13px}
+    .studio-links a.owner {grid-row:2;grid-column:1/-1;min-height:28px;justify-self:start}
+    .studio-links a.similar {justify-self:end}
+  }
+</style>
