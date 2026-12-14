@@ -22,12 +22,11 @@ import "../site/styles/request.css";
   >
     <div class="request-copy" data-request-copy>
       <div class="request-side" data-request-intro>
-        <p class="eyebrow">Free before-and-after</p>
-        <h1>See your own <em>before and after.</em></h1>
-        <p class="request-side-lede">Tell me the business and I’ll send back one clearer screen for it. It’s free, and there’s no obligation.</p>
+        <h1>Get a free homepage preview</h1>
+        <p class="request-side-lede">I’ll show you your current page beside a new design. No obligation, and no paid work until you agree a written quote.</p>
       </div>
       <div class="claim-side" data-claim-side hidden>
-        <p class="eyebrow">Let's talk about your website</p>
+        <h1>Let’s talk about your website</h1>
         <figure class="claim-postcard">
           <div class="claim-postcard-mat">
             <img data-claim-postcard-img src="" alt="" width="1265" height="710" />
@@ -38,7 +37,7 @@ import "../site/styles/request.css";
       </div>
       <div class="req-note">
         <img class="req-note-photo" src="/media/studio/conor-avatar.webp" alt="" width="192" height="192" />
-        <p>You’ll hear back from me, usually within a couple of working days.<span class="req-note-sign">{siteDetails.founderFirstName}</span></p>
+        <p>I usually reply within a couple of working days.<span class="req-note-sign">{siteDetails.founderFirstName}</span></p>
       </div>
     </div>
     <form class="request-form" novalidate data-request-source="direct">
@@ -60,8 +59,13 @@ import "../site/styles/request.css";
         <label for="business">Business or organisation</label>
         <input id="business" name="business" autocomplete="organization" required />
       </div>
-      <div class="request-optional" data-optional-fields>
-        <p class="request-optional-label">Optional</p>
+      <div class="field">
+        <label for="email">Email <span class="field-optional">(optional)</span></label>
+        <input id="email" name="email" type="email" autocomplete="email" aria-describedby="reply-method" />
+        <small id="reply-method">I’ll reply here. Without an email I’ll try the business’s public contact details, but I may not be able to reach you.</small>
+      </div>
+      <details class="request-optional" data-optional-fields>
+        <summary>Add more details (optional)</summary>
         <div class="field" data-town-field>
           <label for="town">Town or area</label>
           <input id="town" name="town" autocomplete="address-level2" placeholder="e.g. Newry, Newcastle, Downpatrick, Kilkeel" />
@@ -74,14 +78,18 @@ import "../site/styles/request.css";
           <label for="link">Current website or page</label>
           <input id="link" name="link" type="text" inputmode="url" autocomplete="url" placeholder="facebook.com/your-page" />
         </div>
-        <div class="field-grid">
-          <div class="field"><label for="name">Your name</label><input id="name" name="name" autocomplete="name" /></div>
-          <div class="field"><label for="email">Email</label><input id="email" name="email" type="email" autocomplete="email" /></div>
-        </div>
-      </div>
-      <button class="button" type="submit"><span data-submit-label>Request a free before-and-after</span> <ArrowIcon /></button>
+        <div class="field"><label for="name">Your name</label><input id="name" name="name" autocomplete="name" /></div>
+      </details>
+      <button class="button" type="submit"><span data-submit-label>Get my free preview</span> <ArrowIcon /></button>
       <p class="form-note" data-form-note>Your details are used only to respond to this request. <a href="/privacy/">Read the privacy notice.</a></p>
     </form>
+    <figure class="request-sample">
+      <figcaption>Example from a client project · Elizabeth Norman International</figcaption>
+      <div>
+        <a href="/#client-work"><img src="/media/home/eni-before.webp" width="1280" height="581" alt="Original homepage with a search form" />Before</a>
+        <a href="/#client-work"><img src="/media/home/eni-after.webp" width="1280" height="581" alt="Redesign with routes for job seekers and employers" />After</a>
+      </div>
+    </figure>
     <div class="request-confirmation" data-request-confirmation hidden tabindex="-1">
       <p class="eyebrow">Sent</p>
       <h2 data-confirmation-title></h2>
@@ -106,7 +114,7 @@ import "../site/styles/request.css";
   const submit = form?.querySelector<HTMLButtonElement>('button[type="submit"]');
   const submitLabel = form?.querySelector<HTMLElement>("[data-submit-label]");
   const params = new URLSearchParams(window.location.search);
-  const requestedBusiness = params.get("business")?.slice(0, 120);
+  const requestedBusiness = params.get("business")?.trim().slice(0, 120);
   const requestSource = params.get("source")?.slice(0, 80);
   const caseSlug = params.get("case")?.slice(0, 80);
   const businessInput = form?.elements.namedItem("business");
@@ -154,7 +162,7 @@ import "../site/styles/request.css";
 
   const source = form?.dataset.requestSource ?? "direct";
   const claimMode = isClaimSource(source);
-  const defaultSubmitLabel = claimMode ? "Yes — get in touch" : "Request a free before-and-after";
+  const defaultSubmitLabel = claimMode ? "Yes — get in touch" : "Get my free preview";
   const caseFromSource = source.startsWith("onesheet-") ? source.slice("onesheet-".length) : "";
   const backSlug = (caseSlug && /^[a-z][a-z\d-]{0,60}$/.test(caseSlug) && caseSlug)
     || (caseFromSource && /^[a-z][a-z\d-]{0,60}$/.test(caseFromSource) && caseFromSource)
@@ -172,16 +180,16 @@ import "../site/styles/request.css";
       postcardImg.src = concept.after;
       postcardImg.alt = concept.afterAlt;
     } else if (claimSide) {
-      // No matching after image — keep the eyebrow and note, drop the empty frame.
+      // No matching after image — keep the heading and note, drop the empty frame.
       const postcard = claimSide.querySelector(".claim-postcard");
       if (postcard instanceof HTMLElement) postcard.hidden = true;
     }
 
-    if (claimSummary && claimBusiness) {
+    if (requestedBusiness && claimSummary && claimBusiness) {
       claimSummary.hidden = false;
       claimBusiness.textContent = requestedBusiness || "Your business";
     }
-    if (businessField) businessField.hidden = true;
+    if (businessField) businessField.hidden = Boolean(requestedBusiness);
     if (townField) townField.hidden = true;
     if (linkField) linkField.hidden = true;
     if (ideaField) {
@@ -204,6 +212,7 @@ import "../site/styles/request.css";
     form.classList.add("request-form--submitted");
     if (error) error.textContent = "";
     if (success) success.textContent = "";
+    if (businessInput instanceof HTMLInputElement) businessInput.value = businessInput.value.trim();
     const invalid = [...form.elements].find((element) => element instanceof HTMLInputElement || element instanceof HTMLTextAreaElement || element instanceof HTMLSelectElement ? !element.checkValidity() : false) as HTMLElement | undefined;
     if (invalid) {
       if (error) {
@@ -251,7 +260,7 @@ import "../site/styles/request.css";
         if (confirmationBody) {
           confirmationBody.textContent = email
             ? "I’ll reply to the email address you provided."
-            : "I’ll be in touch, no email needed.";
+            : "I’ll look for public contact details for the business.";
         }
         if (confirmationNext) {
           confirmationNext.replaceChildren();
@@ -260,27 +269,27 @@ import "../site/styles/request.css";
           confirmationNext.append(
             strong,
             email
-              ? " I’ll reply to the email address you provided, usually within a couple of working days."
-              : " I’ll be in touch, usually within a couple of working days.",
+              ? " Expect a reply within a couple of working days."
+              : " If I can find a contact, I’ll reply there. You can also email hello@mournemade.co.uk.",
           );
         }
         confirmation.focus();
-        confirmation.scrollIntoView({ behavior: "smooth", block: "start" });
+        confirmation.scrollIntoView({ behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "instant" : "smooth", block: "start" });
       } else {
         form.reset();
         form.classList.remove("request-form--submitted");
         if (success) {
           success.textContent = email
             ? `Thanks, your request for ${business} has been sent. I’ll reply to the email address you provided.`
-            : `Thanks, your request for ${business} has been sent. I’ll be in touch.`;
+            : `Thanks, your request for ${business} has been sent. I’ll reply if I can find public contact details.`;
         }
-        success?.scrollIntoView({ behavior: "smooth", block: "center" });
+        success?.scrollIntoView({ behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "instant" : "smooth", block: "center" });
       }
     } catch (submissionError) {
       if (error) error.textContent = submissionError instanceof Error
         ? submissionError.message
         : "The request could not be sent just now. Please try again.";
-      error?.scrollIntoView({ behavior: "smooth", block: "center" });
+      error?.scrollIntoView({ behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "instant" : "smooth", block: "center" });
     } finally {
       if (submit) submit.disabled = false;
       if (submitLabel) submitLabel.textContent = defaultSubmitLabel;

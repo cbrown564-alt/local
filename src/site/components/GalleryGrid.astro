@@ -1,0 +1,44 @@
+---
+import sites from "../data/portfolio.json";
+
+const { featuredOnly = false } = Astro.props;
+const picks = [
+  "oakwood-glamping", "lick-gelato", "hillen-architects",
+  "muddy-hands-pottery", "bike-mourne", "dock-street-vets",
+  "royal-county-down-golf-club", "mourne-fishbox", "killeavy-castle-estate",
+];
+const featured = picks.map(slug => {
+  const site = sites.find(item => item.slug === slug);
+  if (!site) throw new Error("Missing gallery selection " + slug);
+  return site;
+});
+const entries = featuredOnly ? featured.slice(0,3) : [
+  ...featured,
+  ...sites.filter(site => !picks.includes(site.slug)).sort((a,b) =>
+    a.trade.localeCompare(b.trade) || a.name.localeCompare(b.name)),
+];
+---
+<ul class="designs">
+  {entries.map(site => (
+    <li data-trade={site.trade} data-place={site.place}>
+      <a href={`/concepts/${site.slug}/`}>
+        <div><img src={site.tile} width="640" height="360" alt="" loading="lazy" /></div>
+        <strong>{site.name} <span aria-hidden="true">↗</span></strong>
+        <small>{site.line} · {site.town}</small>
+      </a>
+    </li>
+  ))}
+</ul>
+<style>
+  .designs {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:38px 24px;margin:0;padding:0;list-style:none}
+  a {display:block;text-decoration:none;color:inherit}
+  div {overflow:hidden;border-radius:10px;background:var(--pale);box-shadow:0 6px 20px #1320290d}
+  img {display:block;width:100%;height:auto;transition:transform .22s ease-out}
+  strong {display:flex;justify-content:space-between;gap:8px;margin:16px 0 3px;font-size:18px;line-height:1.28}
+  span {color:var(--blue)}
+  small {display:block;font-size:15px;color:var(--muted);line-height:1.4}
+  a:is(:hover,:focus-visible) strong {text-decoration:underline;text-underline-offset:4px}
+  @media(prefers-reduced-motion:no-preference){a:is(:hover,:focus-visible) img{transform:scale(1.035)}}
+  @media(max-width:940px){.designs{grid-template-columns:repeat(2,minmax(0,1fr))}}
+  @media(max-width:620px){.designs{grid-template-columns:1fr;gap:28px}}
+</style>

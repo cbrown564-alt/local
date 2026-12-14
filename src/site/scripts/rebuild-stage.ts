@@ -55,11 +55,21 @@ async function mount(root: HTMLElement): Promise<void> {
   const before = root.querySelector<HTMLImageElement>("[data-rebuild-before]");
   const after = root.querySelector<HTMLImageElement>("[data-rebuild-after]");
 
-  if (!canvas || !before || !after || prefersReducedMotion()) {
+  if (!canvas || !before || !after || prefersReducedMotion() || (root.hasAttribute("data-phone-pair") && matchMedia("(max-width:620px)").matches)) {
     handOver();
     return;
   }
 
+  // A phone pair also has a finished desktop view. Only animate an explicit
+  // switch from Before to After, and yield immediately to any new input.
+  const interactive = root.hasAttribute("data-phone-pair");
+  let cancelled = false;
+  if (interactive) {
+    root.addEventListener("comparison:change", () => {
+      cancelled = true;
+      handOver();
+    }, { once: true });
+  }
   const s = stage(canvas);
   if (!s) {
     handOver();
@@ -76,13 +86,16 @@ async function mount(root: HTMLElement): Promise<void> {
 
   // Only now does the canvas cover the images: until it can draw the *before*
   // frame it must not hide anything.
+  if (cancelled) return;
   root.dataset.rebuildState = "armed";
+  const duration = interactive ? 0.45 : RUN;
 
   register(
     root,
     (t) => {
+      if (cancelled) return;
       const { ctx, w, h } = s;
-      const sweep = smoothstep(HOLD, HOLD + BUILD, t);
+      const sweep = interactive ? smoothstep(0, duration, t) : smoothstep(HOLD, HOLD + BUILD, t);
 
       const b = cover(before, w, h);
       ctx.drawImage(before, b.ox, b.oy, b.dw, b.dh);
@@ -111,14 +124,20 @@ async function mount(root: HTMLElement): Promise<void> {
       // The canvas is now showing exactly the concept. Fading it out reveals
       // the same pixels underneath, so the handover is invisible; the sweep
       // that follows is what tells the reader the split can be dragged.
-      if (t >= RUN) handOver();
+      if (t >= duration) handOver();
     },
-    { duration: RUN, settledAt: RUN, rootMargin: "80px" },
+    { duration, settledAt: duration, rootMargin: "80px" },
   );
 }
 
 export function mountRebuildStages(): void {
   document
     .querySelectorAll<HTMLElement>("[data-rebuild-stage]")
-    .forEach((root) => void mount(root));
+    .forEach((root) => {
+      if (root.hasAttribute("data-phone-pair")) {
+        root.addEventListener("comparison:reveal", () => void mount(root), { once: true });
+      } else {
+        void mount(root);
+      }
+    });
 }

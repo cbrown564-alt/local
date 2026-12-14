@@ -4,6 +4,7 @@ import ResponsiveImage from "./ResponsiveImage.astro";
 
 interface Props {
   before: string;
+  phone?: { before: string; after: string };
   after: string;
   beforeAlt: string;
   afterAlt: string;
@@ -21,6 +22,7 @@ interface Props {
 }
 const {
   before,
+  phone,
   after,
   beforeAlt,
   afterAlt,
@@ -40,7 +42,8 @@ const sizes = compact
   data-comparison
   {...(sweep ? { "data-comparison-sweep": "" } : {})}
   {...(rebuild ? { "data-comparison-rebuild": "", "data-rebuild-stage": "" } : {})}
-  style="--comparison-split: 50%"
+  data-phone-pair={phone ? "" : undefined}
+  style={phone ? "--comparison-split: 0%" : "--comparison-split: 50%"}
 >
   <div class="comparison-legend" aria-hidden="true">
     <span class="comparison-legend-item comparison-legend-before">Before</span>
@@ -53,6 +56,7 @@ const sizes = compact
         pictureClass="comparison-picture comparison-picture-before"
         class="comparison-before"
         src={before}
+        phoneSrc={phone?.before}
         alt={beforeAlt}
         width="1265"
         height="710"
@@ -65,6 +69,7 @@ const sizes = compact
         <ResponsiveImage
           pictureClass="comparison-picture"
           src={after}
+          phoneSrc={phone?.after}
           alt={afterAlt}
           width="1265"
           height="710"
@@ -104,12 +109,12 @@ const sizes = compact
   </div>
   <div class="comparison-mobile-toggle" role="group" aria-label="Choose comparison view">
     <button type="button" data-comparison-view="before" aria-pressed="false">Before</button>
-    <button type="button" data-comparison-view="after" aria-pressed="false">After</button>
+    <button type="button" data-comparison-view="after" aria-pressed={phone ? "true" : "false"}>After</button>
   </div>
   <label class="comparison-control">
     <span class="comparison-control-label">Slide to compare</span>
     <span class="comparison-control-track">
-      <input type="range" min="0" max="100" value="50" aria-label="Reveal more or less of the after design" />
+      <input type="range" min="0" max="100" value={phone ? "0" : "50"} aria-label="Reveal more or less of the after design" />
     </span>
   </label>
   {showNotes && (
@@ -139,6 +144,12 @@ const sizes = compact
 
     const setSplit = (raw: number) => {
       const value = clamp(raw);
+      if (comparison.hasAttribute("data-phone-pair")) {
+        comparison.dispatchEvent(new Event("comparison:change"));
+        comparison.toggleAttribute("data-endpoint",value === 0 || value === 100);
+        after?.setAttribute("aria-hidden",String(value === 100));
+        frame?.querySelector(".comparison-before")?.setAttribute("aria-hidden",String(value === 0));
+      }
       if (input) input.value = String(value);
       comparison.style.setProperty("--comparison-split", `${value}%`);
       if (after) after.style.clipPath = `inset(0 0 0 ${value}%)`;
@@ -162,7 +173,10 @@ const sizes = compact
     });
     viewButtons.forEach((button) => {
       button.addEventListener("click", () => {
-        setSplit(button.dataset.comparisonView === "before" ? 100 : 0);
+        const showBefore = button.dataset.comparisonView === "before";
+        const play = !showBefore && input?.value === "100";
+        setSplit(showBefore ? 100 : 0);
+        if (play) comparison.dispatchEvent(new Event("comparison:reveal"));
       });
     });
     setSplit(Number(input?.value ?? 50));
@@ -225,10 +239,13 @@ const sizes = compact
       comparison.setAttribute("data-comparison-sweep-state", "settled");
     }
 
+    const phone = matchMedia("(max-width:620px)");
+    const hasPhonePair = comparison.hasAttribute("data-phone-pair");
+    if (hasPhonePair) phone.addEventListener("change", () => setSplit(0));
     let dragging = false;
 
     frame?.addEventListener("pointerdown", (event) => {
-      if (event.button !== 0) return;
+      if (event.button !== 0 || (hasPhonePair && phone.matches)) return;
       dragging = true;
       frame.setPointerCapture(event.pointerId);
       frame.classList.add("comparison-dragging");

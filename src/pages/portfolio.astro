@@ -3,13 +3,14 @@
    built, rearranged by date, by town or by trade.
 
    Public since 11 December 2026: indexed, in the sitemap, and linked from
-   the header and the homepage. The concept routes it opens stay `noindex`,
+   the gallery. The concept routes it opens stay `noindex`,
    each under its own banner saying it is an independent concept.
 
    The record is src/site/data/portfolio.json, kept in step with the routes by
    `node tools/pipeline/build-portfolio.mjs`. The guards below fail the build
    rather than let a concept ship without a place on the wall. */
 import BaseLayout from "../site/layouts/BaseLayout.astro";
+import SerifFont from "../site/components/SerifFont.astro";
 import BrandMark from "../site/components/BrandMark.astro";
 import sites from "../site/data/portfolio.json";
 import "../site/styles/portfolio.css";
@@ -56,24 +57,18 @@ if (unplaced.length) {
   throw new Error(`portfolio.astro has no region for: ${unplaced.join(", ")}`);
 }
 
-const monthName = new Intl.DateTimeFormat("en-GB", { month: "long", timeZone: "UTC" });
 const monthYear = new Intl.DateTimeFormat("en-GB", { month: "long", year: "numeric", timeZone: "UTC" });
 const builtDate = (iso: string) => new Date(`${iso}T00:00:00Z`);
 
-const first = builtDate(sites[0].built);
-const last = builtDate(sites[sites.length - 1].built);
-const span =
-  first.getUTCFullYear() === last.getUTCFullYear()
-    ? `${monthName.format(first)} to ${monthYear.format(last)}`
-    : `${monthYear.format(first)} to ${monthYear.format(last)}`;
 const townCount = new Set(sites.map((site) => site.town)).size;
 const tradeCount = new Set(sites.map((site) => site.trade)).size;
 
-const title = "Every site so far · Mourne Made";
+const title = "Gallery wall · Mourne Made";
 const description = `${sites.length} independent website concepts for businesses across Newry, Mourne and Down, on one wall.`;
 ---
 
 <BaseLayout title={title} description={description} class="portfolio-page" hideHeader hideFooter>
+  <SerifFont />
   <div
     class="pf"
     data-portfolio
@@ -98,12 +93,10 @@ const description = `${sites.length} independent website concepts for businesses
 
       <div class="pf-title">
         <h1>
-          <span class="pf-count" style={`min-width:${String(sites.length).length}ch`}>{sites.length}</span> websites for the businesses on our
-          doorstep
+          <span class="pf-count" style={`min-width:${String(sites.length).length}ch`}>{sites.length}</span> designs on the gallery wall
         </h1>
         <p>
-          {span}. Each one is an independent concept, made unasked for a real business. None is the business’s own
-          website.
+          Independent concepts, not the businesses’ own websites. <a href="/gallery/">Back to gallery</a> · <a href="/request/">Get a free preview</a>
         </p>
       </div>
 
@@ -193,9 +186,9 @@ const description = `${sites.length} independent website concepts for businesses
           </dl>
           <div class="pf-view-actions">
             <button type="button" class="pf-view-walk" data-view-walk>Walk through it here</button>
-            <a class="pf-view-open" data-view-open href="/">Open the full site</a>
+            <a class="pf-view-open" data-view-open href="/">Open the full concept</a>
           </div>
-          <p class="pf-view-note">An independent concept by Mourne Made. Not the business’s own website.</p>
+          <p class="pf-view-note">An independent concept by Mourne Made. Not the business’s own website. <a href="/request/">Get your free preview</a></p>
           <div class="pf-view-nav">
             <button type="button" data-view-prev aria-label="Previous site">←</button>
             <button type="button" data-view-next aria-label="Next site">→</button>

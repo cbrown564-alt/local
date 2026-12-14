@@ -1,0 +1,95 @@
+---
+import BaseLayout from "../site/layouts/BaseLayout.astro";
+import SerifFont from "../site/components/SerifFont.astro";
+import GalleryGrid from "../site/components/GalleryGrid.astro";
+import sites from "../site/data/portfolio.json";
+const trades = [...new Set(sites.map(site => site.trade))].sort();
+---
+<BaseLayout title="Website gallery | Mourne Made" description="Browse independent website concepts by town, trade or business name. See what your own homepage could look like.">
+  <SerifFont />
+  <div class="shell gallery">
+    <div class="intro">
+      <div>
+        <h1>Website gallery</h1>
+        <p>Independent concepts for real businesses. These aren’t commissioned projects or the businesses’ own sites. Some include AI imagery.</p>
+      </div>
+      <a class="text-link" href="/portfolio/">Explore the interactive wall ↗</a>
+    </div>
+    <form role="search" hidden>
+      <label>Business, town or trade
+        <input type="search" name="q" placeholder="Try Newcastle or coffee" />
+      </label>
+      <label>Browse by trade
+        <select name="trade"><option value="">All trades</option>{trades.map(trade => <option>{trade}</option>)}</select>
+      </label>
+      <button type="reset">Clear filters</button>
+      <p role="status" aria-live="polite"></p>
+    </form>
+    <GalleryGrid />
+    <button class="more" type="button" hidden>Show more designs</button>
+    <div class="invite">
+      <h2>How would your business look here?</h2>
+      <a class="button" href="/request/">Get my free preview →</a>
+    </div>
+  </div>
+</BaseLayout>
+
+<script>
+  const form = document.querySelector<HTMLFormElement>(".gallery form")!;
+  const search = form.querySelector("input")!;
+  const select = form.querySelector("select")!;
+  const more = document.querySelector<HTMLButtonElement>(".gallery .more")!;
+  const status = document.querySelector<HTMLElement>(".gallery [role=status]")!;
+  const normalise = (value:string) => value.toLowerCase().normalize("NFD").replace(/\p{M}/gu,"").replace(/['’]/g,"");
+  const items = Array.from(document.querySelectorAll<HTMLElement>(".gallery [data-trade]"), node => ({
+    node, text: normalise([node.textContent,node.dataset.place,node.dataset.trade].join(" ")),
+  }));
+  const pageSize = 9;
+  let limit = pageSize;
+  function render(expand = false) {
+    const terms = normalise(search.value.trim()).split(/\s+/);
+    const matches = items.filter(({node,text}) =>
+      (!select.value || node.dataset.trade === select.value) && terms.every(term => text.includes(term)));
+    const visible = new Set(matches.slice(0,limit));
+    items.forEach(item => item.node.hidden = !visible.has(item));
+    more.hidden = limit >= matches.length;
+    form.querySelector("button")!.disabled = !select.value && !search.value;
+    status.textContent = !matches.length ? "No matches. Try another name or clear the filters."
+      : !search.value && !select.value && limit === pageSize ? "Nine favourites from " + items.length + " concepts"
+      : matches.length === 1 ? "One matching concept"
+      : "Showing " + visible.size + " of " + matches.length + " concepts";
+    if (expand) matches[limit-pageSize]?.node.querySelector("a")?.focus({preventScroll:true});
+    const url = new URL(location.href);
+    for(const [key,value] of [["q",search.value],["trade",select.value],["show",limit>pageSize ? String(limit) : ""]]){
+      if(value) url.searchParams.set(key,value);
+      else url.searchParams.delete(key);
+    }
+    history.replaceState(null,"",url);
+  }
+  const params = new URLSearchParams(location.search);
+  search.value = params.get("q") || "";
+  select.value = params.get("trade") || "";
+  limit = Math.max(pageSize,Math.min(items.length,Number.parseInt(params.get("show") || "",10) || pageSize));
+  form.hidden = false;
+  form.oninput = () => {limit=pageSize;render()};
+  form.onsubmit = event => event.preventDefault();
+  form.onreset = event => {event.preventDefault();search.value="";select.value="";limit=pageSize;render();search.focus()};
+  more.onclick = () => {limit+=pageSize;render(true)};
+  render();
+</script>
+<style>
+  .gallery {padding-block:clamp(28px,4vw,64px) 72px}
+  .intro,.invite {display:flex;justify-content:space-between;align-items:end;gap:24px;flex-wrap:wrap}
+  h1,h2 {font:500 clamp(40px,5vw,72px)/1.08 Besley,Georgia,serif;letter-spacing:-.035em;margin:0;text-wrap:balance}
+  .intro p {max-width:62ch;margin:16px 0 0;font-size:18px}
+  form:not([hidden]) {display:grid;grid-template-columns:1.4fr 1fr auto;align-items:end;gap:20px;margin-top:24px}
+  label,button,[role=status] {font-size:15px;font-weight:700}
+  input,select {display:block;width:100%;min-width:0;margin-top:6px;border:1px solid #738892;border-radius:6px;padding:12px;background:white;color:var(--ink);font-family:inherit;height:50px;font-size:16px;font-weight:400}
+  button {min-height:48px;cursor:pointer;background:none;border:0;text-decoration:underline;text-underline-offset:4px;color:var(--blue)}
+  button:disabled {visibility:hidden}
+  [role=status] {grid-column:1/-1;margin:4px 0 18px;color:var(--muted)}
+  .more:not([hidden]) {display:block;margin:32px auto 0;border:1px solid var(--blue);text-decoration:none;padding:0 24px}
+  .invite {margin-top:54px;padding-top:40px;border-top:1px solid var(--line);align-items:center}
+  h2 {max-width:22ch;font-size:clamp(32px,3vw,44px)}
+  @media(max-width:720px){form:not([hidden]){grid-template-columns:minmax(0,1fr);gap:10px}form button{justify-self:end;padding:0;grid-row:3;grid-column:1;min-height:40px}.intro{gap:10px}form:not([hidden]){margin-bottom:14px}.intro p{font-size:16px}[role=status]{grid-row:3;align-self:center;max-width:calc(100% - 104px);margin:0}}
+</style>

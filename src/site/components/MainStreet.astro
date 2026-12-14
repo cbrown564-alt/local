@@ -3,14 +3,14 @@ import portfolio from "../data/portfolio.json";
 import scopers from "../../films/scopers-preview.jpg";
 import chocolate from "../../films/nearynogs-preview.jpg";
 const shops = [
-  {slug:"mourne-cycles", sign:"MOURNE CYCLES", colour:"#265771", trim:"#16394d", wall:"#ceebea", y:116, question:"Can I book my bike in for a repair?", answer:"Workshop bookings and bike hire each get a clear way in from the first screen."},
+  {slug:"mourne-cycles", preview:{src:"/media/concepts/mourne-cycles/mourne-cycles-after-1265.webp"}, sign:"MOURNE CYCLES", colour:"#265771", trim:"#16394d", wall:"#ceebea", y:116, question:"Can I book my bike in for a repair?", answer:"Workshop bookings and bike hire each get a clear way in from the first screen."},
   {slug:"scopers", film:"scopers", preview:scopers, sign:"Scopers", colour:"#ae4429", trim:"#752e21",wall:"#ffe3ac",y:81,question:"What’s cooking in Dundrum?",answer:"Follow a carrot from patch to plate, watch the bread rise or step inside the supper club."},
   {slug:"nearynogs-chocolate", film:"nearynogs", preview:chocolate, sign:"NearyNógs",colour:"#366659",trim:"#1a443d",wall:"#f4cba0",y:127,question:"Where can I see the chocolate being made?",answer:"Follow the bean from cacao pod to finished bar, then plan a visit to the mill."}
 ].map(s=>({...s,href:s.film ? "/films/"+s.film+"/" : "/concepts/"+s.slug+"/",entry:portfolio.find(p=>p.slug===s.slug)!}));
 ---
 <div class="street" data-street>
   <div class="panorama">
-    <svg viewBox="0 0 1440 415" xmlns="http://www.w3.org/2000/svg" aria-label="Three illustrated shopfronts. Choose one to explore its website concept." role="group">
+    <svg id="street-scene" viewBox="0 0 1440 415" xmlns="http://www.w3.org/2000/svg" aria-label="Three illustrated shopfronts. Choose one to explore its website concept." role="group">
       <defs>
         <linearGradient id="bay" x2="0" y2="1"><stop stop-color="#aacfd2"/><stop offset="1" stop-color="#5a929d"/></linearGradient>
         <linearGradient id="glass" x2=".8" y2="1"><stop stop-color="#173444"/><stop offset=".7" stop-color="#365563"/><stop offset="1" stop-color="#a8b7a3"/></linearGradient>
@@ -82,7 +82,7 @@ const shops = [
     </svg>
   </div>
   <div class="street-key">
-    <span>Pick a shopfront to see a website concept</span>
+    <span>Choose a shopfront for a preview</span>
     <div>{shops.map(s=><a href={s.href} data-shop={s.slug}>{s.sign==="MOURNE CYCLES"?"Mourne Cycles":s.sign} ↗</a>)}</div>
   </div>
   <dialog aria-labelledby="street-name">
@@ -123,7 +123,7 @@ const shops = [
 .panorama svg{width:100%;height:auto;display:block}
 .panorama a{pointer-events:visiblePainted;cursor:pointer}
 .building,.birds,.hills{transform-box:fill-box;transform-origin:50% 100%}
-.building{transition:transform .38s cubic-bezier(.16,.76,.25,1),filter .3s ease}
+.building{transition:transform .22s cubic-bezier(.16,.76,.25,1),filter .22s ease}
 .panorama a:is(:hover,:focus-visible) .building{transform:translateY(-13px);filter:drop-shadow(0 10px 6px #19313c44)}
 .panorama a:is(:hover,:focus-visible) .lamps{filter:drop-shadow(0 3px 6px #ffc459)}
 .panorama a:focus-visible .building{outline:4px solid #16394d;outline-offset:3px}
@@ -131,11 +131,11 @@ const shops = [
 .street-key div{display:flex;gap:2vw;flex-wrap:wrap;justify-content:center}
 .street-key a{font-weight:700;text-decoration-thickness:1px;text-underline-offset:4px}
 .street-key a:focus-visible,.preview-head button:focus-visible{outline-color:white}
-dialog{background:var(--foam);color:var(--ink);border:0;width:min(92vw,700px);padding:0;text-align:left;max-height:90svh;overscroll-behavior:contain;border-radius:16px;box-shadow:0 24px 70px #12253842}
+dialog{background:var(--foam);color:var(--ink);border:0;width:min(92vw,850px);padding:0;text-align:left;max-height:90svh;overscroll-behavior:contain;border-radius:16px;box-shadow:0 24px 70px #12253842}
 dialog::backdrop{background:#10222dd9}
 .preview-head{display:flex;align-items:center;justify-content:space-between;background:var(--blue-deep);color:white;padding:6px 12px 6px 24px;gap:12px;font-size:14px}
 .preview-head button{font-size:30px;color:white;width:44px;height:44px;border:0;background:transparent;cursor:pointer}
-dialog img{width:100%;height:auto}
+dialog img{display:block;width:100%;height:auto;max-height:52svh;object-fit:contain;background:var(--blue-deep)}
 .preview-copy{padding:clamp(20px,3vw,34px)}
 .preview-copy p:first-child{font:500 clamp(24px,3vw,34px)/1.2 var(--serif);margin:0}
 .preview-copy p+p{margin:12px 0 20px}
@@ -160,7 +160,7 @@ dialog img{width:100%;height:auto}
  .building{animation:unfold .8s cubic-bezier(.2,.8,.2,1) backwards}
  [data-shop="scopers"] .building{animation-delay:.12s}
  [data-shop="nearynogs-chocolate"] .building{animation-delay:.24s}
- dialog[open]{animation:open-shop .38s ease-out}
+ dialog[open]{animation:open-shop .22s ease-out}
  .birds{animation:glide 4s ease-out}
  @supports(animation-timeline:view()){
    .hills{animation:recede linear both;animation-timeline:view();animation-range:exit 0% exit 100%}
