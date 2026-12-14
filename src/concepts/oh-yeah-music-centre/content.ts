@@ -53,7 +53,7 @@ export interface Layout {
   /** Published maximum. null = not published, bounded by standing. */
   max: number | null;
   ceiling: number;
-  blurb: string;
+  blurb?: string;
   img: string;
   alt: string;
   caption: string;
@@ -67,7 +67,6 @@ export const OY_LAYOUTS: Layout[] = [
     name: "Standing",
     max: 290,
     ceiling: 290,
-    blurb: "The open floor, cleared for a crowd.",
     img: "/media/concepts/oh-yeah-music-centre/layout-standing.svg",
     alt: "Plan of an open floor facing the front, filled with standing figures shown as dots",
     caption: "Illustration: open floor, not to scale",
@@ -77,7 +76,6 @@ export const OY_LAYOUTS: Layout[] = [
     name: "Theatre",
     max: 150,
     ceiling: 150,
-    blurb: "Rows of chairs facing the front.",
     img: "/media/concepts/oh-yeah-music-centre/layout-theatre.svg",
     alt: "Plan of theatre-style rows of chairs with a centre aisle, facing the front",
     caption: "Illustration: theatre rows, not to scale",
@@ -87,7 +85,6 @@ export const OY_LAYOUTS: Layout[] = [
     name: "Cabaret",
     max: 100,
     ceiling: 100,
-    blurb: "Guests seated at tables.",
     img: "/media/concepts/oh-yeah-music-centre/layout-cabaret.svg",
     alt: "Plan of cabaret-style round tables with chairs around each, facing the front",
     caption: "Illustration: cabaret tables, not to scale",
@@ -115,7 +112,7 @@ export const OY_VENUE_NOTES: VenueNote[] = [
   { term: "Sound & recording", detail: "A house PA system funded by the Arts Council of Northern Ireland, plus a Setmixer multitrack live-capture setup so artists can record their night." },
   { term: "Seating & exhibition", detail: "100 stackable chairs, tables and a seated lounge area. The NI Music Exhibition shares the ground floor and can be moved or removed if you need the space." },
   { term: "Access", detail: "The venue is on the ground floor and fully wheelchair accessible, with male, female and accessible toilets." },
-  { term: "Hiring", detail: "Tell us what you are planning. Our events team reviews every enquiry and gets back to you to talk through the details." },
+  { term: "Hiring", detail: "Our events team will check your dates and confirm the hire cost." },
 ];
 
 /* ---------- Event brief builder ---------- */
@@ -213,8 +210,8 @@ export const OY_ROOMS: Room[] = [
 
 export const OY_WORK: { title: string; body: string }[] = [
   {
-    title: "A home for music",
-    body: "Four people came together in 2005 with a shared vision, and we opened our doors in 2007 in a converted whiskey warehouse in the Cathedral Quarter. We are a charity and social enterprise, here for emerging and established musicians alike.",
+    title: "Our beginnings",
+    body: "In 2007 we opened Oh Yeah in a converted whiskey warehouse in Belfast’s Cathedral Quarter. Today we run the centre as a charity and social enterprise.",
   },
   {
     title: "Sound of Belfast",

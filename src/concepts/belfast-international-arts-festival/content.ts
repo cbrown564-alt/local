@@ -115,7 +115,7 @@ export const BIAF_ROUTES: BiafRoute[] = [
       "Our next programme has not been announced yet. Until it is, the e-newsletter is the best way to hear about events, and the Royal Ulster Academy exhibition is still on at the Ulster Museum.",
     points: [
       "During the festival, tickets are sold through the Visit Belfast box office at the Welcome Centre on Donegall Square North (028 9024 6609, ticketing@visitbelfast.com). Some events at partner venues are booked with the venue.",
-      "Embrace, our free programme, brings free events, workshops and artist talks to each festival.",
+      "Embrace offers free events, workshops and artist talks.",
     ],
     channels: [newsletter, enquiries],
     ask: "Could you let me know when the next festival programme is published?",
@@ -342,12 +342,10 @@ export const BIAF_2026 = {
   events: "200+",
   venues: "over 30",
   strands: [
-    { name: "Theatre & Dance", note: "New work and visiting companies across the city's stages." },
-    { name: "Music", note: "From Senegal to the Ulster Hall." },
-    { name: "Visual Arts & Film", note: "Exhibitions in galleries large and small." },
-    { name: "Talks & Ideas", note: "Writers, artists and broadcasters in conversation." },
-    { name: "Immersive Arts", note: "New in 2026, including HOME by our artist-in-residence." },
-    { name: "Embrace", note: "Our free programme of events, workshops and creative learning." },
+    { name: "Faith Healer", note: "At the Lyric, Conleth Hill played Frank Hardy, the travelling healer at the centre of Brian Friel’s play." },
+    { name: "Nōs", note: "Luail danced a triple bill of work by Akram Khan, Oona Doherty and Liz Roche." },
+    { name: "Blue Morpho", note: "Radiohead guitarist Ed O’Brien performed his new record with a band at the Ulster Hall." },
+    { name: "HOME", note: "Rory Friers spent six months recording songs and conversations at Glendun care home in Cushendun. Audiences heard those voices at Studio Ulster." },
   ],
   venuesNamed: [
     "Lyric Theatre",
@@ -396,7 +394,7 @@ export const BIAF_HISTORY = [
 
 export const BIAF_INDEX = [
   { n: "01", id: "between", label: "Between festivals" },
-  { n: "02", id: "way-in", label: "Find your way in" },
+  { n: "02", id: "way-in", label: "Get involved" },
   { n: "03", id: "still-on", label: "Still on" },
   { n: "04", id: "festival-2026", label: "The 2026 festival" },
   { n: "05", id: "access", label: "Access" },

@@ -41,7 +41,7 @@ export const BTF_2027 = {
 } as const;
 
 export type BtfLevel = "beginner" | "all" | "developing";
-export type BtfSession = "morning" | "afternoon" | null;
+export type BtfSession = "morning" | "afternoon" | "both";
 
 export interface BtfClass {
   id: string;
@@ -53,11 +53,11 @@ export interface BtfClass {
   minAge: number | null;
   /** Children's classes only. */
   maxAge?: number;
-  /** Slot it held on the 2026 timetable, where the index shows it. */
+  /** Sessions listed for the 2027 Summer School. */
   session: BtfSession;
   /** Level not stated on the class page. */
   levelAsk?: boolean;
-  blurb: string;
+  blurb?: string;
 }
 
 export interface BtfPlay {
@@ -89,7 +89,6 @@ export const BTF_CLASSES: BtfClass[] = [
     level: "beginner",
     minAge: 5,
     session: "morning",
-    blurb: "Whistle and song together, for beginners aged five and up.",
   },
   {
     id: "whistle-beginners",
@@ -97,8 +96,7 @@ export const BTF_CLASSES: BtfClass[] = [
     plays: ["whistle"],
     level: "beginner",
     minAge: null,
-    session: "morning",
-    blurb: "The whistle from the first notes, taught by ear.",
+    session: "both",
   },
   {
     id: "whistle",
@@ -106,8 +104,7 @@ export const BTF_CLASSES: BtfClass[] = [
     plays: ["whistle"],
     level: "developing",
     minAge: null,
-    session: "morning",
-    blurb: "Tunes and style for whistle players with the basics in hand.",
+    session: "both",
   },
   {
     id: "flute",
@@ -115,8 +112,7 @@ export const BTF_CLASSES: BtfClass[] = [
     plays: ["flute"],
     level: "developing",
     minAge: null,
-    session: "morning",
-    blurb: "Tunes and style for intermediate and advanced flute players.",
+    session: "both",
   },
   {
     id: "fiddle",
@@ -124,8 +120,7 @@ export const BTF_CLASSES: BtfClass[] = [
     plays: ["fiddle"],
     level: "developing",
     minAge: null,
-    session: "morning",
-    blurb: "Tunes and style for intermediate and advanced fiddlers.",
+    session: "both",
   },
   {
     id: "banjo",
@@ -133,8 +128,7 @@ export const BTF_CLASSES: BtfClass[] = [
     plays: ["banjo"],
     level: "developing",
     minAge: null,
-    session: "afternoon",
-    blurb: "Tunes and style for intermediate and advanced banjo players.",
+    session: "both",
   },
   {
     id: "harp",
@@ -143,7 +137,6 @@ export const BTF_CLASSES: BtfClass[] = [
     level: "developing",
     minAge: null,
     session: "morning",
-    blurb: "Tunes and style for intermediate and advanced harpers.",
   },
   {
     id: "concertina",
@@ -152,7 +145,6 @@ export const BTF_CLASSES: BtfClass[] = [
     level: "developing",
     minAge: null,
     session: "morning",
-    blurb: "Tunes and style on the concertina for intermediate and advanced players.",
   },
   {
     id: "accordion",
@@ -161,7 +153,6 @@ export const BTF_CLASSES: BtfClass[] = [
     level: "developing",
     minAge: null,
     session: "morning",
-    blurb: "Tunes and style on the button box for intermediate and advanced players.",
   },
   {
     id: "pipes-beginners",
@@ -179,7 +170,6 @@ export const BTF_CLASSES: BtfClass[] = [
     level: "developing",
     minAge: null,
     session: "morning",
-    blurb: "Tunes and style for intermediate and advanced uilleann pipers.",
   },
   {
     id: "highland-pipes",
@@ -196,8 +186,8 @@ export const BTF_CLASSES: BtfClass[] = [
     plays: ["bodhran"],
     level: "beginner",
     minAge: null,
-    session: "morning",
-    blurb: "Morning and afternoon beginner classes; bodhráns provided if needed.",
+    session: "both",
+    blurb: "You can borrow a bodhrán if you need one.",
   },
   {
     id: "bodhran",
@@ -214,8 +204,8 @@ export const BTF_CLASSES: BtfClass[] = [
     plays: ["accompaniment"],
     level: "developing",
     minAge: null,
-    session: "morning",
-    blurb: "Guitar accompaniment (morning and afternoon) plus morning Mandolin / Bouzouki.",
+    session: "both",
+    blurb: "Guitar accompaniment runs twice a day. Mandolin and bouzouki are mornings only.",
   },
   {
     id: "piano",
@@ -223,8 +213,8 @@ export const BTF_CLASSES: BtfClass[] = [
     plays: ["accompaniment"],
     level: "developing",
     minAge: null,
-    session: "morning",
-    blurb: "Morning and afternoon sessions for pianists with 2+ years' playing (no prior trad experience required; bring your own keyboard).",
+    session: "both",
+    blurb: "Bring your own keyboard. You don’t need to have played trad before.",
   },
   {
     id: "singing",
@@ -232,8 +222,7 @@ export const BTF_CLASSES: BtfClass[] = [
     plays: ["song"],
     level: "all",
     minAge: null,
-    session: "morning",
-    blurb: "Songs from the tradition, learned by ear. Open to every level.",
+    session: "both",
   },
   {
     id: "amhranaiocht",
@@ -242,7 +231,7 @@ export const BTF_CLASSES: BtfClass[] = [
     level: "all",
     minAge: null,
     session: "morning",
-    blurb: "Singing in Irish, open to every level.",
+    blurb: "Learn to sing in Irish.",
   },
   {
     id: "sean-nos",
@@ -251,7 +240,6 @@ export const BTF_CLASSES: BtfClass[] = [
     level: "all",
     minAge: null,
     session: "morning",
-    blurb: "Sean-nós steps, open to every level.",
   },
   {
     id: "set-dancing",
@@ -259,8 +247,7 @@ export const BTF_CLASSES: BtfClass[] = [
     plays: ["dance"],
     level: "all",
     minAge: null,
-    session: "morning",
-    blurb: "Set dancing, open to every level.",
+    session: "both",
   },
   {
     id: "sean-nos-kids",
@@ -270,7 +257,6 @@ export const BTF_CLASSES: BtfClass[] = [
     minAge: 5,
     maxAge: 17,
     session: "afternoon",
-    blurb: "Sean-nós steps for children aged five and up.",
   },
   {
     id: "mixed",
@@ -279,7 +265,6 @@ export const BTF_CLASSES: BtfClass[] = [
     level: "developing",
     minAge: 18,
     session: "morning",
-    blurb: "Adults-only morning class for intermediate and advanced players across instruments.",
   },
   {
     id: "strings-composing",
@@ -297,7 +282,6 @@ export const BTF_CLASSES: BtfClass[] = [
     level: "developing",
     minAge: 12,
     session: "afternoon",
-    blurb: "Afternoon ensemble playing for intermediate and advanced musicians aged 12 and over.",
   },
 ];
 

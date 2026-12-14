@@ -141,8 +141,8 @@ export const YAA_PROGRAMMES: YaaProgramme[] = [
     id: "yaa-collective",
     kicker: "Primary · P4 to P6",
     title: "The YAA Collective",
-    body: "A year-long creative programme for children aged 7 to 11, built around workshops, cultural visits and discussion sessions.",
-    facts: ["For pupils in P4 to P6.", "One programme, running through the whole year."],
+    body: "Children aged 7 to 11 meet throughout the year for workshops, cultural visits and discussions.",
+    facts: ["For pupils in P4 to P6."],
     image: {
       src: "/media/concepts/young-at-art/collective-art-table.jpg",
       alt: "Overhead craft table with hand-torn cobalt and rose paper speech bubbles beside wooden paintbrushes, bright paint dabs and colourful paper cutouts",
