@@ -293,10 +293,10 @@ export const FIRST_VISIT = [
 ];
 
 export const SURGERY_QA = [
-  { q: "Will it hurt?", a: "The toe is anaesthetised first. The procedure itself is painless." },
+  { q: "Will it hurt?", a: "We use a local anaesthetic to numb your toe. Ask your podiatrist what to expect." },
   { q: "What should I ask before surgery?", a: "Ask your podiatrist about the likely benefits, risks and alternatives." },
   { q: "What should I bring?", a: "A list of any medication you take, and a roomy slipper or sandal to go home in." },
-  { q: "Can I drive home?", a: "No. Bring someone to drive you, as your car insurance will not cover you after surgery." },
+  { q: "Can I drive home?", a: "Please arrange for someone to drive you home. Discuss your travel plans with your podiatrist before surgery." },
   { q: "What happens after?", a: "We see you again a few days later to review and re-dress the toe." },
 ];
 
@@ -356,8 +356,8 @@ export const TREATMENTS: Treatment[] = [
   {
     id: "shockwave",
     body: [
-      "Swiss DolorClast® radial shockwave therapy applies acoustic pressure waves, mechanical rather than electrical, to injured tissue. The waves increase blood flow and speed up the early phases of healing.",
-      "It should reduce your pain so you can return to normal activity and get on with your exercises and rehabilitation. It may be used alongside rehabilitation or orthotics.",
+      "Swiss DolorClast® radial shockwave therapy applies acoustic pressure waves, mechanical rather than electrical, to injured tissue.",
+      "Your podiatrist can discuss whether to combine shockwave therapy with rehabilitation or orthotics.",
     ],
     goodFor: ["Achilles tendinopathy", "Heel pain", "Plantar fasciitis", "Anterior knee pain"],
     know: ["A minimum of three sessions, one to two weeks apart."],
@@ -389,7 +389,7 @@ export const TREATMENTS: Treatment[] = [
       "Psoriatic nails",
       "Replacing a nail removed in surgery",
     ],
-    know: ["Looks and feels like a natural nail.", "Lasts up to four to six weeks.", "Suitable if you have diabetes."],
+    know: ["Looks and feels like a natural nail.", "Lasts up to four to six weeks.", "If you have diabetes, ask the podiatrist whether this is suitable for you."],
     prices: [
       { label: "One nail", price: "£55" },
       { label: "Two nails", price: "£65" },
@@ -401,7 +401,7 @@ export const TREATMENTS: Treatment[] = [
       "A thorough examination of the feet for the complications diabetes can cause: poor circulation, nerve damage, and the risk of ulcers or infection. We check sensation, skin, shape and blood flow.",
       "You leave with a written report of your results and advice on foot care and footwear. Marble Hill skin and nail products, recommended for diabetic skin, are available in clinic.",
     ],
-    know: ["Finds problems before they become serious."],
+    know: ["Discuss your results with your podiatrist."],
   },
   {
     id: "acupuncture",
