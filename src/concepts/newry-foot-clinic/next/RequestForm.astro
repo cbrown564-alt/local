@@ -13,7 +13,7 @@ interface Props {
 const { askWho = false, submitLabel = "Review email request" } = Astro.props;
 ---
 
-<form class="rq" data-rq method="post">
+<form class="rq" data-rq data-recipient={CLINIC.email} method="post">
   <div class="rq-row">
     <label class="rq-field">
       <span>Your name</span>
@@ -69,7 +69,7 @@ const { askWho = false, submitLabel = "Review email request" } = Astro.props;
       e.preventDefault();
       if (!form.reportValidity()) return;
       const fd = new FormData(form);
-      const to = CLINIC.email;
+      const to = form.dataset.recipient!;
       const subject = `Appointment request: ${fd.get("appointment")}`;
       const body = [
         `Name: ${fd.get("name")}`,
