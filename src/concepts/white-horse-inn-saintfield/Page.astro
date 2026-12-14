@@ -1,0 +1,415 @@
+---
+import ConceptLayout from "../_shell/ConceptLayout.astro";
+import LocalAreaMap from "../_shell/LocalAreaMap.astro";
+import {
+  business,
+  diningRooms,
+  menuFocusOptions,
+  menuLineup,
+  plannerSettings,
+  serviceHours,
+  takeawayOffers,
+  whImages,
+  whMapMarkers,
+} from "./content";
+import "./styles.css";
+---
+
+<ConceptLayout
+  title="The White Horse Inn · Saintfield, County Down"
+  slug="white-horse-inn-saintfield"
+  bodyClass="concept-page wh-page"
+  businessName={business.name}
+  town={business.town}
+  fontHref="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400..700;1,9..144,400..600&family=Work+Sans:wght@400;500;600;700&display=swap"
+  bannerNote="AI-generated editorial illustrations of a County Down village gastro pub hearth and wood-fired basement pizza oven. Saintfield Main Street address, bar and restaurant service hours, dual dining rooms (The White Horse Inn Gastro Pub and The Flaming Crust), menu families, takeaway offers, and contact details are verified; individual dish prices and table availability are confirmed directly by The White Horse Inn."
+>
+  <header class="wh-header">
+    <div class="wh-wrap wh-header-inner">
+      <a href="#top" class="wh-brand">
+        <strong>{business.name}</strong>
+        <span>Main Street · Saintfield</span>
+      </a>
+      <nav class="wh-nav" aria-label="Primary">
+        <a href="#rooms">Two Dining Rooms</a>
+        <a href="#planner">Table &amp; Takeaway</a>
+        <a href="#menus">Menus &amp; Hours</a>
+        <a href="#visit">Visit Saintfield</a>
+      </nav>
+      <div class="wh-header-actions">
+        <a class="wh-phone-link" href={business.phoneHref}>{business.phone}</a>
+        <a class="wh-header-cta" href="#planner">Plan a visit</a>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="wh-hero" aria-label="The White Horse Inn">
+      <figure class="wh-hero-stage">
+        <div class="wh-hero-media">
+          <picture>
+            <source
+              type="image/webp"
+              srcset={`${whImages.hero.webp640} 640w, ${whImages.hero.webp1265} 1265w`}
+              sizes="100vw"
+            />
+            <img
+              src={whImages.hero.jpg}
+              width="1600"
+              height="900"
+              alt={whImages.hero.alt}
+              loading="eager"
+              fetchpriority="high"
+            />
+          </picture>
+          <div class="wh-hero-scrim" aria-hidden="true"></div>
+
+          <div class="wh-wrap wh-hero-band">
+            <div class="wh-hero-grid">
+              <h1>
+                Hearth upstairs,
+                <br />
+                <em>wood-fired below.</em>
+              </h1>
+              <div class="wh-hero-aside">
+                <p class="wh-hero-lead">
+                  Two dining experiences under one historic roof on Saintfield Main Street:
+                  traditional Northern Irish gastro pub dining upstairs, and authentic Italian
+                  wood-fired pizzas downstairs in The Flaming Crust.
+                </p>
+                <div class="wh-hero-actions">
+                  <a class="wh-btn-primary" href="#planner">Plan your table or takeaway</a>
+                  <a class="wh-btn-ghost" href={business.phoneHref}>Call {business.phone}</a>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <figcaption class="wh-hero-caption">
+          <div class="wh-wrap">{whImages.hero.caption}</div>
+        </figcaption>
+      </figure>
+    </section>
+
+    <section class="wh-band" id="rooms">
+      <div class="wh-wrap">
+        <div class="wh-section-head">
+          <h2>Two dining rooms under one roof on Main Street.</h2>
+          <p>
+            Choose seasonal County Down hospitality upstairs in the inn, or head downstairs
+            alongside No.55 for wood-fired Italian pizza from The Flaming Crust.
+          </p>
+        </div>
+
+        <div class="wh-rooms-layout">
+          <div class="wh-room-stack">
+            {diningRooms.map((room, index) => (
+              <article class={`wh-room-card${index === 1 ? " wh-room-card--basement" : ""}`}>
+                <span class="wh-room-meta">{room.level}</span>
+                <h3>{room.name}</h3>
+                <p>{room.summary}</p>
+                <ul class="wh-room-list">
+                  {room.highlights.map((item) => (
+                    <li>{item}</li>
+                  ))}
+                </ul>
+              </article>
+            ))}
+          </div>
+
+          <div>
+            <figure class="wh-detail-plate">
+              <picture>
+                <source
+                  type="image/webp"
+                  srcset={`${whImages.detail.webp640} 640w, ${whImages.detail.webp1265} 1265w`}
+                  sizes="(max-width: 960px) 100vw, 44vw"
+                />
+                <img
+                  src={whImages.detail.jpg}
+                  width="1600"
+                  height="1200"
+                  alt={whImages.detail.alt}
+                  loading="lazy"
+                />
+              </picture>
+              <figcaption>{whImages.detail.caption}</figcaption>
+            </figure>
+
+            <div class="wh-hours-strip">
+              <h3>Bar &amp; Kitchen Hours</h3>
+              <dl class="wh-hours-dl">
+                {serviceHours.map((slot) => (
+                  <div class="wh-hours-row">
+                    <dt>{slot.label}</dt>
+                    <dd>{slot.hours}</dd>
+                  </div>
+                ))}
+              </dl>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="wh-band wh-band--soft" id="planner">
+      <div class="wh-wrap wh-tool-grid">
+        <div>
+          <div class="wh-section-head" style="margin-bottom: 0;">
+            <h2>Plan a table or takeaway order.</h2>
+            <p>
+              Select upstairs gastro pub dining, The Flaming Crust basement pizzeria, a Sunday
+              roast table or takeaway collection to prepare a clear enquiry straight to our team in
+              Saintfield.
+            </p>
+          </div>
+
+          <ul class="wh-offer-list">
+            {takeawayOffers.map((offer) => (
+              <li>
+                <strong>{offer.title}</strong>
+                <span>{offer.detail}</span>
+              </li>
+            ))}
+          </ul>
+        </div>
+
+        <div class="wh-planner" data-wh-tool hidden>
+          <fieldset class="wh-fieldset">
+            <legend>Choose your setting</legend>
+            <div class="wh-radio-grid">
+              {plannerSettings.map((setting, idx) => (
+                <label class="wh-radio-opt">
+                  <input
+                    type="radio"
+                    name="wh-setting"
+                    value={setting.id}
+                    checked={idx === 0}
+                  />
+                  <span>{setting.label}</span>
+                </label>
+              ))}
+            </div>
+          </fieldset>
+
+          <div class="wh-field-row">
+            <label class="wh-field">
+              Party size
+              <input type="number" id="wh-party" min="1" max="30" value="4" />
+            </label>
+
+            <label class="wh-field">
+              Menu or dietary focus
+              <select id="wh-menu">
+                {menuFocusOptions.map((option) => (
+                  <option value={option}>{option}</option>
+                ))}
+              </select>
+            </label>
+          </div>
+
+          <label class="wh-field">
+            Preferred day, time or dietary notes (optional)
+            <input
+              type="text"
+              id="wh-notes"
+              placeholder="e.g. Saturday 7pm, two gluten-free guests, or Sunday 3pm collection"
+            />
+          </label>
+
+          <output class="wh-output" aria-live="polite"></output>
+
+          <button type="button" class="wh-btn-claret" data-wh-submit>
+            Review table or takeaway enquiry <span aria-hidden="true">→</span>
+          </button>
+
+          <p class="wh-note">
+            Table bookings and takeaway collection times are confirmed directly by{" "}
+            {business.name} on <a href={business.phoneHref}>{business.phone}</a> or via{" "}
+            <a href={`mailto:${business.email}`}>{business.email}</a>.
+          </p>
+        </div>
+
+        <noscript>
+          <p class="wh-note">
+            Call <a href={business.phoneHref}>{business.phone}</a> or email{" "}
+            <a href={`mailto:${business.email}`}>{business.email}</a> to book a table in the gastro
+            pub or The Flaming Crust, or to arrange a takeaway collection.
+          </p>
+        </noscript>
+      </div>
+    </section>
+
+    <section class="wh-band wh-band--claret" id="menus">
+      <div class="wh-wrap">
+        <div class="wh-section-head">
+          <h2>Seasonal Northern Irish menus, poured and plated daily.</h2>
+          <p>
+            Locally sourced Northern Ireland meat, fish and vegetables anchor the kitchen from
+            midday lunch right through to evening service and Sunday roasts.
+          </p>
+        </div>
+
+        <div class="wh-menu-grid">
+          {menuLineup.map((menu) => (
+            <article class="wh-menu-card">
+              <h3>{menu.name}</h3>
+              <p>{menu.detail}</p>
+            </article>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <section class="wh-band" id="visit">
+      <div class="wh-wrap">
+        <div class="wh-section-head">
+          <h2>Find us at 49–53 Main Street, Saintfield.</h2>
+        </div>
+
+        <div class="wh-visit-grid">
+          <LocalAreaMap
+            businessName={business.name}
+            address={business.address}
+            lat={business.lat}
+            lon={business.lon}
+            spanKm={13}
+            markers={whMapMarkers}
+            caption="Right on Main Street in Saintfield along the A7, ten minutes south of Carryduff and eight minutes north of Crossgar."
+          />
+
+          <div class="wh-contact-card">
+            <h3>Bookings &amp; Enquiries</h3>
+            <dl class="wh-contact-dl">
+              <div>
+                <dt>Address</dt>
+                <dd>{business.address}</dd>
+              </div>
+              <div>
+                <dt>Telephone</dt>
+                <dd>
+                  <a href={business.phoneHref}>{business.phone}</a>
+                </dd>
+              </div>
+              <div>
+                <dt>Email</dt>
+                <dd>
+                  <a href={`mailto:${business.email}`}>{business.email}</a>
+                </dd>
+              </div>
+              <div>
+                <dt>Bar Hours</dt>
+                <dd>Open from 12pm daily until late</dd>
+              </div>
+              <div>
+                <dt>Food Service</dt>
+                <dd>Monday to Saturday 12pm–9pm · Sunday 12pm–8pm</dd>
+              </div>
+              <div>
+                <dt>Website</dt>
+                <dd>
+                  <a href={business.website}>whitehorsesaintfield.com →</a>
+                </dd>
+              </div>
+            </dl>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="wh-footer" id="contact">
+    <div class="wh-wrap wh-footer-inner">
+      <div>
+        <h3>{business.name}</h3>
+        <p>{business.address}</p>
+      </div>
+      <div class="wh-footer-links">
+        <a href={business.phoneHref}>{business.phone}</a>
+        <a href={`mailto:${business.email}`}>{business.email}</a>
+        <a href={business.website}>whitehorsesaintfield.com →</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    import { business, plannerSettings } from "./content";
+
+    const box = document.querySelector<HTMLElement>("[data-wh-tool]")!;
+    const out = box.querySelector<HTMLElement>("output")!;
+    const btn = box.querySelector<HTMLButtonElement>("[data-wh-submit]")!;
+    const partyInput = box.querySelector<HTMLInputElement>("#wh-party")!;
+    const menuSelect = box.querySelector<HTMLSelectElement>("#wh-menu")!;
+    const notesInput = box.querySelector<HTMLInputElement>("#wh-notes")!;
+
+    const buildBrief = () => {
+      const checked = box.querySelector<HTMLInputElement>('input[name="wh-setting"]:checked');
+      const setting = plannerSettings.find((s) => s.id === checked?.value) ?? plannerSettings[0];
+      const rawParty = Number.parseInt(partyInput.value, 10);
+      const party = Number.isFinite(rawParty) && rawParty > 0 ? Math.min(rawParty, 30) : 2;
+      const menuFocus = menuSelect.value;
+      const notes = notesInput.value.trim();
+
+      const lines = [
+        `Setting: ${setting.label} (${party} ${party === 1 ? "guest" : "guests"})`,
+        `Menu focus: ${menuFocus}`,
+        setting.hoursNote,
+        setting.offerNote,
+      ];
+
+      if (setting.id !== "takeaway" && menuFocus === "All Day Menu") {
+        lines.push(
+          "Collecting instead? Ask about 15% off All Day Menu takeaways (or Kids Eat Free on Sunday takeaways before 4pm; offers do not combine).",
+        );
+      }
+
+      const body = [
+        `Hello White Horse Inn team,`,
+        ``,
+        `Request: ${setting.label}`,
+        `Party size: ${party}`,
+        `Menu / dietary focus: ${menuFocus}`,
+        notes ? `Notes: ${notes}` : "",
+        ``,
+        `Could you confirm availability for us?`,
+      ]
+        .filter((line, idx, arr) => !(line === "" && arr[idx - 1] === ""))
+        .join("\n");
+
+      return {
+        to: business.email,
+        subject: `${business.name} enquiry: ${setting.label} (${party} guests)`,
+        summary: lines.join("\n"),
+        body,
+      };
+    };
+
+    const sync = () => {
+      const brief = buildBrief();
+      out.textContent = brief.summary;
+      return brief;
+    };
+
+    box.addEventListener("change", sync);
+    box.addEventListener("input", sync);
+
+    btn.addEventListener("click", () => {
+      const brief = sync();
+      const ev = new CustomEvent("mm:enquiry", {
+        cancelable: true,
+        detail: {
+          to: brief.to,
+          subject: brief.subject,
+          body: brief.body,
+          label: "Review White Horse Inn enquiry",
+        },
+      });
+      if (window.dispatchEvent(ev)) {
+        out.textContent = `${brief.body}\n\nEmail ${brief.to} or call ${business.phone}.`;
+      }
+    });
+
+    sync();
+    box.hidden = false;
+  </script>
+</ConceptLayout>

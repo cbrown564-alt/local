@@ -1,0 +1,376 @@
+---
+import ConceptLayout from "../_shell/ConceptLayout.astro";
+import LocalAreaMap from "../_shell/LocalAreaMap.astro";
+import {
+  business,
+  heritagePillars,
+  houseSpaces,
+  mbImages,
+  mbMapMarkers,
+  menuFocuses,
+  visitOccasions,
+} from "./content";
+import "./styles.css";
+---
+
+<ConceptLayout
+  title="Maginns Bar | Main Street, Castlewellan, County Down"
+  slug="maginns-bar"
+  bodyClass="concept-page mb-page"
+  businessName={business.name}
+  town={business.town}
+  fontHref="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,400;1,500;1,600&family=Work+Sans:wght@400;500;600;700&display=swap"
+  bannerNote="AI-generated editorial illustrations of a refurbished two-storey County Down bar and snug bistro. Third-generation Maginn family ownership since 1919, 5,000 sq. ft two-storey interior details, menu categories, private function range, and Castlewellan contact details are verified; live music dates and current dish prices are confirmed directly by Maginns Bar."
+>
+  <header class="mb-header">
+    <div class="mb-wrap mb-header-inner">
+      <a href="#top" class="mb-brand">
+        <strong>{business.name}</strong>
+        <span>Main Street, Castlewellan</span>
+      </a>
+      <nav class="mb-nav" aria-label="Primary">
+        <a href="#spaces">Bar &amp; Bistro</a>
+        <a href="#enquire">Book &amp; Functions</a>
+        <a href="#heritage">Since 1919</a>
+        <a href="#visit">Find Us</a>
+      </nav>
+      <div class="mb-header-actions">
+        <a class="mb-phone-link" href={business.phoneHref}>{business.phone}</a>
+        <a class="mb-header-cta" href="#enquire">Plan a visit</a>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="mb-hero" aria-label="Maginns Bar Castlewellan">
+      <div class="mb-hero-stage">
+        <figure class="mb-hero-media">
+          <picture>
+            <source
+              type="image/webp"
+              srcset={`${mbImages.hero.webp640} 640w, ${mbImages.hero.webp1265} 1265w`}
+              sizes="100vw"
+            />
+            <img
+              src={mbImages.hero.jpg}
+              width="1600"
+              height="900"
+              alt={mbImages.hero.alt}
+              loading="eager"
+              fetchpriority="high"
+            />
+          </picture>
+        </figure>
+        <div class="mb-hero-scrim" aria-hidden="true"></div>
+        <div class="mb-wrap mb-hero-content">
+          <div class="mb-hero-copy">
+            <h1>
+              Three generations on Main Street,
+              <br />
+              <em>built for good company.</em>
+            </h1>
+            <p class="mb-hero-lead">
+              Step behind our Castlewellan frontage for local-produce bistro dining, live bands,
+              upholstered timber snugs and two storeys beneath stained glass.
+            </p>
+            <div class="mb-hero-actions">
+              <a class="mb-btn-primary" href="#enquire">Plan a table or function</a>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="mb-hero-caption">
+        <div class="mb-wrap">
+          <p>{mbImages.hero.caption}</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="mb-band" id="spaces">
+      <div class="mb-wrap">
+        <div class="mb-section-head">
+          <h2>Bistro tables, quiet snugs and a full weekend music room.</h2>
+          <p>
+            Whether you are stopping in after a walk at Castlewellan Forest Park or hosting a
+            family celebration upstairs, every floor of Maginns is set up to welcome you.
+          </p>
+        </div>
+
+        <div class="mb-spaces-grid">
+          <div class="mb-space-list">
+            {houseSpaces.map((space) => (
+              <article class="mb-space-item">
+                <h3>{space.title}</h3>
+                <p>{space.summary}</p>
+                <div class="mb-space-detail">{space.detail}</div>
+              </article>
+            ))}
+          </div>
+
+          <figure class="mb-detail-plate">
+            <picture>
+              <source
+                type="image/webp"
+                srcset={`${mbImages.detail.webp640} 640w, ${mbImages.detail.webp1265} 1265w`}
+                sizes="(max-width: 900px) 100vw, 42vw"
+              />
+              <img
+                src={mbImages.detail.jpg}
+                width="1600"
+                height="1200"
+                alt={mbImages.detail.alt}
+                loading="lazy"
+              />
+            </picture>
+            <figcaption>{mbImages.detail.caption}</figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <section class="mb-band mb-band--soft" id="enquire">
+      <div class="mb-wrap mb-tool-grid">
+        <div>
+          <div class="mb-section-head" style="margin-bottom: 0;">
+            <h2>Plan a table or private function at Maginns.</h2>
+            <p>
+              Tell our family team what you are gathering for and which menu suits your table to
+              prepare a clear message to {business.email} or call {business.phone}.
+            </p>
+          </div>
+          <ul class="mb-tool-notes">
+            <li>
+              <strong>Bistro and dietary menus</strong>
+              <span>Daily Menu, dedicated Vegetarian &amp; Vegan Menu, plus Cocktail and Wine lists.</span>
+            </li>
+            <li>
+              <strong>Private events tailored with you</strong>
+              <span>Birthdays, anniversaries, confirmations, communions, corporate meetings, weddings and funeral receptions.</span>
+            </li>
+            <li>
+              <strong>Direct bar desk</strong>
+              <span>Call {business.phone} for live band listings or same-day table availability.</span>
+            </li>
+          </ul>
+        </div>
+
+        <div class="mb-planner" data-mb-tool hidden>
+          <fieldset class="mb-fieldset">
+            <legend>What are you planning?</legend>
+            <div class="mb-radio-grid">
+              {visitOccasions.map((occ, idx) => (
+                <label class="mb-radio-opt">
+                  <input
+                    type="radio"
+                    name="mb-occasion"
+                    value={occ.id}
+                    checked={idx === 0}
+                  />
+                  <span>{occ.label}</span>
+                </label>
+              ))}
+            </div>
+          </fieldset>
+
+          <div class="mb-field-row">
+            <label class="mb-field">
+              Guest count
+              <input id="mb-guests" type="number" min="1" max="200" value="6" />
+            </label>
+
+            <label class="mb-field">
+              Preferred menu
+              <select id="mb-menu">
+                {menuFocuses.map((item) => (
+                  <option value={item}>{item}</option>
+                ))}
+              </select>
+            </label>
+          </div>
+
+          <label class="mb-field">
+            Preferred date, celebration details or dietary notes
+            <input
+              id="mb-notes"
+              type="text"
+              placeholder="e.g. Saturday evening anniversary dinner and snug booth"
+            />
+          </label>
+
+          <output class="mb-output" aria-live="polite"></output>
+
+          <button type="button" class="mb-btn-primary" data-mb-submit>
+            Review Maginns enquiry
+          </button>
+
+          <p class="mb-note">
+            Availability, function rooms and current sample menus are confirmed directly by{" "}
+            {business.name}. Nothing is sent automatically.
+          </p>
+        </div>
+
+        <noscript>
+          <p class="mb-note">
+            Email <a href={`mailto:${business.email}`}>{business.email}</a> or call{" "}
+            <a href={business.phoneHref}>{business.phone}</a> for bistro tables and functions.
+          </p>
+        </noscript>
+      </div>
+    </section>
+
+    <section class="mb-band mb-band--dark" id="heritage">
+      <div class="mb-wrap">
+        <div class="mb-section-head">
+          <h2>Steeped in Castlewellan history since 1919.</h2>
+          <p>
+            From the outside Maginns keeps its familiar Main Street character; step inside to five
+            thousand square feet of carved timber, stained glass and welcoming snugs.
+          </p>
+        </div>
+
+        <div class="mb-heritage-grid">
+          {heritagePillars.map((item) => (
+            <article class="mb-heritage-card">
+              <h3>{item.heading}</h3>
+              <p>{item.detail}</p>
+            </article>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <section class="mb-band" id="visit">
+      <div class="mb-wrap">
+        <div class="mb-section-head">
+          <h2>Find Maginns on Castlewellan Main Street.</h2>
+        </div>
+
+        <div class="mb-visit-grid">
+          <LocalAreaMap
+            businessName={business.name}
+            address={business.address}
+            lat={business.lat}
+            lon={business.lon}
+            spanKm={10}
+            markers={mbMapMarkers}
+            caption="Located at 9-11 Main Street, Castlewellan, moments from Castlewellan Forest Park and eight minutes from Newcastle."
+          />
+
+          <div class="mb-contact-card">
+            <h3>Bar &amp; Function Desk</h3>
+            <dl class="mb-contact-dl">
+              <div>
+                <dt>Address</dt>
+                <dd>{business.address}</dd>
+              </div>
+              <div>
+                <dt>Telephone</dt>
+                <dd>
+                  <a href={business.phoneHref}>{business.phone}</a>
+                </dd>
+              </div>
+              <div>
+                <dt>Email</dt>
+                <dd>
+                  <a href={`mailto:${business.email}`}>{business.email}</a>
+                </dd>
+              </div>
+              <div>
+                <dt>Website</dt>
+                <dd>
+                  <a href={business.website}>maginnsbar.com</a>
+                </dd>
+              </div>
+            </dl>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="mb-footer" id="contact">
+    <div class="mb-wrap mb-footer-inner">
+      <div>
+        <h3>{business.name}</h3>
+        <p>{business.address}</p>
+      </div>
+      <div class="mb-footer-links">
+        <a href={business.phoneHref}>{business.phone}</a>
+        <a href={`mailto:${business.email}`}>{business.email}</a>
+        <a href={business.website}>Visit maginnsbar.com</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    import { business, visitOccasions } from "./content";
+
+    const box = document.querySelector<HTMLElement>("[data-mb-tool]")!;
+    const out = box.querySelector<HTMLElement>("output")!;
+    const btn = box.querySelector<HTMLButtonElement>("[data-mb-submit]")!;
+    const guestsInput = box.querySelector<HTMLInputElement>("#mb-guests")!;
+    const menuSelect = box.querySelector<HTMLSelectElement>("#mb-menu")!;
+    const notesInput = box.querySelector<HTMLInputElement>("#mb-notes")!;
+
+    const buildBrief = () => {
+      const checked = box.querySelector<HTMLInputElement>('input[name="mb-occasion"]:checked');
+      const occasion = visitOccasions.find((o) => o.id === checked?.value) ?? visitOccasions[0];
+      const guests = Math.max(1, Number.parseInt(guestsInput.value || "6", 10) || 6);
+      const notes = notesInput.value.trim();
+
+      const summary = [
+        `Occasion: ${occasion.label} (${guests} guests)`,
+        `Menu preference: ${menuSelect.value}`,
+        occasion.guidance,
+      ].join("\n");
+
+      const body = [
+        `Hello Maginns Bar team,`,
+        ``,
+        `Enquiry: ${occasion.label}`,
+        `Approximate guests: ${guests}`,
+        `Menu preference: ${menuSelect.value}`,
+        notes ? `Details / preferred date: ${notes}` : "",
+        ``,
+        `Could you confirm availability and share the relevant menu options?`,
+      ]
+        .filter((line, idx, arr) => !(line === "" && arr[idx - 1] === ""))
+        .join("\n");
+
+      return {
+        to: business.email,
+        subject: `Maginns Bar enquiry: ${occasion.label} (${guests} guests)`,
+        summary,
+        body,
+      };
+    };
+
+    const sync = () => {
+      const brief = buildBrief();
+      out.textContent = brief.summary;
+      return brief;
+    };
+
+    box.addEventListener("change", sync);
+    box.addEventListener("input", sync);
+
+    btn.addEventListener("click", () => {
+      const brief = sync();
+      const ev = new CustomEvent("mm:enquiry", {
+        cancelable: true,
+        detail: {
+          to: brief.to,
+          subject: brief.subject,
+          body: brief.body,
+          label: "Review Maginns Bar enquiry",
+        },
+      });
+      if (window.dispatchEvent(ev)) {
+        out.textContent = `${brief.body}\n\nEmail ${brief.to} or call ${business.phone}.`;
+      }
+    });
+
+    sync();
+    box.hidden = false;
+  </script>
+</ConceptLayout>

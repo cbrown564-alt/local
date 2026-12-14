@@ -1,0 +1,460 @@
+---
+import ConceptLayout from "../_shell/ConceptLayout.astro";
+import LocalAreaMap from "../_shell/LocalAreaMap.astro";
+import {
+  afImages,
+  afMapMarkers,
+  business,
+  guestCounts,
+  menuDishes,
+  openingHours,
+  plannerModes,
+  storyChapters,
+} from "./content";
+import "./styles.css";
+
+const sharingPlates = menuDishes.filter((d) => d.category === "sharing");
+const mainPlates = menuDishes.filter((d) => d.category === "mains");
+---
+
+<ConceptLayout
+  title="Art Bar Funkel · Monaghan Street, Newry"
+  slug="art-bar-funkel"
+  bodyClass="concept-page af-page"
+  businessName={business.name}
+  town={business.town}
+  fontHref="https://fonts.googleapis.com/css2?family=Syne:wght@600;700;800&family=DM+Sans:wght@400;500;600;700&display=swap"
+  bannerNote="AI-generated editorial illustrations of a Monaghan Street sharing table and bistro interior. Monaghan Street address, family history, opening hours, published dish prices, and contact details are verified; seasonal specials and catering quotes are confirmed directly by Art Bar Funkel."
+>
+  <header class="af-header">
+    <div class="af-wrap af-header-inner">
+      <a href="#top" class="af-brand">
+        <strong>{business.name}</strong>
+        <span>Monaghan Street · Newry</span>
+      </a>
+      <nav class="af-nav" aria-label="Primary">
+        <a href="#menu">Sharing Menu</a>
+        <a href="#planner">Feast Planner</a>
+        <a href="#story">Since 2010</a>
+        <a href="#visit">Find Us</a>
+      </nav>
+      <div class="af-header-actions">
+        <a class="af-phone-link" href={business.phoneHref}>{business.phone}</a>
+        <a class="af-header-cta" href="#planner">Plan a table</a>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="af-hero" aria-label="Art Bar Funkel">
+      <div class="af-wrap">
+        <div class="af-hero-grid">
+          <h1>
+            Newry's original
+            <br />
+            <mark>sharing table.</mark>
+          </h1>
+          <div class="af-hero-aside">
+            <p class="af-hero-lead">
+              Family-run on Monaghan Street since 2010, serving bold world-inspired plates built
+              for the middle of the table alongside private event catering.
+            </p>
+            <div class="af-hero-actions">
+              <a class="af-btn-primary" href="#planner">Plan your sharing feast</a>
+              <a class="af-btn-ghost" href={business.phoneHref}>Call {business.phone}</a>
+            </div>
+          </div>
+        </div>
+
+        <figure class="af-hero-plate">
+          <picture>
+            <source
+              type="image/webp"
+              srcset={`${afImages.hero.webp640} 640w, ${afImages.hero.webp1265} 1265w`}
+              sizes="(max-width: 960px) 100vw, 90vw"
+            />
+            <img
+              src={afImages.hero.jpg}
+              width="1600"
+              height="900"
+              alt={afImages.hero.alt}
+              loading="eager"
+              fetchpriority="high"
+            />
+          </picture>
+          <figcaption>{afImages.hero.caption}</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section class="af-band" id="menu">
+      <div class="af-wrap">
+        <div class="af-section-head">
+          <h2>World-inspired plates made to pass around.</h2>
+          <p>
+            Order small or large sharing bowls for the whole table, or pair them with burgers,
+            slow-cooked brisket, and ABF Funky Spuds straight from our Monaghan Street kitchen.
+          </p>
+        </div>
+
+        <div class="af-menu-grid">
+          <div class="af-menu-columns">
+            <div class="af-menu-group">
+              <h3>Plates for Sharing</h3>
+              <ul class="af-dish-list">
+                {sharingPlates.map((dish) => (
+                  <li class="af-dish-row">
+                    <div class="af-dish-name">
+                      <strong>{dish.name}</strong>
+                      {dish.note && <span>{dish.note}</span>}
+                    </div>
+                    <span class="af-dish-price">{dish.priceDisplay}</span>
+                  </li>
+                ))}
+              </ul>
+            </div>
+
+            <div class="af-menu-group">
+              <h3>Big Plates &amp; Burgers</h3>
+              <ul class="af-dish-list">
+                {mainPlates.map((dish) => (
+                  <li class="af-dish-row">
+                    <div class="af-dish-name">
+                      <strong>{dish.name}</strong>
+                      {dish.note && <span>{dish.note}</span>}
+                    </div>
+                    <span class="af-dish-price">{dish.priceDisplay}</span>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          </div>
+
+          <div class="af-menu-rail">
+            <figure class="af-detail-plate">
+              <picture>
+                <source
+                  type="image/webp"
+                  srcset={`${afImages.detail.webp640} 640w, ${afImages.detail.webp1265} 1265w`}
+                  sizes="(max-width: 960px) 100vw, 40vw"
+                />
+                <img
+                  src={afImages.detail.jpg}
+                  width="1600"
+                  height="1200"
+                  alt={afImages.detail.alt}
+                  loading="lazy"
+                />
+              </picture>
+              <figcaption>{afImages.detail.caption}</figcaption>
+            </figure>
+
+            <div class="af-hours-card">
+              <h3>Monaghan Street Hours</h3>
+              <dl class="af-hours-dl">
+                {openingHours.map((slot) => (
+                  <div class="af-hours-row">
+                    <dt>{slot.days}</dt>
+                    <dd>{slot.hours}</dd>
+                  </div>
+                ))}
+              </dl>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="af-band af-band--espresso" id="planner">
+      <div class="af-wrap af-tool-grid">
+        <div>
+          <div class="af-section-head">
+            <h2>Build a sharing feast or catering brief.</h2>
+            <p>
+              Pick your dishes to see a live guide using published ABF menu prices, then send a
+              clear table booking or private catering enquiry directly to {business.email}.
+            </p>
+          </div>
+          <ul class="af-tool-points">
+            <li>
+              <strong>Table bookings &amp; private catering</strong>
+              <span>Switch between dining at 3 Monaghan Street or bringing ABF plates to your event.</span>
+            </li>
+            <li>
+              <strong>Verified menu pricing guide</strong>
+              <span>Toggle published sharing bowls and mains to estimate your spread per person.</span>
+            </li>
+            <li>
+              <strong>Speak with the restaurant directly</strong>
+              <span>Call {business.phone} during service hours for same-day tables.</span>
+            </li>
+          </ul>
+        </div>
+
+        <div class="af-planner-card" data-af-tool hidden>
+          <fieldset class="af-fieldset">
+            <legend>Booking type</legend>
+            <div class="af-mode-grid">
+              {plannerModes.map((mode, idx) => (
+                <label class="af-mode-opt">
+                  <input
+                    type="radio"
+                    name="af-mode"
+                    value={mode.id}
+                    checked={idx === 0}
+                  />
+                  <span>{mode.label}</span>
+                </label>
+              ))}
+            </div>
+          </fieldset>
+
+          <div class="af-field-row">
+            <label class="af-field">
+              Party size
+              <select id="af-guests">
+                {guestCounts.map((g) => (
+                  <option value={String(g.value)} selected={g.value === 4}>
+                    {g.label}
+                  </option>
+                ))}
+              </select>
+            </label>
+
+            <label class="af-field">
+              Preferred date, time or dietary notes
+              <input
+                type="text"
+                id="af-notes"
+                placeholder="e.g. Friday 7pm, Korean BBQ wings and veggie options"
+              />
+            </label>
+          </div>
+
+          <fieldset class="af-fieldset">
+            <legend>Pick published plates for your table</legend>
+            <div class="af-dish-picker">
+              {menuDishes.map((dish) => (
+                <label class="af-dish-check">
+                  <input
+                    type="checkbox"
+                    name="af-dish"
+                    value={dish.id}
+                    checked={Boolean(dish.defaultSelected)}
+                  />
+                  <span class="af-dish-pill">
+                    <strong>{dish.plannerLabel}</strong>
+                    <em>£{dish.plannerPrice.toFixed(2)}</em>
+                  </span>
+                </label>
+              ))}
+            </div>
+          </fieldset>
+
+          <output class="af-output" aria-live="polite"></output>
+
+          <button type="button" class="af-btn-primary" data-af-submit>
+            Review ABF enquiry <span aria-hidden="true">→</span>
+          </button>
+
+          <p class="af-tool-note">
+            Menu guide reflects published dish prices at Art Bar Funkel. Catering quotes and table
+            times are confirmed directly by {business.name}.
+          </p>
+        </div>
+
+        <noscript>
+          <p class="af-noscript">
+            Email <a href={`mailto:${business.email}`}>{business.email}</a> or call{" "}
+            <a href={business.phoneHref}>{business.phone}</a> to book a table or discuss private
+            event catering.
+          </p>
+        </noscript>
+      </div>
+    </section>
+
+    <section class="af-band" id="story">
+      <div class="af-wrap">
+        <div class="af-section-head">
+          <h2>Run by the Forde family and a kitchen that knows its craft.</h2>
+          <p>
+            From casual midweek lunch bowls to lively Saturday nights and off-site event spreads,
+            {business.name} has been part of Newry's dining fabric since 2010.
+          </p>
+        </div>
+
+        <div class="af-story-grid">
+          {storyChapters.map((item) => (
+            <article class="af-story-card">
+              <h3>{item.title}</h3>
+              <p>{item.body}</p>
+            </article>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <section class="af-band af-band--soft" id="visit">
+      <div class="af-wrap">
+        <div class="af-section-head">
+          <h2>Find us at 3 Monaghan Street, Newry.</h2>
+        </div>
+
+        <div class="af-visit-grid">
+          <LocalAreaMap
+            businessName={business.name}
+            address={business.address}
+            lat={business.lat}
+            lon={business.lon}
+            spanKm={16}
+            markers={afMapMarkers}
+            kicker="Newry City Centre"
+            caption="Steps from Newry Canal on Monaghan Street, serving diners across Newry, Warrenpoint, Rostrevor, and South Armagh."
+          />
+
+          <div class="af-contact-card">
+            <h3>Bookings &amp; Catering Desk</h3>
+            <dl class="af-contact-dl">
+              <div>
+                <dt>Address</dt>
+                <dd>{business.address}</dd>
+              </div>
+              <div>
+                <dt>Telephone</dt>
+                <dd>
+                  <a href={business.phoneHref}>{business.phone}</a>
+                </dd>
+              </div>
+              <div>
+                <dt>Email</dt>
+                <dd>
+                  <a href={`mailto:${business.email}`}>{business.email}</a>
+                </dd>
+              </div>
+              <div>
+                <dt>Opening Hours</dt>
+                <dd>
+                  Mon–Thu 12:00–20:30 · Fri–Sat 12:00–21:30 · Sun 13:00–20:00
+                </dd>
+              </div>
+              <div>
+                <dt>Website</dt>
+                <dd>
+                  <a href={business.website}>artbarfunkel.com →</a>
+                </dd>
+              </div>
+            </dl>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="af-footer" id="contact">
+    <div class="af-wrap af-footer-inner">
+      <div>
+        <h3>{business.name}</h3>
+        <p>{business.address}</p>
+      </div>
+      <div class="af-footer-links">
+        <a href={business.phoneHref}>{business.phone}</a>
+        <a href={`mailto:${business.email}`}>{business.email}</a>
+        <a href={business.website}>Visit artbarfunkel.com →</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    import { business, menuDishes, plannerModes } from "./content";
+
+    const box = document.querySelector<HTMLElement>("[data-af-tool]")!;
+    const out = box.querySelector<HTMLElement>("output")!;
+    const btn = box.querySelector<HTMLButtonElement>("[data-af-submit]")!;
+    const guestsSelect = box.querySelector<HTMLSelectElement>("#af-guests")!;
+    const notesInput = box.querySelector<HTMLInputElement>("#af-notes")!;
+
+    const buildBrief = () => {
+      const checkedMode = box.querySelector<HTMLInputElement>('input[name="af-mode"]:checked');
+      const mode = plannerModes.find((m) => m.id === checkedMode?.value) ?? plannerModes[0];
+      const guests = Math.max(1, Number(guestsSelect.value) || 4);
+      const selectedIds = new Set(
+        Array.from(box.querySelectorAll<HTMLInputElement>('input[name="af-dish"]:checked')).map(
+          (el) => el.value,
+        ),
+      );
+      const chosen = menuDishes.filter((d) => selectedIds.has(d.id));
+      const subtotal = chosen.reduce((sum, d) => sum + d.plannerPrice, 0);
+      const perPerson = chosen.length > 0 ? subtotal / guests : 0;
+      const notes = notesInput.value.trim();
+
+      const dishNames =
+        chosen.length > 0
+          ? chosen.map((d) => `${d.plannerLabel} (£${d.plannerPrice.toFixed(2)})`).join(", ")
+          : "Chef's sharing selection to be discussed";
+
+      const priceLine =
+        chosen.length > 0
+          ? `Selected plates guide: £${subtotal.toFixed(2)} total (£${perPerson.toFixed(2)} per person for ${guests})`
+          : `No specific plates selected yet (${guests} guests)`;
+
+      const summary = [
+        `${mode.label} · ${guests} guests · To ${business.email}`,
+        priceLine,
+        `Plates: ${dishNames}`,
+        mode.guidance,
+      ].join("\n");
+
+      const body = [
+        `Hello Art Bar Funkel team,`,
+        ``,
+        `Enquiry type: ${mode.label}`,
+        `Party size: ${guests} guests`,
+        `Selected dishes: ${dishNames}`,
+        chosen.length > 0
+          ? `Published menu subtotal guide: £${subtotal.toFixed(2)} (£${perPerson.toFixed(2)} per person)`
+          : "",
+        notes ? `Date, time or dietary notes: ${notes}` : "",
+        ``,
+        `Please let us know availability and next steps.`,
+      ]
+        .filter((line, idx, arr) => !(line === "" && arr[idx - 1] === ""))
+        .join("\n");
+
+      return {
+        to: business.email,
+        subject: `Art Bar Funkel ${mode.label}: ${guests} guests`,
+        summary,
+        body,
+      };
+    };
+
+    const sync = () => {
+      const brief = buildBrief();
+      out.textContent = brief.summary;
+      btn.textContent = `Review enquiry for ${brief.to} →`;
+      return brief;
+    };
+
+    box.addEventListener("change", sync);
+    box.addEventListener("input", sync);
+
+    btn.addEventListener("click", () => {
+      const brief = sync();
+      const ev = new CustomEvent("mm:enquiry", {
+        cancelable: true,
+        detail: {
+          to: brief.to,
+          subject: brief.subject,
+          body: brief.body,
+          label: "Review Art Bar Funkel enquiry",
+        },
+      });
+      if (window.dispatchEvent(ev)) {
+        out.textContent = `${brief.body}\n\nEmail ${brief.to} or call ${business.phone}.`;
+      }
+    });
+
+    sync();
+    box.hidden = false;
+  </script>
+</ConceptLayout>

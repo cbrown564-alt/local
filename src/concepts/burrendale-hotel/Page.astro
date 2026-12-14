@@ -1,0 +1,500 @@
+---
+import ConceptLayout from "../_shell/ConceptLayout.astro";
+import LocalAreaMap from "../_shell/LocalAreaMap.astro";
+import {
+  bhImages,
+  bhMapMarkers,
+  business,
+  conciergeModes,
+  roomCategories,
+  roomSelectOptions,
+  spaPackages,
+  stayInclusions,
+  weddingHighlights,
+} from "./content";
+import "./styles.css";
+---
+
+<ConceptLayout
+  title="Burrendale Hotel Country Club & Spa | Newcastle, County Down"
+  slug="burrendale-hotel"
+  bodyClass="concept-page bh-page"
+  businessName={business.name}
+  town={business.town}
+  fontHref="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,400;1,500;1,600&family=Manrope:wght@400;500;600;700&display=swap"
+  bannerNote="AI-generated editorial illustrations of a Newcastle four-star hotel lounge looking towards the Mourne Mountains and a thatched Cottage Bar hearth with spa botanicals. The 68 Spring 2025 refurbished bedrooms, published midweek spa break rates (£185pp and £155pp sharing, £50pp deposit), dining group policy, one-wedding-per-day commitment and contact details are verified; seasonal room tariffs and live availability are confirmed directly by Burrendale Hotel."
+>
+  <header class="bh-header">
+    <div class="bh-wrap bh-header-inner">
+      <a href="#top" class="bh-brand">
+        <strong>{business.shortName}</strong>
+        <span>Country Club &amp; Spa · Newcastle</span>
+      </a>
+      <nav class="bh-nav" aria-label="Primary">
+        <a href="#rooms">Rooms &amp; Spa</a>
+        <a href="#concierge">Concierge</a>
+        <a href="#weddings">Weddings</a>
+        <a href="#visit">Location</a>
+      </nav>
+      <div class="bh-header-actions">
+        <a class="bh-phone-link" href={business.phoneHref}>{business.phone}</a>
+        <a class="bh-header-cta" href="#concierge">Plan your stay</a>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="bh-hero" aria-label="Burrendale Hotel Country Club and Spa">
+      <div class="bh-wrap">
+        <div class="bh-hero-head">
+          <h1>
+            At the foot of the Mournes,
+            <br />
+            <em>refined by the sea.</em>
+          </h1>
+          <p class="bh-hero-lead">
+            A leading four-star hotel, Country Club and spa in Newcastle, County Down. Sixty-eight
+            refurbished bedrooms, our thatched-roof Cottage Bar and calm mountain views a ten-minute
+            walk from the shore.
+          </p>
+          <div class="bh-hero-actions">
+            <a class="bh-btn-primary" href="#concierge">Plan your stay or spa break</a>
+          </div>
+        </div>
+
+        <figure class="bh-hero-plate">
+          <picture>
+            <source
+              type="image/webp"
+              srcset={`${bhImages.hero.webp640} 640w, ${bhImages.hero.webp1265} 1265w`}
+              sizes="(max-width: 900px) 100vw, 90vw"
+            />
+            <img
+              src={bhImages.hero.jpg}
+              width="1600"
+              height="900"
+              alt={bhImages.hero.alt}
+              loading="eager"
+              fetchpriority="high"
+            />
+          </picture>
+          <figcaption>{bhImages.hero.caption}</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section class="bh-band" id="rooms">
+      <div class="bh-wrap">
+        <div class="bh-section-head">
+          <h2>Sixty-eight refurbished bedrooms, Country Club &amp; Cottage Bar.</h2>
+          <p>
+            Every bedroom, the front lounge and our thatched-roof Cottage Bar with its wood-burning
+            stove were refurbished by Spring 2025, pairing warm Mourne hospitality with four-star
+            comfort.
+          </p>
+        </div>
+
+        <div class="bh-rooms-layout">
+          <div>
+            <div class="bh-room-grid">
+              {roomCategories.map((room) => (
+                <article class="bh-room-card">
+                  <span class="bh-room-tag">{room.tag}</span>
+                  <h3>{room.title}</h3>
+                  <p>{room.summary}</p>
+                  <div class="bh-room-foot">{room.foot}</div>
+                </article>
+              ))}
+            </div>
+
+            <div class="bh-inclusions-strip">
+              <h3>Included with every overnight stay</h3>
+              <ul class="bh-inclusions-list">
+                {stayInclusions.map((item) => (
+                  <li>{item}</li>
+                ))}
+              </ul>
+            </div>
+          </div>
+
+          <div>
+            <figure class="bh-detail-plate">
+              <picture>
+                <source
+                  type="image/webp"
+                  srcset={`${bhImages.detail.webp640} 640w, ${bhImages.detail.webp1265} 1265w`}
+                  sizes="(max-width: 900px) 100vw, 42vw"
+                />
+                <img
+                  src={bhImages.detail.jpg}
+                  width="1600"
+                  height="1200"
+                  alt={bhImages.detail.alt}
+                  loading="lazy"
+                />
+              </picture>
+              <figcaption>{bhImages.detail.caption}</figcaption>
+            </figure>
+
+            <div class="bh-spa-card">
+              <h3>Burrendale Spa Midweek Packages</h3>
+              <p class="bh-spa-sub">
+                Sunday to Thursday · Bookable via Reservations on {business.phone} (£50pp
+                non-refundable deposit).
+              </p>
+              <div class="bh-spa-list">
+                {spaPackages.map((pkg) => (
+                  <div class="bh-spa-item">
+                    <div class="bh-spa-row">
+                      <strong>{pkg.title}</strong>
+                      <span class="bh-spa-price">£{pkg.pricePerPerson} pp sharing</span>
+                    </div>
+                    <p>{pkg.summary}</p>
+                  </div>
+                ))}
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="bh-band bh-band--linen" id="concierge">
+      <div class="bh-wrap bh-tool-grid">
+        <div>
+          <div class="bh-section-head" style="margin-bottom: 0;">
+            <h2>Stay, spa &amp; celebration concierge.</h2>
+            <p>
+              Select an overnight stay, midweek spa break, dining table or one-wedding-per-day
+              enquiry to draft a direct note for our Newcastle reception team ({business.email}).
+            </p>
+          </div>
+
+          <ul class="bh-desk-notes">
+            <li>
+              <strong>Midweek Spa Breaks (Sunday to Thursday)</strong>
+              <span>
+                Signature Spa Stay £185pp sharing or Relax &amp; Recover £155pp sharing, secured
+                with a £50pp non-refundable deposit via {business.phone}.
+              </span>
+            </li>
+            <li>
+              <strong>Dining Reservations &amp; Larger Tables</strong>
+              <span>
+                Online reservations accommodate up to 14 guests. Parties of 15 or more require a
+                deposit arranged directly on {business.phone}.
+              </span>
+            </li>
+            <li>
+              <strong>Strictly One Wedding Per Day</strong>
+              <span>
+                Five tailored wedding packages or bespoke celebrations, licensed for civil
+                ceremonies and partnerships.
+              </span>
+            </li>
+          </ul>
+        </div>
+
+        <div class="bh-tool-box" data-bh-tool hidden>
+          <fieldset class="bh-fieldset">
+            <legend>1. How can the Burrendale team help?</legend>
+            <div class="bh-radio-grid">
+              {conciergeModes.map((mode, idx) => (
+                <label class="bh-radio-opt">
+                  <input
+                    type="radio"
+                    name="bh-mode"
+                    value={mode.id}
+                    checked={idx === 0}
+                  />
+                  <span>{mode.label}</span>
+                </label>
+              ))}
+            </div>
+          </fieldset>
+
+          <div class="bh-field-row">
+            <label class="bh-field" id="bh-room-wrap">
+              2. Preferred bedroom tier
+              <select id="bh-room">
+                {roomSelectOptions.map((room) => (
+                  <option value={room}>{room}</option>
+                ))}
+              </select>
+            </label>
+
+            <label class="bh-field" id="bh-spa-wrap" hidden>
+              2. Midweek spa package
+              <select id="bh-spa-package">
+                {spaPackages.map((pkg) => (
+                  <option value={pkg.id}>
+                    {pkg.title} (£{pkg.pricePerPerson}pp sharing · {pkg.duration})
+                  </option>
+                ))}
+              </select>
+            </label>
+
+            <label class="bh-field">
+              Number of guests
+              <input type="number" id="bh-guests" min="1" max="250" value="2" />
+            </label>
+          </div>
+
+          <label class="bh-field">
+            Preferred dates, dining times or celebration notes (optional)
+            <input
+              type="text"
+              id="bh-notes"
+              placeholder="e.g. Midweek Tuesday arrival, Cottage Bar supper, or autumn wedding date"
+            />
+          </label>
+
+          <output class="bh-output" aria-live="polite"></output>
+
+          <button type="button" class="bh-btn-primary" data-bh-submit>
+            Review enquiry for {business.email} <span aria-hidden="true">→</span>
+          </button>
+
+          <p class="bh-note">
+            Availability, room tariffs and spa appointment slots are confirmed directly by{" "}
+            {business.name}. Nothing is sent automatically.
+          </p>
+        </div>
+
+        <noscript>
+          <p class="bh-note">
+            Email <a href={`mailto:${business.email}`}>{business.email}</a> or call{" "}
+            <a href={business.phoneHref}>{business.phone}</a> for stays, midweek spa breaks, dining
+            tables and weddings.
+          </p>
+        </noscript>
+      </div>
+    </section>
+
+    <section class="bh-band bh-band--emerald" id="weddings">
+      <div class="bh-wrap">
+        <div class="bh-section-head">
+          <h2>Strictly one wedding per day, framed by the Mournes.</h2>
+          <p>
+            From intimate licensed civil ceremonies to full family celebrations, every wedding day
+            has the exclusive focus of our Newcastle hotel and grounds.
+          </p>
+        </div>
+
+        <div class="bh-wedding-grid">
+          {weddingHighlights.map((item) => (
+            <article class="bh-wedding-card">
+              <span class="bh-wedding-label">{item.label}</span>
+              <h3>{item.title}</h3>
+              <p>{item.detail}</p>
+            </article>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <section class="bh-band" id="visit">
+      <div class="bh-wrap">
+        <div class="bh-section-head">
+          <h2>Fifty-one Castlewellan Road, ten minutes from Newcastle shore.</h2>
+        </div>
+
+        <div class="bh-visit-grid">
+          <LocalAreaMap
+            businessName={business.shortName}
+            address={business.address}
+            lat={business.lat}
+            lon={business.lon}
+            spanKm={16}
+            markers={bhMapMarkers}
+            caption="Set at the foot of the Mourne Mountains on Castlewellan Road, a ten-minute walk from Newcastle seaside."
+          />
+
+          <div class="bh-contact-card">
+            <h3>Reception &amp; Reservations</h3>
+            <dl class="bh-contact-dl">
+              <div>
+                <dt>Address</dt>
+                <dd>{business.address}</dd>
+              </div>
+              <div>
+                <dt>Telephone &amp; Spa Reservations</dt>
+                <dd>
+                  <a href={business.phoneHref}>{business.phone}</a>
+                </dd>
+              </div>
+              <div>
+                <dt>Email</dt>
+                <dd>
+                  <a href={`mailto:${business.email}`}>{business.email}</a>
+                </dd>
+              </div>
+              <div>
+                <dt>Travel Times</dt>
+                <dd>
+                  10-minute walk to Newcastle seaside · 45 minutes from Belfast or Newry · under 2
+                  hours from Dublin
+                </dd>
+              </div>
+              <div>
+                <dt>Website</dt>
+                <dd>
+                  <a href={business.website}>burrendale.com →</a>
+                </dd>
+              </div>
+            </dl>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="bh-footer" id="contact">
+    <div class="bh-wrap bh-footer-inner">
+      <div>
+        <h3>{business.name}</h3>
+        <p>{business.address}</p>
+      </div>
+      <div class="bh-footer-links">
+        <a href={business.phoneHref}>{business.phone}</a>
+        <a href={`mailto:${business.email}`}>{business.email}</a>
+        <a href={business.website}>Visit burrendale.com →</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    import { business, spaPackages } from "./content";
+
+    const box = document.querySelector<HTMLElement>("[data-bh-tool]")!;
+    const out = box.querySelector<HTMLElement>("output")!;
+    const btn = box.querySelector<HTMLButtonElement>("[data-bh-submit]")!;
+    const roomWrap = box.querySelector<HTMLElement>("#bh-room-wrap")!;
+    const roomSelect = box.querySelector<HTMLSelectElement>("#bh-room")!;
+    const spaWrap = box.querySelector<HTMLElement>("#bh-spa-wrap")!;
+    const spaSelect = box.querySelector<HTMLSelectElement>("#bh-spa-package")!;
+    const guestsInput = box.querySelector<HTMLInputElement>("#bh-guests")!;
+    const notesInput = box.querySelector<HTMLInputElement>("#bh-notes")!;
+
+    const buildBrief = () => {
+      const checked = box.querySelector<HTMLInputElement>('input[name="bh-mode"]:checked');
+      const mode = checked?.value ?? "stay";
+      const guests = Math.max(1, Number.parseInt(guestsInput.value, 10) || 1);
+      const notes = notesInput.value.trim();
+
+      roomWrap.hidden = mode !== "stay";
+      spaWrap.hidden = mode !== "spa";
+
+      let subjectLabel = "Overnight Stay";
+      let summaryLines: string[] = [];
+      let detailLines: string[] = [];
+
+      if (mode === "stay") {
+        subjectLabel = `Overnight Stay (${roomSelect.value})`;
+        summaryLines = [
+          `Desk: ${business.email} (Overnight Stay)`,
+          `Bedroom tier: ${roomSelect.value} · Guests: ${guests}`,
+          `Included: Full Irish Breakfast, Country Club leisure & gym access, complimentary Wi-Fi and parking.`,
+        ];
+        detailLines = [
+          `Enquiry type: Overnight Stay`,
+          `Preferred room: ${roomSelect.value}`,
+          `Guests: ${guests}`,
+        ];
+      } else if (mode === "spa") {
+        const pkg = spaPackages.find((p) => p.id === spaSelect.value) ?? spaPackages[0];
+        const total = guests * pkg.pricePerPerson;
+        const deposit = guests * pkg.depositPerPerson;
+        subjectLabel = `Midweek Spa Break (${pkg.title})`;
+        summaryLines = [
+          `Package: ${pkg.title} (Sunday to Thursday · £${pkg.pricePerPerson}pp sharing)`,
+          `Estimated sharing total for ${guests} guest${guests === 1 ? "" : "s"}: £${total} · Non-refundable deposit: £${deposit} (£50pp)`,
+          `Includes 1 night B&B, 1 evening meal and ${pkg.duration}: ${pkg.treatment}.`,
+          `Bookable via Reservations on ${business.phone}.`,
+        ];
+        detailLines = [
+          `Enquiry type: Midweek Spa Break (Sunday to Thursday)`,
+          `Package: ${pkg.title} (£${pkg.pricePerPerson}pp sharing)`,
+          `Guests: ${guests} (estimated total £${total}; £${deposit} deposit at £50pp)`,
+        ];
+      } else if (mode === "dining") {
+        subjectLabel = `Dining Table (${guests} guests)`;
+        const groupRule =
+          guests >= 15
+            ? `Group policy: Parties of 15 or more require a deposit arranged by telephone on ${business.phone}.`
+            : `Online reservations cover up to 14 guests in the Cottage Bar and Lounge.`;
+        summaryLines = [
+          `Dining Enquiry: Cottage Bar & Refurbished Lounge (${guests} guest${guests === 1 ? "" : "s"})`,
+          groupRule,
+          `Desk: ${business.email} · Direct telephone: ${business.phone}`,
+        ];
+        detailLines = [
+          `Enquiry type: Dining Reservation`,
+          `Party size: ${guests} guest${guests === 1 ? "" : "s"}`,
+          guests >= 15 ? `Note: Group of 15+ deposit call required (${business.phone}).` : "",
+        ].filter(Boolean);
+      } else {
+        subjectLabel = "One-Wedding-Per-Day Enquiry";
+        summaryLines = [
+          `Celebration: Strictly One Wedding Per Day (${guests} estimated guest${guests === 1 ? "" : "s"})`,
+          `Options: Five tailored wedding packages or bespoke celebrations, licensed for civil ceremonies and partnerships.`,
+          `Photo backdrops: The Courtyard, Gardens, The Library & The Cottage Bar.`,
+        ];
+        detailLines = [
+          `Enquiry type: One-Wedding-Per-Day Enquiry`,
+          `Estimated guests: ${guests}`,
+        ];
+      }
+
+      if (notes) {
+        summaryLines.push(`Notes: ${notes}`);
+      }
+
+      const body = [
+        `Hello Burrendale Hotel reception team,`,
+        ``,
+        ...detailLines,
+        notes ? `Dates / notes: ${notes}` : "",
+        ``,
+        `Could you confirm availability and next steps?`,
+      ]
+        .filter((line, idx, arr) => !(line === "" && arr[idx - 1] === ""))
+        .join("\n");
+
+      return {
+        to: business.email,
+        subject: `Burrendale Hotel enquiry: ${subjectLabel}`,
+        summary: summaryLines.join("\n"),
+        body,
+      };
+    };
+
+    const sync = () => {
+      const brief = buildBrief();
+      out.textContent = brief.summary;
+      return brief;
+    };
+
+    box.addEventListener("change", sync);
+    box.addEventListener("input", sync);
+
+    btn.addEventListener("click", () => {
+      const brief = sync();
+      const ev = new CustomEvent("mm:enquiry", {
+        cancelable: true,
+        detail: {
+          to: brief.to,
+          subject: brief.subject,
+          body: brief.body,
+          label: "Review Burrendale Hotel enquiry",
+        },
+      });
+      if (window.dispatchEvent(ev)) {
+        out.textContent = `${brief.body}\n\nEmail ${brief.to} or call ${business.phone}.`;
+      }
+    });
+
+    sync();
+    box.hidden = false;
+  </script>
+</ConceptLayout>

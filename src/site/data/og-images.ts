@@ -290,4 +290,15 @@ export const conceptOgCards: Record<string, string> = {
   "cherry-cottage-garden-centre": "/media/og/cherry-cottage-garden-centre.jpg",
   "bellinis-newry": "/media/og/bellinis-newry.jpg",
   "saintfield-dental-care": "/media/og/saintfield-dental-care.jpg",
+  // NMDDC Wave 22 (10)
+  "bike-mourne": "/media/og/bike-mourne.jpg",
+  "burrendale-hotel": "/media/og/burrendale-hotel.jpg",
+  "white-horse-inn-saintfield": "/media/og/white-horse-inn-saintfield.jpg",
+  "tullyveery-house": "/media/og/tullyveery-house.jpg",
+  "art-bar-funkel": "/media/og/art-bar-funkel.jpg",
+  "kribben-cottages": "/media/og/kribben-cottages.jpg",
+  "gentle-dental-warrenpoint": "/media/og/gentle-dental-warrenpoint.jpg",
+  "maginns-bar": "/media/og/maginns-bar.jpg",
+  "farrell-accountants": "/media/og/farrell-accountants.jpg",
+  "lily-bain-bathrooms": "/media/og/lily-bain-bathrooms.jpg",
 };
