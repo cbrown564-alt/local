@@ -1,0 +1,145 @@
+---
+import ConceptLayout from "../_shell/ConceptLayout.astro";
+import { business, options } from "./content";
+import "../_shell/visitor-tools.css";
+import "./styles.css";
+---
+
+<ConceptLayout
+  title="Newcastle Community Cinema | Cinema & venue hire calculator, Newcastle"
+  slug="newcastle-community-cinema"
+  bodyClass="concept-page vt newcastle-community-cinema"
+  businessName={business.name}
+  town={business.town}
+  fontHref="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Work+Sans:wght@400;500;600;700&display=swap"
+  bannerNote="AI-generated scene for illustration only. Enquiries create a local draft only."
+>
+  <header>
+    <div class="rail mast-inner">
+      <a href="#top" class="brand">
+        <strong>Newcastle Community Cinema</strong>
+      </a>
+      <nav aria-label="Primary">
+        <a href="#enquire">Venue hire</a>
+        <a href="#films">Screenings</a>
+        <a href="#contact">Contact</a>
+      </nav>
+    </div>
+  </header>
+  <main id="top">
+    <section class="rail projector">
+      <div class="intro">
+        <p class="eyebrow">St Mary’s Hall / Newcastle</p>
+        <h1>
+          Tonight’s
+          <br />
+          <mark>your show.</mark>
+        </h1>
+        <p>
+          Put a favourite film on the big screen, bring a play to the stage or gather a class in the hall.
+        </p>
+        <a class="action" href="#enquire">
+          Plan a hire <span aria-hidden="true">↓</span>
+        </a>
+      </div>
+      <figure class="photo">
+        <picture>
+          <source
+            type="image/webp"
+            srcset="/media/concepts/newcastle-community-cinema/hero-310.webp 310w, /media/concepts/newcastle-community-cinema/hero-620.webp 620w"
+            sizes="(max-width: 800px) 100vw, 48vw"
+          />
+          <img
+            src="/media/concepts/newcastle-community-cinema/hero.jpg"
+            width="620"
+            height="620"
+            alt="Projector light over rows of red velvet seats"
+            loading="eager"
+            fetchpriority="high"
+          />
+        </picture>
+        <figcaption>AI illustration</figcaption>
+      </figure>
+    </section>
+    <a class="marquee" id="films" href="https://www.newcastlecinema.org/whatson">
+      Now showing <span aria-hidden="true">✦</span> See the film programme →
+    </a>
+    <section class="rail band pair" id="enquire">
+      <div class="stack">
+        <p class="eyebrow">Private hire / Main Street</p>
+        <h2>Make it your night.</h2>
+        <p>
+          Hire starts at £18.50 an hour. Allow time on either side for setup and clearing away. Tell us your
+          numbers so we can confirm the layout and cost.
+        </p>
+        <p class="detail">
+          For screenings, check film rights with us first. For general cinema enquiries, write to{" "}
+          <a href="mailto:info@newcastlecinema.org">info@newcastlecinema.org</a>.
+        </p>
+      </div>
+      <div data-planner hidden>
+        <label>
+          What’s on?
+          <select id="event">
+            {options.map((o, i) => (
+              <option value={i}>{o.name}</option>
+            ))}
+          </select>
+        </label>
+        <div class="fields">
+          <label>
+            Hire hours
+            <input type="number" id="hours" required value="3" min="1" max="24" />
+          </label>
+          <label>
+            People expected
+            <input type="number" id="people" required value="30" min="1" max="1000" />
+          </label>
+        </div>
+        <label>
+          Preferred date and time
+          <input id="when" placeholder="An evening or weekend" maxlength="60" />
+        </label>
+        <output aria-live="polite"></output>
+        <button class="action" type="button" data-review>
+          Review enquiry <span aria-hidden="true">→</span>
+        </button>
+        <p class="detail">
+          Review and copy your message or open it in your email app. Nothing is sent automatically.
+        </p>
+      </div>
+      <noscript>
+        <a href={`mailto:${business.email}`}>Email {business.email} to enquire</a>
+      </noscript>
+    </section>
+  </main>
+  <footer id="contact">
+    <div class="rail contact">
+      <div>
+        <h3>{business.name}</h3>
+        <span>{business.address}</span>
+      </div>
+      <div>
+        <a href={`mailto:${business.email}`}>{business.email}</a>
+        <a href={business.website}>Visit {business.name} →</a>
+      </div>
+    </div>
+  </footer>
+  <script>
+    import { enquiryPlanner } from "../_shell/enquiry-planner";
+    import { business, options } from "./content";
+    enquiryPlanner(business.email, "St Mary’s Hall hire", (value) => {
+      const event = options[+value("event")];
+      const hours = +value("hours");
+      return {
+        summary: [
+          event.name + " · " + value("people") + " people",
+          event.kit,
+          value("when") || "Date flexible",
+          hours + " h × £18.50 = from £" + (hours * 18.5).toFixed(2) + " before extras.",
+        ].join("\n"),
+        question: "Can you confirm capacity, availability and the full hire charge?",
+      };
+    });
+  </script>
+</ConceptLayout>

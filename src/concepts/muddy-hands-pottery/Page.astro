@@ -1,0 +1,145 @@
+---
+import ConceptLayout from "../_shell/ConceptLayout.astro";
+import { business, options } from "./content";
+import "../_shell/visitor-tools.css";
+import "./styles.css";
+---
+
+<ConceptLayout
+  title="Muddy Hands Pottery | Ceramics & gift finder, Mullaghbawn"
+  slug="muddy-hands-pottery"
+  bodyClass="concept-page vt muddy-hands-pottery"
+  businessName={business.name}
+  town={business.town}
+  fontHref="https://fonts.googleapis.com/css2?family=Fraunces:wght@500;600;700&family=Karla:wght@400;500;600;700&display=swap"
+  bannerNote="AI-generated scene for illustration only. Enquiries create a local draft only."
+>
+  <header>
+    <div class="rail mast-inner">
+      <a href="#top" class="brand">
+        ✿ Muddy Hands
+      </a>
+      <nav aria-label="Primary">
+        <a href="#enquire">Gift finder</a>
+        <a href="#visit">Studio</a>
+        <a href="#contact">Contact</a>
+      </nav>
+    </div>
+  </header>
+  <main id="top">
+    <section class="rail clay">
+      <figure class="photo">
+        <picture>
+          <source
+            type="image/webp"
+            srcset="/media/concepts/muddy-hands-pottery/hero-310.webp 310w, /media/concepts/muddy-hands-pottery/hero-620.webp 620w"
+            sizes="(max-width: 800px) 100vw, 48vw"
+          />
+          <img
+            src="/media/concepts/muddy-hands-pottery/hero.jpg"
+            width="620"
+            height="620"
+            alt="Two flower earrings painted in blue on peach linen"
+            loading="eager"
+            fetchpriority="high"
+          />
+        </picture>
+        <figcaption>AI illustration</figcaption>
+      </figure>
+      <div class="intro">
+        <p class="eyebrow">Handmade in Mullaghbawn</p>
+        <h1>
+          A little piece
+          <br />
+          of <em>Gullion.</em>
+        </h1>
+        <p>
+          Heather on the hill, a curl of fern by the path. The things we notice on a walk find their way into
+          our clay.
+        </p>
+        <a class="action" href="#enquire">
+          Find a gift <span aria-hidden="true">↓</span>
+        </a>
+      </div>
+    </section>
+    <section id="enquire" class="band">
+      <div class="rail pair">
+        <div class="stack">
+          <p class="eyebrow">The gift shelf</p>
+          <h2>Who’s it for?</h2>
+          <p>
+            A piece to wear, a piece for the house or the pleasure of choosing. Ask what’s ready in the studio
+            before you travel.
+          </p>
+        </div>
+        <div data-planner hidden>
+          <label>
+            What would they enjoy?
+            <select id="style">
+              {options.map((o, i) => (
+                <option value={i}>{o.name}</option>
+              ))}
+            </select>
+          </label>
+          <label>
+            A favourite colour or detail
+            <input id="colour" placeholder="Blue, a leaf, a tiny flower" maxlength="60" />
+          </label>
+          <label>
+            When do you need it?
+            <input id="when" placeholder="A date or an occasion" maxlength="60" />
+          </label>
+          <output aria-live="polite"></output>
+          <button class="action" type="button" data-review>
+            Review enquiry <span aria-hidden="true">→</span>
+          </button>
+          <p class="detail">
+            Review and copy your message or open it in your email app. Nothing is sent automatically.
+          </p>
+        </div>
+        <noscript>
+          <a href={`mailto:${business.email}`}>Email {business.email} to enquire</a>
+        </noscript>
+      </div>
+    </section>
+    <section id="visit" class="rail band pair">
+      <h2>Come &amp; see</h2>
+      <div class="stack">
+        <p>{business.address}</p>
+        <p>Monday to Friday, 11am to 5pm. Please send a WhatsApp message before visiting.</p>
+        <a href="https://wa.me/447751450046">Message the studio ↗</a>
+      </div>
+    </section>
+  </main>
+  <footer id="contact">
+    <div class="rail contact">
+      <div>
+        <h3>{business.name}</h3>
+        <span>{business.address}</span>
+      </div>
+      <div>
+        <a href={business.phoneHref}>{business.phone}</a>
+        <a href={`mailto:${business.email}`}>{business.email}</a>
+        <a href={business.website}>Visit {business.name} ↗</a>
+      </div>
+    </div>
+  </footer>
+  <script>
+    import { enquiryPlanner } from "../_shell/enquiry-planner";
+    import { business, options } from "./content";
+    enquiryPlanner(business.email, "A gift from the studio", (value) => {
+      const gift = options[Number(value("style"))];
+      return {
+        summary:
+          gift.piece +
+          " — " +
+          gift.reason +
+          "\nDetail: " +
+          (value("colour") || "open to ideas") +
+          " · Timing: " +
+          (value("when") || "flexible"),
+        question: "Could you tell me what’s available and how much it would cost?",
+      };
+    });
+  </script>
+</ConceptLayout>

@@ -17,6 +17,28 @@ export function transformationOgImage(slug: string): string {
     before-and-after transformation cards. Explicit string literals allow
     tools/check/check-public-assets.mjs to verify every asset. */
 export const conceptOgCards: Record<string, string> = {
+  // Wave 18 NMDDC concepts (10)
+  "two-guys-coffee": "/media/og/two-guys-coffee.jpg",
+  "muddy-hands-pottery": "/media/og/muddy-hands-pottery.jpg",
+  "granite-podcast-studio": "/media/og/granite-podcast-studio.jpg",
+  "down-tents": "/media/og/down-tents.jpg",
+  "slievenaman-goat-trail": "/media/og/slievenaman-goat-trail.jpg",
+  "castlescreen-farm": "/media/og/castlescreen-farm.jpg",
+  "oakwood-glamping": "/media/og/oakwood-glamping.jpg",
+  "old-court-strangford": "/media/og/old-court-strangford.jpg",
+  "strangford-sailing-club": "/media/og/strangford-sailing-club.jpg",
+  "seahorse-polo": "/media/og/seahorse-polo.jpg",
+  // Wave 17 NMDDC concepts (10)
+  "lick-gelato": "/media/og/lick-gelato.jpg",
+  "mourne-dew-distillery": "/media/og/mourne-dew-distillery.jpg",
+  "hillen-architects": "/media/og/hillen-architects.jpg",
+  "the-gadget-xchange": "/media/og/the-gadget-xchange.jpg",
+  "newcastle-community-cinema": "/media/og/newcastle-community-cinema.jpg",
+  "mourne-fishbox": "/media/og/mourne-fishbox.jpg",
+  "newry-city-afc": "/media/og/newry-city-afc.jpg",
+  "south-down-signs": "/media/og/south-down-signs.jpg",
+  "royal-county-down-golf-club": "/media/og/royal-county-down-golf-club.jpg",
+  "killeavy-castle-estate": "/media/og/killeavy-castle-estate.jpg",
   // Wave 16 NMDDC concepts (10)
   "the-bookshelf-newry": "/media/og/the-bookshelf-newry.jpg",
   "mcgreevys-butchers": "/media/og/mcgreevys-butchers.jpg",

@@ -1,0 +1,148 @@
+---
+import ConceptLayout from "../_shell/ConceptLayout.astro";
+import { business, options } from "./content";
+import "../_shell/visitor-tools.css";
+import "./styles.css";
+---
+
+<ConceptLayout
+  title="Strangford Sailing Club | Club fleets & visitor guide, Strangford"
+  slug="strangford-sailing-club"
+  bodyClass="concept-page vt strangford-sailing-club"
+  businessName={business.name}
+  town={business.town}
+  fontHref="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Barlow:wght@400;500;600;700&display=swap"
+  bannerNote="AI-generated scene for illustration only. Enquiries create a local draft only."
+>
+  <header>
+    <div class="rail mast-inner">
+      <a href="#top" class="brand">
+        <span aria-hidden="true"></span> STRANGFORD SAILING CLUB
+      </a>
+      <nav aria-label="Primary">
+        <a href="#enquire">Fleets</a>
+        <a href="#directions">Directions</a>
+        <a href="#contact">Contact</a>
+      </nav>
+    </div>
+  </header>
+  <main id="top">
+    <section class="bay">
+      <figure class="photo">
+        <picture>
+          <source
+            type="image/webp"
+            srcset="/media/concepts/strangford-sailing-club/hero-623.webp 623w, /media/concepts/strangford-sailing-club/hero-1246.webp 1246w"
+            sizes="100vw"
+          />
+          <img
+            src="/media/concepts/strangford-sailing-club/hero.jpg"
+            width="1246"
+            height="620"
+            alt="Two dinghies with white sails on blue water near a green shore"
+            loading="eager"
+            fetchpriority="high"
+          />
+        </picture>
+        <figcaption>AI illustration</figcaption>
+      </figure>
+      <div class="rail">
+        <div class="intro">
+          <p class="eyebrow">Castleward Bay / Est. 1946</p>
+          <h1>
+            OUT ON THE
+            <br />
+            <mark>NARROWS</mark>
+          </h1>
+          <p>From a first season in an Optimist to year-round racing on Strangford Lough.</p>
+          <a class="action" href="#enquire">
+            Find your fleet <span aria-hidden="true">↓</span>
+          </a>
+        </div>
+      </div>
+    </section>
+    <section class="rail pair band" id="enquire">
+      <div class="stack">
+        <p class="eyebrow">Club directory</p>
+        <h2>Where to start</h2>
+        <p>
+          Our honorary secretary handles club enquiries. Choose your interest to see the fleet and what to ask
+          before you come down.
+        </p>
+      </div>
+      <div data-planner hidden>
+        <label>
+          Interest
+          <select id="fleet">
+            {options.map((o, i) => (
+              <option value={i}>{o.name}</option>
+            ))}
+          </select>
+        </label>
+        <label>
+          Experience
+          <select id="experience">
+            <option>New to sailing</option>
+            <option>Sailed before</option>
+            <option>Regular sailor</option>
+          </select>
+        </label>
+        <label>
+          Boat or class, if known
+          <input id="boat" placeholder="For example, RS 400" maxlength="60" />
+        </label>
+        <output aria-live="polite"></output>
+        <button class="action" type="button" data-review>
+          Review enquiry <span aria-hidden="true">→</span>
+        </button>
+        <p class="detail">
+          Review and copy your message or open it in your email app. Nothing is sent automatically.
+        </p>
+      </div>
+      <noscript>
+        <a href={`mailto:${business.email}`}>Email {business.email} to enquire</a>
+      </noscript>
+    </section>
+    <section class="rail pair band" id="directions">
+      <h2>By road</h2>
+      <div class="stack">
+        <h3>Use Audleystown Road only</h3>
+        <p>
+          Turn off the A25 and follow the estate perimeter. At the rear gate, stay on the gravel track away
+          from the gate for another 500 metres. There’s no access through the National Trust estate.
+        </p>
+        <p>{business.address}</p>
+      </div>
+    </section>
+  </main>
+  <footer id="contact">
+    <div class="rail contact">
+      <div>
+        <h3>{business.name}</h3>
+        <span>{business.address}</span>
+      </div>
+      <div>
+        <a href={`mailto:${business.email}`}>{business.email}</a>
+        <a href={business.website}>Visit {business.name} ↗</a>
+      </div>
+    </div>
+  </footer>
+  <script>
+    import { enquiryPlanner } from "../_shell/enquiry-planner";
+    import { business, options } from "./content";
+    enquiryPlanner(business.email, "Sailing club enquiry", (value) => {
+      const fleet = options[Number(value("fleet"))];
+      return {
+        summary:
+          fleet.name +
+          " — " +
+          fleet.guide +
+          "\n" +
+          value("experience") +
+          " · " +
+          (value("boat") || "Boat to discuss"),
+        question: fleet.ask,
+      };
+    });
+  </script>
+</ConceptLayout>

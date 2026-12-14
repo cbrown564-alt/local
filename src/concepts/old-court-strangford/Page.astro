@@ -1,0 +1,161 @@
+---
+import ConceptLayout from "../_shell/ConceptLayout.astro";
+import { business, options } from "./content";
+import "../_shell/visitor-tools.css";
+import "./styles.css";
+---
+
+<ConceptLayout
+  title="Old Court Strangford Lough | Estate weddings & viewing guide, Strangford"
+  slug="old-court-strangford"
+  bodyClass="concept-page vt old-court-strangford"
+  businessName={business.name}
+  town={business.town}
+  fontHref="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Mulish:wght@400;500;600;700&display=swap"
+  bannerNote="AI-generated scene for illustration only. Enquiries create a local draft only."
+>
+  <header>
+    <div class="rail mast-inner">
+      <a href="#top" class="brand">
+        Old Court
+      </a>
+      <nav aria-label="Primary">
+        <a href="#estate">The estate</a>
+        <a href="#enquire">Viewings</a>
+        <a href="#contact">Contact</a>
+      </nav>
+    </div>
+  </header>
+  <main id="top">
+    <section class="rail vows">
+      <div class="intro">
+        <p class="eyebrow">Weddings on Strangford Lough</p>
+        <h1>
+          By the water,
+          <br />
+          <em>just us.</em>
+        </h1>
+        <p>A chapel, a garden and the lough beyond. The estate is yours for the day.</p>
+        <a class="action" href="#enquire">
+          Plan a viewing <span aria-hidden="true">↓</span>
+        </a>
+      </div>
+      <figure class="photo">
+        <picture>
+          <source
+            type="image/webp"
+            srcset="/media/concepts/old-court-strangford/hero-310.webp 310w, /media/concepts/old-court-strangford/hero-620.webp 620w"
+            sizes="(max-width: 800px) 100vw, 48vw"
+          />
+          <img
+            src="/media/concepts/old-court-strangford/hero.jpg"
+            width="620"
+            height="620"
+            alt="A bridal bouquet with blush ribbon by the water"
+            loading="eager"
+            fetchpriority="high"
+          />
+        </picture>
+        <figcaption>AI illustration</figcaption>
+      </figure>
+    </section>
+    <section class="rail stack band" id="estate">
+      <h2>From the vows to the last dance</h2>
+      <div class="ledger">
+        <div>
+          <h3>I &nbsp; The ceremony</h3>
+          <span>Gather in the chapel or exchange your vows outside by the water.</span>
+        </div>
+        <div>
+          <h3>II &nbsp; The lawns</h3>
+          <span>Take your photographs under the trees as guests meet over drinks in the gardens.</span>
+        </div>
+        <div>
+          <h3>III &nbsp; The Cow Barn &amp; Yurt</h3>
+          <span>Sit down to dinner, then make room for the evening celebrations.</span>
+        </div>
+      </div>
+    </section>
+    <section class="rail pair band" id="enquire">
+      <div class="stack">
+        <p class="eyebrow">Private viewings</p>
+        <h2>What would you like to see?</h2>
+        <p>
+          Bring a rough guest count and a season you love. We’ll talk through your route around the estate,
+          dates and costs.
+        </p>
+      </div>
+      <div data-planner hidden>
+        <label>
+          Ceremony preference
+          <select id="vows">
+            {options.map((o, i) => (
+              <option value={i}>{o.name}</option>
+            ))}
+          </select>
+        </label>
+        <label>
+          Time of year
+          <select id="season">
+            <option>Spring</option>
+            <option>Summer</option>
+            <option>Autumn</option>
+            <option>Winter</option>
+            <option>Flexible</option>
+          </select>
+        </label>
+        <label>
+          Guests at dinner
+          <input type="number" id="day" required value="70" min="1" max="5000" />
+        </label>
+        <label>
+          Additional evening guests
+          <input type="number" id="later" required value="20" min="0" max="5000" />
+        </label>
+        <output aria-live="polite"></output>
+        <button class="action" type="button" data-review>
+          Review enquiry <span aria-hidden="true">→</span>
+        </button>
+        <p class="detail">
+          Review and copy your message or open it in your email app. Nothing is sent automatically.
+        </p>
+      </div>
+      <noscript>
+        <a href={`mailto:${business.email}`}>Email {business.email} to enquire</a>
+      </noscript>
+    </section>
+  </main>
+  <footer id="contact">
+    <div class="rail contact">
+      <div>
+        <h3>{business.name}</h3>
+        <span>{business.address}</span>
+      </div>
+      <div>
+        <a href={business.phoneHref}>{business.phone}</a>
+        <a href={`mailto:${business.email}`}>{business.email}</a>
+        <a href={business.website}>Visit {business.name} ↗</a>
+      </div>
+    </div>
+  </footer>
+  <script>
+    import { enquiryPlanner } from "../_shell/enquiry-planner";
+    import { business, options } from "./content";
+    enquiryPlanner(business.email, "Wedding viewing", (value) => {
+      const plan = options[Number(value("vows"))];
+      return {
+        summary:
+          value("season") +
+          " · " +
+          plan.name +
+          "\nDinner for " +
+          value("day") +
+          " · " +
+          (Number(value("day")) + Number(value("later"))) +
+          " in the evening\nViewing: " +
+          plan.walk,
+        question: "Could you check capacity for both parts of the day and suggest a time to visit?",
+      };
+    });
+  </script>
+</ConceptLayout>

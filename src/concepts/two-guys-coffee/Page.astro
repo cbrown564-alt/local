@@ -1,0 +1,159 @@
+---
+import ConceptLayout from "../_shell/ConceptLayout.astro";
+import { business } from "./content";
+import "../_shell/visitor-tools.css";
+import "./styles.css";
+---
+
+<ConceptLayout
+  title="Two Guys Coffee Roasters | Wholesale coffee calculator, Crossmaglen"
+  slug="two-guys-coffee"
+  bodyClass="concept-page vt two-guys-coffee"
+  businessName={business.name}
+  town={business.town}
+  fontHref="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700&family=DM+Sans:wght@400;500;600;700&display=swap"
+  bannerNote="AI-generated scene for illustration only. The weekly estimate stays in your browser."
+>
+  <header>
+    <div class="rail mast-inner">
+      <a href="#top" class="brand">
+        TWO GUYS <small>COFFEE</small>
+      </a>
+      <nav aria-label="Primary">
+        <a href="#beans">Backbone</a>
+        <a href="#enquire">Wholesale</a>
+        <a href="#contact">Contact</a>
+      </nav>
+    </div>
+  </header>
+  <main id="top">
+    <section class="press">
+      <div class="intro">
+        <p class="eyebrow">Coffee roasters • Crossmaglen</p>
+        <h1>
+          From bean
+          <br />
+          to <mark>busy bar.</mark>
+        </h1>
+        <p>We roast in County Armagh for the café that’s five deep at the counter by nine.</p>
+        <a class="action" href="#enquire">
+          Work out your weekly order <span aria-hidden="true">↓</span>
+        </a>
+      </div>
+      <figure class="photo">
+        <picture>
+          <source
+            type="image/webp"
+            srcset="/media/concepts/two-guys-coffee/hero-310.webp 310w, /media/concepts/two-guys-coffee/hero-620.webp 620w"
+            sizes="(max-width: 800px) 100vw, 48vw"
+          />
+          <img
+            src="/media/concepts/two-guys-coffee/hero.jpg"
+            width="620"
+            height="620"
+            alt="Latte in a blue cup surrounded by scattered coffee beans"
+            loading="eager"
+            fetchpriority="high"
+          />
+        </picture>
+        <figcaption>AI illustration</figcaption>
+      </figure>
+    </section>
+    <section id="beans" class="rail band ledger">
+      <div>
+        <h2>Backbone</h2>
+        <span>
+          Our signature espresso holds its own in milk. Start with a straight shot, then try it in your
+          busiest drink.
+        </span>
+        <a href="https://www.twoguyscoffee.co.uk/products/backbone">Explore the roast ↗</a>
+      </div>
+    </section>
+    <section class="rail pair band" id="enquire">
+      <div class="stack">
+        <p class="eyebrow">Wholesale / 01</p>
+        <h2>How much coffee?</h2>
+        <p>
+          Use your own dose and a typical day on bar. We’ll round up to whole kilos. Allow extra for dialling
+          in, spills and the Saturday rush.
+        </p>
+        <p>Copy your estimate and take it to our wholesale form to ask about supply.</p>
+      </div>
+      <div class="stack docket">
+        <div data-planner hidden>
+          <label>
+            Drinks a day
+            <input type="number" id="cups" required value="85" min="1" max="5000" />
+          </label>
+          <div class="fields">
+            <label>
+              Grams per drink
+              <input type="number" id="dose" required value="18" min="1" max="100" />
+            </label>
+            <label>
+              Days open per week
+              <input type="number" id="days" required value="6" min="1" max="7" />
+            </label>
+          </div>
+          <output aria-live="polite"></output>
+          <button class="action" type="button" data-review>
+            Copy weekly estimate
+          </button>
+          <span class="detail" role="status"></span>
+        </div>
+        <a href="https://www.twoguyscoffee.co.uk/pages/wholesale">Open wholesale form ↗</a>
+      </div>
+    </section>
+  </main>
+  <footer id="contact">
+    <div class="rail contact">
+      <div>
+        <h3>{business.name}</h3>
+        <span>{business.address}</span>
+      </div>
+      <div>
+        <a href={business.website}>Visit {business.name} ↗</a>
+      </div>
+    </div>
+  </footer>
+  <script>
+    const panel = document.querySelector<HTMLElement>("[data-planner]")!;
+    const output = panel.querySelector("output")!;
+    const copy = panel.querySelector<HTMLButtonElement>("[data-review]")!;
+    const status = panel.querySelector<HTMLElement>("[role=status]")!;
+    const fields = Array.from(panel.querySelectorAll<HTMLInputElement | HTMLSelectElement>("input,select"));
+    const value = (id: string) => fields.find((field) => field.id === id)!.value;
+    function update() {
+      status.textContent = "";
+      const invalid = fields.find((field) => !field.validity.valid);
+      copy.disabled = !!invalid;
+      if (invalid) {
+        output.textContent = invalid.validationMessage;
+        return;
+      }
+      const drinks = Number(value("days")) * Number(value("cups"));
+      const grams = drinks * Number(value("dose"));
+      output.textContent =
+        drinks +
+        " drinks × " +
+        value("dose") +
+        " g = " +
+        grams / 1000 +
+        " kg a week.\nAllow " +
+        Math.ceil(grams / 1000) +
+        " × 1 kg bags before waste.";
+    }
+    panel.addEventListener("input", update);
+    panel.addEventListener("change", update);
+    copy.addEventListener("click", async () => {
+      try {
+        await navigator.clipboard.writeText(output.textContent || "");
+        status.textContent = "Copied. Nothing has been sent.";
+      } catch {
+        status.textContent = "Select the text above to copy it manually.";
+      }
+    });
+    update();
+    panel.hidden = false;
+  </script>
+</ConceptLayout>
