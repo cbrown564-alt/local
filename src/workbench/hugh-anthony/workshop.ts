@@ -1,4 +1,4 @@
-export {};
+import {filmClock} from "../../films/clock";
 const reduce = matchMedia("(prefers-reduced-motion: reduce)");
 const header = document.querySelector("header")!;
 const plates = [...document.querySelectorAll<HTMLElement>(".study")];
@@ -40,6 +40,12 @@ const renders = plates.map(section=>{
     play.textContent="▶";
     play.setAttribute("aria-label","Play "+title);
   }
+  let manual=false;
+  const clock=filmClock(film,seconds=>set(seconds/(film.duration-.05)));
+  function takeControl(){
+    manual=true;
+    clock.cancel();
+  }
   function seek(){
     if(!film.readyState || film.seeking || playing || failed) return;
     const time=target*(film.duration-.05);
@@ -62,10 +68,11 @@ const renders = plates.map(section=>{
     section.classList.remove("motion");
   }
   film.addEventListener("error",fail);
-  film.addEventListener("loadeddata",seek);
+  film.addEventListener("loadeddata",()=>clock.jump(target*(film.duration-.05)));
   film.addEventListener("seeked",seek);
   film.addEventListener("ended",()=>{stop();set(1);});
   play.onclick=async()=>{
+    takeControl();
     if(playing){stop();return;}
     if(film.ended || film.currentTime>=film.duration-.12) film.currentTime=0;
     playing=true;
@@ -74,7 +81,7 @@ const renders = plates.map(section=>{
     try{await film.play();if(playing)draw();}
     catch{if(playing){stop();fallback.hidden=false;fallback.textContent="Drag the slider to explore.";}}
   };
-  slider.oninput=()=>set(Number(slider.value)/1000);
+  slider.oninput=()=>{takeControl();set(Number(slider.value)/1000);};
   zoom.onclick=()=>{
     const active=frame.classList.toggle("magnified");
     zoom.setAttribute("aria-pressed",String(active));
@@ -91,7 +98,7 @@ const renders = plates.map(section=>{
     if(failed)return;
     const bounds=section.getBoundingClientRect();
     const inView=bounds.bottom>header.offsetHeight && bounds.top<innerHeight;
-    if(!inView && playing)stop();
+    if(!inView){stop();clock.cancel();manual=false;last=-1;return;}
     if(bounds.top>innerHeight*1.6 || bounds.bottom<-innerHeight*.6)return;
     if(!loaded){
       loaded=true;
@@ -104,7 +111,12 @@ const renders = plates.map(section=>{
     const start=distance>1 ? header.offsetHeight : innerHeight*.57;
     const span=distance>1 ? distance : innerHeight*.62;
     const progress=reduce.matches ? 1 : Math.max(0,Math.min(1,(start-bounds.top)/span));
-    if(last!==progress){last=progress;set(progress);}
+    if(manual || last===progress)return;
+    const snap=last<0 || reduce.matches || !Number.isFinite(film.duration);
+    last=progress;
+    if(!Number.isFinite(film.duration)) set(progress);
+    else if(snap) clock.jump(progress*(film.duration-.05));
+    else clock.follow(progress*(film.duration-.05));
   };
 });
 const update=()=>renders.forEach(render=>render());

@@ -1,4 +1,4 @@
-export {};
+import {filmClock} from "../clock";
 const reduce=matchMedia("(prefers-reduced-motion: reduce)");
 const narrow=matchMedia("(max-width: 700px)");
 const clamp=(x:number)=>Math.max(0,Math.min(x,1));
@@ -38,6 +38,12 @@ const controllers = [...document.querySelectorAll<HTMLElement>("[data-film]")].m
     button.textContent="▶";
     button.setAttribute("aria-label","Play "+button.dataset.title);
   }
+  let manual=false;
+  const clock=filmClock(film,seconds=>position(seconds/(film.duration-.05)));
+  function takeControl(){
+    manual=true;
+    clock.cancel();
+  }
   function seek(){
     if(playing || !film.readyState || film.seeking || film.error)return;
     const time=target*(film.duration-.05);
@@ -50,12 +56,13 @@ const controllers = [...document.querySelectorAll<HTMLElement>("[data-film]")].m
     indicate(progress);
     seek();
   }
-  film.onloadeddata=seek;
+  film.onloadeddata=()=>clock.jump(target*(film.duration-.05));
   film.onseeked=()=>{draw();seek();};
   film.onended=()=>{pause();position(1);};
   film.onerror=()=>{pause();canvas.classList.remove("drawn");deck.hidden=true;chapter?.classList.remove("scrub")};
-  range.oninput=()=>position(Number(range.value)/1000);
+  range.oninput=()=>{takeControl();position(Number(range.value)/1000);};
   button.onclick=async()=>{
+    takeControl();
     if(playing){pause();return;}
     document.dispatchEvent(new Event("pause-studies"));
     if(film.ended || film.currentTime>film.duration-.12)film.currentTime=0;
@@ -69,10 +76,12 @@ const controllers = [...document.querySelectorAll<HTMLElement>("[data-film]")].m
   return ()=>{
     if(!ctx)return;
     const rect=root.getBoundingClientRect();
-    if(playing && (!rect.height || rect.bottom<0 || rect.top>innerHeight))pause();
+    const inView=rect.height>0 && rect.bottom>0 && rect.top<innerHeight;
+    if(!inView){if(playing)pause();clock.cancel();manual=false;last=-1;}
     if(!rect.height || rect.top>innerHeight*1.6 || rect.bottom<-innerHeight*.6)return;
     const src=(narrow.matches && film.dataset.phone)||film.dataset.src!;
     if(src!==source){
+      manual=false;clock.cancel();
       pause();
       canvas.classList.remove("drawn");
       deck.hidden=true;
@@ -84,7 +93,12 @@ const controllers = [...document.querySelectorAll<HTMLElement>("[data-film]")].m
     const progress=reduce.matches ? .8 : !chapter ? 0 : distance>2 ?
       clamp(-chapter.getBoundingClientRect().top/distance) :
       clamp((innerHeight*.68-rect.top)/(innerHeight*.65));
-    if(last!==progress){last=progress;position(progress);}
+    if(manual || last===progress)return;
+    const snap=last<0 || reduce.matches || !Number.isFinite(film.duration);
+    last=progress;
+    if(!Number.isFinite(film.duration)) position(progress);
+    else if(snap) clock.jump(progress*(film.duration-.05));
+    else clock.follow(progress*(film.duration-.05));
   };
 });
 function sync(){controllers.forEach(f=>f());}

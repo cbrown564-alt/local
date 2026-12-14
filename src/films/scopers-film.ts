@@ -1,4 +1,5 @@
-export {};
+import {filmClock} from "./clock";
+const watch=document.querySelector<HTMLButtonElement>(".watch")!;
 const story = document.querySelector<HTMLElement>("#story")!;
 const stage = story.querySelector<HTMLElement>(".stage")!;
 const buttons = [...stage.querySelectorAll<HTMLButtonElement>("nav button")];
@@ -35,50 +36,90 @@ const scenes = [...stage.querySelectorAll<HTMLElement>(".scene")].map((scene,i)=
     seek();
   });
   video.addEventListener("error",()=>display.classList.remove("ready"));
-  return (position:number)=>{
+  let activeBefore=false, manual=false, running=false;
+  const time = (j:number)=>Number((phone.matches && frames[j].dataset.phone)||frames[j].dataset.time);
+  function show(seconds:number){
+    target=seconds;
+    const index=frames.reduce((nearest,_,j)=>Math.abs(seconds-time(j))<Math.abs(seconds-time(nearest)) ? j : nearest,0);
+    if(current!==index){
+      frames.forEach((frame,j)=>frame.hidden=j!==index);
+      current=index;
+    }
+    const end=time(frames.length-1);
+    buttons[i].style.setProperty("--progress",clamp((seconds-time(0))/(end-time(0)))*100+"%");
+    if(running && seconds===end){
+      running=false;
+      watch.textContent="▶ Replay film";
+    }
+    seek();
+  }
+  const clock=filmClock(video,show);
+  function toggle(){
+    manual=true;
+    running=!running;
+    watch.textContent=running?"Ⅱ Pause film":"▶ Play film";
+    clock.cancel();
+    if(!running)return;
+    const end=time(frames.length-1);
+    if(target>=end-.05)clock.jump(time(0));
+    clock.follow(end);
+  }
+  video.addEventListener("error",()=>{if(activeBefore)watch.hidden=true;});
+  return (position:number, reset:boolean)=>{
     const delta = position-i;
     const active = delta>=0 && (delta<1 || i===buttons.length-1);
     const progress = clamp(delta/.87);
     // CSS finishes the picture dissolve even when scrolling stops on a boundary.
     scene.inert = !active;
     const button = buttons[i];
-    button.style.setProperty("--progress",clamp(delta)*100+"%");
+
     if(active) {
       button.setAttribute("aria-current","step");
       stage.style.setProperty("--tone",scene.style.getPropertyValue("--accent"));
     } else button.removeAttribute("aria-current");
-    const step = progress*(frames.length-1);
-    const index = Math.round(step);
-    if(current!==index){
-      frames.forEach((frame,j)=>frame.hidden = j!==index);
-      current=index;
+    if(!active){
+      clock.cancel();
+      activeBefore=manual=running=false;
+      button.style.setProperty("--progress",delta<0?"0%":"100%");
+      if(delta<-.38 || delta>1.1)return;
     }
-    if(delta<-.38 || delta>1.1) return;
-    const time = (j:number)=>Number((phone.matches && frames[j].dataset.phone)||frames[j].dataset.time);
-    const n = Math.floor(step);
-    target = reduce.matches ? time(index) : time(n)+(step-n)*(time(Math.min(n+1,frames.length-1))-time(n));
     const src = (phone.matches && video.dataset.phone)||video.dataset.src!;
-    if(src!==source){
+    const changed=src!==source;
+    if(changed){
       display.classList.remove("ready");
       video.src = source = src;
       video.load();
     }
-    seek();
+    const end=time(frames.length-1);
+    const seconds=reduce.matches ? time(Math.round(progress*(frames.length-1))) : time(0)+progress*(end-time(0));
+    if(!active){clock.jump(seconds);return;}
+    if(!activeBefore || changed || reset){
+      manual=running=false;
+      watch.hidden=!!video.error;
+      watch.textContent="▶ Play film";
+      watch.onclick=toggle;
+      activeBefore=true;
+      clock.jump(seconds);
+    }else if(!manual){
+      if(reduce.matches)clock.jump(seconds);
+      else clock.follow(seconds);
+    }
   };
 });
 const distance = ()=> (story.offsetHeight-stage.offsetHeight)/scenes.length;
-function update(){
+function update(reset=false){
   const position = clamp(-story.getBoundingClientRect().top / (distance()*scenes.length))*scenes.length;
-  scenes.forEach(render=>render(position));
+  scenes.forEach(render=>render(position,reset || story.getBoundingClientRect().bottom<=0));
 }
 buttons.forEach((button,i)=>button.onclick=()=>{
-  window.scrollTo({top:story.offsetTop+(i ? i+.08 : 0)*distance(),behavior:"instant"});
+  window.scrollTo({top:story.offsetTop+(i ? i+.001 : 0)*distance(),behavior:"instant"});
+  update(true);
 });
 story.classList.add("interactive");
 document.querySelector(".compose")!.classList.add("enabled");
-window.addEventListener("scroll",update,{passive:true});
-window.addEventListener("resize",update);
-reduce.addEventListener("change",update);
+window.addEventListener("scroll",()=>update(),{passive:true});
+window.addEventListener("resize",()=>update());
+reduce.addEventListener("change",()=>update(true));
 update();
 
 const panel = document.querySelector<HTMLElement>(".compose")!;

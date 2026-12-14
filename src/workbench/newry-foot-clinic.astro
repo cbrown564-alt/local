@@ -107,6 +107,7 @@ const services = [
 </main>
 <footer><a href="#top">Newry Foot Clinic ↑</a><a href={request}>Request an appointment ↗</a></footer>
 <script>
+  import {filmClock} from "../films/clock";
   const area = document.querySelector<HTMLElement>(".walk")!;
   const film = area.querySelector("video")!;
   const still = area.querySelector("canvas")!;
@@ -131,12 +132,21 @@ const services = [
     play.lastChild!.textContent=" Play walk";
     play.querySelector("span")!.textContent="▶";
   }
+  const clock=filmClock(film,seconds=>{target=seconds;seek();});
+  let manual=false, initial=true;
   function scrollFrame(){
-    if(playing) stop();
+    const rect=area.getBoundingClientRect();
+    if(rect.bottom<=0 || rect.top>=innerHeight){
+      if(playing)stop();
+      clock.cancel();manual=false;initial=true;
+      return;
+    }
+    if(manual)return;
     const distance = area.offsetHeight-area.firstElementChild!.clientHeight || area.offsetHeight*.36;
     const progress = Math.max(0,Math.min(1,(window.scrollY-area.offsetTop)/distance));
-    target = reduced.matches ? 1.22 : .08+progress*3.06;
-    seek();
+    const time=reduced.matches ? 1.22 : .08+progress*3.06;
+    if(initial || reduced.matches)clock.jump(time);else clock.follow(time);
+    initial=false;
   }
   function draw(){
     if(!playing) return;
@@ -144,9 +154,10 @@ const services = [
     requestAnimationFrame(draw);
   }
   play.onclick=async()=>{
+    manual=true;clock.cancel();
     if(playing){stop();return;}
     playing=true;
-    film.currentTime=0;
+    if(film.ended)film.currentTime=0;
     play.lastChild!.textContent=" Pause walk";
     play.querySelector("span")!.textContent="Ⅱ";
     try {await film.play();draw();}
