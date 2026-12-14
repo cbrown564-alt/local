@@ -288,13 +288,12 @@ export const BTF_CLASSES: BtfClass[] = [
 export interface BtfOption {
   id: string;
   label: string;
-  hint?: string;
 }
 
 export const BTF_EXPERIENCE: BtfOption[] = [
-  { id: "new", label: "Just starting", hint: "New to the instrument, song or dance" },
-  { id: "some", label: "Under two years", hint: "Playing a while, still building" },
-  { id: "two", label: "Two years or more", hint: "Ready for intermediate and advanced" },
+  { id: "new", label: "Just starting" },
+  { id: "some", label: "Under two years" },
+  { id: "two", label: "Two years or more" },
 ];
 
 export const BTF_AGES: BtfOption[] = [

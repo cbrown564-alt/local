@@ -94,7 +94,7 @@ export const OY_LAYOUTS: Layout[] = [
     name: "Poseur tables",
     max: null,
     ceiling: 290,
-    blurb: "High tables with room to move around.",
+    blurb: "High tables for standing guests.",
     img: "/media/concepts/oh-yeah-music-centre/layout-poseur.svg",
     alt: "Plan of small high poseur tables spread over the floor, with standing figures around each",
     caption: "Illustration: poseur tables, not to scale",
@@ -219,7 +219,7 @@ export const OY_WORK: { title: string; body: string }[] = [
   },
   {
     title: "NI Music Prize",
-    body: "The flagship night of Sound of Belfast, honouring the best of Northern Ireland's music.",
+    body: "We present the NI Music Prize during Sound of Belfast.",
   },
   {
     title: "NI Music Exhibition",
@@ -227,7 +227,7 @@ export const OY_WORK: { title: string; body: string }[] = [
   },
   {
     title: "Community and outreach",
-    body: "Donations fund free rehearsal and recording space, youth mentoring and events that showcase new talent.",
+    body: "Donations pay for free rehearsal and recording sessions. They also fund gigs for new acts and mentoring for young musicians.",
   },
 ];
 

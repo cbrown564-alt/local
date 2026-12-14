@@ -310,7 +310,7 @@ export const BXB_HOUSE_RULES = [
     body: "Room hire does not include a sound engineer. Recommended freelance engineers permitted to use the system are currently £200+VAT per event.",
   },
   {
-    title: "Your tickets, or ours",
+    title: "Ticket sales and fees",
     body: "Sell through our Ticketsolve box office (12.5% service charge) or bring your own ticketing provider. Music events may be liable to PRS fees (currently 4% of box office).",
   },
   {
@@ -323,7 +323,7 @@ export const BXB_NIGHTS = [
   { title: "Live music", body: "Touring bands, folk and trad, blues, local headliners and festival shows." },
   { title: "Comedy", body: "Stand-up nights, tour previews and Saturday afternoon comedy." },
   { title: "Theatre & cabaret", body: "Plays, musical theatre cabaret, circus and live art." },
-  { title: "Festivals", body: "Shows for Belfast's festivals, from the arts to the blues." },
+  { title: "Festivals", body: "We host events for Belfast arts and blues festivals." },
   { title: "Club nights", body: "DJs, open decks and Black Moon, our disabled-led club night." },
   { title: "Talks & film", body: "Literature, screenings, walking tours, launches and fundraisers." },
 ];
