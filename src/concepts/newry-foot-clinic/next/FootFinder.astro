@@ -1,10 +1,10 @@
 ---
-/* The foot as the way in: pick the part that hurts, see what it usually is,
-   what the clinic does about it and what it costs, then request that
+/* The foot as the way in: pick the part that hurts, see relevant services
+   and fees, then request that
    appointment. The drawn plate is a pointer convenience and is aria-hidden;
    the numbered buttons beside it are the real control. Skinned per direction
    through the --ff-* custom properties. */
-import { CLINIC, WHOLE_FOOT, ZONES, fee } from "./clinic-data";
+import { CLINIC, UNSURE, WHOLE_FOOT, ZONES, fee } from "./clinic-data";
 import { FOOT_LENGTH, contourPath, fieldAt, silhouetteAt } from "./foot-field";
 import "./foot-finder.css";
 
@@ -33,17 +33,15 @@ const regions: Record<string, { x: number; y: number; w: number; h: number; px: 
 };
 
 const entries = [
-  ...ZONES.map((z) => ({ ...z, kind: "zone" as const })),
+  ...ZONES,
   ...WHOLE_FOOT.map((w) => ({
     id: w.id,
     n: 0,
     label: w.label,
     where: "",
-    often: [] as string[],
     care: [w.first],
     first: w.first,
     line: w.line,
-    kind: "whole" as const,
   })),
 ];
 ---
@@ -109,14 +107,9 @@ const entries = [
           <article class="ff-panel" data-ff-panel={z.id} hidden={z.id !== "heel"}>
             <h3 class="ff-panel-title">{z.label}</h3>
             {z.where && <p class="ff-panel-where">{z.where}</p>}
-            {z.often.length > 0 && (
-              <ul class="ff-often" aria-label="Often">
-                {z.often.map((o) => <li>{o}</li>)}
-              </ul>
-            )}
             <p class="ff-panel-line">{z.line}</p>
-            <dl class="ff-care">
-              {z.care.map((c) => {
+            <dl class="ff-care" aria-label="Appointment fees">
+              {Array.from(new Set([z.first, ...z.care])).map((c) => {
                 const f = fee(c);
                 return (
                   <div>
@@ -127,8 +120,8 @@ const entries = [
               })}
             </dl>
             <div class="ff-actions">
-              <a class="ff-btn" href={requestHref} data-request={first.option}>
-                Request {first.name.toLowerCase()} · {first.from ? "from " : ""}{first.price}
+              <a class="ff-btn" href={requestHref} data-request={z.id === "unsure" ? UNSURE : first.option}>
+                Request an appointment
               </a>
               <a class="ff-link" href={CLINIC.phoneHref}>or call {CLINIC.phone}</a>
             </div>

@@ -10,7 +10,7 @@ interface Props {
   askWho?: boolean;
   submitLabel?: string;
 }
-const { askWho = false, submitLabel = "Review email request" } = Astro.props;
+const { askWho = false, submitLabel = "Review your email" } = Astro.props;
 ---
 
 <form class="rq" data-rq data-recipient={CLINIC.email} method="post">
@@ -32,7 +32,7 @@ const { askWho = false, submitLabel = "Review email request" } = Astro.props;
       <label><input type="radio" name="who" value="A parent or relative" /><span>A parent or relative</span></label>
     </fieldset>
   )}
-  <div class="rq-row">
+  <div class="rq-options">
     <label class="rq-field">
       <span>Appointment</span>
       <select name="appointment" data-rq-appointment>
@@ -50,7 +50,7 @@ const { askWho = false, submitLabel = "Review email request" } = Astro.props;
   </div>
   <div class="rq-foot">
     <button class="rq-submit" type="submit">{submitLabel}</button>
-    <p class="rq-note">Review your request before sending it from your email app.</p>
+    <p class="rq-note">You’ll need to send the request from your email app.</p>
   </div>
   <p class="rq-status" data-rq-status role="status"></p>
 </form>
@@ -84,7 +84,7 @@ const { askWho = false, submitLabel = "Review email request" } = Astro.props;
       const ev = new CustomEvent("mm:enquiry", { cancelable: true, detail: { to, subject, body, url } });
       const status = form.querySelector<HTMLElement>("[data-rq-status]");
       if (window.dispatchEvent(ev)) window.location.href = url;
-      if (status) status.textContent = "Request ready to send. You can also call 028 3027 8141.";
+      if (status) status.textContent = "Send the request from your email app to contact the clinic.";
     });
   });
 </script>
