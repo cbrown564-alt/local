@@ -16,9 +16,9 @@ export const business = {
 } as const;
 
 export const openingHours = [
-  { days: "Mon, Tue, Thu & Fri", time: "9:00am – 5:00pm" },
-  { days: "Wednesday late evening", time: "9:00am – 8:00pm" },
-  { days: "Saturday", time: "9:00am – 1:00pm" },
+  { days: "Mon, Tue, Thu & Fri", time: "9:00am–5:00pm" },
+  { days: "Wednesday late evening", time: "9:00am–8:00pm" },
+  { days: "Saturday", time: "9:00am–1:00pm" },
   { days: "Sunday", time: "Closed" },
 ] as const;
 
@@ -136,7 +136,7 @@ export const fdImages = {
     jpg: "/media/concepts/faith-donaldson-opticians/bespoke-eyewear-tray.jpg",
     webp1265: "/media/concepts/faith-donaldson-opticians/bespoke-eyewear-tray-1265.webp",
     webp640: "/media/concepts/faith-donaldson-opticians/bespoke-eyewear-tray-640.webp",
-    alt: "Curated dispensing tray holding sculptural acetate and titanium eyeglasses with optical precision lenses on pale slate",
+    alt: "Dispensing tray holding sculptural acetate and titanium eyeglasses with optical precision lenses on pale slate",
     caption: "One-to-one frame styling from NHS-subsidised eyewear through leading eyewear designers.",
   },
 } as const;

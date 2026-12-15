@@ -53,7 +53,7 @@ export const collectiveNotes = [
   },
   {
     title: "Drop-In Craft Circle",
-    body: "Held on the 2nd and 4th Tuesday of each month from 4pm to 7pm — bring a work in progress or start something new alongside fellow makers.",
+    body: "Held on the 2nd and 4th Tuesday of each month from 4pm to 7pm, bring a work in progress or start something new alongside fellow makers.",
   },
   {
     title: "Direct Artist Commissions",

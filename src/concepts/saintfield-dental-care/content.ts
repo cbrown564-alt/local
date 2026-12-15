@@ -24,26 +24,26 @@ export interface FeeRow {
 }
 
 export const feeGuide: readonly FeeRow[] = [
-  { treatment: "New Patient Adult Examination", privateFee: "£50.00", nhsFee: "—", category: "Routine & Hygiene" },
-  { treatment: "New Patient Child (<18) Examination", privateFee: "£25.00", nhsFee: "—", category: "Routine & Hygiene" },
+  { treatment: "New Patient Adult Examination", privateFee: "£50.00", nhsFee: ",", category: "Routine & Hygiene" },
+  { treatment: "New Patient Child (<18) Examination", privateFee: "£25.00", nhsFee: ",", category: "Routine & Hygiene" },
   { treatment: "Routine Examination", privateFee: "£35.00", nhsFee: "£9.11", category: "Routine & Hygiene" },
   { treatment: "Scale and Polish", privateFee: "£35.00", nhsFee: "£14.46", category: "Routine & Hygiene" },
-  { treatment: "Hygienist Session (30 min · Fri mornings)", privateFee: "£60.00", nhsFee: "—", category: "Routine & Hygiene" },
+  { treatment: "Hygienist Session (30 min · Fri mornings)", privateFee: "£60.00", nhsFee: ",", category: "Routine & Hygiene" },
   { treatment: "Dental X-ray", privateFee: "From £9.50", nhsFee: "£4.45", category: "Routine & Hygiene" },
   { treatment: "Front Tooth Composite (White) Filling", privateFee: "From £60.00", nhsFee: "£22.86", category: "Restorative & Crowns" },
   { treatment: "Porcelain Bonded Crown", privateFee: "£320.00", nhsFee: "£144.59", category: "Restorative & Crowns" },
-  { treatment: "Emax Ceramic Crown", privateFee: "£380.00", nhsFee: "—", category: "Restorative & Crowns" },
-  { treatment: "Composite Bonding / Veneers", privateFee: "From £120.00", nhsFee: "—", category: "Cosmetic & Aligners" },
-  { treatment: "Whitening Trays & 4×3ml Gel", privateFee: "£250.00", nhsFee: "—", category: "Cosmetic & Aligners" },
-  { treatment: "Invisalign Clear Aligners", privateFee: "From £3,000.00", nhsFee: "—", category: "Cosmetic & Aligners" },
+  { treatment: "Emax Ceramic Crown", privateFee: "£380.00", nhsFee: ",", category: "Restorative & Crowns" },
+  { treatment: "Composite Bonding / Veneers", privateFee: "From £120.00", nhsFee: ",", category: "Cosmetic & Aligners" },
+  { treatment: "Whitening Trays & 4×3ml Gel", privateFee: "£250.00", nhsFee: ",", category: "Cosmetic & Aligners" },
+  { treatment: "Invisalign Clear Aligners", privateFee: "From £3,000.00", nhsFee: ",", category: "Cosmetic & Aligners" },
 ] as const;
 
 export const surgeryHours = [
-  { day: "Monday", hours: "8:30am – 5:30pm" },
-  { day: "Tuesday (Late Evening)", hours: "8:30am – 7:00pm" },
-  { day: "Wednesday (Late Evening)", hours: "8:30am – 7:00pm" },
-  { day: "Thursday", hours: "8:30am – 5:30pm" },
-  { day: "Friday (Hygienist mornings)", hours: "8:30am – 4:30pm" },
+  { day: "Monday", hours: "8:30am–5:30pm" },
+  { day: "Tuesday (Late Evening)", hours: "8:30am–7:00pm" },
+  { day: "Wednesday (Late Evening)", hours: "8:30am–7:00pm" },
+  { day: "Thursday", hours: "8:30am–5:30pm" },
+  { day: "Friday (Hygienist mornings)", hours: "8:30am–4:30pm" },
   { day: "Saturday & Sunday", hours: "Closed" },
 ] as const;
 

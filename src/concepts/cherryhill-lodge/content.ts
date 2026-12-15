@@ -41,7 +41,7 @@ export const rooms: readonly CherryhillRoom[] = [
     rateLabel: "£120 / night",
     boardOptions: "Bed & Breakfast",
     summary:
-      "Generous super-king bedroom opening onto outdoor timber decking with table and chairs — made for sunny morning coffee facing the Mourne Mountains.",
+      "Generous super-king bedroom opening onto outdoor timber decking with table and chairs, made for sunny morning coffee facing the Mourne Mountains.",
     features: [
       "Super-king size bed",
       "Private outdoor decking with mountain views",

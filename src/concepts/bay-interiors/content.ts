@@ -57,7 +57,7 @@ export const collections = [
     title: "Lamps, Rugs & Artwork",
     accent: "Finishing Details In-Store",
     summary:
-      "Table and floor lamps, rugs, paired cushions and in-store artwork curated to finish each room, alongside Bay Interiors gift vouchers.",
+      "Table and floor lamps, rugs, paired cushions and in-store artwork chosen to finish each room, alongside Bay Interiors gift vouchers.",
   },
 ] as const;
 

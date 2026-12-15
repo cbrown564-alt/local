@@ -1161,12 +1161,21 @@ function initSpecimenSheets() {
   });
 }
 
+function initHeaderScrollState() {
+  const update = () => {
+    document.body.classList.toggle("mm-scrolled", window.scrollY > 24);
+  };
+  update();
+  window.addEventListener("scroll", update, { passive: true });
+}
+
 /* ==========================================================================
    Init
    ========================================================================== */
 
 export function initConceptPolish() {
   if (!document.body.classList.contains("concept-page")) return;
+  initHeaderScrollState();
   initEnquirySheet();
   initMobileNavAndDock();
   initLiveOpeningHours();

@@ -33,14 +33,14 @@ export const golfPackages = [
   },
   {
     id: "society-golf",
-    label: "Society Day — Golf Only",
+    label: "Society Day: Golf Only",
     unitPrice: 23,
     priceLabel: "£23 pp (typical weekend, based on 16)",
     detail: "18-hole society tee times with straightforward pace of play (3½ hours for a fourball) and weekday or weekend availability.",
   },
   {
     id: "society-dine",
-    label: "Society Day — Golf & Main Course Food",
+    label: "Society Day: Golf & Main Course Food",
     unitPrice: 40,
     priceLabel: "£40 pp (typical weekend, based on 16)",
     detail: "18 holes followed by dining in The Oak Tree Restaurant featuring 24-hour slow-cooked Dromara beef, chicken dishes, homemade burgers, vegetarian and gluten-free choices.",

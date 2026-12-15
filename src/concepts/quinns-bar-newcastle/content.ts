@@ -122,7 +122,7 @@ export const nightsSchedule = [
   {
     title: "Functions & Christmas Parties",
     detail: "Three-course party menu from £28.50pp",
-    body: "Eight festive party nights with dinner, live singer and DJs — plus group transport arranged on request for private bookings.",
+    body: "Eight festive party nights with dinner, live singer and DJs, plus group transport arranged on request for private bookings.",
   },
 ] as const;
 

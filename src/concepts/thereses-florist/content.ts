@@ -29,7 +29,7 @@ export const business = {
   emailHref: "mailto:flowers@theresesflorists.co.uk",
   website: "https://www.theresesflorists.co.uk/",
   websiteLabel: "theresesflorists.co.uk",
-  hours: "Monday – Saturday 9:00am – 5:00pm · Sunday closed",
+  hours: "Monday–Saturday 9:00am–5:00pm · Sunday closed",
   lat: 54.17414,
   lon: -6.34235,
   established: 1990,
@@ -55,7 +55,7 @@ export const tfImages = {
 export const shopHighlights: readonly string[] = [
   "Family-run since 1990",
   "Hand-tied bouquets from £42",
-  "Mon–Sat 9:00am – 5:00pm",
+  "Mon–Sat 9:00am–5:00pm",
   "Interflora member · 5★ across 89 reviews",
 ];
 
@@ -138,7 +138,7 @@ export const deliveryZones: readonly DeliveryZone[] = [
     id: "Collect at 10 Corn Market",
     label: "Collect at 10 Corn Market",
     towns: "In-shop collection at 10 Corn Market, Newry, BT35 8BG",
-    note: "Ready to collect Monday – Saturday, 9:00am – 5:00pm.",
+    note: "Ready to collect Monday–Saturday, 9:00am–5:00pm.",
   },
 ];
 

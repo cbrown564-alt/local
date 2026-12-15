@@ -28,7 +28,7 @@ export const sessionSteps = [
   {
     step: "2. Safety Brief & First Ends",
     detail:
-      "Clear, friendly safety briefing followed by coached target shooting — plenty of one-to-one tips for complete beginners and returning archers alike.",
+      "Clear, friendly safety briefing followed by coached target shooting, plenty of one-to-one tips for complete beginners and returning archers alike.",
   },
   {
     step: "3. Target Games (Tic-Tac-Toe)",
@@ -59,7 +59,7 @@ export const bookingModes = [
     max: 24,
     defaultCount: 12,
     route: "booking",
-    note: "Designed for 9–24 participants taking turns — great for birthdays, clubs and team days out.",
+    note: "Designed for 9–24 participants taking turns, great for birthdays, clubs and team days out.",
   },
   {
     id: "membership",

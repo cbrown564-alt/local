@@ -32,7 +32,7 @@ export const departments: readonly WineDepartment[] = [
     tag: "Cellar & En Primeur",
     title: "Fine Wine & Bordeaux En Primeur",
     summary:
-      "Direct vineyard relationships across Bordeaux, Burgundy, Rhône, Piedmont, Tuscany, Rioja and Napa — with James visiting Bordeaux every spring since 1982.",
+      "Direct vineyard relationships across Bordeaux, Burgundy, Rhône, Piedmont, Tuscany, Rioja and Napa, with James visiting Bordeaux every spring since 1982.",
     highlight: "In-bond storage, cellar plans & broking",
   },
   {
@@ -62,9 +62,9 @@ export const departments: readonly WineDepartment[] = [
 ] as const;
 
 export const shopHours = [
-  { days: "Monday – Tuesday", hours: "10:00am – 6:00pm" },
-  { days: "Wednesday – Friday", hours: "10:00am – 7:00pm" },
-  { days: "Saturday", hours: "10:00am – 6:00pm" },
+  { days: "Monday–Tuesday", hours: "10:00am–6:00pm" },
+  { days: "Wednesday–Friday", hours: "10:00am–7:00pm" },
+  { days: "Saturday", hours: "10:00am–6:00pm" },
   { days: "Sunday", hours: "Closed" },
 ] as const;
 
@@ -128,7 +128,7 @@ export const heritageNotes = [
     label: "Bordeaux Since 1982",
     title: "Every spring in the vineyards, tasting before buying.",
     detail:
-      "Every bottle in the cellar carries the James Nicholson seal of approval — built on decades-long grower relationships across Europe and the New World.",
+      "Every bottle in the cellar carries the James Nicholson seal of approval, built on decades-long grower relationships across Europe and the New World.",
   },
   {
     label: "Crossgar & Dublin",

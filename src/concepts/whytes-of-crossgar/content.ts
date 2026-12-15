@@ -28,7 +28,7 @@ export const departments = [
     id: "bedroom",
     title: "Bedroom & Rauch Wardrobes",
     summary:
-      "Bed frames, bunk beds, bedside cabinets, chests, dressing tables and German-engineered Rauch wardrobes — including Marl 3-Door from £379, Subito Sliding from £599, Koblenz Sliding from £648 and Stuttgart Sliding from £895.",
+      "Bed frames, bunk beds, bedside cabinets, chests, dressing tables and German-engineered Rauch wardrobes, including Marl 3-Door from £379, Subito Sliding from £599, Koblenz Sliding from £648 and Stuttgart Sliding from £895.",
   },
   {
     id: "mattresses",
@@ -65,35 +65,35 @@ export const departments = [
 export const deliveryOptions = [
   {
     id: "ni-large",
-    label: "Northern Ireland — Large Item Delivery (£100+ orders)",
+    label: "Northern Ireland: Large Item Delivery (£100+ orders)",
     cost: 29.99,
     costLabel: "£29.99",
     detail: "Delivered directly by Whytes of Crossgar's own transport across Northern Ireland.",
   },
   {
     id: "roi-large",
-    label: "Republic of Ireland — Large Item Delivery (£100+ orders)",
+    label: "Republic of Ireland: Large Item Delivery (£100+ orders)",
     cost: 59.99,
     costLabel: "£59.99",
     detail: "Delivered throughout the Republic of Ireland using our own furniture fleet.",
   },
   {
     id: "ni-small",
-    label: "Northern Ireland — Small Item Courier (under £100)",
+    label: "Northern Ireland: Small Item Courier (under £100)",
     cost: 17.99,
     costLabel: "£17.99",
     detail: "Standard courier delivery across Northern Ireland for smaller accessories and pieces.",
   },
   {
     id: "roi-small",
-    label: "Republic of Ireland — Small Item Courier (under £100)",
+    label: "Republic of Ireland: Small Item Courier (under £100)",
     cost: 24.99,
     costLabel: "£24.99",
     detail: "Standard courier delivery throughout the Republic of Ireland.",
   },
   {
     id: "collect",
-    label: "Collect In Store — Killyleagh Street, Crossgar",
+    label: "Collect In Store: Killyleagh Street, Crossgar",
     cost: 0,
     costLabel: "Free",
     detail: "Reserve online or by phone and collect from 47–55 Killyleagh Street (usually ready within 5 working days).",

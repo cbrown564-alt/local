@@ -20,7 +20,7 @@ export const almanacHighlights = [
   "Signature Calming Herbal Blend with free UK delivery",
   "GoldPlus joint & mobility herbal blend",
   "Lightweight & Mediumweight Turnout Rugs",
-  "Mon–Fri 12:00pm – 6:00pm · Sat 10:00am – 4:00pm",
+  "Mon–Fri 12:00pm–6:00pm · Sat 10:00am–4:00pm",
 ] as const;
 
 export interface EquestrianDepartment {

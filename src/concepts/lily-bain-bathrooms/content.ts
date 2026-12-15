@@ -59,7 +59,7 @@ export const showroomCollections: readonly ShowroomCollection[] = [
     family: "Surfaces",
     title: "Tiles & Wall Panels",
     summary:
-      "A curated Newry showroom library of wall and floor tiles, architectural wall panels, recessed wall-mounted niches and coordinated bathroom radiators.",
+      "A dedicated Newry showroom library of wall and floor tiles, architectural wall panels, recessed wall-mounted niches and coordinated bathroom radiators.",
     highlights: "Tiles & Panels · Bathroom Heating · Wall-Mounted Niches",
   },
 ] as const;

@@ -26,7 +26,7 @@ export const departments = [
     label: "Timber Buildings",
     title: "The Home of Dan’s Sheds",
     summary:
-      "Browse garden sheds, timber playhouses and outdoor structures on site — built to order with advice on base sizing and garden layout.",
+      "Browse garden sheds, timber playhouses and outdoor structures on site, built to order with advice on base sizing and garden layout.",
     defaultChecked: false,
   },
   {

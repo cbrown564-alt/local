@@ -27,7 +27,7 @@ export const roomCategories: readonly RoomCategory[] = [
     tag: "Refurbished Spring 2025",
     title: "Superior Balcony Rooms",
     summary:
-      "Elevated ensuite accommodation opening onto private balcony views towards the Mourne foothills and wooded grounds.",
+      "Refurbished ensuite accommodation opening onto private balcony views towards the Mourne foothills and wooded grounds.",
     foot: "Includes Full Irish Breakfast & Country Club access",
   },
   {

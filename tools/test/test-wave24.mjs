@@ -125,7 +125,7 @@ const cases = [
     expectRecipient: "treatment@zenbraces.co.uk",
     phone: "tel:+442830252110",
     fields: { "#zo-notes": "Thursday evening Invisalign scan" },
-    expectText: "£800 – £4,900",
+    expectText: "£800–£4,900",
   },
   {
     slug: "cherryhill-lodge",

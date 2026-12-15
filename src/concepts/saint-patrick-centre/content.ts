@@ -21,7 +21,7 @@ export const experiences = [
     perPerson: 8.75,
     note: "Closes at 4:00pm daily · Narrated by Ciarán Hinds",
     summary:
-      "The world’s only permanent exhibition dedicated to Ireland’s Patron Saint — told directly through Patrick’s own Latin writings in an immersive multimedia gallery beside Saint Patrick’s Grave.",
+      "The world’s only permanent exhibition dedicated to Ireland’s Patron Saint, told directly through Patrick’s own Latin writings in an immersive multimedia gallery beside Saint Patrick’s Grave.",
   },
   {
     id: "camino",
@@ -55,18 +55,18 @@ export const experiences = [
 export const visitorFacilities = [
   {
     title: "The Garden Café",
-    hours: "Monday – Sunday, 9:00am – 4:00pm",
+    hours: "Monday–Sunday, 9:00am–4:00pm",
     detail: "Homemade dishes, fresh bakes and coffee overlooking Downpatrick’s historic quarter.",
   },
   {
     title: "Irish Craft Store",
-    hours: "Monday – Sunday, 9:00am – 5:00pm",
-    detail: "Curated Irish-made ceramics, books, textiles, jewellery and Patrician keepsakes.",
+    hours: "Monday–Sunday, 9:00am–5:00pm",
+    detail: "Irish-made ceramics, books, textiles, jewellery and Patrician keepsakes.",
   },
   {
     title: "Saint Patrick’s Grave",
     hours: "Neighbouring Down Cathedral",
-    detail: "Steps from the centre — the traditional resting place of Ireland’s Patron Saint.",
+    detail: "Steps from the centre, the traditional resting place of Ireland’s Patron Saint.",
   },
 ] as const;
 

@@ -13,7 +13,7 @@ export const business = {
   emailHref: "mailto:info@thewildharebar.com",
   website: "https://www.thewildharebar.com/",
   websiteLabel: "thewildharebar.com",
-  openingDays: "Wednesday – Sunday",
+  openingDays: "Wednesday–Sunday",
   policySummary: "First come, first served in The Wild Hare and Gin Lane Beer Garden",
 } as const;
 
@@ -58,7 +58,7 @@ export const barOfferings: readonly BarOffering[] = [
     title: "Wines & World Spirits",
     tag: "Glass, bottle & dram",
     description:
-      "A curated list of wines by the glass or bottle alongside whiskeys, gins and spirits from further afield.",
+      "A considered list of wines by the glass or bottle alongside whiskeys, gins and spirits from further afield.",
   },
   {
     id: "post-walk",
@@ -71,7 +71,7 @@ export const barOfferings: readonly BarOffering[] = [
 
 export const barHighlights = [
   "93 Central Promenade, Newcastle",
-  "Open Wednesday – Sunday",
+  "Open Wednesday–Sunday",
   "First come, first served",
   "Gin Lane Beer Garden",
   "Guinness & Maggies Leap on draught",
@@ -135,7 +135,7 @@ export const whImages = {
     webp1265: "/media/concepts/the-wild-hare-bar/gin-lane-courtyard-1265.webp",
     webp640: "/media/concepts/the-wild-hare-bar/gin-lane-courtyard-640.webp",
     alt: "Festoon-lit Gin Lane Beer Garden courtyard table with 50ml botanical gin perfect serves, wood-fired style pizza and cold local draught",
-    caption: "Gin Lane Beer Garden — 50ml gin perfect serves, pizzas and chilled draught.",
+    caption: "Gin Lane Beer Garden, 50ml gin perfect serves, pizzas and chilled draught.",
   },
 } as const;
 

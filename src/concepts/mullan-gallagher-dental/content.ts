@@ -51,12 +51,12 @@ export const treatmentGroups = [
 ] as const;
 
 export const openingHours = [
-  { day: "Monday", hours: "8:30am – 5:30pm" },
-  { day: "Tuesday", hours: "8:30am – 5:30pm" },
-  { day: "Wednesday", hours: "8:30am – 8:00pm (5:40pm – 8:00pm private consultations only)" },
-  { day: "Thursday", hours: "8:30am – 5:30pm" },
-  { day: "Friday", hours: "8:30am – 5:30pm" },
-  { day: "Saturday & Sunday", hours: "Closed (urgent advice message 8:00am – 12:00noon on practice line)" },
+  { day: "Monday", hours: "8:30am–5:30pm" },
+  { day: "Tuesday", hours: "8:30am–5:30pm" },
+  { day: "Wednesday", hours: "8:30am–8:00pm (5:40pm–8:00pm private consultations only)" },
+  { day: "Thursday", hours: "8:30am–5:30pm" },
+  { day: "Friday", hours: "8:30am–5:30pm" },
+  { day: "Saturday & Sunday", hours: "Closed (urgent advice message 8:00am–12:00noon on practice line)" },
 ] as const;
 
 export const mgdImages = {

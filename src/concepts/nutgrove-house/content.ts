@@ -19,7 +19,7 @@ export const business = {
 
 export const estateLedger = [
   "Listed Georgian house c. 1834",
-  "Breakfast 8:30am – 9:30am by the log fire",
+  "Breakfast 8:30am–9:30am by the log fire",
   "Croquet lawn, hardcourt tennis & trout lake",
   "Dog kennelling & horse stables by arrangement",
 ] as const;

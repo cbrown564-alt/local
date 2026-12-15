@@ -30,7 +30,7 @@ export const experiences = [
     label: "Seasonal Dining & Sunday Lunch",
     title: "Local Mourne produce with views across the lawns",
     summary:
-      "Breakfast, weekday lunch, Sunday lunch, early evening and dinner menus — followed by a quiet evening drink in the Brandy Pad lounge.",
+      "Breakfast, weekday lunch, Sunday lunch, early evening and dinner menus, followed by a quiet evening drink in the Brandy Pad lounge.",
   },
   {
     id: "afternoon-tea",

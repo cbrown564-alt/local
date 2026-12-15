@@ -29,7 +29,7 @@ export const collections: readonly KitchenCollection[] = [
     name: "The Aurum",
     character: "Contemporary architectural cabinetry",
     summary:
-      "Clean linear elevations with warm timber tones, statement island proportions and seamless integrated appliances.",
+      "Clean linear elevations with warm timber tones, statement island proportions and flush integrated appliances.",
   },
   {
     id: "verta",
@@ -50,7 +50,7 @@ export const collections: readonly KitchenCollection[] = [
     name: "The Fofanny",
     character: "Mourne-inspired painted timber",
     summary:
-      "Named for our home foothills — traditional framed joinery balanced for warm country and coastal kitchens.",
+      "Named for our home foothills, traditional framed joinery balanced for warm country and coastal kitchens.",
   },
   {
     id: "the-hanover",
@@ -87,9 +87,9 @@ export const partnerRanges = [
 ] as const;
 
 export const showroomHours = [
-  { days: "Mon, Tue, Wed & Fri", hours: "9:00am – 5:00pm (lunch 1:00–1:30pm)" },
-  { days: "Thursday (Late Opening)", hours: "9:00am – 8:00pm (lunch 12:30–1:30pm)" },
-  { days: "Saturday", hours: "10:00am – 4:00pm" },
+  { days: "Mon, Tue, Wed & Fri", hours: "9:00am–5:00pm (lunch 1:00–1:30pm)" },
+  { days: "Thursday (Late Opening)", hours: "9:00am–8:00pm (lunch 12:30–1:30pm)" },
+  { days: "Saturday", hours: "10:00am–4:00pm" },
   { days: "Sunday", hours: "Closed" },
 ] as const;
 

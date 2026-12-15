@@ -35,7 +35,7 @@ export const services = [
     category: "Appraisals",
     title: "Free Valuations, Probate & RICS Red Book",
     summary:
-      "Market valuations for homes, farms, commercial premises and probate or matrimonial matters — with RICS Red Book and bank valuations arranged when required.",
+      "Market valuations for homes, farms, commercial premises and probate or matrimonial matters, with RICS Red Book and bank valuations arranged when required.",
   },
   {
     id: "commercial-land",

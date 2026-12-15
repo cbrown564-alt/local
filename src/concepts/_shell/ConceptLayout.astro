@@ -17,6 +17,8 @@ interface Props {
   bodyClass: string;
   lang?: string;
   fontHref?: string;
+  /** Retained for backwards compatibility with existing concept pages;
+      all concepts now render a uniform single-line top banner. */
   bannerNote?: string;
   /** A concept with its own house mark can seal the browser tab with it;
       everything else keeps the studio favicon. */
@@ -253,7 +255,6 @@ const {
   bodyClass,
   lang = "en-GB",
   fontHref = conceptFonts[slug],
-  bannerNote,
   favicon = "/favicon.svg",
   businessName: businessNameProp,
   town: townProp,
@@ -352,18 +353,18 @@ const ogImageUrl = ogImage ? new URL(ogImage, publicOrigin).href : null;
     <title>{title}</title>
   </head>
   <body class={bodyClass}>
-    <aside class="mm-concept-banner" aria-label="About this independent concept">
+    <aside
+      class="mm-concept-banner"
+      aria-label={`Mourne Made concept for ${businessName} — not the live website`}
+    >
       <div class="mm-banner-copy">
-        <span><strong>Independent concept by Mourne Made.</strong> Not the live {businessName} website.</span>
-        {bannerNote && (
-          <>
-            <span class="mm-banner-note-inline"> {bannerNote}</span>
-            <details class="mm-banner-note-mobile">
-              <summary>Details</summary>
-              <p>{bannerNote}</p>
-            </details>
-          </>
-        )}
+        <span class="mm-banner-label">
+          <strong>MOURNE MADE CONCEPT</strong>
+          <span class="mm-banner-sep" aria-hidden="true">//</span>
+          <span>NOT LIVE SITE</span>
+          <span class="mm-banner-sep" aria-hidden="true">·</span>
+          <span>ILLUSTRATIVE IMAGERY</span>
+        </span>
       </div>
       <ConceptLinks name={businessName} town={town} />
     </aside>

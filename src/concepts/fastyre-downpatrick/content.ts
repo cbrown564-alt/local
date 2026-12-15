@@ -14,7 +14,7 @@ export const business = {
   emailHref: "mailto:enquiries@fastyre.co.uk",
   website: "https://www.fastyre.co.uk/",
   websiteLabel: "fastyre.co.uk",
-  hoursSummary: "Mon–Fri 9:00am – 5:00pm · Sat 9:00am – 12:00pm · Sun closed",
+  hoursSummary: "Mon–Fri 9:00am–5:00pm · Sat 9:00am–12:00pm · Sun closed",
 } as const;
 
 export const bayHighlights = [

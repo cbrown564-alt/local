@@ -20,14 +20,14 @@ export const specialisms = [
     label: "Engagement & Dress Rings",
     title: "Diamonds and coloured gemstones chosen in person",
     summary:
-      "Classic solitaire diamonds, halo settings and coloured gemstone dress rings curated in our St Patrick Square showroom since 1972.",
+      "Classic solitaire diamonds, halo settings and coloured gemstone dress rings chosen in our St Patrick Square showroom since 1972.",
   },
   {
     id: "wedding-bands",
     label: "Wedding & Eternity Bands",
     title: "Shaped bands crafted to sit flush against unusual rings",
     summary:
-      "Plain, Celtic, diamond-cut, patterned and shaped wedding bands — including bespoke fitted profiles contoured cleanly around intricate engagement settings.",
+      "Plain, Celtic, diamond-cut, patterned and shaped wedding bands, including bespoke fitted profiles contoured cleanly around intricate engagement settings.",
   },
   {
     id: "bespoke",
@@ -46,12 +46,12 @@ export const specialisms = [
 ] as const;
 
 export const openingHours = [
-  { day: "Monday", hours: "9:00am – 5:00pm" },
-  { day: "Tuesday", hours: "9:00am – 5:00pm" },
+  { day: "Monday", hours: "9:00am–5:00pm" },
+  { day: "Tuesday", hours: "9:00am–5:00pm" },
   { day: "Wednesday", hours: "Closed" },
-  { day: "Thursday", hours: "9:00am – 5:00pm" },
-  { day: "Friday", hours: "9:00am – 5:00pm" },
-  { day: "Saturday", hours: "9:00am – 5:00pm" },
+  { day: "Thursday", hours: "9:00am–5:00pm" },
+  { day: "Friday", hours: "9:00am–5:00pm" },
+  { day: "Saturday", hours: "9:00am–5:00pm" },
   { day: "Sunday", hours: "Closed" },
 ] as const;
 

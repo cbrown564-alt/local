@@ -28,7 +28,7 @@ export const venues = [
     name: "Bellini’s Bar",
     hours: "Thu 10am–9pm · Fri–Sat 9am–1am · Sun 10am–10pm",
     summary:
-      "Crafted cocktails — Bramble, Amaretto Sour, Espresso Martini and seasonal serves — alongside Steak & Sizzler Nights, Sunday Lunch and live tribute and music nights.",
+      "Crafted cocktails, Bramble, Amaretto Sour, Espresso Martini and seasonal serves, alongside Steak & Sizzler Nights, Sunday Lunch and live tribute and music nights.",
   },
   {
     id: "whistling-donkey",
@@ -44,7 +44,7 @@ export const venues = [
     name: "Renaissance & Bellagio Suites",
     hours: "150 to 400 guests · Licensed for civil ceremonies",
     summary:
-      "Tailored weddings and private events under one roof — Bellagio Suite for up to 150 guests and Renaissance Suite for up to 400, with Diamond (£52.95pp) and Diamond Plus (£66.95pp) packages.",
+      "Tailored weddings and private events under one roof: Bellagio Suite for up to 150 guests and Renaissance Suite for up to 400, with Diamond (£52.95pp) and Diamond Plus (£66.95pp) packages.",
   },
 ] as const;
 
@@ -63,13 +63,13 @@ export const routerSpaces = [
   },
   {
     id: "wedding-diamond",
-    label: "Wedding — Diamond Package (from £52.95pp)",
+    label: "Wedding: Diamond Package (from £52.95pp)",
     perHead: 52.95,
     note: "Includes tea/coffee & shortbread, Cava reception, table wine, meal & suite setup (Bellagio up to 150 / Renaissance up to 400).",
   },
   {
     id: "wedding-diamond-plus",
-    label: "Wedding — Diamond Plus (from £66.95pp)",
+    label: "Wedding: Diamond Plus (from £66.95pp)",
     perHead: 66.95,
     note: "Five-course silver-served dinner, champagne on arrival for the couple, fairylight backdrop, evening buffet & resident DJ.",
   },

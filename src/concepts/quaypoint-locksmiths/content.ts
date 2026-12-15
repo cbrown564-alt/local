@@ -14,7 +14,7 @@ export const business = {
   mobileHref: "tel:+447778762208",
   website: "https://quaypointsecurity.com/",
   websiteLabel: "quaypointsecurity.com",
-  hoursSummary: "Mon–Fri 9:00am – 5:30pm · Sat 9:00am – 1:00pm · Sun closed",
+  hoursSummary: "Mon–Fri 9:00am–5:30pm · Sat 9:00am–1:00pm · Sun closed",
 } as const;
 
 export const workshopHighlights = [
