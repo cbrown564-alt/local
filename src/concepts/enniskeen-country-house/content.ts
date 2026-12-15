@@ -1,5 +1,6 @@
+import { enniskeen } from "../hotel-enniskeen/content";
 export const business = {
-  name: "Enniskeen Country House Hotel",
+  name: enniskeen.name,
   shortName: "Enniskeen",
   builtEra: "Late 1890s",
   builder: "Robert W. Murray",
@@ -10,9 +11,9 @@ export const business = {
   postcode: "BT33 0LF",
   lat: 54.21914,
   lon: -5.90577,
-  phone: "028 4372 2392",
-  phoneHref: "tel:+442843722392",
-  email: "info@enniskeenhotel.com",
+  phone: enniskeen.phone,
+  phoneHref: enniskeen.phoneHref,
+  email: enniskeen.email,
   website: "https://enniskeenhotel.co.uk/",
 } as const;
 

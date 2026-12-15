@@ -1,7 +1,6 @@
 # Scopers: demand dossier
 
-**Rung 0** · no contact yet · concept `/concepts/scopers/` · case study
-`/transformations/scopers/` · one-sheet built (`pnpm print:onesheet scopers`),
+**Rung 0** · no contact yet · featured film `/films/scopers/` · illustrated site `/concepts/scopers/` · historical case study `/transformations/scopers/` · one-sheet built (`pnpm print:onesheet scopers`),
 QR chain verified
 
 ## What we know

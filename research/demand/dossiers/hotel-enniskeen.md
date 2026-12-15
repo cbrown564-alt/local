@@ -4,8 +4,7 @@
 `https://mournemade.co.uk/for/enniskeen-dysn/` (four pages, unlisted, noindex;
 source in `src/concepts/hotel-enniskeen/`) · the same pages in the hotel's
 current colours (royal blue #0000CC as the accent on white) at
-`https://mournemade.co.uk/for/enniskeen-dysn-blue/`, to show as an alternative · the public concept and case-study
-routes were taken down with the gallery and are not live · one-sheet (parked, outdated) and
+`https://mournemade.co.uk/for/enniskeen-dysn-blue/`, to show as an alternative · the gallery now uses the same four pages at `/concepts/enniskeen-country-house/`. The Wave 21 link `/for/enniskeen-house-w21c/` opens the hotel design. Its earlier layout remains at `/workbench/enniskeen-wave-21/` in development · one-sheet (parked, outdated) and
 written pitch in `research/concepts/hotel-enniskeen/enniskeen-pitch.md`
 
 ## What we know

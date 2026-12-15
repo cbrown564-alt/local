@@ -10,6 +10,51 @@ outside `src/`, and `tsconfig.json` excludes it.
   reason on each card. Open it in a browser; it's self-contained.
 - `concepts/<slug>/`: the 64 archived packs.
 
+## Returned to the gallery
+
+On 15 December 2026 these 40 archived slugs also had current gallery routes. The September verdicts describe the archive date. Use the [current portfolio](../src/site/data/portfolio.json) for today's collection. Never restore a snapshot over an active pack.
+
+- bardan-cottage
+- bear-necessities
+- bettys-butters
+- binghams-menswear
+- black-box-donuts
+- bonnys
+- brunels
+- bsw-autohouse
+- cafe-67
+- castle-farm
+- chatterbox
+- clay-project
+- cookie-jar
+- cupla
+- dacara
+- dominic-mcinerney
+- douglas-cromie
+- dundrum-inn
+- dundrum-physio
+- first-4-floors
+- harbour-house
+- irelands-appliance-centre
+- joke-and-toy-shop
+- kd-hair
+- kelly-mcevoy-brown
+- kent-amusements
+- keown-nugent
+- marine-wellness
+- mccreadys-footwear
+- mourne-seafood-dundrum
+- newcastle-tennis-club
+- painted-earth
+- railway-street
+- savoy-cafe
+- shimna-cafe
+- shimna-taxis
+- stephen-morgan
+- stile-glass
+- terry-king
+- villa-vinci
+
 ## What each archived pack holds
 
 | Path | Was |

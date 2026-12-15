@@ -45,6 +45,17 @@ Where things live after the A→D restructure (31 July 2026).
 
 `README.md`, `AGENTS.md`, `PRODUCT.md`, `PLAN.md`, `PROSPECTS.md`
 
+## Business identities and designs
+
+A portfolio slug identifies one business across the gallery, portfolio, CRM Records and Studio collections. Keep that ID stable when changing the design. The gallery and outreach URLs can render the same source. Count that as one design.
+
+- [Designs](../src/site/data/designs.js) owns named alternatives, older source names and exceptional outreach routes. Ordinary businesses inherit one gallery design. The first public design opens from the gallery. The portfolio wall always opens the corresponding `/concepts/` route.
+- [Inventory](../tools/lib/design-inventory.mjs) joins the portfolio to the outreach routes and supplies CRM Records. The first outreach route remains the demonstration link. Preserve earlier routes for visit and correspondence attribution. CRM data never supplies public content.
+- Run `pnpm dev` and open [Compare designs](http://localhost:4321/workbench/designs/) to review alternatives at desktop and phone widths. Use the business links to share a comparison locally. Only gallery and featured entries may be linked from the public collection. Unlisted links are accessible to anyone with the URL. Studies are development only.
+- Before a new wave, [check for existing businesses](../research/demand/overture-enrichment.md). After changing routes, run `pnpm test`. Refresh affected tiles, share cards and private Studio players. The [CRM README](../apps/crm/README.md) covers the separate private build.
+
+On 15 December 2026 the four-page hotel design replaced Wave 21 to keep one source for rooms, dining and booking. Front Door replaced the shorter Montalto page because it covers the same visit and offers five onward journeys. Atlas leads Newry with the foot finder and detailed patient pages. The original Newry pitch retains its address. Scopers and NearyNógs lead with the films already on the homepage and offer their earlier sites from the same cards.
+
 ## Media URLs
 
 Shipped assets are served as:

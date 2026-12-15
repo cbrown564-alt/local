@@ -1,4 +1,8 @@
 ---
+import { variants, publicDesigns } from "../data/designs";
+const path = Astro.url.pathname;
+const id = Object.keys(variants).find(key => publicDesigns(key).some(d => path.startsWith(d.path)));
+const other = id && publicDesigns(id).find(d => !path.startsWith(d.path));
 interface Props { name: string; town: string; film?: boolean }
 const { name, town, film } = Astro.props;
 const claim = new URLSearchParams({ business: name, town, source: "concept" });
@@ -6,10 +10,22 @@ const similar = new URLSearchParams({ example: name, source: "gallery" });
 ---
 <div class:list={["studio-links", { film }]} role="navigation" aria-label="Mourne Made">
   <a href="/gallery/" target="_top" data-gallery-return>← Gallery</a>
+  {other && <a class="switch" href={other.path}>{other.name} ↗</a>}
   <a class="owner" target="_top" href={`/request/?${claim}`}>Own this business?</a>
   <a class="similar" target="_top" href={`/request/?${similar}`}>Get a design like this →</a>
 </div>
 <script>
+  // Carry the gallery filters through a design switch without exposing them to external links.
+  const filters = new URLSearchParams(location.search).get("gallery");
+  const gallery = filters?.startsWith("?") ? filters : "";
+  for (const link of document.querySelectorAll<HTMLAnchorElement>(".studio-links .switch")) {
+    const from = document.referrer && new URL(document.referrer);
+    const query = from && from.origin === location.origin && from.pathname === "/gallery/" ? from.search : gallery;
+    if (query) link.search = new URLSearchParams({gallery: query}).toString();
+  }
+  if (gallery) for (const link of document.querySelectorAll<HTMLAnchorElement>("[data-gallery-return]")) {
+    link.search = gallery;
+  }
   // Preserve the filtered URL, including when a concept opens in another tab.
   if (document.referrer) {
     const from = new URL(document.referrer);
@@ -27,13 +43,15 @@ const similar = new URLSearchParams({ example: name, source: "gallery" });
   }
 </script>
 <style>
-  .studio-links {display:flex;align-items:center;justify-content:space-between;gap:6px 16px;flex-wrap:wrap;color:white;font:700 14px/1.35 Arial,sans-serif;letter-spacing:normal;text-transform:none;text-align:left}
+  .studio-links {box-sizing:border-box;display:flex;align-items:center;justify-content:space-between;gap:6px 16px;flex-wrap:wrap;color:white;font:700 14px/1.35 Arial,sans-serif;letter-spacing:normal;text-transform:none;text-align:left}
   .studio-links.film {background:#132029;padding:6px 4vw;justify-content:center;gap:6px 3vw}
   .studio-links a {display:inline-flex;align-items:center;min-height:36px;font:inherit;color:white;text-decoration:underline;text-underline-offset:3px}
   .studio-links a.similar {padding:5px 10px;color:#132029;background:#ffe287;text-decoration:none}
   .studio-links a:focus-visible {outline:3px solid white;outline-offset:3px}
   @media(max-width:760px){
     .studio-links,.studio-links.film {width:100%;display:grid;grid-template-columns:auto auto;gap:0 10px;justify-content:space-between;font-size:13px}
+    .studio-links a.switch {grid-row:2;grid-column:2;justify-self:end}
+    .studio-links:has(.switch) a.owner {grid-column:1}
     .studio-links a.owner {grid-row:2;grid-column:1/-1;min-height:28px;justify-self:start}
     .studio-links a.similar {justify-self:end}
   }

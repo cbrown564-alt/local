@@ -28,6 +28,14 @@ there is no ten-business requirement. `wave` is an optional positive integer.
 The blank template intentionally needs real identity information before it
 can run. A social-platform domain alone is not an identity anchor.
 
+Run `pnpm check:businesses <prospects.json>` before scoring. The preparer runs this check too. It compares identifiers, names, domains, phone numbers, emails and postcodes against the current CRM import inventory, source aliases, archived concepts, earlier research, previous batches and the other candidates. A town alone never triggers a review. For manual CRM records, the standalone check accepts `--crm <local-profile-array.json>`. Keep that optional export outside the repository. Never copy private contacts into the batch.
+
+Review the reported matches. Add an `identity_review` object to each flagged business, with a reported `match`, a `decision` and a brief `reason`. Use `improve` for existing work, `alternative` for another design under the same business, `revisit` for archived work or `distinct` for a separate business. A shared switchboard or postcode can belong to several businesses. Keep the existing business ID when adding an alternative.
+
+```json
+{"identity_review":{"match":"enniskeen-country-house","decision":"alternative","reason":"The address matches the existing hotel. Compare its two colour schemes."}}
+```
+
 Populate `emails`, `phones` and `socials` with **everything already recorded
 for this business**, including earlier accepted enrichment. Check its dossier,
 shortlist, relevant concept facts and matching pipeline records. Put the

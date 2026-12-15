@@ -259,7 +259,7 @@ export const REQUEST_OPTIONS = [UNSURE, ...FEES.map((f) => f.option)];
 
 /* ---- The Atlas, built out as a five-page site --------------------------- */
 
-export const ATLAS_ROUTE = `${BASE_ROUTE}/atlas`;
+export const ATLAS_ROUTE = "/concepts/newry-foot-clinic";
 
 export type AtlasPage = "home" | "treatments" | "gait" | "team" | "visit";
 

@@ -40,8 +40,8 @@ export const bookin1 = {
   vouchers: "https://shop.bookin1.com/property/ecs/vouchers/list",
 };
 
-/** Shared privately with the hotel at an unlisted, noindex route (the same
- *  arrangement as Donard Veterinary); there is no public concept route. */
+/** Keep existing hotel demonstrations separate from gallery navigation. */
+export const galleryBase = "/concepts/enniskeen-country-house";
 export const base = "/for/enniskeen-dysn";
 
 /** The same four pages in the colours of the hotel's current website — its
@@ -50,7 +50,7 @@ export const base = "/for/enniskeen-dysn";
  *  so links stay inside whichever version is open. */
 export const blueBase = "/for/enniskeen-dysn-blue";
 export const baseFor = (pathname: string) =>
-  pathname.startsWith(`${blueBase}/`) ? blueBase : base;
+  pathname.startsWith(galleryBase + "/") ? galleryBase : pathname.startsWith(`${blueBase}/`) ? blueBase : base;
 
 /** Disclosed AI-generated imagery for the independent concept.
  *

@@ -164,7 +164,12 @@ if (wantTiles) {
       }
     } finally {
       if (browser) await browser.close();
-      server.kill("SIGTERM");
+      // On Windows the shell exits without its preview process, leaving the pipe open.
+      if (process.platform === "win32" && server.pid && server.exitCode === null) {
+        execFileSync("taskkill", ["/pid", String(server.pid), "/T", "/F"], { stdio: "ignore" });
+      } else {
+        server.kill("SIGTERM");
+      }
     }
   }
 }

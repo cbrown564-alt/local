@@ -84,6 +84,10 @@ def main() -> int:
     try:
         raw = args.prospects.read_bytes()
         result = validate_prospects(json.loads(raw))
+        checker = Path('tools/check/check-businesses.mjs')
+        if (args.repo / checker).is_file():
+            subprocess.run(['node', str(checker), str(args.prospects.resolve())],
+                           cwd=args.repo, check=True)
         commit = subprocess.check_output(
             ['git', 'rev-parse', '--verify', '--end-of-options', args.ref + '^{commit}'],
             cwd=args.repo, text=True, stderr=subprocess.PIPE).strip()

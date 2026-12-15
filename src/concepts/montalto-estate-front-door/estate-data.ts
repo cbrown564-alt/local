@@ -4,7 +4,7 @@
 
 import type { GlyphName } from "./glyphs";
 
-export const BASE_ROUTE = "/for/montalto-estate-front-door";
+export const BASE_ROUTE = "/concepts/montalto-estate";
 export const MEDIA_BASE = "/media/concepts/montalto-estate-front-door";
 
 export const ESTATE_CONTACT = {

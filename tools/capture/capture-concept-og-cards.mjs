@@ -21,7 +21,9 @@ fs.mkdirSync(OUT_DIR, { recursive: true });
 const forceAll = process.argv.includes("--all");
 const ogSrc = fs.readFileSync("src/site/data/og-images.ts", "utf8");
 const cardSlugs = [...ogSrc.matchAll(/"([a-z0-9-]+)":\s*"\/media\/og\/[a-z0-9-]+\.jpg"/g)].map((m) => m[1]);
-const toCapture = forceAll
+const requested = process.argv.slice(2).filter(arg => !arg.startsWith("--"));
+for (const slug of requested) if (!cardSlugs.includes(slug)) throw Error("Unknown card " + slug);
+const toCapture = requested.length ? requested : forceAll
   ? cardSlugs
   : cardSlugs.filter((slug) => !fs.existsSync(path.join(OUT_DIR, `${slug}.jpg`)));
 

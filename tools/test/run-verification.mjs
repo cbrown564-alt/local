@@ -37,6 +37,7 @@ const run = (args) =>
 // cleared; `test:public-boundary` still guards deploy boundaries and broken
 // src/ -> public/ references on every run.
 const suites = [
+  ["test:designs"],
   ["test:request"],
   ["test:guest-voice"],
   ["test:craft"],
