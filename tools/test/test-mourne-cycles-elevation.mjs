@@ -40,7 +40,7 @@ const caseStudyPath = path.join(
   "index.html",
 );
 
-for (const file of [...Object.values(pages), caseStudyPath]) {
+for (const file of Object.values(pages)) {
   if (!existsSync(file)) {
     console.error(`Missing ${path.relative(projectRoot, file)} — run \`pnpm build\` first.`);
     process.exit(1);
@@ -73,7 +73,11 @@ const load = (file) => {
 const docs = Object.fromEntries(
   Object.entries(pages).map(([name, file]) => [name, load(file)]),
 );
-const caseStudy = load(caseStudyPath);
+// The studio now redirects the transformations index to the homepage.
+// Check the retained case study record until detail routes are built again.
+const caseStudy = existsSync(caseStudyPath) ? load(caseStudyPath) : null;
+const record = (await import("../../src/site/data/transformation-details.ts"))
+  .transformationDetails["mourne-cycles"];
 
 /* Completeness: six real routes, no placeholders, nav resolves. */
 const navHrefs = [
@@ -103,7 +107,22 @@ check(
   docs.home.flat.includes("mc-kin-char") && docs.home.flat.includes("mc-kin-word"),
 );
 check(
-  "generated rider hero video ships with its poster",
+  "layered cover discloses generated imagery",
+  docs.home.text.includes("AI-generated imagery") &&
+    ["forest", "rider", "bracken"].every((layer) =>
+      docs.home.markup.includes(`/media/concepts/mourne-cycles/${layer}.webp`)),
+);
+for (const kind of ["mountain", "road", "electric"]) {
+  const id = `bike-${kind}`;
+  check(
+    `showroom offers ${kind} and links to the matching range`,
+    docs.home.markup.includes(`value="${id}"`) &&
+      docs.home.markup.includes(`href="/concepts/mourne-cycles/bikes/#${id}"`) &&
+      docs.bikes.markup.includes(`id="${id}"`),
+  );
+}
+check(
+  "trail video ships with its poster",
   docs.home.flat.includes("mourne-cycles-hero.webm") &&
     docs.home.flat.includes("mourne-cycles-hero.mp4") &&
     docs.home.flat.includes("mourne-cycles-hero-video-source.png"),
@@ -157,15 +176,17 @@ check(
 /* Case study: stale era wording gone, new honesty recorded. */
 check(
   "case study no longer describes the Trek trail hero",
-  !caseStudy.text.includes("Trek trail hero"),
+  !(caseStudy?.text ?? JSON.stringify(record)).includes("Trek trail hero"),
 );
 check(
   "case study records the SRTM-derived ridgeline",
-  caseStudy.text.includes("SRTM"),
+  (caseStudy?.text ?? record.sourceHtml).includes("SRTM"),
 );
 check(
   "case study links at least one concept route",
-  caseStudy.flat.includes('href="/concepts/mourne-cycles/"'),
+  caseStudy
+    ? caseStudy.flat.includes('href="/concepts/mourne-cycles/"')
+    : record.conceptHref === "/concepts/mourne-cycles/",
 );
 
 /* Ownership gate: public record, but unverified in the dataset — no names. */

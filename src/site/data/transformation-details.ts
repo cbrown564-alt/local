@@ -245,7 +245,7 @@ export const transformationDetails = {
       "beforePoster": "/media/concepts/mourne-cycles/mourne-cycles-before.jpg",
       "afterPoster": "/media/concepts/mourne-cycles/mourne-cycles-after.jpg",
       "beforeAlt": "Ten-second visit to Mourne Cycles' current website — the logo collage of brand marks and cut-out bikes, a scroll through the page and a showroom hover",
-      "afterAlt": "Ten-second visit to the Mourne Cycles concept — the kinetic Mourne Cycles opening riding in over a generated trail plate, a scroll down through the terrain-mapped range rail and the electric, road and mountain bike panels, and back up to the hero"
+      "afterAlt": "Ten-second visit to the Mourne Cycles concept — a mountain biker jumping over a forest trail, the bike selector and a return to the opening screen"
     },
     "secondSurfacesHtml": [
       "<section class=\"second-surface\">\n    <div class=\"shell\">\n      <div class=\"second-surface-intro\">\n        <div>\n          <p class=\"second-surface-label\">The workshop</p>\n          <h2>The thin loop, kept honest.</h2>\n        </div>\n        <p>\n          The service desk gets the page a working shop deserves: tiers a rider can self-select from, the day's stand tickets beside them (illustrative, labelled as such), and a booking path that carries the service and the day into a composed email — the shop still confirms every slot.\n          <a class=\"text-link\" href=\"/concepts/mourne-cycles/workshop/\">Open the live concept <span aria-hidden=\"true\">→</span></a>\n        </p>\n      </div>\n      <div class=\"second-surface-frame\">\n        <img\n          src=\"/media/concepts/mourne-cycles/mourne-cycles-workshop-after.jpg\"\n          alt=\"The Mourne Cycles workshop concept page: service tiers beside the day's stand tickets — a bottom bracket creak, two puncture repairs and a full mountain-bike service — under the Get your bike checked heading\"\n        />\n      </div>\n      <p class=\"second-surface-caption\">\n        Workshop — <a href=\"/concepts/mourne-cycles/workshop/\">mourne-cycles/workshop/</a> · capture at 1265 × 710\n      </p>\n    </div>\n  </section>",
@@ -257,7 +257,7 @@ export const transformationDetails = {
       {
         "title": "Put the shop's name over the door",
         "body": "The captured screen gives most of its space to supplier brands: Trek, Bontrager, Shimano and bike cut-outs. The shop's own name sits small in the header.",
-        "change": "Mourne Cycles and its own words — local since 2002, one of Northern Ireland's premier local bike shops — take the opening screen. Trek and the component brands become one confident line in the story."
+        "change": "The shop’s name fills the forest beside a rider in mid-air. Riders can book a service or find a hire bike straight from the opening screen."
       },
       {
         "title": "Give the workshop a way to book",
