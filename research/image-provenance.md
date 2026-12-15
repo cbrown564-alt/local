@@ -4221,3 +4221,72 @@ Generated with Gemini Nano Banana 3 via the Nano Banana Parallax skill. The 3840
 - `public/media/concepts/mourne-cycles/rider.webp` — airborne mountain biker in a red jersey.
 - `public/media/concepts/mourne-cycles/bracken.webp` — foreground bracken and pine branches.
 - Derived concept captures in `public/media/concepts/mourne-cycles/mourne-cycles-after.jpg`, `mourne-cycles-after-1265.webp`, `mourne-cycles-after-640.webp`, `mourne-cycles-after.mp4`, `mourne-cycles-after.webm`, `public/media/portfolio/mourne-cycles.webp` and `public/media/og/mourne-cycles.jpg` with its 640 and 1265 WebP versions.
+
+## Belfast arts, wave 26 · 15 December 2026
+
+Original digital illustrations drawn with SVG geometry, seeded texture and Sharp. No venue photography, artist works or production stills used. The visible footer and image alternatives identify the medium. The shell labels the imagery illustrative. Cards and tiles reproduce these designs.
+
+### Golden Thread Gallery
+
+Folded amber ribbon turning in space and Blue paper folds
+
+- `public/media/concepts/golden-thread-gallery/detail-1265.webp`
+- `public/media/concepts/golden-thread-gallery/detail-640.webp`
+- `public/media/concepts/golden-thread-gallery/detail.webp`
+- `public/media/concepts/golden-thread-gallery/poster-1265.webp`
+- `public/media/concepts/golden-thread-gallery/poster-640.webp`
+- `public/media/concepts/golden-thread-gallery/poster.webp`
+- `public/media/og/golden-thread-gallery.jpg`
+- `public/media/portfolio/golden-thread-gallery.webp`
+
+### Beat Carnival
+
+Samba drum and crossed beaters and A fan of carnival feathers
+
+- `public/media/concepts/beat-carnival/detail-1265.webp`
+- `public/media/concepts/beat-carnival/detail-640.webp`
+- `public/media/concepts/beat-carnival/detail.webp`
+- `public/media/concepts/beat-carnival/poster-1265.webp`
+- `public/media/concepts/beat-carnival/poster-640.webp`
+- `public/media/concepts/beat-carnival/poster.webp`
+- `public/media/og/beat-carnival.jpg`
+- `public/media/portfolio/beat-carnival.webp`
+
+### Northern Ireland Opera
+
+A scarlet flower on a black stage and Piano keys arranged in a ring
+
+- `public/media/concepts/ni-opera/detail-1265.webp`
+- `public/media/concepts/ni-opera/detail-640.webp`
+- `public/media/concepts/ni-opera/detail.webp`
+- `public/media/concepts/ni-opera/poster-1265.webp`
+- `public/media/concepts/ni-opera/poster-640.webp`
+- `public/media/concepts/ni-opera/poster.webp`
+- `public/media/og/ni-opera.jpg`
+- `public/media/portfolio/ni-opera.webp`
+
+### Accidental Theatre
+
+Vintage microphone under a lime spotlight and Striped television screen with a play symbol
+
+- `public/media/concepts/accidental-theatre/detail-1265.webp`
+- `public/media/concepts/accidental-theatre/detail-640.webp`
+- `public/media/concepts/accidental-theatre/detail.webp`
+- `public/media/concepts/accidental-theatre/poster-1265.webp`
+- `public/media/concepts/accidental-theatre/poster-640.webp`
+- `public/media/concepts/accidental-theatre/poster.webp`
+- `public/media/og/accidental-theatre.jpg`
+- `public/media/portfolio/accidental-theatre.webp`
+
+### Outburst Arts
+
+A wide eye in a pink starburst and Three overlapping zines
+
+- `public/media/concepts/outburst-arts/detail-1265.webp`
+- `public/media/concepts/outburst-arts/detail-640.webp`
+- `public/media/concepts/outburst-arts/detail.webp`
+- `public/media/concepts/outburst-arts/poster-1265.webp`
+- `public/media/concepts/outburst-arts/poster-640.webp`
+- `public/media/concepts/outburst-arts/poster.webp`
+- `public/media/og/outburst-arts.jpg`
+- `public/media/portfolio/outburst-arts.webp`

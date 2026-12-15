@@ -1,0 +1,93 @@
+---
+import "../../site/styles/global.css";
+import ConceptLayout from "../_shell/ConceptLayout.astro";
+import Print from "../_shell/Print.astro";
+import "../_shell/prints.css";
+import "./styles.css";
+import { site, email, works } from "./content";
+const slug = "outburst-arts";
+---
+
+<ConceptLayout
+  title="Outburst Arts — Belfast"
+  slug={slug}
+  businessName="Outburst Arts"
+  town="Belfast"
+  bodyClass="concept-page prints out"
+  fontHref="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&display=swap"
+>
+  <header class="rail">
+    <a class="brand" href="#">
+      OUTBURST ✷ ARTS
+    </a>
+    <nav>
+      <a href={site + "about-contact/"}>About us ↗</a>
+      <a href="#index">Explore ↓</a>
+    </nav>
+  </header>
+  <main>
+    <section class="poster">
+      <div>
+        <Print slug={slug} alt="A wide eye in a pink starburst" />
+      </div>
+      <h1>
+        Queer
+        <br />
+        arts in
+        <br />
+        <span>Belfast</span>
+      </h1>
+      <a class="action" href="#index">
+        Explore the programme ↓
+      </a>
+    </section>
+    <section class="rail band flow" id="index">
+      <h2>What’s on your mind?</h2>
+      <div class="filters" role="group" aria-label="Filter by interest">
+        {["All", ...works.map((w) => w[0])].map((label, i) => (
+          <button type="button" aria-pressed={i === 0}>
+            {label}
+          </button>
+        ))}
+      </div>
+      <div aria-live="polite">
+        {works.map(([category, title, text, link, url]) => (
+          <article>
+            <span class="label">{category}</span>
+            <div>
+              <h3>{title}</h3>
+              <p>{text}</p>
+            </div>
+            <a href={site + url}>{link} ↗</a>
+          </article>
+        ))}
+      </div>
+    </section>
+    <section class="zine">
+      <Print slug={slug} alt="Three overlapping zines" detail />
+      <div class="rail flow">
+        <h2>Stock catflap</h2>
+        <p>
+          Run a bookshop, gallery or community space? Tell us where you are and how many copies you’d like.
+        </p>
+        <a href={"mailto:" + email + "?subject=Stocking%20catflap"}>Get in touch ↗</a>
+      </div>
+    </section>
+  </main>
+  <script>
+    const filters = document.querySelectorAll("#index button");
+    filters.forEach((button, index) =>
+      button.addEventListener("click", () => {
+        filters.forEach((item, i) => item.setAttribute("aria-pressed", String(i === index)));
+        document
+          .querySelectorAll<HTMLElement>("#index article")
+          .forEach((row, i) => (row.hidden = index > 0 && i !== index - 1));
+      }),
+    );
+  </script>
+  <footer class="rail">
+    <strong>Outburst Arts · Belfast</strong>
+    <a href={"mailto:" + email}>{email}</a>
+    <small>Original digital illustrations</small>
+  </footer>
+</ConceptLayout>

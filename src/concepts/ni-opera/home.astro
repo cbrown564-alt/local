@@ -1,0 +1,70 @@
+---
+import "../../site/styles/global.css";
+import ConceptLayout from "../_shell/ConceptLayout.astro";
+import Print from "../_shell/Print.astro";
+import "../_shell/prints.css";
+import "./styles.css";
+import { site, email, music } from "./content";
+const slug = "ni-opera";
+---
+
+<ConceptLayout
+  title="Northern Ireland Opera — Belfast"
+  slug={slug}
+  businessName="Northern Ireland Opera"
+  town="Belfast"
+  bodyClass="concept-page prints nio"
+  fontHref="https://fonts.googleapis.com/css2?family=Bodoni+Moda:opsz,wght@6..96,400;6..96,600&display=swap"
+>
+  <header class="rail">
+    <a class="word" href="#">
+      Northern Ireland Opera
+    </a>
+    <nav>
+      <a href="#listen">Listening guide</a>
+      <a href={site + "whats-on/"}>What’s on ↗</a>
+    </nav>
+  </header>
+  <main>
+    <section class="curtain">
+      <Print slug={slug} alt="A scarlet flower on a black stage" />
+      <div class="rail">
+        <p class="label">From the archive &nbsp; / &nbsp; September 2026</p>
+        <h1>Carmen</h1>
+        <p class="composer">Georges Bizet</p>
+        <p>Grand Opera House, Belfast</p>
+        <a class="action" href="#listen">
+          Inside the music ↓
+        </a>
+      </div>
+    </section>
+    <section class="rail band" id="listen">
+      <p class="label">A listening guide</p>
+      <h2>Three moments in Carmen</h2>
+      <div class="score">
+        {music.map(([piece, title, body], i) => (
+          <details name="music" open={i === 0}>
+            <summary>
+              0{i + 1} &nbsp; {piece}
+            </summary>
+            <h3>{title}</h3>
+            <p>{body}</p>
+          </details>
+        ))}
+      </div>
+    </section>
+    <section class="season">
+      <Print slug={slug} alt="Piano keys arranged in a ring" detail />
+      <div class="rail flow">
+        <h2>Join us again</h2>
+        <p>From a morning recital to a full evening at the opera, find your next performance.</p>
+        <a href={site + "performances/calendar-of-events/"}>Performance calendar ↗</a>
+      </div>
+    </section>
+  </main>
+  <footer class="rail">
+    <strong>Northern Ireland Opera · Belfast</strong>
+    <a href={"mailto:" + email}>{email}</a>
+    <small>Original digital illustrations</small>
+  </footer>
+</ConceptLayout>

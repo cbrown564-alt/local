@@ -1,0 +1,99 @@
+---
+import "../../site/styles/global.css";
+import ConceptLayout from "../_shell/ConceptLayout.astro";
+import Print from "../_shell/Print.astro";
+import "../_shell/prints.css";
+import "./styles.css";
+import { site, email, channels } from "./content";
+const slug = "accidental-theatre";
+---
+
+<ConceptLayout
+  title="Accidental Theatre — Belfast"
+  slug={slug}
+  businessName="Accidental Theatre"
+  town="Belfast"
+  bodyClass="concept-page prints acc"
+  fontHref="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@700;900&display=swap"
+>
+  <header class="rail">
+    <a href="#" class="logo">
+      ✳ Accidental Theatre
+    </a>
+    <nav>
+      <a href="#building">Find us</a>
+      <a href={site + "whats-on"}>What’s on ↗</a>
+    </nav>
+  </header>
+  <main class="rail">
+    <section class="bill">
+      <h1>
+        On stage<span> / </span>On air
+      </h1>
+      <div class="broadcast">
+        <Print slug={slug} alt="Vintage microphone under a lime spotlight" />
+        <div class="flow">
+          <p class="label">Open mic &nbsp; / &nbsp; Belfast</p>
+          <h2>Cosmic Jam</h2>
+          <p>
+            Bring an act or come to listen. We’ve got the backline and the mics. Performers need one performer
+            ticket per act.
+          </p>
+          <a class="action" href={site + "whats-on"}>
+            Find the next jam ↗
+          </a>
+        </div>
+      </div>
+    </section>
+    <section class="band" id="watch">
+      <h2>How are you watching?</h2>
+      <div role="group" aria-label="Where to watch">
+        {channels.map(([label], i) => (
+          <button type="button" aria-pressed={i === 0}>
+            {label}
+          </button>
+        ))}
+      </div>
+      <div aria-live="polite">
+        {channels.map(([, title, body, link, path], i) => (
+          <article hidden={i !== 0} class="flow">
+            <h3>{title}</h3>
+            <p>{body}</p>
+            <a href={site + path}>{link} ↗</a>
+          </article>
+        ))}
+      </div>
+    </section>
+    <section class="broadcast" id="building">
+      <div class="flow">
+        <h2>Find us</h2>
+        <p>
+          12–13 Shaftesbury Square
+          <br />
+          Belfast BT2 7DB
+        </p>
+        <p>Coming by train? Get off at Botanic. Our platform lift serves all floors.</p>
+        <a href={site + "find-us"}>Travel & access ↗</a>
+      </div>
+      <a href={site + "on-air"} aria-label="Browse online shows">
+        <Print slug={slug} alt="Striped television screen with a play symbol" detail />
+      </a>
+    </section>
+  </main>
+  <script>
+    const switches = document.querySelectorAll("#watch button");
+    switches.forEach((button, index) =>
+      button.addEventListener("click", () => {
+        switches.forEach((item, i) => item.setAttribute("aria-pressed", String(i === index)));
+        document
+          .querySelectorAll<HTMLElement>("#watch article")
+          .forEach((panel, i) => (panel.hidden = i !== index));
+      }),
+    );
+  </script>
+  <footer class="rail">
+    <strong>Accidental Theatre · Belfast</strong>
+    <a href={"mailto:" + email}>{email}</a>
+    <small>Original digital illustrations</small>
+  </footer>
+</ConceptLayout>
