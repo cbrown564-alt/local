@@ -1,0 +1,77 @@
+---
+import "../../site/styles/global.css";
+import ConceptLayout from "../_shell/ConceptLayout.astro";
+import Print from "../_shell/Print.astro";
+import "../_shell/prints.css";
+import "./styles.css";
+import { site, email, groups } from "./content";
+const slug = "beat-carnival";
+---
+
+<ConceptLayout
+  title="Beat Carnival — Belfast"
+  slug={slug}
+  businessName="Beat Carnival"
+  town="Belfast"
+  bodyClass="concept-page prints beat"
+  fontHref="https://fonts.googleapis.com/css2?family=Archivo+Black&display=swap"
+>
+  <header class="rail">
+    <a href="#" class="logo">
+      ✹ BEAT CARNIVAL
+    </a>
+    <nav>
+      <a href="#centre">The centre</a>
+      <a href={site + "hire-us/"}>Hire us ↗</a>
+    </nav>
+  </header>
+  <main>
+    <section class="parade">
+      <Print slug={slug} alt="Samba drum and crossed beaters" />
+      <div>
+        <p class="label">Belfast · Carnival arts</p>
+        <h1>
+          Make
+          <br />
+          some
+          <br />
+          <mark>noise!</mark>
+        </h1>
+        <a class="action" href="#join">
+          Join in ↓
+        </a>
+      </div>
+    </section>
+    <section class="band rail flow" id="join">
+      <h2>Find your beat</h2>
+      <div class="choices">
+        {groups.map(([label, title, text], i) => (
+          <details name="group" open={i === 0}>
+            <summary>{label}</summary>
+            <div>
+              <h3>{title}</h3>
+              <p>{text}</p>
+              <a href={"mailto:" + email + "?subject=" + encodeURIComponent(label + " enquiry")}>
+                Ask about {label.toLowerCase()} ↗
+              </a>
+            </div>
+          </details>
+        ))}
+      </div>
+    </section>
+    <section id="centre">
+      <Print slug={slug} alt="A fan of carnival feathers" detail />
+      <div class="rail flow">
+        <h2>Beat Carnival Centre</h2>
+        <p>11–47 Boyd Street, Belfast BT13 2GU</p>
+        <p>Give us a ring before you come over.</p>
+        <a href="tel:+442890434767">028 9043 4767</a>
+      </div>
+    </section>
+  </main>
+  <footer class="rail">
+    <strong>Beat Carnival · Belfast</strong>
+    <a href={"mailto:" + email}>{email}</a>
+    <small>Original digital illustrations</small>
+  </footer>
+</ConceptLayout>

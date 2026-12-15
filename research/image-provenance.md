@@ -4221,3 +4221,90 @@ Generated with Gemini Nano Banana 3 via the Nano Banana Parallax skill. The 3840
 - `public/media/concepts/mourne-cycles/rider.webp` — airborne mountain biker in a red jersey.
 - `public/media/concepts/mourne-cycles/bracken.webp` — foreground bracken and pine branches.
 - Derived concept captures in `public/media/concepts/mourne-cycles/mourne-cycles-after.jpg`, `mourne-cycles-after-1265.webp`, `mourne-cycles-after-640.webp`, `mourne-cycles-after.mp4`, `mourne-cycles-after.webm`, `public/media/portfolio/mourne-cycles.webp` and `public/media/og/mourne-cycles.jpg` with its 640 and 1265 WebP versions.
+
+## September 2026 concept refresh · 15 December 2026
+
+Fresh bespoke editorial photography (`1600×900` 16:9 heroes and `1400×933` 3:2 supporting plates — three distinct scenes per concept, zero text/signage/watermarks) generated with Gemini Nano Banana to replace inline SVG illustrations and flat-vector storefront drawings across twelve September 2026 concepts, encoded as JPEG masters with `1265w` and `640w` WebP derivatives. Each concept carries AI-generated image disclosure in the `ConceptLayout` banner alongside descriptive `alt` attributes. No business-supplied photographs, logos or endorsements; illustrative scenes only — replace with approved photography before any client use. Share cards and portfolio wall tiles are browser captures of the refreshed designs.
+
+- Avoca Hotel — Twilight promenade lounge view over the Irish Sea and Mourne silhouette; coastal king bedroom overlooking Dundrum Bay; Wild Hare bar and stone beer garden at dusk. `public/media/concepts/avoca-hotel/avoca-hotel-hero-promenade.jpg`, `public/media/concepts/avoca-hotel/avoca-hotel-hero-promenade-1265.webp`, `public/media/concepts/avoca-hotel/avoca-hotel-hero-promenade-640.webp`, `public/media/concepts/avoca-hotel/avoca-hotel-seaview-room.jpg`, `public/media/concepts/avoca-hotel/avoca-hotel-seaview-room-1265.webp`, `public/media/concepts/avoca-hotel/avoca-hotel-seaview-room-640.webp`, `public/media/concepts/avoca-hotel/avoca-hotel-wild-hare.jpg`, `public/media/concepts/avoca-hotel/avoca-hotel-wild-hare-1265.webp`, `public/media/concepts/avoca-hotel/avoca-hotel-wild-hare-640.webp`, `public/media/og/avoca-hotel.jpg`, `public/media/portfolio/avoca-hotel.webp`.
+- Bardan Cottage — Sunlit residential day care house lounge opening onto a green garden; oak dining room table laid for home-cooked lunch; accessible waist-high timber raised flower beds beside a level garden path. `public/media/concepts/bardan-cottage/bardan-cottage-hero-house.jpg`, `public/media/concepts/bardan-cottage/bardan-cottage-hero-house-1265.webp`, `public/media/concepts/bardan-cottage/bardan-cottage-hero-house-640.webp`, `public/media/concepts/bardan-cottage/bardan-cottage-dining-table.jpg`, `public/media/concepts/bardan-cottage/bardan-cottage-dining-table-1265.webp`, `public/media/concepts/bardan-cottage/bardan-cottage-dining-table-640.webp`, `public/media/concepts/bardan-cottage/bardan-cottage-raised-garden.jpg`, `public/media/concepts/bardan-cottage/bardan-cottage-raised-garden-1265.webp`, `public/media/concepts/bardan-cottage/bardan-cottage-raised-garden-640.webp`, `public/media/og/bardan-cottage.jpg`, `public/media/portfolio/bardan-cottage.webp`.
+- Black Box Donuts — Open matte-black box of glazed artisanal brioche donuts on dark obsidian slate; six cream-filled chocolate-dipped Donnollis on dark stoneware; glossy dark chocolate glaze poured over golden donuts on a bakery cooling rack. `public/media/concepts/black-box-donuts/black-box-donuts-hero-box.jpg`, `public/media/concepts/black-box-donuts/black-box-donuts-hero-box-1265.webp`, `public/media/concepts/black-box-donuts/black-box-donuts-hero-box-640.webp`, `public/media/concepts/black-box-donuts/black-box-donuts-donnollis.jpg`, `public/media/concepts/black-box-donuts/black-box-donuts-donnollis-1265.webp`, `public/media/concepts/black-box-donuts/black-box-donuts-donnollis-640.webp`, `public/media/concepts/black-box-donuts/black-box-donuts-bakery-glaze.jpg`, `public/media/concepts/black-box-donuts/black-box-donuts-bakery-glaze-1265.webp`, `public/media/concepts/black-box-donuts/black-box-donuts-bakery-glaze-640.webp`, `public/media/og/black-box-donuts.jpg`, `public/media/portfolio/black-box-donuts.webp`.
+- Brunel's — Nocturnal fine-dining plate of seared Irish Sea fish with wild herbs and sea-buckthorn emulsion; wild County Down chanterelles, sea buckthorn and samphire on dark Mourne slate; intimate timber-panelled evening dining room. `public/media/concepts/brunels/brunels-hero-dining.jpg`, `public/media/concepts/brunels/brunels-hero-dining-1265.webp`, `public/media/concepts/brunels/brunels-hero-dining-640.webp`, `public/media/concepts/brunels/brunels-foraged-larder.jpg`, `public/media/concepts/brunels/brunels-foraged-larder-1265.webp`, `public/media/concepts/brunels/brunels-foraged-larder-640.webp`, `public/media/concepts/brunels/brunels-dining-room.jpg`, `public/media/concepts/brunels/brunels-dining-room-1265.webp`, `public/media/concepts/brunels/brunels-dining-room-640.webp`, `public/media/og/brunels.jpg`, `public/media/portfolio/brunels.webp`.
+- BSW Autohouse — Spotless modern automotive service bay with hydraulic lift and steel tool chests; precision wheel alignment gear, stacked tyres and torque wrenches; diagnostic tablet, pressure gauge and workshop keys on brushed steel. `public/media/concepts/bsw-autohouse/bsw-autohouse-hero-bay.jpg`, `public/media/concepts/bsw-autohouse/bsw-autohouse-hero-bay-1265.webp`, `public/media/concepts/bsw-autohouse/bsw-autohouse-hero-bay-640.webp`, `public/media/concepts/bsw-autohouse/bsw-autohouse-alignment.jpg`, `public/media/concepts/bsw-autohouse/bsw-autohouse-alignment-1265.webp`, `public/media/concepts/bsw-autohouse/bsw-autohouse-alignment-640.webp`, `public/media/concepts/bsw-autohouse/bsw-autohouse-diagnostics.jpg`, `public/media/concepts/bsw-autohouse/bsw-autohouse-diagnostics-1265.webp`, `public/media/concepts/bsw-autohouse/bsw-autohouse-diagnostics-640.webp`, `public/media/og/bsw-autohouse.jpg`, `public/media/portfolio/bsw-autohouse.webp`.
+- Dacara Guesthouse — Morning light through white-painted Victorian bay windows looking across Dundrum Bay; bright Victorian seaside double ensuite bedroom; sunlit traditional cooked Irish breakfast with soda and wheaten farls. `public/media/concepts/dacara/dacara-hero-bay-window.jpg`, `public/media/concepts/dacara/dacara-hero-bay-window-1265.webp`, `public/media/concepts/dacara/dacara-hero-bay-window-640.webp`, `public/media/concepts/dacara/dacara-bedroom-suite.jpg`, `public/media/concepts/dacara/dacara-bedroom-suite-1265.webp`, `public/media/concepts/dacara/dacara-bedroom-suite-640.webp`, `public/media/concepts/dacara/dacara-irish-breakfast.jpg`, `public/media/concepts/dacara/dacara-irish-breakfast-1265.webp`, `public/media/concepts/dacara/dacara-irish-breakfast-640.webp`, `public/media/og/dacara.jpg`, `public/media/portfolio/dacara.webp`.
+- Dundrum Physio — Sunlit contemporary physiotherapy clinic room looking toward County Down hills (replacing earlier flat-vector illustration); quiet oak-cabinet treatment room with sage towels; overhead birch desk with notebook and resistance bands. `public/media/concepts/dundrum-physio/dundrum-physio-hero-parterre.jpg`, `public/media/concepts/dundrum-physio/dundrum-physio-hero-parterre-1265.webp`, `public/media/concepts/dundrum-physio/dundrum-physio-hero-parterre-640.webp`, `public/media/concepts/dundrum-physio/dundrum-physio-treatment-room.jpg`, `public/media/concepts/dundrum-physio/dundrum-physio-treatment-room-1265.webp`, `public/media/concepts/dundrum-physio/dundrum-physio-treatment-room-640.webp`, `public/media/concepts/dundrum-physio/dundrum-physio-session-note.jpg`, `public/media/concepts/dundrum-physio/dundrum-physio-session-note-1265.webp`, `public/media/concepts/dundrum-physio/dundrum-physio-session-note-640.webp`, `public/media/og/dundrum-physio.jpg`, `public/media/portfolio/dundrum-physio.webp`.
+- The Joke & Toy Shop — Sunlit traditional seaside joke and toy shop shelves (replacing earlier flat-vector illustration); warm timber shelves of trick boxes, disguise glasses and party masks; colourful rails of fancy dress costumes and carnival hats. `public/media/concepts/joke-and-toy-shop/joke-and-toy-shop-hero-promenade.jpg`, `public/media/concepts/joke-and-toy-shop/joke-and-toy-shop-hero-promenade-1265.webp`, `public/media/concepts/joke-and-toy-shop/joke-and-toy-shop-hero-promenade-640.webp`, `public/media/concepts/joke-and-toy-shop/joke-and-toy-shop-jokes-masks.jpg`, `public/media/concepts/joke-and-toy-shop/joke-and-toy-shop-jokes-masks-1265.webp`, `public/media/concepts/joke-and-toy-shop/joke-and-toy-shop-jokes-masks-640.webp`, `public/media/concepts/joke-and-toy-shop/joke-and-toy-shop-fancy-dress.jpg`, `public/media/concepts/joke-and-toy-shop/joke-and-toy-shop-fancy-dress-1265.webp`, `public/media/concepts/joke-and-toy-shop/joke-and-toy-shop-fancy-dress-640.webp`, `public/media/og/joke-and-toy-shop.jpg`, `public/media/portfolio/joke-and-toy-shop.webp`.
+- KD Hair — Atmospheric boutique hair salon interior with arched brass mirror and matte-black styling chair (replacing earlier flat-vector illustration); sunlit styling station with shears and boar-bristle brushes; glossy hair colour swatches beside dark stoneware mixing bowls. `public/media/concepts/kd-hair/kd-hair-hero-mourne-rise.jpg`, `public/media/concepts/kd-hair/kd-hair-hero-mourne-rise-1265.webp`, `public/media/concepts/kd-hair/kd-hair-hero-mourne-rise-640.webp`, `public/media/concepts/kd-hair/kd-hair-salon-chair.jpg`, `public/media/concepts/kd-hair/kd-hair-salon-chair-1265.webp`, `public/media/concepts/kd-hair/kd-hair-salon-chair-640.webp`, `public/media/concepts/kd-hair/kd-hair-colour-swatches.jpg`, `public/media/concepts/kd-hair/kd-hair-colour-swatches-1265.webp`, `public/media/concepts/kd-hair/kd-hair-colour-swatches-640.webp`, `public/media/og/kd-hair.jpg`, `public/media/portfolio/kd-hair.webp`.
+- McCready's Footwear — Classic independent heritage shoe shop oak shelves of leather brogues and walking boots (replacing earlier flat-vector illustration); polished oak shoe fitting bench with brass measuring gauge; hand-stitched welted boots with polish tins and brushes. `public/media/concepts/mccreadys-footwear/mccreadys-footwear-hero-main-street.jpg`, `public/media/concepts/mccreadys-footwear/mccreadys-footwear-hero-main-street-1265.webp`, `public/media/concepts/mccreadys-footwear/mccreadys-footwear-hero-main-street-640.webp`, `public/media/concepts/mccreadys-footwear/mccreadys-footwear-fit-bench.jpg`, `public/media/concepts/mccreadys-footwear/mccreadys-footwear-fit-bench-1265.webp`, `public/media/concepts/mccreadys-footwear/mccreadys-footwear-fit-bench-640.webp`, `public/media/concepts/mccreadys-footwear/mccreadys-footwear-leather-fit.jpg`, `public/media/concepts/mccreadys-footwear/mccreadys-footwear-leather-fit-1265.webp`, `public/media/concepts/mccreadys-footwear/mccreadys-footwear-leather-fit-640.webp`, `public/media/og/mccreadys-footwear.jpg`, `public/media/portfolio/mccreadys-footwear.webp`.
+- Mourne Seafood Bar Dundrum — Shucked local oysters on crushed ice, steamed mussels and sourdough on weathered dark timber; halved grilled local lobster with herb butter and charred lemon; intimate dusk village seafood bar dining room. `public/media/concepts/mourne-seafood-dundrum/mourne-seafood-hero-catch.jpg`, `public/media/concepts/mourne-seafood-dundrum/mourne-seafood-hero-catch-1265.webp`, `public/media/concepts/mourne-seafood-dundrum/mourne-seafood-hero-catch-640.webp`, `public/media/concepts/mourne-seafood-dundrum/mourne-seafood-lobster.jpg`, `public/media/concepts/mourne-seafood-dundrum/mourne-seafood-lobster-1265.webp`, `public/media/concepts/mourne-seafood-dundrum/mourne-seafood-lobster-640.webp`, `public/media/concepts/mourne-seafood-dundrum/mourne-seafood-dining.jpg`, `public/media/concepts/mourne-seafood-dundrum/mourne-seafood-dining-1265.webp`, `public/media/concepts/mourne-seafood-dundrum/mourne-seafood-dining-640.webp`, `public/media/og/mourne-seafood-dundrum.jpg`, `public/media/portfolio/mourne-seafood-dundrum.webp`.
+- Newcastle Tennis Club — Floodlit emerald all-weather tennis courts beneath the dusk silhouette of the Mourne Mountains; minimalist tennis racket and optic-yellow balls by a white baseline; golden-hour timber pavilion veranda overlooking four courts. `public/media/concepts/newcastle-tennis-club/newcastle-tennis-hero-courts.jpg`, `public/media/concepts/newcastle-tennis-club/newcastle-tennis-hero-courts-1265.webp`, `public/media/concepts/newcastle-tennis-club/newcastle-tennis-hero-courts-640.webp`, `public/media/concepts/newcastle-tennis-club/newcastle-tennis-rally.jpg`, `public/media/concepts/newcastle-tennis-club/newcastle-tennis-rally-1265.webp`, `public/media/concepts/newcastle-tennis-club/newcastle-tennis-rally-640.webp`, `public/media/concepts/newcastle-tennis-club/newcastle-tennis-pavilion.jpg`, `public/media/concepts/newcastle-tennis-club/newcastle-tennis-pavilion-1265.webp`, `public/media/concepts/newcastle-tennis-club/newcastle-tennis-pavilion-640.webp`, `public/media/og/newcastle-tennis-club.jpg`, `public/media/portfolio/newcastle-tennis-club.webp`.
+- Existing September 2026 photographic sets (`bonnys`, `harbour-house`, `savoy-cafe`, `shimna-taxis`, documented above) gained responsive `1265w` and `640w` WebP derivatives alongside refreshed OG share cards and portfolio tiles.
+
+## Belfast arts, wave 26 · 15 December 2026
+
+Original digital illustrations drawn with SVG geometry, seeded texture and Sharp. No venue photography, artist works or production stills used. The visible footer and image alternatives identify the medium. The shell labels the imagery illustrative. Cards and tiles reproduce these designs.
+
+### Golden Thread Gallery
+
+Folded amber ribbon turning in space and Blue paper folds
+
+- `public/media/concepts/golden-thread-gallery/detail-1265.webp`
+- `public/media/concepts/golden-thread-gallery/detail-640.webp`
+- `public/media/concepts/golden-thread-gallery/detail.webp`
+- `public/media/concepts/golden-thread-gallery/poster-1265.webp`
+- `public/media/concepts/golden-thread-gallery/poster-640.webp`
+- `public/media/concepts/golden-thread-gallery/poster.webp`
+- `public/media/og/golden-thread-gallery.jpg`
+- `public/media/portfolio/golden-thread-gallery.webp`
+
+### Beat Carnival
+
+Samba drum and crossed beaters and A fan of carnival feathers
+
+- `public/media/concepts/beat-carnival/detail-1265.webp`
+- `public/media/concepts/beat-carnival/detail-640.webp`
+- `public/media/concepts/beat-carnival/detail.webp`
+- `public/media/concepts/beat-carnival/poster-1265.webp`
+- `public/media/concepts/beat-carnival/poster-640.webp`
+- `public/media/concepts/beat-carnival/poster.webp`
+- `public/media/og/beat-carnival.jpg`
+- `public/media/portfolio/beat-carnival.webp`
+
+### Northern Ireland Opera
+
+A scarlet flower on a black stage and Piano keys arranged in a ring
+
+- `public/media/concepts/ni-opera/detail-1265.webp`
+- `public/media/concepts/ni-opera/detail-640.webp`
+- `public/media/concepts/ni-opera/detail.webp`
+- `public/media/concepts/ni-opera/poster-1265.webp`
+- `public/media/concepts/ni-opera/poster-640.webp`
+- `public/media/concepts/ni-opera/poster.webp`
+- `public/media/og/ni-opera.jpg`
+- `public/media/portfolio/ni-opera.webp`
+
+### Accidental Theatre
+
+Vintage microphone under a lime spotlight and Striped television screen with a play symbol
+
+- `public/media/concepts/accidental-theatre/detail-1265.webp`
+- `public/media/concepts/accidental-theatre/detail-640.webp`
+- `public/media/concepts/accidental-theatre/detail.webp`
+- `public/media/concepts/accidental-theatre/poster-1265.webp`
+- `public/media/concepts/accidental-theatre/poster-640.webp`
+- `public/media/concepts/accidental-theatre/poster.webp`
+- `public/media/og/accidental-theatre.jpg`
+- `public/media/portfolio/accidental-theatre.webp`
+
+### Outburst Arts
+
+A wide eye in a pink starburst and Three overlapping zines
+
+- `public/media/concepts/outburst-arts/detail-1265.webp`
+- `public/media/concepts/outburst-arts/detail-640.webp`
+- `public/media/concepts/outburst-arts/detail.webp`
+- `public/media/concepts/outburst-arts/poster-1265.webp`
+- `public/media/concepts/outburst-arts/poster-640.webp`
+- `public/media/concepts/outburst-arts/poster.webp`
+- `public/media/og/outburst-arts.jpg`
+- `public/media/portfolio/outburst-arts.webp`

@@ -1,0 +1,105 @@
+---
+import "../../site/styles/global.css";
+import ConceptLayout from "../_shell/ConceptLayout.astro";
+import Print from "../_shell/Print.astro";
+import "../_shell/prints.css";
+import "./styles.css";
+import { site, email, days } from "./content";
+const slug = "golden-thread-gallery";
+---
+
+<ConceptLayout
+  title="Golden Thread Gallery — Belfast"
+  slug={slug}
+  businessName="Golden Thread Gallery"
+  town="Belfast"
+  bodyClass="concept-page prints gtg"
+  fontHref="https://fonts.googleapis.com/css2?family=Manrope:wght@500;700;800&display=swap"
+>
+  <header class="rail">
+    <a class="monogram" href="#">
+      G<span>——</span>TG
+    </a>
+    <nav>
+      <a href="#visit">Visit</a>
+      <a href="#families">Families</a>
+      <a href={site + "event/"}>What’s on ↗</a>
+    </nav>
+  </header>
+  <main>
+    <section class="exhibit rail">
+      <div>
+        <p class="label">Contemporary art · Belfast</p>
+        <h1>
+          Golden
+          <br />
+          Thread
+          <br />
+          Gallery
+        </h1>
+        <a href="#visit" class="action">
+          Plan your visit ↓
+        </a>
+      </div>
+      <Print slug={slug} alt="Folded amber ribbon turning in space" />
+    </section>
+    <section class="rail" id="visit">
+      <div class="flow">
+        <p class="label">01 / Visit</p>
+        <h2>Free entry</h2>
+        <p>
+          23–29 Queen Street, Belfast
+          <br />
+          BT1 6EA
+        </p>
+        <a href={site + "visit/"}>Directions & opening hours ↗</a>
+      </div>
+      <div class="flow">
+        <label for="weekday">Usual hours by day</label>
+        <select id="weekday">
+          {days.map(([day]) => (
+            <option>{day}</option>
+          ))}
+        </select>
+        <output for="weekday" aria-live="polite">
+          {days.map(([day, end], i) => (
+            <span hidden={i !== 0}>
+              {end ? day + " · 11:00 – " + end + ":00" : "Closed on " + day + "s. Try Tuesday from 11:00."}
+            </span>
+          ))}
+        </output>
+        <p>
+          There’s step-free access from the street, a lift to the Upper Gallery and an accessible toilet on
+          the ground floor.
+        </p>
+      </div>
+    </section>
+    <section class="rail band" id="families">
+      <Print slug={slug} alt="Blue paper folds" detail />
+      <div class="flow">
+        <p class="label">02 / Families</p>
+        <h2>Bring the kids</h2>
+        <p>
+          Pick a colour together in the first room. See who can find it again in the next. For a day with
+          paint and paper, join a family workshop.
+        </p>
+        <a href={site + "learn/for-families/"}>Family activities ↗</a>
+      </div>
+    </section>
+  </main>
+  <script>
+    const day = document.querySelector<HTMLSelectElement>("#weekday")!;
+    function hours() {
+      document
+        .querySelectorAll<HTMLElement>("#visit output span")
+        .forEach((row, i) => (row.hidden = i !== day.selectedIndex));
+    }
+    day.addEventListener("change", hours);
+    hours();
+  </script>
+  <footer class="rail">
+    <strong>Golden Thread Gallery · Belfast</strong>
+    <a href={"mailto:" + email}>{email}</a>
+    <small>Original digital illustrations</small>
+  </footer>
+</ConceptLayout>
