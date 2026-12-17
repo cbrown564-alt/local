@@ -1,0 +1,379 @@
+---
+import ConceptLayout from "../_shell/ConceptLayout.astro";
+import LocalAreaMap from "../_shell/LocalAreaMap.astro";
+import { business, guestRooms, houseHighlights, khImages, khMapMarkers } from "./content";
+import "./styles.css";
+---
+
+<ConceptLayout
+  title="Kiltariff Hall Country House | Victorian B&B near Rathfriland & the Mournes"
+  slug="kiltariff-hall"
+  bodyClass="concept-page kh-page"
+  businessName={business.name}
+  town={business.town}
+  fontHref="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,400;1,600&family=Manrope:wght@400;500;600;700&display=swap"
+  bannerNote="AI-generated editorial visualisations of Kiltariff Hall Country House and its Victorian dining room. Verified first-party details: Kiltariff Hall, 5 Drumlough Road, Rathfriland, Co. Down, BT34 5DN; tel 07793 021609, email info@kiltariffhall.co.uk; Victorian country house built 1880 by William Fegan, hosted by Catherine; The Blue Room from £60pp, The Red Kite Room from £50pp, The Mourne Room from £40pp (bookable with Red Kite Room; sleeps up to 7 adults across the house); kitchen-garden breakfasts, Breakfast in Bed trays, S.D. Bell Belfast teas, guided wildlife walks with Shelagh, and authorised Game of Thrones Studio Tour ticket seller (10 miles away)."
+>
+  <header class="kh-header">
+    <div class="kh-wrap kh-header-inner">
+      <a href="#top" class="kh-brand">
+        <strong>{business.shortName}</strong>
+        <span>Rathfriland · Victorian Country House</span>
+      </a>
+      <nav class="kh-nav" aria-label="Primary">
+        <a href="#rooms">Bedrooms</a>
+        <a href="#house">Breakfast &amp; Walks</a>
+        <a href="#enquire">Stay Estimator</a>
+        <a href="#visit">Directions</a>
+      </nav>
+      <div class="kh-header-actions">
+        <a class="kh-header-tel" href={business.phoneHref}>{business.phone}</a>
+        <a class="kh-header-cta" href="#enquire">Enquire with Catherine</a>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="kh-hero" aria-label="Kiltariff Hall Country House">
+      <div class="kh-wrap kh-hero-head">
+        <h1>
+          A quiet 1880 country house
+          <em>framed by the Mournes.</em>
+        </h1>
+        <p class="kh-hero-lead">
+          Tucked at the end of a tree-lined drive outside Rathfriland, Kiltariff Hall pairs
+          spacious Victorian rooms, homemade kitchen-garden breakfasts and guided Red Kite wildlife
+          walks with warm family hospitality.
+        </p>
+        <div class="kh-hero-action">
+          <a class="kh-btn-primary" href="#enquire">Estimate your stay</a>
+        </div>
+      </div>
+
+      <div class="kh-wrap">
+        <figure class="kh-hero-plate">
+          <picture>
+            <source
+              type="image/webp"
+              srcset={`${khImages.hero.webp640} 640w, ${khImages.hero.webp1265} 1265w`}
+              sizes="(max-width: 1240px) 100vw, 1240px"
+            />
+            <img
+              src={khImages.hero.jpg}
+              width="1600"
+              height="900"
+              alt={khImages.hero.alt}
+              loading="eager"
+              fetchpriority="high"
+            />
+          </picture>
+          <figcaption>{khImages.hero.caption}</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section class="kh-band" id="rooms">
+      <div class="kh-wrap">
+        <div class="kh-section-head">
+          <h2>Three bedrooms with garden &amp; mountain outlooks.</h2>
+          <p>
+            Every stay includes breakfast in the dining room or delivered as Breakfast in Bed,
+            S.D. Bell Belfast teas, a mini cafetière and daily homemade Biscoff Caramel Squares.
+          </p>
+        </div>
+
+        <div class="kh-rooms-grid">
+          {guestRooms.map((room) => (
+            <article class="kh-room-card">
+              <div class="kh-room-top">
+                <p class="kh-room-cap">{room.capacity}</p>
+                <p class="kh-room-rate">{room.rateLabel}</p>
+              </div>
+              <h3>{room.name}</h3>
+              <p class="kh-room-summary">{room.summary}</p>
+              <ul>
+                {room.details.map((d) => (
+                  <li>{d}</li>
+                ))}
+              </ul>
+            </article>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <section class="kh-band kh-band-linen" id="house">
+      <div class="kh-wrap">
+        <div class="kh-house-split">
+          <div class="kh-house-copy">
+            <h2>Mornings around the mahogany table, afternoons in the hills.</h2>
+            <p class="kh-house-intro">
+              Built by our great-grandfather William Fegan in 1880, Kiltariff Hall still keeps its
+              original fireplaces, pitch-pine doors and Broadwood grand piano — and grows its own
+              fruit for the breakfast table.
+            </p>
+            <dl class="kh-story-list">
+              {houseHighlights.map((h) => (
+                <div>
+                  <dt>{h.title}</dt>
+                  <dd>{h.detail}</dd>
+                </div>
+              ))}
+            </dl>
+          </div>
+
+          <figure class="kh-detail-figure">
+            <picture>
+              <source
+                type="image/webp"
+                srcset={`${khImages.detail.webp640} 640w, ${khImages.detail.webp1265} 1265w`}
+                sizes="(max-width: 920px) 100vw, 48vw"
+              />
+              <img
+                src={khImages.detail.jpg}
+                width="1600"
+                height="1200"
+                alt={khImages.detail.alt}
+                loading="lazy"
+              />
+            </picture>
+            <figcaption>{khImages.detail.caption}</figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <section class="kh-band" id="enquire">
+      <div class="kh-wrap">
+        <div class="kh-section-head">
+          <h2>Room &amp; stay tariff estimator.</h2>
+          <p>
+            Calculate a guide B&amp;B tariff across our Victorian rooms, note your breakfast style or
+            guided wildlife walk interest, and draft a direct message to Catherine.
+          </p>
+        </div>
+
+        <div class="kh-planner" data-kh-tool>
+          <div class="kh-controls">
+            <fieldset class="kh-fieldset">
+              <legend>Select your bedroom</legend>
+              <div class="kh-radios">
+                {guestRooms.map((room, idx) => (
+                  <label class="kh-radio">
+                    <input type="radio" name="kh-room" value={room.id} checked={idx === 0} />
+                    <span>
+                      <strong>{room.name}</strong>
+                      <small>{room.rateLabel} · {room.capacity}</small>
+                    </span>
+                  </label>
+                ))}
+              </div>
+            </fieldset>
+
+            <div class="kh-row-3">
+              <div>
+                <label class="kh-label" for="kh-guests">Adults sharing</label>
+                <select id="kh-guests" class="kh-input">
+                  <option value="2" selected>2 adults</option>
+                  <option value="3">3 adults</option>
+                  <option value="4">4 adults (suite pairing)</option>
+                </select>
+              </div>
+              <div>
+                <label class="kh-label" for="kh-nights">Nights</label>
+                <select id="kh-nights" class="kh-input">
+                  <option value="1">1 night</option>
+                  <option value="2" selected>2 nights</option>
+                  <option value="3">3 nights</option>
+                  <option value="4">4 nights</option>
+                </select>
+              </div>
+              <div>
+                <label class="kh-label" for="kh-breakfast">Breakfast preference</label>
+                <select id="kh-breakfast" class="kh-input">
+                  <option value="Dining Room (Ulster Fry / Smoked Salmon)">Dining Room Breakfast</option>
+                  <option value="Breakfast in Bed Tray">Breakfast in Bed Tray</option>
+                  <option value="Vegetarian / Vegan / Gluten-Free">Vegetarian / Vegan / GF</option>
+                  <option value="Early Breakfast Bap / Packed Lunch">Early Bap / Packed Lunch</option>
+                </select>
+              </div>
+            </div>
+
+            <fieldset class="kh-fieldset">
+              <legend>Optional local experiences to include</legend>
+              <div class="kh-checks">
+                <label class="kh-check">
+                  <input type="checkbox" value="Guided Red Kite Roost Walk with Shelagh" data-kh-opt />
+                  <span>Red Kite Roost Walk (with Shelagh)</span>
+                </label>
+                <label class="kh-check">
+                  <input type="checkbox" value="Castlewellan Red Squirrel Walk" data-kh-opt />
+                  <span>Castlewellan Red Squirrel Walk</span>
+                </label>
+                <label class="kh-check">
+                  <input type="checkbox" value="Game of Thrones Studio Tour tickets (10 miles)" data-kh-opt />
+                  <span>Game of Thrones Studio Tour tickets</span>
+                </label>
+              </div>
+            </fieldset>
+
+            <div>
+              <label class="kh-label" for="kh-notes">Preferred dates, arrival time or dietary notes</label>
+              <input
+                id="kh-notes"
+                class="kh-input"
+                type="text"
+                placeholder="Weekend dates, tea on arrival before 5:30pm, or family group note"
+              />
+            </div>
+          </div>
+
+          <div class="kh-summary">
+            <div>
+              <p class="kh-summary-label">Estimated B&amp;B guide total</p>
+              <p class="kh-price" data-kh-price>£240</p>
+              <output class="kh-output" aria-live="polite"></output>
+            </div>
+            <button type="button" class="kh-btn-primary" data-kh-submit>
+              Draft stay enquiry to Kiltariff Hall
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="kh-band kh-band-linen" id="visit">
+      <div class="kh-wrap">
+        <div class="kh-section-head">
+          <h2>Between Belfast, Dublin &amp; the Mourne Mountains.</h2>
+          <p>
+            Set on Drumlough Road on the edge of Rathfriland — 20 minutes from Newcastle and
+            Murlough Beach, 45 minutes from Belfast and an hour from Dublin.
+          </p>
+        </div>
+
+        <div class="kh-visit-grid">
+          <LocalAreaMap
+            id="kh-map"
+            businessName={business.name}
+            address={business.address}
+            lon={business.lon}
+            lat={business.lat}
+            spanKm={20}
+            markers={khMapMarkers}
+            kicker="Rathfriland & Western Mourne Foothills"
+            caption="5 Drumlough Road, Rathfriland, BT34 5DN — 15 minutes from Castlewellan Forest Park and 20 minutes from Newcastle."
+            tone="light"
+          />
+
+          <dl class="kh-dl">
+            <div>
+              <dt>Country house address</dt>
+              <dd>{business.address}</dd>
+            </div>
+            <div>
+              <dt>Speak with Catherine</dt>
+              <dd><a href={business.phoneHref}>{business.phone}</a></dd>
+            </div>
+            <div>
+              <dt>Email enquiries</dt>
+              <dd><a href={business.emailHref}>{business.email}</a></dd>
+            </div>
+            <div>
+              <dt>Welcome tea &amp; group stays</dt>
+              <dd>Tea and coffee in the Drawing Room before 5:30pm · Whole-house groups up to 7 adults</dd>
+            </div>
+            <div>
+              <dt>Website</dt>
+              <dd><a href={business.website}>{business.websiteLabel} →</a></dd>
+            </div>
+          </dl>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="kh-footer">
+    <div class="kh-wrap kh-footer-inner">
+      <div>
+        <h3>{business.name}</h3>
+        <p>{business.address}</p>
+      </div>
+      <div class="kh-footer-links">
+        <a href={business.phoneHref}>{business.phone}</a>
+        <a href={business.emailHref}>{business.email}</a>
+        <a href={business.website}>{business.websiteLabel} →</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    import { business, guestRooms } from "./content";
+
+    const box = document.querySelector<HTMLElement>("[data-kh-tool]")!;
+    const out = box.querySelector<HTMLElement>("output")!;
+    const priceEl = box.querySelector<HTMLElement>("[data-kh-price]")!;
+    const guestsEl = box.querySelector<HTMLSelectElement>("#kh-guests")!;
+    const nightsEl = box.querySelector<HTMLSelectElement>("#kh-nights")!;
+    const breakfastEl = box.querySelector<HTMLSelectElement>("#kh-breakfast")!;
+    const notesEl = box.querySelector<HTMLInputElement>("#kh-notes")!;
+    const btn = box.querySelector<HTMLButtonElement>("[data-kh-submit]")!;
+
+    const buildBrief = () => {
+      const roomId =
+        box.querySelector<HTMLInputElement>('input[name="kh-room"]:checked')?.value ?? "blue";
+      const room = guestRooms.find((r) => r.id === roomId) ?? guestRooms[0];
+      const guests = Number.parseInt(guestsEl.value, 10) || 2;
+      const nights = Number.parseInt(nightsEl.value, 10) || 2;
+      const breakfast = breakfastEl.value;
+      const opts = [...box.querySelectorAll<HTMLInputElement>("[data-kh-opt]:checked")].map((el) => el.value);
+      const notes = notesEl.value.trim();
+
+      const guideTotal = room.ratePp * guests * nights;
+      priceEl.textContent = `From £${guideTotal}`;
+
+      const lines = [
+        `Room: ${room.name} (${room.rateLabel})`,
+        `Party & stay: ${guests} adults · ${nights} ${nights === 1 ? "night" : "nights"} (guide total from £${guideTotal})`,
+        `Breakfast: ${breakfast}`,
+        opts.length ? `Local experiences: ${opts.join(", ")}` : "Local experiences: None added yet",
+        notes ? `Guest notes: ${notes}` : "",
+        "Final availability and exact tariff confirmed directly by Catherine.",
+      ].filter(Boolean);
+
+      return {
+        subject: `Kiltariff Hall Stay Enquiry — ${room.name} (${nights} ${nights === 1 ? "night" : "nights"})`,
+        body: lines.join("\n"),
+      };
+    };
+
+    const sync = () => {
+      const brief = buildBrief();
+      out.textContent = brief.body;
+      return brief;
+    };
+
+    box.addEventListener("change", sync);
+    box.addEventListener("input", sync);
+
+    btn.addEventListener("click", () => {
+      const brief = sync();
+      const ev = new CustomEvent("mm:enquiry", {
+        cancelable: true,
+        detail: {
+          to: business.email,
+          phone: business.phone,
+          phoneHref: business.phoneHref,
+          subject: brief.subject,
+          body: brief.body,
+          label: "Email Kiltariff Hall",
+        },
+      });
+      if (window.dispatchEvent(ev)) {
+        out.textContent = `${brief.body}\n\nReady to email ${business.email}.`;
+      }
+    });
+
+    sync();
+  </script>
+</ConceptLayout>

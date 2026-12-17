@@ -362,4 +362,15 @@ export const conceptOgCards: Record<string, string> = {
   "crockard-building-design": "/media/og/crockard-building-design.jpg",
   "fastyre-downpatrick": "/media/og/fastyre-downpatrick.jpg",
   "quaypoint-locksmiths": "/media/og/quaypoint-locksmiths.jpg",
+  // NMDDC Wave 29 (10)
+  "rooney-fish": "/media/og/rooney-fish.jpg",
+  "kiltariff-hall": "/media/og/kiltariff-hall.jpg",
+  "the-garden-room": "/media/og/the-garden-room.jpg",
+  "oceanauts-diving": "/media/og/oceanauts-diving.jpg",
+  "quoile-yacht-club": "/media/og/quoile-yacht-club.jpg",
+  "sir-hans-sloane-centre": "/media/og/sir-hans-sloane-centre.jpg",
+  "fletcher-architects": "/media/og/fletcher-architects.jpg",
+  "the-powerhouse-newry": "/media/og/the-powerhouse-newry.jpg",
+  "byrne-monumental-works": "/media/og/byrne-monumental-works.jpg",
+  "shutterfly-ni": "/media/og/shutterfly-ni.jpg",
 };
