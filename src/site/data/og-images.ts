@@ -395,4 +395,15 @@ export const conceptOgCards: Record<string, string> = {
   "masterson-opticians": "/media/og/masterson-opticians.jpg",
   "kase-kilkeel": "/media/og/kase-kilkeel.jpg",
   "ballycruttle-farm": "/media/og/ballycruttle-farm.jpg",
+  // NMDDC Wave 32 (10)
+  "pheasants-hill-farm": "/media/og/pheasants-hill-farm.jpg",
+  "murdock-hardwood": "/media/og/murdock-hardwood.jpg",
+  "slievemoyle-cottages": "/media/og/slievemoyle-cottages.jpg",
+  "aj-bistro": "/media/og/aj-bistro.jpg",
+  "downpatrick-golf-centre": "/media/og/downpatrick-golf-centre.jpg",
+  "down-arts-centre": "/media/og/down-arts-centre.jpg",
+  "george-graham-and-sons": "/media/og/george-graham-and-sons.jpg",
+  "south-down-foot-clinic": "/media/og/south-down-foot-clinic.jpg",
+  "cm-accident-repair": "/media/og/cm-accident-repair.jpg",
+  "essence-health-store": "/media/og/essence-health-store.jpg",
 };
