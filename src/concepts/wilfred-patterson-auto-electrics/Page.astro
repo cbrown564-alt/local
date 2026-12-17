@@ -1,0 +1,341 @@
+---
+import ConceptLayout from "../_shell/ConceptLayout.astro";
+import LocalAreaMap from "../_shell/LocalAreaMap.astro";
+import {
+  bayStandards,
+  bookingSlots,
+  business,
+  workshopServices,
+  wpImages,
+  wpMapMarkers,
+} from "./content";
+import "./styles.css";
+---
+
+<ConceptLayout
+  title="Patterson Auto Electrics | Car Electrics, Diagnostics & MOT · Crossgar"
+  slug="wilfred-patterson-auto-electrics"
+  bodyClass="concept-page wp-page"
+  businessName={business.name}
+  town={business.town}
+  fontHref="https://fonts.googleapis.com/css2?family=Archivo:wght@600;700;800&family=Manrope:wght@400;500;600;700&display=swap"
+  bannerNote="AI-generated editorial visualisations of an automotive electrical diagnostic bay and alternator bench. Verified first-party details: Patterson Auto Electrics (Wilfred Patterson Auto Electrics, Company No. NI058769), 29 Ballynahinch Road, Crossgar, Downpatrick, Co. Down, BT30 9HS; tel 028 4483 0305, mob 07860 541678, email wilfiepatterson@gmail.com; established over 35 years; car electrics specialists (alternators, starters, Bluetooth hands-free kits & car accessories), MOT testing & preparation, car servicing & guaranteed garage services; hours Mon-Fri 9:00am-6:00pm, late night Thursday until 9:00pm, Saturday morning by appointment only."
+>
+  <header class="wp-header">
+    <div class="wp-wrap wp-header-inner">
+      <a href="#top" class="wp-brand">
+        <strong>{business.name}</strong>
+        <span>Crossgar · Over 35 Years</span>
+      </a>
+      <nav class="wp-nav" aria-label="Primary">
+        <a href="#services">Services</a>
+        <a href="#bench">Workshop</a>
+        <a href="#booking">Book a Bay</a>
+        <a href="#visit">Hours &amp; Map</a>
+      </nav>
+      <div class="wp-header-actions">
+        <a class="wp-header-tel" href={business.phoneHref}>{business.phone}</a>
+        <a class="wp-header-cta" href="#booking">Book diagnostics</a>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="wp-hero" aria-label="Patterson Auto Electrics Crossgar">
+      <figure class="wp-hero-bg">
+        <picture>
+          <source
+            type="image/webp"
+            srcset={`${wpImages.hero.webp640} 640w, ${wpImages.hero.webp1265} 1265w`}
+            sizes="100vw"
+          />
+          <img
+            src={wpImages.hero.jpg}
+            width="1600"
+            height="900"
+            alt={wpImages.hero.alt}
+            loading="eager"
+            fetchpriority="high"
+          />
+        </picture>
+        <div class="wp-hero-scrim" aria-hidden="true"></div>
+      </figure>
+
+      <div class="wp-wrap wp-hero-inner">
+        <div class="wp-hero-copy">
+          <h1>
+            Over 35 years of Crossgar
+            <br />
+            auto electrics &amp; <mark>MOT care.</mark>
+          </h1>
+          <p class="wp-hero-lead">
+            Alternators, starters, fault diagnostics, Bluetooth kits, MOT preparation and routine
+            servicing in Crossgar, with guaranteed work and late-night Thursday hours until 9pm.
+          </p>
+          <div class="wp-hero-actions">
+            <a class="wp-btn-primary" href="#booking">Book your vehicle into Crossgar</a>
+          </div>
+          <p class="wp-hero-caption">{wpImages.hero.caption}</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="wp-band" id="services">
+      <div class="wp-wrap">
+        <div class="wp-section-head">
+          <h2>Four workshop bays covering electrical faults through annual MOT.</h2>
+          <p>
+            No job is too small or too involved: whether tracing a charging fault, fitting a
+            hands-free kit or preparing your car for its annual test, every repair is guaranteed.
+          </p>
+        </div>
+
+        <ul class="wp-service-grid" aria-label="Workshop services">
+          {workshopServices.map((srv) => (
+            <li>
+              <h3>{srv.name}</h3>
+              <p class="wp-srv-lead">{srv.summary}</p>
+              <p>{srv.detail}</p>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </section>
+
+    <section class="wp-band wp-band-carbon" id="bench">
+      <div class="wp-wrap">
+        <div class="wp-bench-grid">
+          <div class="wp-bench-copy">
+            <h2>Experienced hands, modern diagnostics and Thursday evening bays.</h2>
+            <p>
+              Drivers across Crossgar, Downpatrick, Saintfield and Ballynahinch bring their
+              vehicles straight to our Ballynahinch Road garage for fair advice and lasting
+              electrical repairs.
+            </p>
+            <dl class="wp-std-dl">
+              {bayStandards.map((item) => (
+                <div>
+                  <dt>{item.title}</dt>
+                  <dd>{item.note}</dd>
+                </div>
+              ))}
+            </dl>
+          </div>
+
+          <figure class="wp-detail-figure">
+            <picture>
+              <source
+                type="image/webp"
+                srcset={`${wpImages.detail.webp640} 640w, ${wpImages.detail.webp1265} 1265w`}
+                sizes="(max-width: 960px) 100vw, 48vw"
+              />
+              <img
+                src={wpImages.detail.jpg}
+                width="1600"
+                height="1200"
+                alt={wpImages.detail.alt}
+                loading="lazy"
+              />
+            </picture>
+            <figcaption>{wpImages.detail.caption}</figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <section class="wp-band wp-band-steel" id="booking">
+      <div class="wp-wrap">
+        <div class="wp-section-head">
+          <h2>Auto Electrics &amp; MOT Booking Planner.</h2>
+          <p>
+            Select the work needed and your preferred workshop slot (including Thursday late night
+            until 9pm) to send a clear job note to Crossgar.
+          </p>
+        </div>
+
+        <div class="wp-planner" data-wp-tool>
+          <div class="wp-controls">
+            <fieldset class="wp-fieldset">
+              <legend>Select workshop job</legend>
+              <div class="wp-radios">
+                {workshopServices.map((srv, idx) => (
+                  <label class="wp-radio">
+                    <input type="radio" name="wp-job" value={srv.id} checked={idx === 0} />
+                    <span>
+                      <strong>{srv.name}</strong>
+                      <small>{srv.summary}</small>
+                    </span>
+                  </label>
+                ))}
+              </div>
+            </fieldset>
+
+            <div>
+              <label class="wp-label" for="wp-slot">Preferred workshop window</label>
+              <select id="wp-slot" class="wp-input">
+                {bookingSlots.map((slot) => (
+                  <option value={slot}>{slot}</option>
+                ))}
+              </select>
+            </div>
+
+            <div>
+              <label class="wp-label" for="wp-notes">Vehicle make, year and fault or MOT date</label>
+              <input
+                id="wp-notes"
+                class="wp-input"
+                type="text"
+                placeholder="e.g. 2019 diesel estate, battery warning light / alternator check on Thursday evening"
+              />
+            </div>
+          </div>
+
+          <div class="wp-summary">
+            <div>
+              <p class="wp-summary-title" data-wp-title>{workshopServices[0].name}</p>
+              <output class="wp-output" aria-live="polite"></output>
+              <p class="wp-summary-note" data-wp-detail>{workshopServices[0].detail}</p>
+            </div>
+            <button type="button" class="wp-btn-primary" data-wp-submit>
+              Draft booking to Patterson Auto Electrics
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="wp-band" id="visit">
+      <div class="wp-wrap">
+        <div class="wp-section-head">
+          <h2>29 Ballynahinch Road, Crossgar.</h2>
+          <p>
+            Easy road access on the Ballynahinch side of Crossgar with weekday, late-night
+            Thursday and appointment-only Saturday bays.
+          </p>
+        </div>
+
+        <div class="wp-visit-grid">
+          <LocalAreaMap
+            id="wp-map"
+            businessName={business.name}
+            address={business.address}
+            lon={business.lon}
+            lat={business.lat}
+            spanKm={18}
+            markers={wpMapMarkers}
+            kicker="Crossgar · County Down"
+            caption="29 Ballynahinch Road, Crossgar, Downpatrick, Co. Down, BT30 9HS."
+            tone="light"
+          />
+
+          <dl class="wp-dl">
+            <div>
+              <dt>Garage Address</dt>
+              <dd>{business.address}</dd>
+            </div>
+            <div>
+              <dt>Opening Times</dt>
+              <dd>
+                Monday to Friday 9:00am to 6:00pm · Late night Thursday until 9:00pm · Saturday
+                morning by appointment only
+              </dd>
+            </div>
+            <div>
+              <dt>Garage Telephone &amp; Mobile</dt>
+              <dd>
+                <a href={business.phoneHref}>{business.phone}</a> · Mobile:{" "}
+                <a href={business.mobileHref}>{business.mobile}</a>
+              </dd>
+            </div>
+            <div>
+              <dt>Email &amp; Website</dt>
+              <dd>
+                <a href={business.emailHref}>{business.email}</a> ·{" "}
+                <a href={business.website}>{business.websiteLabel} →</a>
+              </dd>
+            </div>
+          </dl>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="wp-footer">
+    <div class="wp-wrap wp-footer-inner">
+      <div>
+        <h3>{business.name}</h3>
+        <p>{business.legalName} ({business.companyNumber}) · {business.address}</p>
+      </div>
+      <div class="wp-footer-links">
+        <a href={business.phoneHref}>{business.phone}</a>
+        <a href={business.mobileHref}>{business.mobile}</a>
+        <a href={business.emailHref}>{business.email}</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    import { business, workshopServices } from "./content";
+
+    const box = document.querySelector<HTMLElement>("[data-wp-tool]")!;
+    const out = box.querySelector<HTMLElement>("output")!;
+    const titleEl = box.querySelector<HTMLElement>("[data-wp-title]")!;
+    const detailEl = box.querySelector<HTMLElement>("[data-wp-detail]")!;
+    const slotEl = box.querySelector<HTMLSelectElement>("#wp-slot")!;
+    const notesEl = box.querySelector<HTMLInputElement>("#wp-notes")!;
+    const btn = box.querySelector<HTMLButtonElement>("[data-wp-submit]")!;
+
+    const buildBrief = () => {
+      const selectedId =
+        box.querySelector<HTMLInputElement>('input[name="wp-job"]:checked')?.value ??
+        workshopServices[0].id;
+      const srv = workshopServices.find((s) => s.id === selectedId) ?? workshopServices[0];
+      const slot = slotEl.value;
+      const notes = notesEl.value.trim();
+
+      titleEl.textContent = srv.name;
+      detailEl.textContent = srv.detail;
+
+      const lines = [
+        `Workshop job: ${srv.name}`,
+        `Preferred window: ${slot}`,
+        notes ? `Vehicle & fault notes: ${notes}` : "",
+        `Garage: ${business.address}`,
+      ].filter(Boolean);
+
+      return {
+        subject: `Patterson Auto Electrics booking: ${srv.name}`,
+        body: lines.join("\n"),
+      };
+    };
+
+    const sync = () => {
+      const brief = buildBrief();
+      out.textContent = brief.body;
+      return brief;
+    };
+
+    box.addEventListener("change", sync);
+    box.addEventListener("input", sync);
+
+    btn.addEventListener("click", () => {
+      const brief = sync();
+      const ev = new CustomEvent("mm:enquiry", {
+        cancelable: true,
+        detail: {
+          to: business.email,
+          phone: business.phone,
+          phoneHref: business.phoneHref,
+          subject: brief.subject,
+          body: brief.body,
+          label: "Email Patterson Auto Electrics",
+        },
+      });
+      if (window.dispatchEvent(ev)) {
+        out.textContent = `${brief.body}\n\nReady to email ${business.email}.`;
+      }
+    });
+
+    sync();
+  </script>
+</ConceptLayout>

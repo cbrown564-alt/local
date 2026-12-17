@@ -1,0 +1,350 @@
+---
+import ConceptLayout from "../_shell/ConceptLayout.astro";
+import LocalAreaMap from "../_shell/LocalAreaMap.astro";
+import {
+  baImages,
+  baMapMarkers,
+  business,
+  finishOptions,
+  processes,
+  sectors,
+} from "./content";
+import "./styles.css";
+---
+
+<ConceptLayout
+  title="Brolly Aluminium Finishing Ltd | Anodising & Surface Treatment · Ballynahinch"
+  slug="brolly-aluminium-finishing"
+  bodyClass="concept-page ba-page"
+  businessName={business.name}
+  town={business.town}
+  fontHref="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Manrope:wght@400;500;600;700&display=swap"
+  bannerNote="AI-generated editorial visualisations of anodised aluminium and passivated stainless steel components. Verified first-party details: Brolly Aluminium Finishing Ltd, 53 Antrim Road, Ballynahinch, Co. Down, BT24 8AN; tel 07878 941177, email bafltd@live.co.uk; hours 09:00-17:30; processes: Aluminium Anodising (Clear/Natural, Black, Multiple Colours, Bright, Half Bright, Quarter Bright), SurTec 650 Chemical Conversion (hexavalent-chromium-free, RoHS & REACH compliant, electrically conductive), Stainless Steel Passivation, Bead Blasting, Buffing & Deburring; sectors: Aerospace, Engineering, Medical & Pharmaceutical, Interiors, Motorsport, Custom Projects."
+>
+  <header class="ba-header">
+    <div class="ba-wrap ba-header-inner">
+      <a href="#top" class="ba-brand">
+        <strong>{business.name}</strong>
+        <span>Ballynahinch · County Down</span>
+      </a>
+      <nav class="ba-nav" aria-label="Primary">
+        <a href="#processes">Processes</a>
+        <a href="#sectors">Sectors</a>
+        <a href="#spec">Spec Builder</a>
+        <a href="#visit">Workshop</a>
+      </nav>
+      <div class="ba-header-actions">
+        <a class="ba-header-tel" href={business.phoneHref}>{business.phone}</a>
+        <a class="ba-header-cta" href="#spec">Request quote</a>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="ba-hero" aria-label="Brolly Aluminium Finishing Ballynahinch">
+      <div class="ba-wrap ba-hero-grid">
+        <div class="ba-hero-head">
+          <h1>
+            Precision aluminium finishing,
+            <br />
+            spec-built <mark>in Ballynahinch.</mark>
+          </h1>
+          <div class="ba-hero-meta">
+            <p>
+              Preparation and surface treatment of aluminium and stainless steel parts to exact
+              customer specifications for aerospace, medical, engineering and motorsport teams.
+            </p>
+            <a class="ba-btn-primary" href="#spec">Build a process specification</a>
+          </div>
+        </div>
+
+        <figure class="ba-hero-stage">
+          <picture>
+            <source
+              type="image/webp"
+              srcset={`${baImages.hero.webp640} 640w, ${baImages.hero.webp1265} 1265w`}
+              sizes="(max-width: 960px) 100vw, 1240px"
+            />
+            <img
+              src={baImages.hero.jpg}
+              width="1600"
+              height="900"
+              alt={baImages.hero.alt}
+              loading="eager"
+              fetchpriority="high"
+            />
+          </picture>
+          <figcaption>{baImages.hero.caption}</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section class="ba-band" id="processes">
+      <div class="ba-wrap">
+        <div class="ba-section-head">
+          <h2>Five controlled surface treatment processes under one roof.</h2>
+          <p>
+            From decorative multi-colour anodising to RoHS and REACH compliant SurTec 650 chromate
+            conversion and stainless steel passivation.
+          </p>
+        </div>
+
+        <div class="ba-process-grid">
+          {processes.map((proc) => (
+            <article class="ba-process-cell">
+              <h3>{proc.name}</h3>
+              <p class="ba-process-lead">{proc.summary}</p>
+              <p>{proc.detail}</p>
+            </article>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <section class="ba-band ba-band-graphite" id="sectors">
+      <div class="ba-wrap">
+        <div class="ba-sectors-layout">
+          <div>
+            <h2>Built for close-tolerance sectors and collaborative runs.</h2>
+            <p class="ba-sectors-lead">
+              Guided by our Quality Management System and continuous improvement cycle, we work
+              directly with manufacturing engineers from first sample through repeat schedules.
+            </p>
+            <dl class="ba-sector-list">
+              {sectors.map((sec) => (
+                <div>
+                  <dt>{sec.name}</dt>
+                  <dd>{sec.note}</dd>
+                </div>
+              ))}
+            </dl>
+          </div>
+
+          <figure class="ba-detail-figure">
+            <picture>
+              <source
+                type="image/webp"
+                srcset={`${baImages.detail.webp640} 640w, ${baImages.detail.webp1265} 1265w`}
+                sizes="(max-width: 960px) 100vw, 48vw"
+              />
+              <img
+                src={baImages.detail.jpg}
+                width="1600"
+                height="1200"
+                alt={baImages.detail.alt}
+                loading="lazy"
+              />
+            </picture>
+            <figcaption>{baImages.detail.caption}</figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <section class="ba-band ba-band-tint" id="spec">
+      <div class="ba-wrap">
+        <div class="ba-section-head">
+          <h2>Surface Treatment Specification Builder.</h2>
+          <p>
+            Select the required treatment process, industry sector and cosmetic finish to draft a
+            ready-to-send finishing enquiry for our Ballynahinch team.
+          </p>
+        </div>
+
+        <div class="ba-spec-tool" data-ba-tool>
+          <div class="ba-controls">
+            <fieldset class="ba-fieldset">
+              <legend>Select primary process</legend>
+              <div class="ba-radios">
+                {processes.map((proc, idx) => (
+                  <label class="ba-radio">
+                    <input type="radio" name="ba-proc" value={proc.id} checked={idx === 0} />
+                    <span>
+                      <strong>{proc.name}</strong>
+                      <small>{proc.summary}</small>
+                    </span>
+                  </label>
+                ))}
+              </div>
+            </fieldset>
+
+            <div class="ba-row-2">
+              <div>
+                <label class="ba-label" for="ba-sector">Industry sector</label>
+                <select id="ba-sector" class="ba-input">
+                  {sectors.map((sec) => (
+                    <option value={sec.name}>{sec.name}</option>
+                  ))}
+                </select>
+              </div>
+              <div>
+                <label class="ba-label" for="ba-finish">Cosmetic or coating finish</label>
+                <select id="ba-finish" class="ba-input">
+                  {finishOptions.map((fin) => (
+                    <option value={fin}>{fin}</option>
+                  ))}
+                </select>
+              </div>
+            </div>
+
+            <div>
+              <label class="ba-label" for="ba-notes">Alloy grade, batch quantity or drawing reference</label>
+              <input
+                id="ba-notes"
+                class="ba-input"
+                type="text"
+                placeholder="e.g. 6082-T6 machined brackets, 40 parts, RoHS compliance cert required"
+              />
+            </div>
+          </div>
+
+          <div class="ba-summary">
+            <div>
+              <p class="ba-summary-title" data-ba-title>{processes[0].name}</p>
+              <output class="ba-output" aria-live="polite"></output>
+              <p class="ba-summary-note" data-ba-detail>{processes[0].detail}</p>
+            </div>
+            <button type="button" class="ba-btn-primary" data-ba-submit>
+              Draft finishing quote to Brolly
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="ba-band" id="visit">
+      <div class="ba-wrap">
+        <div class="ba-section-head">
+          <h2>Antrim Road, Ballynahinch.</h2>
+          <p>
+            Drop in with sample components during workshop hours or call to discuss specification
+            requirements and batch turnaround.
+          </p>
+        </div>
+
+        <div class="ba-visit-grid">
+          <LocalAreaMap
+            id="ba-map"
+            businessName={business.legalName}
+            address={business.address}
+            lon={business.lon}
+            lat={business.lat}
+            spanKm={18}
+            markers={baMapMarkers}
+            kicker="Ballynahinch · Mid Down"
+            caption="53 Antrim Road, Ballynahinch, Co. Down, BT24 8AN."
+            tone="light"
+          />
+
+          <dl class="ba-dl">
+            <div>
+              <dt>Workshop Address</dt>
+              <dd>{business.address}</dd>
+            </div>
+            <div>
+              <dt>Workshop Hours</dt>
+              <dd>09:00 to 17:30 during normal business days</dd>
+            </div>
+            <div>
+              <dt>Telephone</dt>
+              <dd><a href={business.phoneHref}>{business.phone}</a></dd>
+            </div>
+            <div>
+              <dt>Compliance &amp; Scope</dt>
+              <dd>Aluminium &amp; stainless steel surface treatment; RoHS &amp; REACH compliant SurTec 650</dd>
+            </div>
+            <div>
+              <dt>Email &amp; Website</dt>
+              <dd>
+                <a href={business.emailHref}>{business.email}</a> ·{" "}
+                <a href={business.website}>{business.websiteLabel} →</a>
+              </dd>
+            </div>
+          </dl>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="ba-footer">
+    <div class="ba-wrap ba-footer-inner">
+      <div>
+        <h3>{business.legalName}</h3>
+        <p>{business.address}</p>
+      </div>
+      <div class="ba-footer-links">
+        <a href={business.phoneHref}>{business.phone}</a>
+        <a href={business.emailHref}>{business.email}</a>
+        <a href={business.website}>{business.websiteLabel} →</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    import { business, processes } from "./content";
+
+    const box = document.querySelector<HTMLElement>("[data-ba-tool]")!;
+    const out = box.querySelector<HTMLElement>("output")!;
+    const titleEl = box.querySelector<HTMLElement>("[data-ba-title]")!;
+    const detailEl = box.querySelector<HTMLElement>("[data-ba-detail]")!;
+    const sectorEl = box.querySelector<HTMLSelectElement>("#ba-sector")!;
+    const finishEl = box.querySelector<HTMLSelectElement>("#ba-finish")!;
+    const notesEl = box.querySelector<HTMLInputElement>("#ba-notes")!;
+    const btn = box.querySelector<HTMLButtonElement>("[data-ba-submit]")!;
+
+    const buildBrief = () => {
+      const selectedId =
+        box.querySelector<HTMLInputElement>('input[name="ba-proc"]:checked')?.value ??
+        processes[0].id;
+      const proc = processes.find((p) => p.id === selectedId) ?? processes[0];
+      const sector = sectorEl.value;
+      const finish = finishEl.value;
+      const notes = notesEl.value.trim();
+
+      titleEl.textContent = proc.name;
+      detailEl.textContent = proc.detail;
+
+      const lines = [
+        `Process: ${proc.name}`,
+        `Sector: ${sector}`,
+        `Finish: ${finish}`,
+        notes ? `Alloy / batch notes: ${notes}` : "",
+        `Workshop: ${business.address}`,
+      ].filter(Boolean);
+
+      return {
+        subject: `Brolly Aluminium Finishing quote: ${proc.name}`,
+        body: lines.join("\n"),
+      };
+    };
+
+    const sync = () => {
+      const brief = buildBrief();
+      out.textContent = brief.body;
+      return brief;
+    };
+
+    box.addEventListener("change", sync);
+    box.addEventListener("input", sync);
+
+    btn.addEventListener("click", () => {
+      const brief = sync();
+      const ev = new CustomEvent("mm:enquiry", {
+        cancelable: true,
+        detail: {
+          to: business.email,
+          phone: business.phone,
+          phoneHref: business.phoneHref,
+          subject: brief.subject,
+          body: brief.body,
+          label: "Email Brolly Aluminium Finishing",
+        },
+      });
+      if (window.dispatchEvent(ev)) {
+        out.textContent = `${brief.body}\n\nReady to email ${business.email}.`;
+      }
+    });
+
+    sync();
+  </script>
+</ConceptLayout>

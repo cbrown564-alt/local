@@ -1,0 +1,355 @@
+---
+import ConceptLayout from "../_shell/ConceptLayout.astro";
+import LocalAreaMap from "../_shell/LocalAreaMap.astro";
+import {
+  business,
+  chImages,
+  chMapMarkers,
+  houseHighlights,
+  localWalks,
+  roomOptions,
+} from "./content";
+import "./styles.css";
+---
+
+<ConceptLayout
+  title="The Carriage House | 18th-Century Luxury B&B · Dundrum, County Down"
+  slug="the-carriage-house-dundrum"
+  bodyClass="concept-page ch-page"
+  businessName={business.name}
+  town={business.town}
+  fontHref="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,400;1,500;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+  bannerNote="AI-generated editorial visualisations of an 18th-century Dundrum B&B bedroom and coastal breakfast table. Verified first-party details: The Carriage House, 71 Main Street, Dundrum, Co. Down, BT33 0LU; tel +44 (0)77 9374 4635, email inbox@carriagehousedundrum.com; family-run 18th-century carriage house welcoming guests for over 25 years (passed from mother to daughter); 3 uniquely designed en-suite bedrooms featuring works by local artists with views of Murlough Bay and Dundrum Castle (5-minute stroll); generous locally sourced breakfast; published 2026-2027 guide room rates Single £120/night, Double £150/night."
+>
+  <header class="ch-header">
+    <div class="ch-wrap ch-header-inner">
+      <a href="#top" class="ch-brand">
+        <strong>{business.name}</strong>
+        <span>71 Main Street · Dundrum</span>
+      </a>
+      <nav class="ch-nav" aria-label="Primary">
+        <a href="#story">The House</a>
+        <a href="#breakfast">Breakfast &amp; Bay</a>
+        <a href="#stay">Rooms &amp; Rates</a>
+        <a href="#visit">Find Us</a>
+      </nav>
+      <div class="ch-header-actions">
+        <a class="ch-header-tel" href={business.phoneHref}>{business.phone}</a>
+        <a class="ch-header-cta" href="#stay">Check dates</a>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="ch-hero" aria-label="The Carriage House Dundrum">
+      <div class="ch-wrap ch-hero-monograph">
+        <h1>
+          An 18th-century carriage house
+          <br />
+          <em>above Dundrum Bay.</em>
+        </h1>
+        <p class="ch-hero-lead">
+          Three individually decorated en-suite bedrooms filled with local art, books and quiet
+          hospitality passed from mother to daughter for over twenty-five years.
+        </p>
+        <div class="ch-hero-actions">
+          <a class="ch-btn-primary" href="#stay">Calculate a stay &amp; enquire</a>
+        </div>
+
+        <figure class="ch-hero-plate">
+          <picture>
+            <source
+              type="image/webp"
+              srcset={`${chImages.hero.webp640} 640w, ${chImages.hero.webp1265} 1265w`}
+              sizes="(max-width: 960px) 100vw, 1240px"
+            />
+            <img
+              src={chImages.hero.jpg}
+              width="1600"
+              height="900"
+              alt={chImages.hero.alt}
+              loading="eager"
+              fetchpriority="high"
+            />
+          </picture>
+          <figcaption>{chImages.hero.caption}</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section class="ch-band" id="story">
+      <div class="ch-wrap">
+        <div class="ch-story-head">
+          <h2>Warmth, character and a genuine sense of place.</h2>
+          <p>
+            Nestled on Main Street in historic Dundrum, The Carriage House sits between sweeping
+            tidal views across Murlough National Nature Reserve and the hilltop stone ruins of
+            Dundrum Castle.
+          </p>
+        </div>
+
+        <ul class="ch-highlight-grid" aria-label="House highlights">
+          {houseHighlights.map((item) => (
+            <li>
+              <h3>{item.name}</h3>
+              <p>{item.note}</p>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </section>
+
+    <section class="ch-band ch-band-slate" id="breakfast">
+      <div class="ch-wrap">
+        <div class="ch-bay-grid">
+          <figure class="ch-detail-figure">
+            <picture>
+              <source
+                type="image/webp"
+                srcset={`${chImages.detail.webp640} 640w, ${chImages.detail.webp1265} 1265w`}
+                sizes="(max-width: 960px) 100vw, 48vw"
+              />
+              <img
+                src={chImages.detail.jpg}
+                width="1600"
+                height="1200"
+                alt={chImages.detail.alt}
+                loading="lazy"
+              />
+            </picture>
+            <figcaption>{chImages.detail.caption}</figcaption>
+          </figure>
+
+          <div class="ch-bay-copy">
+            <h2>Mornings begin with local produce and sea air.</h2>
+            <p>
+              Settle in over a generous freshly cooked breakfast before setting out for the
+              Mournes, Murlough beach, a round of links golf or dinner along Dundrum village.
+            </p>
+            <dl class="ch-walks-dl">
+              {localWalks.map((walk) => (
+                <div>
+                  <dt>
+                    {walk.place} <span>{walk.distance}</span>
+                  </dt>
+                  <dd>{walk.note}</dd>
+                </div>
+              ))}
+            </dl>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="ch-band ch-band-sand" id="stay">
+      <div class="ch-wrap">
+        <div class="ch-section-head">
+          <h2>Rooms &amp; 2026 to 2027 Stay Calculator.</h2>
+          <p>
+            Choose your room type and length of stay using our published nightly rates to send a
+            direct availability enquiry to our Main Street house.
+          </p>
+        </div>
+
+        <div class="ch-planner" data-ch-tool>
+          <div class="ch-controls">
+            <fieldset class="ch-fieldset">
+              <legend>Choose room type</legend>
+              <div class="ch-radios">
+                {roomOptions.map((room, idx) => (
+                  <label class="ch-radio">
+                    <input type="radio" name="ch-room" value={room.id} checked={idx === 0} />
+                    <span>
+                      <strong>{room.name}</strong>
+                      <small>{room.summary}</small>
+                    </span>
+                  </label>
+                ))}
+              </div>
+            </fieldset>
+
+            <div class="ch-row-2">
+              <div>
+                <label class="ch-label" for="ch-nights">Number of nights</label>
+                <select id="ch-nights" class="ch-input">
+                  <option value="1">1 night</option>
+                  <option value="2" selected>2 nights</option>
+                  <option value="3">3 nights</option>
+                  <option value="4">4 nights</option>
+                  <option value="5">5 nights</option>
+                  <option value="7">7 nights</option>
+                </select>
+              </div>
+              <div>
+                <label class="ch-label" for="ch-dates">Preferred arrival dates</label>
+                <input
+                  id="ch-dates"
+                  class="ch-input"
+                  type="text"
+                  placeholder="e.g. Friday 15 May, flexible by a day"
+                />
+              </div>
+            </div>
+
+            <div>
+              <label class="ch-label" for="ch-notes">Dietary notes, arrival time or walking plans</label>
+              <input
+                id="ch-notes"
+                class="ch-input"
+                type="text"
+                placeholder="e.g. Murlough Reserve coastal walk, vegetarian breakfast, evening arrival"
+              />
+            </div>
+          </div>
+
+          <div class="ch-summary">
+            <div>
+              <p class="ch-summary-rate" data-ch-total>£300 guide stay</p>
+              <output class="ch-output" aria-live="polite"></output>
+              <p class="ch-summary-note">
+                Direct room enquiries are answered personally from 71 Main Street, Dundrum.
+              </p>
+            </div>
+            <button type="button" class="ch-btn-primary" data-ch-submit>
+              Draft room enquiry to The Carriage House
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="ch-band" id="visit">
+      <div class="ch-wrap">
+        <div class="ch-section-head">
+          <h2>71 Main Street, Dundrum.</h2>
+          <p>
+            Right in the heart of Dundrum village on the road between Clough and Newcastle, looking
+            across the inner bay towards the Mourne Mountains.
+          </p>
+        </div>
+
+        <div class="ch-visit-grid">
+          <LocalAreaMap
+            id="ch-map"
+            businessName={business.name}
+            address={business.address}
+            lon={business.lon}
+            lat={business.lat}
+            spanKm={16}
+            markers={chMapMarkers}
+            kicker="Dundrum Bay · County Down"
+            caption="71 Main Street, Dundrum, Co. Down, BT33 0LU."
+            tone="light"
+          />
+
+          <dl class="ch-dl">
+            <div>
+              <dt>House Address</dt>
+              <dd>{business.address}</dd>
+            </div>
+            <div>
+              <dt>Rooms &amp; Published Rates</dt>
+              <dd>3 luxury en-suite bedrooms · Single £120/night · Double £150/night (2026 to 2027)</dd>
+            </div>
+            <div>
+              <dt>Telephone</dt>
+              <dd><a href={business.phoneHref}>{business.phone}</a></dd>
+            </div>
+            <div>
+              <dt>Nearby Landmarks</dt>
+              <dd>Dundrum Castle (5-minute walk), Murlough National Nature Reserve and the Mourne Mountains</dd>
+            </div>
+            <div>
+              <dt>Email &amp; Website</dt>
+              <dd>
+                <a href={business.emailHref}>{business.email}</a> ·{" "}
+                <a href={business.website}>{business.websiteLabel} →</a>
+              </dd>
+            </div>
+          </dl>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="ch-footer">
+    <div class="ch-wrap ch-footer-inner">
+      <div>
+        <h3>{business.name}</h3>
+        <p>{business.address}</p>
+      </div>
+      <div class="ch-footer-links">
+        <a href={business.phoneHref}>{business.phone}</a>
+        <a href={business.emailHref}>{business.email}</a>
+        <a href={business.website}>{business.websiteLabel} →</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    import { business, roomOptions } from "./content";
+
+    const box = document.querySelector<HTMLElement>("[data-ch-tool]")!;
+    const out = box.querySelector<HTMLElement>("output")!;
+    const totalEl = box.querySelector<HTMLElement>("[data-ch-total]")!;
+    const nightsEl = box.querySelector<HTMLSelectElement>("#ch-nights")!;
+    const datesEl = box.querySelector<HTMLInputElement>("#ch-dates")!;
+    const notesEl = box.querySelector<HTMLInputElement>("#ch-notes")!;
+    const btn = box.querySelector<HTMLButtonElement>("[data-ch-submit]")!;
+
+    const buildBrief = () => {
+      const selectedId =
+        box.querySelector<HTMLInputElement>('input[name="ch-room"]:checked')?.value ??
+        roomOptions[0].id;
+      const room = roomOptions.find((r) => r.id === selectedId) ?? roomOptions[0];
+      const nights = Math.max(1, Number(nightsEl.value) || 2);
+      const total = room.rate * nights;
+      const dates = datesEl.value.trim();
+      const notes = notesEl.value.trim();
+
+      totalEl.textContent = `£${total} guide stay (${nights} ${nights === 1 ? "night" : "nights"})`;
+
+      const lines = [
+        `Room: ${room.name} (£${room.rate}/night)`,
+        `Length of stay: ${nights} ${nights === 1 ? "night" : "nights"} (guide total £${total})`,
+        dates ? `Preferred dates: ${dates}` : "",
+        notes ? `Guest notes: ${notes}` : "",
+        `Address: ${business.address}`,
+      ].filter(Boolean);
+
+      return {
+        subject: `The Carriage House Dundrum room enquiry: ${room.name} (${nights} nights)`,
+        body: lines.join("\n"),
+      };
+    };
+
+    const sync = () => {
+      const brief = buildBrief();
+      out.textContent = brief.body;
+      return brief;
+    };
+
+    box.addEventListener("change", sync);
+    box.addEventListener("input", sync);
+
+    btn.addEventListener("click", () => {
+      const brief = sync();
+      const ev = new CustomEvent("mm:enquiry", {
+        cancelable: true,
+        detail: {
+          to: business.email,
+          phone: business.phone,
+          phoneHref: business.phoneHref,
+          subject: brief.subject,
+          body: brief.body,
+          label: "Email The Carriage House",
+        },
+      });
+      if (window.dispatchEvent(ev)) {
+        out.textContent = `${brief.body}\n\nReady to email ${business.email}.`;
+      }
+    });
+
+    sync();
+  </script>
+</ConceptLayout>

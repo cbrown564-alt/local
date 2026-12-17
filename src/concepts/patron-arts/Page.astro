@@ -1,0 +1,340 @@
+---
+import ConceptLayout from "../_shell/ConceptLayout.astro";
+import LocalAreaMap from "../_shell/LocalAreaMap.astro";
+import {
+  artistBackground,
+  business,
+  commissionTracks,
+  disciplines,
+  mediumOptions,
+  paImages,
+  paMapMarkers,
+} from "./content";
+import "./styles.css";
+---
+
+<ConceptLayout
+  title="Patron Arts | Portraits, Fine-Art Restoration & Gallery · Newry"
+  slug="patron-arts"
+  bodyClass="concept-page pa-page"
+  businessName={business.name}
+  town={business.town}
+  fontHref="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,400;1,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+  bannerNote="AI-generated editorial visualisations of a chiaroscuro fine-art portrait studio and conservation workbench. Verified first-party details: Patron Arts, 2c Monaghan Street, Newry, Co. Down, BT35 6AA; tel 07411 369486 / 028 3083 8118, email bruno@patronarts.co.uk; led by Bruno Patron (BA Hons, Wimbledon Art School & Gloucestershire University 1979-1983, restoration practice since 2008 across England and Europe); Newry art gallery & studio showcasing Bruno and local artists; people & pet portraits from photos, landscapes/townscapes, book & commercial illustrations, themed works & prints, decorative murals, event caricatures and seamless artwork restoration."
+>
+  <header class="pa-header">
+    <div class="pa-wrap pa-header-inner">
+      <a href="#top" class="pa-brand">
+        <strong>{business.name}</strong>
+        <span>Bruno Patron · Newry Gallery</span>
+      </a>
+      <nav class="pa-nav" aria-label="Primary">
+        <a href="#disciplines">Portraits &amp; Art</a>
+        <a href="#restoration">Restoration</a>
+        <a href="#commission">Commission Brief</a>
+        <a href="#visit">Gallery</a>
+      </nav>
+      <div class="pa-header-actions">
+        <a class="pa-header-tel" href={business.phoneHref}>{business.phone}</a>
+        <a class="pa-header-cta" href="#commission">Start a brief</a>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="pa-hero" aria-label="Patron Arts Newry">
+      <figure class="pa-hero-bg">
+        <picture>
+          <source
+            type="image/webp"
+            srcset={`${paImages.hero.webp640} 640w, ${paImages.hero.webp1265} 1265w`}
+            sizes="100vw"
+          />
+          <img
+            src={paImages.hero.jpg}
+            width="1600"
+            height="900"
+            alt={paImages.hero.alt}
+            loading="eager"
+            fetchpriority="high"
+          />
+        </picture>
+        <div class="pa-hero-scrim" aria-hidden="true"></div>
+      </figure>
+
+      <div class="pa-wrap pa-hero-inner">
+        <div class="pa-hero-copy">
+          <h1>
+            Timeless portraits and
+            <br />
+            <em>seamless restoration</em>
+            <br />
+            in Newry.
+          </h1>
+          <p class="pa-hero-lead">
+            Original portraits painted from photographs, book illustration, fine-art restoration
+            and a Monaghan Street gallery showcasing Bruno Patron alongside local artists.
+          </p>
+          <div class="pa-hero-actions">
+            <a class="pa-btn-primary" href="#commission">Prepare a commission or restoration brief</a>
+          </div>
+          <p class="pa-hero-caption">{paImages.hero.caption}</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="pa-band pa-band-vellum" id="disciplines">
+      <div class="pa-wrap">
+        <div class="pa-section-head">
+          <h2>Six studio disciplines shaped by traditional draughtsmanship.</h2>
+          <p>
+            Every work leaves the easel individually drawn, painted or conserved by hand in Newry,
+            whether commissioned as an heirloom family portrait or a commercial book illustration.
+          </p>
+        </div>
+
+        <ul class="pa-disc-grid" aria-label="Patron Arts studio disciplines">
+          {disciplines.map((item) => (
+            <li>
+              <h3>{item.name}</h3>
+              <p>{item.note}</p>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </section>
+
+    <section class="pa-band pa-band-obsidian" id="restoration">
+      <div class="pa-wrap">
+        <div class="pa-rest-grid">
+          <figure class="pa-detail-figure">
+            <picture>
+              <source
+                type="image/webp"
+                srcset={`${paImages.detail.webp640} 640w, ${paImages.detail.webp1265} 1265w`}
+                sizes="(max-width: 960px) 100vw, 48vw"
+              />
+              <img
+                src={paImages.detail.jpg}
+                width="1600"
+                height="1200"
+                alt={paImages.detail.alt}
+                loading="lazy"
+              />
+            </picture>
+            <figcaption>{paImages.detail.caption}</figcaption>
+          </figure>
+
+          <div class="pa-rest-copy">
+            <h2>Trained in Fine Art, practised in conservation across Europe.</h2>
+            <p>
+              With classical studio grounding from Wimbledon Art School and Gloucestershire
+              University and restoration commissions spanning England and Europe since 2008,
+              treasured paintings receive patient, reversible care.
+            </p>
+            <dl class="pa-bg-dl">
+              {artistBackground.map((item) => (
+                <div>
+                  <dt>{item.label}</dt>
+                  <dd>{item.detail}</dd>
+                </div>
+              ))}
+            </dl>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="pa-band pa-band-vellum" id="commission">
+      <div class="pa-wrap">
+        <div class="pa-section-head">
+          <h2>Portrait Commission &amp; Restoration Brief.</h2>
+          <p>
+            Outline the subject, preferred medium or restoration piece so Bruno can advise on
+            format, timing and studio viewing in Newry.
+          </p>
+        </div>
+
+        <div class="pa-planner" data-pa-tool>
+          <div class="pa-controls">
+            <fieldset class="pa-fieldset">
+              <legend>Select studio service</legend>
+              <div class="pa-radios">
+                {commissionTracks.map((track, idx) => (
+                  <label class="pa-radio">
+                    <input type="radio" name="pa-track" value={track.id} checked={idx === 0} />
+                    <span>
+                      <strong>{track.name}</strong>
+                      <small>{track.summary}</small>
+                    </span>
+                  </label>
+                ))}
+              </div>
+            </fieldset>
+
+            <div>
+              <label class="pa-label" for="pa-medium">Preferred medium or assessment</label>
+              <select id="pa-medium" class="pa-input">
+                {mediumOptions.map((m) => (
+                  <option value={m}>{m}</option>
+                ))}
+              </select>
+            </div>
+
+            <div>
+              <label class="pa-label" for="pa-notes">Subject, photograph details or artwork condition</label>
+              <input
+                id="pa-notes"
+                class="pa-input"
+                type="text"
+                placeholder="e.g. Oil portrait from a vintage family photo, or cleaning an heirloom landscape"
+              />
+            </div>
+          </div>
+
+          <div class="pa-summary">
+            <div>
+              <p class="pa-summary-title" data-pa-title>{commissionTracks[0].name}</p>
+              <output class="pa-output" aria-live="polite"></output>
+              <p class="pa-summary-note" data-pa-guide>{commissionTracks[0].guidance}</p>
+            </div>
+            <button type="button" class="pa-btn-primary" data-pa-submit>
+              Draft studio enquiry to Bruno Patron
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="pa-band pa-band-stone" id="visit">
+      <div class="pa-wrap">
+        <div class="pa-section-head">
+          <h2>2c Monaghan Street, Newry.</h2>
+          <p>
+            Call or email ahead to arrange a portrait consultation, bring an artwork for
+            restoration inspection, or view original paintings and local artists in the gallery.
+          </p>
+        </div>
+
+        <div class="pa-visit-grid">
+          <LocalAreaMap
+            id="pa-map"
+            businessName={business.name}
+            address={business.address}
+            lon={business.lon}
+            lat={business.lat}
+            spanKm={14}
+            markers={paMapMarkers}
+            kicker="Monaghan Street · Newry"
+            caption="2c Monaghan Street, Newry, Co. Down, BT35 6AA."
+            tone="light"
+          />
+
+          <dl class="pa-dl">
+            <div>
+              <dt>Studio &amp; Gallery Address</dt>
+              <dd>{business.address}</dd>
+            </div>
+            <div>
+              <dt>Mobile &amp; Studio Telephone</dt>
+              <dd>
+                <a href={business.phoneHref}>{business.phone}</a> ·{" "}
+                <a href={business.landlineHref}>{business.landline}</a>
+              </dd>
+            </div>
+            <div>
+              <dt>Artist &amp; Restorer</dt>
+              <dd>Bruno Patron (BA Hons), Wimbledon Art School &amp; Gloucestershire University</dd>
+            </div>
+            <div>
+              <dt>Email &amp; Website</dt>
+              <dd>
+                <a href={business.emailHref}>{business.email}</a> ·{" "}
+                <a href={business.website}>{business.websiteLabel} →</a>
+              </dd>
+            </div>
+          </dl>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="pa-footer">
+    <div class="pa-wrap pa-footer-inner">
+      <div>
+        <h3>{business.name}</h3>
+        <p>{business.address}</p>
+      </div>
+      <div class="pa-footer-links">
+        <a href={business.phoneHref}>{business.phone}</a>
+        <a href={business.emailHref}>{business.email}</a>
+        <a href={business.website}>{business.websiteLabel} →</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    import { business, commissionTracks } from "./content";
+
+    const box = document.querySelector<HTMLElement>("[data-pa-tool]")!;
+    const out = box.querySelector<HTMLElement>("output")!;
+    const titleEl = box.querySelector<HTMLElement>("[data-pa-title]")!;
+    const guideEl = box.querySelector<HTMLElement>("[data-pa-guide]")!;
+    const mediumEl = box.querySelector<HTMLSelectElement>("#pa-medium")!;
+    const notesEl = box.querySelector<HTMLInputElement>("#pa-notes")!;
+    const btn = box.querySelector<HTMLButtonElement>("[data-pa-submit]")!;
+
+    const buildBrief = () => {
+      const selectedId =
+        box.querySelector<HTMLInputElement>('input[name="pa-track"]:checked')?.value ??
+        commissionTracks[0].id;
+      const track = commissionTracks.find((t) => t.id === selectedId) ?? commissionTracks[0];
+      const medium = mediumEl.value;
+      const notes = notesEl.value.trim();
+
+      titleEl.textContent = track.name;
+      guideEl.textContent = track.guidance;
+
+      const lines = [
+        `Studio request: ${track.name}`,
+        `Medium / format: ${medium}`,
+        notes ? `Project details: ${notes}` : "",
+        `Gallery: ${business.address}`,
+      ].filter(Boolean);
+
+      return {
+        subject: `Patron Arts enquiry: ${track.name}`,
+        body: lines.join("\n"),
+      };
+    };
+
+    const sync = () => {
+      const brief = buildBrief();
+      out.textContent = brief.body;
+      return brief;
+    };
+
+    box.addEventListener("change", sync);
+    box.addEventListener("input", sync);
+
+    btn.addEventListener("click", () => {
+      const brief = sync();
+      const ev = new CustomEvent("mm:enquiry", {
+        cancelable: true,
+        detail: {
+          to: business.email,
+          phone: business.phone,
+          phoneHref: business.phoneHref,
+          subject: brief.subject,
+          body: brief.body,
+          label: "Email Patron Arts",
+        },
+      });
+      if (window.dispatchEvent(ev)) {
+        out.textContent = `${brief.body}\n\nReady to email ${business.email}.`;
+      }
+    });
+
+    sync();
+  </script>
+</ConceptLayout>

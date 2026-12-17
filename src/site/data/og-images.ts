@@ -406,4 +406,15 @@ export const conceptOgCards: Record<string, string> = {
   "south-down-foot-clinic": "/media/og/south-down-foot-clinic.jpg",
   "cm-accident-repair": "/media/og/cm-accident-repair.jpg",
   "essence-health-store": "/media/og/essence-health-store.jpg",
+  // NMDDC Wave 33 (10)
+  "woodgrange-tree-nursery": "/media/og/woodgrange-tree-nursery.jpg",
+  "brolly-aluminium-finishing": "/media/og/brolly-aluminium-finishing.jpg",
+  "the-carriage-house-dundrum": "/media/og/the-carriage-house-dundrum.jpg",
+  "seasons-coffee-studio": "/media/og/seasons-coffee-studio.jpg",
+  "narrow-water-equestrian": "/media/og/narrow-water-equestrian.jpg",
+  "patron-arts": "/media/og/patron-arts.jpg",
+  "peter-bowles-solicitors": "/media/og/peter-bowles-solicitors.jpg",
+  "clanrye-veterinary-clinic": "/media/og/clanrye-veterinary-clinic.jpg",
+  "wilfred-patterson-auto-electrics": "/media/og/wilfred-patterson-auto-electrics.jpg",
+  "mccabe-fine-furnishings": "/media/og/mccabe-fine-furnishings.jpg",
 };
