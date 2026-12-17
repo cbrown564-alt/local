@@ -1,0 +1,341 @@
+---
+import ConceptLayout from "../_shell/ConceptLayout.astro";
+import LocalAreaMap from "../_shell/LocalAreaMap.astro";
+import {
+  business,
+  clientCommitments,
+  legalPractices,
+  sgImages,
+  sgMapMarkers,
+} from "./content";
+import "./styles.css";
+---
+
+<ConceptLayout
+  title="Scullion & Green Solicitors | Downpatrick Legal Practice Since 1984"
+  slug="scullion-and-green"
+  bodyClass="concept-page sg-page"
+  businessName={business.fullName}
+  town={business.town}
+  fontHref="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400;1,6..72,500&display=swap"
+  bannerNote="AI-generated editorial visualisations of Georgian consultation chambers and legal deeds. Verified first-party details: Scullion & Green Solicitors, 50 St Patricks Avenue, Downpatrick, Co. Down, BT30 6DW; established 1984; office hours Mon–Fri 9:00am–5:00pm; tel 028 4461 6411, out-of-hours 077 0715 1141, email mail@scullionandgreen.com; free initial 30-minute appointment; home & workplace visits across NI; conveyancing, wills & succession planning, administration of estates, family matters (Nicola Burns), criminal matters, litigation, commercial services, judicial review, liquor licensing & Legal Aid."
+>
+  <header class="sg-header">
+    <div class="sg-wrap sg-header-inner">
+      <a href="#top" class="sg-brand">
+        <strong>{business.name}</strong>
+        <span>Solicitors · Downpatrick</span>
+      </a>
+      <nav class="sg-nav" aria-label="Primary">
+        <a href="#services">Legal Services</a>
+        <a href="#approach">Our Approach</a>
+        <a href="#enquire">Free 30-Min Advice</a>
+        <a href="#visit">Downpatrick Office</a>
+      </nav>
+      <div class="sg-header-actions">
+        <a class="sg-header-tel" href={business.phoneHref}>{business.phone}</a>
+        <a class="sg-header-cta" href="#enquire">Request an appointment</a>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="sg-hero" aria-label="Scullion and Green Solicitors Downpatrick">
+      <div class="sg-wrap">
+        <div class="sg-hero-masthead">
+          <h1>
+            Clear, honest legal advice in Downpatrick <em>since 1984.</em>
+          </h1>
+          <div class="sg-hero-aside">
+            <p>
+              Conveyancing, wills, family law, litigation and commercial advice for private and
+              business clients across Northern Ireland, starting with a free 30-minute consultation.
+            </p>
+            <a class="sg-btn-primary" href="#enquire">Book your initial consultation</a>
+          </div>
+        </div>
+
+        <figure class="sg-hero-plate">
+          <picture>
+            <source
+              type="image/webp"
+              srcset={`${sgImages.hero.webp640} 640w, ${sgImages.hero.webp1265} 1265w`}
+              sizes="(max-width: 900px) 100vw, 1220px"
+            />
+            <img
+              src={sgImages.hero.jpg}
+              width="1600"
+              height="900"
+              alt={sgImages.hero.alt}
+              loading="eager"
+              fetchpriority="high"
+            />
+          </picture>
+          <figcaption>{sgImages.hero.caption}</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section class="sg-band" id="services">
+      <div class="sg-wrap">
+        <div class="sg-section-head">
+          <h2>Personal and business legal services under one roof.</h2>
+          <p>
+            From moving house or writing a will to navigating family breakdowns, licensing or court
+            proceedings, our Downpatrick solicitors explain every step plainly.
+          </p>
+        </div>
+
+        <ul class="sg-practice-list">
+          {legalPractices.map((item) => (
+            <li>
+              <h3>{item.name}</h3>
+              <span class="sg-practice-scope">{item.scope}</span>
+              <p>{item.summary}</p>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </section>
+
+    <section class="sg-band sg-band-navy" id="approach">
+      <div class="sg-wrap">
+        <div class="sg-ethos-split">
+          <div class="sg-ethos-copy">
+            <h2>Strength in clear, steady communication.</h2>
+            <p>
+              Over four decades on St Patrick’s Avenue, we have built our practice around listening
+              first, staying reachable by phone, letter or email, and visiting clients at home or
+              work whenever getting into town is difficult.
+            </p>
+            <dl class="sg-commit-dl">
+              {clientCommitments.map((item) => (
+                <div>
+                  <dt>{item.title}</dt>
+                  <dd>{item.detail}</dd>
+                </div>
+              ))}
+            </dl>
+          </div>
+
+          <figure class="sg-detail-figure">
+            <picture>
+              <source
+                type="image/webp"
+                srcset={`${sgImages.detail.webp640} 640w, ${sgImages.detail.webp1265} 1265w`}
+                sizes="(max-width: 900px) 100vw, 48vw"
+              />
+              <img
+                src={sgImages.detail.jpg}
+                width="1600"
+                height="1200"
+                alt={sgImages.detail.alt}
+                loading="lazy"
+              />
+            </picture>
+            <figcaption>{sgImages.detail.caption}</figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <section class="sg-band sg-band-surface" id="enquire">
+      <div class="sg-wrap">
+        <div class="sg-section-head">
+          <h2>Arrange your free initial 30-minute appointment.</h2>
+          <p>
+            Select the area of law and preferred meeting format to prepare a confidential enquiry to
+            our St Patrick’s Avenue team.
+          </p>
+        </div>
+
+        <div class="sg-planner" data-sg-tool>
+          <div class="sg-controls">
+            <fieldset class="sg-fieldset">
+              <legend>Select legal matter</legend>
+              <div class="sg-radios">
+                {legalPractices.slice(0, 4).map((item, idx) => (
+                  <label class="sg-radio">
+                    <input type="radio" name="sg-area" value={item.id} checked={idx === 0} />
+                    <span>
+                      <strong>{item.name}</strong>
+                      <small>{item.scope}</small>
+                    </span>
+                  </label>
+                ))}
+              </div>
+            </fieldset>
+
+            <div class="sg-row-2">
+              <div>
+                <label class="sg-label" for="sg-meeting">Preferred appointment location</label>
+                <select id="sg-meeting" class="sg-input">
+                  <option value="Downpatrick Office (50 St Patricks Ave)">Downpatrick Office (50 St Patricks Ave)</option>
+                  <option value="Telephone Consultation">Telephone Consultation</option>
+                  <option value="Home Visit (Northern Ireland)">Home Visit (Northern Ireland)</option>
+                  <option value="Workplace Visit (Northern Ireland)">Workplace Visit (Northern Ireland)</option>
+                </select>
+              </div>
+              <div>
+                <label class="sg-label" for="sg-aid">Funding or Legal Aid query</label>
+                <select id="sg-aid" class="sg-input">
+                  <option value="Private client fee estimate">Private client fee estimate</option>
+                  <option value="Check Legal Aid eligibility">Check Legal Aid eligibility</option>
+                  <option value="Commercial / business client">Commercial / business client</option>
+                </select>
+              </div>
+            </div>
+
+            <div>
+              <label class="sg-label" for="sg-notes">Brief outline or preferred call-back time</label>
+              <input
+                id="sg-notes"
+                class="sg-input"
+                type="text"
+                placeholder="Property town, will/probate question, family matter or preferred weekday slot"
+              />
+            </div>
+          </div>
+
+          <div class="sg-summary">
+            <div>
+              <p class="sg-summary-title" data-sg-title>{legalPractices[0].name}</p>
+              <output class="sg-output" aria-live="polite"></output>
+            </div>
+            <button type="button" class="sg-btn-primary" data-sg-submit>
+              Draft confidential enquiry
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="sg-band sg-band-tint" id="visit">
+      <div class="sg-wrap">
+        <div class="sg-section-head">
+          <h2>50 St Patrick’s Avenue, Downpatrick.</h2>
+          <p>
+            Open Monday to Friday from 9:00am to 5:00pm in central Downpatrick, with out-of-hours
+            contact available on {business.outOfHours}.
+          </p>
+        </div>
+
+        <div class="sg-visit-grid">
+          <LocalAreaMap
+            id="sg-map"
+            businessName={business.fullName}
+            address={business.address}
+            lon={business.lon}
+            lat={business.lat}
+            spanKm={18}
+            markers={sgMapMarkers}
+            kicker="Downpatrick & Lecale"
+            caption="50 St Patricks Avenue, Downpatrick, BT30 6DW."
+            tone="light"
+          />
+
+          <dl class="sg-dl">
+            <div>
+              <dt>Office address</dt>
+              <dd>{business.address}</dd>
+            </div>
+            <div>
+              <dt>Office telephone</dt>
+              <dd><a href={business.phoneHref}>{business.phone}</a></dd>
+            </div>
+            <div>
+              <dt>Out of hours</dt>
+              <dd><a href={business.outOfHoursHref}>{business.outOfHours}</a></dd>
+            </div>
+            <div>
+              <dt>Email</dt>
+              <dd><a href={business.emailHref}>{business.email}</a></dd>
+            </div>
+            <div>
+              <dt>Office hours</dt>
+              <dd>{business.hours}</dd>
+            </div>
+          </dl>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="sg-footer">
+    <div class="sg-wrap sg-footer-inner">
+      <div>
+        <h3>{business.fullName}</h3>
+        <p>{business.address}</p>
+      </div>
+      <div class="sg-footer-links">
+        <a href={business.phoneHref}>{business.phone}</a>
+        <a href={business.emailHref}>{business.email}</a>
+        <a href={business.website}>{business.websiteLabel} →</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    import { business, legalPractices } from "./content";
+
+    const box = document.querySelector<HTMLElement>("[data-sg-tool]")!;
+    const out = box.querySelector<HTMLElement>("output")!;
+    const titleEl = box.querySelector<HTMLElement>("[data-sg-title]")!;
+    const meetingEl = box.querySelector<HTMLSelectElement>("#sg-meeting")!;
+    const aidEl = box.querySelector<HTMLSelectElement>("#sg-aid")!;
+    const notesEl = box.querySelector<HTMLInputElement>("#sg-notes")!;
+    const btn = box.querySelector<HTMLButtonElement>("[data-sg-submit]")!;
+
+    const buildBrief = () => {
+      const selectedId =
+        box.querySelector<HTMLInputElement>('input[name="sg-area"]:checked')?.value ?? legalPractices[0].id;
+      const area = legalPractices.find((p) => p.id === selectedId) ?? legalPractices[0];
+      const meeting = meetingEl.value;
+      const aid = aidEl.value;
+      const notes = notesEl.value.trim();
+
+      titleEl.textContent = area.name;
+      const lines = [
+        `Matter: ${area.name} (${area.scope})`,
+        `Appointment format: ${meeting} (free initial 30-minute consultation)`,
+        `Funding query: ${aid}`,
+        notes ? `Client notes: ${notes}` : "",
+        `Office: ${business.address}`,
+      ].filter(Boolean);
+
+      return {
+        subject: `Confidential enquiry: ${area.name}`,
+        body: lines.join("\n"),
+      };
+    };
+
+    const sync = () => {
+      const brief = buildBrief();
+      out.textContent = brief.body;
+      return brief;
+    };
+
+    box.addEventListener("change", sync);
+    box.addEventListener("input", sync);
+
+    btn.addEventListener("click", () => {
+      const brief = sync();
+      const ev = new CustomEvent("mm:enquiry", {
+        cancelable: true,
+        detail: {
+          to: business.email,
+          phone: business.phone,
+          phoneHref: business.phoneHref,
+          subject: brief.subject,
+          body: brief.body,
+          label: "Email Scullion & Green",
+        },
+      });
+      if (window.dispatchEvent(ev)) {
+        out.textContent = `${brief.body}\n\nReady to email ${business.email}.`;
+      }
+    });
+
+    sync();
+  </script>
+</ConceptLayout>

@@ -384,4 +384,15 @@ export const conceptOgCards: Record<string, string> = {
   "turley-brothers": "/media/og/turley-brothers.jpg",
   "the-little-shop-of-plants": "/media/og/the-little-shop-of-plants.jpg",
   "bennetts-jewellers": "/media/og/bennetts-jewellers.jpg",
+  // NMDDC Wave 31 (10)
+  "prep-house": "/media/og/prep-house.jpg",
+  "erth-engineering": "/media/og/erth-engineering.jpg",
+  "waring-bank": "/media/og/waring-bank.jpg",
+  "donard-bar": "/media/og/donard-bar.jpg",
+  "greenhill-ymca": "/media/og/greenhill-ymca.jpg",
+  "david-mcconkey-floral": "/media/og/david-mcconkey-floral.jpg",
+  "scullion-and-green": "/media/og/scullion-and-green.jpg",
+  "masterson-opticians": "/media/og/masterson-opticians.jpg",
+  "kase-kilkeel": "/media/og/kase-kilkeel.jpg",
+  "ballycruttle-farm": "/media/og/ballycruttle-farm.jpg",
 };
