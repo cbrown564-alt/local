@@ -1,0 +1,379 @@
+---
+import ConceptLayout from "../_shell/ConceptLayout.astro";
+import LocalAreaMap from "../_shell/LocalAreaMap.astro";
+import {
+  business,
+  cmImages,
+  cmMapMarkers,
+  counterFavourites,
+  openingSchedule,
+  orderTypes,
+  pickupDays,
+  traybakeChoices,
+} from "./content";
+import "./styles.css";
+---
+
+<ConceptLayout
+  title="Café Mon Abri | Specialty Coffee & Fresh Traybakes in Camlough, Newry"
+  slug="cafe-mon-abri"
+  bodyClass="concept-page cm-page"
+  businessName={business.name}
+  town={business.town}
+  fontHref="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;700;800&family=DM+Sans:wght@400;500;600;700&display=swap"
+  bannerNote="AI-generated editorial visualisations of the Camlough espresso bar and fresh traybake counter. Verified first-party details: 18 Main Street, Camlough, Newry, BT35 7JG; email contact@monabri.cafe (unpublished telephone withheld); website monabri.cafe; specialty barista-crafted coffee; freshly made traybakes including milk and white chocolate protein balls, honeycomb crisp squares and creamy Baileys cheesecake; online ordering and pickup; opening hours Mon–Wed 7:00am–4:00pm, Thu–Fri 7:00am–7:00pm, Sat–Sun 8:00am–4:00pm. Menu prices are confirmed directly at the counter or on monabri.cafe."
+>
+  <header class="cm-header">
+    <div class="cm-wrap cm-header-inner">
+      <a href="#top" class="cm-brand">
+        <strong>{business.name}</strong>
+        <span>18 Main Street · Camlough</span>
+      </a>
+      <nav class="cm-nav" aria-label="Primary">
+        <a href="#counter">Coffee &amp; Bakes</a>
+        <a href="#pickup">Pickup Planner</a>
+        <a href="#hours">Hours</a>
+        <a href="#visit">Find Us</a>
+      </nav>
+      <div class="cm-header-actions">
+        <a class="cm-header-cta" href="#pickup">Plan pickup</a>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="cm-hero" aria-label="Café Mon Abri">
+      <div class="cm-wrap">
+        <div class="cm-poster-head">
+          <h1>
+            Specialty coffee &amp; bakes
+            <br />
+            <mark>in Camlough.</mark>
+          </h1>
+          <div class="cm-poster-meta">
+            <p class="cm-hero-lead">
+              Barista-crafted espresso and freshly made traybakes poured on Main Street from 7:00am
+              weekdays, with late evenings on Thursday and Friday until 7:00pm.
+            </p>
+            <p class="cm-hero-hours">
+              Mon–Wed 7:00am–4:00pm · Thu–Fri 7:00am–7:00pm · Sat–Sun 8:00am–4:00pm
+            </p>
+            <a class="cm-btn-roast" href="#pickup">Plan a coffee &amp; traybake pickup</a>
+          </div>
+        </div>
+
+        <figure class="cm-hero-plate">
+          <picture>
+            <source
+              type="image/webp"
+              srcset={`${cmImages.hero.webp640} 640w, ${cmImages.hero.webp1265} 1265w`}
+              sizes="(max-width: 920px) 100vw, 92vw"
+            />
+            <img
+              src={cmImages.hero.jpg}
+              width="1600"
+              height="900"
+              alt={cmImages.hero.alt}
+              loading="eager"
+              fetchpriority="high"
+            />
+          </picture>
+          <figcaption>{cmImages.hero.caption}</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section class="cm-band cm-band-sage" id="counter">
+      <div class="cm-wrap">
+        <div class="cm-section-head">
+          <h2>Skilled baristas and freshly made counter traybakes.</h2>
+          <p>
+            Every cup is pulled to order alongside homemade sweet treats and chilled slices, ready
+            to enjoy on Main Street or pre-order for quick village pickup.
+          </p>
+        </div>
+
+        <div class="cm-counter-layout">
+          <figure class="cm-detail-figure">
+            <picture>
+              <source
+                type="image/webp"
+                srcset={`${cmImages.detail.webp640} 640w, ${cmImages.detail.webp1265} 1265w`}
+                sizes="(max-width: 920px) 100vw, 44vw"
+              />
+              <img
+                src={cmImages.detail.jpg}
+                width="1600"
+                height="1200"
+                alt={cmImages.detail.alt}
+                loading="lazy"
+              />
+            </picture>
+            <figcaption>{cmImages.detail.caption}</figcaption>
+          </figure>
+
+          <div class="cm-menu-list">
+            {counterFavourites.map((item) => (
+              <article class="cm-menu-card">
+                <div class="cm-menu-top">
+                  <h3>{item.name}</h3>
+                  <span class="cm-menu-cat">{item.category}</span>
+                </div>
+                <p>{item.summary}</p>
+              </article>
+            ))}
+            <p class="cm-counter-note">
+              Daily traybake selection and current menu prices are confirmed at the counter or
+              through online ordering on monabri.cafe.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="cm-band cm-band-roast" id="pickup">
+      <div class="cm-wrap">
+        <div class="cm-section-head">
+          <h2>Coffee &amp; traybake box pickup planner.</h2>
+          <p>
+            Pick your collection day to check exact counter hours, choose your coffee run or office
+            box style, tick your favourite bakes and draft a direct message to our Camlough team.
+          </p>
+        </div>
+
+        <div class="cm-planner" data-cm-tool>
+          <div>
+            <div class="cm-day-row">
+              <div>
+                <label class="cm-label" for="cm-day">Pickup day</label>
+                <select id="cm-day" class="cm-select">
+                  {pickupDays.map((day) => (
+                    <option value={day.id} selected={day.id === "thu"}>
+                      {day.label} ({day.hours})
+                    </option>
+                  ))}
+                </select>
+              </div>
+              <p class="cm-hours-readout" data-cm-day-hours aria-live="polite">
+                Open <strong>7:00am–7:00pm</strong> · Late evening opening until 7:00pm.
+              </p>
+            </div>
+
+            <fieldset class="cm-field-group">
+              <legend>Order style</legend>
+              <div class="cm-segment">
+                {orderTypes.map((type, idx) => (
+                  <label>
+                    <input type="radio" name="cm-order-type" value={type.id} checked={idx === 0} />
+                    <span>{type.label}</span>
+                  </label>
+                ))}
+              </div>
+            </fieldset>
+
+            <fieldset class="cm-field-group">
+              <legend>Traybake favourites to include</legend>
+              <div class="cm-checks">
+                {traybakeChoices.map((bake, idx) => (
+                  <label class="cm-check-row" for={`cm-bake-${bake.id}`}>
+                    <input
+                      id={`cm-bake-${bake.id}`}
+                      type="checkbox"
+                      name="cm-bakes"
+                      value={bake.label}
+                      checked={idx < 2}
+                    />
+                    <span>{bake.label}</span>
+                  </label>
+                ))}
+              </div>
+            </fieldset>
+
+            <div>
+              <label class="cm-label" for="cm-notes">Coffee orders, milk choices or pickup time</label>
+              <input
+                id="cm-notes"
+                class="cm-input"
+                type="text"
+                placeholder="Four oat flat whites and a mixed box for 5:30pm Thursday"
+              />
+            </div>
+          </div>
+
+          <div class="cm-summary-box">
+            <div>
+              <h3>Pickup enquiry brief</h3>
+              <output class="cm-output" aria-live="polite"></output>
+            </div>
+            <button type="button" class="cm-btn-crema" data-cm-submit>
+              Draft pickup enquiry
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="cm-band" id="hours">
+      <div class="cm-wrap">
+        <div class="cm-section-head">
+          <h2>Seven days on Main Street, with late Thursday &amp; Friday evenings.</h2>
+          <p>
+            Drop in from 7:00am Monday to Friday, catch up after work until 7:00pm on Thursdays and
+            Fridays, or swing by from 8:00am across the weekend.
+          </p>
+        </div>
+
+        <div class="cm-hours-grid">
+          {openingSchedule.map((slot, idx) => (
+            <article class={`cm-hour-card${idx === 1 ? " cm-hour-card--late" : ""}`}>
+              <h3>{slot.days}</h3>
+              <p class="cm-hour-time">{slot.hours}</p>
+              <p>{slot.detail}</p>
+            </article>
+          ))}
+        </div>
+
+        <div class="cm-pickup-bar">
+          <p>
+            Online ordering and pickup is available directly through our website for quick
+            collection at 18 Main Street, Camlough.
+          </p>
+          <a class="cm-btn-roast" href={business.website}>Order online at {business.websiteLabel} →</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="cm-band cm-band-sage" id="visit">
+      <div class="cm-wrap">
+        <div class="cm-section-head">
+          <h2>Find Café Mon Abri in Camlough village.</h2>
+          <p>
+            On Main Street in the heart of Camlough, minutes from Camlough Lake, Bessbrook and the
+            Ring of Gullion road from Newry.
+          </p>
+        </div>
+
+        <div class="cm-visit-grid">
+          <LocalAreaMap
+            id="cm-map"
+            businessName={business.name}
+            address={business.address}
+            lon={business.lon}
+            lat={business.lat}
+            spanKm={14}
+            markers={cmMapMarkers}
+            kicker="Camlough & Ring of Gullion"
+            caption="18 Main Street sits in Camlough village, minutes from Camlough Lake, Bessbrook and Newry."
+            tone="light"
+          />
+
+          <dl class="cm-dl">
+            <div>
+              <dt>Address</dt>
+              <dd>{business.address}</dd>
+            </div>
+            <div>
+              <dt>Email</dt>
+              <dd>
+                <a href={business.emailHref}>{business.email}</a>
+              </dd>
+            </div>
+            <div>
+              <dt>Opening Hours</dt>
+              <dd>
+                Mon–Wed: 7:00am–4:00pm · Thu–Fri: 7:00am–7:00pm · Sat–Sun: 8:00am–4:00pm
+              </dd>
+            </div>
+            <div>
+              <dt>Online Ordering &amp; Pickup</dt>
+              <dd>
+                <a href={business.website}>{business.websiteLabel} →</a>
+              </dd>
+            </div>
+          </dl>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="cm-footer" id="contact">
+    <div class="cm-wrap cm-footer-inner">
+      <div>
+        <h3>{business.name}</h3>
+        <p>{business.address}</p>
+      </div>
+      <div class="cm-footer-links">
+        <a href={business.emailHref}>{business.email}</a>
+        <a href={business.website}>{business.websiteLabel} →</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    import { business, orderTypes, pickupDays } from "./content";
+
+    const box = document.querySelector<HTMLElement>("[data-cm-tool]")!;
+    const out = box.querySelector<HTMLElement>("output")!;
+    const btn = box.querySelector<HTMLButtonElement>("[data-cm-submit]")!;
+    const dayEl = box.querySelector<HTMLSelectElement>("#cm-day")!;
+    const dayHoursEl = box.querySelector<HTMLElement>("[data-cm-day-hours]")!;
+    const notesEl = box.querySelector<HTMLInputElement>("#cm-notes")!;
+
+    const buildBrief = () => {
+      const day = pickupDays.find((d) => d.id === dayEl.value) ?? pickupDays[3];
+      const orderId =
+        box.querySelector<HTMLInputElement>('input[name="cm-order-type"]:checked')?.value ??
+        "morning-run";
+      const orderType = orderTypes.find((t) => t.id === orderId) ?? orderTypes[0];
+      const selectedBakes = Array.from(
+        box.querySelectorAll<HTMLInputElement>('input[name="cm-bakes"]:checked'),
+      ).map((el) => el.value);
+      const notes = notesEl.value.trim();
+
+      dayHoursEl.innerHTML = day.lateNote
+        ? `Open <strong>${day.hours}</strong> · ${day.lateNote}`
+        : `Open <strong>${day.hours}</strong> on ${day.label}.`;
+
+      const lines = [
+        `Pickup day: ${day.label} (${day.hours})`,
+        day.lateNote ? `Hours note: ${day.lateNote}` : "",
+        `Order type: ${orderType.label}`,
+        `Traybake selection: ${selectedBakes.length ? selectedBakes.join(", ") : "Barista coffee only"}`,
+        notes ? `Notes: ${notes}` : "",
+        "Collection at 18 Main Street, Camlough. Daily counter availability and pricing are confirmed by Café Mon Abri.",
+      ].filter(Boolean);
+
+      return {
+        subject: `Café Mon Abri pickup enquiry: ${orderType.label} (${day.label})`,
+        body: lines.join("\n"),
+      };
+    };
+
+    const sync = () => {
+      const brief = buildBrief();
+      out.textContent = brief.body;
+      return brief;
+    };
+
+    box.addEventListener("change", sync);
+    box.addEventListener("input", sync);
+
+    btn.addEventListener("click", () => {
+      const brief = sync();
+      const ev = new CustomEvent("mm:enquiry", {
+        cancelable: true,
+        detail: {
+          to: business.email,
+          subject: brief.subject,
+          body: brief.body,
+          label: "Send Café Mon Abri pickup enquiry",
+        },
+      });
+      if (window.dispatchEvent(ev)) {
+        out.textContent = `${brief.body}\n\nReady to email ${business.email}.`;
+      }
+    });
+
+    sync();
+  </script>
+</ConceptLayout>

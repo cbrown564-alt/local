@@ -1,0 +1,347 @@
+---
+import ConceptLayout from "../_shell/ConceptLayout.astro";
+import LocalAreaMap from "../_shell/LocalAreaMap.astro";
+import {
+  business,
+  buyerChannels,
+  cookingMethods,
+  farmPillars,
+  mvImages,
+  mvMapMarkers,
+} from "./content";
+import "./styles.css";
+---
+
+<ConceptLayout
+  title="Mourne Veg | Family Potato Farm in Kilkeel, County Down"
+  slug="mourne-veg"
+  bodyClass="concept-page mv-page"
+  businessName={business.name}
+  town={business.town}
+  fontHref="https://fonts.googleapis.com/css2?family=Outfit:wght@600;700;800&family=Inter:wght@400;500;600;700&display=swap"
+  bannerNote="AI-generated editorial visualisations of Mourne farmland potato ridges and graded washed potatoes. 36 Tullyframe Road Kilkeel address, telephone 028 4176 3736, email info@mourneveg.com, family farm in the Mourne Mountains supplying quality potatoes across carefully chosen varieties for roasting, chipping, mashing, baking and boiling to Northern Ireland hospitality kitchens and consumer markets are verified; current seasonal varieties, pack weights and trade pricing are confirmed directly by Mourne Veg."
+>
+  <header class="mv-header">
+    <div class="mv-wrap mv-header-inner">
+      <a href="#top" class="mv-brand">
+        <strong>{business.name}</strong>
+        <span>Tullyframe Road, Kilkeel</span>
+      </a>
+      <nav class="mv-nav" aria-label="Primary">
+        <a href="#cooking">By Cooking Method</a>
+        <a href="#supply">Supply Selector</a>
+        <a href="#farm">Our Farm</a>
+        <a href="#visit">Find Us</a>
+      </nav>
+      <div class="mv-header-actions">
+        <a class="mv-phone-link" href={business.phoneHref}>{business.phone}</a>
+        <a class="mv-header-cta" href="#supply">Supply enquiry</a>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="mv-hero" aria-label="Mourne Veg">
+      <div class="mv-wrap">
+        <div class="mv-masthead">
+          <h1>
+            Mourne potatoes for
+            <br />
+            <mark>every kitchen.</mark>
+          </h1>
+          <div class="mv-masthead-aside">
+            <p class="mv-hero-lead">
+              A family farm beneath the Mourne Mountains supplying quality potatoes across varieties
+              chosen for roasting, chipping, mashing, baking and boiling across Northern Ireland.
+            </p>
+            <a class="mv-btn-primary" href="#supply">Select your supply</a>
+          </div>
+        </div>
+
+        <figure class="mv-hero-plate">
+          <picture>
+            <source
+              type="image/webp"
+              srcset={`${mvImages.hero.webp640} 640w, ${mvImages.hero.webp1265} 1265w`}
+              sizes="(max-width: 1280px) 92vw, 1240px"
+            />
+            <img
+              src={mvImages.hero.jpg}
+              width="1600"
+              height="900"
+              alt={mvImages.hero.alt}
+              loading="eager"
+              fetchpriority="high"
+            />
+          </picture>
+          <figcaption>{mvImages.hero.caption}</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section class="mv-band mv-band-moss" id="cooking">
+      <div class="mv-wrap">
+        <div class="mv-section-head">
+          <h2>Varieties matched to how you cook.</h2>
+          <p>
+            Dry matter and skin finish govern what happens in the fryer, oven and pot. We grade and
+            supply potatoes chosen for each kitchen job rather than treating every sack as the same.
+          </p>
+        </div>
+
+        <div class="mv-cooking-layout">
+          <div class="mv-method-list">
+            {cookingMethods.map((method) => (
+              <article class="mv-method-row">
+                <div class="mv-method-top">
+                  <h3>{method.name}</h3>
+                  <span class="mv-method-texture">{method.texture}</span>
+                </div>
+                <p>{method.summary}</p>
+              </article>
+            ))}
+          </div>
+
+          <figure class="mv-detail-figure">
+            <picture>
+              <source
+                type="image/webp"
+                srcset={`${mvImages.detail.webp640} 640w, ${mvImages.detail.webp1265} 1265w`}
+                sizes="(max-width: 920px) 100vw, 44vw"
+              />
+              <img
+                src={mvImages.detail.jpg}
+                width="1600"
+                height="1200"
+                alt={mvImages.detail.alt}
+                loading="lazy"
+              />
+            </picture>
+            <figcaption>{mvImages.detail.caption}</figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <section class="mv-band" id="supply">
+      <div class="mv-wrap">
+        <div class="mv-section-head">
+          <h2>Hospitality and retail potato supply selector.</h2>
+          <p>
+            Choose whether you are ordering for a hospitality kitchen, a retail counter or a local
+            household, pick your primary cooking method and prepare a direct enquiry to the farm.
+          </p>
+        </div>
+
+        <div class="mv-selector" data-mv-tool>
+          <div>
+            <fieldset class="mv-field-group">
+              <legend>Buyer type</legend>
+              <div class="mv-segment">
+                {buyerChannels.map((channel, index) => (
+                  <label>
+                    <input
+                      type="radio"
+                      name="mv-buyer"
+                      value={channel.id}
+                      checked={index === 0}
+                    />
+                    <span>{channel.label}</span>
+                  </label>
+                ))}
+              </div>
+            </fieldset>
+
+            <div class="mv-field-stack">
+              <div>
+                <label class="mv-label" for="mv-method">Primary cooking method</label>
+                <select id="mv-method" class="mv-select">
+                  {cookingMethods.map((method) => (
+                    <option value={method.id}>{method.name}</option>
+                  ))}
+                </select>
+              </div>
+
+              <div>
+                <label class="mv-label" for="mv-notes">
+                  Town, order frequency or kitchen notes
+                </label>
+                <input
+                  id="mv-notes"
+                  class="mv-input"
+                  type="text"
+                  placeholder="Weekly chipper delivery near Newry, or local collection in Kilkeel"
+                />
+              </div>
+            </div>
+          </div>
+
+          <div class="mv-summary-box">
+            <div>
+              <h3>Farm supply brief</h3>
+              <output class="mv-output" aria-live="polite"></output>
+            </div>
+            <button type="button" class="mv-btn-primary" data-mv-submit>
+              Draft supply enquiry
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="mv-band mv-band-moss" id="farm">
+      <div class="mv-wrap">
+        <div class="mv-section-head">
+          <h2>Grown in the Mournes for kitchens across Northern Ireland.</h2>
+          <p>
+            Straightforward family farming on Tullyframe Road with practical attention to how every
+            batch performs once it reaches the preparation bench.
+          </p>
+        </div>
+
+        <div class="mv-pillars-grid">
+          {farmPillars.map((pillar) => (
+            <article class="mv-pillar-card">
+              <h3>{pillar.title}</h3>
+              <p>{pillar.body}</p>
+            </article>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <section class="mv-band" id="visit">
+      <div class="mv-wrap">
+        <div class="mv-section-head">
+          <h2>Find us on Tullyframe Road, Kilkeel.</h2>
+          <p>
+            Located in the foothills of the Mourne Mountains between Kilkeel and Rostrevor, serving
+            hospitality kitchens and retail buyers across Northern Ireland.
+          </p>
+        </div>
+
+        <div class="mv-visit-grid">
+          <LocalAreaMap
+            id="mv-map"
+            businessName={business.name}
+            address={business.address}
+            lon={business.lon}
+            lat={business.lat}
+            spanKm={16}
+            markers={mvMapMarkers}
+            kicker="Kilkeel & Mourne Foothills"
+            caption="36 Tullyframe Road sits west of Kilkeel between the Mourne Mountains and Carlingford Lough."
+            tone="light"
+          />
+
+          <dl class="mv-dl">
+            <div>
+              <dt>Address</dt>
+              <dd>{business.address}</dd>
+            </div>
+            <div>
+              <dt>Telephone</dt>
+              <dd>
+                <a href={business.phoneHref}>{business.phone}</a> ({business.phoneIntl})
+              </dd>
+            </div>
+            <div>
+              <dt>Email</dt>
+              <dd>
+                <a href={business.emailHref}>{business.email}</a>
+              </dd>
+            </div>
+            <div>
+              <dt>Supply Focus</dt>
+              <dd>
+                Quality Mourne potatoes for Northern Ireland hospitality kitchens and consumer
+                markets
+              </dd>
+            </div>
+            <div>
+              <dt>Website</dt>
+              <dd>
+                <a href={business.website}>{business.websiteLabel} →</a>
+              </dd>
+            </div>
+          </dl>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="mv-footer" id="contact">
+    <div class="mv-wrap mv-footer-inner">
+      <div>
+        <h3>{business.name}</h3>
+        <p>{business.address}</p>
+      </div>
+      <div class="mv-footer-links">
+        <a href={business.phoneHref}>{business.phone}</a>
+        <a href={business.emailHref}>{business.email}</a>
+        <a href={business.website}>{business.websiteLabel} →</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    import { business, buyerChannels, cookingMethods } from "./content";
+
+    const box = document.querySelector<HTMLElement>("[data-mv-tool]")!;
+    const out = box.querySelector<HTMLElement>("output")!;
+    const btn = box.querySelector<HTMLButtonElement>("[data-mv-submit]")!;
+    const methodEl = box.querySelector<HTMLSelectElement>("#mv-method")!;
+    const notesEl = box.querySelector<HTMLInputElement>("#mv-notes")!;
+
+    const buildBrief = () => {
+      const buyerId =
+        box.querySelector<HTMLInputElement>('input[name="mv-buyer"]:checked')?.value ??
+        "hospitality";
+      const buyer = buyerChannels.find((b) => b.id === buyerId) ?? buyerChannels[0];
+      const method = cookingMethods.find((m) => m.id === methodEl.value) ?? cookingMethods[0];
+      const notes = notesEl.value.trim();
+
+      const lines = [
+        `Buyer channel: ${buyer.label}`,
+        `Cooking method: ${method.name}`,
+        `Texture profile: ${method.texture}`,
+        `Kitchen match: ${method.kitchenNote}`,
+        `Farm dispatch: ${buyer.dispatchNote}`,
+        notes ? `Order notes: ${notes}` : "",
+        "Current seasonal varieties, pack sizes and supply schedules are confirmed directly by Mourne Veg.",
+      ].filter(Boolean);
+
+      return {
+        subject: `Mourne Veg supply enquiry: ${buyer.label} (${method.name})`,
+        body: lines.join("\n"),
+      };
+    };
+
+    const sync = () => {
+      const brief = buildBrief();
+      out.textContent = brief.body;
+      return brief;
+    };
+
+    box.addEventListener("change", sync);
+    box.addEventListener("input", sync);
+
+    btn.addEventListener("click", () => {
+      const brief = sync();
+      const ev = new CustomEvent("mm:enquiry", {
+        cancelable: true,
+        detail: {
+          to: business.email,
+          subject: brief.subject,
+          body: brief.body,
+          label: "Send potato supply enquiry",
+        },
+      });
+      if (window.dispatchEvent(ev)) {
+        out.textContent = `${brief.body}\n\nReady to email ${business.email} or call ${business.phone}.`;
+      }
+    });
+
+    sync();
+  </script>
+</ConceptLayout>

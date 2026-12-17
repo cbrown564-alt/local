@@ -1,0 +1,397 @@
+---
+import ConceptLayout from "../_shell/ConceptLayout.astro";
+import LocalAreaMap from "../_shell/LocalAreaMap.astro";
+import {
+  business,
+  estateExperiences,
+  estateOptions,
+  familyMilestones,
+  rooms,
+  thImages,
+  thMapMarkers,
+} from "./content";
+import "./styles.css";
+---
+
+<ConceptLayout
+  title="Tyrella House | 18th-Century Coastal B&B, Weddings & Equestrian Estate in Downpatrick"
+  slug="tyrella-house"
+  bodyClass="concept-page th-page"
+  businessName={business.name}
+  town={business.town}
+  fontHref="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+  bannerNote="AI-generated editorial visualisations of the Georgian coastal estate and The Grey Room. Verified first-party details: 90 Clanmaghery Road, Downpatrick, Co. Down, BT30 8SU; tel 07595 296879; email booking@tyrellahouse.com; 18th-century house in wooded parkland with private sandy beach; 60+ years of Corbett family ownership (John Corbett post-WWII, David Corbett B&B in the 1990s, run by John and Hannah Corbett since 2020); The Grey Room, The Family Suite and The Orange Room; exclusive-hire weddings and SeaHorse Polo beach rides. Room rates and availability are confirmed directly by John and Hannah Corbett."
+>
+  <header class="th-header">
+    <div class="th-wrap th-header-inner">
+      <a href="#top" class="th-brand">
+        <strong>{business.name}</strong>
+        <span>Downpatrick · Co. Down</span>
+      </a>
+      <nav class="th-nav" aria-label="Primary">
+        <a href="#rooms">Rooms</a>
+        <a href="#estate">Weddings &amp; Riding</a>
+        <a href="#plan">Enquire</a>
+        <a href="#visit">Find Us</a>
+      </nav>
+      <div class="th-header-actions">
+        <a class="th-phone-link" href={business.phoneHref}>{business.phone}</a>
+        <a class="th-header-cta" href="#plan">Plan a stay</a>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="th-hero" aria-label="Tyrella House">
+      <div class="th-hero-stage">
+        <figure class="th-hero-plate">
+          <picture>
+            <source
+              type="image/webp"
+              srcset={`${thImages.hero.webp640} 640w, ${thImages.hero.webp1265} 1265w`}
+              sizes="100vw"
+            />
+            <img
+              src={thImages.hero.jpg}
+              width="1600"
+              height="900"
+              alt={thImages.hero.alt}
+              loading="eager"
+              fetchpriority="high"
+            />
+          </picture>
+          <figcaption>{thImages.hero.caption}</figcaption>
+        </figure>
+
+        <div class="th-wrap th-hero-overlay">
+          <div class="th-hero-copy">
+            <h1>
+              Eighteenth-century quiet
+              <br />
+              above <em>Dundrum Bay.</em>
+            </h1>
+            <p class="th-hero-lead">
+              A family-run country house set in wooded parkland with its own private sandy beach,
+              looking across the water to the Mourne Mountains.
+            </p>
+            <a class="th-btn-light" href="#plan">Plan your stay or wedding</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="th-band" id="rooms">
+      <div class="th-wrap">
+        <div class="th-section-head">
+          <h2>Three period bedrooms overlooking gardens, parkland and the Mournes.</h2>
+          <p>
+            Hosted by John and Hannah Corbett, every stay keeps the unhurried pace of an
+            18th-century coastal house with private access to Tyrella's sandy shore.
+          </p>
+        </div>
+
+        <div class="th-rooms-layout">
+          <div class="th-room-list">
+            {rooms.map((room) => (
+              <article class="th-room-card">
+                <div class="th-room-head">
+                  <h3>{room.name}</h3>
+                  <span class="th-room-aspect">{room.aspect}</span>
+                </div>
+                <p>{room.summary}</p>
+                <ul class="th-room-feats">
+                  {room.features.map((feat) => (
+                    <li>{feat}</li>
+                  ))}
+                </ul>
+              </article>
+            ))}
+            <p class="th-rate-note">
+              Nightly rates and available dates are confirmed directly by John and Hannah Corbett on
+              enquiry.
+            </p>
+          </div>
+
+          <div class="th-rooms-aside">
+            <figure class="th-detail-figure">
+              <picture>
+                <source
+                  type="image/webp"
+                  srcset={`${thImages.detail.webp640} 640w, ${thImages.detail.webp1265} 1265w`}
+                  sizes="(max-width: 920px) 100vw, 44vw"
+                />
+                <img
+                  src={thImages.detail.jpg}
+                  width="1600"
+                  height="1200"
+                  alt={thImages.detail.alt}
+                  loading="lazy"
+                />
+              </picture>
+              <figcaption>{thImages.detail.caption}</figcaption>
+            </figure>
+
+            <aside class="th-heritage-panel" aria-label="Corbett family history">
+              <h3>Over sixty years with the Corbett family</h3>
+              <ul class="th-timeline">
+                {familyMilestones.map((item) => (
+                  <li>
+                    <strong>{item.era}</strong>
+                    <span>{item.detail}</span>
+                  </li>
+                ))}
+              </ul>
+            </aside>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="th-band th-band-slate" id="estate">
+      <div class="th-wrap">
+        <div class="th-section-head">
+          <h2>Exclusive-hire <em>weddings</em>, private shoreline and equestrian life.</h2>
+          <p>
+            From sheltered parkland marquee receptions to morning rides along the strand, the estate
+            opens out toward Dundrum Bay in every season.
+          </p>
+        </div>
+
+        <div class="th-estate-grid">
+          {estateExperiences.map((item) => (
+            <article class="th-estate-card">
+              <div>
+                <h3>{item.title}</h3>
+                <p>{item.body}</p>
+              </div>
+              <ul class="th-estate-points">
+                {item.points.map((point) => (
+                  <li>{point}</li>
+                ))}
+              </ul>
+            </article>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <section class="th-band" id="plan">
+      <div class="th-wrap">
+        <div class="th-section-head">
+          <h2>Stay &amp; estate enquiry planner.</h2>
+          <p>
+            Choose a Bed &amp; Breakfast bedroom or an exclusive-hire wedding enquiry, add beach
+            riding or polo notes with SeaHorse Polo, and draft a direct message to John and Hannah.
+          </p>
+        </div>
+
+        <div class="th-planner" data-th-tool>
+          <div>
+            <fieldset class="th-field-group">
+              <legend>Room or estate enquiry</legend>
+              <div class="th-segment">
+                {estateOptions.map((opt, idx) => (
+                  <label>
+                    <input type="radio" name="th-option" value={opt.id} checked={idx === 0} />
+                    <span>
+                      {opt.shortLabel}
+                      <small>{opt.aspect}</small>
+                    </span>
+                  </label>
+                ))}
+              </div>
+            </fieldset>
+
+            <div class="th-grid-2">
+              <div>
+                <label class="th-label" for="th-nights">Nights</label>
+                <input id="th-nights" class="th-input" type="number" min="1" max="14" value="2" />
+              </div>
+              <div>
+                <label class="th-label" for="th-guests">Guests</label>
+                <input id="th-guests" class="th-input" type="number" min="1" max="200" value="2" />
+              </div>
+            </div>
+
+            <label class="th-check-row" for="th-riding">
+              <input id="th-riding" type="checkbox" />
+              <span>Include beach rides or polo lessons with SeaHorse Polo</span>
+            </label>
+
+            <div>
+              <label class="th-label" for="th-notes">Preferred dates, marquee plans or notes</label>
+              <input
+                id="th-notes"
+                class="th-input"
+                type="text"
+                placeholder="Autumn coastal weekend or summer marquee dates"
+              />
+            </div>
+          </div>
+
+          <div class="th-summary-box">
+            <div>
+              <h3>Enquiry summary</h3>
+              <output class="th-output" aria-live="polite"></output>
+            </div>
+            <button type="button" class="th-btn-light" data-th-submit>
+              Send enquiry to Tyrella House
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="th-band th-band-stone" id="visit">
+      <div class="th-wrap">
+        <div class="th-section-head">
+          <h2>Find Tyrella House on Clanmaghery Road.</h2>
+          <p>
+            Tucked off the coast road south of Downpatrick, a short walk from our private sandy
+            beach with views straight across Dundrum Bay to the Mournes.
+          </p>
+        </div>
+
+        <div class="th-visit-grid">
+          <LocalAreaMap
+            id="th-map"
+            businessName={business.name}
+            address={business.address}
+            lon={business.lon}
+            lat={business.lat}
+            spanKm={16}
+            markers={thMapMarkers}
+            kicker="Dundrum Bay & Lecale Coast"
+            caption="90 Clanmaghery Road sits in wooded parkland above Tyrella Beach between Downpatrick and Dundrum."
+            tone="light"
+          />
+
+          <dl class="th-dl">
+            <div>
+              <dt>Address</dt>
+              <dd>{business.address}</dd>
+            </div>
+            <div>
+              <dt>Telephone</dt>
+              <dd>
+                <a href={business.phoneHref}>{business.phone}</a>
+              </dd>
+            </div>
+            <div>
+              <dt>Email</dt>
+              <dd>
+                <a href={business.emailHref}>{business.email}</a>
+              </dd>
+            </div>
+            <div>
+              <dt>Hosted by</dt>
+              <dd>{business.hosts}</dd>
+            </div>
+            <div>
+              <dt>Website</dt>
+              <dd>
+                <a href={business.website}>{business.websiteLabel} →</a>
+              </dd>
+            </div>
+          </dl>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="th-footer" id="contact">
+    <div class="th-wrap th-footer-inner">
+      <div>
+        <h3>{business.name}</h3>
+        <p>{business.address}</p>
+      </div>
+      <div class="th-footer-links">
+        <a href={business.phoneHref}>{business.phone}</a>
+        <a href={business.emailHref}>{business.email}</a>
+        <a href={business.website}>{business.websiteLabel} →</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    import { business, estateOptions } from "./content";
+
+    const box = document.querySelector<HTMLElement>("[data-th-tool]")!;
+    const out = box.querySelector<HTMLElement>("output")!;
+    const btn = box.querySelector<HTMLButtonElement>("[data-th-submit]")!;
+    const nightsEl = box.querySelector<HTMLInputElement>("#th-nights")!;
+    const guestsEl = box.querySelector<HTMLInputElement>("#th-guests")!;
+    const ridingEl = box.querySelector<HTMLInputElement>("#th-riding")!;
+    const notesEl = box.querySelector<HTMLInputElement>("#th-notes")!;
+
+    let lastKind: "room" | "event" = "room";
+
+    const getSelected = () => {
+      const id =
+        box.querySelector<HTMLInputElement>('input[name="th-option"]:checked')?.value ??
+        "grey-room";
+      return estateOptions.find((o) => o.id === id) ?? estateOptions[0];
+    };
+
+    const buildBrief = () => {
+      const selected = getSelected();
+      const nights = Math.min(14, Math.max(1, Number.parseInt(nightsEl.value, 10) || 1));
+      const guests = Math.min(200, Math.max(1, Number.parseInt(guestsEl.value, 10) || 1));
+      const riding = ridingEl.checked;
+      const notes = notesEl.value.trim();
+
+      const durationLine =
+        selected.kind === "event"
+          ? `Event window: ${nights} ${nights === 1 ? "day / night" : "days / nights"} · Est. ${guests} ${guests === 1 ? "guest" : "guests"}`
+          : `Stay: ${nights} ${nights === 1 ? "night" : "nights"} · ${guests} ${guests === 1 ? "guest" : "guests"}`;
+
+      const lines = [
+        `Enquiry: ${selected.name}`,
+        durationLine,
+        `Details: ${selected.plannerSummary}`,
+        riding
+          ? "Equestrian note: Interested in arranging beach rides or polo lessons with SeaHorse Polo."
+          : "",
+        notes ? `Notes: ${notes}` : "",
+        `Rates and dates are confirmed directly by ${business.hosts}.`,
+      ].filter(Boolean);
+
+      return {
+        subject: `Tyrella House enquiry: ${selected.name} (${nights} ${nights === 1 ? "night" : "nights"}, ${guests} ${guests === 1 ? "guest" : "guests"})`,
+        body: lines.join("\n"),
+      };
+    };
+
+    const sync = () => {
+      const selected = getSelected();
+      if (selected.kind !== lastKind) {
+        guestsEl.value = String(selected.defaultGuests);
+        lastKind = selected.kind;
+      }
+      const brief = buildBrief();
+      out.textContent = brief.body;
+      return brief;
+    };
+
+    box.addEventListener("change", sync);
+    box.addEventListener("input", sync);
+
+    btn.addEventListener("click", () => {
+      const brief = sync();
+      const ev = new CustomEvent("mm:enquiry", {
+        cancelable: true,
+        detail: {
+          to: business.email,
+          subject: brief.subject,
+          body: brief.body,
+          label: "Send Tyrella House enquiry",
+        },
+      });
+      if (window.dispatchEvent(ev)) {
+        out.textContent = `${brief.body}\n\nReady to email ${business.email} or call ${business.phone}.`;
+      }
+    });
+
+    sync();
+  </script>
+</ConceptLayout>

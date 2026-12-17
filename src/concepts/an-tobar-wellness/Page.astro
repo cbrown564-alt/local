@@ -1,0 +1,358 @@
+---
+import ConceptLayout from "../_shell/ConceptLayout.astro";
+import LocalAreaMap from "../_shell/LocalAreaMap.astro";
+import {
+  atImages,
+  atMapMarkers,
+  business,
+  enquiryProgrammes,
+  openSlots,
+  wellnessPillars,
+} from "./content";
+import "./styles.css";
+---
+
+<ConceptLayout
+  title="An Tobar Wellness Centre | Woodland, Social Farming & Ecotherapy in Silverbridge"
+  slug="an-tobar-wellness"
+  bodyClass="concept-page at-page"
+  businessName={business.name}
+  town={business.town}
+  fontHref="https://fonts.googleapis.com/css2?family=Newsreader:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+  bannerNote="AI-generated editorial visualisations of a Silverbridge native woodland path and outdoor tearoom garden table. 35 Silverbridge Road Newry BT35 9LG address, telephone 028 3086 0302, email info@antobarcic.com, Community Interest Company status founded April 2018 by Margaret Finnegan and Kathleen Finnegan-Agnew, support from The National Lottery Heritage Fund, opening hours Tuesday to Friday 10:00am to 3:00pm, and the six pillars (Social Farming, Brian's Wood, Memory Trees Ireland, Café Amach & Libby's Tearoom, School Gardening, and Social & Therapeutic Horticulture) are verified; session dates and tree dedications are confirmed directly by An Tobar Wellness Centre."
+>
+  <header class="at-header">
+    <div class="at-wrap at-header-inner">
+      <a href="#top" class="at-brand">
+        <strong>{business.shortName}</strong>
+        <span>Silverbridge, Ring of Gullion</span>
+      </a>
+      <nav class="at-nav" aria-label="Primary">
+        <a href="#pillars">What We Do</a>
+        <a href="#enquire">Plan a Visit</a>
+        <a href="#story">Our Story</a>
+        <a href="#visit">Find Us</a>
+      </nav>
+      <div class="at-header-actions">
+        <a class="at-phone-link" href={business.phoneHref}>{business.phone}</a>
+        <a class="at-header-cta" href="#enquire">Get in touch</a>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="at-hero" aria-label="An Tobar Wellness Centre">
+      <div class="at-hero-stage">
+        <figure class="at-hero-plate">
+          <picture>
+            <source
+              type="image/webp"
+              srcset={`${atImages.hero.webp640} 640w, ${atImages.hero.webp1265} 1265w`}
+              sizes="100vw"
+            />
+            <img
+              src={atImages.hero.jpg}
+              width="1600"
+              height="900"
+              alt={atImages.hero.alt}
+              loading="eager"
+              fetchpriority="high"
+            />
+          </picture>
+          <figcaption>{atImages.hero.caption}</figcaption>
+        </figure>
+
+        <div class="at-wrap at-hero-overlay">
+          <div class="at-hero-clearing">
+            <h1>
+              Woodland, social farming and <em>quiet restoration</em> in Silverbridge.
+            </h1>
+            <p class="at-hero-lead">
+              A not-for-profit Community Interest Company bringing together native woodland,
+              ecotherapy, Memory Trees Ireland, school gardening and Café Amach &amp; Libby's
+              Tearoom, open Tuesday to Friday, 10:00am to 3:00pm.
+            </p>
+            <a class="at-btn-fern" href="#enquire">Plan a visit or enquiry</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="at-band" id="pillars">
+      <div class="at-wrap">
+        <div class="at-section-head">
+          <h2>Six ways to spend time at An Tobar.</h2>
+          <p>
+            From planting a memory tree in Brian's Wood to outdoor ecotherapy, social farming and a
+            quiet pot of tea, every programme grows out of the land around Silverbridge.
+          </p>
+        </div>
+
+        <div class="at-pillars-grid">
+          {wellnessPillars.map((pillar) => (
+            <article class="at-pillar-card">
+              <h3>{pillar.title}</h3>
+              <p class="at-pillar-sub">{pillar.subtitle}</p>
+              <p>{pillar.body}</p>
+            </article>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <section class="at-band at-band-sand" id="enquire">
+      <div class="at-wrap">
+        <div class="at-section-head">
+          <h2>Visit, memory tree and programme enquiry router.</h2>
+          <p>
+            Choose the area you are asking about, select a preferred day during our Tuesday to
+            Friday open hours, and draft a message straight to our team in Silverbridge.
+          </p>
+        </div>
+
+        <div class="at-router" data-at-tool>
+          <div>
+            <fieldset class="at-field-group">
+              <legend>Programme or visit type</legend>
+              <div class="at-segment">
+                {enquiryProgrammes.map((item, index) => (
+                  <label>
+                    <input
+                      type="radio"
+                      name="at-programme"
+                      value={item.id}
+                      checked={index === 0}
+                    />
+                    <span>{item.label}</span>
+                  </label>
+                ))}
+              </div>
+            </fieldset>
+
+            <div class="at-field-stack">
+              <div>
+                <label class="at-label" for="at-day">Preferred open day (10:00am to 3:00pm)</label>
+                <select id="at-day" class="at-select">
+                  {openSlots.map((slot) => (
+                    <option value={slot}>{slot}</option>
+                  ))}
+                </select>
+              </div>
+
+              <div>
+                <label class="at-label" for="at-notes">
+                  Dedication details, group size or visit notes
+                </label>
+                <input
+                  id="at-notes"
+                  class="at-input"
+                  type="text"
+                  placeholder="Memory tree dedication enquiry, school class size or tearoom table note"
+                />
+              </div>
+            </div>
+          </div>
+
+          <div class="at-summary-box">
+            <div>
+              <h3>Enquiry summary</h3>
+              <output class="at-output" aria-live="polite"></output>
+            </div>
+            <button type="button" class="at-btn-fern" data-at-submit>
+              Draft enquiry email
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="at-band" id="story">
+      <div class="at-wrap">
+        <div class="at-story-layout">
+          <div class="at-story-copy">
+            <h2>Rooted in Silverbridge since April 2018.</h2>
+            <p>
+              An Tobar Wellness Centre was founded in {business.founded} by sisters{" "}
+              {business.founders} as a {business.legalStatus.toLowerCase()}, supported by{" "}
+              {business.supporter}.
+            </p>
+            <p>
+              Set on Silverbridge Road in the Ring of Gullion, the centre brings neighbours,
+              families, schools and visitors together across native woodland, therapeutic gardens,
+              social farming and the welcoming tables of Café Amach &amp; Libby's Tearoom.
+            </p>
+
+            <dl class="at-story-facts">
+              <div>
+                <dt>Founded</dt>
+                <dd>{business.founded}</dd>
+              </div>
+              <div>
+                <dt>Founders</dt>
+                <dd>{business.founders}</dd>
+              </div>
+              <div>
+                <dt>Organisation</dt>
+                <dd>{business.legalStatus}</dd>
+              </div>
+              <div>
+                <dt>Supported By</dt>
+                <dd>{business.supporter}</dd>
+              </div>
+            </dl>
+          </div>
+
+          <figure class="at-detail-figure">
+            <picture>
+              <source
+                type="image/webp"
+                srcset={`${atImages.detail.webp640} 640w, ${atImages.detail.webp1265} 1265w`}
+                sizes="(max-width: 920px) 100vw, 46vw"
+              />
+              <img
+                src={atImages.detail.jpg}
+                width="1600"
+                height="1200"
+                alt={atImages.detail.alt}
+                loading="lazy"
+              />
+            </picture>
+            <figcaption>{atImages.detail.caption}</figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <section class="at-band at-band-sand" id="visit">
+      <div class="at-wrap">
+        <div class="at-section-head">
+          <h2>Find us on Silverbridge Road, Newry.</h2>
+          <p>
+            Open Tuesday to Friday from 10:00am to 3:00pm in South Armagh, between Crossmaglen and
+            Slieve Gullion Forest Park.
+          </p>
+        </div>
+
+        <div class="at-visit-grid">
+          <LocalAreaMap
+            id="at-map"
+            businessName={business.name}
+            address={business.address}
+            lon={business.lon}
+            lat={business.lat}
+            spanKm={18}
+            markers={atMapMarkers}
+            kicker="Silverbridge & Ring of Gullion"
+            caption="35 Silverbridge Road lies in the Ring of Gullion between Crossmaglen, Forkhill and Slieve Gullion."
+            tone="light"
+          />
+
+          <dl class="at-dl">
+            <div>
+              <dt>Address</dt>
+              <dd>{business.address}</dd>
+            </div>
+            <div>
+              <dt>Opening Hours</dt>
+              <dd>{business.hours}</dd>
+            </div>
+            <div>
+              <dt>Telephone</dt>
+              <dd>
+                <a href={business.phoneHref}>{business.phone}</a> ({business.phoneIntl})
+              </dd>
+            </div>
+            <div>
+              <dt>Email</dt>
+              <dd>
+                <a href={business.emailHref}>{business.email}</a>
+              </dd>
+            </div>
+            <div>
+              <dt>Website</dt>
+              <dd>
+                <a href={business.website}>{business.websiteLabel} →</a>
+              </dd>
+            </div>
+          </dl>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="at-footer" id="contact">
+    <div class="at-wrap at-footer-inner">
+      <div>
+        <h3>{business.name}</h3>
+        <p>
+          {business.address} · Open {business.hours}
+        </p>
+      </div>
+      <div class="at-footer-links">
+        <a href={business.phoneHref}>{business.phone}</a>
+        <a href={business.emailHref}>{business.email}</a>
+        <a href={business.website}>{business.websiteLabel} →</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    import { business, enquiryProgrammes } from "./content";
+
+    const box = document.querySelector<HTMLElement>("[data-at-tool]")!;
+    const out = box.querySelector<HTMLElement>("output")!;
+    const btn = box.querySelector<HTMLButtonElement>("[data-at-submit]")!;
+    const dayEl = box.querySelector<HTMLSelectElement>("#at-day")!;
+    const notesEl = box.querySelector<HTMLInputElement>("#at-notes")!;
+
+    const buildBrief = () => {
+      const progId =
+        box.querySelector<HTMLInputElement>('input[name="at-programme"]:checked')?.value ??
+        "memory-trees";
+      const programme = enquiryProgrammes.find((p) => p.id === progId) ?? enquiryProgrammes[0];
+      const preferredDay = dayEl.value;
+      const notes = notesEl.value.trim();
+
+      const lines = [
+        `Programme: ${programme.label}`,
+        `Preferred slot: ${preferredDay}`,
+        `Details: ${programme.guidance}`,
+        notes ? `Notes: ${notes}` : "",
+        `Opening hours: ${business.hours}`,
+        `Centre address: ${business.address}`,
+      ].filter(Boolean);
+
+      return {
+        subject: `An Tobar Wellness Centre enquiry: ${programme.label}`,
+        body: lines.join("\n"),
+      };
+    };
+
+    const sync = () => {
+      const brief = buildBrief();
+      out.textContent = brief.body;
+      return brief;
+    };
+
+    box.addEventListener("change", sync);
+    box.addEventListener("input", sync);
+
+    btn.addEventListener("click", () => {
+      const brief = sync();
+      const ev = new CustomEvent("mm:enquiry", {
+        cancelable: true,
+        detail: {
+          to: business.email,
+          subject: brief.subject,
+          body: brief.body,
+          label: "Send An Tobar enquiry",
+        },
+      });
+      if (window.dispatchEvent(ev)) {
+        out.textContent = `${brief.body}\n\nReady to email ${business.email} or call ${business.phone}.`;
+      }
+    });
+
+    sync();
+  </script>
+</ConceptLayout>

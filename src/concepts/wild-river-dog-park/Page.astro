@@ -1,0 +1,375 @@
+---
+import ConceptLayout from "../_shell/ConceptLayout.astro";
+import LocalAreaMap from "../_shell/LocalAreaMap.astro";
+import {
+  business,
+  coffeeHighlights,
+  parkFacts,
+  parkSessions,
+  wrImages,
+  wrMapMarkers,
+} from "./content";
+import "./styles.css";
+---
+
+<ConceptLayout
+  title="Wild River Dog Park | Three-Acre Off-Lead Dog Park & Wild Coffee in Ballynahinch"
+  slug="wild-river-dog-park"
+  bodyClass="concept-page wr-page"
+  businessName={business.name}
+  town={business.town}
+  fontHref="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+  bannerNote="AI-generated editorial visualisations of a sunlit Ballynahinch riverside dog meadow and timber coffee hatch. 42 Riverside Road Ballynahinch address, telephone 07394 248387, email wildriverdogpark@gmail.com, three-acre purpose-built off-lead park, 4.9/5 rating across 1,300+ Google & Booksy reviews, 14.5k dogs visited in 2024, published session fees (Fun Park £7, Private Park £12, Puppy Socialisation £10 guided by Kath with 29 years in puppy development and assistance dogs with Guide Dogs), Wild Coffee offerings, community events and advance-booking policy are verified; live slot availability is confirmed directly by Wild River Dog Park."
+>
+  <header class="wr-header">
+    <div class="wr-wrap wr-header-inner">
+      <a href="#top" class="wr-brand">
+        <strong>{business.name}</strong>
+        <span>Riverside Road, Ballynahinch</span>
+      </a>
+      <nav class="wr-nav" aria-label="Primary">
+        <a href="#sessions">Park Sessions</a>
+        <a href="#planner">Session Estimator</a>
+        <a href="#coffee">Wild Coffee</a>
+        <a href="#visit">Find Us</a>
+      </nav>
+      <div class="wr-header-actions">
+        <a class="wr-phone-link" href={business.phoneHref}>{business.phone}</a>
+        <a class="wr-header-cta" href="#planner">Estimate a session</a>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="wr-hero" aria-label="Wild River Dog Park">
+      <div class="wr-hero-stage">
+        <figure class="wr-hero-plate">
+          <picture>
+            <source
+              type="image/webp"
+              srcset={`${wrImages.hero.webp640} 640w, ${wrImages.hero.webp1265} 1265w`}
+              sizes="100vw"
+            />
+            <img
+              src={wrImages.hero.jpg}
+              width="1600"
+              height="900"
+              alt={wrImages.hero.alt}
+              loading="eager"
+              fetchpriority="high"
+            />
+          </picture>
+          <figcaption>{wrImages.hero.caption}</figcaption>
+        </figure>
+
+        <div class="wr-wrap wr-hero-overlay">
+          <div class="wr-hero-copy">
+            <h1>
+              Three acres to run
+              <br />
+              <mark>by the river.</mark>
+            </h1>
+            <p class="wr-hero-lead">
+              Purpose-built off-lead Fun Park, exclusive Private Park hires, guided Puppy
+              Socialisation and on-site Wild Coffee on Riverside Road in Ballynahinch.
+            </p>
+            <a class="wr-btn-amber" href="#planner">Plan your park session</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="wr-band" id="sessions">
+      <div class="wr-wrap">
+        <div class="wr-section-head">
+          <h2>Fun Park play, exclusive Private Park hires and Puppy Socialisation.</h2>
+          <p>
+            Split across two 1.5-acre secure off-lead meadows, every session is pre-booked online
+            or by enquiry so dogs have space to run safely with no walk-ins.
+          </p>
+        </div>
+
+        <div class="wr-sessions-grid">
+          {parkSessions.map((session) => (
+            <article class="wr-session-card">
+              <div class="wr-session-top">
+                <h3>{session.name}</h3>
+                <span class="wr-session-price">{session.priceUnit}</span>
+              </div>
+              <p>{session.summary}</p>
+              <ul class="wr-feature-list">
+                {session.features.map((feat) => (
+                  <li>{feat}</li>
+                ))}
+              </ul>
+            </article>
+          ))}
+        </div>
+
+        <div class="wr-facts-strip">
+          {parkFacts.map((fact) => (
+            <div class="wr-fact-item">
+              <strong>{fact.metric}</strong>
+              <p>{fact.detail}</p>
+            </div>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <section class="wr-band wr-band-sage" id="planner">
+      <div class="wr-wrap">
+        <div class="wr-section-head">
+          <h2>Park session &amp; cost estimator.</h2>
+          <p>
+            Select Fun Park, Private Park or Puppy Socialisation, choose how many dogs are coming
+            along and prepare a booking enquiry straight to Ballynahinch.
+          </p>
+        </div>
+
+        <div class="wr-planner" data-wr-tool>
+          <div>
+            <fieldset class="wr-field-group">
+              <legend>Choose your park session</legend>
+              <div class="wr-segment">
+                {parkSessions.map((session, idx) => (
+                  <label>
+                    <input
+                      type="radio"
+                      name="wr-session"
+                      value={session.id}
+                      checked={idx === 0}
+                    />
+                    <span>{session.radioLabel}</span>
+                  </label>
+                ))}
+              </div>
+            </fieldset>
+
+            <div class="wr-input-row">
+              <div>
+                <label class="wr-label" for="wr-dogs">Number of dogs</label>
+                <input
+                  id="wr-dogs"
+                  class="wr-input"
+                  type="number"
+                  min="1"
+                  max="6"
+                  value="1"
+                />
+              </div>
+              <div>
+                <label class="wr-label" for="wr-notes">Preferred day, breed or party notes</label>
+                <input
+                  id="wr-notes"
+                  class="wr-input"
+                  type="text"
+                  placeholder="Saturday morning run with two friendly spaniels"
+                />
+              </div>
+            </div>
+
+            <label class="wr-check-row" for="wr-coffee">
+              <input id="wr-coffee" type="checkbox" checked />
+              <span>Stopping by Wild Coffee for coffee &amp; pup treats</span>
+            </label>
+          </div>
+
+          <div class="wr-summary-box">
+            <div>
+              <h3>Session estimate &amp; booking note</h3>
+              <output class="wr-output" aria-live="polite"></output>
+            </div>
+            <button type="button" class="wr-btn-amber" data-wr-submit>
+              Draft booking enquiry
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="wr-band" id="coffee">
+      <div class="wr-wrap">
+        <div class="wr-section-head">
+          <h2>Wild Coffee at the hatch, breed meet-ups and seasonal gatherings.</h2>
+          <p>
+            Stay for a flat white, iced matcha or fresh bake while your dog enjoys a treat, or join
+            our calendar of community markets, workshops and dog birthday parties.
+          </p>
+        </div>
+
+        <div class="wr-coffee-layout">
+          <figure class="wr-detail-figure">
+            <picture>
+              <source
+                type="image/webp"
+                srcset={`${wrImages.detail.webp640} 640w, ${wrImages.detail.webp1265} 1265w`}
+                sizes="(max-width: 960px) 100vw, 45vw"
+              />
+              <img
+                src={wrImages.detail.jpg}
+                width="1600"
+                height="1200"
+                alt={wrImages.detail.alt}
+                loading="lazy"
+              />
+            </picture>
+            <figcaption>{wrImages.detail.caption}</figcaption>
+          </figure>
+
+          <div class="wr-coffee-cards">
+            {coffeeHighlights.map((item) => (
+              <article class="wr-coffee-card">
+                <h3>{item.title}</h3>
+                <p>{item.body}</p>
+              </article>
+            ))}
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="wr-band wr-band-sage" id="visit">
+      <div class="wr-wrap">
+        <div class="wr-section-head">
+          <h2>Find us on Riverside Road, Ballynahinch.</h2>
+          <p>
+            Just outside Ballynahinch town centre with straightforward access from Saintfield,
+            Crossgar and Dromara. All park sessions require advance booking.
+          </p>
+        </div>
+
+        <div class="wr-visit-grid">
+          <LocalAreaMap
+            id="wr-map"
+            businessName={business.name}
+            address={business.address}
+            lon={business.lon}
+            lat={business.lat}
+            spanKm={16}
+            markers={wrMapMarkers}
+            kicker="Ballynahinch & Mid-Down"
+            caption="42 Riverside Road sits just off Ballynahinch, handy for Saintfield, Crossgar and Dromara."
+            tone="light"
+          />
+
+          <dl class="wr-dl">
+            <div>
+              <dt>Address</dt>
+              <dd>{business.address}</dd>
+            </div>
+            <div>
+              <dt>Telephone</dt>
+              <dd>
+                <a href={business.phoneHref}>{business.phone}</a> ({business.phoneIntl})
+              </dd>
+            </div>
+            <div>
+              <dt>Email</dt>
+              <dd>
+                <a href={business.emailHref}>{business.email}</a>
+              </dd>
+            </div>
+            <div>
+              <dt>Booking Policy</dt>
+              <dd>Advance booking required for all Fun Park, Private Park and Puppy Socialisation sessions (no walk-ins).</dd>
+            </div>
+            <div>
+              <dt>Website</dt>
+              <dd>
+                <a href={business.website}>{business.websiteLabel} →</a>
+              </dd>
+            </div>
+          </dl>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="wr-footer" id="contact">
+    <div class="wr-wrap wr-footer-inner">
+      <div>
+        <h3>{business.name}</h3>
+        <p>{business.address}</p>
+      </div>
+      <div class="wr-footer-links">
+        <a href={business.phoneHref}>{business.phone}</a>
+        <a href={business.emailHref}>{business.email}</a>
+        <a href={business.website}>{business.websiteLabel} →</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    import { business, parkSessions } from "./content";
+
+    const box = document.querySelector<HTMLElement>("[data-wr-tool]")!;
+    const out = box.querySelector<HTMLElement>("output")!;
+    const btn = box.querySelector<HTMLButtonElement>("[data-wr-submit]")!;
+    const dogsEl = box.querySelector<HTMLInputElement>("#wr-dogs")!;
+    const coffeeEl = box.querySelector<HTMLInputElement>("#wr-coffee")!;
+    const notesEl = box.querySelector<HTMLInputElement>("#wr-notes")!;
+
+    const buildEstimate = () => {
+      const sessionId =
+        box.querySelector<HTMLInputElement>('input[name="wr-session"]:checked')?.value ?? "fun";
+      const session = parkSessions.find((s) => s.id === sessionId) ?? parkSessions[0];
+      const dogs = Math.min(6, Math.max(1, Number.parseInt(dogsEl.value, 10) || 1));
+      const wantCoffee = coffeeEl.checked;
+      const notes = notesEl.value.trim();
+
+      const totalGbp =
+        session.pricingMode === "per-session" ? session.priceGbp : session.priceGbp * dogs;
+
+      const rateLine =
+        session.pricingMode === "per-session"
+          ? `Estimated park fee: £${totalGbp} (Private Park flat fee £12/session for ${dogs} ${dogs === 1 ? "dog" : "dogs"})`
+          : session.pricingMode === "per-pup"
+            ? `Estimated park fee: £${totalGbp} (£${session.priceGbp}/pup × ${dogs} ${dogs === 1 ? "pup" : "pups"})`
+            : `Estimated park fee: £${totalGbp} (£${session.priceGbp}/dog × ${dogs} ${dogs === 1 ? "dog" : "dogs"})`;
+
+      const lines = [
+        `Session: ${session.name} (${session.priceUnit})`,
+        rateLine,
+        `Details: ${session.estimatorNote}`,
+        wantCoffee
+          ? "Wild Coffee stop: Planning to visit the hatch for specialty coffee, iced matchas, hot chocolates, fresh bakes or pup treats."
+          : "Wild Coffee stop: Park session only.",
+        notes ? `Notes: ${notes}` : "",
+        "Reminder: All group and private park sessions require advance booking (no walk-ins).",
+      ].filter(Boolean);
+
+      return {
+        subject: `Wild River Dog Park booking enquiry: ${session.name} (£${totalGbp}, ${dogs} ${dogs === 1 ? "dog" : "dogs"})`,
+        body: lines.join("\n"),
+      };
+    };
+
+    const sync = () => {
+      const est = buildEstimate();
+      out.textContent = est.body;
+      return est;
+    };
+
+    box.addEventListener("change", sync);
+    box.addEventListener("input", sync);
+
+    btn.addEventListener("click", () => {
+      const est = sync();
+      const ev = new CustomEvent("mm:enquiry", {
+        cancelable: true,
+        detail: {
+          to: business.email,
+          subject: est.subject,
+          body: est.body,
+          label: "Send park booking enquiry",
+        },
+      });
+      if (window.dispatchEvent(ev)) {
+        out.textContent = `${est.body}\n\nReady to email ${business.email} or call ${business.phone}.`;
+      }
+    });
+
+    sync();
+  </script>
+</ConceptLayout>
