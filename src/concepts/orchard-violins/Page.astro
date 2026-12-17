@@ -1,0 +1,352 @@
+---
+import ConceptLayout from "../_shell/ConceptLayout.astro";
+import LocalAreaMap from "../_shell/LocalAreaMap.astro";
+import { business, featuredViolins, ovImages, ovMapMarkers, repairServices } from "./content";
+import "./styles.css";
+---
+
+<ConceptLayout
+  title="Orchard Violins | Restored 19th & 20th-Century Violins & Bow Workshop · Newtownhamilton"
+  slug="orchard-violins"
+  bodyClass="concept-page ov-page"
+  businessName={business.name}
+  town={business.town}
+  fontHref="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600;1,700&family=Source+Sans+3:wght@400;500;600;700&display=swap"
+  bannerNote="AI-generated editorial visualisations of an antique French violin workbench and hand-varnished scroll. Verified first-party details: Orchard Violins, 54 Ballymoyer Road, Newtownhamilton, BT35 0AN (visits by appointment only; 50 min Belfast, 70 min Dublin); owned by Traditional Irish Fiddle player Justin Toner; tel/text 07707 014352, email orchardviolins@gmail.com; 19th/20th-century French & German violins from £450 to £4,950 (incl. Collin-Mezin 1947 £4,950, Eugene Langonet 1954 £4,950, Gustave Villaume c.1935 £2,500, Georges Apparut 1932 £1,950, Mirecourt JB Vuillaume Copy £1,650, Modern Stradivari £450 & £750); 2-hour instrument trials, 14-day full refund, 60-day exchange; bow rehair £50 collection / £65 postal, bridge fitting £40-£60, sound post £30, seams £50, 4 ebony pegs £40, fingerboard & nut £150."
+>
+  <header class="ov-header">
+    <div class="ov-wrap ov-header-inner">
+      <a href="#top" class="ov-brand">
+        <strong>{business.name}</strong>
+        <span>Justin Toner · Ballymoyer Road</span>
+      </a>
+      <nav class="ov-nav" aria-label="Primary">
+        <a href="#collection">Violins</a>
+        <a href="#workshop">Repairs &amp; Bows</a>
+        <a href="#book">Trials &amp; Quotes</a>
+        <a href="#directions">Directions</a>
+      </nav>
+      <div class="ov-header-actions">
+        <a class="ov-header-tel" href={business.phoneHref}>{business.phone}</a>
+        <a class="ov-header-cta" href="#book">Book a 2-hour trial</a>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="ov-hero" aria-label="Orchard Violins">
+      <div class="ov-wrap">
+        <div class="ov-monograph-head">
+          <h1>
+            Restored French &amp; German violins, set up by a <em>fiddle player</em>.
+          </h1>
+          <p class="ov-hero-lead">
+            Authentic 19th and 20th-century instruments selected and adjusted by Justin Toner,
+            backed by two-hour private trials, a 14-day full refund and 60-day exchange.
+          </p>
+          <a class="ov-btn-primary" href="#book">Book a private trial or repair</a>
+        </div>
+
+        <figure class="ov-hero-plate">
+          <picture>
+            <source
+              type="image/webp"
+              srcset={`${ovImages.hero.webp640} 640w, ${ovImages.hero.webp1265} 1265w`}
+              sizes="(max-width: 960px) 100vw, 1180px"
+            />
+            <img
+              src={ovImages.hero.jpg}
+              width="1600"
+              height="900"
+              alt={ovImages.hero.alt}
+              loading="eager"
+              fetchpriority="high"
+            />
+          </picture>
+          <figcaption>{ovImages.hero.caption}</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section class="ov-band" id="collection">
+      <div class="ov-wrap">
+        <div class="ov-section-head">
+          <h2>Handcrafted violins in stock.</h2>
+          <p>
+            Every violin is adjusted for comfortable string action and open tone before trial or
+            tracked corrugated dispatch.
+          </p>
+        </div>
+
+        <div class="ov-stock-grid">
+          {featuredViolins.map((v) => (
+            <article class="ov-stock-card">
+              <p class="ov-stock-origin">{v.origin}</p>
+              <h3>{v.name}</h3>
+              <p>{v.note}</p>
+              <div class="ov-stock-price">
+                <strong>£{v.price.toLocaleString("en-GB")}</strong>
+                <span>{v.code}</span>
+              </div>
+            </article>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <section class="ov-band ov-band-dark" id="workshop">
+      <div class="ov-wrap">
+        <div class="ov-workshop-split">
+          <figure class="ov-detail-figure">
+            <picture>
+              <source
+                type="image/webp"
+                srcset={`${ovImages.detail.webp640} 640w, ${ovImages.detail.webp1265} 1265w`}
+                sizes="(max-width: 960px) 100vw, 46vw"
+              />
+              <img
+                src={ovImages.detail.jpg}
+                width="1600"
+                height="1200"
+                alt={ovImages.detail.alt}
+                loading="lazy"
+              />
+            </picture>
+            <figcaption>{ovImages.detail.caption}</figcaption>
+          </figure>
+
+          <div class="ov-workshop-copy">
+            <h2>Transparent bow rehairing &amp; bench repair tariff.</h2>
+            <p class="ov-workshop-intro">
+              Practical, honest repairs and action setup for everyday player violins up to £3,000
+              value. For rare antique instruments above £3,000, Justin gladly advises seeking a
+              specialist master restorer.
+            </p>
+            <dl class="ov-repair-list">
+              {repairServices.map((svc) => (
+                <div>
+                  <dt>{svc.label}</dt>
+                  <dd>{svc.priceText}</dd>
+                </div>
+              ))}
+            </dl>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="ov-band" id="book">
+      <div class="ov-wrap">
+        <div class="ov-section-head">
+          <h2>Instrument trial &amp; repair estimator.</h2>
+          <p>
+            Arrange a relaxed two-hour private trial on Ballymoyer Road or estimate a bow rehair
+            and setup job before texting or emailing Justin.
+          </p>
+        </div>
+
+        <div class="ov-planner" data-ov-tool>
+          <div class="ov-controls">
+            <fieldset class="ov-fieldset">
+              <legend>Select appointment or service</legend>
+              <div class="ov-radios">
+                <label class="ov-radio">
+                  <input type="radio" name="ov-mode" value="trial" checked />
+                  <span>
+                    <strong>Two-Hour Instrument Trial</strong>
+                    <small>Play violins in stock by appointment</small>
+                  </span>
+                </label>
+                <label class="ov-radio">
+                  <input type="radio" name="ov-mode" value="repair" />
+                  <span>
+                    <strong>Bow &amp; Violin Workshop</strong>
+                    <small>Published tariff from £30 to £150</small>
+                  </span>
+                </label>
+              </div>
+            </fieldset>
+
+            <div class="ov-row-2">
+              <div>
+                <label class="ov-label" for="ov-violin">Violin of interest (for trial)</label>
+                <select id="ov-violin" class="ov-input">
+                  {featuredViolins.map((v) => (
+                    <option value={v.id}>{v.name} — £{v.price.toLocaleString("en-GB")}</option>
+                  ))}
+                </select>
+              </div>
+              <div>
+                <label class="ov-label" for="ov-repair">Workshop job (for repair)</label>
+                <select id="ov-repair" class="ov-input">
+                  {repairServices.map((r) => (
+                    <option value={r.id}>{r.label} ({r.priceText})</option>
+                  ))}
+                </select>
+              </div>
+            </div>
+
+            <div>
+              <label class="ov-label" for="ov-notes">Playing style, preferred day or photo notes</label>
+              <input
+                id="ov-notes"
+                class="ov-input"
+                type="text"
+                placeholder="Traditional Irish fiddle setup, postal bow rehair or weekend appointment"
+              />
+            </div>
+          </div>
+
+          <div class="ov-summary">
+            <div>
+              <p class="ov-summary-label">Workshop &amp; trial note</p>
+              <p class="ov-summary-title" data-ov-title>Two-Hour Instrument Trial</p>
+              <output class="ov-output" aria-live="polite"></output>
+            </div>
+            <button type="button" class="ov-btn-primary" data-ov-submit>
+              Draft email to Justin Toner
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="ov-band ov-band-tint" id="directions">
+      <div class="ov-wrap">
+        <div class="ov-section-head">
+          <h2>54 Ballymoyer Road, Newtownhamilton.</h2>
+          <p>
+            Fifty minutes from Belfast and seventy minutes from Dublin, 2.1 miles past Whitecross
+            in a white two-storey home on the right. Visits by appointment only.
+          </p>
+        </div>
+
+        <div class="ov-visit-grid">
+          <LocalAreaMap
+            id="ov-map"
+            businessName={business.name}
+            address={business.address}
+            lon={business.lon}
+            lat={business.lat}
+            spanKm={22}
+            markers={ovMapMarkers}
+            kicker="Ring of Gullion & South Armagh"
+            caption="54 Ballymoyer Road, Newtownhamilton, BT35 0AN (visits by appointment)."
+            tone="light"
+          />
+
+          <dl class="ov-dl">
+            <div>
+              <dt>Workshop address</dt>
+              <dd>{business.address} (by appointment only)</dd>
+            </div>
+            <div>
+              <dt>Phone, Text or WhatsApp</dt>
+              <dd><a href={business.phoneHref}>{business.phone}</a></dd>
+            </div>
+            <div>
+              <dt>Email</dt>
+              <dd><a href={business.emailHref}>{business.email}</a></dd>
+            </div>
+            <div>
+              <dt>Buyer guarantees</dt>
+              <dd>2-hour trial · 14-day full refund · 60-day exchange · tracked corrugated shipping</dd>
+            </div>
+            <div>
+              <dt>Website</dt>
+              <dd><a href={business.website}>{business.websiteLabel} →</a></dd>
+            </div>
+          </dl>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="ov-footer">
+    <div class="ov-wrap ov-footer-inner">
+      <div>
+        <h3>{business.name}</h3>
+        <p>{business.address}</p>
+      </div>
+      <div class="ov-footer-links">
+        <a href={business.phoneHref}>{business.phone}</a>
+        <a href={business.emailHref}>{business.email}</a>
+        <a href={business.website}>{business.websiteLabel} →</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    import { business, featuredViolins, repairServices } from "./content";
+
+    const box = document.querySelector<HTMLElement>("[data-ov-tool]")!;
+    const out = box.querySelector<HTMLElement>("output")!;
+    const titleEl = box.querySelector<HTMLElement>("[data-ov-title]")!;
+    const violinEl = box.querySelector<HTMLSelectElement>("#ov-violin")!;
+    const repairEl = box.querySelector<HTMLSelectElement>("#ov-repair")!;
+    const notesEl = box.querySelector<HTMLInputElement>("#ov-notes")!;
+    const btn = box.querySelector<HTMLButtonElement>("[data-ov-submit]")!;
+
+    const buildBrief = () => {
+      const mode =
+        box.querySelector<HTMLInputElement>('input[name="ov-mode"]:checked')?.value ?? "trial";
+      const notes = notesEl.value.trim();
+      const lines: string[] = [];
+      let heading = "";
+
+      if (mode === "trial") {
+        const v = featuredViolins.find((item) => item.id === violinEl.value) ?? featuredViolins[0];
+        heading = `2-Hour Trial: ${v.name}`;
+        lines.push(`Booking: Private Two-Hour Instrument Trial (by appointment)`);
+        lines.push(`Instrument: ${v.name} (${v.code})`);
+        lines.push(`Listed price: £${v.price.toLocaleString("en-GB")}`);
+        lines.push(`Guarantees: 14-day full refund & 60-day exchange policy`);
+      } else {
+        const r = repairServices.find((item) => item.id === repairEl.value) ?? repairServices[0];
+        heading = `${r.label} (${r.priceText})`;
+        lines.push(`Workshop request: ${r.label}`);
+        lines.push(`Published tariff: ${r.priceText}`);
+        lines.push(`Detail: ${r.note}`);
+      }
+
+      if (notes) lines.push(`Player notes: ${notes}`);
+      lines.push(`Location: ${business.address}`);
+
+      titleEl.textContent = heading;
+
+      return {
+        subject: `Orchard Violins: ${heading}`,
+        body: lines.join("\n"),
+      };
+    };
+
+    const sync = () => {
+      const brief = buildBrief();
+      out.textContent = brief.body;
+      return brief;
+    };
+
+    box.addEventListener("change", sync);
+    box.addEventListener("input", sync);
+
+    btn.addEventListener("click", () => {
+      const brief = sync();
+      const ev = new CustomEvent("mm:enquiry", {
+        cancelable: true,
+        detail: {
+          to: business.email,
+          phone: business.phone,
+          phoneHref: business.phoneHref,
+          subject: brief.subject,
+          body: brief.body,
+          label: "Email Orchard Violins",
+        },
+      });
+      if (window.dispatchEvent(ev)) {
+        out.textContent = `${brief.body}\n\nReady to email ${business.email}.`;
+      }
+    });
+
+    sync();
+  </script>
+</ConceptLayout>

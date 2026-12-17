@@ -373,4 +373,15 @@ export const conceptOgCards: Record<string, string> = {
   "the-powerhouse-newry": "/media/og/the-powerhouse-newry.jpg",
   "byrne-monumental-works": "/media/og/byrne-monumental-works.jpg",
   "shutterfly-ni": "/media/og/shutterfly-ni.jpg",
+  // NMDDC Wave 30 (10)
+  "bradfor-rostrevor": "/media/og/bradfor-rostrevor.jpg",
+  "cranfield-bay-holiday-park": "/media/og/cranfield-bay-holiday-park.jpg",
+  "blue-print-pizza": "/media/og/blue-print-pizza.jpg",
+  "kellys-golf-centre": "/media/og/kellys-golf-centre.jpg",
+  "orchard-violins": "/media/og/orchard-violins.jpg",
+  "gary-patterson-architects": "/media/og/gary-patterson-architects.jpg",
+  "haugh-dental-care": "/media/og/haugh-dental-care.jpg",
+  "turley-brothers": "/media/og/turley-brothers.jpg",
+  "the-little-shop-of-plants": "/media/og/the-little-shop-of-plants.jpg",
+  "bennetts-jewellers": "/media/og/bennetts-jewellers.jpg",
 };
