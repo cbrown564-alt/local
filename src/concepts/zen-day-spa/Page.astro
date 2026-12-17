@@ -1,0 +1,345 @@
+---
+import ConceptLayout from "../_shell/ConceptLayout.astro";
+import LocalAreaMap from "../_shell/LocalAreaMap.astro";
+import { business, clinicPillars, spaPackages, zdImages, zdMapMarkers } from "./content";
+import "./styles.css";
+---
+
+<ConceptLayout
+  title="Zen Day Spa | Body, Skin Clinic & Day Spa · River Street, Newry"
+  slug="zen-day-spa"
+  bodyClass="concept-page zd-page"
+  businessName={business.name}
+  town={business.town}
+  fontHref="https://fonts.googleapis.com/css2?family=Syne:wght@600;700;800&family=Manrope:wght@400;500;600;700&display=swap"
+  bannerNote="AI-generated editorial visualisations of a dark basalt day spa treatment suite and hot-stone aromatherapy tray. Verified first-party details: Zen Day Spa, 5-9 River Street, Newry, Co. Down, BT34 2DQ; tel +44 28 3027 8088 (028 3027 8088), email info@zendayspa.co.uk; verified hours Mon, Tue, Wed & Fri 10:00am-6:00pm, Thu 10:00am-9:00pm, Sat 9:00am-5:00pm, closed Sunday; verified spa packages: Majestic Spa Package £130 (Welcome Touch, Yon-Ka Facial, LED Light Therapy, aroma Back Massage), Naturalness Spa Package £69 (Hopi Ear Candling, Scalp, Back, Neck & Shoulder Massage), Zen Time for Two £140 (Couples Suite Swedish Massage), Freedom From Routine £79 (Back Brush, Hot Stone, Scalp & Foot Massage), Yon-Ka CBD Sleep Therapy £120; Advanced Biotec facials, maternity care, body scrubs & gift vouchers."
+>
+  <header class="zd-header">
+    <div class="zd-wrap zd-header-inner">
+      <a href="#top" class="zd-brand">
+        <strong>{business.name}</strong>
+        <span>5–9 River Street · Newry</span>
+      </a>
+      <nav class="zd-nav" aria-label="Primary">
+        <a href="#packages">Spa Packages</a>
+        <a href="#clinic">Skin &amp; Body</a>
+        <a href="#booking">Plan Visit</a>
+        <a href="#visit">Hours &amp; Location</a>
+      </nav>
+      <div class="zd-header-actions">
+        <a class="zd-header-tel" href={business.phoneHref}>{business.phone}</a>
+        <a class="zd-header-cta" href="#booking">Book spa time</a>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="zd-hero" aria-label="Zen Day Spa Newry">
+      <figure class="zd-hero-bg">
+        <picture>
+          <source
+            type="image/webp"
+            srcset={`${zdImages.hero.webp640} 640w, ${zdImages.hero.webp1265} 1265w`}
+            sizes="100vw"
+          />
+          <img
+            src={zdImages.hero.jpg}
+            width="1600"
+            height="900"
+            alt={zdImages.hero.alt}
+            loading="eager"
+            fetchpriority="high"
+          />
+        </picture>
+        <div class="zd-hero-scrim" aria-hidden="true"></div>
+      </figure>
+
+      <div class="zd-wrap zd-hero-inner">
+        <div class="zd-hero-copy">
+          <h1>
+            Body, skin and quiet calm
+            <br />
+            <mark>on River Street.</mark>
+          </h1>
+          <p class="zd-hero-lead">
+            Newry's independent day spa and skin clinic offering Yon-Ka and Advanced Biotec facials,
+            hot-stone body rituals, couples suite escapes and late-night Thursday appointments until
+            9:00pm.
+          </p>
+          <div class="zd-hero-actions">
+            <a class="zd-btn-primary" href="#booking">Plan your spa package</a>
+            <a class="zd-hero-link" href="#packages">Explore packages from £69 →</a>
+          </div>
+          <p class="zd-hero-caption">{zdImages.hero.caption}</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="zd-band" id="packages">
+      <div class="zd-wrap">
+        <div class="zd-section-head">
+          <h2>Signature Day Spa Packages.</h2>
+          <p>
+            Unhurried rituals pairing botanical skincare, LED light therapy, hot basalt stones and
+            aromatherapy massage. Gift vouchers available for every package.
+          </p>
+        </div>
+
+        <div class="zd-pkg-grid">
+          {spaPackages.map((pkg) => (
+            <article class="zd-pkg-card">
+              <div class="zd-pkg-top">
+                <h3>{pkg.name}</h3>
+                <strong class="zd-pkg-price">{pkg.price > 0 ? `£${pkg.price}` : "Consult"}</strong>
+              </div>
+              <p class="zd-pkg-lead">{pkg.summary}</p>
+              <p>{pkg.detail}</p>
+            </article>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <section class="zd-band zd-band-sage" id="clinic">
+      <div class="zd-wrap">
+        <div class="zd-clinic-grid">
+          <figure class="zd-detail-figure">
+            <picture>
+              <source
+                type="image/webp"
+                srcset={`${zdImages.detail.webp640} 640w, ${zdImages.detail.webp1265} 1265w`}
+                sizes="(max-width: 960px) 100vw, 48vw"
+              />
+              <img
+                src={zdImages.detail.jpg}
+                width="1600"
+                height="1200"
+                alt={zdImages.detail.alt}
+                loading="lazy"
+              />
+            </picture>
+            <figcaption>{zdImages.detail.caption}</figcaption>
+          </figure>
+
+          <div class="zd-clinic-copy">
+            <h2>Skin expertise and holistic stillness under one roof.</h2>
+            <p>
+              Please allow a few extra minutes when arriving on River Street to park, change and
+              complete your consultation form before sinking into soft lighting and botanical oils.
+            </p>
+            <dl class="zd-clinic-dl">
+              {clinicPillars.map((item) => (
+                <div>
+                  <dt>{item.name}</dt>
+                  <dd>{item.note}</dd>
+                </div>
+              ))}
+            </dl>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="zd-band zd-band-basalt" id="booking">
+      <div class="zd-wrap">
+        <div class="zd-section-head">
+          <h2>Spa Package &amp; Voucher Planner.</h2>
+          <p>
+            Select a spa package or consultation, guest count and preferred day (including Thursday
+            late opening to 9:00pm) to prepare your enquiry for Zen Day Spa.
+          </p>
+        </div>
+
+        <div class="zd-planner" data-zd-tool>
+          <div class="zd-controls">
+            <fieldset class="zd-fieldset">
+              <legend>Select package or treatment</legend>
+              <div class="zd-radios">
+                {spaPackages.map((pkg, idx) => (
+                  <label class="zd-radio">
+                    <input type="radio" name="zd-pkg" value={pkg.id} checked={idx === 0} />
+                    <span>
+                      <strong>{pkg.name}</strong>
+                      <small>{pkg.unitLabel}</small>
+                    </span>
+                  </label>
+                ))}
+              </div>
+            </fieldset>
+
+            <div class="zd-row-2">
+              <div>
+                <label class="zd-label" for="zd-guests">Guests or vouchers</label>
+                <input id="zd-guests" class="zd-input" type="number" min="1" max="8" value="1" />
+              </div>
+              <div>
+                <label class="zd-label" for="zd-day">Preferred session window</label>
+                <select id="zd-day" class="zd-input">
+                  <option value="Mon, Tue, Wed or Fri (10am–6pm)">Mon, Tue, Wed or Fri (10am–6pm)</option>
+                  <option value="Thursday Late Night (until 9pm)">Thursday Late Night (10am–9pm)</option>
+                  <option value="Saturday (9am–5pm)">Saturday (9am–5pm)</option>
+                  <option value="Gift Voucher Purchase">Gift Voucher Purchase</option>
+                </select>
+              </div>
+            </div>
+
+            <div>
+              <label class="zd-label" for="zd-notes">Preferred date, celebration or skin focus</label>
+              <input
+                id="zd-notes"
+                class="zd-input"
+                type="text"
+                placeholder="e.g. Thursday evening Majestic Spa Package or Couples Suite birthday booking"
+              />
+            </div>
+          </div>
+
+          <div class="zd-summary">
+            <div>
+              <p class="zd-summary-price" data-zd-total>£130</p>
+              <output class="zd-output" aria-live="polite"></output>
+              <p class="zd-summary-note" data-zd-note>{spaPackages[0].detail}</p>
+            </div>
+            <button type="button" class="zd-btn-primary" data-zd-submit>
+              Draft spa enquiry to Zen Newry
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="zd-band" id="visit">
+      <div class="zd-wrap">
+        <div class="zd-section-head">
+          <h2>5–9 River Street, Newry.</h2>
+          <p>
+            Open six days a week with Thursday late-night appointments until 9:00pm. We aim to reply
+            to all email enquiries within 48 hours, or ring reception directly on {business.phone}.
+          </p>
+        </div>
+
+        <div class="zd-visit-grid">
+          <LocalAreaMap
+            id="zd-map"
+            businessName={business.name}
+            address={business.address}
+            lon={business.lon}
+            lat={business.lat}
+            spanKm={16}
+            markers={zdMapMarkers}
+            kicker="Newry · River Street"
+            caption="5–9 River Street, Newry, Co. Down, BT34 2DQ."
+            tone="light"
+          />
+
+          <dl class="zd-dl">
+            <div>
+              <dt>Spa Address</dt>
+              <dd>{business.address}</dd>
+            </div>
+            <div>
+              <dt>Opening Hours</dt>
+              <dd>Mon, Tue, Wed &amp; Fri 10:00am–6:00pm · Thu 10:00am–9:00pm · Sat 9:00am–5:00pm · Closed Sunday</dd>
+            </div>
+            <div>
+              <dt>Reception Telephone</dt>
+              <dd>
+                <a href={business.phoneHref}>{business.phoneIntl}</a>
+              </dd>
+            </div>
+            <div>
+              <dt>Email &amp; Website</dt>
+              <dd>
+                <a href={business.emailHref}>{business.email}</a> ·{" "}
+                <a href={business.website}>{business.websiteLabel} →</a>
+              </dd>
+            </div>
+          </dl>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="zd-footer">
+    <div class="zd-wrap zd-footer-inner">
+      <div>
+        <h3>{business.name}</h3>
+        <p>{business.address}</p>
+      </div>
+      <div class="zd-footer-links">
+        <a href={business.phoneHref}>{business.phone}</a>
+        <a href={business.emailHref}>{business.email}</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    import { business, spaPackages } from "./content";
+
+    const box = document.querySelector<HTMLElement>("[data-zd-tool]")!;
+    const out = box.querySelector<HTMLElement>("output")!;
+    const totalEl = box.querySelector<HTMLElement>("[data-zd-total]")!;
+    const noteEl = box.querySelector<HTMLElement>("[data-zd-note]")!;
+    const guestsEl = box.querySelector<HTMLInputElement>("#zd-guests")!;
+    const dayEl = box.querySelector<HTMLSelectElement>("#zd-day")!;
+    const notesEl = box.querySelector<HTMLInputElement>("#zd-notes")!;
+    const btn = box.querySelector<HTMLButtonElement>("[data-zd-submit]")!;
+
+    const buildBrief = () => {
+      const id =
+        box.querySelector<HTMLInputElement>('input[name="zd-pkg"]:checked')?.value ??
+        spaPackages[0].id;
+      const pkg = spaPackages.find((p) => p.id === id) ?? spaPackages[0];
+      const qty = Math.max(1, Math.min(8, Number(guestsEl.value) || 1));
+      const isCouple = pkg.id === "time-for-two";
+      const total = pkg.price > 0 ? (isCouple ? pkg.price * Math.ceil(qty / 2) : pkg.price * qty) : 0;
+      const notes = notesEl.value.trim();
+
+      totalEl.textContent = total > 0 ? `£${total}` : "Tailored Consultation";
+      noteEl.textContent = pkg.detail;
+
+      const lines = [
+        `Treatment / package: ${pkg.name} (${pkg.unitLabel})`,
+        `Guests / vouchers: ${qty}`,
+        total > 0 ? `Published package total: £${total}` : "Pricing: Confirmed during skin consultation",
+        `Preferred session: ${dayEl.value}`,
+        notes ? `Date & notes: ${notes}` : "",
+        `Spa: ${business.address}`,
+      ].filter(Boolean);
+
+      return {
+        subject: `Zen Day Spa Newry enquiry: ${pkg.name}${total > 0 ? ` (£${total})` : ""}`,
+        body: lines.join("\n"),
+      };
+    };
+
+    const sync = () => {
+      const brief = buildBrief();
+      out.textContent = brief.body;
+      return brief;
+    };
+
+    box.addEventListener("change", sync);
+    box.addEventListener("input", sync);
+
+    btn.addEventListener("click", () => {
+      const brief = sync();
+      const ev = new CustomEvent("mm:enquiry", {
+        cancelable: true,
+        detail: {
+          to: business.email,
+          phone: business.phone,
+          phoneHref: business.phoneHref,
+          subject: brief.subject,
+          body: brief.body,
+          label: "Email Zen Day Spa",
+        },
+      });
+      if (window.dispatchEvent(ev)) {
+        out.textContent = `${brief.body}\n\nReady to email ${business.email}.`;
+      }
+    });
+
+    sync();
+  </script>
+</ConceptLayout>

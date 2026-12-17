@@ -1,0 +1,349 @@
+---
+import ConceptLayout from "../_shell/ConceptLayout.astro";
+import LocalAreaMap from "../_shell/LocalAreaMap.astro";
+import {
+  business,
+  departments,
+  generations,
+  msImages,
+  msMapMarkers,
+  visitOptions,
+} from "./content";
+import "./styles.css";
+---
+
+<ConceptLayout
+  title="Marshalls of Saintfield | Family Drapery, Fashion & Schoolwear Since 1875"
+  slug="marshalls-of-saintfield"
+  bodyClass="concept-page ms-page"
+  businessName={business.name}
+  town={business.town}
+  fontHref="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,400;1,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+  bannerNote="AI-generated editorial visualisations of a refurbished Saintfield drapery showroom and oak haberdashery counter. Verified first-party details: Marshalls of Saintfield, 72-74 Main Street, Saintfield, Co. Down, BT24 7AB; established 1875 by James Marshall and now in its fourth generation under great-grandson John Marshall (following James, David and Charlie's 50+ years); tel 028 9751 0315, email marshalls1875@btconnect.com; recently refurbished showroom offering Click & Collect, Schoolwear with appointments, Ladies Fashion, Menswear, Nightwear, Lingerie and Household goods."
+>
+  <header class="ms-header">
+    <div class="ms-wrap ms-header-inner">
+      <a href="#top" class="ms-brand">
+        <strong>{business.name}</strong>
+        <span>Est. 1875 · 72–74 Main Street, Saintfield</span>
+      </a>
+      <nav class="ms-nav" aria-label="Primary">
+        <a href="#departments">Departments</a>
+        <a href="#heritage">Four Generations</a>
+        <a href="#appointment">Appointments</a>
+        <a href="#visit">Main Street</a>
+      </nav>
+      <div class="ms-header-actions">
+        <a class="ms-header-tel" href={business.phoneHref}>{business.phone}</a>
+        <a class="ms-header-cta" href="#appointment">Book fitting</a>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="ms-hero" aria-label="Marshalls of Saintfield">
+      <div class="ms-wrap ms-hero-sheet">
+        <div class="ms-hero-masthead">
+          <h1>
+            Four generations of
+            <br />
+            family drapery, <em>since 1875.</em>
+          </h1>
+          <div class="ms-hero-sub">
+            <p>
+              Recently refurbished at 72–74 Main Street in Saintfield, bringing schoolwear, ladies
+              fashion, menswear, nightwear, lingerie and household textiles together with personal
+              service and Click &amp; Collect.
+            </p>
+            <div class="ms-hero-actions">
+              <a class="ms-btn-primary" href="#appointment">Book a fitting or stock check</a>
+              <a class="ms-hero-link" href="#departments">Explore six departments →</a>
+            </div>
+          </div>
+        </div>
+
+        <figure class="ms-hero-stage">
+          <picture>
+            <source
+              type="image/webp"
+              srcset={`${msImages.hero.webp640} 640w, ${msImages.hero.webp1265} 1265w`}
+              sizes="(max-width: 960px) 100vw, 1240px"
+            />
+            <img
+              src={msImages.hero.jpg}
+              width="1600"
+              height="900"
+              alt={msImages.hero.alt}
+              loading="eager"
+              fetchpriority="high"
+            />
+          </picture>
+          <figcaption>{msImages.hero.caption}</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section class="ms-band" id="departments">
+      <div class="ms-wrap">
+        <div class="ms-section-head">
+          <h2>Six departments chosen for quality and variety off the chain high street.</h2>
+          <p>
+            Styles have moved with every generation since 1875, yet our counter ethos stays steady:
+            honest sizing advice, durable fabrics and welcoming Saintfield service.
+          </p>
+        </div>
+
+        <ul class="ms-dept-grid" aria-label="Store departments">
+          {departments.map((dept) => (
+            <li>
+              <h3>{dept.name}</h3>
+              <p>{dept.note}</p>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </section>
+
+    <section class="ms-band ms-band-green" id="heritage">
+      <div class="ms-wrap">
+        <div class="ms-heritage-grid">
+          <div class="ms-heritage-copy">
+            <h2>From James Marshall in 1875 to great-grandson John today.</h2>
+            <p>
+              When Marshalls first opened in 1875, customers bought everything from bolts of cloth
+              to seeds and crockery. Each generation brought fresh ideas to 72–74 Main Street,
+              culminating in our recent refurbishment.
+            </p>
+            <dl class="ms-gen-dl">
+              {generations.map((gen) => (
+                <div>
+                  <dt>{gen.era}</dt>
+                  <dd>{gen.note}</dd>
+                </div>
+              ))}
+            </dl>
+          </div>
+
+          <figure class="ms-detail-figure">
+            <picture>
+              <source
+                type="image/webp"
+                srcset={`${msImages.detail.webp640} 640w, ${msImages.detail.webp1265} 1265w`}
+                sizes="(max-width: 960px) 100vw, 48vw"
+              />
+              <img
+                src={msImages.detail.jpg}
+                width="1600"
+                height="1200"
+                alt={msImages.detail.alt}
+                loading="lazy"
+              />
+            </picture>
+            <figcaption>{msImages.detail.caption}</figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <section class="ms-band ms-band-tweed" id="appointment">
+      <div class="ms-wrap">
+        <div class="ms-section-head">
+          <h2>Fitting Appointment &amp; Click &amp; Collect Desk.</h2>
+          <p>
+            Select a department or uniform fitting below to draft a clear enquiry straight to our
+            Saintfield shop counter.
+          </p>
+        </div>
+
+        <div class="ms-planner" data-ms-tool>
+          <div class="ms-controls">
+            <fieldset class="ms-fieldset">
+              <legend>Select enquiry or appointment</legend>
+              <div class="ms-radios">
+                {visitOptions.map((opt, idx) => (
+                  <label class="ms-radio">
+                    <input type="radio" name="ms-opt" value={opt.id} checked={idx === 0} />
+                    <span>
+                      <strong>{opt.name}</strong>
+                      <small>{opt.summary}</small>
+                    </span>
+                  </label>
+                ))}
+              </div>
+            </fieldset>
+
+            <div class="ms-row-2">
+              <div>
+                <label class="ms-label" for="ms-mode">Collection or visit</label>
+                <select id="ms-mode" class="ms-input">
+                  <option value="In-store fitting appointment">In-store fitting appointment</option>
+                  <option value="Click & Collect pick-up">Click &amp; Collect pick-up</option>
+                  <option value="Telephone stock check first">Telephone stock check first</option>
+                </select>
+              </div>
+              <div>
+                <label class="ms-label" for="ms-timing">Preferred day</label>
+                <select id="ms-timing" class="ms-input">
+                  <option value="Weekday morning">Weekday morning</option>
+                  <option value="Weekday afternoon">Weekday afternoon</option>
+                  <option value="Saturday visit">Saturday visit</option>
+                </select>
+              </div>
+            </div>
+
+            <div>
+              <label class="ms-label" for="ms-notes">School name, garment sizes or item details</label>
+              <input
+                id="ms-notes"
+                class="ms-input"
+                type="text"
+                placeholder="e.g. Primary school blazer fitting and Click & Collect knitwear"
+              />
+            </div>
+          </div>
+
+          <div class="ms-summary">
+            <div>
+              <p class="ms-summary-title" data-ms-title>{visitOptions[0].name}</p>
+              <output class="ms-output" aria-live="polite"></output>
+              <p class="ms-summary-note" data-ms-note>{visitOptions[0].note}</p>
+            </div>
+            <button type="button" class="ms-btn-primary" data-ms-submit>
+              Draft enquiry to Marshalls of Saintfield
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="ms-band" id="visit">
+      <div class="ms-wrap">
+        <div class="ms-section-head">
+          <h2>72–74 Main Street, Saintfield.</h2>
+          <p>
+            Right on Saintfield's Georgian Main Street, minutes from Rowallane Garden and easy to
+            reach from Ballynahinch, Crossgar, Carryduff and Comber.
+          </p>
+        </div>
+
+        <div class="ms-visit-grid">
+          <LocalAreaMap
+            id="ms-map"
+            businessName={business.name}
+            address={business.address}
+            lon={business.lon}
+            lat={business.lat}
+            spanKm={18}
+            markers={msMapMarkers}
+            kicker="Saintfield · Main Street"
+            caption="72–74 Main Street, Saintfield, Co. Down, BT24 7AB."
+            tone="light"
+          />
+
+          <dl class="ms-dl">
+            <div>
+              <dt>Shop Address</dt>
+              <dd>{business.address}</dd>
+            </div>
+            <div>
+              <dt>Telephone</dt>
+              <dd>
+                <a href={business.phoneHref}>{business.phone}</a>
+              </dd>
+            </div>
+            <div>
+              <dt>Click &amp; Collect</dt>
+              <dd>Online ordering available with Click &amp; Collect from our refurbished Main Street showroom</dd>
+            </div>
+            <div>
+              <dt>Email &amp; Online Store</dt>
+              <dd>
+                <a href={business.emailHref}>{business.email}</a> ·{" "}
+                <a href={business.website}>{business.websiteLabel} →</a>
+              </dd>
+            </div>
+          </dl>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="ms-footer">
+    <div class="ms-wrap ms-footer-inner">
+      <div>
+        <h3>{business.name}</h3>
+        <p>{business.address} · Est. 1875</p>
+      </div>
+      <div class="ms-footer-links">
+        <a href={business.phoneHref}>{business.phone}</a>
+        <a href={business.emailHref}>{business.email}</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    import { business, visitOptions } from "./content";
+
+    const box = document.querySelector<HTMLElement>("[data-ms-tool]")!;
+    const out = box.querySelector<HTMLElement>("output")!;
+    const titleEl = box.querySelector<HTMLElement>("[data-ms-title]")!;
+    const noteEl = box.querySelector<HTMLElement>("[data-ms-note]")!;
+    const modeEl = box.querySelector<HTMLSelectElement>("#ms-mode")!;
+    const timingEl = box.querySelector<HTMLSelectElement>("#ms-timing")!;
+    const notesEl = box.querySelector<HTMLInputElement>("#ms-notes")!;
+    const btn = box.querySelector<HTMLButtonElement>("[data-ms-submit]")!;
+
+    const buildBrief = () => {
+      const id =
+        box.querySelector<HTMLInputElement>('input[name="ms-opt"]:checked')?.value ??
+        visitOptions[0].id;
+      const opt = visitOptions.find((o) => o.id === id) ?? visitOptions[0];
+      const notes = notesEl.value.trim();
+
+      titleEl.textContent = opt.name;
+      noteEl.textContent = opt.note;
+
+      const lines = [
+        `Department / service: ${opt.name}`,
+        `Visit preference: ${modeEl.value}`,
+        `Preferred timing: ${timingEl.value}`,
+        notes ? `Sizes & notes: ${notes}` : "",
+        `Shop: ${business.address}`,
+      ].filter(Boolean);
+
+      return {
+        subject: `Marshalls of Saintfield enquiry: ${opt.name}`,
+        body: lines.join("\n"),
+      };
+    };
+
+    const sync = () => {
+      const brief = buildBrief();
+      out.textContent = brief.body;
+      return brief;
+    };
+
+    box.addEventListener("change", sync);
+    box.addEventListener("input", sync);
+
+    btn.addEventListener("click", () => {
+      const brief = sync();
+      const ev = new CustomEvent("mm:enquiry", {
+        cancelable: true,
+        detail: {
+          to: business.email,
+          phone: business.phone,
+          phoneHref: business.phoneHref,
+          subject: brief.subject,
+          body: brief.body,
+          label: "Email Marshalls of Saintfield",
+        },
+      });
+      if (window.dispatchEvent(ev)) {
+        out.textContent = `${brief.body}\n\nReady to email ${business.email}.`;
+      }
+    });
+
+    sync();
+  </script>
+</ConceptLayout>

@@ -417,4 +417,15 @@ export const conceptOgCards: Record<string, string> = {
   "clanrye-veterinary-clinic": "/media/og/clanrye-veterinary-clinic.jpg",
   "wilfred-patterson-auto-electrics": "/media/og/wilfred-patterson-auto-electrics.jpg",
   "mccabe-fine-furnishings": "/media/og/mccabe-fine-furnishings.jpg",
+  // NMDDC Wave 34 (10)
+  "international-marble": "/media/og/international-marble.jpg",
+  "the-oystercatcher-rostrevor": "/media/og/the-oystercatcher-rostrevor.jpg",
+  "pizza-palazzo-newcastle": "/media/og/pizza-palazzo-newcastle.jpg",
+  "cloverhill-golf-club": "/media/og/cloverhill-golf-club.jpg",
+  "cushla-of-gullion": "/media/og/cushla-of-gullion.jpg",
+  "peter-fitzpatrick-and-sons": "/media/og/peter-fitzpatrick-and-sons.jpg",
+  "village-dental-crossgar": "/media/og/village-dental-crossgar.jpg",
+  "abbeyview-engineering": "/media/og/abbeyview-engineering.jpg",
+  "marshalls-of-saintfield": "/media/og/marshalls-of-saintfield.jpg",
+  "zen-day-spa": "/media/og/zen-day-spa.jpg",
 };

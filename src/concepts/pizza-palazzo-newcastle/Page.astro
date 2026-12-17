@@ -1,0 +1,379 @@
+---
+import ConceptLayout from "../_shell/ConceptLayout.astro";
+import LocalAreaMap from "../_shell/LocalAreaMap.astro";
+import { business, ovenPillars, pizzas, ppImages, ppMapMarkers } from "./content";
+import "./styles.css";
+---
+
+<ConceptLayout
+  title="Pizza Palazzo | Stone-Baked Pizzeria · Main Street, Newcastle"
+  slug="pizza-palazzo-newcastle"
+  bodyClass="concept-page pp-page"
+  businessName={business.name}
+  town={business.town}
+  fontHref="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+  bannerNote="AI-generated editorial food visualisations of stone-baked pizzas and oven hearth. Verified first-party details: Pizza Palazzo, 98 Main Street, Newcastle, Co. Down, BT33 0AE; family-run pizzeria established 27 years; fresh homemade dough baked in stone ovens 7 days a week for takeaway collection or delivery; tel 028 4372 6444 (phone-first ordering; no live email published on pizzapalazzo.com); published 10, 12 and 14 inch stone-baked pizza menu (£8.00 Margherita 10 inch to £15.90 Tutte Le Carni 14 inch; extra vegetable toppings £1.20)."
+>
+  <header class="pp-header">
+    <div class="pp-wrap pp-header-inner">
+      <a href="#top" class="pp-brand">
+        <strong>{business.name}</strong>
+        <span>98 Main Street · Newcastle</span>
+      </a>
+      <nav class="pp-nav" aria-label="Primary">
+        <a href="#menu">Pizza Menu</a>
+        <a href="#craft">Our Kitchen</a>
+        <a href="#order">Order Builder</a>
+        <a href="#visit">Find Us</a>
+      </nav>
+      <div class="pp-header-actions">
+        <a class="pp-header-tel" href={business.phoneHref}>{business.phone}</a>
+        <a class="pp-header-cta" href="#order">Build phone order</a>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="pp-hero" aria-label="Pizza Palazzo Newcastle">
+      <figure class="pp-hero-bg">
+        <picture>
+          <source
+            type="image/webp"
+            srcset={`${ppImages.hero.webp640} 640w, ${ppImages.hero.webp1265} 1265w`}
+            sizes="100vw"
+          />
+          <img
+            src={ppImages.hero.jpg}
+            width="1600"
+            height="900"
+            alt={ppImages.hero.alt}
+            loading="eager"
+            fetchpriority="high"
+          />
+        </picture>
+        <div class="pp-hero-scrim" aria-hidden="true"></div>
+      </figure>
+
+      <div class="pp-wrap pp-hero-inner">
+        <div class="pp-hero-copy">
+          <h1>
+            Fresh homemade dough,
+            <br />
+            baked <mark>in stone ovens.</mark>
+          </h1>
+          <p class="pp-hero-lead">
+            From our family to yours on Newcastle's Main Street for 27 years. Freshly stone-baked
+            seven days a week for collection or local delivery.
+          </p>
+          <div class="pp-hero-actions">
+            <a class="pp-btn-primary" href="#order">Prepare your phone order</a>
+            <a class="pp-hero-link" href={business.phoneHref}>Call {business.phone} →</a>
+          </div>
+          <p class="pp-hero-caption">{ppImages.hero.caption}</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="pp-band" id="menu">
+      <div class="pp-wrap">
+        <div class="pp-menu-head">
+          <div>
+            <h2>Stone-baked 10", 12" &amp; 14" pizzas.</h2>
+            <p>
+              Every pizza is stretched from fresh homemade dough and baked directly on our stone
+              hearth. Switch sizes below to check current counter prices.
+            </p>
+          </div>
+          <div class="pp-size-tabs" role="radiogroup" aria-label="Display menu size" data-pp-sizes>
+            <label class="pp-size-tab">
+              <input type="radio" name="pp-menu-size" value="10" />
+              <span>10" Classic</span>
+            </label>
+            <label class="pp-size-tab">
+              <input type="radio" name="pp-menu-size" value="12" checked />
+              <span>12" Regular</span>
+            </label>
+            <label class="pp-size-tab">
+              <input type="radio" name="pp-menu-size" value="14" />
+              <span>14" Large</span>
+            </label>
+          </div>
+        </div>
+
+        <ol class="pp-menu-grid" data-pp-menu-list>
+          {pizzas.map((pizza) => (
+            <li class="pp-menu-row" data-p10={pizza.prices["10"].toFixed(2)} data-p12={pizza.prices["12"].toFixed(2)} data-p14={pizza.prices["14"].toFixed(2)}>
+              <div>
+                <h3>{pizza.num}. {pizza.name}</h3>
+                <p>{pizza.toppings}</p>
+              </div>
+              <strong class="pp-price" data-pp-price>£{pizza.prices["12"].toFixed(2)}</strong>
+            </li>
+          ))}
+        </ol>
+      </div>
+    </section>
+
+    <section class="pp-band pp-band-cream" id="craft">
+      <div class="pp-wrap">
+        <div class="pp-craft-grid">
+          <div class="pp-craft-copy">
+            <h2>Twenty-seven years of family recipes beside the Mournes.</h2>
+            <p>
+              Whether you are picking up dinner after a walk on Newcastle promenade or ordering in
+              for the whole house, our kitchen bakes every order fresh to the stone deck.
+            </p>
+            <dl class="pp-pillars-dl">
+              {ovenPillars.map((item) => (
+                <div>
+                  <dt>{item.name}</dt>
+                  <dd>{item.note}</dd>
+                </div>
+              ))}
+            </dl>
+          </div>
+
+          <figure class="pp-detail-figure">
+            <picture>
+              <source
+                type="image/webp"
+                srcset={`${ppImages.detail.webp640} 640w, ${ppImages.detail.webp1265} 1265w`}
+                sizes="(max-width: 960px) 100vw, 48vw"
+              />
+              <img
+                src={ppImages.detail.jpg}
+                width="1600"
+                height="1200"
+                alt={ppImages.detail.alt}
+                loading="lazy"
+              />
+            </picture>
+            <figcaption>{ppImages.detail.caption}</figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <section class="pp-band pp-band-hearth" id="order">
+      <div class="pp-wrap">
+        <div class="pp-section-head">
+          <h2>Telephone Order Note &amp; Guide Total.</h2>
+          <p>
+            Put your pizzas together before you ring the counter on {business.phone}, so your
+            collection or delivery order goes straight into the oven.
+          </p>
+        </div>
+
+        <div class="pp-planner" data-pp-tool>
+          <div class="pp-controls">
+            <div class="pp-row-2">
+              <div>
+                <label class="pp-label" for="pp-pizza">Choose pizza</label>
+                <select id="pp-pizza" class="pp-input">
+                  {pizzas.map((p) => (
+                    <option value={p.id}>{p.num}. {p.name}</option>
+                  ))}
+                </select>
+              </div>
+              <div>
+                <label class="pp-label" for="pp-size">Pizza size</label>
+                <select id="pp-size" class="pp-input">
+                  <option value="10">10 inch</option>
+                  <option value="12" selected>12 inch</option>
+                  <option value="14">14 inch</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="pp-row-3">
+              <div>
+                <label class="pp-label" for="pp-qty">Quantity</label>
+                <input id="pp-qty" class="pp-input" type="number" min="1" max="12" value="2" />
+              </div>
+              <div>
+                <label class="pp-label" for="pp-extra">Extra veg toppings (£1.20 each)</label>
+                <input id="pp-extra" class="pp-input" type="number" min="0" max="6" value="0" />
+              </div>
+              <div>
+                <label class="pp-label" for="pp-mode">Collection or delivery</label>
+                <select id="pp-mode" class="pp-input">
+                  <option value="Collection from 98 Main Street">Collection from Main Street</option>
+                  <option value="Local Newcastle Delivery">Local Newcastle Delivery</option>
+                </select>
+              </div>
+            </div>
+
+            <div>
+              <label class="pp-label" for="pp-notes">Extra pizzas, topping notes or delivery street</label>
+              <input
+                id="pp-notes"
+                class="pp-input"
+                type="text"
+                placeholder="e.g. Extra jalapenos and olives, collection at 7pm"
+              />
+            </div>
+          </div>
+
+          <div class="pp-summary">
+            <div>
+              <p class="pp-summary-total" data-pp-total>£19.00</p>
+              <output class="pp-output" aria-live="polite"></output>
+              <p class="pp-summary-note">
+                Guide counter total from our published menu. Delivery charges confirmed by phone.
+              </p>
+            </div>
+            <button type="button" class="pp-btn-primary" data-pp-submit>
+              Prepare phone order for {business.phone}
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="pp-band" id="visit">
+      <div class="pp-wrap">
+        <div class="pp-section-head">
+          <h2>98 Main Street, Newcastle.</h2>
+          <p>
+            Right on Main Street a short stroll from the seafront. Call {business.phone} seven days
+            a week for freshly stone-baked collection or delivery.
+          </p>
+        </div>
+
+        <div class="pp-visit-grid">
+          <LocalAreaMap
+            id="pp-map"
+            businessName={business.name}
+            address={business.address}
+            lon={business.lon}
+            lat={business.lat}
+            spanKm={14}
+            markers={ppMapMarkers}
+            kicker="Newcastle · Main Street"
+            caption="98 Main Street, Newcastle, Co. Down, BT33 0AE."
+            tone="light"
+          />
+
+          <dl class="pp-dl">
+            <div>
+              <dt>Shop Address</dt>
+              <dd>{business.address}</dd>
+            </div>
+            <div>
+              <dt>Telephone Orders</dt>
+              <dd>
+                <a href={business.phoneHref}>{business.phone}</a> (open 7 days a week)
+              </dd>
+            </div>
+            <div>
+              <dt>Ordering Options</dt>
+              <dd>Telephone collection, local Newcastle delivery, or the Pizza Palazzo Newcastle app (cash, Visa &amp; PayPal)</dd>
+            </div>
+            <div>
+              <dt>Website</dt>
+              <dd>
+                <a href={business.website}>{business.websiteLabel} →</a>
+              </dd>
+            </div>
+          </dl>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="pp-footer">
+    <div class="pp-wrap pp-footer-inner">
+      <div>
+        <h3>{business.name}</h3>
+        <p>{business.address}</p>
+      </div>
+      <div class="pp-footer-links">
+        <a href={business.phoneHref}>{business.phone}</a>
+        <a href={business.website}>{business.websiteLabel}</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    import { business, pizzas } from "./content";
+
+    // Menu size switcher
+    const sizeGroup = document.querySelector<HTMLElement>("[data-pp-sizes]")!;
+    const menuRows = Array.from(document.querySelectorAll<HTMLElement>("[data-pp-menu-list] .pp-menu-row"));
+    sizeGroup.addEventListener("change", () => {
+      const sz = sizeGroup.querySelector<HTMLInputElement>('input[name="pp-menu-size"]:checked')?.value ?? "12";
+      for (const row of menuRows) {
+        const priceEl = row.querySelector<HTMLElement>("[data-pp-price]");
+        const val = row.getAttribute(`data-p${sz}`);
+        if (priceEl && val) priceEl.textContent = `£${val}`;
+      }
+    });
+
+    // Order note builder
+    const box = document.querySelector<HTMLElement>("[data-pp-tool]")!;
+    const out = box.querySelector<HTMLElement>("output")!;
+    const totalEl = box.querySelector<HTMLElement>("[data-pp-total]")!;
+    const pizzaEl = box.querySelector<HTMLSelectElement>("#pp-pizza")!;
+    const sizeEl = box.querySelector<HTMLSelectElement>("#pp-size")!;
+    const qtyEl = box.querySelector<HTMLInputElement>("#pp-qty")!;
+    const extraEl = box.querySelector<HTMLInputElement>("#pp-extra")!;
+    const modeEl = box.querySelector<HTMLSelectElement>("#pp-mode")!;
+    const notesEl = box.querySelector<HTMLInputElement>("#pp-notes")!;
+    const btn = box.querySelector<HTMLButtonElement>("[data-pp-submit]")!;
+
+    const buildOrder = () => {
+      const pizza = pizzas.find((p) => p.id === pizzaEl.value) ?? pizzas[0];
+      const sz = (sizeEl.value as "10" | "12" | "14") || "12";
+      const qty = Math.max(1, Math.min(12, Number(qtyEl.value) || 1));
+      const extras = Math.max(0, Math.min(6, Number(extraEl.value) || 0));
+      const unit = pizza.prices[sz] + extras * 1.2;
+      const total = unit * qty;
+      const notes = notesEl.value.trim();
+
+      totalEl.textContent = `£${total.toFixed(2)}`;
+
+      const lines = [
+        `Order: ${qty} × ${sz}" ${pizza.name} (${pizza.toppings})`,
+        extras > 0 ? `Extra toppings: ${extras} veg topping(s) per pizza (+£${(extras * 1.2).toFixed(2)} each)` : "",
+        `Guide counter total: £${total.toFixed(2)}`,
+        `Service: ${modeEl.value}`,
+        notes ? `Order notes: ${notes}` : "",
+        `Call counter: ${business.phone}`,
+      ].filter(Boolean);
+
+      return {
+        subject: `Pizza Palazzo phone order: ${qty}x ${sz}" ${pizza.name}`,
+        body: lines.join("\n"),
+      };
+    };
+
+    const sync = () => {
+      const order = buildOrder();
+      out.textContent = order.body;
+      return order;
+    };
+
+    box.addEventListener("change", sync);
+    box.addEventListener("input", sync);
+
+    btn.addEventListener("click", () => {
+      const order = sync();
+      const ev = new CustomEvent("mm:enquiry", {
+        cancelable: true,
+        detail: {
+          to: "",
+          url: business.phoneHref,
+          phone: business.phone,
+          phoneHref: business.phoneHref,
+          subject: order.subject,
+          body: order.body,
+        },
+      });
+      if (window.dispatchEvent(ev)) {
+        out.textContent = `${order.body}\n\nCall ${business.phone} to place your order.`;
+      }
+    });
+
+    sync();
+  </script>
+</ConceptLayout>

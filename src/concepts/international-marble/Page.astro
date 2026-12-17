@@ -1,0 +1,362 @@
+---
+import ConceptLayout from "../_shell/ConceptLayout.astro";
+import LocalAreaMap from "../_shell/LocalAreaMap.astro";
+import {
+  business,
+  dispatchOptions,
+  imImages,
+  imMapMarkers,
+  layoutModes,
+  stoneFamilies,
+  stoneRanges,
+} from "./content";
+import "./styles.css";
+---
+
+<ConceptLayout
+  title="International Marble | Natural Stone, Tiles & Slabs · Kilkeel"
+  slug="international-marble"
+  bodyClass="concept-page im-page"
+  businessName={business.name}
+  town={business.town}
+  fontHref="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Manrope:wght@400;500;600;700&display=swap"
+  bannerNote="AI-generated editorial visualisations of natural marble slabs, travertine tiles and carved skirting mouldings. Verified first-party details: International Marble, 67 Newcastle Street, Kilkeel, Newry, BT34 4AQ; family-run natural stone specialist since 2006; tel 028 417 62221 (+44 28 4176 2221), sales@intmarble.com, cs@intmarble.com; showroom Mon-Fri 9am-4pm, Saturday by appointment only, closed Sunday; marble tiles, mosaics, architectural mouldings & skirting, bookmatched slabs, travertine, limestone, quartzite, onyx, up to 4 free samples, batch checks and UK/NI direct pallet delivery."
+>
+  <header class="im-header">
+    <div class="im-wrap im-header-inner">
+      <a href="#top" class="im-brand">
+        <strong>{business.name}</strong>
+        <span>Kilkeel · Since 2006</span>
+      </a>
+      <nav class="im-nav" aria-label="Primary">
+        <a href="#collections">Stone Ranges</a>
+        <a href="#samples">Samples &amp; Dispatch</a>
+        <a href="#planner">Stone Planner</a>
+        <a href="#visit">Kilkeel Showroom</a>
+      </nav>
+      <div class="im-header-actions">
+        <a class="im-header-tel" href={business.phoneHref}>{business.phone}</a>
+        <a class="im-header-cta" href="#planner">Request samples</a>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="im-hero" aria-label="International Marble Kilkeel">
+      <div class="im-wrap im-hero-stack">
+        <div class="im-hero-top">
+          <h1>
+            Natural marble &amp; stone,
+            <br />
+            checked <mark>in Kilkeel.</mark>
+          </h1>
+          <div class="im-hero-aside">
+            <p>
+              Family-run natural stone specialists since 2006, supplying marble tiles, mosaics,
+              carved skirting and bookmatched slabs across Northern Ireland and Great Britain.
+            </p>
+            <a class="im-btn-primary" href="#planner">Order free samples or quote</a>
+          </div>
+        </div>
+
+        <figure class="im-hero-plate">
+          <picture>
+            <source
+              type="image/webp"
+              srcset={`${imImages.hero.webp640} 640w, ${imImages.hero.webp1265} 1265w`}
+              sizes="(max-width: 960px) 100vw, 1240px"
+            />
+            <img
+              src={imImages.hero.jpg}
+              width="1600"
+              height="900"
+              alt={imImages.hero.alt}
+              loading="eager"
+              fetchpriority="high"
+            />
+          </picture>
+          <figcaption>{imImages.hero.caption}</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section class="im-band" id="collections">
+      <div class="im-wrap">
+        <div class="im-section-head">
+          <h2>From a single length of marble trim to paired feature slabs.</h2>
+          <p>
+            Every stone carries its own mineral grain. We hold calibrated tiles, mesh mosaics,
+            solid carved mouldings and full slabs so bathrooms, hallways and hearths read as one
+            material.
+          </p>
+        </div>
+
+        <div class="im-range-grid">
+          {stoneRanges.map((item) => (
+            <article class="im-range-card">
+              <h3>{item.name}</h3>
+              <p class="im-range-lead">{item.summary}</p>
+              <p>{item.note}</p>
+            </article>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <section class="im-band im-band-dark" id="samples">
+      <div class="im-wrap">
+        <div class="im-samples-grid">
+          <div class="im-samples-copy">
+            <h2>Four free samples before a single pallet leaves Kilkeel.</h2>
+            <p>
+              Natural stone shifts with daylight and grout tone. Send for up to four free pieces,
+              confirm your measurements with our team, and receive batch-matched stone packed for
+              safe freight delivery.
+            </p>
+            <dl class="im-modes-dl">
+              {layoutModes.map((mode) => (
+                <div>
+                  <dt>{mode.name}</dt>
+                  <dd>{mode.detail}</dd>
+                </div>
+              ))}
+            </dl>
+          </div>
+
+          <figure class="im-detail-figure">
+            <picture>
+              <source
+                type="image/webp"
+                srcset={`${imImages.detail.webp640} 640w, ${imImages.detail.webp1265} 1265w`}
+                sizes="(max-width: 960px) 100vw, 48vw"
+              />
+              <img
+                src={imImages.detail.jpg}
+                width="1600"
+                height="1200"
+                alt={imImages.detail.alt}
+                loading="lazy"
+              />
+            </picture>
+            <figcaption>{imImages.detail.caption}</figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <section class="im-band im-band-stone" id="planner">
+      <div class="im-wrap">
+        <div class="im-section-head">
+          <h2>Stone Quantity &amp; Sample Planner.</h2>
+          <p>
+            Choose your stone range, enter your approximate room area to estimate coverage with a
+            10% cutting allowance, and prepare a direct brief for our Kilkeel desk.
+          </p>
+        </div>
+
+        <div class="im-planner" data-im-tool>
+          <div class="im-controls">
+            <fieldset class="im-fieldset">
+              <legend>Select stone family</legend>
+              <div class="im-radios">
+                {stoneFamilies.map((fam, idx) => (
+                  <label class="im-radio">
+                    <input type="radio" name="im-family" value={fam.id} checked={idx === 0} />
+                    <span>
+                      <strong>{fam.name}</strong>
+                      <small>{fam.summary}</small>
+                    </span>
+                  </label>
+                ))}
+              </div>
+            </fieldset>
+
+            <div class="im-row-2">
+              <div>
+                <label class="im-label" for="im-area">Approximate area (m²)</label>
+                <input
+                  id="im-area"
+                  class="im-input"
+                  type="number"
+                  min="1"
+                  max="500"
+                  step="1"
+                  value="18"
+                />
+              </div>
+              <div>
+                <label class="im-label" for="im-dispatch">Next step</label>
+                <select id="im-dispatch" class="im-input">
+                  {dispatchOptions.map((opt) => (
+                    <option value={opt.id}>{opt.label}</option>
+                  ))}
+                </select>
+              </div>
+            </div>
+
+            <div>
+              <label class="im-label" for="im-notes">Stone names, sample picks or postcode</label>
+              <input
+                id="im-notes"
+                class="im-input"
+                type="text"
+                placeholder="e.g. Honed Calacatta 600x300, ogee skirting, delivery to BT34"
+              />
+            </div>
+          </div>
+
+          <div class="im-summary">
+            <div>
+              <p class="im-summary-title" data-im-title>{stoneFamilies[0].name}</p>
+              <output class="im-output" aria-live="polite"></output>
+              <p class="im-summary-note" data-im-note>{dispatchOptions[0].note}</p>
+            </div>
+            <button type="button" class="im-btn-primary" data-im-submit>
+              Draft stone enquiry to Kilkeel
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="im-band" id="visit">
+      <div class="im-wrap">
+        <div class="im-section-head">
+          <h2>67 Newcastle Street, Kilkeel.</h2>
+          <p>
+            Travelling to inspect a particular marble batch or collect an order? Call ahead so we
+            can check slab availability and confirm packed dimensions for your transport.
+          </p>
+        </div>
+
+        <div class="im-visit-grid">
+          <LocalAreaMap
+            id="im-map"
+            businessName={business.name}
+            address={business.address}
+            lon={business.lon}
+            lat={business.lat}
+            spanKm={20}
+            markers={imMapMarkers}
+            kicker="Kilkeel & Mourne Coast"
+            caption="67 Newcastle Street, Kilkeel, Newry, Co. Down, BT34 4AQ."
+            tone="light"
+          />
+
+          <dl class="im-dl">
+            <div>
+              <dt>Showroom &amp; Dispatch Yard</dt>
+              <dd>{business.address}</dd>
+            </div>
+            <div>
+              <dt>Opening Hours</dt>
+              <dd>Monday to Friday, 9:00am to 4:00pm · Saturday by appointment only · Closed Sunday</dd>
+            </div>
+            <div>
+              <dt>Telephone</dt>
+              <dd>
+                <a href={business.phoneHref}>{business.phone}</a> (outside UK: +44 28 4176 2221)
+              </dd>
+            </div>
+            <div>
+              <dt>Quotes &amp; Customer Service</dt>
+              <dd>
+                Quotes: <a href={business.emailHref}>{business.email}</a> · Orders:{" "}
+                <a href={business.supportEmailHref}>{business.supportEmail}</a>
+              </dd>
+            </div>
+            <div>
+              <dt>Website</dt>
+              <dd>
+                <a href={business.website}>{business.websiteLabel} →</a>
+              </dd>
+            </div>
+          </dl>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="im-footer">
+    <div class="im-wrap im-footer-inner">
+      <div>
+        <h3>{business.name}</h3>
+        <p>{business.address}</p>
+      </div>
+      <div class="im-footer-links">
+        <a href={business.phoneHref}>{business.phone}</a>
+        <a href={business.emailHref}>{business.email}</a>
+        <a href={business.supportEmailHref}>{business.supportEmail}</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    import { business, dispatchOptions, stoneFamilies } from "./content";
+
+    const box = document.querySelector<HTMLElement>("[data-im-tool]")!;
+    const out = box.querySelector<HTMLElement>("output")!;
+    const titleEl = box.querySelector<HTMLElement>("[data-im-title]")!;
+    const noteEl = box.querySelector<HTMLElement>("[data-im-note]")!;
+    const areaEl = box.querySelector<HTMLInputElement>("#im-area")!;
+    const dispatchEl = box.querySelector<HTMLSelectElement>("#im-dispatch")!;
+    const notesEl = box.querySelector<HTMLInputElement>("#im-notes")!;
+    const btn = box.querySelector<HTMLButtonElement>("[data-im-submit]")!;
+
+    const buildBrief = () => {
+      const selectedId =
+        box.querySelector<HTMLInputElement>('input[name="im-family"]:checked')?.value ??
+        stoneFamilies[0].id;
+      const fam = stoneFamilies.find((f) => f.id === selectedId) ?? stoneFamilies[0];
+      const step = dispatchOptions.find((d) => d.id === dispatchEl.value) ?? dispatchOptions[0];
+      const rawArea = Math.max(1, Number(areaEl.value) || 1);
+      const allowance = Math.ceil(rawArea * 1.1);
+      const notes = notesEl.value.trim();
+
+      titleEl.textContent = fam.name;
+      noteEl.textContent = `${fam.guidance} ${step.note}`;
+
+      const lines = [
+        `Stone family: ${fam.name}`,
+        `Measured area: ${rawArea} m² (guide order with 10% allowance: ${allowance} m²)`,
+        `Request type: ${step.label}`,
+        notes ? `Stone & delivery notes: ${notes}` : "",
+        `Showroom: ${business.address}`,
+      ].filter(Boolean);
+
+      return {
+        subject: `International Marble enquiry: ${fam.name} (${allowance} m²)`,
+        body: lines.join("\n"),
+      };
+    };
+
+    const sync = () => {
+      const brief = buildBrief();
+      out.textContent = brief.body;
+      return brief;
+    };
+
+    box.addEventListener("change", sync);
+    box.addEventListener("input", sync);
+
+    btn.addEventListener("click", () => {
+      const brief = sync();
+      const ev = new CustomEvent("mm:enquiry", {
+        cancelable: true,
+        detail: {
+          to: business.email,
+          phone: business.phone,
+          phoneHref: business.phoneHref,
+          subject: brief.subject,
+          body: brief.body,
+          label: "Email International Marble",
+        },
+      });
+      if (window.dispatchEvent(ev)) {
+        out.textContent = `${brief.body}\n\nReady to email ${business.email}.`;
+      }
+    });
+
+    sync();
+  </script>
+</ConceptLayout>
