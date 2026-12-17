@@ -1,0 +1,432 @@
+---
+import ConceptLayout from "../_shell/ConceptLayout.astro";
+import LocalAreaMap from "../_shell/LocalAreaMap.astro";
+import {
+  business,
+  certifiedVarieties,
+  cookingGoals,
+  maturityGroups,
+  plannerCollections,
+  pspImages,
+  pspMapMarkers,
+  seedBundles,
+  storeDepartments,
+} from "./content";
+import "./styles.css";
+---
+
+<ConceptLayout
+  title="Patch Seed Potatoes | Certified Seed Tubers & Grower's Store · Rathfriland"
+  slug="patch-seed-potatoes"
+  bodyClass="concept-page psp-page"
+  businessName={business.name}
+  town={business.town}
+  fontHref="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+  bannerNote="AI-generated editorial visualisations of Mourne foothills potato ridges and certified seed tubers on a potting bench. Verified first-party details: Patch Seed Potatoes (also trades as Patch Potatoes), 93 Crossan Rd, Rathfriland, Newry, Co. Down, BT34 5BE; tel 028 3085 1661 (+44 (0) 28 3085 1661), hello@patchseedpotatoes.co.uk, patchseedpotatoes.co.uk; over 50 certified seed potato varieties across First Earlies, Second Earlies, Early Maincrop, Maincrop, Heritage, Blight Resistant & Organic; bundles (30 tubers) £17.50–£18.99, individual varieties from £6.99/£7.99, Irish Moss Peat Soil Conditioner 100L £12.50, delivery from £3.50."
+>
+  <header class="psp-header">
+    <div class="psp-wrap psp-header-inner">
+      <a href="#top" class="psp-brand">
+        <strong>{business.name}</strong>
+        <span>Rathfriland · Co. Down</span>
+      </a>
+      <nav class="psp-nav" aria-label="Primary">
+        <a href="#bundles">Bundles</a>
+        <a href="#varieties">Varieties</a>
+        <a href="#store">Grower's Store</a>
+        <a href="#planner">Patch Planner</a>
+        <a href="#visit">Rathfriland</a>
+      </nav>
+      <div class="psp-header-actions">
+        <a class="psp-header-tel" href={business.phoneHref}>{business.phone}</a>
+        <a class="psp-header-cta" href="#planner">Plan your patch</a>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="psp-hero" aria-label="Patch Seed Potatoes Rathfriland">
+      <div class="psp-wrap psp-hero-stack">
+        <div class="psp-hero-top">
+          <h1>
+            Plan your Mourne-grown
+            <br />
+            <mark>potato patch.</mark>
+          </h1>
+          <div class="psp-hero-aside">
+            <p>
+              Over 50 certified seed potato varieties dispatched from Rathfriland — from heritage
+              Irish favourites and blight-resistant maincrops to organic tubers, onion sets and
+              garden soils, with delivery from £3.50.
+            </p>
+            <a class="psp-btn-primary" href="#planner">Build your seed order</a>
+          </div>
+        </div>
+
+        <figure class="psp-hero-plate">
+          <picture>
+            <source
+              type="image/webp"
+              srcset={`${pspImages.hero.webp640} 640w, ${pspImages.hero.webp1265} 1265w`}
+              sizes="(max-width: 960px) 100vw, 1240px"
+            />
+            <img
+              src={pspImages.hero.jpg}
+              width="1600"
+              height="900"
+              alt={pspImages.hero.alt}
+              loading="eager"
+              fetchpriority="high"
+            />
+          </picture>
+          <figcaption>{pspImages.hero.caption}</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section class="psp-band psp-band-moss" id="bundles">
+      <div class="psp-wrap">
+        <div class="psp-section-head">
+          <h2>Thirty-tuber bundles packed for a full season of digging.</h2>
+          <p>
+            Start a balanced allotment bed or kitchen garden in one box. Each bundle gathers 30
+            certified seed tubers around flavour, blight resilience or heritage colour, with
+            delivery from £3.50.
+          </p>
+        </div>
+
+        <div class="psp-bundle-grid">
+          {seedBundles.map((bundle) => (
+            <article class="psp-bundle-card">
+              <div>
+                <div class="psp-bundle-top">
+                  <span class="psp-bundle-price">{bundle.priceLabel}</span>
+                  <span class="psp-bundle-pack">{bundle.packSize}</span>
+                </div>
+                <h3>{bundle.name}</h3>
+                <p class="psp-bundle-lead">{bundle.summary}</p>
+                <p>{bundle.detail}</p>
+              </div>
+              <a class="psp-bundle-link" href="#planner" data-pick-bundle={bundle.id}>
+                Select in Patch Planner →
+              </a>
+            </article>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <section class="psp-band" id="varieties">
+      <div class="psp-wrap">
+        <div class="psp-section-head">
+          <h2>Over 50 certified varieties from first earlies to late keepers.</h2>
+          <p>
+            Whether you want floury Kerr's Pink for winter mash, waxy Charlotte for summer bowls
+            or Sarpo varieties that shrug off damp County Down weather, every pack is certified
+            seed ready for chitting.
+          </p>
+        </div>
+
+        <div class="psp-pill-strip" aria-label="Potato maturity and growing groups">
+          {maturityGroups.map((group) => (
+            <span class="psp-pill">{group}</span>
+          ))}
+        </div>
+
+        <div class="psp-variety-grid">
+          {certifiedVarieties.map((item) => (
+            <article class="psp-variety-card">
+              <div class="psp-variety-head">
+                <h3>{item.name}</h3>
+                <span class="psp-variety-price">{item.price}</span>
+              </div>
+              <p class="psp-variety-group">{item.group}</p>
+              <p class="psp-variety-note">{item.note}</p>
+            </article>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <section class="psp-band psp-band-earth" id="store">
+      <div class="psp-wrap">
+        <div class="psp-store-grid">
+          <div class="psp-store-copy">
+            <h2>Beyond seed tubers: fresh spuds, sets, seeds &amp; soils.</h2>
+            <p>
+              Patch Potatoes keeps the whole kitchen garden supplied from Crossan Road — pairing
+              seasonal seed dispatch with fresh Irish eating potatoes, bulbs, organic seeds and
+              conditioners.
+            </p>
+            <dl class="psp-store-dl">
+              {storeDepartments.map((dept) => (
+                <div>
+                  <dt>{dept.name}</dt>
+                  <dd>{dept.detail}</dd>
+                </div>
+              ))}
+            </dl>
+          </div>
+
+          <figure class="psp-detail-figure">
+            <picture>
+              <source
+                type="image/webp"
+                srcset={`${pspImages.detail.webp640} 640w, ${pspImages.detail.webp1265} 1265w`}
+                sizes="(max-width: 960px) 100vw, 48vw"
+              />
+              <img
+                src={pspImages.detail.jpg}
+                width="1600"
+                height="1200"
+                alt={pspImages.detail.alt}
+                loading="lazy"
+              />
+            </picture>
+            <figcaption>{pspImages.detail.caption}</figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <section class="psp-band psp-band-tint" id="planner">
+      <div class="psp-wrap">
+        <div class="psp-section-head">
+          <h2>Seed Potato Patch Planner.</h2>
+          <p>
+            Pick a 30-tuber bundle or individual variety packs, set how many packs your ground
+            needs, and prepare a direct order or stock enquiry for our Rathfriland team.
+          </p>
+        </div>
+
+        <div class="psp-planner" data-psp-tool>
+          <div class="psp-controls">
+            <fieldset class="psp-fieldset">
+              <legend>Choose bundle or seed pack</legend>
+              <div class="psp-radios">
+                {plannerCollections.map((opt, idx) => (
+                  <label class="psp-radio">
+                    <input
+                      type="radio"
+                      name="psp-collection"
+                      value={opt.id}
+                      checked={idx === 0}
+                    />
+                    <span>
+                      <strong>{opt.label}</strong>
+                      <small>{opt.shortPrice}</small>
+                    </span>
+                  </label>
+                ))}
+              </div>
+            </fieldset>
+
+            <div class="psp-row-2">
+              <div>
+                <label class="psp-label" for="psp-packs">Number of bundles / packs</label>
+                <input
+                  id="psp-packs"
+                  class="psp-input"
+                  type="number"
+                  min="1"
+                  max="20"
+                  step="1"
+                  value="2"
+                />
+              </div>
+              <div>
+                <label class="psp-label" for="psp-use">Cooking goal</label>
+                <select id="psp-use" class="psp-input">
+                  {cookingGoals.map((goal) => (
+                    <option value={goal.id}>{goal.label}</option>
+                  ))}
+                </select>
+              </div>
+            </div>
+
+            <div>
+              <label class="psp-label" for="psp-notes">Named varieties, soils or postcode</label>
+              <input
+                id="psp-notes"
+                class="psp-input"
+                type="text"
+                placeholder="e.g. Kerr's Pink, Sarpo Mira, Irish Moss Peat 100L, BT34"
+              />
+            </div>
+          </div>
+
+          <div class="psp-summary">
+            <div>
+              <p class="psp-summary-title" data-psp-title>{plannerCollections[0].label}</p>
+              <output class="psp-output" aria-live="polite"></output>
+              <p class="psp-summary-note" data-psp-note>{plannerCollections[0].guidance}</p>
+            </div>
+            <button type="button" class="psp-btn-primary" data-psp-submit>
+              Send seed order enquiry
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="psp-band" id="visit">
+      <div class="psp-wrap">
+        <div class="psp-section-head">
+          <h2>93 Crossan Rd, Rathfriland.</h2>
+          <p>
+            Based on the western Mourne foothills near Rathfriland. Call or email ahead for current
+            seasonal variety availability, bulk grower orders or delivery timings.
+          </p>
+        </div>
+
+        <div class="psp-visit-grid">
+          <LocalAreaMap
+            id="psp-map"
+            businessName={business.name}
+            address={business.address}
+            lon={business.lon}
+            lat={business.lat}
+            spanKm={20}
+            markers={pspMapMarkers}
+            kicker="Rathfriland & Mourne Foothills"
+            caption="93 Crossan Rd, Rathfriland, Newry, Co. Down, BT34 5BE."
+            tone="light"
+          />
+
+          <dl class="psp-dl">
+            <div>
+              <dt>Trading Name</dt>
+              <dd>{business.name} ({business.altName})</dd>
+            </div>
+            <div>
+              <dt>Address</dt>
+              <dd>{business.address}</dd>
+            </div>
+            <div>
+              <dt>Telephone</dt>
+              <dd>
+                <a href={business.phoneHref}>{business.phone}</a> · International:{" "}
+                {business.phoneIntl}
+              </dd>
+            </div>
+            <div>
+              <dt>Email</dt>
+              <dd>
+                <a href={business.emailHref}>{business.email}</a>
+              </dd>
+            </div>
+            <div>
+              <dt>Delivery</dt>
+              <dd>{business.deliveryNote} across seed potatoes, sets, bulbs and garden supplies.</dd>
+            </div>
+            <div>
+              <dt>Online Store</dt>
+              <dd>
+                <a href={business.website}>{business.websiteLabel} →</a>
+              </dd>
+            </div>
+          </dl>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="psp-footer">
+    <div class="psp-wrap psp-footer-inner">
+      <div>
+        <h3>{business.name}</h3>
+        <p>{business.address}</p>
+      </div>
+      <div class="psp-footer-links">
+        <a href={business.phoneHref}>{business.phone}</a>
+        <a href={business.emailHref}>{business.email}</a>
+        <a href={business.website}>{business.websiteLabel}</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    import { business, cookingGoals, plannerCollections } from "./content";
+
+    const box = document.querySelector<HTMLElement>("[data-psp-tool]")!;
+    const out = box.querySelector<HTMLElement>("output")!;
+    const titleEl = box.querySelector<HTMLElement>("[data-psp-title]")!;
+    const noteEl = box.querySelector<HTMLElement>("[data-psp-note]")!;
+    const packsEl = box.querySelector<HTMLInputElement>("#psp-packs")!;
+    const useEl = box.querySelector<HTMLSelectElement>("#psp-use")!;
+    const notesEl = box.querySelector<HTMLInputElement>("#psp-notes")!;
+    const btn = box.querySelector<HTMLButtonElement>("[data-psp-submit]")!;
+
+    const formatGBP = (amount: number) => `£${amount.toFixed(2)}`;
+
+    const buildBrief = () => {
+      const selectedId =
+        box.querySelector<HTMLInputElement>('input[name="psp-collection"]:checked')?.value ??
+        plannerCollections[0].id;
+      const option =
+        plannerCollections.find((item) => item.id === selectedId) ?? plannerCollections[0];
+      const goal = cookingGoals.find((g) => g.id === useEl.value) ?? cookingGoals[0];
+      const qty = Math.min(20, Math.max(1, Math.round(Number(packsEl.value) || 1)));
+      const subtotal = qty * option.unitPrice;
+      const notes = notesEl.value.trim();
+
+      titleEl.textContent = option.label;
+      noteEl.textContent = `${option.guidance} Kitchen match: ${goal.suggestion}.`;
+
+      const lines = [
+        `Selection: ${option.unitLabel}`,
+        `Guide total: ${qty} × ${formatGBP(option.unitPrice)} = ${formatGBP(subtotal)} (plus delivery from £3.50)`,
+        `Cooking goal: ${goal.label} — try ${goal.suggestion}`,
+        notes ? `Varieties & delivery notes: ${notes}` : "",
+        `Dispatch base: ${business.address}`,
+      ].filter(Boolean);
+
+      return {
+        subject: `Patch Seed Potatoes enquiry: ${qty} × ${option.label} (${formatGBP(subtotal)})`,
+        body: lines.join("\n"),
+      };
+    };
+
+    const sync = () => {
+      const brief = buildBrief();
+      out.textContent = brief.body;
+      return brief;
+    };
+
+    document.querySelectorAll<HTMLAnchorElement>("[data-pick-bundle]").forEach((link) => {
+      link.addEventListener("click", () => {
+        const id = link.dataset.pickBundle;
+        const radio = box.querySelector<HTMLInputElement>(
+          `input[name="psp-collection"][value="${id}"]`,
+        );
+        if (radio) {
+          radio.checked = true;
+          sync();
+        }
+      });
+    });
+
+    box.addEventListener("change", sync);
+    box.addEventListener("input", sync);
+
+    btn.addEventListener("click", () => {
+      const brief = sync();
+      const ev = new CustomEvent("mm:enquiry", {
+        cancelable: true,
+        detail: {
+          to: business.email,
+          phone: business.phone,
+          phoneHref: business.phoneHref,
+          subject: brief.subject,
+          body: brief.body,
+          label: "Email Patch Seed Potatoes",
+        },
+      });
+      if (window.dispatchEvent(ev)) {
+        out.textContent = `${brief.body}\n\nReady to email ${business.email}.`;
+      }
+    });
+
+    sync();
+  </script>
+</ConceptLayout>

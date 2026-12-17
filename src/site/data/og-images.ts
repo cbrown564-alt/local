@@ -428,4 +428,15 @@ export const conceptOgCards: Record<string, string> = {
   "abbeyview-engineering": "/media/og/abbeyview-engineering.jpg",
   "marshalls-of-saintfield": "/media/og/marshalls-of-saintfield.jpg",
   "zen-day-spa": "/media/og/zen-day-spa.jpg",
+  // NMDDC Wave 35 (10)
+  "patch-seed-potatoes": "/media/og/patch-seed-potatoes.jpg",
+  "seabreeze-apartments": "/media/og/seabreeze-apartments.jpg",
+  "murphys-bar-downpatrick": "/media/og/murphys-bar-downpatrick.jpg",
+  "the-genoa-cafe": "/media/og/the-genoa-cafe.jpg",
+  "ballynahinch-rugby-club": "/media/og/ballynahinch-rugby-club.jpg",
+  "dromantine-retreat": "/media/og/dromantine-retreat.jpg",
+  "purdy-quinn": "/media/og/purdy-quinn.jpg",
+  "rowallane-beauty": "/media/og/rowallane-beauty.jpg",
+  "nu-screen-glass": "/media/og/nu-screen-glass.jpg",
+  "slieveview-furniture": "/media/og/slieveview-furniture.jpg",
 };
