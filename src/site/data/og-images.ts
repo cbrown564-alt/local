@@ -439,4 +439,15 @@ export const conceptOgCards: Record<string, string> = {
   "rowallane-beauty": "/media/og/rowallane-beauty.jpg",
   "nu-screen-glass": "/media/og/nu-screen-glass.jpg",
   "slieveview-furniture": "/media/og/slieveview-furniture.jpg",
+  // NMDDC Wave 36 (10)
+  "groupwork-coffee-roasters": "/media/og/groupwork-coffee-roasters.jpg",
+  "papervale-trees": "/media/og/papervale-trees.jpg",
+  "slieve-gullion-getaways": "/media/og/slieve-gullion-getaways.jpg",
+  "the-oliver-restaurant": "/media/og/the-oliver-restaurant.jpg",
+  "dunmore-off-road": "/media/og/dunmore-off-road.jpg",
+  "colum-lynch-photography": "/media/og/colum-lynch-photography.jpg",
+  "hlb-mcgrady": "/media/og/hlb-mcgrady.jpg",
+  "feel-great-pilates": "/media/og/feel-great-pilates.jpg",
+  "kellys-warrenpoint": "/media/og/kellys-warrenpoint.jpg",
+  "tony-patterson-sportsgrounds": "/media/og/tony-patterson-sportsgrounds.jpg",
 };

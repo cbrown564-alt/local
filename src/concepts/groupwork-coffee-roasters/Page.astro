@@ -1,0 +1,485 @@
+---
+import ConceptLayout from "../_shell/ConceptLayout.astro";
+import LocalAreaMap from "../_shell/LocalAreaMap.astro";
+import {
+  brewFacts,
+  business,
+  coffeeReleases,
+  flavourPillars,
+  gcrImages,
+  gcrMapMarkers,
+  grindOptions,
+  plannerOptions,
+} from "./content";
+import "./styles.css";
+---
+
+<ConceptLayout
+  title="Groupwork Coffee Roasters | Specialty Coffee Roastery · Castlewellan & Newcastle"
+  slug="groupwork-coffee-roasters"
+  bodyClass="concept-page gcr-page"
+  businessName={business.name}
+  town={business.town}
+  fontHref="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+  bannerNote="AI-generated visualisations of a daylight County Down coffee roastery and pour-over cupping table. Verified first-party details: Groupwork Coffee Roasters, independently owned and operated since 2020 by Stephen and Hannah Barker, roasting daily in County Down on a W15E Giesen roaster; Roastery at Unit 10, Block B, Mill Hill Industrial Estate, Castlewellan, BT31 9NB and Sister Cafe at 2 Railway Street, Newcastle, BT33 0AL; tel 028 4372 5620 (+44 (0) 28 4372 5620), email hello@groupworkcoffee.com, website groupworkcoffee.com; published coffees from £12.00 (Project - House Espresso) and £15.00 (Community - Javier Burbano, Colombia; Better Shared - Walter Donis, Guatemala; Home for Christmas - Wilson & Milvia Ortega, Colombia); eight flavour pillars (Project, Field Trip, Partnership, Community, Abstract, Balance, Story Time, Decaf); free UK tracked shipping over £35; rest 7 days from roast date; best within 3 months wholebean or 1-2 weeks pre-ground; wholesale coffee, espresso equipment & white-label roasting."
+>
+  <header class="gcr-header">
+    <div class="gcr-wrap gcr-header-inner">
+      <a href="#top" class="gcr-brand">
+        <strong>{business.name}</strong>
+        <span>Castlewellan Roastery · Newcastle Cafe</span>
+      </a>
+      <nav class="gcr-nav" aria-label="Primary">
+        <a href="#roasts">Current Roasts</a>
+        <a href="#pillars">Flavour Pillars</a>
+        <a href="#roastery">Roastery &amp; Wholesale</a>
+        <a href="#planner">Order Planner</a>
+        <a href="#visit">Visit Us</a>
+      </nav>
+      <div class="gcr-header-actions">
+        <a class="gcr-header-tel" href={business.phoneHref}>{business.phone}</a>
+        <a class="gcr-header-cta" href="#planner">Plan an order</a>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="gcr-hero" aria-label="Groupwork Coffee Roasters Castlewellan">
+      <div class="gcr-wrap">
+        <div class="gcr-hero-grid">
+          <h1>
+            County Down coffee,
+            <br />
+            <mark>roasted daily.</mark>
+          </h1>
+          <div class="gcr-hero-summary">
+            <p class="gcr-hero-lead">
+              Independently owned and operated in Castlewellan since {business.founded} by{" "}
+              {business.founders}. Direct-trade specialty coffee roasted on our {business.roaster}
+              {" "}for home brewers, wholesale partners and our sister cafe in Newcastle.
+            </p>
+            <div class="gcr-hero-actions">
+              <a class="gcr-btn-primary" href="#planner">Plan bags or wholesale</a>
+              <a class="gcr-hero-link" href={business.website} rel="noopener noreferrer">
+                Shop at {business.websiteLabel} →
+              </a>
+            </div>
+          </div>
+        </div>
+
+        <figure class="gcr-hero-plate">
+          <picture>
+            <source
+              type="image/webp"
+              srcset={`${gcrImages.hero.webp640} 640w, ${gcrImages.hero.webp1265} 1265w`}
+              sizes="(max-width: 1240px) 94vw, 1240px"
+            />
+            <img
+              src={gcrImages.hero.jpg}
+              width="1600"
+              height="900"
+              alt={gcrImages.hero.alt}
+              loading="eager"
+              fetchpriority="high"
+            />
+          </picture>
+          <figcaption>
+            <span>{gcrImages.hero.caption}</span>
+            <span>Unit 10, Block B, Mill Hill Industrial Estate, Castlewellan</span>
+          </figcaption>
+        </figure>
+
+        <ul class="gcr-spec-bar">
+          <li>
+            <strong>Since 2020</strong>
+            <span>Stephen &amp; Hannah Barker</span>
+          </li>
+          <li>
+            <strong>W15E Giesen</strong>
+            <span>Roasted daily in Castlewellan</span>
+          </li>
+          <li>
+            <strong>Direct Trade</strong>
+            <span>Fair compensation for growers</span>
+          </li>
+          <li>
+            <strong>Free UK Shipping</strong>
+            <span>Tracked delivery on orders over £35</span>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="gcr-band gcr-band-stone" id="roasts">
+      <div class="gcr-wrap">
+        <div class="gcr-section-head">
+          <h2>Freshly roasted coffees on the bar.</h2>
+          <p>
+            Roasted to highlight each grower's harvest. Wholebean is recommended for maximum
+            flavour, with custom grind options milled right before dispatch.
+          </p>
+        </div>
+
+        <ul class="gcr-roast-grid">
+          {coffeeReleases.map((coffee) => (
+            <li class="gcr-roast-card">
+              <div class="gcr-roast-top">
+                <span class="gcr-roast-pillar">{coffee.pillar}</span>
+                <strong class="gcr-roast-price">{coffee.priceLabel}</strong>
+              </div>
+              <h3>{coffee.name}</h3>
+              <p class="gcr-roast-notes">{coffee.notes}</p>
+              <div class="gcr-roast-foot">
+                <span>{coffee.producer}</span>
+                <button
+                  type="button"
+                  class="gcr-btn-inline"
+                  data-gcr-pick={coffee.plannerValue}
+                >
+                  Add to planner
+                </button>
+              </div>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </section>
+
+    <section class="gcr-band" id="pillars">
+      <div class="gcr-wrap">
+        <div class="gcr-section-head">
+          <h2>Eight flavour pillars to navigate every roast.</h2>
+          <p>
+            Every bag sits inside one of eight clear flavour pillars so you can pick the cup profile
+            you want without guesswork, from chocolatey house espresso to bright fruit-forward filter.
+          </p>
+        </div>
+
+        <ol class="gcr-pillar-grid">
+          {flavourPillars.map((pillar) => (
+            <li class="gcr-pillar-cell">
+              <span class="gcr-pillar-code">{pillar.code}</span>
+              <h3>{pillar.name}</h3>
+              <p>{pillar.profile}</p>
+            </li>
+          ))}
+        </ol>
+      </div>
+    </section>
+
+    <section class="gcr-band gcr-band-stone" id="roastery">
+      <div class="gcr-wrap">
+        <div class="gcr-story-grid">
+          <div class="gcr-story-copy">
+            <h2>Direct trade, rested properly and built for hospitality.</h2>
+            <p>
+              We work closely with respected import partners so growers receive fair compensation
+              for every harvest we put through our W15E Giesen drum in Castlewellan. Alongside
+              retail bags and our Railway Street cafe in Newcastle, we supply wholesale coffee,
+              espresso equipment and white-label roasting for cafes and hospitality teams.
+            </p>
+
+            <dl class="gcr-brew-dl">
+              {brewFacts.map((fact) => (
+                <div>
+                  <dt>{fact.term}</dt>
+                  <dd>{fact.detail}</dd>
+                </div>
+              ))}
+            </dl>
+          </div>
+
+          <figure class="gcr-detail-figure">
+            <picture>
+              <source
+                type="image/webp"
+                srcset={`${gcrImages.detail.webp640} 640w, ${gcrImages.detail.webp1265} 1265w`}
+                sizes="(max-width: 980px) 94vw, 48vw"
+              />
+              <img
+                src={gcrImages.detail.jpg}
+                width="1600"
+                height="1200"
+                alt={gcrImages.detail.alt}
+                loading="lazy"
+              />
+            </picture>
+            <figcaption>{gcrImages.detail.caption}</figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <section class="gcr-band gcr-band-espresso" id="planner">
+      <div class="gcr-wrap">
+        <div class="gcr-section-head">
+          <h2>Roast &amp; Bag Order Planner.</h2>
+          <p>
+            Pick your coffee or wholesale track, bag quantity and grind setting to check the £35
+            free UK tracked shipping threshold and prepare a direct enquiry for the Castlewellan
+            roastery.
+          </p>
+        </div>
+
+        <div class="gcr-tool" data-gcr-tool>
+          <div class="gcr-controls">
+            <fieldset class="gcr-fieldset">
+              <legend class="gcr-legend">Select coffee or trade enquiry</legend>
+              <div class="gcr-radio-grid">
+                {plannerOptions.map((opt, idx) => (
+                  <label class="gcr-radio">
+                    <input
+                      type="radio"
+                      name="gcr-coffee"
+                      value={opt.id}
+                      checked={idx === 0}
+                    />
+                    <span class="gcr-radio-card">
+                      <strong>{opt.label}</strong>
+                      <small>{opt.detail}</small>
+                    </span>
+                  </label>
+                ))}
+              </div>
+            </fieldset>
+
+            <div class="gcr-row-2">
+              <div>
+                <label class="gcr-label" for="gcr-bags">Number of bags</label>
+                <input
+                  id="gcr-bags"
+                  class="gcr-input"
+                  type="number"
+                  min="1"
+                  max="24"
+                  value="3"
+                />
+              </div>
+              <div>
+                <label class="gcr-label" for="gcr-grind">Grind preference</label>
+                <select id="gcr-grind" class="gcr-input">
+                  {grindOptions.map((grind) => (
+                    <option value={grind}>{grind}</option>
+                  ))}
+                </select>
+              </div>
+            </div>
+
+            <div>
+              <label class="gcr-label" for="gcr-notes">
+                Mix of pillars, cafe name or wholesale equipment notes
+              </label>
+              <input
+                id="gcr-notes"
+                class="gcr-input"
+                type="text"
+                placeholder="e.g. Swap 1 bag for Home for Christmas, or request wholesale sample pack"
+              />
+            </div>
+          </div>
+
+          <div class="gcr-summary">
+            <div>
+              <div class="gcr-total-head">
+                <p class="gcr-total" data-gcr-total>£36.00</p>
+                <span class="gcr-ship-status" data-gcr-shipping>
+                  Free UK tracked shipping unlocked
+                </span>
+              </div>
+              <output class="gcr-output" aria-live="polite"></output>
+              <p class="gcr-summary-note">
+                Rest bags 7 days from roast date to degas. Best enjoyed within 3 months wholebean
+                or 1 to 2 weeks pre-ground.
+              </p>
+            </div>
+            <button type="button" class="gcr-btn-primary" data-gcr-submit>
+              Send order enquiry to {business.email}
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="gcr-band" id="visit">
+      <div class="gcr-wrap">
+        <div class="gcr-section-head">
+          <h2>Roasted in Castlewellan, poured in Newcastle.</h2>
+          <p>
+            Our W15E Giesen roastery operates from Mill Hill Industrial Estate in Castlewellan,
+            ten minutes inland from our sister cafe on Railway Street in Newcastle.
+          </p>
+        </div>
+
+        <div class="gcr-visit-grid">
+          <LocalAreaMap
+            id="gcr-map"
+            businessName={business.name}
+            address={business.address}
+            lon={business.lon}
+            lat={business.lat}
+            spanKm={16}
+            markers={gcrMapMarkers}
+            kicker="County Down · Castlewellan Roastery"
+            caption="Unit 10, Block B, Mill Hill Industrial Estate, Castlewellan, BT31 9NB · Sister Cafe at 2 Railway Street, Newcastle, BT33 0AL."
+            tone="light"
+          />
+
+          <dl class="gcr-dl">
+            <div>
+              <dt>Castlewellan Roastery</dt>
+              <dd>{business.address}</dd>
+            </div>
+            <div>
+              <dt>Newcastle Sister Cafe</dt>
+              <dd>{business.cafeAddress}</dd>
+            </div>
+            <div>
+              <dt>Telephone</dt>
+              <dd>
+                <a href={business.phoneHref}>{business.phoneIntl}</a>
+              </dd>
+            </div>
+            <div>
+              <dt>Email &amp; Online Store</dt>
+              <dd>
+                <a href={business.emailHref}>{business.email}</a> ·{" "}
+                <a href={business.website} rel="noopener noreferrer">{business.websiteLabel} →</a>
+              </dd>
+            </div>
+            <div>
+              <dt>Wholesale &amp; White-Label</dt>
+              <dd>
+                Wholesale coffee supply, espresso equipment sourcing and white-label roasting for
+                hospitality partners.
+              </dd>
+            </div>
+          </dl>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="gcr-footer">
+    <div class="gcr-wrap gcr-footer-inner">
+      <div>
+        <h3>{business.name}</h3>
+        <p>{business.address} · Sister Cafe: {business.cafeAddress}</p>
+      </div>
+      <div class="gcr-footer-links">
+        <a href={business.phoneHref}>{business.phone}</a>
+        <a href={business.emailHref}>{business.email}</a>
+        <a href={business.website} rel="noopener noreferrer">{business.websiteLabel}</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    import { business, plannerOptions } from "./content";
+
+    const box = document.querySelector<HTMLElement>("[data-gcr-tool]")!;
+    const out = box.querySelector<HTMLElement>("output")!;
+    const totalEl = box.querySelector<HTMLElement>("[data-gcr-total]")!;
+    const shipEl = box.querySelector<HTMLElement>("[data-gcr-shipping]")!;
+    const bagsEl = box.querySelector<HTMLInputElement>("#gcr-bags")!;
+    const grindEl = box.querySelector<HTMLSelectElement>("#gcr-grind")!;
+    const notesEl = box.querySelector<HTMLInputElement>("#gcr-notes")!;
+    const submitBtn = box.querySelector<HTMLButtonElement>("[data-gcr-submit]")!;
+
+    const getOption = () => {
+      const val = box.querySelector<HTMLInputElement>('input[name="gcr-coffee"]:checked')?.value;
+      return plannerOptions.find((item) => item.id === val) ?? plannerOptions[0];
+    };
+
+    const buildBrief = () => {
+      const option = getOption();
+      const bags = Math.max(1, Math.min(24, Math.round(Number(bagsEl.value) || 1)));
+      const grind = grindEl.value;
+      const notes = notesEl.value.trim();
+
+      if (option.unitPrice === null) {
+        totalEl.textContent = "Wholesale Quote";
+        shipEl.textContent = "Trade coffee, espresso equipment & white-label";
+        shipEl.setAttribute("data-unlocked", "true");
+        submitBtn.textContent = `Send wholesale enquiry to ${business.email}`;
+      } else {
+        const subtotal = bags * option.unitPrice;
+        const remaining = Math.max(0, business.freeShippingThreshold - subtotal);
+        totalEl.textContent = `£${subtotal.toFixed(2)}`;
+        if (remaining === 0) {
+          shipEl.textContent = "Free UK tracked shipping unlocked (£35+ order)";
+          shipEl.setAttribute("data-unlocked", "true");
+        } else {
+          shipEl.textContent = `Add £${remaining.toFixed(2)} for free UK tracked shipping (£35+)`;
+          shipEl.setAttribute("data-unlocked", "false");
+        }
+        submitBtn.textContent = `Send order enquiry to ${business.email}`;
+      }
+
+      const lines = [
+        `Selection: ${option.label}`,
+        option.unitPrice === null
+          ? `Estimated volume: ${bags} bag${bags === 1 ? "" : "s"} / initial trade sample discussion`
+          : `Quantity: ${bags} bag${bags === 1 ? "" : "s"} at £${option.unitPrice.toFixed(2)} = £${(bags * option.unitPrice).toFixed(2)}`,
+        option.unitPrice === null
+          ? "Account type: Wholesale coffee, espresso equipment & white-label roasting"
+          : bags * option.unitPrice >= business.freeShippingThreshold
+            ? "Shipping: Qualifies for free UK tracked shipping (£35+)"
+            : `Shipping: £${(business.freeShippingThreshold - bags * option.unitPrice).toFixed(2)} away from free UK tracked shipping (£35+)`,
+        `Grind: ${grind}`,
+        notes ? `Notes: ${notes}` : "",
+        `Roastery: ${business.address} · Tel ${business.phone}`,
+      ].filter(Boolean);
+
+      return {
+        subject:
+          option.unitPrice === null
+            ? `Groupwork Coffee Wholesale Enquiry (${bags} bags / trade)`
+            : `Groupwork Coffee Order Enquiry: ${bags}x ${option.label} (${grind})`,
+        body: lines.join("\n"),
+      };
+    };
+
+    const sync = () => {
+      const brief = buildBrief();
+      out.textContent = brief.body;
+      return brief;
+    };
+
+    box.addEventListener("change", sync);
+    box.addEventListener("input", sync);
+
+    document.querySelectorAll<HTMLButtonElement>("[data-gcr-pick]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const targetVal = btn.getAttribute("data-gcr-pick");
+        if (targetVal) {
+          const radio = box.querySelector<HTMLInputElement>(
+            `input[name="gcr-coffee"][value="${targetVal}"]`,
+          );
+          if (radio) radio.checked = true;
+        }
+        sync();
+        document.getElementById("planner")?.scrollIntoView({ behavior: "smooth" });
+      });
+    });
+
+    submitBtn.addEventListener("click", () => {
+      const brief = sync();
+      const ev = new CustomEvent("mm:enquiry", {
+        cancelable: true,
+        detail: {
+          to: business.email,
+          phone: business.phone,
+          phoneHref: business.phoneHref,
+          subject: brief.subject,
+          body: brief.body,
+          label: "Email Groupwork Coffee Roasters",
+        },
+      });
+      if (window.dispatchEvent(ev)) {
+        out.textContent = `${brief.body}\n\nEmail ${business.email} or call ${business.phone}.`;
+      }
+    });
+
+    sync();
+  </script>
+</ConceptLayout>
