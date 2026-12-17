@@ -1,211 +1,258 @@
 ---
-/* Avoca Hotel — Interactive Promenade Stay & Dining Matcher.
-   Matches guests' Newcastle break style to rooms, Wild Hare Lounge & direct booking. */
+/* Avoca Hotel: Interactive View & Stay Selector
+   Segmented control switching between verified room types and Golf Play & Stay,
+   with a direct stay enquiry composer dispatching mm:enquiry on window. */
 interface Props {
+  email: string;
   phone: string;
   phoneHref: string;
   bookHref: string;
 }
-const { phone, phoneHref, bookHref } = Astro.props;
 
-const breaks = [
+const { email, phone, phoneHref, bookHref } = Astro.props;
+
+const stayOptions = [
   {
-    id: "prom",
-    label: "Sea-View Promenade Stay",
-    summary: "Wake up on Newcastle's Central Promenade with Dundrum Bay out front and the Mournes rising behind.",
-    highlights: ["Sea & mountain-view bedrooms", "Steps from the beach & promenade", "Direct hotel desk 11:00–01:00 daily"],
+    id: "sea-view",
+    tab: "Sea view",
+    title: "King Room with Scenic Views",
+    outlook: "Direct Irish Sea outlook from Central Promenade",
+    summary:
+      "Decorated in a modern coastal style with the Irish Sea right in the window, paired with space to sit back after a walk along the front.",
+    details: [
+      "King-size bed with modern room styling",
+      "Comfortable chair with an ottoman",
+      "Large flat-screen TV and direct sea view",
+    ],
+    defaultNights: "2",
+    enquiryLabel: "King Room with Scenic Views (Sea view)",
+  },
+  {
+    id: "mountain-garden",
+    tab: "Mountain & garden",
+    title: "King and Super King Rooms",
+    outlook: "Mourne Mountain, garden or coastal aspect",
+    summary:
+      "The same king-size comfort facing the gardens or the Mourne Mountains, alongside super king rooms looking towards the Mournes or out to sea.",
+    details: [
+      "King room with a garden or mountain view",
+      "Super king rooms looking to the Mournes or the sea",
+      "Modern finish with flat-screen TV and seating",
+    ],
+    defaultNights: "2",
+    enquiryLabel: "King or Super King Room (Mountain or garden view)",
+  },
+  {
+    id: "family",
+    tab: "Family suite",
+    title: "Family Room with Scenic Views",
+    outlook: "Mountain or sea view for family breaks",
+    summary:
+      "Set up for families visiting Newcastle's beach and promenade, combining a king bed with bunk beds in one bright coastal room.",
+    details: [
+      "King-size bed paired with bunk beds",
+      "Choice of a mountain or sea view",
+      "Donard Park car park less than 100 yards away",
+    ],
+    defaultNights: "2",
+    enquiryLabel: "Family Room with Scenic Views",
   },
   {
     id: "golf",
-    label: "Mourne Hike & Golf Break",
-    summary: "An easy base minutes from Royal County Down and Donard Park — hot shower, dinner and a pint after the hills.",
-    highlights: ["Minutes to Royal County Down & Donard Park", "Hearty hotel dining & bar lounge", "Direct telephone rates for groups"],
-  },
-  {
-    id: "hare",
-    label: "Wild Hare Lounge & Supper",
-    summary: "Drop in off the promenade Thursday to Sunday (15:00 – 01:00) for relaxed evening drinks, supper and live atmosphere.",
-    highlights: ["Wild Hare open Thu–Sun 15:00–01:00", "Hotel bar & dining open daily from 11:00", "Walk-ins and table calls welcome"],
+    tab: "Golf Play & Stay",
+    title: "Golf Play & Stay package",
+    outlook: "Two or three nights B&B with three rounds for two",
+    summary:
+      "Two or three nights bed and breakfast paired with three rounds of golf for two. Book directly on 028 4372 2253 or send an enquiry to reception.",
+    details: [
+      "2 or 3 nights bed and breakfast",
+      "Three rounds of golf for two guests",
+      "Direct booking by phone on 028 4372 2253 or by email",
+    ],
+    defaultNights: "2",
+    enquiryLabel: "Golf Play & Stay package (2 or 3 nights B&B, 3 rounds for two)",
   },
 ];
 ---
 
-<section class="av-matcher-band" id="stay-matcher" aria-labelledby="av-matcher-title">
-  <div class="av-matcher-card" data-av-matcher>
-    <div class="av-matcher-head">
-      <div>
-        <p class="av-matcher-kicker">Newcastle Promenade · Plan Your Visit</p>
-        <h2 id="av-matcher-title">Rooms on the front, or an evening at the Wild Hare.</h2>
-      </div>
-      <div class="av-matcher-tabs" role="tablist" aria-label="Visit type">
-        {breaks.map((b, i) => (
-          <button
-            type="button"
-            role="tab"
-            class:list={["av-m-tab", { "is-active": i === 0 }]}
-            aria-selected={i === 0 ? "true" : "false"}
-            data-av-break={b.id}
-          >
-            {b.label}
-          </button>
-        ))}
-      </div>
-    </div>
+<div
+  class="av-selector"
+  data-av-selector
+  data-email={email}
+  data-phone={phone}
+>
+  <div class="av-segmented" role="tablist" aria-label="Room and stay options">
+    {stayOptions.map((item, index) => (
+      <button
+        type="button"
+        role="tab"
+        id={`av-tab-${item.id}`}
+        aria-controls={`av-panel-${item.id}`}
+        aria-selected={index === 0 ? "true" : "false"}
+        tabindex={index === 0 ? "0" : "-1"}
+        class:list={["av-seg-tab", { "is-active": index === 0 }]}
+        data-av-tab={item.id}
+        data-enquiry-label={item.enquiryLabel}
+        data-default-nights={item.defaultNights}
+      >
+        {item.tab}
+      </button>
+    ))}
+  </div>
 
-    {breaks.map((b, i) => (
-      <div class="av-m-panel" role="tabpanel" data-av-panel={b.id} hidden={i !== 0}>
-        <p class="av-m-lead">{b.summary}</p>
-        <ul class="av-m-list">
-          {b.highlights.map((h) => <li>{h}</li>)}
+  <div class="av-panels">
+    {stayOptions.map((item, index) => (
+      <div
+        class="av-panel"
+        role="tabpanel"
+        id={`av-panel-${item.id}`}
+        aria-labelledby={`av-tab-${item.id}`}
+        data-av-panel={item.id}
+        hidden={index !== 0}
+      >
+        <div class="av-panel-head">
+          <h3>{item.title}</h3>
+          <p class="av-panel-outlook">{item.outlook}</p>
+        </div>
+        <p class="av-panel-summary">{item.summary}</p>
+        <ul class="av-panel-list">
+          {item.details.map((line) => <li>{line}</li>)}
         </ul>
       </div>
     ))}
-
-    <div class="av-matcher-foot">
-      <a class="av-m-btn av-m-btn--navy" href={bookHref} rel="noopener noreferrer">Check availability &amp; rates ↗</a>
-      <a class="av-m-btn av-m-btn--ghost" href={phoneHref}>Call reception · {phone}</a>
-    </div>
   </div>
-</section>
 
-<style>
-  .av-matcher-band {
-    max-width: 1120px;
-    margin: 0 auto;
-    padding: 36px 24px 8px;
-  }
+  <form class="av-enquiry-form" data-av-enquiry-form>
+    <div class="av-form-grid">
+      <label class="av-field">
+        <span class="av-field-label">Length of stay</span>
+        <select name="nights" class="av-select" data-av-nights>
+          <option value="1 night">1 night</option>
+          <option value="2 nights" selected>2 nights</option>
+          <option value="3 nights">3 nights</option>
+          <option value="4+ nights">4+ nights</option>
+        </select>
+      </label>
 
-  .av-matcher-card {
-    background: var(--av-card-bg, #ffffff);
-    border: 1px solid var(--av-rule, #dde4ea);
-    border-top: 3px solid var(--av-gold, #c9a374);
-    padding: 28px 30px;
-    display: flex;
-    flex-direction: column;
-    gap: 20px;
-  }
+      <label class="av-field">
+        <span class="av-field-label">Guests</span>
+        <select name="guests" class="av-select" data-av-guests>
+          <option value="1 guest">1 guest</option>
+          <option value="2 guests" selected>2 guests</option>
+          <option value="Family (2 adults + children)">Family (2 adults + children)</option>
+          <option value="Golf group">Golf group</option>
+        </select>
+      </label>
 
-  .av-matcher-head {
-    display: flex;
-    align-items: flex-end;
-    justify-content: space-between;
-    gap: 18px;
-    flex-wrap: wrap;
-  }
+      <label class="av-field av-field--wide">
+        <span class="av-field-label">Preferred dates or note</span>
+        <input
+          type="text"
+          name="dates"
+          class="av-input"
+          placeholder="For example, Friday and Saturday next month"
+          autocomplete="off"
+        />
+      </label>
+    </div>
 
-  .av-matcher-kicker {
-    margin: 0 0 6px;
-    font-size: 0.72rem;
-    font-weight: 700;
-    letter-spacing: 0.14em;
-    text-transform: uppercase;
-    color: var(--av-sea, #3a5c70);
-  }
-
-  .av-matcher-head h2 {
-    margin: 0;
-    font-family: var(--av-serif, Georgia, serif);
-    font-size: clamp(1.55rem, 2.8vw, 2.15rem);
-    color: var(--av-ink, #1c222b);
-  }
-
-  .av-matcher-tabs {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 8px;
-  }
-
-  .av-m-tab {
-    padding: 8px 13px;
-    border: 1px solid var(--av-rule, #dde4ea);
-    background: #ffffff;
-    color: var(--av-ink, #1c222b);
-    font: inherit;
-    font-size: 0.84rem;
-    font-weight: 600;
-    cursor: pointer;
-    transition: background-color 140ms ease, color 140ms ease;
-  }
-
-  .av-m-tab.is-active {
-    background: var(--av-navy, #192334);
-    border-color: var(--av-navy, #192334);
-    color: var(--av-sand, #ecdcc8);
-  }
-
-  .av-m-lead {
-    margin: 0 0 14px;
-    font-size: 0.98rem;
-    color: var(--av-ink, #1c222b);
-    font-weight: 500;
-  }
-
-  .av-m-list {
-    list-style: none;
-    margin: 0;
-    padding: 0;
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 12px;
-  }
-
-  .av-m-list li {
-    padding: 13px 15px;
-    background: var(--av-paper, #f7f9fa);
-    border: 1px solid var(--av-rule, #dde4ea);
-    font-size: 0.88rem;
-    color: var(--av-ink-soft, #556272);
-  }
-
-  .av-matcher-foot {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 10px;
-    padding-top: 16px;
-    border-top: 1px solid var(--av-rule, #dde4ea);
-  }
-
-  .av-m-btn {
-    display: inline-flex;
-    align-items: center;
-    padding: 10px 18px;
-    font-size: 0.86rem;
-    font-weight: 600;
-    text-decoration: none;
-  }
-
-  .av-m-btn--navy {
-    background: var(--av-navy, #192334);
-    color: var(--av-sand, #ecdcc8);
-  }
-
-  .av-m-btn--ghost {
-    border: 1px solid var(--av-rule, #dde4ea);
-    color: var(--av-ink, #1c222b);
-  }
-
-  @media (max-width: 780px) {
-    .av-m-list {
-      grid-template-columns: 1fr;
-    }
-  }
-</style>
+    <div class="av-form-actions">
+      <button type="submit" class="av-btn av-btn--navy">
+        Prepare stay enquiry
+      </button>
+      <p class="av-form-alt">
+        Check live dates on
+        <a href={bookHref} rel="noopener noreferrer">avocahotel.com</a>
+        or call
+        <a href={phoneHref}>{phone}</a>.
+      </p>
+    </div>
+  </form>
+</div>
 
 <script>
-  const root = document.querySelector<HTMLElement>("[data-av-matcher]");
+  const root = document.querySelector<HTMLElement>("[data-av-selector]");
   if (root) {
-    root.querySelectorAll<HTMLButtonElement>("[data-av-break]").forEach((tab) => {
-      tab.addEventListener("click", () => {
-        const id = tab.dataset.avBreak || "prom";
-        root.querySelectorAll<HTMLButtonElement>("[data-av-break]").forEach((t) => {
-          const on = t === tab;
-          t.classList.toggle("is-active", on);
-          t.setAttribute("aria-selected", String(on));
-        });
-        root.querySelectorAll<HTMLElement>("[data-av-panel]").forEach((p) => {
-          p.hidden = p.dataset.avPanel !== id;
-        });
+    const tabs = Array.from(root.querySelectorAll<HTMLButtonElement>("[data-av-tab]"));
+    const panels = Array.from(root.querySelectorAll<HTMLElement>("[data-av-panel]"));
+    const form = root.querySelector<HTMLFormElement>("[data-av-enquiry-form]");
+    const nightsSelect = root.querySelector<HTMLSelectElement>("[data-av-nights]");
+    const guestsSelect = root.querySelector<HTMLSelectElement>("[data-av-guests]");
+
+    let activeLabel = tabs[0]?.dataset.enquiryLabel || "Room enquiry";
+
+    const activateTab = (tab: HTMLButtonElement, moveFocus = false) => {
+      const id = tab.dataset.avTab || "";
+      activeLabel = tab.dataset.enquiryLabel || tab.textContent?.trim() || "Room enquiry";
+
+      tabs.forEach((btn) => {
+        const isCurrent = btn === tab;
+        btn.classList.toggle("is-active", isCurrent);
+        btn.setAttribute("aria-selected", String(isCurrent));
+        btn.setAttribute("tabindex", isCurrent ? "0" : "-1");
       });
+
+      panels.forEach((panel) => {
+        panel.hidden = panel.dataset.avPanel !== id;
+      });
+
+      if (id === "family" && guestsSelect) {
+        guestsSelect.value = "Family (2 adults + children)";
+      } else if (id === "golf" && nightsSelect) {
+        if (nightsSelect.value === "1 night") nightsSelect.value = "2 nights";
+      }
+
+      if (moveFocus) tab.focus();
+    };
+
+    tabs.forEach((tab, idx) => {
+      tab.addEventListener("click", () => activateTab(tab));
+      tab.addEventListener("keydown", (event) => {
+        let nextIndex = -1;
+        if (event.key === "ArrowRight") nextIndex = (idx + 1) % tabs.length;
+        else if (event.key === "ArrowLeft") nextIndex = (idx - 1 + tabs.length) % tabs.length;
+        else if (event.key === "Home") nextIndex = 0;
+        else if (event.key === "End") nextIndex = tabs.length - 1;
+
+        if (nextIndex >= 0) {
+          event.preventDefault();
+          activateTab(tabs[nextIndex], true);
+        }
+      });
+    });
+
+    form?.addEventListener("submit", (event) => {
+      event.preventDefault();
+      const data = new FormData(form);
+      const nights = String(data.get("nights") || "2 nights").trim();
+      const guests = String(data.get("guests") || "2 guests").trim();
+      const dates = String(data.get("dates") || "").trim();
+
+      const email = root.dataset.email || "info@avocahotel.com";
+      const subject = `Stay enquiry: ${activeLabel}`;
+      const lines = [
+        "Hello Avoca Hotel reception,",
+        "",
+        `I would like to check availability for: ${activeLabel}.`,
+        `Stay length: ${nights}`,
+        `Party: ${guests}`,
+      ];
+      if (dates) {
+        lines.push(`Preferred dates / note: ${dates}`);
+      }
+      lines.push("", "Please let me know what is available and how to confirm.");
+
+      const body = lines.join("\n");
+      const url = `mailto:${email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+
+      const enquiryEvent = new CustomEvent("mm:enquiry", {
+        detail: { to: email, subject, body, url },
+        cancelable: true,
+      });
+      const unhandled = window.dispatchEvent(enquiryEvent);
+      if (unhandled) {
+        window.location.href = url;
+      }
     });
   }
 </script>

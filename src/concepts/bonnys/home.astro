@@ -2,14 +2,13 @@
 import "../../site/styles/global.css";
 import "./styles.css";
 import ConceptLayout from "../_shell/ConceptLayout.astro";
+import ResponsiveImage from "../../site/components/ResponsiveImage.astro";
 
-/* Bonny's Caravan Park — stay. Speak as the park.
-   Kind: airy place-to-sleep (Hutt / Conlyn class), not brunch.
-   Address: Tullybrannigan · Newcastle.
-   Phones: cottage 07734 540500 via Visit Mourne.
-   bonnys.net broken — do not link as shopfront.
-   No Sunnyholme in the nameplate. No invented café. No fake booking calendar.
-   Action: cottage phone / Visit Mourne / directory email. */
+/* Bonny's Caravan Park: Tullybrannigan, Newcastle, Co. Down.
+   Verified facts only: static pitches, cottage (82 Tullybrannigan Road, 07734 540500,
+   Visit Mourne listing), log pod (no pets), seasonal March into autumn, shop and play
+   areas in holiday periods, info@bonnys.net, Geraldine Bonny quote (Camping NI).
+   Do not link bonnys.net as a shopfront. */
 const cottagePhone = "07734 540500";
 const cottagePhoneHref = "tel:+447734540500";
 const cottageVisit =
@@ -17,26 +16,73 @@ const cottageVisit =
 const email = "info@bonnys.net";
 const mailto = `mailto:${email}`;
 const fontHref =
-  "https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,opsz,wght@0,8..60,500;0,8..60,600;0,8..60,700;1,8..60,500;1,8..60,600&family=Nunito+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap";
+  "https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap";
 
-const stock = [
+interface StayOption {
+  id: string;
+  label: string;
+  heading: string;
+  summary: string;
+  details: { label: string; value: string; href?: string; external?: boolean }[];
+}
+
+const stayOptions: StayOption[] = [
   {
-    name: "Static Pitches",
-    line: "Holiday homes on the park body — ask for what is free this season.",
+    id: "pod",
+    label: "The Log Pod",
+    heading: "Timber log pod on the park grounds",
+    summary:
+      "An alternative sleep set on site for quiet nights under the Mournes. Ask ahead for seasonal dates; no pets are permitted in the pod.",
+    details: [
+      { label: "Location", value: "Park meadow grounds, Tullybrannigan" },
+      { label: "Pets", value: "No pets in the log pod" },
+      { label: "Season", value: "Typically March into autumn" },
+    ],
   },
   {
-    name: "The Cottage",
-    line: "Self-catering on the park. Visit Mourne lists 82 Tullybrannigan for the cottage.",
+    id: "cottage",
+    label: "The Cottage",
+    heading: "Self-catering at 82 Tullybrannigan Road",
+    summary:
+      "A self-catering cottage situated on the park at 82 Tullybrannigan Road, close to the Mourne foothills and Newcastle.",
+    details: [
+      { label: "Address", value: "82 Tullybrannigan Road, Newcastle" },
+      { label: "Cottage phone", value: cottagePhone, href: cottagePhoneHref },
+      {
+        label: "Official listing",
+        value: "Visit Mourne cottage guide",
+        href: cottageVisit,
+        external: true,
+      },
+    ],
   },
   {
-    name: "The Log Pod",
-    line: "Alternative sleep on site. Ask for dates; directories say no pets in the pod.",
+    id: "pitches",
+    label: "Static Pitches",
+    heading: "Holiday homes on the park body",
+    summary:
+      "Static pitches sited across the park with mountain paths from the gate and Dundrum Bay in the view. Ask directly for what is free this season.",
+    details: [
+      { label: "Setting", value: "Foot of the Mournes, overlooking Dundrum Bay" },
+      {
+        label: "Holiday periods",
+        value: "On-site shop and play areas for guests",
+      },
+      { label: "Season", value: "Typically March into autumn" },
+    ],
   },
+];
+
+const seasonChoices = [
+  "Spring (March to May)",
+  "Summer (June to August)",
+  "Early autumn (September to October)",
+  "Flexible within the season",
 ];
 ---
 
 <ConceptLayout
-  title={"Bonny's Caravan Park — independent concept"}
+  title="Bonny's Caravan Park | Newcastle"
   slug="bonnys"
   bodyClass="concept-page concept-bonnys"
   lang="en-GB"
@@ -45,150 +91,422 @@ const stock = [
   fontHref={fontHref}
   bannerNote="AI-generated illustrations imagine the setting, spaces and products; they are not photographs of the business."
 >
-  <div class="bn-strip">
-    <span>Tullybrannigan · Newcastle · foot of the Mournes</span>
-    <span class="bn-strip-r">
-      <span>Cottage enquiry: </span>
-      <a href={cottagePhoneHref}>{cottagePhone}</a>
-    </span>
-  </div>
-
-  <header class="bn-header">
-    <div class="bn-header-inner">
-      <a class="bn-brand" href="/concepts/bonnys/">
-        <span class="bn-brand-name">Bonny's</span>
-        <span class="bn-brand-sub">Caravan Park · Newcastle</span>
-      </a>
-      <nav class="bn-nav" aria-label="Concept navigation">
-        <a href="#park">The Park</a>
-        <a href="#sleep">Accommodation</a>
-        <a href="#dates">Ask for Dates</a>
+  <header class="bn-header" data-bn-header>
+    <div class="bn-wrap bn-header-inner">
+      <a class="bn-brand" href="/concepts/bonnys/">Bonny's Caravan Park</a>
+      <nav class="bn-nav" aria-label="Primary navigation">
+        <a href="#park">The park</a>
+        <a href="#enquire">Accommodation</a>
+        <a href="#visit">Find us</a>
       </nav>
-      <a class="bn-ask-nav" href="#dates">Ask for dates</a>
+      <a class="bn-header-phone" href={cottagePhoneHref}>{cottagePhone}</a>
     </div>
   </header>
 
   <main class="bn-main">
-    <section class="bn-hero" aria-labelledby="bn-name">
-      <div class="bn-hero-copy">
-        <p class="bn-kicker">Caravan park · Newcastle</p>
-        <h1 id="bn-name">Bonny's</h1>
-        <p class="bn-number">Tullybrannigan · Newcastle</p>
-        <p class="bn-say">Sleep under the Mournes.</p>
-        <p class="bn-lede">
-          A holiday home park at the foot of the mountains, with Dundrum Bay
-          in the view. Static pitches, a cottage, and a log pod. Ask for dates.
-        </p>
-        <div class="bn-hero-actions">
-          <a class="bn-btn-primary" href="#dates">Ask for Dates</a>
-          <a class="bn-btn-secondary" href={cottagePhoneHref}>Cottage: {cottagePhone}</a>
-        </div>
-      </div>
-
-      <figure class="bn-hero-theatre">
-        <img
+    <section class="bn-hero" aria-labelledby="bn-hero-title">
+      <div class="bn-hero-media" aria-hidden="true">
+        <ResponsiveImage
           src="/media/concepts/bonnys/bonnys-hero-tullybrannigan.jpg"
           alt="Bonny's Caravan Park at the foot of the Mournes looking out over Dundrum Bay"
-          width="1200"
-          height="800"
+          width={1200}
+          height={800}
           loading="eager"
+          sizes="100vw"
+          class="bn-hero-img"
+          pictureClass="bn-hero-picture"
         />
-        <figcaption>Tullybrannigan · Foot of the Mournes with Dundrum Bay in the view</figcaption>
-      </figure>
-    </section>
-
-    <section class="bn-section" id="park" aria-labelledby="bn-park-title">
-      <div class="bn-section-copy">
-        <p class="bn-kicker">The Park</p>
-        <h2 id="bn-park-title">A place to sleep, not a high street.</h2>
-        <p class="bn-lead">
-          Holiday homes on static pitches. Mountain paths right from the gate.
-          Dundrum Bay resting below the ridge.
-        </p>
-        <p>
-          We open with the season — directories usually say March into autumn.
-          Shop and play areas run in holiday periods for guests on the park.
-        </p>
-        <blockquote class="bn-pull" cite="https://www.campingni.com/">
-          <p>
-            "I have been to many countries… but to me there is no place like the Mountains of Mourne."
-          </p>
-          <footer>— Geraldine Bonny</footer>
-        </blockquote>
       </div>
+      <div class="bn-hero-scrim" aria-hidden="true"></div>
 
-      <figure class="bn-photo-card">
-        <img
-          src="/media/concepts/bonnys/bonnys-cottage-exterior.jpg"
-          alt="Traditional self-catering cottage at Bonny's on Tullybrannigan Road"
-          width="1200"
-          height="800"
-          loading="lazy"
-        />
-        <figcaption>Bonny's Cottage · Self-catering accommodation at 82 Tullybrannigan Road</figcaption>
-      </figure>
-    </section>
-
-    <section class="bn-section bn-section--sleep" id="sleep" aria-labelledby="bn-stock-title">
-      <figure class="bn-photo-card">
-        <img
-          src="/media/concepts/bonnys/bonnys-log-pod-meadow.jpg"
-          alt="Cosy timber log pod situated in a peaceful meadow setting"
-          width="1200"
-          height="800"
-          loading="lazy"
-        />
-        <figcaption>The Log Pod · Alternative comfortable shelter on the park grounds</figcaption>
-      </figure>
-
-      <div class="bn-section-copy">
-        <p class="bn-kicker">What We Hold</p>
-        <h2 id="bn-stock-title">Cottage, pod, and the park body.</h2>
-        <p class="bn-lead">
-          Named accommodation for nights away in the Mournes.
+      <div class="bn-wrap bn-hero-inner">
+        <h1 id="bn-hero-title">Sleep under the Mournes</h1>
+        <p class="bn-hero-lede">
+          Static holiday homes, a self-catering cottage, and a log pod at
+          Tullybrannigan in Newcastle, overlooking Dundrum Bay.
         </p>
-
-        <ul class="bn-inventory">
-          {stock.map((item) => (
-            <li class="bn-inventory-item">
-              <strong>{item.name}</strong>
-              <span>{item.line}</span>
-            </li>
-          ))}
-        </ul>
+        <div class="bn-hero-action">
+          <a class="bn-btn" href="#enquire">Ask for dates</a>
+        </div>
       </div>
     </section>
 
-    <section class="bn-dates-section" id="dates" aria-labelledby="bn-ask-title">
-      <div class="bn-dates-card">
-        <p class="bn-kicker">Plan Your Stay</p>
-        <h2 id="bn-ask-title">Nights on Tullybrannigan.</h2>
-        <p class="bn-dates-desc">
-          Cottage nights, the log pod, or static pitches. Contact us directly to enquire about current season dates and availability.
-        </p>
+    <section class="bn-story" id="park" aria-labelledby="bn-park-title">
+      <div class="bn-wrap">
+        <div class="bn-story-grid">
+          <div class="bn-story-copy">
+            <h2 id="bn-park-title">A quiet base between mountain and bay</h2>
+            <p>
+              Bonny's Caravan Park sits on Tullybrannigan in Newcastle, Co.
+              Down, at the foot of the Mourne Mountains. Mountain paths begin
+              right from the gate, while Dundrum Bay stretches out below the
+              ridge.
+            </p>
+            <p>
+              The park opens with the season, typically running from March into
+              autumn. During holiday periods, the on-site shop and play areas
+              open for guests staying across the grounds.
+            </p>
+          </div>
 
-        <div class="bn-dates-actions">
-          <a class="bn-dates-btn bn-dates-btn--tel" href={cottagePhoneHref}>
-            <span class="bn-dates-label">Cottage Enquiry</span>
-            <span class="bn-dates-val">{cottagePhone}</span>
-          </a>
-          <a class="bn-dates-btn" href={mailto}>
-            <span class="bn-dates-label">Email Enquiries</span>
-            <span class="bn-dates-val">{email}</span>
-          </a>
-          <a class="bn-dates-btn" href={cottageVisit} rel="noopener noreferrer">
-            <span class="bn-dates-label">External Listing</span>
-            <span class="bn-dates-val">Visit Mourne Guide →</span>
-          </a>
+          <figure class="bn-figure">
+            <ResponsiveImage
+              src="/media/concepts/bonnys/bonnys-cottage-exterior.jpg"
+              alt="Traditional whitewashed self-catering cottage at Bonny's on Tullybrannigan Road with Mourne slopes behind"
+              width={1200}
+              height={800}
+              loading="lazy"
+              sizes="(max-width: 860px) 100vw, 56vw"
+              class="bn-figure-img"
+              pictureClass="bn-figure-picture"
+            />
+            <figcaption>
+              Bonny's Cottage at 82 Tullybrannigan Road beneath the Mourne
+              slopes.
+            </figcaption>
+          </figure>
         </div>
 
-        <address class="bn-address">
-          <strong>Bonny's Caravan Park</strong>
-          <span>Tullybrannigan · Newcastle, Co. Down</span>
-          <span>Foot of the Mournes · Overlooking Dundrum Bay</span>
-        </address>
+        <blockquote class="bn-quote" cite="https://www.campingni.com/">
+          <p>
+            "I have been to many countries… but to me there is no place like the
+            Mountains of Mourne."
+          </p>
+          <footer>
+            Geraldine Bonny,{" "}
+            <a
+              href="https://www.campingni.com/"
+              rel="noopener noreferrer"
+            >
+              Camping NI
+            </a>
+          </footer>
+        </blockquote>
+      </div>
+    </section>
+
+    <section class="bn-planner" id="enquire" aria-labelledby="bn-stay-title">
+      <div class="bn-wrap">
+        <div class="bn-planner-head">
+          <h2 id="bn-stay-title">Choose how you stay</h2>
+          <p>
+            Explore the log pod, the cottage at 82 Tullybrannigan Road, or
+            static pitches on the park body, then prepare a seasonal
+            availability enquiry.
+          </p>
+        </div>
+
+        <div class="bn-planner-grid">
+          <div class="bn-planner-visual">
+            <figure class="bn-figure bn-figure--dark">
+              <ResponsiveImage
+                src="/media/concepts/bonnys/bonnys-log-pod-meadow.jpg"
+                alt="Timber log pod nestled in a meadow on the park grounds looking toward misty coastal water"
+                width={1200}
+                height={800}
+                loading="lazy"
+                sizes="(max-width: 920px) 100vw, 46vw"
+                class="bn-figure-img"
+                pictureClass="bn-figure-picture"
+              />
+              <figcaption>
+                The log pod set on the meadow edge of the park grounds.
+              </figcaption>
+            </figure>
+
+            <p class="bn-planner-season-note">
+              Seasonal opening typically runs from March into autumn. On-site
+              shop and play areas open during holiday periods for guests.
+            </p>
+          </div>
+
+          <div class="bn-planner-work">
+            <div
+              class="bn-tablist"
+              role="tablist"
+              aria-label="Accommodation options at Bonny's Caravan Park"
+            >
+              {stayOptions.map((option, index) => (
+                <button
+                  type="button"
+                  role="tab"
+                  id={`bn-tab-${option.id}`}
+                  class="bn-tab"
+                  aria-selected={index === 0 ? "true" : "false"}
+                  aria-controls={`bn-panel-${option.id}`}
+                  tabindex={index === 0 ? 0 : -1}
+                  data-bn-tab={option.id}
+                  data-bn-label={option.label}
+                >
+                  {option.label}
+                </button>
+              ))}
+            </div>
+
+            {stayOptions.map((option, index) => (
+              <div
+                id={`bn-panel-${option.id}`}
+                role="tabpanel"
+                aria-labelledby={`bn-tab-${option.id}`}
+                class="bn-panel"
+                hidden={index !== 0}
+                data-bn-panel={option.id}
+              >
+                <h3>{option.heading}</h3>
+                <p class="bn-panel-summary">{option.summary}</p>
+                <dl class="bn-facts">
+                  {option.details.map((row) => (
+                    <div class="bn-fact-row">
+                      <dt>{row.label}</dt>
+                      <dd>
+                        {row.href ? (
+                          <a
+                            href={row.href}
+                            rel={row.external ? "noopener noreferrer" : undefined}
+                            class={row.href.startsWith("tel:") ? "bn-num" : undefined}
+                          >
+                            {row.value}
+                          </a>
+                        ) : (
+                          <span>{row.value}</span>
+                        )}
+                      </dd>
+                    </div>
+                  ))}
+                </dl>
+              </div>
+            ))}
+
+            <form class="bn-composer" id="bn-enquiry-form" novalidate>
+              <h3>Prepare an availability enquiry</h3>
+              <p class="bn-composer-selected">
+                Selected stay: <strong data-bn-selected>The Log Pod</strong>
+              </p>
+
+              <div class="bn-field-grid">
+                <div class="bn-field">
+                  <label for="bn-season">Preferred part of the season</label>
+                  <select id="bn-season" name="season">
+                    {seasonChoices.map((choice) => (
+                      <option value={choice}>{choice}</option>
+                    ))}
+                  </select>
+                </div>
+
+                <div class="bn-field">
+                  <label for="bn-notes">Preferred nights or note (optional)</label>
+                  <input
+                    id="bn-notes"
+                    name="notes"
+                    type="text"
+                    placeholder="e.g. Friday to Sunday, two adults"
+                    autocomplete="off"
+                  />
+                </div>
+              </div>
+
+              <div class="bn-composer-actions">
+                <button type="submit" class="bn-btn">
+                  Prepare availability note
+                </button>
+              </div>
+
+              <p class="bn-direct-lines">
+                Direct cottage phone:{" "}
+                <a class="bn-num" href={cottagePhoneHref}>
+                  {cottagePhone}
+                </a>
+                . Email:{" "}
+                <a href={mailto}>{email}</a>.
+              </p>
+
+              <p
+                class="bn-status"
+                role="status"
+                aria-live="polite"
+                data-bn-status
+              />
+            </form>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="bn-location" id="visit" aria-labelledby="bn-visit-title">
+      <div class="bn-wrap bn-location-grid">
+        <div class="bn-location-intro">
+          <h2 id="bn-visit-title">Finding Tullybrannigan</h2>
+          <p>
+            Bonny's Caravan Park lies at the foot of the Mournes in Newcastle,
+            Co. Down, looking over Dundrum Bay. Call the cottage number for
+            cottage stays or send an email for static pitch and log pod
+            availability.
+          </p>
+        </div>
+
+        <dl class="bn-directory">
+          <div class="bn-directory-row">
+            <dt>Caravan park</dt>
+            <dd>Bonny's Caravan Park, Tullybrannigan, Newcastle, Co. Down</dd>
+          </div>
+          <div class="bn-directory-row">
+            <dt>Self-catering cottage</dt>
+            <dd>82 Tullybrannigan Road, Newcastle, Co. Down</dd>
+          </div>
+          <div class="bn-directory-row">
+            <dt>Cottage telephone</dt>
+            <dd>
+              <a class="bn-num" href={cottagePhoneHref}>
+                {cottagePhone}
+              </a>
+            </dd>
+          </div>
+          <div class="bn-directory-row">
+            <dt>Email enquiries</dt>
+            <dd>
+              <a href={mailto}>{email}</a>
+            </dd>
+          </div>
+          <div class="bn-directory-row">
+            <dt>Seasonal opening</dt>
+            <dd>
+              Typically March into autumn; shop and play areas run in holiday
+              periods for guests on the park.
+            </dd>
+          </div>
+          <div class="bn-directory-row">
+            <dt>External listing</dt>
+            <dd>
+              <a href={cottageVisit} rel="noopener noreferrer">
+                Bonny's Cottage on Visit Mourne
+              </a>
+            </dd>
+          </div>
+        </dl>
       </div>
     </section>
   </main>
+
+  <footer class="bn-footer">
+    <div class="bn-wrap bn-footer-inner">
+      <div class="bn-footer-brand">
+        <span class="bn-footer-name">Bonny's Caravan Park</span>
+        <span class="bn-footer-place">Tullybrannigan, Newcastle, Co. Down</span>
+      </div>
+
+      <nav class="bn-footer-links" aria-label="Footer navigation">
+        <a href="#park">The park</a>
+        <a href="#enquire">Accommodation</a>
+        <a class="bn-num" href={cottagePhoneHref}>{cottagePhone}</a>
+        <a href={mailto}>{email}</a>
+      </nav>
+    </div>
+  </footer>
 </ConceptLayout>
 
+<script>
+  const header = document.querySelector<HTMLElement>("[data-bn-header]");
+  const syncHeader = () => {
+    if (!header) return;
+    header.classList.toggle("is-scrolled", window.scrollY > 36);
+  };
+  syncHeader();
+  window.addEventListener("scroll", syncHeader, { passive: true });
+
+  const tabs = Array.from(
+    document.querySelectorAll<HTMLButtonElement>("[data-bn-tab]"),
+  );
+  const panels = Array.from(
+    document.querySelectorAll<HTMLElement>("[data-bn-panel]"),
+  );
+  const selectedReadout =
+    document.querySelector<HTMLElement>("[data-bn-selected]");
+
+  let activeStayLabel = tabs[0]?.dataset.bnLabel || "The Log Pod";
+
+  const activateTab = (target: HTMLButtonElement, moveFocus = false) => {
+    const stayId = target.dataset.bnTab;
+    if (!stayId) return;
+    activeStayLabel = target.dataset.bnLabel || activeStayLabel;
+
+    tabs.forEach((tab) => {
+      const selected = tab === target;
+      tab.setAttribute("aria-selected", selected ? "true" : "false");
+      tab.tabIndex = selected ? 0 : -1;
+    });
+
+    panels.forEach((panel) => {
+      panel.hidden = panel.dataset.bnPanel !== stayId;
+    });
+
+    if (selectedReadout) {
+      selectedReadout.textContent = activeStayLabel;
+    }
+
+    if (moveFocus) {
+      target.focus();
+    }
+  };
+
+  tabs.forEach((tab, index) => {
+    tab.addEventListener("click", () => activateTab(tab, false));
+    tab.addEventListener("keydown", (event) => {
+      let nextIndex: number | null = null;
+      if (event.key === "ArrowRight") nextIndex = (index + 1) % tabs.length;
+      if (event.key === "ArrowLeft")
+        nextIndex = (index - 1 + tabs.length) % tabs.length;
+      if (event.key === "Home") nextIndex = 0;
+      if (event.key === "End") nextIndex = tabs.length - 1;
+      if (nextIndex !== null) {
+        event.preventDefault();
+        activateTab(tabs[nextIndex], true);
+      }
+    });
+  });
+
+  const form = document.querySelector<HTMLFormElement>("#bn-enquiry-form");
+  const seasonInput = document.querySelector<HTMLSelectElement>("#bn-season");
+  const notesInput = document.querySelector<HTMLInputElement>("#bn-notes");
+  const statusEl = document.querySelector<HTMLElement>("[data-bn-status]");
+
+  form?.addEventListener("submit", (event) => {
+    event.preventDefault();
+    const season = seasonInput?.value || "Flexible within the season";
+    const notes = notesInput?.value.trim() || "";
+    const subject = `Stay enquiry: ${activeStayLabel} (${season})`;
+    const lines = [
+      "Hello Bonny's Caravan Park,",
+      "",
+      `I would like to ask about availability for ${activeStayLabel}.`,
+      `Preferred time of season: ${season}.`,
+    ];
+    if (notes) {
+      lines.push(`Notes: ${notes}`);
+    }
+    if (activeStayLabel === "The Log Pod") {
+      lines.push("Noted that pets are not permitted in the log pod.");
+    }
+    lines.push("", "Many thanks.");
+    const body = lines.join("\n");
+
+    const enquiryEvent = new CustomEvent("mm:enquiry", {
+      cancelable: true,
+      detail: {
+        to: "info@bonnys.net",
+        subject,
+        body,
+      },
+    });
+
+    const intercepted = !window.dispatchEvent(enquiryEvent);
+
+    if (statusEl) {
+      if (intercepted) {
+        statusEl.textContent = `Enquiry prepared for ${activeStayLabel}.`;
+      } else {
+        const href = `mailto:info@bonnys.net?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+        statusEl.innerHTML = `Ready to send: <a href="${href}">open email for ${activeStayLabel}</a>.`;
+      }
+    }
+  });
+</script>

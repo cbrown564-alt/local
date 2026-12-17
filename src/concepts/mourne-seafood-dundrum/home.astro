@@ -3,253 +3,457 @@ import "../../site/styles/global.css";
 import "./styles.css";
 import ConceptLayout from "../_shell/ConceptLayout.astro";
 import LocalAreaMap from "../_shell/LocalAreaMap.astro";
-import SpecimenSheet from "../_shell/SpecimenSheet.astro";
-import CatchBoard from "./CatchBoard.astro";
+import ResponsiveImage from "../../site/components/ResponsiveImage.astro";
 
-/* Mourne Seafood Bar Dundrum — 10 Main Street, Dundrum, BT33 0LU.
-   Phone: 028 4375 1377 · Email: dundrum@mourneseafood.com.
-   Hours, lobster night and catch-of-the-day note from mourneseafood.com/dundrum. */
+/* Mourne Seafood Bar Dundrum — 10 Main Street, Dundrum, County Down, BT33 0LU.
+   Head of Dundrum Bay. Phone: 028 4375 1377, Email: dundrum@mourneseafood.com.
+   Menu changes daily with the catch of the day; June to September Wednesday Lobster Night;
+   exact opening hours and accommodation next door verified from existing concept facts. */
 
 const phone = "028 4375 1377";
 const phoneHref = "tel:+442843751377";
 const email = "dundrum@mourneseafood.com";
 const mailto = `mailto:${email}`;
 const site = "https://www.mourneseafood.com/dundrum";
-const menus = "https://www.mourneseafood.com/dundrum";
 const maps =
   "https://www.google.com/maps/search/?api=1&query=10+Main+Street+Dundrum+BT33+0LU";
 const fontHref =
-  "https://fonts.googleapis.com/css2?family=Literata:ital,opsz,wght@0,7..72,500;0,7..72,600;0,7..72,700;1,7..72,500;1,7..72,600&family=Red+Hat+Text:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap";
+  "https://fonts.googleapis.com/css2?family=Outfit:wght@500;600;700;800&family=Work+Sans:wght@400;500;600;700&display=swap";
 
-const catchSpecialties = [
-  {
-    title: "The catch of the day",
-    origin: "The menu changes daily",
-    desc: "The Dundrum menu changes daily, dependant on the catch of the day. Today's board is the one to ask for.",
-  },
-  {
-    title: "Wednesday night lobster night",
-    origin: "June – September",
-    desc: "Through the summer, Wednesday evenings are lobster night. The rest of the early week the kitchen stays closed.",
-  },
-  {
-    title: "A table in the village",
-    origin: "10 Main Street, Dundrum",
-    desc: "The Dundrum restaurant sits on Main Street, with accommodation next door if you want to stay. Booking and rooms stay on mourneseafood.com.",
-  },
-];
+interface SittingDay {
+  id: string;
+  shortLabel: string;
+  fullLabel: string;
+  hours: string;
+  status: string;
+  summary: string;
+  noteLabel: string;
+  note: string;
+  open: boolean;
+}
 
-const weeklySittings = [
+const weeklySittings: SittingDay[] = [
   {
-    period: "Monday – Wednesday",
+    id: "mon-wed",
+    shortLabel: "Mon to Wed",
+    fullLabel: "Monday to Wednesday",
     hours: "Closed",
-    note: "Wednesday night lobster night runs June to September.",
+    status: "Early week closure",
+    summary:
+      "The Dundrum kitchen is closed Monday to Wednesday outside the summer lobster season.",
+    noteLabel: "Summer Lobster Night",
+    note: "From June to September, Wednesday night is Lobster Night.",
+    open: false,
   },
   {
-    period: "Thursday",
-    hours: "12.30pm – 3pm / 5pm – 9pm",
-    note: "Seasonal changes may apply to Thursday trading times.",
+    id: "thu",
+    shortLabel: "Thursday",
+    fullLabel: "Thursday",
+    hours: "12.30pm to 3pm / 5pm to 9pm",
+    status: "Lunch and evening sittings",
+    summary:
+      "Open for midday lunch from 12.30pm and evening dinner service from 5pm to 9pm.",
+    noteLabel: "Seasonal notice",
+    note: "Seasonal changes may apply to Thursday trading times. Call ahead on 028 4375 1377 to check.",
+    open: true,
   },
   {
-    period: "Friday",
-    hours: "12.30pm – 3pm / 5pm – 9.30pm",
-    note: "Lunch and evening.",
+    id: "fri",
+    shortLabel: "Friday",
+    fullLabel: "Friday",
+    hours: "12.30pm to 3pm / 5pm to 9.30pm",
+    status: "Lunch and evening sittings",
+    summary:
+      "Midday lunch until 3pm followed by Friday evening service from 5pm to 9.30pm.",
+    noteLabel: "Daily catch board",
+    note: "Our Dundrum menu changes daily with the morning catch. Ask our team for today's board.",
+    open: true,
   },
   {
-    period: "Saturday",
-    hours: "12.30pm – 9.30pm",
-    note: "Open through the afternoon.",
+    id: "sat",
+    shortLabel: "Saturday",
+    fullLabel: "Saturday",
+    hours: "12.30pm to 9.30pm",
+    status: "Open through the afternoon",
+    summary:
+      "Continuous Saturday dining from 12.30pm straight through the afternoon until 9.30pm.",
+    noteLabel: "Afternoon tables",
+    note: "No midday kitchen break on Saturdays, making it easy to drop in for a late lunch or early supper.",
+    open: true,
   },
   {
-    period: "Sunday",
-    hours: "12.30pm – 6pm",
-    note: "",
+    id: "sun",
+    shortLabel: "Sunday",
+    fullLabel: "Sunday",
+    hours: "12.30pm to 6pm",
+    status: "Sunday service",
+    summary:
+      "Open from 12.30pm through to 6pm for Sunday shellfish, coastal fish and village tables.",
+    noteLabel: "Table bookings",
+    note: "Call 028 4375 1377 directly to book your Sunday table at 10 Main Street.",
+    open: true,
   },
 ];
+
+const defaultSitting = weeklySittings[1];
 ---
 
 <ConceptLayout
-  title={"Mourne Seafood Dundrum — independent concept"}
+  title="Mourne Seafood Bar Dundrum | Independent concept"
   slug="mourne-seafood-dundrum"
   bodyClass="concept-page concept-mourne-seafood-dundrum"
   lang="en-GB"
   businessName="Mourne Seafood Bar Dundrum"
   town="Dundrum"
   fontHref={fontHref}
-  bannerNote="The catch board is a drawing."
+  bannerNote="Illustrative shellfish, lobster and dining room photography."
 >
-  <div class="ms-strip">
-    <span>10 Main Street, Dundrum · BT33 0LU · Head of Dundrum Bay</span>
-    <span class="ms-strip-r">
-      <a href={phoneHref}>{phone}</a>
-    </span>
-  </div>
+  <div class="ms-shell">
+    <header class="ms-header">
+      <div class="ms-wrap ms-header-inner">
+        <a class="ms-brand" href="/concepts/mourne-seafood-dundrum/">
+          <span class="ms-brand-name">Mourne Seafood Bar</span>
+          <span class="ms-brand-town">Dundrum</span>
+        </a>
 
-  <header class="ms-header">
-    <a class="ms-brand" href="/concepts/mourne-seafood-dundrum/">
-      <span class="ms-brand-mark" aria-hidden="true">
-        <CatchBoard compact />
-      </span>
-      <span class="ms-brand-text">
-        <span class="ms-brand-name">Mourne Seafood</span>
-        <span class="ms-brand-sub">Dundrum · Village Bar</span>
-      </span>
-    </a>
-    <nav class="ms-nav" aria-label="Mourne Seafood Dundrum">
-      <a href="#catch">The Catch</a>
-      <a href="#sittings">Opening Hours</a>
-      <a href="#bay">The Bay</a>
-      <a href="#booking">Reserve Table</a>
-    </nav>
-    <a class="ms-reserve-btn" href={phoneHref}>Call Dundrum</a>
-  </header>
+        <nav class="ms-nav" aria-label="Mourne Seafood Bar Dundrum">
+          <a href="#catch">Daily catch</a>
+          <a href="#sittings">Opening hours</a>
+          <a href="#visit">Visit and stay</a>
+          <a href="#location">Map</a>
+        </nav>
 
-  <main class="ms-main">
-    <section class="ms-hero" aria-labelledby="ms-name">
-      <div class="ms-hero-copy">
-        <span class="ms-kicker">Village Coastal Dining · Dundrum Bay</span>
-        <h1 id="ms-name">Mourne Seafood Bar</h1>
-        <p class="ms-place-tag">10 Main Street · Dundrum · BT33 0LU</p>
-        <p class="ms-say">The menu changes daily, dependant on the catch of the day.</p>
-        <p class="ms-lede">
-          Mourne Seafood on Main Street, Dundrum. The menu changes daily, dependant on the catch of the day —
-          and from June to September, Wednesday night is lobster night.
-        </p>
-        <div class="ms-hero-actions">
-          <a class="ms-btn ms-btn--primary" href={phoneHref}>Call to Reserve {phone}</a>
-          <a class="ms-btn ms-btn--outline" href={menus} rel="noopener noreferrer">See menus and hours</a>
-        </div>
+        <a class="ms-header-call" href={phoneHref}>{phone}</a>
       </div>
+    </header>
 
-      <div class="ms-hero-art">
-        <CatchBoard />
-      </div>
-    </section>
-
-    <section class="ms-catch-section" id="catch" aria-labelledby="ms-catch-title">
-      <div class="ms-section-head">
-        <span class="ms-kicker">On the menu</span>
-        <h2 id="ms-catch-title">Catch of the day</h2>
-        <p class="ms-section-intro">
-          The menu changes daily, dependant on the catch of the day. Wednesday night lobster night is June to September.
-        </p>
-      </div>
-
-      <div class="ms-catch-grid">
-        {catchSpecialties.map((item) => (
-          <article class="ms-catch-card">
-            <span class="ms-origin-tag">{item.origin}</span>
-            <h3>{item.title}</h3>
-            <p>{item.desc}</p>
-          </article>
-        ))}
-      </div>
-    </section>
-
-    <section class="ms-hours-section" id="sittings" aria-labelledby="ms-hours-title">
-      <div class="ms-hours-wrapper">
-        <div class="ms-section-head">
-          <span class="ms-kicker ms-kicker--gold">Dining Times</span>
-          <h2 id="ms-hours-title">Opening times</h2>
-          <p class="ms-section-intro">
-            Hours as published for Dundrum. Thursday times may change with the season.
-          </p>
+    <main class="ms-main">
+      <section class="ms-hero" aria-labelledby="ms-hero-title">
+        <div class="ms-hero-media" aria-hidden="true">
+          <ResponsiveImage
+            src="/media/concepts/mourne-seafood-dundrum/mourne-seafood-hero-catch.jpg"
+            alt="Fresh oysters on crushed ice with lemon wedges beside a dark bowl of steaming mussels and crusty bread on weathered timber"
+            width={1600}
+            height={900}
+            loading="eager"
+            sizes="100vw"
+            class="ms-hero-img"
+            pictureClass="ms-hero-picture"
+          />
+          <div class="ms-hero-scrim"></div>
         </div>
 
-        <div class="ms-hours-grid">
-          {weeklySittings.map((s) => (
-            <div class="ms-hour-card">
-              <span class="ms-hour-period">{s.period}</span>
-              <h3>{s.hours}</h3>
-              <p>{s.note}</p>
+        <div class="ms-wrap ms-hero-inner">
+          <div class="ms-hero-copy">
+            <h1 id="ms-hero-title">
+              Changed daily with the<br />
+              <mark>morning catch</mark>
+            </h1>
+            <p class="ms-hero-lead">
+              Fresh Dundrum and Carlingford mussels, oysters, shellfish and coastal fish at 10 Main Street, Dundrum. Summer Wednesday nights are Lobster Night.
+            </p>
+            <div class="ms-hero-action">
+              <a class="ms-btn ms-btn--primary" href={phoneHref}>
+                Call {phone}
+              </a>
             </div>
-          ))}
-        </div>
-      </div>
-    </section>
-
-    <section class="ms-bay-section" id="bay" aria-labelledby="ms-bay-title">
-      <div class="ms-bay-card">
-        <div class="ms-bay-info">
-          <span class="ms-kicker">Dundrum</span>
-          <h2 id="ms-bay-title">10 Main Street, Dundrum</h2>
-          <p>
-            The restaurant is on Main Street in Dundrum. If you want to stay as well as eat, the Dundrum page also points to their accommodation — rooms and booking stay on their own site.
-          </p>
-          <div class="ms-bay-actions" id="booking">
-            <a class="ms-btn ms-btn--primary" href={phoneHref}>Call Dundrum {phone}</a>
-            <a class="ms-btn ms-btn--outline" href={site} rel="noopener noreferrer">mourneseafood.com/dundrum</a>
           </div>
         </div>
+      </section>
 
-        <address class="ms-address-box">
-          <strong>Mourne Seafood Bar Dundrum</strong>
-          <span>10 Main Street</span>
-          <span>Dundrum, County Down</span>
-          <span>BT33 0LU</span>
-          <a class="ms-phone-link" href={phoneHref}>{phone}</a>
-          <a class="ms-email-link" href={mailto}>{email}</a>
-          <a class="ms-map-link" href={maps} rel="noopener noreferrer">View Location on Map</a>
-          <div style="margin-top: 14px;">
-            <SpecimenSheet
-              id="mourne-seafood-sheet"
-              triggerLabel="Open Dundrum Catch & Hours Dossier"
-              kicker="Mourne Seafood Bar · 10 Main Street, Dundrum"
-              title="Daily Catch, Shellfish & Lobster Night"
-              subtitle="Our Dundrum menu changes daily with the morning catch — ask the desk for today's board."
-              groups={[
-                {
-                  id: "catch",
-                  label: "From Local Waters",
-                  items: [
-                    { name: "Dundrum & Carlingford Shellfish", note: "Fresh mussels, oysters & shellfish landed locally and cooked to order" },
-                    { name: "Daily Catch Board", note: "Menu changes every service depending on the day's landings" },
-                    { name: "Wednesday Lobster Night (Summer)", note: "Seasonal Wednesday evening lobster night running June to September" },
-                  ],
-                },
-                {
-                  id: "visit",
-                  label: "Dundrum Dining Desk",
-                  items: [
-                    { name: "Telephone Reservations", note: "Call the Dundrum dining room directly for tables and today's catch", meta: phone },
-                    { name: "Address", note: "10 Main Street, Dundrum, County Down, BT33 0LU" },
-                  ],
-                },
-              ]}
-              ctaLabel={`Call ${phone}`}
-              ctaHref={phoneHref}
-              secondaryLabel="Google Maps ↗"
-              secondaryHref={maps}
+      <section class="ms-section ms-catch" id="catch" aria-labelledby="ms-catch-title">
+        <div class="ms-wrap ms-catch-grid">
+          <div class="ms-catch-copy">
+            <h2 id="ms-catch-title">Fresh from local waters, cooked to order</h2>
+            <p>
+              Our Dundrum menu changes every day depending on the catch of the day. Fresh Dundrum and Carlingford mussels, oysters, shellfish and coastal fish lead the board at 10 Main Street, right at the head of Dundrum Bay.
+            </p>
+
+            <div class="ms-catch-list">
+              <div class="ms-catch-item">
+                <h3>Daily changing menu</h3>
+                <p>
+                  Because the kitchen works from the day's landings, no two weeks read the same. Ask our team when you call for what has arrived for today's sitting.
+                </p>
+              </div>
+
+              <div class="ms-catch-item ms-catch-item--lobster">
+                <h3>Wednesday Lobster Night, June to September</h3>
+                <p>
+                  Through the summer months from June to September, the dining room opens on Wednesday evenings for Lobster Night. Outside summer, we remain closed Monday to Wednesday.
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <figure class="ms-catch-figure">
+            <ResponsiveImage
+              src="/media/concepts/mourne-seafood-dundrum/mourne-seafood-lobster.jpg"
+              alt="Split grilled lobster with herb butter and charred lemon served on dark stoneware beside warm candlelight"
+              width={1400}
+              height={933}
+              loading="lazy"
+              sizes="(max-width: 960px) 100vw, 52vw"
+              class="ms-catch-img"
+              pictureClass="ms-catch-picture"
             />
+          </figure>
+        </div>
+      </section>
+
+      <section class="ms-section ms-sittings" id="sittings" aria-labelledby="ms-sittings-title">
+        <div class="ms-wrap">
+          <div class="ms-sittings-head">
+            <h2 id="ms-sittings-title">Weekly sittings in Dundrum</h2>
+            <p>
+              Choose a day to check lunch, afternoon and evening service times at 10 Main Street.
+            </p>
           </div>
-        </address>
-      </div>
-    </section>
 
-    <section class="mm-map-band" aria-label="Dundrum village location map">
-      <div class="mm-map-band-wrap">
-        <LocalAreaMap
-          id="mourne-seafood-map"
-          businessName="Mourne Seafood Bar"
-          address="10 Main Street, Dundrum, BT33 0LU"
-          lon={-5.844}
-          lat={54.259}
-          spanKm={14}
-          mapHref={maps}
-          kicker="Dundrum Inner Bay & Murlough"
-          markers={[
-            { name: "Newcastle", lon: -5.891, lat: 54.212, note: "7 mins", side: "l" },
-            { name: "Castlewellan", lon: -5.939, lat: 54.259, note: "10 mins", side: "l" },
-            { name: "Downpatrick", lon: -5.716, lat: 54.328, note: "15 mins", side: "r" },
-            { name: "Clough", lon: -5.838, lat: 54.294, note: "4 mins", side: "r" },
-          ]}
-        />
-      </div>
-    </section>
-  </main>
+          <div class="ms-sittings-layout">
+            <div class="ms-planner" data-sittings-planner>
+              <div
+                class="ms-seg-track"
+                role="tablist"
+                aria-label="Weekly opening hours by day"
+              >
+                {weeklySittings.map((day, idx) => (
+                  <button
+                    type="button"
+                    role="tab"
+                    id={`ms-tab-${day.id}`}
+                    class={`ms-seg-btn${idx === 1 ? " is-active" : ""}`}
+                    aria-selected={idx === 1 ? "true" : "false"}
+                    aria-controls="ms-sitting-panel"
+                    tabindex={idx === 1 ? 0 : -1}
+                    data-day-id={day.id}
+                  >
+                    {day.shortLabel}
+                  </button>
+                ))}
+              </div>
 
-  <footer class="ms-footer">
-    <p class="ms-footer-name">Mourne Seafood Bar Dundrum</p>
-    <p>10 Main Street, Dundrum · BT33 0LU</p>
-  </footer>
+              <div
+                id="ms-sitting-panel"
+                class="ms-sitting-panel"
+                role="tabpanel"
+                aria-labelledby={`ms-tab-${defaultSitting.id}`}
+                aria-live="polite"
+                data-sitting-panel
+              >
+                <p class="ms-sitting-meta" data-sitting-status>
+                  {defaultSitting.fullLabel} · {defaultSitting.status}
+                </p>
+                <p class="ms-sitting-hours" data-sitting-hours>
+                  {defaultSitting.hours}
+                </p>
+                <p class="ms-sitting-summary" data-sitting-summary>
+                  {defaultSitting.summary}
+                </p>
+                <div class="ms-sitting-note">
+                  <h3 data-sitting-note-label>{defaultSitting.noteLabel}</h3>
+                  <p data-sitting-note>{defaultSitting.note}</p>
+                </div>
+              </div>
+
+              <ul class="ms-week-list" aria-label="Full weekly opening schedule">
+                {weeklySittings.map((day, idx) => (
+                  <li
+                    class={`ms-week-row${idx === 1 ? " is-active" : ""}`}
+                    data-week-row={day.id}
+                  >
+                    <button
+                      type="button"
+                      class="ms-week-row-btn"
+                      data-select-day={day.id}
+                    >
+                      <span class="ms-week-day">{day.fullLabel}</span>
+                      <span class="ms-week-hours">{day.hours}</span>
+                    </button>
+                  </li>
+                ))}
+              </ul>
+            </div>
+
+            <figure class="ms-dining-figure">
+              <ResponsiveImage
+                src="/media/concepts/mourne-seafood-dundrum/mourne-seafood-dining.jpg"
+                alt="Candlelit dining room with deep indigo wainscot panelling, timber tables and warm brass pendant lamps overlooking the harbour at dusk"
+                width={1400}
+                height={933}
+                loading="lazy"
+                sizes="(max-width: 980px) 100vw, 46vw"
+                class="ms-dining-img"
+                pictureClass="ms-dining-picture"
+              />
+            </figure>
+          </div>
+        </div>
+      </section>
+
+      <section class="ms-section ms-visit" id="visit" aria-labelledby="ms-visit-title">
+        <div class="ms-wrap ms-visit-grid">
+          <div class="ms-visit-story">
+            <h2 id="ms-visit-title">Tables on Main Street, rooms next door</h2>
+            <p>
+              Our village restaurant sits at 10 Main Street, Dundrum, at the head of Dundrum Bay. Call the dining desk directly to reserve a table or ask about today's catch board.
+            </p>
+            <p>
+              If you are making a night of it by the bay, accommodation is available right next door. Online details for both the Dundrum restaurant and rooms next door are at <a class="ms-inline-link" href={site} rel="noopener noreferrer">mourneseafood.com/dundrum</a>.
+            </p>
+            <div class="ms-visit-action">
+              <a class="ms-btn ms-btn--primary" href={phoneHref}>
+                Call to reserve {phone}
+              </a>
+            </div>
+          </div>
+
+          <address class="ms-directory">
+            <div class="ms-dir-row">
+              <h3>Address</h3>
+              <p>10 Main Street, Dundrum, County Down, BT33 0LU</p>
+            </div>
+            <div class="ms-dir-row">
+              <h3>Telephone</h3>
+              <p>
+                <a class="ms-dir-link ms-tabular" href={phoneHref}>{phone}</a>
+              </p>
+            </div>
+            <div class="ms-dir-row">
+              <h3>Email</h3>
+              <p>
+                <a class="ms-dir-link" href={mailto}>{email}</a>
+              </p>
+            </div>
+            <div class="ms-dir-row">
+              <h3>Website and directions</h3>
+              <p class="ms-dir-links">
+                <a class="ms-dir-link" href={site} rel="noopener noreferrer">mourneseafood.com/dundrum</a>
+                <a class="ms-dir-link" href={maps} rel="noopener noreferrer">Open in Google Maps</a>
+              </p>
+            </div>
+          </address>
+        </div>
+      </section>
+
+      <section class="ms-section ms-map-section" id="location" aria-labelledby="ms-map-title">
+        <div class="ms-wrap">
+          <div class="ms-map-intro">
+            <h2 id="ms-map-title">At the head of Dundrum Bay</h2>
+            <p>
+              Easy to reach from Newcastle, Castlewellan, Clough and Downpatrick along the County Down coast.
+            </p>
+          </div>
+
+          <LocalAreaMap
+            id="mourne-seafood-map"
+            businessName="Mourne Seafood Bar"
+            address="10 Main Street, Dundrum, BT33 0LU"
+            lon={-5.844}
+            lat={54.259}
+            spanKm={14}
+            mapHref={maps}
+            kicker="Head of Dundrum Bay"
+            markers={[
+              { name: "Newcastle", lon: -5.891, lat: 54.212, note: "7 mins", side: "l" },
+              { name: "Castlewellan", lon: -5.939, lat: 54.259, note: "10 mins", side: "l" },
+              { name: "Downpatrick", lon: -5.716, lat: 54.328, note: "15 mins", side: "r" },
+              { name: "Clough", lon: -5.838, lat: 54.294, note: "4 mins", side: "r" },
+            ]}
+          />
+        </div>
+      </section>
+    </main>
+
+    <footer class="ms-footer">
+      <div class="ms-wrap ms-footer-inner">
+        <div class="ms-footer-brand">
+          <p class="ms-footer-name">Mourne Seafood Bar Dundrum</p>
+          <p class="ms-footer-addr">10 Main Street, Dundrum, County Down, BT33 0LU</p>
+        </div>
+        <div class="ms-footer-links">
+          <a class="ms-tabular" href={phoneHref}>{phone}</a>
+          <a href={mailto}>{email}</a>
+          <a href={site} rel="noopener noreferrer">mourneseafood.com/dundrum</a>
+        </div>
+      </div>
+    </footer>
+  </div>
 </ConceptLayout>
+
+<script define:vars={{ weeklySittings }}>
+  (() => {
+    const planner = document.querySelector("[data-sittings-planner]");
+    if (!planner) return;
+
+    const tabs = Array.from(planner.querySelectorAll('[role="tab"]'));
+    const rows = Array.from(planner.querySelectorAll("[data-week-row]"));
+    const panel = planner.querySelector("[data-sitting-panel]");
+    const statusEl = planner.querySelector("[data-sitting-status]");
+    const hoursEl = planner.querySelector("[data-sitting-hours]");
+    const summaryEl = planner.querySelector("[data-sitting-summary]");
+    const noteLabelEl = planner.querySelector("[data-sitting-note-label]");
+    const noteEl = planner.querySelector("[data-sitting-note]");
+
+    const byId = new Map(weeklySittings.map((item) => [item.id, item]));
+
+    const selectDay = (id, moveFocus = false) => {
+      const data = byId.get(id);
+      if (!data) return;
+
+      tabs.forEach((tab) => {
+        const active = tab.getAttribute("data-day-id") === id;
+        tab.classList.toggle("is-active", active);
+        tab.setAttribute("aria-selected", active ? "true" : "false");
+        tab.setAttribute("tabindex", active ? "0" : "-1");
+        if (active && moveFocus) {
+          tab.focus();
+        }
+      });
+
+      rows.forEach((row) => {
+        row.classList.toggle("is-active", row.getAttribute("data-week-row") === id);
+      });
+
+      if (panel) {
+        panel.setAttribute("aria-labelledby", `ms-tab-${id}`);
+        panel.classList.remove("is-updating");
+        void panel.offsetWidth;
+        panel.classList.add("is-updating");
+      }
+
+      if (statusEl) statusEl.textContent = `${data.fullLabel} · ${data.status}`;
+      if (hoursEl) hoursEl.textContent = data.hours;
+      if (summaryEl) summaryEl.textContent = data.summary;
+      if (noteLabelEl) noteLabelEl.textContent = data.noteLabel;
+      if (noteEl) noteEl.textContent = data.note;
+    };
+
+    tabs.forEach((tab, index) => {
+      tab.addEventListener("click", () => {
+        const id = tab.getAttribute("data-day-id");
+        if (id) selectDay(id, false);
+      });
+
+      tab.addEventListener("keydown", (event) => {
+        let nextIndex = null;
+        if (event.key === "ArrowRight") nextIndex = (index + 1) % tabs.length;
+        if (event.key === "ArrowLeft") nextIndex = (index - 1 + tabs.length) % tabs.length;
+        if (event.key === "Home") nextIndex = 0;
+        if (event.key === "End") nextIndex = tabs.length - 1;
+        if (nextIndex !== null) {
+          event.preventDefault();
+          const nextId = tabs[nextIndex].getAttribute("data-day-id");
+          if (nextId) selectDay(nextId, true);
+        }
+      });
+    });
+
+    planner.querySelectorAll("[data-select-day]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const id = btn.getAttribute("data-select-day");
+        if (id) selectDay(id, false);
+      });
+    });
+  })();
+</script>

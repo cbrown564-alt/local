@@ -1,504 +1,800 @@
-/* The Joke & Toy Shop — seaside coral, ocean teal, sunny gold, sandy cream.
-   Fredoka + Nunito.
-   Joyful seaside promenade novelty, playful crates, and souvenir tag. */
+/* The Joke & Toy Shop, 43 Central Promenade, Newcastle.
+   Vivid chromatic seaside poster palette: deep seaside cobalt, promenade vermilion,
+   sunlit warm cream, crisp navy ink, muted slate-navy, seaside teal.
+   Two-font pairing: Bricolage Grotesque (display) + DM Sans (body, tabular-nums). */
 
 body.concept-joke-and-toy-shop {
-  --jts-bg: #fdfaf3;
-  --jts-surface: #ffffff;
-  --jts-sand-light: #f7f1e3;
-  --jts-ink: #1b2a4a;
-  --jts-ink-soft: #425473;
-  --jts-coral: #e04028;
-  --jts-coral-bright: #f05438;
-  --jts-coral-dark: #b82b17;
-  --jts-teal: #008a90;
-  --jts-teal-dark: #006b70;
-  --jts-gold: #f5a623;
-  --jts-border: #ebdcc8;
-  --jts-display: "Fredoka", system-ui, -apple-system, sans-serif;
-  --jts-body: "Nunito", system-ui, -apple-system, sans-serif;
-  --concept-accent: var(--jts-coral);
+  --jts-cobalt: #0f2552;
+  --jts-cobalt-deep: #09193a;
+  --jts-vermilion: #d8351c;
+  --jts-vermilion-dark: #b32711;
+  --jts-cream: #fffaf1;
+  --jts-sand: #f6efe2;
+  --jts-ink: #101d3a;
+  --jts-muted: #475470;
+  --jts-teal: #0c7c7e;
+  --jts-teal-dark: #095d5f;
+  --jts-line: rgba(15, 37, 82, 0.16);
+  --jts-line-light: rgba(255, 250, 241, 0.22);
+
+  --jts-display: "Bricolage Grotesque", system-ui, -apple-system, sans-serif;
+  --jts-body: "DM Sans", system-ui, -apple-system, sans-serif;
+
+  /* Strict 3-size body scale below hero (hero h1 and header brand exempt) */
+  --jts-text-heading: clamp(2rem, 3.6vw, 3.05rem);
+  --jts-text-body: 1.0625rem;
+  --jts-text-sm: 0.9375rem;
+
+  --jts-max: 1240px;
+  --jts-gutter: clamp(20px, 4.5vw, 56px);
+  --jts-header-h: 76px;
+  --jts-ease: cubic-bezier(0.22, 1, 0.36, 1);
+
+  --concept-accent: var(--jts-vermilion);
   --concept-focus: var(--jts-teal);
-  background-color: var(--jts-bg);
+
+  background-color: var(--jts-cream);
   color: var(--jts-ink);
   font-family: var(--jts-body);
+  font-size: var(--jts-text-body);
+  font-variant-numeric: tabular-nums;
   line-height: 1.6;
+  overflow-x: clip;
 }
 
-/* Bunting Notice Banner */
-.jts-bunting-strip {
-  background: repeating-linear-gradient(
-    -45deg,
-    var(--jts-coral),
-    var(--jts-coral) 16px,
-    var(--jts-coral-bright) 16px,
-    var(--jts-coral-bright) 32px
-  );
-  color: #ffffff;
-  font-size: 0.85rem;
-  padding: 0.55rem 1.25rem;
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  flex-wrap: wrap;
-  gap: 0.75rem;
-  font-weight: 700;
-}
-.jts-bunting-tel a {
-  color: #ffffff;
-  text-decoration: none;
-  background: rgba(0, 0, 0, 0.2);
-  padding: 0.2rem 0.6rem;
-  border-radius: 99px;
-}
-.jts-bunting-tel a:hover {
-  background: rgba(0, 0, 0, 0.35);
+body.concept-joke-and-toy-shop * {
+  box-sizing: border-box;
 }
 
-/* Header */
-.jts-front-header {
+body.concept-joke-and-toy-shop :focus-visible {
+  outline: 3px solid var(--jts-teal);
+  outline-offset: 3px;
+}
+
+body.concept-joke-and-toy-shop .jts-cobalt-band :focus-visible,
+body.concept-joke-and-toy-shop .jts-hero :focus-visible,
+body.concept-joke-and-toy-shop .jts-header :focus-visible,
+body.concept-joke-and-toy-shop .jts-address-panel :focus-visible,
+body.concept-joke-and-toy-shop .jts-footer :focus-visible {
+  outline-color: var(--jts-cream);
+}
+
+/* Shared rail */
+.jts-wrap {
+  width: min(var(--jts-max), calc(100% - var(--jts-gutter) * 2));
+  margin-inline: auto;
+}
+
+/* Borderless single-line header floating cleanly over y = 0 hero */
+.jts-header {
   display: block;
-  background-color: var(--jts-surface);
-  border-bottom: 2px solid var(--jts-border);
   position: sticky;
   top: 0;
-  z-index: 20;
+  z-index: 40;
+  height: var(--jts-header-h);
+  margin-bottom: calc(var(--jts-header-h) * -1);
+  background-color: transparent;
+  transition: background-color 200ms var(--jts-ease), box-shadow 200ms var(--jts-ease);
 }
-.jts-header-wrap {
-  max-width: 1140px;
-  margin: 0 auto;
-  padding: 0.85rem 1.5rem;
+
+.jts-header.is-scrolled {
+  background-color: rgba(15, 37, 82, 0.94);
+  box-shadow: 0 1px 0 rgba(255, 250, 241, 0.14);
+  backdrop-filter: blur(10px);
+}
+
+.jts-header-inner {
+  height: 100%;
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: 1.5rem;
 }
-.jts-brand-link {
-  text-decoration: none;
-  display: flex;
-  flex-direction: column;
-}
-.jts-brand-title {
+
+.jts-brand {
   font-family: var(--jts-display);
-  font-size: 1.5rem;
-  font-weight: 700;
-  color: var(--jts-coral);
-  line-height: 1.15;
-}
-.jts-brand-sub {
-  font-size: 0.78rem;
-  color: var(--jts-teal);
-  font-weight: 700;
-  letter-spacing: 0.04em;
-}
-.jts-front-nav {
-  display: flex;
-  gap: 1.5rem;
-}
-.jts-front-nav a {
-  text-decoration: none;
-  color: var(--jts-ink-soft);
-  font-weight: 700;
-  font-size: 0.92rem;
-  transition: color 0.15s ease;
-}
-.jts-front-nav a:hover {
-  color: var(--jts-coral);
-}
-.jts-ring-pill {
-  text-decoration: none;
-  background-color: var(--jts-teal);
-  color: #ffffff;
-  padding: 0.5rem 1.1rem;
-  border-radius: 99px;
-  font-weight: 700;
-  font-size: 0.88rem;
-  transition: background-color 0.15s ease;
-}
-.jts-ring-pill:hover {
-  background-color: var(--jts-teal-dark);
-}
-
-/* Container */
-.jts-playhouse {
-  max-width: 1140px;
-  margin: 0 auto;
-  padding: 2.5rem 1.5rem 5rem;
-}
-
-/* Kicker & Common Typography */
-.jts-kicker-fun {
-  font-size: 0.82rem;
-  text-transform: uppercase;
-  letter-spacing: 0.12em;
+  font-size: 1.375rem;
   font-weight: 800;
-  color: var(--jts-teal);
-  margin-bottom: 0.4rem;
-}
-.jts-section-title {
-  font-family: var(--jts-display);
-  font-size: 2.2rem;
-  font-weight: 700;
-  color: var(--jts-ink);
-  line-height: 1.2;
-  margin-bottom: 0.75rem;
+  letter-spacing: -0.025em;
+  line-height: 1.1;
+  color: var(--jts-cream);
+  text-decoration: none;
+  white-space: nowrap;
+  flex-shrink: 0;
 }
 
-/* Seaside Storefront Hero */
-.jts-seaside-hero {
-  display: grid;
-  grid-template-columns: 1.1fr 1fr;
-  gap: 3rem;
+.jts-nav {
+  display: flex;
   align-items: center;
-  padding-bottom: 3.5rem;
-  border-bottom: 2px dashed var(--jts-border);
+  gap: clamp(1.25rem, 2.6vw, 2.25rem);
 }
-.jts-hero-heading {
-  font-family: var(--jts-display);
-  font-size: clamp(2.3rem, 3.8vw, 3.2rem);
-  font-weight: 700;
-  color: var(--jts-ink);
-  line-height: 1.15;
-  margin: 0.5rem 0 1.25rem;
+
+.jts-nav a {
+  font-size: var(--jts-text-sm);
+  font-weight: 500;
+  color: rgba(255, 250, 241, 0.92);
+  text-decoration: none;
+  white-space: nowrap;
+  padding-bottom: 4px;
+  transition: color 160ms var(--jts-ease);
 }
-.jts-hero-lead {
-  font-size: 1.15rem;
-  color: var(--jts-ink-soft);
-  line-height: 1.6;
-  margin-bottom: 2rem;
+
+.jts-nav a::after {
+  background: var(--jts-vermilion);
 }
-.jts-hero-actions {
-  display: flex;
-  gap: 1rem;
-  flex-wrap: wrap;
-}
-.jts-btn-sunny {
-  display: inline-block;
-  background-color: var(--jts-coral);
+
+.jts-nav a:hover {
   color: #ffffff;
-  padding: 0.75rem 1.4rem;
-  border-radius: 99px;
-  font-weight: 800;
-  font-size: 0.98rem;
+}
+
+.jts-header-call {
+  font-size: var(--jts-text-sm);
+  font-weight: 600;
+  color: var(--jts-cream);
   text-decoration: none;
-  box-shadow: 0 4px 12px rgba(224, 64, 40, 0.25);
-  transition: transform 0.15s ease, background-color 0.15s ease;
+  white-space: nowrap;
+  flex-shrink: 0;
+  padding: 0.45rem 0.95rem;
+  border: 1.5px solid rgba(255, 250, 241, 0.42);
+  border-radius: 6px;
+  background-color: rgba(15, 37, 82, 0.42);
+  transition: background-color 160ms var(--jts-ease), border-color 160ms var(--jts-ease);
 }
-.jts-btn-sunny:hover {
-  background-color: var(--jts-coral-dark);
-  transform: translateY(-1px);
+
+.jts-header-call:hover {
+  background-color: var(--jts-vermilion);
+  border-color: var(--jts-vermilion);
 }
-.jts-btn-hollow {
-  display: inline-block;
-  background-color: var(--jts-surface);
-  color: var(--jts-ink);
-  border: 2px solid var(--jts-ink);
-  padding: 0.7rem 1.3rem;
-  border-radius: 99px;
-  font-weight: 800;
-  font-size: 0.98rem;
-  text-decoration: none;
-  transition: all 0.15s ease;
-}
-.jts-btn-hollow:hover {
-  background-color: var(--jts-sand-light);
-}
-.jts-hero-photo {
-  margin: 0;
-  border-radius: 12px;
+
+/* Full-bleed promenade hero */
+.jts-hero {
+  position: relative;
+  min-height: clamp(640px, 88dvh, 900px);
+  display: flex;
+  align-items: flex-end;
+  padding-top: calc(var(--jts-header-h) + clamp(3rem, 7vh, 5.5rem));
+  padding-bottom: clamp(3.25rem, 7vh, 5.25rem);
+  background-color: var(--jts-cobalt);
+  color: var(--jts-cream);
   overflow: hidden;
-  border: 3px solid #ffffff;
-  box-shadow: 0 8px 24px rgba(27, 42, 74, 0.12);
 }
-.jts-hero-photo img {
+
+.jts-hero-media {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+}
+
+.jts-hero-picture {
   display: block;
   width: 100%;
-  height: auto;
-}
-.jts-photo-caption {
-  font-size: 0.8rem;
-  font-weight: 700;
-  color: var(--jts-ink-soft);
-  padding: 0.5rem 0.85rem;
-  background-color: var(--jts-sand-light);
-  text-align: center;
+  height: 100%;
 }
 
-/* Shelves Section */
-.jts-shelves-section {
-  padding: 4rem 0;
-  border-bottom: 2px dashed var(--jts-border);
+.jts-hero-img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 62% center;
 }
-.jts-shelves-head {
-  max-width: 680px;
-  margin-bottom: 2.5rem;
+
+.jts-hero-scrim {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  background:
+    linear-gradient(
+      180deg,
+      rgba(15, 37, 82, 0.8) 0%,
+      rgba(15, 37, 82, 0.28) 24%,
+      rgba(15, 37, 82, 0.16) 66%,
+      rgba(15, 37, 82, 0.78) 100%
+    ),
+    linear-gradient(
+      96deg,
+      rgba(15, 37, 82, 0.94) 0%,
+      rgba(15, 37, 82, 0.82) 38%,
+      rgba(15, 37, 82, 0.36) 66%,
+      rgba(15, 37, 82, 0.08) 100%
+    );
 }
-.jts-shelves-lead {
-  font-size: 1.08rem;
-  color: var(--jts-ink-soft);
+
+.jts-hero-inner {
+  position: relative;
+  z-index: 2;
 }
-.jts-shelves-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
-  gap: 1.5rem;
+
+.jts-hero-copy {
+  max-width: 780px;
 }
-.jts-shelf-crate {
-  background-color: var(--jts-surface);
-  border: 2px solid var(--jts-border);
-  border-radius: 10px;
-  padding: 1.75rem;
-  box-shadow: 0 4px 12px rgba(27, 42, 74, 0.04);
-  transition: transform 0.2s ease, border-color 0.2s ease;
+
+.jts-hero h1 {
+  font-family: var(--jts-display);
+  font-size: clamp(2.65rem, 6.2vw, 5.25rem);
+  font-weight: 800;
+  line-height: 1.12;
+  letter-spacing: -0.03em;
+  color: var(--jts-cream);
+  margin: 0 0 1.25rem;
 }
-.jts-shelf-crate:hover {
-  border-color: var(--jts-coral);
+
+.jts-hero h1 mark {
+  display: inline;
+  background-color: var(--jts-vermilion);
+  color: var(--jts-cream);
+  padding: 0.04em 0.24em 0.08em;
+  border-radius: 6px;
+  white-space: nowrap;
+  box-decoration-break: clone;
+  -webkit-box-decoration-break: clone;
+}
+
+.jts-hero-lead {
+  font-size: var(--jts-text-body);
+  line-height: 1.6;
+  color: rgba(255, 250, 241, 0.92);
+  max-width: 52ch;
+  margin: 0 0 2rem;
+}
+
+/* Primary actions */
+.jts-btn-primary,
+.jts-btn-teal {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 52px;
+  padding: 0.85rem 1.6rem;
+  border-radius: 6px;
+  font-family: var(--jts-body);
+  font-size: var(--jts-text-body);
+  font-weight: 700;
+  line-height: 1.2;
+  text-decoration: none;
+  color: #ffffff;
+  transition: background-color 180ms var(--jts-ease), transform 180ms var(--jts-ease);
+}
+
+.jts-btn-primary {
+  background-color: var(--jts-vermilion);
+}
+
+.jts-btn-primary:hover {
+  background-color: var(--jts-vermilion-dark);
   transform: translateY(-2px);
 }
-.jts-crate-tag {
-  display: inline-block;
-  font-size: 0.75rem;
-  text-transform: uppercase;
-  letter-spacing: 0.08em;
-  font-weight: 800;
-  color: var(--jts-teal);
-  background-color: var(--jts-sand-light);
-  padding: 0.25rem 0.6rem;
-  border-radius: 4px;
-  margin-bottom: 0.75rem;
-}
-.jts-crate-title {
-  font-family: var(--jts-display);
-  font-size: 1.25rem;
-  font-weight: 600;
-  color: var(--jts-ink);
-  line-height: 1.3;
-  margin-bottom: 0.65rem;
-}
-.jts-crate-desc {
-  font-size: 0.95rem;
-  color: var(--jts-ink-soft);
-  line-height: 1.55;
+
+.jts-btn-teal {
+  background-color: var(--jts-teal);
 }
 
-/* Tag & Artefact Section */
-.jts-tag-feature {
-  padding: 4rem 0;
-  display: grid;
-  grid-template-columns: 1.2fr 1fr;
-  gap: 3rem;
-  align-items: center;
-  border-bottom: 2px dashed var(--jts-border);
+.jts-btn-teal:hover {
+  background-color: var(--jts-teal-dark);
+  transform: translateY(-2px);
 }
-.jts-tag-lead {
-  font-size: 1.1rem;
-  color: var(--jts-ink-soft);
-  margin-bottom: 1.75rem;
+
+.jts-inline-link {
+  font-size: var(--jts-text-sm);
+  font-weight: 600;
+  color: var(--jts-teal-dark);
+  text-decoration: underline;
+  text-underline-offset: 4px;
+  text-decoration-thickness: 1.5px;
+  transition: color 160ms var(--jts-ease);
 }
-.jts-tag-bullets {
-  display: flex;
-  flex-direction: column;
-  gap: 1.25rem;
+
+.jts-inline-link:hover {
+  color: var(--jts-vermilion);
+}
+
+/* Shared section typography (strict 3-size body scale) */
+.jts-section {
+  padding-block: clamp(4rem, 7.5vw, 6.5rem);
+}
+
+.jts-section h2 {
+  font-family: var(--jts-display);
+  font-size: var(--jts-text-heading);
+  font-weight: 800;
+  line-height: 1.08;
+  letter-spacing: -0.025em;
+  color: var(--jts-ink);
+  margin: 0 0 1rem;
+  max-width: 24ch;
+}
+
+.jts-subhead {
+  font-family: var(--jts-display);
+  font-size: var(--jts-text-body);
+  font-weight: 700;
+  line-height: 1.3;
+  letter-spacing: -0.01em;
+  color: var(--jts-ink);
+  margin: 0 0 0.5rem;
+}
+
+.jts-subhead--light {
+  color: var(--jts-cream);
+}
+
+.jts-body-copy {
+  font-size: var(--jts-text-body);
+  line-height: 1.65;
+  color: var(--jts-muted);
+  max-width: 60ch;
+  margin: 0;
+}
+
+.jts-body-copy--light {
+  color: rgba(255, 250, 241, 0.86);
+}
+
+/* Band 1: Interactive Aisle & Stock-Check Finder */
+.jts-aisles {
+  background-color: var(--jts-cream);
+}
+
+.jts-section-head {
   margin-bottom: 2rem;
 }
-.jts-bullet-point {
-  display: flex;
-  gap: 1rem;
-  align-items: flex-start;
-}
-.jts-bullet-icon {
-  font-size: 1.5rem;
-  line-height: 1;
-}
-.jts-bullet-point strong {
-  display: block;
-  font-size: 1rem;
-  font-weight: 700;
-  color: var(--jts-ink);
-}
-.jts-bullet-point p {
-  font-size: 0.9rem;
-  color: var(--jts-ink-soft);
-  margin: 0.15rem 0 0;
-}
-.jts-tag-figure {
-  margin: 0;
-}
-.jts-tag-svg {
-  display: block;
-  width: 100%;
-  max-width: 420px;
-  height: auto;
-  margin: 0 auto;
-}
-.jts-tag-caption {
-  font-size: 0.8rem;
-  font-weight: 700;
-  color: var(--jts-ink-soft);
-  text-align: center;
-  margin-top: 0.5rem;
+
+.jts-tabs-shell {
+  margin-bottom: 2.5rem;
 }
 
-/* Costumes Showcase */
-.jts-costumes-showcase {
-  padding: 4rem 0;
-  border-bottom: 2px dashed var(--jts-border);
-  display: flex;
-  flex-direction: column;
-  gap: 3.5rem;
-}
-.jts-showcase-split {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 2.5rem;
-  align-items: center;
-}
-.jts-showcase-split--reverse {
-  direction: rtl;
-}
-.jts-showcase-split--reverse > * {
-  direction: ltr;
-}
-.jts-showcase-fig {
-  margin: 0;
-  border-radius: 10px;
-  overflow: hidden;
-  box-shadow: 0 6px 18px rgba(27, 42, 74, 0.08);
-}
-.jts-showcase-fig img {
-  display: block;
-  width: 100%;
-  height: auto;
-}
-.jts-showcase-text {
-  font-size: 1.05rem;
-  color: var(--jts-ink-soft);
-  line-height: 1.6;
-  margin-bottom: 1.5rem;
-}
-.jts-shop-link {
-  display: inline-block;
-  font-weight: 800;
-  color: var(--jts-coral);
-  text-decoration: none;
-  font-size: 0.98rem;
-}
-.jts-shop-link:hover {
-  text-decoration: underline;
-}
-
-/* Visit & Promenade Card */
-.jts-visit-promenade {
-  padding-top: 4rem;
-}
-.jts-promenade-card {
-  background-color: var(--jts-surface);
-  border: 2px solid var(--jts-border);
-  border-radius: 12px;
-  padding: 3rem;
-  display: grid;
-  grid-template-columns: 1.4fr 1fr;
-  gap: 3rem;
-  align-items: center;
-  box-shadow: 0 8px 24px rgba(27, 42, 74, 0.06);
-}
-.jts-promenade-lead {
-  font-size: 1.05rem;
-  color: var(--jts-ink-soft);
-  margin-bottom: 1.75rem;
-}
-.jts-visit-buttons {
-  display: flex;
-  flex-direction: column;
-  gap: 0.75rem;
-}
-.jts-visit-pill {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  padding: 0.85rem 1.25rem;
-  background-color: var(--jts-sand-light);
-  border: 1px solid var(--jts-border);
+.jts-tabs {
+  display: inline-grid;
+  grid-template-columns: repeat(4, minmax(0, auto));
+  border: 2px solid var(--jts-cobalt);
   border-radius: 8px;
-  text-decoration: none;
-  color: var(--jts-ink);
-  font-weight: 700;
-  transition: all 0.15s ease;
-}
-.jts-visit-pill:hover {
-  border-color: var(--jts-coral);
-  background-color: #fff4ea;
-}
-.jts-visit-pill--call {
-  background-color: #fff0ed;
-  border-color: #f7b2a6;
-}
-.jts-pill-tag {
-  font-size: 0.8rem;
-  color: var(--jts-ink-soft);
-  text-transform: uppercase;
-  letter-spacing: 0.05em;
-}
-.jts-pill-val {
-  color: var(--jts-coral);
-  font-weight: 800;
-}
-.jts-store-address {
-  font-style: normal;
-  background-color: var(--jts-sand-light);
-  border: 2px dashed var(--jts-border);
-  border-radius: 10px;
-  padding: 2rem;
-  display: flex;
-  flex-direction: column;
-  gap: 0.25rem;
-}
-.jts-addr-name {
-  font-family: var(--jts-display);
-  font-weight: 700;
-  font-size: 1.3rem;
-  color: var(--jts-coral);
-  margin-bottom: 0.5rem;
-}
-.jts-addr-street,
-.jts-addr-town,
-.jts-addr-postcode {
-  font-size: 0.95rem;
-  color: var(--jts-ink-soft);
-  font-weight: 600;
-}
-.jts-addr-phone {
-  margin-top: 1rem;
-}
-.jts-addr-phone a {
-  font-weight: 800;
-  color: var(--jts-teal);
-  text-decoration: none;
-  font-size: 1.1rem;
+  overflow: hidden;
+  background-color: var(--jts-sand);
 }
 
-@media (max-width: 860px) {
-  .jts-seaside-hero,
-  .jts-tag-feature,
-  .jts-showcase-split,
-  .jts-promenade-card {
+.jts-tab {
+  appearance: none;
+  border: 0;
+  border-right: 1px solid rgba(15, 37, 82, 0.18);
+  background-color: transparent;
+  color: var(--jts-cobalt);
+  font-family: var(--jts-body);
+  font-size: var(--jts-text-sm);
+  font-weight: 700;
+  padding: 0.85rem 1.35rem;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background-color 160ms var(--jts-ease), color 160ms var(--jts-ease);
+}
+
+.jts-tab:last-child {
+  border-right: 0;
+}
+
+.jts-tab:hover {
+  background-color: rgba(15, 37, 82, 0.08);
+}
+
+.jts-tab[aria-selected="true"] {
+  background-color: var(--jts-cobalt);
+  color: var(--jts-cream);
+}
+
+.jts-aisle-stage {
+  display: grid;
+  grid-template-columns: minmax(0, 1.08fr) minmax(0, 1fr);
+  gap: clamp(2rem, 5vw, 4.5rem);
+  align-items: start;
+}
+
+.jts-poster-frame {
+  margin: 0;
+  min-width: 0;
+}
+
+.jts-frame-picture {
+  display: block;
+}
+
+.jts-frame-img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 3 / 2;
+  object-fit: cover;
+  border-radius: 6px;
+}
+
+.jts-poster-frame--cobalt .jts-frame-img {
+  border: 2px solid var(--jts-cobalt);
+  box-shadow: 12px 12px 0 var(--jts-cobalt);
+}
+
+.jts-poster-frame--vermilion .jts-frame-img {
+  border: 2px solid rgba(255, 250, 241, 0.25);
+  box-shadow: 12px 12px 0 var(--jts-vermilion);
+}
+
+.jts-caption {
+  font-size: var(--jts-text-sm);
+  color: var(--jts-muted);
+  margin-top: 1.25rem;
+  max-width: 55ch;
+}
+
+.jts-caption--light {
+  color: rgba(255, 250, 241, 0.8);
+}
+
+.jts-aisle-panels {
+  min-width: 0;
+}
+
+.jts-panel[hidden] {
+  display: none;
+}
+
+.jts-panel .jts-subhead {
+  margin-bottom: 0.75rem;
+}
+
+.jts-list {
+  margin: 1.5rem 0 0;
+  padding: 0;
+  list-style: none;
+  display: grid;
+  gap: 0.65rem;
+}
+
+.jts-list li {
+  position: relative;
+  padding-left: 1.35rem;
+  font-size: var(--jts-text-body);
+  line-height: 1.55;
+  color: var(--jts-ink);
+}
+
+.jts-list li::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0.62em;
+  width: 8px;
+  height: 8px;
+  border-radius: 2px;
+  background-color: var(--jts-vermilion);
+}
+
+.jts-stock-box {
+  margin-top: 2rem;
+  padding-top: 1.5rem;
+  border-top: 1px solid var(--jts-line);
+}
+
+.jts-stock-label {
+  font-size: var(--jts-text-sm);
+  font-weight: 700;
+  color: var(--jts-teal-dark);
+  margin: 0 0 0.5rem;
+}
+
+.jts-stock-preview {
+  font-size: var(--jts-text-body);
+  line-height: 1.55;
+  color: var(--jts-ink);
+  max-width: 55ch;
+  margin: 0 0 1.25rem;
+  padding-left: 1rem;
+  border-left: 3px solid var(--jts-cobalt);
+}
+
+.jts-stock-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 1rem 1.5rem;
+}
+
+/* Band 2: Bold Cobalt-Ground Fancy Dress & Carnival Showcase */
+.jts-cobalt-band {
+  background-color: var(--jts-cobalt);
+  color: var(--jts-cream);
+}
+
+.jts-cobalt-band h2 {
+  color: var(--jts-cream);
+}
+
+.jts-costumes-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.08fr);
+  gap: clamp(2.25rem, 5vw, 4.5rem);
+  align-items: center;
+}
+
+.jts-costumes-copy {
+  min-width: 0;
+}
+
+.jts-rail-list {
+  margin: 2rem 0 2.25rem;
+  border-top: 1px solid var(--jts-line-light);
+}
+
+.jts-rail-row {
+  padding-block: 1.15rem;
+  border-bottom: 1px solid var(--jts-line-light);
+}
+
+.jts-rail-row .jts-subhead {
+  margin-bottom: 0.3rem;
+}
+
+/* Band 3: Since 1996 Promenade Department Index */
+.jts-heritage {
+  background-color: var(--jts-sand);
+  border-top: 1px solid var(--jts-line);
+  border-bottom: 1px solid var(--jts-line);
+}
+
+.jts-heritage-head {
+  margin-bottom: 2.5rem;
+}
+
+.jts-index-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0 clamp(2rem, 5vw, 4.5rem);
+  border-top: 1px solid var(--jts-line);
+}
+
+.jts-index-item {
+  padding-block: 1.65rem;
+  border-bottom: 1px solid var(--jts-line);
+  min-width: 0;
+}
+
+.jts-heritage-action {
+  margin-top: 2.25rem;
+}
+
+/* Band 4: Walk Straight In Contact & Directions */
+.jts-visit {
+  background-color: var(--jts-cream);
+}
+
+.jts-visit-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.2fr) minmax(0, 0.85fr);
+  gap: clamp(2.25rem, 5vw, 4.5rem);
+  align-items: start;
+}
+
+.jts-visit-main {
+  min-width: 0;
+}
+
+.jts-contact-list {
+  margin-top: 2rem;
+  border-top: 1px solid var(--jts-line);
+}
+
+.jts-contact-row {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 1rem;
+  padding-block: 1.1rem;
+  border-bottom: 1px solid var(--jts-line);
+  text-decoration: none;
+  color: var(--jts-ink);
+  transition: color 160ms var(--jts-ease), border-color 160ms var(--jts-ease);
+}
+
+.jts-contact-row:hover {
+  color: var(--jts-vermilion);
+  border-bottom-color: var(--jts-vermilion);
+}
+
+.jts-contact-label {
+  font-size: var(--jts-text-sm);
+  font-weight: 600;
+  color: var(--jts-muted);
+  flex-shrink: 0;
+}
+
+.jts-contact-value {
+  font-size: var(--jts-text-body);
+  font-weight: 700;
+  color: inherit;
+  text-align: right;
+  overflow-wrap: anywhere;
+}
+
+.jts-address-panel {
+  min-width: 0;
+  background-color: var(--jts-cobalt);
+  color: var(--jts-cream);
+  border-top: 6px solid var(--jts-vermilion);
+  border-radius: 6px;
+  padding: clamp(1.75rem, 3.5vw, 2.5rem);
+}
+
+.jts-address {
+  font-style: normal;
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+  margin-bottom: 1.25rem;
+}
+
+.jts-address-name {
+  font-family: var(--jts-display);
+  font-size: var(--jts-text-body);
+  font-weight: 800;
+  color: var(--jts-cream);
+  margin-bottom: 0.35rem;
+}
+
+.jts-address span {
+  font-size: var(--jts-text-body);
+  color: rgba(255, 250, 241, 0.9);
+}
+
+.jts-address-note {
+  font-size: var(--jts-text-sm);
+  color: rgba(255, 250, 241, 0.8);
+  margin: 0 0 1.75rem;
+  max-width: 36ch;
+}
+
+/* Business footer */
+.jts-footer {
+  background-color: var(--jts-cobalt-deep);
+  color: rgba(255, 250, 241, 0.84);
+  padding-block: 2.25rem;
+  border-top: 1px solid rgba(255, 250, 241, 0.14);
+}
+
+.jts-footer-inner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem 2rem;
+}
+
+.jts-footer-brand {
+  font-size: var(--jts-text-sm);
+  margin: 0;
+}
+
+.jts-footer-brand strong {
+  color: var(--jts-cream);
+  font-weight: 700;
+}
+
+.jts-footer-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem 1.5rem;
+}
+
+.jts-footer-links a {
+  font-size: var(--jts-text-sm);
+  font-weight: 500;
+  color: var(--jts-cream);
+  text-decoration: none;
+  transition: color 160ms var(--jts-ease);
+}
+
+.jts-footer-links a:hover {
+  color: #ffb8a8;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+/* Responsive adjustments */
+@media (max-width: 960px) {
+  .jts-aisle-stage,
+  .jts-costumes-grid,
+  .jts-visit-grid {
     grid-template-columns: minmax(0, 1fr);
-    gap: 2rem;
+    gap: 2.5rem;
   }
-  .jts-promenade-card {
-    padding: 1.5rem;
+
+  .jts-tabs {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    width: 100%;
   }
-  .jts-store-address {
-    padding: 1.25rem;
-    min-width: 0;
+
+  .jts-tab {
+    border-right: 1px solid rgba(15, 37, 82, 0.18);
+    border-bottom: 1px solid rgba(15, 37, 82, 0.18);
+    padding: 0.8rem 0.9rem;
+    white-space: normal;
   }
-  .jts-visit-pill {
-    flex-wrap: wrap;
-    gap: 0.4rem;
+
+  .jts-tab:nth-child(2n) {
+    border-right: 0;
   }
-  .jts-showcase-split--reverse {
-    direction: ltr;
+
+  .jts-tab:nth-last-child(-n + 2) {
+    border-bottom: 0;
   }
-  .jts-front-nav {
+
+  .jts-poster-frame--cobalt .jts-frame-img {
+    box-shadow: 8px 8px 0 var(--jts-cobalt);
+  }
+
+  .jts-poster-frame--vermilion .jts-frame-img {
+    box-shadow: 8px 8px 0 var(--jts-vermilion);
+  }
+}
+
+@media (max-width: 820px) {
+  .jts-nav {
     display: none;
+  }
+
+  .jts-index-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (max-width: 520px) {
+  body.concept-joke-and-toy-shop {
+    --jts-header-h: 68px;
+  }
+
+  .jts-header-inner {
+    gap: 0.75rem;
+  }
+
+  .jts-brand {
+    font-size: 1.15rem;
+  }
+
+  .jts-header-call {
+    padding: 0.4rem 0.7rem;
+  }
+
+  .jts-hero {
+    min-height: clamp(580px, 84dvh, 760px);
+  }
+
+  .jts-hero h1 {
+    font-size: clamp(2.25rem, 10vw, 3rem);
+  }
+
+  .jts-contact-row {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.25rem;
+  }
+
+  .jts-contact-value {
+    text-align: left;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .jts-header,
+  .jts-nav a,
+  .jts-header-call,
+  .jts-btn-primary,
+  .jts-btn-teal,
+  .jts-inline-link,
+  .jts-tab,
+  .jts-contact-row,
+  .jts-footer-links a {
+    transition: none;
+  }
+
+  .jts-btn-primary:hover,
+  .jts-btn-teal:hover {
+    transform: none;
   }
 }

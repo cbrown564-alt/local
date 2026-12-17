@@ -2,11 +2,11 @@
 import "../../site/styles/global.css";
 import "./styles.css";
 import ConceptLayout from "../_shell/ConceptLayout.astro";
-import CourtPlate from "./CourtPlate.astro";
+import ResponsiveImage from "../../site/components/ResponsiveImage.astro";
 
-/* Newcastle Tennis Club — established community sports club at Bryansford Grove since the 1950s.
-   Bryansford Grove, Newcastle, BT33 0DP.
-   Four all-weather floodlit polytop courts under the Mournes. */
+/* Newcastle Tennis Club: volunteer-run community lawn tennis club at Bryansford Grove since the 1950s.
+   Bryansford Grove, Newcastle, County Down, BT33 0DP.
+   Four all-weather floodlit polytop courts set beneath the Mourne Mountains. */
 
 const email = "info@newcastletennisclubni.com";
 const mailto = `mailto:${email}`;
@@ -18,195 +18,474 @@ const centreHref = "tel:+44331374026";
 const maps =
   "https://www.google.com/maps/search/?api=1&query=Bryansford+Grove+Newcastle+BT33+0DP";
 const fontHref =
-  "https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Sora:wght@400;500;600;700&display=swap";
+  "https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&display=swap";
 
-const membershipBands = [
-  { band: "Senior Member", price: "£80 / year", note: "Full court access, social club nights, league eligibility" },
-  { band: "Junior & Student", price: "£40 / year", note: "Ages under 18 or full-time students, junior coaching access" },
-  { band: "Family Package", price: "£170 / year", note: "Two adults and all children under 18 in one household" },
+const sessions = [
+  {
+    id: "adult-play",
+    tabLabel: "Adult club night",
+    title: "Adult club play",
+    schedule: "Mondays, 19:00 to 21:00",
+    eligibility: "Adults only, all members welcome, running all year round",
+    summary:
+      "Senior club night brings members together on the courts every Monday evening throughout the year. Newcomers are welcome to come along for a trial session before deciding to join.",
+  },
+  {
+    id: "junior-coaching",
+    tabLabel: "Junior Saturdays",
+    title: "Junior coaching",
+    schedule: "Saturdays",
+    eligibility: "Ages 4 to 18, from beginners to league and tournament players",
+    summary:
+      "Saturday coaching classes welcome young players at every stage, from first-time beginners to juniors competing in leagues and tournaments. Ask head coach Sam Clegg which class fits best.",
+  },
+  {
+    id: "adult-coaching",
+    tabLabel: "Adult coaching",
+    title: "Adult group coaching",
+    schedule: "Wednesdays (beginners) and Thursdays (all abilities), 20:00 to 21:00",
+    eligibility: "£7 a session, sign up on WhatsApp or with Sam",
+    summary:
+      "Midweek evening group sessions separate Wednesday beginners from Thursday mixed-ability play under the floodlights, keeping structured coaching practical and affordable.",
+  },
+  {
+    id: "district-leagues",
+    tabLabel: "District leagues",
+    title: "Belfast & District Leagues",
+    schedule: "Entered every year",
+    eligibility: "Junior and senior teams",
+    summary:
+      "Newcastle Tennis Club enters several junior and senior teams into the Belfast & District Leagues each season. Ask the club or Sam if you would like to play for a team.",
+  },
 ];
 
-const clubSessions = [
+const membershipTiers = [
   {
-    day: "Mondays 19:00–21:00",
-    title: "Adult Club Play",
-    desc: "Senior club night, all year round. All members welcome; adults only.",
+    id: "senior",
+    name: "Senior Member",
+    price: 80,
+    note: "Full court access, social club nights, and league eligibility.",
   },
   {
-    day: "Saturdays",
-    title: "Junior Coaching",
-    desc: "Classes for ages 4–18, from beginners to juniors who play leagues and tournaments. Ask Sam which class fits.",
+    id: "junior-student",
+    name: "Junior & Student",
+    price: 40,
+    note: "Ages under 18 or full-time students, with junior coaching access.",
   },
   {
-    day: "Every year",
-    title: "Belfast & District Leagues",
-    desc: "Several junior and senior teams entered each year. Ask if you'd like to play for the club.",
-  },
-  {
-    day: "Wed & Thu Evenings",
-    title: "Adult Group Coaching",
-    desc: "Beginners on Wednesdays, all abilities on Thursdays, 20:00–21:00. £7 a session; sign up on WhatsApp or with Sam.",
+    id: "family",
+    name: "Family Package",
+    price: 170,
+    note: "Two adults and all children under 18 in one household.",
   },
 ];
 ---
 
 <ConceptLayout
-  title={"Newcastle Tennis Club — independent concept"}
+  title="Newcastle Tennis Club | Independent concept"
   slug="newcastle-tennis-club"
   bodyClass="concept-page concept-newcastle-tennis-club"
   lang="en-GB"
   businessName="Newcastle Tennis Club"
   town="Newcastle"
   fontHref={fontHref}
-  bannerNote="The court plate is a drawing."
+  bannerNote="Illustrative court, rally, and pavilion imagery."
 >
-  <div class="ntc-strip">
-    <span>Bryansford Grove, Newcastle · BT33 0DP · Established in the 1950s</span>
-    <span class="ntc-strip-r"><a href={mailto}>{email}</a></span>
+  <div class="ntc-opening">
+    <header class="ntc-header">
+      <div class="ntc-wrap ntc-header-inner">
+        <a class="ntc-brand" href="/concepts/newcastle-tennis-club/">
+          Newcastle Tennis Club
+        </a>
+        <nav class="ntc-nav" aria-label="Primary navigation">
+          <a href="#sessions">Sessions</a>
+          <a href="#courts">The courts</a>
+          <a href="#membership">Membership</a>
+          <a href="#location">Find us</a>
+        </nav>
+      </div>
+    </header>
+
+    <section class="ntc-hero" aria-labelledby="ntc-hero-title">
+      <ResponsiveImage
+        src="/media/concepts/newcastle-tennis-club/newcastle-tennis-hero-courts.jpg"
+        alt="Floodlit green all-weather polytop tennis courts at dusk with the Mourne Mountains rising behind the trees"
+        width={1600}
+        height={900}
+        loading="eager"
+        sizes="100vw"
+        pictureClass="ntc-hero-picture"
+        class="ntc-hero-img"
+      />
+      <div class="ntc-wrap ntc-hero-inner">
+        <div class="ntc-hero-copy">
+          <h1 id="ntc-hero-title">
+            Play tennis under the<br /><mark>Mourne skyline</mark>
+          </h1>
+          <p class="ntc-hero-lead">
+            Four floodlit all-weather courts at Bryansford Grove in Newcastle. Volunteer-run since the 1950s, with fees kept low for everyone.
+          </p>
+          <a class="ntc-cta" href="#membership">Explore 2026 to 2027 membership</a>
+        </div>
+      </div>
+    </section>
   </div>
 
-  <header class="ntc-header">
-    <a class="ntc-brand" href="/concepts/newcastle-tennis-club/">
-      <span class="ntc-brand-mark" aria-hidden="true">
-        <svg width="40" height="40" viewBox="0 0 44 44" fill="none">
-          <rect width="44" height="44" rx="4" fill="#163528"/>
-          <rect x="6" y="8" width="32" height="28" rx="2" fill="none" stroke="#c8e07a" stroke-width="1.4"/>
-          <path d="M6 22h32M22 8v28" stroke="#c8e07a" stroke-width="1.2" opacity="0.85"/>
-          <circle cx="22" cy="22" r="3.2" fill="none" stroke="#f3f6e8" stroke-width="1.3"/>
-          <path d="M10 12h6M28 32h6" stroke="#8bbf5a" stroke-width="1.5"/>
-        </svg>
-      </span>
-      <span class="ntc-brand-text">
-        <span class="ntc-brand-name">Newcastle Tennis Club</span>
-        <span class="ntc-brand-sub">Bryansford Grove · 4 Floodlit Courts</span>
-      </span>
-    </a>
-    <nav class="ntc-nav" aria-label="Concept navigation">
-      <a href="#courts">The Courts</a>
-      <a href="#sessions">Club Sessions</a>
-      <a href="#membership">Membership</a>
-      <a href="#location">Find Us</a>
-    </nav>
-    <a class="ntc-join-nav" href="#membership">Join the Club</a>
-  </header>
-
   <main class="ntc-main">
-    <section class="ntc-hero" aria-labelledby="ntc-name">
-      <div class="ntc-hero-content">
-        <span class="ntc-kicker">Lawn Tennis · Bryansford Grove</span>
-        <h1 id="ntc-name">Newcastle Tennis Club</h1>
-        <p class="ntc-hero-location">Bryansford Grove · Newcastle · BT33 0DP</p>
-        <p class="ntc-hero-say">Play tennis under the dramatic skyline of the Mourne Mountains.</p>
-        <p class="ntc-hero-lede">
-          Four polytop all-weather, floodlit courts, a volunteer-run club since the 1950s, and fees kept as low
-          as possible so money is no barrier to playing.
-        </p>
-        <div class="ntc-hero-actions">
-          <a class="ntc-btn ntc-btn--primary" href="#membership">View 2026–27 Membership</a>
-          <a class="ntc-btn ntc-btn--outline" href={mailto}>Email Club Secretary</a>
+    <section class="ntc-section ntc-sessions" id="sessions" aria-labelledby="ntc-sessions-title">
+      <div class="ntc-wrap">
+        <div class="ntc-section-head">
+          <h2 id="ntc-sessions-title">Weekly play, coaching, and leagues</h2>
+          <p class="ntc-section-intro">
+            Friendly social evenings, Saturday junior classes, and competitive league teams run on court throughout the year.
+          </p>
         </div>
-      </div>
 
-      <div class="ntc-hero-visual">
-        <CourtPlate headingId="ntc-name" />
+        <div class="ntc-sessions-layout">
+          <div class="ntc-timetable">
+            <div class="ntc-tabs" role="tablist" aria-label="Club sessions and coaching">
+              {sessions.map((session, index) => (
+                <button
+                  type="button"
+                  role="tab"
+                  id={`ntc-tab-${session.id}`}
+                  class="ntc-tab"
+                  aria-selected={index === 0 ? "true" : "false"}
+                  aria-controls={`ntc-panel-${session.id}`}
+                  tabindex={index === 0 ? "0" : "-1"}
+                  data-ntc-tab={session.id}
+                >
+                  {session.tabLabel}
+                </button>
+              ))}
+            </div>
+
+            <div class="ntc-panels">
+              {sessions.map((session, index) => (
+                <div
+                  role="tabpanel"
+                  id={`ntc-panel-${session.id}`}
+                  aria-labelledby={`ntc-tab-${session.id}`}
+                  class="ntc-panel"
+                  hidden={index !== 0}
+                  data-ntc-panel={session.id}
+                >
+                  <h3>{session.title}</h3>
+                  <dl class="ntc-spec-list">
+                    <div class="ntc-spec-row">
+                      <dt>When</dt>
+                      <dd class="ntc-tabular">{session.schedule}</dd>
+                    </div>
+                    <div class="ntc-spec-row">
+                      <dt>Details</dt>
+                      <dd class="ntc-tabular">{session.eligibility}</dd>
+                    </div>
+                  </dl>
+                  <p class="ntc-panel-summary">{session.summary}</p>
+                </div>
+              ))}
+            </div>
+
+            <div class="ntc-coach-block">
+              <h3>Head coach Sam Clegg</h3>
+              <p>
+                Sam Clegg has been head coach at the club since October 2015. If you have not been before, <a href={mailto}>check with us</a> that a session is running.
+              </p>
+              <p>
+                We cannot book courts for non-members, but the Council can at certain times. Ring the Newcastle Centre on <a href={centreHref} class="ntc-tabular">{centreTel}</a>.
+              </p>
+            </div>
+          </div>
+
+          <figure class="ntc-media-frame">
+            <ResponsiveImage
+              src="/media/concepts/newcastle-tennis-club/newcastle-tennis-rally.jpg"
+              alt="Dark green tennis racket and three optic-yellow tennis balls resting beside a white court line in evening sun"
+              width={1400}
+              height={933}
+              loading="lazy"
+              sizes="(max-width: 920px) 100vw, 46vw"
+              class="ntc-media-img"
+            />
+            <figcaption class="ntc-caption">
+              Monday club play, midweek adult coaching, and Saturday junior sessions run across all four courts.
+            </figcaption>
+          </figure>
+        </div>
       </div>
     </section>
 
-    <section class="ntc-facilities-section" id="courts" aria-labelledby="ntc-courts-title">
-      <div class="ntc-section-header">
-        <span class="ntc-kicker">Our Facilities</span>
-        <h2 id="ntc-courts-title">Four Floodlit Polytop Courts</h2>
-        <p class="ntc-section-lede">
-          Members play all year. Lights run Monday to Friday, 7–9.30pm, on request to a key holder.
-        </p>
-      </div>
+    <section class="ntc-section ntc-facilities" id="courts" aria-labelledby="ntc-courts-title">
+      <div class="ntc-wrap ntc-facilities-layout">
+        <figure class="ntc-media-frame ntc-media-frame--dark">
+          <ResponsiveImage
+            src="/media/concepts/newcastle-tennis-club/newcastle-tennis-pavilion.jpg"
+            alt="View from the dark green timber veranda and benches of The Pavilion across the tennis courts toward the Mourne Mountains"
+            width={1400}
+            height={933}
+            loading="lazy"
+            sizes="(max-width: 920px) 100vw, 54vw"
+            class="ntc-media-img"
+          />
+          <figcaption class="ntc-caption ntc-caption--dark">
+            The Pavilion veranda overlooking the four polytop courts at Bryansford Grove.
+          </figcaption>
+        </figure>
 
-      <div class="ntc-facilities-grid">
-        <div class="ntc-facility-card">
-          <h3>All-Weather Polytop Surface</h3>
-          <p>Four polytop courts, set against the backdrop of the Mourne Mountains.</p>
-        </div>
-        <div class="ntc-facility-card">
-          <h3>Full Court Floodlighting</h3>
-          <p>Ask in writing or on the club WhatsApp at least 24 hours ahead, and a key holder will switch them on.</p>
-        </div>
-        <div class="ntc-facility-card">
-          <h3>The Pavilion</h3>
-          <p>The Pavilion has a club room, toilets and changing facilities for visiting teams.</p>
-        </div>
-      </div>
-    </section>
-
-    <section class="ntc-sessions-section" id="sessions" aria-labelledby="ntc-sessions-title">
-      <div class="ntc-section-header">
-        <span class="ntc-kicker">Weekly Timetable</span>
-        <h2 id="ntc-sessions-title">Club Nights, Match Play &amp; Coaching</h2>
-        <p class="ntc-section-lede">
-          A welcoming mix of friendly social play, structured skills coaching, and inter-club competition.
-        </p>
-      </div>
-
-      <div class="ntc-sessions-grid" role="list">
-        {clubSessions.map((s) => (
-          <article class="ntc-session-card" role="listitem">
-            <span class="ntc-session-day">{s.day}</span>
-            <h3>{s.title}</h3>
-            <p>{s.desc}</p>
-          </article>
-        ))}
-      </div>
-
-      <div class="ntc-coaching-callout">
-        <p>
-          Our coach is <strong>Sam Clegg</strong>, head coach here since October 2015. If you haven't been before, <a href={mailto}>check with us</a> that a session is running.
-          We can't book courts for non-members, but the Council can at certain times: ring the Newcastle Centre on <a href={centreHref}>{centreTel}</a>.
-        </p>
-      </div>
-    </section>
-
-    <section class="ntc-membership-section" id="membership" aria-labelledby="ntc-membership-title">
-      <div class="ntc-membership-card">
-        <div class="ntc-membership-info">
-          <span class="ntc-kicker">Membership Tiers</span>
-          <h2 id="ntc-membership-title">2026–27 Annual Subscription</h2>
-          <p>
-            The club membership season runs from 1 April to 31 March. New members are warmly invited to come along
-            for a trial club session before deciding to join. Member court keys are available for a £20 deposit.
+        <div class="ntc-facilities-copy">
+          <h2 id="ntc-courts-title">All-weather courts and evening lights</h2>
+          <p class="ntc-facilities-intro">
+            Set beneath the Mourne Mountains, our grounds stay open to members throughout the year with floodlights on weekday evenings.
           </p>
 
-          <div class="ntc-pricing-table">
-            {membershipBands.map((band) => (
-              <div class="ntc-pricing-row">
-                <div class="ntc-pricing-name">
-                  <strong>{band.band}</strong>
-                  <span>{band.note}</span>
-                </div>
-                <div class="ntc-pricing-amount">{band.price}</div>
-              </div>
-            ))}
-          </div>
+          <ul class="ntc-facility-list">
+            <li>
+              <h3>Four all-weather polytop courts</h3>
+              <p>
+                Four polytop courts beneath the Mourne skyline let members rally and play matches across every season.
+              </p>
+            </li>
+            <li>
+              <h3>Weekday floodlighting on request</h3>
+              <p>
+                Lights run Monday to Friday from <span class="ntc-tabular">7pm to 9.30pm</span> on request to a key holder. Ask in writing or via the club WhatsApp at least 24 hours ahead and a key holder will switch them on.
+              </p>
+            </li>
+            <li>
+              <h3>The Pavilion</h3>
+              <p>
+                The Pavilion provides a club room, toilets, and changing facilities for members and visiting teams.
+              </p>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </section>
 
-          <div class="ntc-membership-actions">
-            <a class="ntc-btn ntc-btn--primary" href={site} rel="noopener noreferrer">Register via Clubforce</a>
-            <a class="ntc-btn ntc-btn--outline" href={mailto}>Email info@newcastletennisclubni.com</a>
-          </div>
+    <section class="ntc-section ntc-membership" id="membership" aria-labelledby="ntc-membership-title">
+      <div class="ntc-wrap">
+        <div class="ntc-section-head">
+          <h2 id="ntc-membership-title">2026 to 2027 annual membership</h2>
+          <p class="ntc-section-intro">
+            Our membership year runs from 1 April to 31 March, with fees kept as low as possible so cost is no barrier to playing. Newcomers are welcome to come along for a trial club session before joining.
+          </p>
         </div>
 
-        <address class="ntc-location-box" id="location">
-          <strong>Newcastle Tennis Club</strong>
-          <span>Bryansford Grove</span>
-          <span>Newcastle, County Down</span>
-          <span>BT33 0DP</span>
-          <a class="ntc-address-link" href={mailto}>{email}</a>
-          <a class="ntc-address-link" href={mailtoAlt}>{emailAlt}</a>
-          <a class="ntc-map-btn" href={maps} rel="noopener noreferrer">View on Google Maps</a>
-        </address>
+        <div class="ntc-membership-layout">
+          <div class="ntc-planner" data-ntc-planner>
+            <fieldset class="ntc-fieldset">
+              <legend class="ntc-control-label">Choose a membership tier</legend>
+              <div class="ntc-tier-group">
+                {membershipTiers.map((tier, index) => (
+                  <label class="ntc-tier-option">
+                    <input
+                      type="radio"
+                      name="ntc-tier"
+                      value={tier.id}
+                      class="ntc-tier-input"
+                      checked={index === 0}
+                      data-tier-name={tier.name}
+                      data-tier-price={tier.price}
+                      data-tier-note={tier.note}
+                    />
+                    <span class="ntc-tier-face">
+                      <span class="ntc-tier-name">{tier.name}</span>
+                      <span class="ntc-tier-price ntc-tabular">£{tier.price} / year</span>
+                    </span>
+                  </label>
+                ))}
+              </div>
+            </fieldset>
+
+            <p class="ntc-tier-note" data-ntc-tier-note>
+              {membershipTiers[0].note}
+            </p>
+
+            <label class="ntc-key-toggle" for="ntc-key-deposit">
+              <input
+                type="checkbox"
+                id="ntc-key-deposit"
+                class="ntc-key-input"
+                data-ntc-key-deposit
+              />
+              <span class="ntc-key-box" aria-hidden="true"></span>
+              <span class="ntc-key-copy">
+                <span class="ntc-key-title">Add member court key deposit</span>
+                <span class="ntc-key-detail">Member court keys are available for a £20 deposit.</span>
+              </span>
+              <span class="ntc-key-price ntc-tabular">+£20</span>
+            </label>
+
+            <div class="ntc-summary" aria-live="polite">
+              <div class="ntc-summary-meta">
+                <p class="ntc-summary-breakdown" data-ntc-breakdown>
+                  Senior Member (£80)
+                </p>
+                <p class="ntc-summary-season">Season runs 1 April to 31 March</p>
+              </div>
+              <p class="ntc-summary-total ntc-tabular" data-ntc-total>£80</p>
+            </div>
+
+            <div class="ntc-planner-action">
+              <a class="ntc-cta ntc-cta--dark" href={site} rel="noopener noreferrer">
+                Register via Clubforce
+              </a>
+            </div>
+          </div>
+
+          <aside class="ntc-location" id="location" aria-labelledby="ntc-location-title">
+            <h3 id="ntc-location-title">Find us at Bryansford Grove</h3>
+            <address class="ntc-address">
+              <span>Newcastle Tennis Club</span>
+              <span>Bryansford Grove</span>
+              <span>Newcastle, County Down</span>
+              <span class="ntc-tabular">BT33 0DP</span>
+            </address>
+
+            <dl class="ntc-contact-list">
+              <div class="ntc-contact-row">
+                <dt>Club email</dt>
+                <dd><a href={mailto}>{email}</a></dd>
+              </div>
+              <div class="ntc-contact-row">
+                <dt>Alternative email</dt>
+                <dd><a href={mailtoAlt}>{emailAlt}</a></dd>
+              </div>
+              <div class="ntc-contact-row">
+                <dt>Non-member Council bookings</dt>
+                <dd>
+                  Newcastle Centre: <a href={centreHref} class="ntc-tabular">{centreTel}</a>
+                </dd>
+              </div>
+              <div class="ntc-contact-row">
+                <dt>Directions</dt>
+                <dd>
+                  <a href={maps} rel="noopener noreferrer">Open Bryansford Grove in Google Maps</a>
+                </dd>
+              </div>
+            </dl>
+          </aside>
+        </div>
       </div>
     </section>
   </main>
 
   <footer class="ntc-footer">
-    <p class="ntc-footer-name">Newcastle Tennis Club</p>
-    <p>Bryansford Grove, Newcastle · Lawn Tennis &amp; Floodlit Courts · Est. 1950s</p>
+    <div class="ntc-wrap ntc-footer-inner">
+      <div class="ntc-footer-brand">
+        <p class="ntc-footer-name">Newcastle Tennis Club</p>
+        <p class="ntc-footer-meta">
+          Bryansford Grove, Newcastle, BT33 0DP. Volunteer-run community lawn tennis club since the 1950s.
+        </p>
+      </div>
+      <div class="ntc-footer-links">
+        <a href="#sessions">Sessions</a>
+        <a href="#courts">The courts</a>
+        <a href="#membership">Membership</a>
+        <a href={site} rel="noopener noreferrer">Clubforce</a>
+      </div>
+    </div>
   </footer>
 </ConceptLayout>
+
+<script>
+  const initNewcastleTennis = () => {
+    const tabs = Array.from(
+      document.querySelectorAll<HTMLButtonElement>("[data-ntc-tab]"),
+    );
+    const panels = Array.from(
+      document.querySelectorAll<HTMLElement>("[data-ntc-panel]"),
+    );
+
+    const activateTab = (targetId: string, shouldFocus = false) => {
+      tabs.forEach((tab) => {
+        const isSelected = tab.dataset.ntcTab === targetId;
+        tab.setAttribute("aria-selected", isSelected ? "true" : "false");
+        tab.tabIndex = isSelected ? 0 : -1;
+        if (isSelected && shouldFocus) {
+          tab.focus();
+        }
+      });
+
+      panels.forEach((panel) => {
+        const isMatch = panel.dataset.ntcPanel === targetId;
+        panel.hidden = !isMatch;
+      });
+    };
+
+    tabs.forEach((tab, index) => {
+      tab.addEventListener("click", () => {
+        const id = tab.dataset.ntcTab;
+        if (id) activateTab(id, false);
+      });
+
+      tab.addEventListener("keydown", (event) => {
+        let nextIndex = -1;
+        if (event.key === "ArrowRight") {
+          nextIndex = (index + 1) % tabs.length;
+        } else if (event.key === "ArrowLeft") {
+          nextIndex = (index - 1 + tabs.length) % tabs.length;
+        } else if (event.key === "Home") {
+          nextIndex = 0;
+        } else if (event.key === "End") {
+          nextIndex = tabs.length - 1;
+        }
+
+        if (nextIndex !== -1) {
+          event.preventDefault();
+          const nextId = tabs[nextIndex]?.dataset.ntcTab;
+          if (nextId) activateTab(nextId, true);
+        }
+      });
+    });
+
+    const planner = document.querySelector<HTMLElement>("[data-ntc-planner]");
+    if (planner) {
+      const radios = Array.from(
+        planner.querySelectorAll<HTMLInputElement>('input[name="ntc-tier"]'),
+      );
+      const keyCheckbox = planner.querySelector<HTMLInputElement>(
+        "[data-ntc-key-deposit]",
+      );
+      const noteEl = planner.querySelector<HTMLElement>("[data-ntc-tier-note]");
+      const breakdownEl = planner.querySelector<HTMLElement>("[data-ntc-breakdown]");
+      const totalEl = planner.querySelector<HTMLElement>("[data-ntc-total]");
+
+      const updateMembershipTotal = () => {
+        const activeRadio = radios.find((radio) => radio.checked) ?? radios[0];
+        if (!activeRadio) return;
+
+        const name = activeRadio.dataset.tierName ?? "Senior Member";
+        const basePrice = Number(activeRadio.dataset.tierPrice ?? 80);
+        const note = activeRadio.dataset.tierNote ?? "";
+        const includeKey = Boolean(keyCheckbox?.checked);
+        const keyFee = includeKey ? 20 : 0;
+        const total = basePrice + keyFee;
+
+        if (noteEl) {
+          noteEl.textContent = note;
+        }
+        if (breakdownEl) {
+          breakdownEl.textContent = includeKey
+            ? `${name} (£${basePrice}) + court key deposit (£20)`
+            : `${name} (£${basePrice})`;
+        }
+        if (totalEl) {
+          totalEl.textContent = `£${total}`;
+        }
+      };
+
+      radios.forEach((radio) => {
+        radio.addEventListener("change", updateMembershipTotal);
+      });
+      keyCheckbox?.addEventListener("change", updateMembershipTotal);
+      updateMembershipTotal();
+    }
+  };
+
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", initNewcastleTennis);
+  } else {
+    initNewcastleTennis();
+  }
+</script>

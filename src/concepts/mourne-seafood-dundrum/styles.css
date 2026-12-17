@@ -1,461 +1,791 @@
-/* Mourne Seafood Dundrum — Coastal tidal slate, oyster grey, sea spray, and brass.
-   Literata + Red Hat Text. Fresh, salty, authentic village seafood bar. */
+/* Mourne Seafood Bar Dundrum — Salt-washed oyster bar & vermilion lobster dusk.
+   Outfit (display) + Work Sans (body, tabular numerals).
+   Strict 3-size body scale below hero (--ms-text-heading, --ms-text-body, --ms-text-sm). */
 
 body.concept-mourne-seafood-dundrum {
-  --ms-bay: #0f2a32;
-  --ms-bay-deep: #091c22;
-  --ms-slate: #24434d;
-  --ms-tide: #5b8796;
-  --ms-gold: #c4a060;
-  --ms-paper: #f4f2ee;
-  --ms-card-bg: #ffffff;
-  --ms-ink: #102127;
-  --ms-ink-soft: #4e5f66;
-  --ms-rule: #dbe2e4;
-  --ms-serif: "Literata", Georgia, "Times New Roman", serif;
-  --ms-sans: "Red Hat Text", "Segoe UI", sans-serif;
-  --concept-accent: var(--ms-bay);
-  --concept-focus: var(--ms-gold);
+  --ms-indigo: #0e222b;
+  --ms-slate: #17323e;
+  --ms-chalk: #f7f7f3;
+  --ms-surface: #ffffff;
+  --ms-ink: #102028;
+  --ms-muted: #49606a;
+  --ms-vermilion: #c7432a;
+  --ms-vermilion-deep: #ab3721;
+  --ms-rule: #d5dde0;
+  --ms-rule-dark: rgba(247, 247, 243, 0.16);
+
+  --ms-display: "Outfit", system-ui, -apple-system, sans-serif;
+  --ms-body: "Work Sans", system-ui, -apple-system, sans-serif;
+
+  /* Strict 3-size body scale (hero H1 & navbar wordmark exempt) */
+  --ms-text-heading: clamp(1.85rem, 3.2vw, 2.75rem);
+  --ms-text-body: 1.0625rem;
+  --ms-text-sm: 0.875rem;
+
+  --ms-max: 1240px;
+  --ms-gutter: clamp(20px, 4.5vw, 56px);
+  --ms-ease: cubic-bezier(0.22, 1, 0.36, 1);
+
+  /* Shared concept shell & LocalAreaMap theme bindings */
+  --concept-accent: var(--ms-vermilion);
+  --concept-focus: var(--ms-vermilion);
+  --cp-panel: var(--ms-surface);
+  --cp-panel-border: var(--ms-rule);
+  --cp-ink: var(--ms-ink);
+  --cp-muted: var(--ms-muted);
+  --cp-accent: var(--ms-vermilion);
+  --cp-accent-ink: #ffffff;
+  --cp-radius: 4px;
+  --cp-font: var(--ms-body);
+  --cp-display: var(--ms-display);
 
   margin: 0;
-  background-color: var(--ms-paper);
+  background-color: var(--ms-chalk);
   color: var(--ms-ink);
-  font-family: var(--ms-sans);
+  font-family: var(--ms-body);
+  font-size: var(--ms-text-body);
+  line-height: 1.6;
   -webkit-font-smoothing: antialiased;
 }
 
-.ms-strip {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 12px;
-  flex-wrap: wrap;
-  padding: 10px clamp(16px, 4vw, 56px);
-  background: var(--ms-bay);
-  color: #ffffff;
-  font-size: 13px;
-  letter-spacing: 0.03em;
-  border-bottom: 2px solid var(--ms-gold);
+.ms-shell {
+  position: relative;
+  overflow-x: clip;
 }
 
-.ms-strip a {
-  color: #ffffff;
-  font-weight: 700;
-  text-decoration: underline;
-  text-underline-offset: 3px;
+.ms-wrap {
+  width: min(var(--ms-max), calc(100% - var(--ms-gutter) * 2));
+  margin-inline: auto;
 }
 
+.ms-tabular {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Borderless single-line header overlaid on hero (y = 0 of concept stage) */
 .ms-header {
+  display: block;
+  position: absolute;
+  inset: 0 0 auto 0;
+  z-index: 20;
+  padding-block: clamp(18px, 2.4vw, 28px);
+}
+
+.ms-header-inner {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 22px;
-  flex-wrap: wrap;
-  padding: 16px clamp(16px, 4vw, 56px);
-  border-bottom: 1px solid var(--ms-rule);
-  background: #ffffff;
+  gap: 24px;
 }
 
 .ms-brand {
-  display: flex;
-  align-items: center;
-  gap: 14px;
+  display: inline-flex;
+  align-items: baseline;
+  gap: 10px;
   text-decoration: none;
-  color: inherit;
+  color: #ffffff;
+  white-space: nowrap;
+  flex-shrink: 0;
 }
 
 .ms-brand-name {
-  display: block;
-  font-family: var(--ms-serif);
-  font-size: clamp(22px, 2.4vw, 28px);
-  font-weight: 700;
+  font-family: var(--ms-display);
+  font-size: clamp(1.2rem, 1.55vw, 1.4rem);
+  font-weight: 800;
+  letter-spacing: -0.025em;
   line-height: 1;
-  color: var(--ms-bay);
 }
 
-.ms-brand-sub {
-  display: block;
-  margin-top: 3px;
-  font-size: 11.5px;
-  font-weight: 700;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  color: var(--ms-ink-soft);
+.ms-brand-town {
+  font-family: var(--ms-body);
+  font-size: var(--ms-text-sm);
+  font-weight: 500;
+  color: rgba(247, 247, 243, 0.78);
 }
 
 .ms-nav {
   display: flex;
-  gap: clamp(14px, 2vw, 24px);
-  flex-wrap: wrap;
+  align-items: center;
+  gap: clamp(18px, 2.4vw, 32px);
 }
 
 .ms-nav a {
-  font-size: 14px;
-  font-weight: 600;
-  letter-spacing: 0.02em;
-  color: var(--ms-ink);
+  font-size: var(--ms-text-sm);
+  font-weight: 500;
+  color: rgba(247, 247, 243, 0.9);
   text-decoration: none;
-  padding-bottom: 3px;
+  padding-bottom: 4px;
   border-bottom: 2px solid transparent;
-  transition: border-color 0.15s;
+  white-space: nowrap;
+  transition: color 180ms var(--ms-ease), border-color 180ms var(--ms-ease);
 }
 
 .ms-nav a:hover,
 .ms-nav a:focus-visible {
-  border-bottom-color: var(--ms-tide);
-}
-
-.ms-reserve-btn {
-  display: inline-flex;
-  align-items: center;
-  padding: 10px 18px;
-  border-radius: 4px;
-  background: var(--ms-bay);
   color: #ffffff;
-  font-size: 13.5px;
-  font-weight: 700;
-  text-decoration: none;
-  transition: background 0.15s;
+  border-bottom-color: var(--ms-vermilion);
 }
 
-.ms-reserve-btn:hover {
-  background: var(--ms-bay-deep);
-}
-
-.ms-main {
-  padding-bottom: 72px;
-}
-
-/* Hero Section */
-.ms-hero {
-  display: grid;
-  grid-template-columns: minmax(0, 1.25fr) minmax(300px, 0.9fr);
-  gap: clamp(32px, 5vw, 64px);
-  padding: clamp(40px, 6vw, 76px) clamp(16px, 4vw, 56px);
-  background: #ffffff;
-  border-bottom: 1px solid var(--ms-rule);
-  align-items: center;
-}
-
-.ms-kicker {
-  display: inline-block;
-  margin-bottom: 10px;
-  font-size: 12px;
-  font-weight: 700;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
-  color: var(--ms-tide);
-}
-
-.ms-kicker--gold {
-  color: var(--ms-gold);
-}
-
-.ms-hero-copy h1 {
-  margin: 0 0 8px;
-  font-family: var(--ms-serif);
-  font-size: clamp(38px, 6vw, 64px);
-  font-weight: 700;
-  line-height: 1.05;
-  color: var(--ms-bay);
-}
-
-.ms-place-tag {
-  margin: 0 0 16px;
-  font-size: 14.5px;
+.ms-header-call {
+  font-size: var(--ms-text-sm);
   font-weight: 600;
-  color: var(--ms-ink-soft);
+  font-variant-numeric: tabular-nums;
+  color: #ffffff;
+  text-decoration: none;
+  white-space: nowrap;
+  padding: 9px 15px;
+  border: 1px solid rgba(247, 247, 243, 0.34);
+  border-radius: 4px;
+  background-color: rgba(14, 34, 43, 0.38);
+  transition: background-color 180ms var(--ms-ease), border-color 180ms var(--ms-ease);
 }
 
-.ms-say {
-  margin: 0 0 16px;
-  font-family: var(--ms-serif);
-  font-size: clamp(20px, 2.4vw, 26px);
-  font-style: italic;
-  line-height: 1.35;
-  color: var(--ms-slate);
+.ms-header-call:hover,
+.ms-header-call:focus-visible {
+  background-color: var(--ms-vermilion);
+  border-color: var(--ms-vermilion);
 }
 
-.ms-lede {
-  margin: 0 0 28px;
-  max-width: 38rem;
-  font-size: 16.5px;
-  line-height: 1.65;
-  color: var(--ms-ink-soft);
+/* Full-bleed photographic opening takeover */
+.ms-hero {
+  position: relative;
+  min-height: clamp(640px, 88dvh, 900px);
+  display: grid;
+  align-items: end;
+  background-color: var(--ms-indigo);
+  color: #ffffff;
+  overflow: hidden;
 }
 
-.ms-hero-actions {
+.ms-hero-media {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+}
+
+.ms-hero-picture {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.ms-hero-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 62% 50%;
+}
+
+.ms-hero-scrim {
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(
+      180deg,
+      rgba(14, 34, 43, 0.72) 0%,
+      rgba(14, 34, 43, 0.16) 26%,
+      rgba(14, 34, 43, 0.08) 60%,
+      rgba(14, 34, 43, 0.52) 100%
+    ),
+    linear-gradient(
+      98deg,
+      rgba(14, 34, 43, 0.9) 0%,
+      rgba(14, 34, 43, 0.74) 36%,
+      rgba(14, 34, 43, 0.22) 64%,
+      rgba(14, 34, 43, 0.05) 100%
+    );
+}
+
+.ms-hero-inner {
+  position: relative;
+  z-index: 2;
+  padding-top: clamp(120px, 16vh, 168px);
+  padding-bottom: clamp(56px, 9vh, 96px);
+}
+
+.ms-hero-copy {
+  max-width: 36rem;
+}
+
+.ms-hero h1 {
+  margin: 0 0 22px;
+  font-family: var(--ms-display);
+  font-size: clamp(2.45rem, 5.4vw, 4.75rem);
+  font-weight: 800;
+  line-height: 1.14;
+  letter-spacing: -0.035em;
+  color: #ffffff;
+}
+
+.ms-hero h1 mark {
+  display: inline;
+  background-color: var(--ms-vermilion);
+  color: #ffffff;
+  padding: 0.02em 0.22em 0.08em;
+  border-radius: 4px;
+  white-space: nowrap;
+  box-decoration-break: clone;
+  -webkit-box-decoration-break: clone;
+}
+
+.ms-hero-lead {
+  margin: 0 0 32px;
+  max-width: 46ch;
+  font-size: var(--ms-text-body);
+  line-height: 1.62;
+  color: rgba(247, 247, 243, 0.92);
+}
+
+.ms-hero-action {
   display: flex;
-  flex-wrap: wrap;
-  gap: 12px;
+  align-items: center;
 }
 
 .ms-btn {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  padding: 12px 22px;
-  font-size: 14px;
-  font-weight: 700;
+  min-height: 50px;
+  padding: 13px 26px;
   border-radius: 4px;
+  font-family: var(--ms-body);
+  font-size: var(--ms-text-body);
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
   text-decoration: none;
-  transition: all 0.15s;
+  border: 1px solid transparent;
+  transition:
+    background-color 180ms var(--ms-ease),
+    border-color 180ms var(--ms-ease),
+    transform 180ms var(--ms-ease);
 }
 
 .ms-btn--primary {
-  background: var(--ms-bay);
+  background-color: var(--ms-vermilion);
+  border-color: var(--ms-vermilion);
   color: #ffffff;
-  border: 1px solid var(--ms-bay);
 }
 
-.ms-btn--primary:hover {
-  background: var(--ms-bay-deep);
+.ms-btn--primary:hover,
+.ms-btn--primary:focus-visible {
+  background-color: var(--ms-vermilion-deep);
+  border-color: var(--ms-vermilion-deep);
+  transform: translateY(-1px);
 }
 
-.ms-btn--outline {
-  background: #ffffff;
-  color: var(--ms-bay);
-  border: 1px solid var(--ms-rule);
+/* Shared section rhythm */
+.ms-section {
+  padding-block: clamp(64px, 8.5vw, 112px);
 }
 
-.ms-btn--outline:hover {
-  border-color: var(--ms-bay);
-}
-
-.ms-hero-art {
-  text-align: center;
-}
-
-/* Catch Section */
-.ms-catch-section {
-  padding: clamp(44px, 6vw, 76px) clamp(16px, 4vw, 56px);
-  border-bottom: 1px solid var(--ms-rule);
-}
-
-.ms-section-head {
-  max-width: 44rem;
-  margin-bottom: 36px;
-}
-
-.ms-section-head h2,
-.ms-bay-info h2 {
-  margin: 0 0 12px;
-  font-family: var(--ms-serif);
-  font-size: clamp(28px, 4vw, 40px);
+.ms-section h2 {
+  margin: 0 0 18px;
+  font-family: var(--ms-display);
+  font-size: var(--ms-text-heading);
   font-weight: 700;
-  line-height: 1.15;
-  color: var(--ms-bay);
+  line-height: 1.1;
+  letter-spacing: -0.025em;
+  color: var(--ms-indigo);
 }
 
-.ms-section-intro {
+.ms-section :where(p) {
   margin: 0;
-  font-size: 16.5px;
-  line-height: 1.6;
-  color: var(--ms-ink-soft);
+  font-size: var(--ms-text-body);
+  line-height: 1.65;
+  max-width: 60ch;
+}
+
+/* Band 1: Daily Catch & Summer Lobster Night */
+.ms-catch {
+  background-color: var(--ms-chalk);
+  border-bottom: 1px solid var(--ms-rule);
 }
 
 .ms-catch-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-  gap: 24px;
+  grid-template-columns: minmax(0, 0.92fr) minmax(0, 1.08fr);
+  gap: clamp(32px, 5.5vw, 72px);
+  align-items: center;
 }
 
-.ms-catch-card {
-  background: #ffffff;
-  border: 1px solid var(--ms-rule);
-  padding: 28px;
-  border-radius: 4px;
-  border-top: 3px solid var(--ms-tide);
-  transition: transform 0.15s;
+.ms-catch-copy > p {
+  color: var(--ms-muted);
 }
 
-.ms-catch-card:hover {
-  transform: translateY(-2px);
+.ms-catch-list {
+  margin-top: 32px;
+  border-top: 1px solid var(--ms-rule);
 }
 
-.ms-origin-tag {
-  display: inline-block;
-  font-size: 11.5px;
+.ms-catch-item {
+  padding-block: 22px;
+  border-bottom: 1px solid var(--ms-rule);
+}
+
+.ms-catch-item--lobster {
+  border-left: 3px solid var(--ms-vermilion);
+  padding-left: 18px;
+}
+
+.ms-catch-item h3 {
+  margin: 0 0 8px;
+  font-family: var(--ms-display);
+  font-size: var(--ms-text-body);
   font-weight: 700;
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
-  color: var(--ms-gold);
-  margin-bottom: 8px;
+  line-height: 1.3;
+  letter-spacing: -0.01em;
+  color: var(--ms-indigo);
 }
 
-.ms-catch-card h3 {
-  margin: 0 0 10px;
-  font-family: var(--ms-serif);
-  font-size: 22px;
-  font-weight: 700;
-  color: var(--ms-bay);
+.ms-catch-item p {
+  color: var(--ms-muted);
 }
 
-.ms-catch-card p {
+.ms-catch-figure {
   margin: 0;
-  font-size: 15px;
-  line-height: 1.6;
-  color: var(--ms-ink-soft);
+  overflow: hidden;
+  border-radius: 4px;
+  background-color: var(--ms-indigo);
 }
 
-/* Hours Section */
-.ms-hours-section {
-  padding: clamp(48px, 7vw, 80px) clamp(16px, 4vw, 56px);
-  background: var(--ms-bay);
+.ms-catch-picture {
+  display: block;
+}
+
+.ms-catch-img {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 3 / 2;
+  object-fit: cover;
+}
+
+/* Band 2: Interactive Weekly Sittings Planner (Dark Dusk Stage) */
+.ms-sittings {
+  background-color: var(--ms-indigo);
+  color: var(--ms-chalk);
+}
+
+.ms-sittings h2 {
   color: #ffffff;
 }
 
-.ms-hours-wrapper {
-  max-width: 72rem;
-  margin: 0 auto;
+.ms-sittings-head {
+  margin-bottom: clamp(28px, 4vw, 44px);
 }
 
-.ms-hours-section .ms-section-head h2 {
-  color: #ffffff;
+.ms-sittings-head p {
+  color: rgba(247, 247, 243, 0.78);
 }
 
-.ms-hours-section .ms-section-intro {
-  color: rgba(255, 255, 255, 0.8);
-}
-
-.ms-hours-grid {
+.ms-sittings-layout {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
-  gap: 24px;
+  grid-template-columns: minmax(0, 1.08fr) minmax(0, 0.92fr);
+  gap: clamp(32px, 5vw, 64px);
+  align-items: start;
 }
 
-.ms-hour-card {
-  background: rgba(255, 255, 255, 0.07);
-  border: 1px solid rgba(255, 255, 255, 0.15);
-  padding: 28px;
+.ms-seg-track {
+  display: flex;
+  align-items: stretch;
+  background-color: var(--ms-slate);
+  border: 1px solid var(--ms-rule-dark);
+  border-radius: 4px;
+  padding: 4px;
+  gap: 4px;
+}
+
+.ms-seg-btn {
+  appearance: none;
+  flex: 1 1 auto;
+  border: 0;
+  border-radius: 3px;
+  background-color: transparent;
+  color: rgba(247, 247, 243, 0.84);
+  font-family: var(--ms-body);
+  font-size: var(--ms-text-sm);
+  font-weight: 600;
+  padding: 11px 10px;
+  cursor: pointer;
+  text-align: center;
+  white-space: nowrap;
+  transition:
+    background-color 180ms var(--ms-ease),
+    color 180ms var(--ms-ease);
+}
+
+.ms-seg-btn:hover {
+  color: #ffffff;
+  background-color: rgba(247, 247, 243, 0.08);
+}
+
+.ms-seg-btn.is-active {
+  background-color: var(--ms-vermilion);
+  color: #ffffff;
+}
+
+.ms-seg-btn:focus-visible {
+  outline: 2px solid #ffffff;
+  outline-offset: 2px;
+}
+
+.ms-sitting-panel {
+  margin-top: 20px;
+  padding: clamp(24px, 3vw, 34px);
+  background-color: var(--ms-slate);
+  border: 1px solid var(--ms-rule-dark);
   border-radius: 4px;
 }
 
-.ms-hour-period {
-  display: inline-block;
-  font-size: 11.5px;
-  font-weight: 700;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  color: var(--ms-gold);
-  margin-bottom: 10px;
+.ms-sitting-panel.is-updating {
+  animation: msPanelFade 200ms var(--ms-ease);
 }
 
-.ms-hour-card h3 {
+@keyframes msPanelFade {
+  from {
+    opacity: 0.65;
+    transform: translateY(4px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.ms-sitting-panel .ms-sitting-meta {
+  font-size: var(--ms-text-sm);
+  font-weight: 600;
+  color: rgba(247, 247, 243, 0.78);
   margin: 0 0 10px;
-  font-family: var(--ms-serif);
-  font-size: 21px;
+}
+
+.ms-sitting-panel .ms-sitting-hours {
+  font-family: var(--ms-display);
+  font-size: var(--ms-text-heading);
+  font-weight: 700;
+  line-height: 1.12;
+  letter-spacing: -0.02em;
+  font-variant-numeric: tabular-nums;
+  color: #ffffff;
+  margin: 0 0 14px;
+  max-width: none;
+}
+
+.ms-sitting-panel .ms-sitting-summary {
+  color: rgba(247, 247, 243, 0.88);
+  margin: 0 0 22px;
+}
+
+.ms-sitting-note {
+  padding-top: 18px;
+  border-top: 1px solid var(--ms-rule-dark);
+}
+
+.ms-sitting-note h3 {
+  margin: 0 0 6px;
+  font-family: var(--ms-display);
+  font-size: var(--ms-text-body);
   font-weight: 600;
   color: #ffffff;
 }
 
-.ms-hour-card p {
+.ms-sitting-note p {
+  font-size: var(--ms-text-sm);
+  line-height: 1.55;
+  color: rgba(247, 247, 243, 0.8);
+}
+
+.ms-week-list {
+  list-style: none;
+  margin: 22px 0 0;
+  padding: 0;
+  border-top: 1px solid var(--ms-rule-dark);
+}
+
+.ms-week-row {
+  border-bottom: 1px solid var(--ms-rule-dark);
+  border-left: 3px solid transparent;
+  transition: border-color 180ms var(--ms-ease), background-color 180ms var(--ms-ease);
+}
+
+.ms-week-row.is-active {
+  border-left-color: var(--ms-vermilion);
+  background-color: rgba(247, 247, 243, 0.05);
+}
+
+.ms-week-row-btn {
+  appearance: none;
+  width: 100%;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  padding: 13px 14px;
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 16px;
+  text-align: left;
+  cursor: pointer;
+  font-family: var(--ms-body);
+}
+
+.ms-week-row-btn:focus-visible {
+  outline: 2px solid #ffffff;
+  outline-offset: -2px;
+}
+
+.ms-week-day {
+  font-size: var(--ms-text-body);
+  font-weight: 600;
+  color: #ffffff;
+}
+
+.ms-week-hours {
+  font-size: var(--ms-text-sm);
+  font-variant-numeric: tabular-nums;
+  color: rgba(247, 247, 243, 0.82);
+  text-align: right;
+}
+
+.ms-dining-figure {
   margin: 0;
-  font-size: 15px;
-  line-height: 1.6;
-  color: rgba(255, 255, 255, 0.8);
-}
-
-/* Bay & Booking Section */
-.ms-bay-section {
-  padding: clamp(44px, 6vw, 76px) clamp(16px, 4vw, 56px);
-}
-
-.ms-bay-card {
-  display: grid;
-  grid-template-columns: minmax(0, 1.3fr) minmax(280px, 0.85fr);
-  gap: clamp(28px, 4vw, 56px);
-  background: #ffffff;
-  border: 1px solid var(--ms-rule);
-  padding: clamp(28px, 4vw, 44px);
+  overflow: hidden;
   border-radius: 4px;
+  border: 1px solid var(--ms-rule-dark);
+  background-color: var(--ms-slate);
 }
 
-.ms-bay-info p {
-  font-size: 16.5px;
-  line-height: 1.65;
-  color: var(--ms-ink-soft);
-  margin-bottom: 24px;
+.ms-dining-picture {
+  display: block;
 }
 
-.ms-bay-actions {
+.ms-dining-img {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 3 / 2;
+  object-fit: cover;
+}
+
+/* Band 3: 10 Main Street Reservations & Accommodation Next Door */
+.ms-visit {
+  background-color: var(--ms-chalk);
+  border-bottom: 1px solid var(--ms-rule);
+}
+
+.ms-visit-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+  gap: clamp(32px, 5.5vw, 72px);
+  align-items: start;
+}
+
+.ms-visit-story p {
+  color: var(--ms-muted);
+}
+
+.ms-visit-story p + p {
+  margin-top: 16px;
+}
+
+.ms-inline-link {
+  color: var(--ms-indigo);
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  transition: color 180ms var(--ms-ease);
+}
+
+.ms-inline-link:hover,
+.ms-inline-link:focus-visible {
+  color: var(--ms-vermilion);
+}
+
+.ms-visit-action {
+  margin-top: 28px;
+}
+
+.ms-directory {
+  font-style: normal;
+  border-top: 1px solid var(--ms-rule);
+}
+
+.ms-dir-row {
+  padding-block: 18px;
+  border-bottom: 1px solid var(--ms-rule);
+}
+
+.ms-dir-row h3 {
+  margin: 0 0 6px;
+  font-family: var(--ms-display);
+  font-size: var(--ms-text-sm);
+  font-weight: 700;
+  color: var(--ms-muted);
+}
+
+.ms-dir-row p {
+  color: var(--ms-ink);
+  font-weight: 500;
+}
+
+.ms-dir-link {
+  color: var(--ms-indigo);
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  transition: color 180ms var(--ms-ease);
+}
+
+.ms-dir-link:hover,
+.ms-dir-link:focus-visible {
+  color: var(--ms-vermilion);
+}
+
+.ms-dir-links {
   display: flex;
   flex-wrap: wrap;
-  gap: 12px;
+  gap: 8px 22px;
 }
 
-.ms-address-box {
-  font-style: normal;
-  display: flex;
-  flex-direction: column;
-  gap: 6px;
-  padding: 26px;
-  background: #edf3f5;
-  border: 1px solid var(--ms-rule);
-  border-radius: 4px;
-  justify-content: center;
+/* Band 4: Dundrum Bay Local Area Map */
+.ms-map-section {
+  background-color: var(--ms-surface);
 }
 
-.ms-address-box strong {
-  font-family: var(--ms-serif);
-  font-size: 21px;
-  font-weight: 700;
-  color: var(--ms-bay);
-  margin-bottom: 4px;
+.ms-map-intro {
+  margin-bottom: clamp(24px, 3.5vw, 36px);
 }
 
-.ms-address-box span {
-  font-size: 14.5px;
-  color: var(--ms-ink-soft);
+.ms-map-intro p {
+  color: var(--ms-muted);
 }
 
-.ms-phone-link {
-  margin-top: 10px;
-  font-size: 20px;
-  font-weight: 700;
-  color: var(--ms-bay);
-  text-decoration: none;
-}
-
-.ms-email-link {
-  font-size: 14px;
-  color: var(--ms-tide);
-  text-decoration: underline;
-  text-underline-offset: 3px;
-}
-
-.ms-map-link {
-  margin-top: 8px;
-  font-size: 13.5px;
-  font-weight: 600;
-  color: var(--ms-bay);
-  text-decoration: underline;
-  text-underline-offset: 3px;
-}
-
+/* Footer */
 .ms-footer {
-  padding: 24px clamp(16px, 4vw, 56px);
-  background: var(--ms-bay-deep);
-  color: #ffffff;
-  border-top: 1px solid var(--ms-rule);
-  font-size: 13.5px;
+  background-color: var(--ms-indigo);
+  color: var(--ms-chalk);
+  padding-block: clamp(32px, 4.5vw, 48px);
+}
+
+.ms-footer-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 18px 32px;
 }
 
 .ms-footer-name {
-  font-family: var(--ms-serif);
-  font-size: 17px;
-  color: var(--ms-gold);
-  margin-bottom: 4px;
+  margin: 0 0 4px;
+  font-family: var(--ms-display);
+  font-size: var(--ms-text-body);
+  font-weight: 700;
+  color: #ffffff;
 }
 
-.ms-footer p {
+.ms-footer-addr {
   margin: 0;
-  opacity: 0.8;
+  font-size: var(--ms-text-sm);
+  color: rgba(247, 247, 243, 0.78);
 }
 
-@media (max-width: 860px) {
-  .ms-hero,
-  .ms-bay-card {
+.ms-footer-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px 24px;
+  font-size: var(--ms-text-sm);
+}
+
+.ms-footer-links a {
+  color: rgba(247, 247, 243, 0.9);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  transition: color 180ms var(--ms-ease);
+}
+
+.ms-footer-links a:hover,
+.ms-footer-links a:focus-visible {
+  color: #ffffff;
+}
+
+/* Responsive adjustments */
+@media (max-width: 980px) {
+  .ms-catch-grid,
+  .ms-sittings-layout,
+  .ms-visit-grid {
     grid-template-columns: 1fr;
+  }
+
+  .ms-catch-figure {
+    order: -1;
+  }
+}
+
+@media (max-width: 820px) {
+  .ms-nav {
+    display: none;
+  }
+
+  .ms-hero-img {
+    object-position: 72% 40%;
+  }
+
+  .ms-hero-scrim {
+    background:
+      linear-gradient(
+        180deg,
+        rgba(14, 34, 43, 0.72) 0%,
+        rgba(14, 34, 43, 0.36) 38%,
+        rgba(14, 34, 43, 0.86) 76%,
+        rgba(14, 34, 43, 0.94) 100%
+      );
+  }
+}
+
+@media (max-width: 640px) {
+  .ms-brand-town {
+    display: none;
+  }
+
+  .ms-header-call {
+    padding: 8px 12px;
+  }
+
+  .ms-seg-track {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .ms-seg-btn:first-child {
+    grid-column: 1 / -1;
+  }
+
+  .ms-week-row-btn {
+    flex-direction: column;
+    gap: 4px;
+  }
+
+  .ms-week-hours {
+    text-align: left;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ms-nav a,
+  .ms-header-call,
+  .ms-btn,
+  .ms-seg-btn,
+  .ms-week-row,
+  .ms-inline-link,
+  .ms-dir-link,
+  .ms-footer-links a {
+    transition: none;
+  }
+
+  .ms-btn--primary:hover,
+  .ms-btn--primary:focus-visible {
+    transform: none;
+  }
+
+  .ms-sitting-panel.is-updating {
+    animation: none;
   }
 }

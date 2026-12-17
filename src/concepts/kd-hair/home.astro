@@ -2,250 +2,426 @@
 import "../../site/styles/global.css";
 import "./styles.css";
 import ConceptLayout from "../_shell/ConceptLayout.astro";
-import ChairCard from "./ChairCard.astro";
+import ResponsiveImage from "../../site/components/ResponsiveImage.astro";
 
-/* KD Hair — L'Oréal salon at 16 Mourne Rise, Newcastle, BT33 0HE.
-   Phone: 07549 958 060 · Email: info@kdhair16.co.uk · Web: https://www.kdhair16.co.uk/
-   Services as published on the salon site. Owner name not independently verified this pass, so it is not used. */
+/* KD Hair, 16 Mourne Rise, Newcastle, County Down, BT33 0HE.
+   Phone: 07549 958 060 | Email: info@kdhair16.co.uk | Web: https://www.kdhair16.co.uk/
+   Verified services only. No invented prices, opening hours, or owner name. */
 const phone = "07549 958 060";
 const phoneHref = "tel:+447549958060";
 const email = "info@kdhair16.co.uk";
 const mailto = `mailto:${email}`;
-const handoff = "https://www.kdhair16.co.uk/";
-const maps = "https://www.google.com/maps/search/?api=1&query=16+Mourne+Rise+Newcastle+BT33+0HE";
+const website = "https://www.kdhair16.co.uk/";
+const maps =
+  "https://www.google.com/maps/search/?api=1&query=16+Mourne+Rise+Newcastle+BT33+0HE";
 const fontHref =
-  "https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Plus+Jakarta+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap";
+  "https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap";
 
-const salonServices = [
+const craftTabs = [
   {
-    tag: "Cutting and styling",
-    title: "Hair cutting, styling and colouring",
-    body: "On-trend hair cutting, styling and colouring, with a dedicated service and attention to detail.",
+    id: "cutting",
+    label: "Cutting & styling",
+    heading: "Hair cutting, styling and colouring",
+    summary:
+      "On-trend cutting, styling and colouring for men, women and children, delivered with dedicated attention to detail in a calm residential studio.",
+    before:
+      "Ring 07549 958 060 or email info@kdhair16.co.uk to arrange an appointment time that suits you.",
+    during:
+      "One-on-one cutting, styling and finishing shaped around your hair, with free parking right on Mourne Rise.",
+    ctaLabel: `Ring ${phone} to arrange`,
+    ctaHref: phoneHref,
   },
   {
-    tag: "L'Oréal colour",
-    title: "L'Oréal colour specialist",
-    body: "Colouring by a L'Oréal Colour Specialist, including a colour consultation and a skin test before the appointment.",
+    id: "colour",
+    label: "L'Oréal colour & skin test",
+    heading: "L'Oréal Colour Specialist",
+    summary:
+      "Specialist hair colouring carried out as a L'Oréal Colour Specialist, tailored to natural tone, depth and everyday wearability.",
+    before:
+      "Every colouring appointment includes a colour consultation and a skin test before any colouring work begins.",
+    during:
+      "Careful shade formulation and application using exclusive L'Oréal salon colour products.",
+    ctaLabel: `Book a colour consultation on ${phone}`,
+    ctaHref: phoneHref,
   },
   {
-    tag: "Treatments",
-    title: "Conditioning treatments",
-    body: "Nourishing hair treatments, including conditioning to combat frizz, using exclusive products from L'Oréal and GHD.",
+    id: "conditioning",
+    label: "Conditioning treatments",
+    heading: "Nourishing conditioning treatments",
+    summary:
+      "Restorative hair treatments to smooth, strengthen and care for hair, including conditioning treatments designed to combat frizz.",
+    before:
+      "Let the salon know about frizz or dry ends when you ring or email so your visit is prepared for treatment.",
+    during:
+      "Targeted nourishing and anti-frizz conditioning using exclusive products from L'Oréal and GHD.",
+    ctaLabel: `Enquire about treatments by email`,
+    ctaHref: mailto,
   },
   {
-    tag: "Occasions",
-    title: "Wedding and event styling",
-    body: "A chance to talk through possible styles for a wedding, as well as regular hairdressing and styling.",
+    id: "wedding",
+    label: "Wedding styling",
+    heading: "Wedding and event styling",
+    summary:
+      "Thoughtful occasion hairdressing for weddings and special events, alongside regular salon cutting and styling.",
+    before:
+      "A chance to talk through possible styles ahead of the day so every detail feels settled before the morning arrives.",
+    during:
+      "Unhurried occasion styling finished with exclusive L'Oréal and GHD products.",
+    ctaLabel: `Discuss wedding dates on ${phone}`,
+    ctaHref: phoneHref,
   },
 ];
 ---
 
 <ConceptLayout
-  title={"KD Hair — 16 Mourne Rise, Newcastle"}
+  title="KD Hair, 16 Mourne Rise, Newcastle"
   slug="kd-hair"
   bodyClass="concept-page concept-kd-hair"
   lang="en-GB"
   businessName="KD Hair"
   town="Newcastle"
   fontHref={fontHref}
-  bannerNote="AI-generated illustrations imagine the salon and setting; they are not photographs of the business."
+  bannerNote="Illustrative studio imagery imagines the salon and setting; these are not photographs of the business."
 >
-  <!-- Notice ribbon -->
-  <div class="kd-notice-ribbon">
-    <span class="kd-notice-geo">16 Mourne Rise, Newcastle · BT33 0HE</span>
-    <a class="kd-notice-tel" href={phoneHref}>{phone}</a> · <a class="kd-notice-tel" href={mailto}>{email}</a>
-  </div>
-
-  <!-- Salon Header -->
-  <header class="kd-salon-header">
-    <div class="kd-header-inner">
-      <a class="kd-brand" href="/concepts/kd-hair/">
-        <span class="kd-brand-name">KD Hair</span>
-        <span class="kd-brand-sub">16 Mourne Rise · Newcastle</span>
-      </a>
-      <nav class="kd-salon-nav" aria-label="Salon navigation">
-        <a href="#services">Services</a>
-        <a href="#consultation">The Chair</a>
-        <a href="#studio">Studio Space</a>
-        <a href="#book">Appointments</a>
+  <header class="kd-header" data-kd-header>
+    <div class="kd-wrap kd-header-inner">
+      <a class="kd-brand" href="/concepts/kd-hair/">KD Hair</a>
+      <nav class="kd-nav" aria-label="Salon navigation">
+        <a href="#craft">Services</a>
+        <a href="#studio">The studio</a>
+        <a href="#preparation">Consultation</a>
+        <a href="#appointments">Appointments</a>
       </nav>
-      <a class="kd-header-call" href={phoneHref}>Ring {phone}</a>
+      <a class="kd-header-phone" href={phoneHref}>{phone}</a>
     </div>
   </header>
 
-  <main class="kd-studio-page">
-    <!-- One-on-one Salon Hero -->
-    <section class="kd-chair-hero" aria-labelledby="kd-salon-title">
-      <div class="kd-hero-text">
-        <p class="kd-kicker">L'Oréal hairdresser · Mourne Rise</p>
-        <h1 id="kd-salon-title" class="kd-hero-heading">A L'Oréal salon in Newcastle, on Mourne Rise.</h1>
-        <p class="kd-hero-lede">
-          KD Hair is a L'Oréal salon at 16 Mourne Rise, offering hair cutting, styling and colouring,
-          plus conditioning treatments and wedding styling. Men, women and children are welcome. Ring or email to book.
-        </p>
-        <div class="kd-hero-actions">
-          <a class="kd-btn-rose" href={phoneHref}>Ring or message: {phone}</a>
-          <a class="kd-btn-soft" href="#book">Find 16 Mourne Rise</a>
+  <main>
+    <!-- 1. Full-Bleed Atelier Hero -->
+    <section class="kd-hero" aria-labelledby="kd-hero-title">
+      <ResponsiveImage
+        src="/media/concepts/kd-hair/kd-hair-hero-mourne-rise.jpg"
+        alt="Sunlit styling chair facing an arched brass mirror against a rose plaster wall at KD Hair in Newcastle"
+        width={1600}
+        height={900}
+        loading="eager"
+        sizes="100vw"
+        pictureClass="kd-hero-picture"
+        class="kd-hero-img"
+      />
+      <div class="kd-hero-scrim" aria-hidden="true"></div>
+      <div class="kd-wrap kd-hero-inner">
+        <div class="kd-hero-copy">
+          <h1 id="kd-hero-title" class="kd-hero-title">
+            Personal hair care on Mourne Rise
+          </h1>
+          <p class="kd-hero-lede">
+            A quiet L'Oréal salon in Newcastle offering cutting, styling, specialist colour,
+            conditioning treatments and wedding hair for men, women and children.
+          </p>
+          <a class="kd-btn-primary" href={phoneHref}>Ring {phone}</a>
         </div>
-      </div>
-      <figure class="kd-hero-frame">
-        <img
-          src="/media/concepts/kd-hair/kd-hair-hero-mourne-rise.jpg"
-          alt="Quiet residential setting on Mourne Rise, Newcastle"
-          width="1200"
-          height="675"
-          loading="eager"
-        />
-        <figcaption class="kd-frame-caption">16 Mourne Rise · Quiet residential salon in Newcastle</figcaption>
-      </figure>
-    </section>
-
-    <!-- Services Grid -->
-    <section class="kd-services-section" id="services" aria-labelledby="kd-services-heading">
-      <div class="kd-services-header">
-        <p class="kd-kicker">Salon Craft</p>
-        <h2 id="kd-services-heading" class="kd-section-heading">Cutting, styling and colouring.</h2>
-        <p class="kd-services-lead">
-          Treatments as the salon describes them: cutting, styling, colouring, L'Oréal and GHD products, and wedding styles.
-        </p>
-      </div>
-
-      <div class="kd-services-grid">
-        {salonServices.map((service) => (
-          <article class="kd-service-card">
-            <span class="kd-service-badge">{service.tag}</span>
-            <h3 class="kd-service-title">{service.title}</h3>
-            <p class="kd-service-desc">{service.body}</p>
-          </article>
-        ))}
       </div>
     </section>
 
-    <!-- Consultation & ChairCard -->
-    <section class="kd-consultation-section" id="consultation" aria-labelledby="kd-chair-title">
-      <div class="kd-consultation-details">
-        <p class="kd-kicker">Before the appointment</p>
-        <h2 id="kd-chair-title" class="kd-section-heading">A consultation and a skin test.</h2>
-        <p class="kd-consultation-lead">
-          To book a colour consultation, a skin test and a hair appointment, ring or email the salon.
-        </p>
-        <div class="kd-perks-list">
-          <div class="kd-perk-item">
-            <span class="kd-perk-num">01</span>
-            <div>
-              <strong>Colour consultation</strong>
-              <p>A colour consultation and a skin test before colouring work.</p>
-            </div>
-          </div>
-          <div class="kd-perk-item">
-            <span class="kd-perk-num">02</span>
-            <div>
-              <strong>16 Mourne Rise</strong>
-              <p>A L'Oréal salon in Newcastle, with free parking.</p>
-            </div>
-          </div>
-          <div class="kd-perk-item">
-            <span class="kd-perk-num">03</span>
-            <div>
-              <strong>Book by phone or email</strong>
-              <p>Ring 07549 958 060 or write to info@kdhair16.co.uk.</p>
-            </div>
-          </div>
+    <!-- 2. Interactive Salon Craft & Consultation Explorer -->
+    <section class="kd-section kd-section--stone" id="craft" aria-labelledby="kd-craft-title">
+      <div class="kd-wrap">
+        <div class="kd-section-head">
+          <h2 id="kd-craft-title" class="kd-heading">Tailored care for every appointment</h2>
+          <p class="kd-body-copy">
+            Choose a service below to see what happens ahead of your visit and in the chair at
+            16 Mourne Rise.
+          </p>
         </div>
-        <div class="kd-consult-action">
-          <a class="kd-btn-rose" href={phoneHref}>Ring to schedule: {phone}</a>
+
+        <div class="kd-tablist" role="tablist" aria-label="Salon services">
+          {craftTabs.map((tab, index) => (
+            <button
+              type="button"
+              role="tab"
+              class="kd-tab"
+              id={`kd-tab-${tab.id}`}
+              aria-selected={index === 0 ? "true" : "false"}
+              aria-controls={`kd-panel-${tab.id}`}
+              tabindex={index === 0 ? "0" : "-1"}
+              data-kd-tab={tab.id}
+            >
+              {tab.label}
+            </button>
+          ))}
         </div>
-      </div>
-      <div class="kd-card-slot">
-        <ChairCard headingId="kd-chair-title" />
+
+        <div class="kd-explorer">
+          <div class="kd-explorer-main">
+            <div class="kd-panels">
+              {craftTabs.map((tab, index) => (
+                <div
+                  class="kd-panel"
+                  id={`kd-panel-${tab.id}`}
+                  role="tabpanel"
+                  aria-labelledby={`kd-tab-${tab.id}`}
+                  hidden={index !== 0}
+                  data-kd-panel={tab.id}
+                >
+                  <h3 class="kd-subhead">{tab.heading}</h3>
+                  <p class="kd-body-copy">{tab.summary}</p>
+
+                  <dl class="kd-ledger">
+                    <div class="kd-ledger-row">
+                      <dt>Before your visit</dt>
+                      <dd>{tab.before}</dd>
+                    </div>
+                    <div class="kd-ledger-row">
+                      <dt>In the chair</dt>
+                      <dd>{tab.during}</dd>
+                    </div>
+                  </dl>
+
+                  <a class="kd-inline-link" href={tab.ctaHref}>
+                    {tab.ctaLabel}
+                    <span aria-hidden="true">&rarr;</span>
+                  </a>
+                </div>
+              ))}
+            </div>
+          </div>
+
+          <figure class="kd-media-figure">
+            <ResponsiveImage
+              src="/media/concepts/kd-hair/kd-hair-colour-swatches.jpg"
+              alt="Hair colour swatches in espresso, copper, warm blonde and rose tones beside stoneware tint bowls and brushes"
+              width={1400}
+              height={933}
+              loading="lazy"
+              sizes="(max-width: 900px) 100vw, 46vw"
+              class="kd-media-img"
+            />
+            <figcaption class="kd-caption">
+              L'Oréal colour swatches and mixing bowls prepared for specialist shade consultations.
+            </figcaption>
+          </figure>
+        </div>
       </div>
     </section>
 
-    <!-- Studio Photography Showcase -->
-    <section class="kd-studio-showcase" id="studio" aria-labelledby="kd-studio-heading">
-      <div class="kd-studio-row">
-        <figure class="kd-studio-photo">
-          <img
+    <!-- 3. Asymmetric Quiet Residential Studio Story -->
+    <section class="kd-section kd-section--plaster" id="studio" aria-labelledby="kd-studio-title">
+      <div class="kd-wrap kd-studio-grid">
+        <figure class="kd-media-figure kd-studio-media">
+          <ResponsiveImage
             src="/media/concepts/kd-hair/kd-hair-salon-chair.jpg"
-            alt="Private salon chair with styling mirror and gentle natural light"
-            width="1200"
-            height="800"
+            alt="Deep leather styling chair draped with natural linen beside round wooden brushes and scissors in daylight"
+            width={1400}
+            height={933}
             loading="lazy"
+            sizes="(max-width: 900px) 100vw, 52vw"
+            class="kd-media-img"
           />
-          <figcaption class="kd-frame-caption">The styling chair · Private, relaxed appointment space</figcaption>
+          <figcaption class="kd-caption">
+            A calm one-on-one styling space at 16 Mourne Rise, Newcastle.
+          </figcaption>
         </figure>
-        <div class="kd-studio-words">
-          <p class="kd-kicker">On Mourne Rise</p>
-          <h2 id="kd-studio-heading" class="kd-section-heading">A neighbourhood L'Oréal salon.</h2>
-          <p class="kd-studio-text">
-            Hair cutting, styling and colouring at 16 Mourne Rise, for men, women and children from Newcastle and County Down.
-          </p>
-          <a class="kd-text-link" href={phoneHref}>Enquire about availability: {phone}</a>
-        </div>
-      </div>
 
-      <div class="kd-studio-row kd-studio-row--reverse">
-        <figure class="kd-studio-photo">
-          <img
-            src="/media/concepts/kd-hair/kd-hair-colour-swatches.jpg"
-            alt="Salon colour charts and mixing bowls"
-            width="1200"
-            height="800"
-            loading="lazy"
-          />
-          <figcaption class="kd-frame-caption">Colour palette · Rich tones and custom shades</figcaption>
-        </figure>
-        <div class="kd-studio-words">
-          <p class="kd-kicker">L'Oréal colour</p>
-          <h3 class="kd-section-heading">Colour by a L'Oréal specialist.</h3>
-          <p class="kd-studio-text">
-            Colouring at KD Hair is done as a L'Oréal Colour Specialist, with a consultation and a skin test first.
+        <div class="kd-studio-copy">
+          <h2 id="kd-studio-title" class="kd-heading">A quiet salon on Mourne Rise</h2>
+          <p class="kd-body-copy">
+            Set at 16 Mourne Rise in Newcastle, County Down, KD Hair is a neighbourhood L'Oréal
+            salon welcoming men, women and children from across the town and surrounding area.
           </p>
-          <a class="kd-text-link" href={handoff} rel="noopener noreferrer">
-            Visit official site (kdhair16.co.uk) &rarr;
-          </a>
+          <p class="kd-body-copy">
+            Each appointment is unrushed and focused on your hair, with free parking on Mourne
+            Rise so arriving and leaving stays straightforward.
+          </p>
+
+          <dl class="kd-facts">
+            <div class="kd-fact">
+              <dt>Location</dt>
+              <dd>16 Mourne Rise, Newcastle, BT33 0HE</dd>
+            </div>
+            <div class="kd-fact">
+              <dt>Parking</dt>
+              <dd>Free parking on Mourne Rise</dd>
+            </div>
+            <div class="kd-fact">
+              <dt>Salon products</dt>
+              <dd>Exclusive L'Oréal and GHD range</dd>
+            </div>
+          </dl>
         </div>
       </div>
     </section>
 
-    <!-- Booking & Contact Box -->
-    <section class="kd-booking-section" id="book" aria-labelledby="kd-booking-heading">
-      <div class="kd-booking-card">
-        <div class="kd-booking-left">
-          <p class="kd-kicker">Appointments</p>
-          <h2 id="kd-booking-heading" class="kd-booking-title">Book an appointment.</h2>
-          <p class="kd-booking-lead">
-            Ring 07549 958 060 or email info@kdhair16.co.uk to book a consultation, a skin test, or an appointment.
+    <!-- 4. Plum-Noir Consultation & Salon Care Band -->
+    <section
+      class="kd-section kd-section--noir"
+      id="preparation"
+      aria-labelledby="kd-prep-title"
+    >
+      <div class="kd-wrap">
+        <div class="kd-section-head">
+          <h2 id="kd-prep-title" class="kd-heading kd-heading--light">
+            Prepared around your hair
+          </h2>
+          <p class="kd-body-copy kd-body-copy--light">
+            Careful groundwork before colour work, conditioning and occasion hair keeps every
+            appointment relaxed and predictable.
           </p>
-          <div class="kd-contact-buttons">
-            <a class="kd-contact-button kd-contact-button--call" href={phoneHref}>
-              <span class="kd-button-tag">Direct Line</span>
-              <span class="kd-button-val">07549 958 060</span>
-            </a>
-            <a class="kd-contact-button" href={mailto}>
-              <span class="kd-button-tag">Email</span>
-              <span class="kd-button-val">{email}</span>
-            </a>
-            <a class="kd-contact-button" href={handoff} rel="noopener noreferrer">
-              <span class="kd-button-tag">Website</span>
-              <span class="kd-button-val">kdhair16.co.uk &rarr;</span>
-            </a>
-            <a class="kd-contact-button" href={maps} rel="noopener noreferrer">
-              <span class="kd-button-tag">Location</span>
-              <span class="kd-button-val">Find on Google Maps &rarr;</span>
-            </a>
-          </div>
         </div>
 
-        <address class="kd-salon-address">
-          <span class="kd-addr-name">KD Hair</span>
-          <span class="kd-addr-line">16 Mourne Rise</span>
-          <span class="kd-addr-line">Newcastle, Co. Down</span>
-          <span class="kd-addr-line">BT33 0HE</span>
-          <span class="kd-addr-phone"><a href={phoneHref}>07549 958 060</a></span>
-          <span class="kd-addr-phone"><a href={mailto}>{email}</a></span>
-        </address>
+        <div class="kd-pillars">
+          <article class="kd-pillar">
+            <h3 class="kd-subhead kd-subhead--light">Colour consultation and skin test</h3>
+            <p class="kd-body-copy kd-body-copy--light">
+              Colouring is carried out by a L'Oréal Colour Specialist and always includes a
+              consultation and a skin test ahead of your colouring appointment.
+            </p>
+          </article>
+
+          <article class="kd-pillar">
+            <h3 class="kd-subhead kd-subhead--light">L'Oréal and GHD treatments</h3>
+            <p class="kd-body-copy kd-body-copy--light">
+              Nourishing conditioning treatments, including anti-frizz care, draw on exclusive
+              L'Oréal and GHD products matched to what your hair needs.
+            </p>
+          </article>
+
+          <article class="kd-pillar">
+            <h3 class="kd-subhead kd-subhead--light">Talking through wedding styles</h3>
+            <p class="kd-body-copy kd-body-copy--light">
+              Wedding and event appointments begin with an open conversation about possible styles
+              ahead of the day, alongside regular cutting and styling.
+            </p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. Direct Appointments & Location -->
+    <section
+      class="kd-section kd-section--stone"
+      id="appointments"
+      aria-labelledby="kd-appointments-title"
+    >
+      <div class="kd-wrap kd-booking-grid">
+        <div class="kd-booking-main">
+          <h2 id="kd-appointments-title" class="kd-heading">Book an appointment</h2>
+          <p class="kd-body-copy">
+            Ring {phone} or email {email} to arrange hair cutting, styling, a conditioning
+            treatment, a colour consultation and skin test, or wedding hair.
+          </p>
+          <a class="kd-btn-primary" href={phoneHref}>Ring {phone}</a>
+
+          <ul class="kd-contact-ledger">
+            <li>
+              <a class="kd-contact-row" href={mailto}>
+                <span class="kd-contact-label">Email</span>
+                <span class="kd-contact-value">{email}</span>
+              </a>
+            </li>
+            <li>
+              <a
+                class="kd-contact-row"
+                href={website}
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                <span class="kd-contact-label">Official website</span>
+                <span class="kd-contact-value">kdhair16.co.uk &rarr;</span>
+              </a>
+            </li>
+            <li>
+              <a
+                class="kd-contact-row"
+                href={maps}
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                <span class="kd-contact-label">Directions</span>
+                <span class="kd-contact-value">Find 16 Mourne Rise on Google Maps &rarr;</span>
+              </a>
+            </li>
+          </ul>
+        </div>
+
+        <aside class="kd-address-panel" aria-label="Salon address and parking">
+          <address class="kd-address">
+            <p class="kd-address-name">KD Hair</p>
+            <p class="kd-address-lines">
+              16 Mourne Rise<br />
+              Newcastle, County Down<br />
+              BT33 0HE
+            </p>
+            <p class="kd-address-note">Free parking on Mourne Rise.</p>
+            <div class="kd-address-direct">
+              <a href={phoneHref}>{phone}</a>
+              <a href={mailto}>{email}</a>
+            </div>
+          </address>
+        </aside>
       </div>
     </section>
   </main>
+
+  <footer class="kd-footer">
+    <div class="kd-wrap kd-footer-inner">
+      <div class="kd-footer-brand">
+        <span class="kd-footer-name">KD Hair</span>
+        <span class="kd-footer-addr">16 Mourne Rise, Newcastle, County Down, BT33 0HE</span>
+      </div>
+      <div class="kd-footer-links">
+        <a href={phoneHref}>{phone}</a>
+        <a href={mailto}>{email}</a>
+        <a href={website} target="_blank" rel="noopener noreferrer">kdhair16.co.uk</a>
+        <a href={maps} target="_blank" rel="noopener noreferrer">Google Maps</a>
+      </div>
+    </div>
+  </footer>
 </ConceptLayout>
+
+<script>
+  const header = document.querySelector<HTMLElement>("[data-kd-header]");
+  if (header) {
+    const syncHeader = () => {
+      header.classList.toggle("is-scrolled", window.scrollY > 36);
+    };
+    syncHeader();
+    window.addEventListener("scroll", syncHeader, { passive: true });
+  }
+
+  const tabs = Array.from(document.querySelectorAll<HTMLButtonElement>("[data-kd-tab]"));
+  const panels = Array.from(document.querySelectorAll<HTMLElement>("[data-kd-panel]"));
+
+  const activateTab = (targetTab: HTMLButtonElement, moveFocus: boolean) => {
+    const targetId = targetTab.dataset.kdTab;
+    tabs.forEach((tab) => {
+      const isSelected = tab === targetTab;
+      tab.setAttribute("aria-selected", isSelected ? "true" : "false");
+      tab.setAttribute("tabindex", isSelected ? "0" : "-1");
+    });
+    panels.forEach((panel) => {
+      const isMatch = panel.dataset.kdPanel === targetId;
+      panel.hidden = !isMatch;
+    });
+    if (moveFocus) targetTab.focus();
+  };
+
+  tabs.forEach((tab, index) => {
+    tab.addEventListener("click", () => activateTab(tab, false));
+    tab.addEventListener("keydown", (event) => {
+      if (event.key === "ArrowRight" || event.key === "ArrowDown") {
+        event.preventDefault();
+        activateTab(tabs[(index + 1) % tabs.length], true);
+      } else if (event.key === "ArrowLeft" || event.key === "ArrowUp") {
+        event.preventDefault();
+        activateTab(tabs[(index - 1 + tabs.length) % tabs.length], true);
+      } else if (event.key === "Home") {
+        event.preventDefault();
+        activateTab(tabs[0], true);
+      } else if (event.key === "End") {
+        event.preventDefault();
+        activateTab(tabs[tabs.length - 1], true);
+      }
+    });
+  });
+</script>

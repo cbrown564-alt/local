@@ -2,12 +2,13 @@
 import "../../site/styles/global.css";
 import "./styles.css";
 import ConceptLayout from "../_shell/ConceptLayout.astro";
-import HousePlan from "./HousePlan.astro";
+import ResponsiveImage from "../../site/components/ResponsiveImage.astro";
 
-/* Bardan Cottage Newcastle — day care on Bryansford Avenue.
-   12 Bryansford Avenue, Newcastle, BT33 0AX.
-   Phone: 028 4372 3853 · Email: newcastle@bardancottage.com.
-   Five areas plus a garden, as published on bardancottage.com/newcastle/. */
+/* Bardan Cottage Newcastle — community day care house for older people.
+   12 Bryansford Avenue, Newcastle, County Down, BT33 0AX.
+   Telephone: 028 4372 3853 · Email: newcastle@bardancottage.com.
+   Sister day care houses in Dunmurry and Newry.
+   Five indoor areas plus a garden with raised flower beds. */
 
 const phone = "028 4372 3853";
 const phoneHref = "tel:+442843723853";
@@ -17,218 +18,394 @@ const site = "https://www.bardancottage.com/newcastle/";
 const maps =
   "https://www.google.com/maps/search/?api=1&query=12+Bryansford+Avenue+Newcastle+BT33+0AX";
 const fontHref =
-  "https://fonts.googleapis.com/css2?family=Nunito+Sans:ital,opsz,wght@0,6..12,400;0,6..12,600;0,6..12,700;1,6..12,400&family=Source+Serif+4:ital,opsz,wght@0,8..60,500;0,8..60,600;1,8..60,500&display=swap";
+  "https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Atkinson+Hyperlegible+Next:wght@400;500;600;700&display=swap";
 
-const rooms = [
+const spaces = [
   {
+    id: "main-lounge",
     name: "Main Lounge",
-    focus: "Company",
-    desc: "A comfortable lounge where guests can socialise and enjoy the craic with their new friends.",
+    pace: "Social and welcoming",
+    summary:
+      "A comfortable sitting room where guests can socialise, relax in armchairs, and enjoy the craic with new friends.",
+    highlights: [
+      "Easy, unhurried conversation with familiar faces",
+      "Comfortable domestic seating arranged for company",
+      "Natural daylight and a calm, homely setting",
+    ],
   },
   {
+    id: "dining-room",
     name: "Dining Room",
-    focus: "Home-cooked food",
-    desc: "A spacious dining room for home-cooked food, a choice of drinks, and company at the table.",
+    pace: "Food and company",
+    summary:
+      "A spacious dining room set for home-cooked food, a choice of drinks, and unhurried company at the table.",
+    highlights: [
+      "Home-cooked meals served at a proper dining table",
+      "Choice of hot and cold drinks across the day",
+      "Room to sit comfortably and share a meal together",
+    ],
   },
   {
+    id: "library",
     name: "Library",
-    focus: "A quiet room",
-    desc: "The tranquil library — a quiet room with a selection of literature, or simply a place to take some time out.",
+    pace: "Tranquil and quiet",
+    summary:
+      "A tranquil quiet room with a selection of literature, or simply a peaceful corner to take some time out from busier rooms.",
+    highlights: [
+      "Selection of books and reading material",
+      "Calm, low-noise space for a quiet spell",
+      "Easy to step into whenever a slower pace suits",
+    ],
   },
   {
+    id: "wet-activity-room",
     name: "Wet Activity Room",
-    focus: "Making things",
-    desc: "Outcome-based activities including beauty sessions, painting, jewellery making, seasonal card making and decorations, and craft work.",
+    pace: "Hands-on making",
+    summary:
+      "A dedicated room for outcome-based activities, giving guests the space and materials to make things they can take pride in.",
+    highlights: [
+      "Painting and hands-on craft work",
+      "Jewellery making and beauty sessions",
+      "Seasonal card making and decorations",
+    ],
   },
   {
+    id: "dry-activity-room",
     name: "Dry Activity Room",
-    focus: "Film and computers",
-    desc: "The dry activity and movie room, for a film on the big screen or brushing up on computer skills.",
+    pace: "Film and skills",
+    summary:
+      "Our dry activity and movie room, where guests can settle in for a film on the big screen or brush up on computer skills.",
+    highlights: [
+      "Films shown on the big screen",
+      "Support for brushing up on computer skills",
+      "Varied group and individual pastimes",
+    ],
   },
   {
-    name: "Garden",
-    focus: "Raised flower beds",
-    desc: "A garden with raised flower beds, where guests can get their green fingers going, weather permitting.",
+    id: "garden",
+    name: "Raised-Bed Garden",
+    pace: "Fresh air and flowers",
+    summary:
+      "An outdoor garden with raised flower beds where guests can get their green fingers going and enjoy the fresh air, weather permitting.",
+    highlights: [
+      "Raised flower beds built at a comfortable height",
+      "Space for tending plants and herbs",
+      "Sheltered outdoor seating when the weather is kind",
+    ],
   },
 ];
 
-const carePillars = [
+const approachPillars = [
   {
-    title: "Independence and company",
-    desc: "The centre is planned around encouraging independence, combating isolation and promoting early intervention.",
+    title: "Encouraging independence and company",
+    body: "The Newcastle house is planned around encouraging independence, combating isolation, and promoting early intervention through welcoming days spent in good company.",
   },
   {
-    title: "A house planned for the people in it",
-    desc: "Layout, decoration, lighting and orientation were chosen to help, rather than aggravate, guests who live with dementia, poor eyesight, poor hearing and other conditions.",
+    title: "Chosen for dementia, sight, and hearing",
+    body: "Layout, decoration, lighting, and orientation were chosen to help, rather than aggravate, guests living with dementia, poor eyesight, poor hearing, and other conditions.",
   },
   {
-    title: "Five areas and a garden",
-    desc: "The building is split into five areas — wet and dry activity rooms, lounge, library and dining room — plus a garden, so the day has more than one place to be.",
+    title: "More than one place to spend the day",
+    body: "Splitting the building into five indoor areas plus a garden gives every guest genuine choice, whether they want lively conversation, craft work, a film, or quiet time.",
   },
 ];
 ---
 
 <ConceptLayout
-  title={"Bardan Cottage Newcastle — independent concept"}
+  title="Bardan Cottage Newcastle | Independent concept"
   slug="bardan-cottage"
   bodyClass="concept-page concept-bardan-cottage"
   lang="en-GB"
   businessName="Bardan Cottage"
   town="Newcastle"
   fontHref={fontHref}
-  bannerNote="The house plan is a drawing."
+  bannerNote="Illustrative photography of the rooms and raised-bed garden."
 >
-  <div class="bc-strip">
-    <span>12 Bryansford Avenue, Newcastle · BT33 0AX · Day care</span>
-    <span class="bc-strip-r"><a href={phoneHref}>{phone}</a></span>
-  </div>
+  <div class="bc-top-stage">
+    <header class="bc-header">
+      <div class="bc-wrap bc-header-inner">
+        <a class="bc-brand" href="/concepts/bardan-cottage/">
+          <span class="bc-brand-name">Bardan Cottage</span>
+          <span class="bc-brand-town">Newcastle</span>
+        </a>
+        <nav class="bc-nav" aria-label="Bardan Cottage Newcastle">
+          <a href="#rooms">Rooms and garden</a>
+          <a href="#house">Our approach</a>
+          <a href="#visit">Contact</a>
+        </nav>
+        <a class="bc-header-phone" href={phoneHref}>{phone}</a>
+      </div>
+    </header>
 
-  <header class="bc-header">
-    <a class="bc-brand" href="/concepts/bardan-cottage/">
-      <span class="bc-brand-mark" aria-hidden="true">
-        <svg width="40" height="40" viewBox="0 0 44 44" fill="none">
-          <rect width="44" height="44" rx="4" fill="#f3ebe1"/>
-          <path d="M6 28 L22 12 L38 28" fill="none" stroke="#5a4638" stroke-width="1.8"/>
-          <rect x="11" y="28" width="22" height="10" rx="1" fill="#7a9a78" stroke="#5a4638" stroke-width="1.2"/>
-          <rect x="19" y="31" width="6" height="7" fill="#f3ebe1"/>
-          <circle cx="33" cy="18" r="3" fill="#c4a574" opacity="0.8"/>
-        </svg>
-      </span>
-      <span class="bc-brand-text">
-        <span class="bc-brand-name">Bardan Cottage</span>
-        <span class="bc-brand-sub">Newcastle · Day care</span>
-      </span>
-    </a>
-    <nav class="bc-nav" aria-label="Bardan Cottage">
-      <a href="#plan">House Plan</a>
-      <a href="#rooms">Rooms &amp; Garden</a>
-      <a href="#care">Our Approach</a>
-      <a href="#visit">Visit Us</a>
-    </nav>
-    <a class="bc-call-btn" href={phoneHref}>Call the Cottage</a>
-  </header>
-
-  <main class="bc-main">
-    <section class="bc-hero" aria-labelledby="bc-name">
-      <div class="bc-hero-copy">
-        <span class="bc-kicker">Day care · Bryansford Avenue</span>
-        <h1 id="bc-name">Bardan Cottage</h1>
-        <p class="bc-place">12 Bryansford Avenue · Newcastle · BT33 0AX</p>
-        <p class="bc-say">A day care centre that feels like a house.</p>
-        <p class="bc-lede">
-          Day care on Bryansford Avenue — five activity areas, a dining room for home-cooked food, and a garden with raised beds.
-          The house was planned around independence, company, and the needs of older people in the community, including people with dementia.
+    <section class="bc-hero" aria-labelledby="bc-hero-title">
+      <div class="bc-wrap bc-hero-copy">
+        <h1 id="bc-hero-title">A day care centre that feels like a house</h1>
+        <p class="bc-hero-lead">
+          Five welcoming rooms, home-cooked meals, and a raised-bed garden on Bryansford Avenue in Newcastle, planned for older people and those living with dementia.
         </p>
-        <div class="bc-hero-actions">
-          <a class="bc-btn bc-btn--primary" href={phoneHref}>Telephone {phone}</a>
-          <a class="bc-btn bc-btn--outline" href={mailto}>Email the Newcastle house</a>
+        <div class="bc-hero-action">
+          <a class="bc-btn bc-btn--primary" href={phoneHref}>Call {phone}</a>
         </div>
       </div>
 
-      <div class="bc-hero-plan">
-        <HousePlan headingId="bc-name" />
-      </div>
+      <figure class="bc-hero-stage">
+        <ResponsiveImage
+          src="/media/concepts/bardan-cottage/bardan-cottage-hero-house.jpg"
+          alt="Sunlit sitting room with comfortable armchairs, timber flooring, a bookcase, and glazed doors opening onto a green garden"
+          width={1600}
+          height={900}
+          loading="eager"
+          sizes="100vw"
+          pictureClass="bc-picture"
+          class="bc-hero-photo"
+        />
+      </figure>
     </section>
+  </div>
 
-    <section class="bc-plan-section" id="plan" aria-labelledby="bc-plan-title">
-      <div class="bc-section-head">
-        <span class="bc-kicker">The Layout</span>
-        <h2 id="bc-plan-title">Five areas and a garden</h2>
-        <p class="bc-section-intro">
-          The layout and decoration of the Newcastle house were planned with older people and people with dementia in mind — environment, lighting and orientation first.
-        </p>
-      </div>
-
-      <div class="bc-rooms-grid" id="rooms">
-        {rooms.map((room) => (
-          <article class="bc-room-card">
-            <span class="bc-room-focus">{room.focus}</span>
-            <h3>{room.name}</h3>
-            <p>{room.desc}</p>
-          </article>
-        ))}
-      </div>
-    </section>
-
-    <section class="bc-care-section" id="care" aria-labelledby="bc-care-title">
-      <div class="bc-care-wrapper">
+  <main class="bc-main">
+    <section class="bc-explorer-section" id="rooms" aria-labelledby="bc-rooms-title">
+      <div class="bc-wrap">
         <div class="bc-section-head">
-          <span class="bc-kicker bc-kicker--gold">The house</span>
-          <h2 id="bc-care-title">Independence, company, and a house that helps</h2>
-          <p class="bc-section-intro">
-            What the Newcastle page publishes about the house, in the house's own words and rooms.
+          <h2 id="bc-rooms-title">Five rooms and a garden</h2>
+          <p class="bc-section-lead">
+            The Newcastle house is arranged into five distinct indoor areas and an outdoor garden, so guests can move between company, craft, film, and quiet rest at their own pace.
           </p>
         </div>
 
-        <div class="bc-care-grid">
-          {carePillars.map((pillar) => (
-            <div class="bc-care-card">
+        <div class="bc-explorer" data-bc-explorer>
+          <div
+            class="bc-tablist"
+            role="tablist"
+            aria-label="Explore the five rooms and garden at Bardan Cottage Newcastle"
+          >
+            {spaces.map((space, index) => (
+              <button
+                type="button"
+                role="tab"
+                id={`bc-tab-${space.id}`}
+                aria-selected={index === 0 ? "true" : "false"}
+                aria-controls={`bc-panel-${space.id}`}
+                tabindex={index === 0 ? 0 : -1}
+                class="bc-tab"
+                data-bc-tab={space.id}
+              >
+                {space.name}
+              </button>
+            ))}
+          </div>
+
+          <div class="bc-panels">
+            {spaces.map((space, index) => (
+              <div
+                role="tabpanel"
+                id={`bc-panel-${space.id}`}
+                aria-labelledby={`bc-tab-${space.id}`}
+                class="bc-panel"
+                data-bc-panel={space.id}
+                hidden={index !== 0}
+              >
+                <div class="bc-panel-main">
+                  <p class="bc-panel-pace">{space.pace}</p>
+                  <h3 class="bc-panel-title">{space.name}</h3>
+                  <p class="bc-panel-summary">{space.summary}</p>
+                </div>
+                <div class="bc-panel-details">
+                  <p class="bc-panel-list-label">In this space</p>
+                  <ul class="bc-panel-list">
+                    {space.highlights.map((item) => (
+                      <li>{item}</li>
+                    ))}
+                  </ul>
+                </div>
+              </div>
+            ))}
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="bc-editorial-section" id="table-garden" aria-labelledby="bc-table-title">
+      <div class="bc-wrap bc-editorial-stack">
+        <div class="bc-editorial-row">
+          <figure class="bc-editorial-media">
+            <ResponsiveImage
+              src="/media/concepts/bardan-cottage/bardan-cottage-dining-table.jpg"
+              alt="Sunlit oak dining table beside tall wooden windows, set with a teapot, stoneware plates, linen napkins, bread, and fresh garden flowers"
+              width={1400}
+              height={933}
+              loading="lazy"
+              sizes="(max-width: 900px) 100vw, 60vw"
+              pictureClass="bc-picture"
+              class="bc-editorial-photo"
+            />
+          </figure>
+          <div class="bc-editorial-copy">
+            <h2 id="bc-table-title">Home-cooked food and company at the table</h2>
+            <p>
+              Mealtimes sit at the heart of a day at Bardan Cottage. Our spacious dining room is laid for home-cooked food, a choice of drinks, and easy conversation around the table.
+            </p>
+            <p>
+              Good natural light from the windows and clear, familiar table settings keep the dining room calm and welcoming for every guest.
+            </p>
+          </div>
+        </div>
+
+        <div class="bc-editorial-row bc-editorial-row--reverse">
+          <div class="bc-editorial-copy">
+            <h3 class="bc-editorial-subhead">Raised flower beds built within easy reach</h3>
+            <p>
+              Outside, the garden features raised flower beds where guests can get their green fingers going whenever the weather permits.
+            </p>
+            <p>
+              Working at waist height beside level paths and sheltered seating makes tending herbs and flowers comfortable, social, and accessible.
+            </p>
+          </div>
+          <figure class="bc-editorial-media">
+            <ResponsiveImage
+              src="/media/concepts/bardan-cottage/bardan-cottage-raised-garden.jpg"
+              alt="Timber raised flower beds filled with lavender, rosemary, and marigolds beside a wide stone path and wooden bench outside a whitewashed cottage"
+              width={1400}
+              height={933}
+              loading="lazy"
+              sizes="(max-width: 900px) 100vw, 60vw"
+              pictureClass="bc-picture"
+              class="bc-editorial-photo"
+            />
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <section class="bc-approach-section" id="house" aria-labelledby="bc-approach-title">
+      <div class="bc-wrap bc-approach-grid">
+        <div class="bc-approach-intro">
+          <h2 id="bc-approach-title">Planned for the people who spend their day here</h2>
+          <p>
+            A good day care house should feel reassuring from the first step through the door. Every room at 12 Bryansford Avenue is shaped around comfort, clear orientation, and everyday dignity.
+          </p>
+        </div>
+
+        <div class="bc-approach-list">
+          {approachPillars.map((pillar) => (
+            <article class="bc-approach-item">
               <h3>{pillar.title}</h3>
-              <p>{pillar.desc}</p>
-            </div>
+              <p>{pillar.body}</p>
+            </article>
           ))}
         </div>
       </div>
     </section>
 
     <section class="bc-visit-section" id="visit" aria-labelledby="bc-visit-title">
-      <div class="bc-visit-card">
-        <div class="bc-visit-info">
-          <span class="bc-kicker">Get in touch</span>
-          <h2 id="bc-visit-title">Ring or write to the Newcastle house</h2>
-          <p class="bc-visit-intro">
-            To ask about a day at the Newcastle house, telephone or email. Fees and referral are best taken up directly with the team.
+      <div class="bc-wrap bc-visit-grid">
+        <div class="bc-visit-copy">
+          <h2 id="bc-visit-title">Talk to the Newcastle team</h2>
+          <p>
+            To ask about a day at Bardan Cottage Newcastle or arrange a chat about a family member, please telephone or email the house directly. Fees and referrals are always discussed directly with our team.
           </p>
-
-          <div class="bc-visit-steps">
-            <div class="bc-visit-step">
-              <span class="bc-step-num">01</span>
-              <div>
-                <h4>Telephone</h4>
-                <p>Ring the Newcastle house on {phone}.</p>
-              </div>
-            </div>
-            <div class="bc-visit-step">
-              <span class="bc-step-num">02</span>
-              <div>
-                <h4>Email</h4>
-                <p>Write to {email}.</p>
-              </div>
-            </div>
-            <div class="bc-visit-step">
-              <span class="bc-step-num">03</span>
-              <div>
-                <h4>Find us</h4>
-                <p>12 Bryansford Avenue, Newcastle, BT33 0AX. There are also houses in Dunmurry and Newry.</p>
-              </div>
-            </div>
-          </div>
-
-          <div class="bc-visit-actions">
+          <div class="bc-visit-cta">
             <a class="bc-btn bc-btn--primary" href={phoneHref}>Call {phone}</a>
-            <a class="bc-btn bc-btn--outline" href={mailto}>{email}</a>
           </div>
+          <p class="bc-visit-alt">
+            Prefer to write? Email <a href={mailto}>{email}</a> and the Newcastle team will reply directly.
+          </p>
         </div>
 
-        <address class="bc-address-card">
-          <strong>Bardan Cottage Newcastle</strong>
-          <span>12 Bryansford Avenue</span>
-          <span>Newcastle, County Down</span>
-          <span>BT33 0AX</span>
-          <a class="bc-phone-link" href={phoneHref}>{phone}</a>
-          <a class="bc-email-link" href={mailto}>{email}</a>
-          <p class="bc-sister-note">
-            Sister day care locations also open in Dunmurry and Newry.
+        <address class="bc-address">
+          <p class="bc-address-title">Bardan Cottage Newcastle</p>
+          <p class="bc-address-lines">
+            12 Bryansford Avenue<br />
+            Newcastle, County Down<br />
+            BT33 0AX
           </p>
-          <a class="bc-site-link" href={maps} rel="noopener noreferrer">Find 12 Bryansford Avenue</a>
-          <a class="bc-site-link" href={site} rel="noopener noreferrer">bardancottage.com/newcastle</a>
+
+          <dl class="bc-contact-dl">
+            <div class="bc-contact-row">
+              <dt>Telephone</dt>
+              <dd><a href={phoneHref}>{phone}</a></dd>
+            </div>
+            <div class="bc-contact-row">
+              <dt>Email</dt>
+              <dd><a href={mailto}>{email}</a></dd>
+            </div>
+            <div class="bc-contact-row">
+              <dt>Sister houses</dt>
+              <dd>Also open in Dunmurry and Newry</dd>
+            </div>
+          </dl>
+
+          <div class="bc-address-links">
+            <a href={maps} rel="noopener noreferrer">View 12 Bryansford Avenue on Google Maps</a>
+            <a href={site} rel="noopener noreferrer">Visit bardancottage.com/newcastle</a>
+          </div>
         </address>
       </div>
     </section>
   </main>
 
   <footer class="bc-footer">
-    <p class="bc-footer-name">Bardan Cottage Newcastle</p>
-    <p>12 Bryansford Avenue, Newcastle · Day care</p>
+    <div class="bc-wrap bc-footer-inner">
+      <div class="bc-footer-brand">
+        <p class="bc-footer-name">Bardan Cottage Newcastle</p>
+        <p class="bc-footer-address">12 Bryansford Avenue, Newcastle, County Down, BT33 0AX</p>
+      </div>
+      <div class="bc-footer-meta">
+        <a href={phoneHref}>{phone}</a>
+        <a href={mailto}>{email}</a>
+        <span>Sister day care houses in Dunmurry and Newry</span>
+      </div>
+    </div>
   </footer>
 </ConceptLayout>
+
+<script>
+  const explorers = document.querySelectorAll<HTMLElement>("[data-bc-explorer]");
+
+  explorers.forEach((explorer) => {
+    const tabs = Array.from(explorer.querySelectorAll<HTMLButtonElement>("[data-bc-tab]"));
+    const panels = Array.from(explorer.querySelectorAll<HTMLElement>("[data-bc-panel]"));
+
+    const activate = (nextTab: HTMLButtonElement, moveFocus: boolean) => {
+      const targetId = nextTab.dataset.bcTab;
+      if (!targetId) return;
+
+      tabs.forEach((tab) => {
+        const isActive = tab === nextTab;
+        tab.setAttribute("aria-selected", isActive ? "true" : "false");
+        tab.tabIndex = isActive ? 0 : -1;
+      });
+
+      panels.forEach((panel) => {
+        const isActive = panel.dataset.bcPanel === targetId;
+        panel.hidden = !isActive;
+      });
+
+      if (moveFocus) {
+        nextTab.focus();
+      }
+    };
+
+    tabs.forEach((tab, index) => {
+      tab.addEventListener("click", () => activate(tab, false));
+      tab.addEventListener("keydown", (event) => {
+        let nextIndex: number | null = null;
+
+        if (event.key === "ArrowRight" || event.key === "ArrowDown") {
+          nextIndex = (index + 1) % tabs.length;
+        } else if (event.key === "ArrowLeft" || event.key === "ArrowUp") {
+          nextIndex = (index - 1 + tabs.length) % tabs.length;
+        } else if (event.key === "Home") {
+          nextIndex = 0;
+        } else if (event.key === "End") {
+          nextIndex = tabs.length - 1;
+        }
+
+        if (nextIndex !== null) {
+          event.preventDefault();
+          activate(tabs[nextIndex], true);
+        }
+      });
+    });
+  });
+</script>

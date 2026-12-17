@@ -2,12 +2,12 @@
 import "../../site/styles/global.css";
 import "./styles.css";
 import ConceptLayout from "../_shell/ConceptLayout.astro";
-import DispatchCard from "./DispatchCard.astro";
+import ResponsiveImage from "../../site/components/ResponsiveImage.astro";
 
-/* Shimna Taxis — ride: ring to book from 18 Railway Street.
-   Site brand: Shimna Travel Taxis. Distinct from Shimna Café (2 Main Street).
-   First-party contact 14 Sep 2026: both phones, email, 24/365, services.
-   No form. Handoff shimnatravel.co.uk. */
+/* Shimna Taxis (Shimna Travel Taxis) — 18 Railway Street, Newcastle, Co. Down, BT33 0AL.
+   Verified first-party details only: both 24/365 desk phone lines, email, website,
+   fleet types, payment methods, female driver on request, and run types.
+   No fares, no ETAs, and no booking form. */
 const phoneA = "028 437 24100";
 const phoneAHref = "tel:+442843724100";
 const phoneB = "028 4372 3030";
@@ -18,60 +18,112 @@ const site = "https://shimnatravel.co.uk/";
 const maps =
   "https://www.google.com/maps/search/?api=1&query=18+Railway+Street+Newcastle+BT33+0AL";
 const fontHref =
-  "https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Space+Mono:wght@400;700&display=swap";
+  "https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&display=swap";
 
-const runs = [
+const runTabs = [
   {
-    code: "APT",
-    name: "Airport transfers",
-    desc: "To and from the terminals — short notice or planned.",
+    id: "airport",
+    label: "Airport transfers",
+    heading: "Belfast International and Dublin airport runs",
+    summary:
+      "Door-to-terminal pick-ups and returns from Newcastle and across Co. Down, arranged at short notice or booked ahead.",
+    defaultVehicle: "estate",
+    points: [
+      "Belfast International and Dublin airports covered day and night",
+      "Short-notice dispatches or planned departures booked ahead",
+      "Room for suitcases in our estates and people carriers",
+      "Credit cards and cash welcome",
+    ],
+    callTip: "Have your flight date, pick-up address, and bag count ready when you ring.",
+    emailSubject: "Airport transfer enquiry",
   },
   {
-    code: "DAY",
-    name: "Day & coastal trips",
-    desc: "Coastal runs, shopping days, theatre nights, and longer tours.",
+    id: "coastal",
+    label: "Coastal and golf tours",
+    heading: "Mourne coastal tours, golf days, and nights out",
+    summary:
+      "Course-to-course golf transfers with clubs in the boot, Mourne coastal day trips, shopping days, and theatre nights.",
+    defaultVehicle: "estate",
+    points: [
+      "Golf trips from hotel to tee and course to course with clubs in the boot",
+      "Mourne coastal tours and longer scenic day trips",
+      "Shopping days, theatre nights, and sporting events",
+      "Ferry terminals and harbour pick-ups arranged directly",
+    ],
+    callTip: "Mention golf bags, return pick-up times, or multiple stops when you call.",
+    emailSubject: "Coastal or golf tour enquiry",
   },
   {
-    code: "VIP",
-    name: "Executive & VIP",
-    desc: "Gold service for corporate, VIP, and special occasions.",
+    id: "executive",
+    label: "Executive and VIP",
+    heading: "Gold service for corporate and special occasions",
+    summary:
+      "Dedicated executive and VIP travel from our Railway Street desk for visiting guests, business schedules, and formal events.",
+    defaultVehicle: "saloon",
+    points: [
+      "Gold service for corporate, VIP, and special occasions",
+      "Planned itineraries across Newcastle, Co. Down, and beyond",
+      "Saloons, estates, or people carriers matched to your party",
+      "Pay by card or cash",
+    ],
+    callTip: "Let the desk know your pick-up schedule and any multi-stop corporate timings.",
+    emailSubject: "Executive and VIP Gold service enquiry",
   },
   {
-    code: "GLF",
-    name: "Golf trips & tours",
-    desc: "Course to course, hotel to tee — clubs in the boot.",
-  },
-  {
-    code: "DRV",
-    name: "Female driver on request",
-    desc: "Ask when you ring. We will match you where we can.",
-  },
-  {
-    code: "PAY",
-    name: "Pay by card",
-    desc: "Credit cards welcome as well as cash.",
+    id: "local",
+    label: "Local 24-hour runs",
+    heading: "Around Newcastle, answered day or night",
+    summary:
+      "Ring either desk line at any hour for local pick-ups, hospital appointments, school and work runs, or late lifts home.",
+    defaultVehicle: "saloon",
+    points: [
+      "Hospital, school, and regular work runs",
+      "Two phone lines into the same 18 Railway Street desk",
+      "Answered by a real person 24 hours a day, 365 days a year",
+      "Female driver on request where possible",
+    ],
+    callTip: "Say where you are in Newcastle and where you are headed when the desk answers.",
+    emailSubject: "Local taxi enquiry",
   },
 ];
 
-const patch = [
-  "Belfast International & Dublin airports",
-  "Mourne coastal tours & day trips",
-  "Golf courses — clubs in the boot",
-  "Ferry terminals & harbour pick-ups",
-  "Hospital, school & work runs",
-  "Theatre nights & sporting events",
+const vehicles = [
+  {
+    id: "saloon",
+    name: "Saloon",
+    fit: "Everyday local runs, solo travellers, and executive pick-ups.",
+  },
+  {
+    id: "estate",
+    name: "Estate",
+    fit: "Extra boot space for golf clubs, airport cases, and day-trip bags.",
+  },
+  {
+    id: "people-carrier",
+    name: "People carrier",
+    fit: "Larger parties, family airport runs, and group nights out.",
+  },
 ];
 
-const facts = [
+const coverageAreas = [
+  "Belfast International and Dublin airports",
+  "Mourne coastal tours and day trips",
+  "Golf courses with clubs in the boot",
+  "Ferry terminals and harbour pick-ups",
+  "Hospital, school, and work runs",
+  "Theatre nights and sporting events",
+];
+
+const deskFacts = [
   { term: "Hours", detail: "24 hours a day, 365 days a year" },
-  { term: "Cars", detail: "Saloons, people carriers & estates" },
-  { term: "Payment", detail: "Cards & cash" },
-  { term: "On request", detail: "Female driver where we can" },
+  { term: "Fleet", detail: "Saloons, people carriers, and estates" },
+  { term: "Payment", detail: "Credit cards and cash welcome" },
+  { term: "On request", detail: "Female driver where possible" },
 ];
 ---
 
 <ConceptLayout
-  title={"Shimna Taxis — local taxis on Railway Street, Newcastle"}
+  title="Shimna Taxis | Local 24-hour taxis on Railway Street, Newcastle"
   slug="shimna-taxis"
   bodyClass="concept-page concept-shimna-taxis"
   lang="en-GB"
@@ -80,157 +132,409 @@ const facts = [
   fontHref={fontHref}
   bannerNote="AI-generated illustrations imagine the setting, spaces and fleet; they are not photographs of the business."
 >
-  <div class="st-rankline">
-    <span>18 Railway Street, Newcastle · BT33 0AL · Open 24 hours, 365 days a year</span>
-    <span class="st-rankline-phones">
-      <a href={phoneAHref}>{phoneA}</a>
-      <span aria-hidden="true">·</span>
-      <a href={phoneBHref}>{phoneB}</a>
-    </span>
-  </div>
+  <header class="st-header" data-st-header>
+    <div class="st-wrap st-header-inner">
+      <a class="st-brand" href="/concepts/shimna-taxis/">
+        Shimna Taxis<span class="st-brand-dot" aria-hidden="true">.</span>
+      </a>
 
-  <header class="st-masthead">
-    <a class="st-wordmark" href="/concepts/shimna-taxis/">
-      <DispatchCard compact />
-      <span class="st-wordmark-text">
-        <span class="st-wordmark-name">Shimna Taxis</span>
-        <span class="st-wordmark-sub">18 Railway Street · Newcastle</span>
-      </span>
-    </a>
-    <nav class="st-jumplinks" aria-label="On this page">
-      <a href="#runs">Runs</a>
-      <a href="#patch">Coverage</a>
-      <a href="#desk">The desk</a>
-      <a href="#find">Find us</a>
-    </nav>
-    <a class="st-masthead-ring" href={phoneAHref}>Ring {phoneA}</a>
+      <nav class="st-nav" aria-label="On this page">
+        <a href="#runs">Runs</a>
+        <a href="#coverage">Coverage</a>
+        <a href="#desk">The desk</a>
+        <a href="#find">Railway Street</a>
+      </nav>
+
+      <a class="st-header-call" href={phoneAHref}>
+        <span class="st-digits">{phoneA}</span>
+      </a>
+    </div>
   </header>
-  <div class="st-checker" aria-hidden="true"></div>
 
-  <main class="st-root">
-    <section class="st-callboard" aria-labelledby="st-title">
-      <div class="st-callboard-copy">
-        <p class="st-service-line">Local taxis · Newcastle &amp; visitors · day and night</p>
-        <h1 id="st-title">Ring. We come.</h1>
-        <div class="st-lines">
-          <a class="st-line-main" href={phoneAHref}>
-            <span class="st-line-tag">Line 1</span>
-            <span class="st-line-digits">{phoneA}</span>
-          </a>
-          <a class="st-line-alt" href={phoneBHref}>
-            <span class="st-line-tag">Line 2</span>
-            <span class="st-line-digits">{phoneB}</span>
+  <main class="st-main">
+    <section class="st-hero" aria-labelledby="st-title">
+      <ResponsiveImage
+        src="/media/concepts/shimna-taxis/shimna-taxis-hero-railway-street.jpg"
+        alt="Shimna Taxis dispatch office at 18 Railway Street in Newcastle at evening dusk with a silver saloon parked outside"
+        width={1376}
+        height={768}
+        loading="eager"
+        sizes="100vw"
+        pictureClass="st-hero-picture"
+        class="st-hero-img"
+      />
+      <div class="st-hero-scrim" aria-hidden="true"></div>
+
+      <div class="st-wrap st-hero-inner">
+        <div class="st-hero-copy">
+          <h1 id="st-title">
+            Ring. We <mark>come.</mark>
+          </h1>
+          <p class="st-hero-lead">
+            Local Newcastle taxis from 18 Railway Street, answered 24 hours a day on{" "}
+            <span class="st-digits">{phoneA}</span> or <span class="st-digits">{phoneB}</span>.
+          </p>
+          <div class="st-hero-actions">
+            <a class="st-btn-primary" href={phoneAHref}>
+              Call <span class="st-digits">{phoneA}</span>
+            </a>
+            <p class="st-hero-second-line">
+              Second desk line{" "}
+              <a class="st-inline-phone" href={phoneBHref}>
+                <span class="st-digits">{phoneB}</span>
+              </a>
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="st-runs" id="runs" aria-labelledby="st-runs-title">
+      <div class="st-wrap">
+        <div class="st-section-head">
+          <h2 id="st-runs-title">Choose your run and car</h2>
+          <p class="st-section-lead">
+            Select a journey type and fleet option to check what fits your trip before calling the Railway Street desk.
+          </p>
+        </div>
+
+        <div class="st-selector" data-st-selector>
+          <div class="st-tabs" role="tablist" aria-label="Journey types">
+            {runTabs.map((tab, index) => (
+              <button
+                type="button"
+                role="tab"
+                id={`st-tab-${tab.id}`}
+                aria-controls={`st-panel-${tab.id}`}
+                aria-selected={index === 0 ? "true" : "false"}
+                tabindex={index === 0 ? 0 : -1}
+                class="st-tab"
+                data-st-tab={tab.id}
+                data-default-vehicle={tab.defaultVehicle}
+                data-email-subject={tab.emailSubject}
+                data-call-tip={tab.callTip}
+              >
+                {tab.label}
+              </button>
+            ))}
+          </div>
+
+          <div class="st-selector-grid">
+            <div class="st-panels">
+              {runTabs.map((tab, index) => (
+                <div
+                  role="tabpanel"
+                  id={`st-panel-${tab.id}`}
+                  aria-labelledby={`st-tab-${tab.id}`}
+                  hidden={index !== 0}
+                  class="st-panel"
+                  data-st-panel={tab.id}
+                >
+                  <h3>{tab.heading}</h3>
+                  <p class="st-panel-summary">{tab.summary}</p>
+                  <ul class="st-panel-points">
+                    {tab.points.map((point) => (
+                      <li>{point}</li>
+                    ))}
+                  </ul>
+                </div>
+              ))}
+            </div>
+
+            <div class="st-fleet-panel">
+              <fieldset class="st-fieldset">
+                <legend class="st-legend">Vehicle fit</legend>
+                <div class="st-fleet-segment">
+                  {vehicles.map((vehicle) => (
+                    <label class="st-fleet-option">
+                      <input
+                        type="radio"
+                        name="st-vehicle"
+                        value={vehicle.id}
+                        checked={vehicle.id === "estate"}
+                        class="st-fleet-radio"
+                        data-vehicle-name={vehicle.name}
+                        data-vehicle-fit={vehicle.fit}
+                      />
+                      <span class="st-fleet-label">{vehicle.name}</span>
+                    </label>
+                  ))}
+                </div>
+                <p class="st-fleet-fit" data-st-fleet-fit>
+                  Extra boot space for golf clubs, airport cases, and day-trip bags.
+                </p>
+              </fieldset>
+
+              <label class="st-check-row">
+                <input
+                  type="checkbox"
+                  class="st-check-input"
+                  data-st-female-driver
+                />
+                <span class="st-check-box" aria-hidden="true"></span>
+                <span class="st-check-text">
+                  Ask for a female driver where possible
+                </span>
+              </label>
+
+              <div class="st-brief" aria-live="polite">
+                <p class="st-brief-note" data-st-brief-note>
+                  Have your flight date, pick-up address, and bag count ready when you ring. Mention an estate car when the desk answers.
+                </p>
+                <div class="st-brief-actions">
+                  <a class="st-btn-primary" href={phoneAHref}>
+                    Call <span class="st-digits">{phoneA}</span>
+                  </a>
+                  <a
+                    class="st-brief-email"
+                    href={`${mailto}?subject=${encodeURIComponent("Airport transfer enquiry (Estate)")}`}
+                    data-st-email-link
+                  >
+                    Email {email} for planned trips
+                  </a>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="st-coverage" id="coverage" aria-labelledby="st-coverage-title">
+      <div class="st-wrap st-coverage-grid">
+        <figure class="st-figure st-coverage-media">
+          <ResponsiveImage
+            src="/media/concepts/shimna-taxis/shimna-taxis-coastal-run.jpg"
+            alt="Silver estate taxi driving along the Mourne coastal road beside the sea"
+            width={1264}
+            height={848}
+            loading="lazy"
+            sizes="(max-width: 900px) 100vw, 680px"
+            pictureClass="st-media-picture"
+            class="st-media-img"
+          />
+          <figcaption>Out on a Mourne coastal run</figcaption>
+        </figure>
+
+        <div class="st-coverage-copy">
+          <h2 id="st-coverage-title">Where we run</h2>
+          <p class="st-section-lead">
+            From Railway Street across Newcastle, Co. Down, and beyond for locals and visitors travelling for business or leisure.
+          </p>
+          <ul class="st-coverage-list">
+            {coverageAreas.map((area) => (
+              <li>{area}</li>
+            ))}
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="st-desk" id="desk" aria-labelledby="st-desk-title">
+      <div class="st-wrap st-desk-grid">
+        <div class="st-desk-copy">
+          <h2 id="st-desk-title">The desk never closes</h2>
+          <p class="st-section-lead">
+            Ring either line and a real person answers on Railway Street, 24 hours a day, 365 days a year.
+          </p>
+          <dl class="st-facts">
+            {deskFacts.map((fact) => (
+              <div class="st-fact">
+                <dt>{fact.term}</dt>
+                <dd>{fact.detail}</dd>
+              </div>
+            ))}
+          </dl>
+        </div>
+
+        <figure class="st-figure st-desk-media">
+          <ResponsiveImage
+            src="/media/concepts/shimna-taxis/shimna-taxis-dispatch-desk.jpg"
+            alt="Shimna Taxis dispatch desk at 18 Railway Street with landline telephone, radio handset, booking log, and warm desk lamp"
+            width={1264}
+            height={848}
+            loading="lazy"
+            sizes="(max-width: 900px) 100vw, 660px"
+            pictureClass="st-media-picture"
+            class="st-media-img"
+          />
+          <figcaption>The dispatch desk at 18 Railway Street</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section class="st-find" id="find" aria-labelledby="st-find-title">
+      <div class="st-wrap st-find-grid">
+        <div class="st-find-copy">
+          <h2 id="st-find-title">Find us on Railway Street</h2>
+          <address class="st-address">
+            <strong>Shimna Taxis</strong>
+            <span>Shimna Travel Taxis</span>
+            <span>18 Railway Street, Newcastle, Co. Down, BT33 0AL</span>
+          </address>
+          <p class="st-find-note">
+            Two phone lines into the same local office. Ask for a saloon, estate, people carrier, or female driver when you ring.
+          </p>
+          <a class="st-btn-cobalt" href={phoneAHref}>
+            Call <span class="st-digits">{phoneA}</span>
           </a>
         </div>
-        <p class="st-lines-note">
-          Two lines into the same desk on Railway Street — a person answers, day or night.
-          Saloons, people carriers and estates. Cards welcome.
-        </p>
-      </div>
 
-      <figure class="st-office-front">
-        <img
-          src="/media/concepts/shimna-taxis/shimna-taxis-hero-railway-street.jpg"
-          alt="Shimna Taxis local dispatch office at 18 Railway Street Newcastle at evening dusk"
-          width="1376"
-          height="768"
-          loading="eager"
-        />
-        <figcaption>Our office at 18 Railway Street, Newcastle</figcaption>
-      </figure>
-    </section>
-
-    <section class="st-timetable" id="runs" aria-labelledby="st-runs-title">
-      <div class="st-timetable-head">
-        <h2 id="st-runs-title">Runs we make</h2>
-        <p class="st-timetable-note">Say where when you ring — if it is on the road, we will take you.</p>
-      </div>
-      <ol class="st-runs-list">
-        {runs.map((row) => (
-          <li class="st-run">
-            <span class="st-run-code">{row.code}</span>
-            <span class="st-run-detail">
-              <span class="st-run-name">{row.name}</span>
-              <span class="st-run-desc">{row.desc}</span>
-            </span>
-            <a class="st-run-ring" href={phoneAHref}>Ring to book</a>
-          </li>
-        ))}
-      </ol>
-    </section>
-
-    <section class="st-coverage" id="patch" aria-labelledby="st-patch-title">
-      <div class="st-coverage-copy">
-        <h2 id="st-patch-title">Where we run</h2>
-        <p class="st-coverage-note">
-          From Railway Street across Newcastle, Co. Down and beyond — locals and visitors, business or leisure.
-        </p>
-        <ul class="st-patch-list">
-          {patch.map((place) => <li>{place}</li>)}
-        </ul>
-      </div>
-
-      <figure class="st-patch-photo">
-        <img
-          src="/media/concepts/shimna-taxis/shimna-taxis-coastal-run.jpg"
-          alt="Shimna Taxis silver estate car on a scenic Mourne coastal drive"
-          width="1264"
-          height="848"
-          loading="lazy"
-        />
-        <figcaption>Out on a Mourne coastal run</figcaption>
-      </figure>
-    </section>
-
-    <section class="st-desknight" id="desk" aria-labelledby="st-desk-title">
-      <figure class="st-desk-photo">
-        <img
-          src="/media/concepts/shimna-taxis/shimna-taxis-dispatch-desk.jpg"
-          alt="Local taxi dispatch desk with landline receiver, booking logs, and radio equipment at 18 Railway Street"
-          width="1264"
-          height="848"
-          loading="lazy"
-        />
-        <figcaption>The dispatch desk at 18 Railway Street</figcaption>
-      </figure>
-
-      <div class="st-desknight-copy">
-        <h2 id="st-desk-title">The desk never closes</h2>
-        <p class="st-desknight-note">
-          Ring either line and the same desk answers — 24 hours a day, 365 days a year.
-        </p>
-        <dl class="st-facts">
-          {facts.map((fact) => (
-            <div class="st-fact">
-              <dt>{fact.term}</dt>
-              <dd>{fact.detail}</dd>
-            </div>
-          ))}
-        </dl>
-      </div>
-    </section>
-
-    <section class="st-findus" id="find" aria-labelledby="st-find-title">
-      <div class="st-findus-copy">
-        <h2 id="st-find-title">Find us on Railway Street</h2>
-        <address class="st-rank-address">
-          <strong>Shimna Taxis</strong>
-          <span>18 Railway Street</span>
-          <span>Newcastle, Co. Down · BT33 0AL</span>
-        </address>
         <ul class="st-reach">
-          <li><a href={phoneAHref}>{phoneA}</a></li>
-          <li><a href={phoneBHref}>{phoneB}</a></li>
-          <li><a href={mailto}>{email}</a></li>
-          <li><a href={site} rel="noopener noreferrer">shimnatravel.co.uk</a></li>
-          <li><a href={maps} rel="noopener noreferrer">Open in Google Maps</a></li>
+          <li>
+            <a href={phoneAHref}>
+              <span class="st-reach-label">Line 1</span>
+              <span class="st-reach-value st-digits">{phoneA}</span>
+            </a>
+          </li>
+          <li>
+            <a href={phoneBHref}>
+              <span class="st-reach-label">Line 2</span>
+              <span class="st-reach-value st-digits">{phoneB}</span>
+            </a>
+          </li>
+          <li>
+            <a href={mailto}>
+              <span class="st-reach-label">Email</span>
+              <span class="st-reach-value">{email}</span>
+            </a>
+          </li>
+          <li>
+            <a href={site} rel="noopener noreferrer">
+              <span class="st-reach-label">Website</span>
+              <span class="st-reach-value">shimnatravel.co.uk</span>
+            </a>
+          </li>
+          <li>
+            <a href={maps} rel="noopener noreferrer">
+              <span class="st-reach-label">Directions</span>
+              <span class="st-reach-value">Open in Google Maps</span>
+            </a>
+          </li>
         </ul>
       </div>
-
-      <figure class="st-rank-art">
-        <DispatchCard />
-        <figcaption>The dispatch card for 18.</figcaption>
-      </figure>
     </section>
   </main>
+
+  <footer class="st-footer">
+    <div class="st-wrap st-footer-inner">
+      <div class="st-footer-brand">
+        <span class="st-footer-name">Shimna Taxis</span>
+        <span class="st-footer-address">18 Railway Street, Newcastle, Co. Down, BT33 0AL</span>
+      </div>
+      <div class="st-footer-links">
+        <a href={phoneAHref} class="st-digits">{phoneA}</a>
+        <a href={phoneBHref} class="st-digits">{phoneB}</a>
+        <a href={mailto}>{email}</a>
+      </div>
+    </div>
+  </footer>
 </ConceptLayout>
+
+<script>
+  const header = document.querySelector<HTMLElement>("[data-st-header]");
+  if (header) {
+    const syncHeader = () => {
+      header.classList.toggle("is-scrolled", window.scrollY > 36);
+    };
+    syncHeader();
+    window.addEventListener("scroll", syncHeader, { passive: true });
+  }
+
+  const selector = document.querySelector<HTMLElement>("[data-st-selector]");
+  if (selector) {
+    const tabs = Array.from(selector.querySelectorAll<HTMLButtonElement>("[data-st-tab]"));
+    const panels = Array.from(selector.querySelectorAll<HTMLElement>("[data-st-panel]"));
+    const radios = Array.from(
+      selector.querySelectorAll<HTMLInputElement>('input[name="st-vehicle"]'),
+    );
+    const femaleCheckbox = selector.querySelector<HTMLInputElement>("[data-st-female-driver]");
+    const fleetFitEl = selector.querySelector<HTMLElement>("[data-st-fleet-fit]");
+    const briefNoteEl = selector.querySelector<HTMLElement>("[data-st-brief-note]");
+    const emailLinkEl = selector.querySelector<HTMLAnchorElement>("[data-st-email-link]");
+
+    let activeTab = tabs[0];
+
+    const syncBrief = () => {
+      const selectedRadio = radios.find((r) => r.checked) ?? radios[0];
+      const vehicleName = selectedRadio?.dataset.vehicleName || "Saloon";
+      const vehicleFit = selectedRadio?.dataset.vehicleFit || "";
+      const wantFemale = Boolean(femaleCheckbox?.checked);
+      const callTip = activeTab?.dataset.callTip || "";
+      const emailSubject = activeTab?.dataset.emailSubject || "Taxi enquiry";
+
+      if (fleetFitEl) {
+        fleetFitEl.textContent = vehicleFit;
+      }
+
+      if (briefNoteEl) {
+        const carPhrase = vehicleName.toLowerCase();
+        const article = carPhrase.startsWith("e") ? "an" : "a";
+        const driverSuffix = wantFemale ? " and a female driver where possible" : "";
+        briefNoteEl.textContent = `${callTip} Mention ${article} ${carPhrase}${driverSuffix} when the desk answers.`;
+      }
+
+      if (emailLinkEl) {
+        const subject = `${emailSubject} (${vehicleName})`;
+        const lines = [
+          "Hello Shimna Taxis,",
+          "",
+          `Journey type: ${activeTab?.textContent?.trim() || "Taxi run"}`,
+          `Preferred vehicle: ${vehicleName}`,
+        ];
+        if (wantFemale) {
+          lines.push("Driver request: Female driver where possible");
+        }
+        lines.push("Date and time:", "Pick-up address:", "Destination:", "");
+        const body = lines.join("\n");
+        emailLinkEl.href = `mailto:info@shimnatravel.co.uk?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+      }
+    };
+
+    const activateTab = (tab: HTMLButtonElement, syncDefaultVehicle: boolean) => {
+      activeTab = tab;
+      const targetId = tab.dataset.stTab;
+
+      tabs.forEach((item) => {
+        const isCurrent = item === tab;
+        item.setAttribute("aria-selected", isCurrent ? "true" : "false");
+        item.tabIndex = isCurrent ? 0 : -1;
+      });
+
+      panels.forEach((panel) => {
+        panel.hidden = panel.dataset.stPanel !== targetId;
+      });
+
+      if (syncDefaultVehicle && tab.dataset.defaultVehicle) {
+        const match = radios.find((r) => r.value === tab.dataset.defaultVehicle);
+        if (match) match.checked = true;
+      }
+
+      syncBrief();
+    };
+
+    tabs.forEach((tab, index) => {
+      tab.addEventListener("click", () => activateTab(tab, true));
+      tab.addEventListener("keydown", (event) => {
+        let nextIndex = -1;
+        if (event.key === "ArrowRight") nextIndex = (index + 1) % tabs.length;
+        else if (event.key === "ArrowLeft") nextIndex = (index - 1 + tabs.length) % tabs.length;
+        else if (event.key === "Home") nextIndex = 0;
+        else if (event.key === "End") nextIndex = tabs.length - 1;
+        if (nextIndex >= 0) {
+          event.preventDefault();
+          const target = tabs[nextIndex];
+          target.focus();
+          activateTab(target, true);
+        }
+      });
+    });
+
+    radios.forEach((radio) => {
+      radio.addEventListener("change", syncBrief);
+    });
+
+    femaleCheckbox?.addEventListener("change", syncBrief);
+    syncBrief();
+  }
+</script>

@@ -1,212 +1,289 @@
 ---
-/* BSW Autohouse — Interactive MOT, Tyres & Servicing Triage.
-   Lets Newcastle drivers pick their workshop job and see the exact bay check
-   before ringing Unit 4, 63a Castlewellan Road (Mon–Fri 08:30–17:30). */
+/* BSW Autohouse — Interactive Workshop Bay Router.
+   Connected segmented tabs across the five core workshop bays, paired with
+   the alignment & tyre bay plate and a direct booking-note composer that
+   dispatches `mm:enquiry` on `window`. */
+import ResponsiveImage from "../../site/components/ResponsiveImage.astro";
+
 interface Props {
   phone: string;
-  phoneHref: string;
+  contact: string;
 }
-const { phone, phoneHref } = Astro.props;
 
-const jobs = [
+const { phone, contact } = Astro.props;
+
+const bays = [
   {
     id: "mot",
-    label: "MOT Preparation",
-    headline: "Pre-MOT inspection so you don't lose your Downpatrick / Newry slot.",
-    checks: ["Headlight alignment, bulbs & wipers", "Brakes, suspension bushes & exhaust", "Tyre tread depth, sidewalls & emissions"],
+    label: "MOT prep",
+    headline: "Pass your MOT first time without guesswork",
+    summary:
+      "We inspect your car before its MOT, flag anything that needs attention, and carry out the repairs so you head to the test centre prepared.",
+    checks: [
+      "Headlights, bulbs, wipers and visibility checks",
+      "Brakes, suspension, tyres and exhaust inspection",
+      "Clear explanation of any repairs before work starts",
+    ],
+    turnaround: "Most jobs completed the same day where possible",
+    pricing: "Transparent half-hour labour, no inflated minimums",
   },
   {
     id: "tyres",
-    label: "Tyres & Alignment",
-    headline: "Supply, balance and tracking right on Castlewellan Road.",
-    checks: ["Budget, mid-range & branded tyres", "Wheel balancing & valve check", "Tracking check for uneven edge wear"],
+    label: "Tyres & Blackcircles",
+    headline: "Tyres for cars, vans and 4x4s across all budgets",
+    summary:
+      "Supply and fitting at Unit 4 for everyday driving, or order online at Blackcircles.com and choose BSW Autohouse as your approved fitting station.",
+    checks: [
+      "Tyres supplied for cars, vans and 4x4s",
+      "Approved Blackcircles.com local fitting partner",
+      "Wheel balancing and tread safety checks on every bay",
+    ],
+    turnaround: "Booked fitting Monday to Friday, 08:30 to 17:30",
+    pricing: "Free on-site customer parking while we fit",
   },
   {
-    id: "service",
-    label: "Full / Interim Service",
-    headline: "Routine oil, filter and safety servicing for petrol, diesel and hybrid cars.",
-    checks: ["Engine oil & filter change", "Air, fuel & cabin filter inspection", "Fluid top-ups, battery & underbody check"],
+    id: "alignment",
+    label: "£40 alignment",
+    headline: "Sharper handling and longer tyre life",
+    summary:
+      "Full front and rear wheel alignment for £40. Keeps your steering true, reduces uneven shoulder wear, and helps every set of tyres last longer.",
+    checks: [
+      "Full front and rear wheel alignment",
+      "Prevents uneven edge wear on fresh tyres",
+      "Straightforward steering and road-holding check",
+    ],
+    turnaround: "Same-day slots available where bay space allows",
+    pricing: "Full front and rear wheel alignment: £40",
   },
   {
-    id: "diag",
-    label: "Warning Light / Brakes",
-    headline: "Diagnostic code read & clear quote before any part is fitted.",
-    checks: ["OBD fault scan & live sensor check", "Brake pads, discs & caliper inspection", "Clear telephone quote before work starts"],
+    id: "diagnostics",
+    label: "Snap-On diagnostics",
+    headline: "Find engine faults fast with clear next steps",
+    summary:
+      "Our Snap-On diagnostic equipment locates engine and warning-light faults quickly, and we walk you through the next steps in plain English.",
+    checks: [
+      "Snap-On diagnostic fault scanning and sensor checks",
+      "Honest explanation with no pushy sales talk",
+      "Clear advice before any repair or part is booked",
+    ],
+    turnaround: "Same-day fault reading where possible, Mon to Fri",
+    pricing: "Honest labour billed by the half-hour",
+  },
+  {
+    id: "brakes",
+    label: "Brakes & quick-fit",
+    headline: "Free brake checks and while-you-wait essentials",
+    summary:
+      "Pads, discs, exhausts and suspension work alongside quick replacements for bulbs, wipers and batteries while you wait at Unit 4.",
+    checks: [
+      "Free brake inspections on pads and discs",
+      "Exhaust and suspension repairs for daily reliability",
+      "Bulbs from £5, wipers and batteries while you wait",
+    ],
+    turnaround: "Quick-fit bulbs, wipers and batteries while you wait",
+    pricing: "Free brake inspections; bulbs from £5",
   },
 ];
 ---
 
-<section class="bw-triage-band" id="workshop-triage" aria-labelledby="bw-triage-title">
-  <div class="bw-triage-card" data-bw-triage>
-    <div class="bw-triage-head">
-      <div>
-        <p class="bw-triage-kicker">Bay Triage · Unit 4, 63a Castlewellan Road</p>
-        <h2 id="bw-triage-title">What does the car need?</h2>
-      </div>
-      <div class="bw-triage-tabs" role="tablist" aria-label="Workshop job type">
-        {jobs.map((j, i) => (
-          <button
-            type="button"
-            role="tab"
-            class:list={["bw-job-tab", { "is-active": i === 0 }]}
-            aria-selected={i === 0 ? "true" : "false"}
-            data-bw-job={j.id}
-          >
-            {j.label}
+<div
+  class="bw-router"
+  data-bw-router
+  data-bw-phone={phone}
+  data-bw-contact={contact}
+>
+  <div class="bw-segmented" role="tablist" aria-label="Workshop services">
+    {bays.map((bay, index) => (
+      <button
+        type="button"
+        role="tab"
+        id={`bw-tab-${bay.id}`}
+        aria-controls={`bw-panel-${bay.id}`}
+        aria-selected={index === 0 ? "true" : "false"}
+        tabindex={index === 0 ? 0 : -1}
+        class:list={["bw-seg-tab", { "is-active": index === 0 }]}
+        data-bw-tab={bay.id}
+        data-bw-label={bay.label}
+      >
+        {bay.label}
+      </button>
+    ))}
+  </div>
+
+  <div class="bw-router-grid">
+    <div class="bw-router-sheet">
+      {bays.map((bay, index) => (
+        <div
+          id={`bw-panel-${bay.id}`}
+          role="tabpanel"
+          aria-labelledby={`bw-tab-${bay.id}`}
+          class="bw-bay-panel"
+          data-bw-panel={bay.id}
+          hidden={index !== 0}
+        >
+          <h3 class="bw-bay-heading">{bay.headline}</h3>
+          <p class="bw-bay-summary">{bay.summary}</p>
+
+          <ul class="bw-bay-list">
+            {bay.checks.map((item) => (
+              <li>{item}</li>
+            ))}
+          </ul>
+
+          <dl class="bw-bay-meta">
+            <div class="bw-bay-meta-row">
+              <dt>Turnaround</dt>
+              <dd>{bay.turnaround}</dd>
+            </div>
+            <div class="bw-bay-meta-row">
+              <dt>Rates &amp; terms</dt>
+              <dd>{bay.pricing}</dd>
+            </div>
+          </dl>
+        </div>
+      ))}
+
+      <form class="bw-bay-form" data-bw-form>
+        <div class="bw-form-row">
+          <div class="bw-field">
+            <label for="bw-vehicle">Vehicle or registration (optional)</label>
+            <input
+              id="bw-vehicle"
+              name="vehicle"
+              type="text"
+              autocomplete="off"
+              placeholder="e.g. Ford Focus or reg"
+            />
+          </div>
+          <div class="bw-field">
+            <label for="bw-day">Preferred weekday</label>
+            <select id="bw-day" name="day">
+              <option value="Next available weekday">Next available (Mon to Fri)</option>
+              <option value="Monday">Monday (08:30 to 17:30)</option>
+              <option value="Tuesday">Tuesday (08:30 to 17:30)</option>
+              <option value="Wednesday">Wednesday (08:30 to 17:30)</option>
+              <option value="Thursday">Thursday (08:30 to 17:30)</option>
+              <option value="Friday">Friday (08:30 to 17:30)</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="bw-form-actions">
+          <button type="submit" class="bw-btn bw-btn--dark">
+            Prepare bay enquiry
           </button>
-        ))}
-      </div>
+        </div>
+        <p class="bw-form-status" role="status" aria-live="polite" data-bw-status></p>
+      </form>
     </div>
 
-    {jobs.map((j, i) => (
-      <div class="bw-job-panel" role="tabpanel" data-bw-panel={j.id} hidden={i !== 0}>
-        <p class="bw-job-lead">{j.headline}</p>
-        <ul class="bw-job-checks">
-          {j.checks.map((c) => <li>{c}</li>)}
-        </ul>
-      </div>
-    ))}
+    <div class="bw-router-media">
+      <figure class="bw-plate">
+        <ResponsiveImage
+          src="/media/concepts/bsw-autohouse/bsw-autohouse-alignment.jpg"
+          alt="Wheel alignment rig, calibrated torque wrenches and four new tyres stacked on the workshop bay floor"
+          width={1400}
+          height={933}
+          loading="lazy"
+          sizes="(max-width: 960px) 100vw, 520px"
+          class="bw-plate-img"
+        />
+        <figcaption class="bw-plate-cap">
+          Full front and rear wheel alignment for £40, alongside tyres for cars, vans and 4x4s.
+        </figcaption>
+      </figure>
 
-    <div class="bw-triage-foot">
-      <span>Open Mon–Fri 08:30 – 17:30 · Newcastle, County Down</span>
-      <a class="bw-triage-cta" href={phoneHref}>Book a bay · {phone}</a>
+      <ul class="bw-standards-list" aria-label="Workshop standards">
+        <li>
+          <strong>Approved Blackcircles station</strong>
+          <span>Order tyres online and have them delivered straight to Unit 4 for fitting.</span>
+        </li>
+        <li>
+          <strong>Half-hour transparent labour</strong>
+          <span>No inflated minimum charges, billed fairly by the half-hour.</span>
+        </li>
+        <li>
+          <strong>Free customer parking</strong>
+          <span>Pull straight into Unit 4 on Castlewellan Road with easy bay access.</span>
+        </li>
+      </ul>
     </div>
   </div>
-</section>
-
-<style>
-  .bw-triage-band {
-    max-width: 1120px;
-    margin: 0 auto;
-    padding: 36px 24px 12px;
-  }
-
-  .bw-triage-card {
-    background: var(--bw-charcoal, #161a1e);
-    color: #f4f6f8;
-    border-top: 3px solid var(--bw-amber, #e68e19);
-    padding: 28px 30px;
-    display: flex;
-    flex-direction: column;
-    gap: 20px;
-  }
-
-  .bw-triage-head {
-    display: flex;
-    align-items: flex-end;
-    justify-content: space-between;
-    gap: 18px;
-    flex-wrap: wrap;
-  }
-
-  .bw-triage-kicker {
-    margin: 0 0 6px;
-    font-size: 0.7rem;
-    font-weight: 700;
-    letter-spacing: 0.14em;
-    text-transform: uppercase;
-    color: var(--bw-amber, #e68e19);
-  }
-
-  .bw-triage-head h2 {
-    margin: 0;
-    font-size: clamp(1.55rem, 2.8vw, 2.1rem);
-    color: #ffffff;
-  }
-
-  .bw-triage-tabs {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 8px;
-  }
-
-  .bw-job-tab {
-    padding: 8px 13px;
-    border: 1px solid rgba(255, 255, 255, 0.22);
-    background: transparent;
-    color: rgba(244, 246, 248, 0.84);
-    font: inherit;
-    font-size: 0.82rem;
-    font-weight: 600;
-    cursor: pointer;
-    transition: background-color 140ms ease, color 140ms ease;
-  }
-
-  .bw-job-tab.is-active {
-    background: var(--bw-amber, #e68e19);
-    border-color: var(--bw-amber, #e68e19);
-    color: #14181c;
-  }
-
-  .bw-job-lead {
-    margin: 0 0 14px;
-    font-size: 1rem;
-    color: #ffffff;
-    font-weight: 600;
-  }
-
-  .bw-job-checks {
-    list-style: none;
-    margin: 0;
-    padding: 0;
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 12px;
-  }
-
-  .bw-job-checks li {
-    padding: 13px 15px;
-    background: rgba(255, 255, 255, 0.05);
-    border: 1px solid rgba(255, 255, 255, 0.12);
-    font-size: 0.88rem;
-    color: rgba(244, 246, 248, 0.86);
-  }
-
-  .bw-triage-foot {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 16px;
-    flex-wrap: wrap;
-    padding-top: 16px;
-    border-top: 1px solid rgba(255, 255, 255, 0.12);
-    font-size: 0.84rem;
-    color: rgba(244, 246, 248, 0.72);
-  }
-
-  .bw-triage-cta {
-    display: inline-flex;
-    align-items: center;
-    padding: 10px 18px;
-    background: var(--bw-amber, #e68e19);
-    color: #14181c;
-    text-decoration: none;
-    font-weight: 700;
-    font-size: 0.86rem;
-  }
-
-  @media (max-width: 780px) {
-    .bw-job-checks {
-      grid-template-columns: 1fr;
-    }
-  }
-</style>
+</div>
 
 <script>
-  const box = document.querySelector<HTMLElement>("[data-bw-triage]");
-  if (box) {
-    box.querySelectorAll<HTMLButtonElement>("[data-bw-job]").forEach((tab) => {
-      tab.addEventListener("click", () => {
-        const id = tab.dataset.bwJob || "mot";
-        box.querySelectorAll<HTMLButtonElement>("[data-bw-job]").forEach((t) => {
-          const on = t === tab;
-          t.classList.toggle("is-active", on);
-          t.setAttribute("aria-selected", String(on));
-        });
-        box.querySelectorAll<HTMLElement>("[data-bw-panel]").forEach((p) => {
-          p.hidden = p.dataset.bwPanel !== id;
-        });
+  const router = document.querySelector<HTMLElement>("[data-bw-router]");
+  if (router) {
+    const tabs = Array.from(router.querySelectorAll<HTMLButtonElement>("[data-bw-tab]"));
+    const panels = Array.from(router.querySelectorAll<HTMLElement>("[data-bw-panel]"));
+    const form = router.querySelector<HTMLFormElement>("[data-bw-form]");
+    const status = router.querySelector<HTMLElement>("[data-bw-status]");
+    const phone = router.dataset.bwPhone || "028 4372 7112";
+    const contact = router.dataset.bwContact || "https://www.bswtyres.co.uk/contact/";
+
+    let activeLabel = tabs[0]?.dataset.bwLabel || "MOT prep";
+
+    const activate = (nextTab: HTMLButtonElement, moveFocus = false) => {
+      const targetId = nextTab.dataset.bwTab || "mot";
+      activeLabel = nextTab.dataset.bwLabel || activeLabel;
+
+      tabs.forEach((tab) => {
+        const selected = tab === nextTab;
+        tab.classList.toggle("is-active", selected);
+        tab.setAttribute("aria-selected", String(selected));
+        tab.tabIndex = selected ? 0 : -1;
       });
+
+      panels.forEach((panel) => {
+        panel.hidden = panel.dataset.bwPanel !== targetId;
+      });
+
+      if (moveFocus) nextTab.focus();
+    };
+
+    tabs.forEach((tab, index) => {
+      tab.addEventListener("click", () => activate(tab, false));
+      tab.addEventListener("keydown", (event) => {
+        let nextIndex = index;
+        if (event.key === "ArrowRight") nextIndex = (index + 1) % tabs.length;
+        else if (event.key === "ArrowLeft") nextIndex = (index - 1 + tabs.length) % tabs.length;
+        else if (event.key === "Home") nextIndex = 0;
+        else if (event.key === "End") nextIndex = tabs.length - 1;
+        else return;
+
+        event.preventDefault();
+        activate(tabs[nextIndex], true);
+      });
+    });
+
+    form?.addEventListener("submit", (event) => {
+      event.preventDefault();
+      const data = new FormData(form);
+      const vehicle = String(data.get("vehicle") || "").trim();
+      const day = String(data.get("day") || "Next available weekday").trim();
+
+      const lines = [
+        `Workshop bay: ${activeLabel}`,
+        vehicle ? `Vehicle: ${vehicle}` : "Vehicle: Not specified",
+        `Preferred day: ${day} (Monday to Friday, 08:30 to 17:30)`,
+        "",
+        `BSW Autohouse, Unit 4, 63a Castlewellan Road, Newcastle (${phone})`,
+      ];
+
+      window.dispatchEvent(
+        new CustomEvent("mm:enquiry", {
+          detail: {
+            to: "",
+            subject: `BSW Autohouse: ${activeLabel}`,
+            body: lines.join("\n"),
+            url: contact,
+          },
+        }),
+      );
+
+      if (status) {
+        status.textContent = `Bay note prepared for ${activeLabel} (${day}).`;
+      }
     });
   }
 </script>

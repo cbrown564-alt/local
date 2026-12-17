@@ -1,480 +1,759 @@
-/* KD Hair Design — soft rose blush, deep plum, charcoal ink, warm linen.
-   Cormorant Garamond + Plus Jakarta Sans.
-   Intimate, private neighbourhood styling studio at 16 Mourne Rise. */
+/* KD Hair, 16 Mourne Rise, Newcastle.
+   Refined plum-noir & rose-stone boutique hair atelier.
+   2 fonts: Playfair Display + Plus Jakarta Sans (tabular-nums).
+   3 body font sizes below the hero: --kd-text-heading, --kd-text-body, --kd-text-sm. */
 
 body.concept-kd-hair {
-  --kd-bg: #faf6f6;
-  --kd-surface: #ffffff;
-  --kd-surface-subtle: #f6eeef;
-  --kd-ink: #2d1c23;
-  --kd-ink-muted: #6e545c;
-  --kd-plum: #8a3c4c;
-  --kd-plum-dark: #632634;
-  --kd-rose: #c46878;
-  --kd-rose-light: #e8b0b8;
-  --kd-border: #eadad8;
-  --kd-display: "Cormorant Garamond", Georgia, serif;
+  --kd-noir: #1d1217;
+  --kd-noir-soft: #2a1a21;
+  --kd-wine: #7c2a46;
+  --kd-wine-deep: #621e35;
+  --kd-stone: #f7f3f1;
+  --kd-plaster: #ede5e2;
+  --kd-ink: #1b1216;
+  --kd-muted: #5e4a52;
+  --kd-on-dark: #fbf7f5;
+  --kd-on-dark-muted: #d9cbd0;
+  --kd-rule: rgba(27, 18, 22, 0.13);
+  --kd-rule-dark: rgba(251, 247, 245, 0.16);
+
+  --kd-display: "Playfair Display", Georgia, serif;
   --kd-sans: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
-  --concept-accent: var(--kd-plum);
-  --concept-focus: var(--kd-plum-dark);
-  background-color: var(--kd-bg);
+
+  /* Strict 3-size body scale below the hero (minimum 14px everywhere) */
+  --kd-text-heading: clamp(2rem, 3.2vw, 2.85rem);
+  --kd-text-body: 1.0625rem;
+  --kd-text-sm: 0.875rem;
+
+  --kd-max: 1220px;
+  --kd-gutter: clamp(20px, 4.5vw, 56px);
+  --kd-header-h: 76px;
+  --kd-ease: cubic-bezier(0.22, 1, 0.36, 1);
+
+  --concept-accent: var(--kd-wine);
+  --concept-focus: var(--kd-wine);
+
+  margin: 0;
+  background-color: var(--kd-stone);
   color: var(--kd-ink);
   font-family: var(--kd-sans);
+  font-size: var(--kd-text-body);
+  font-variant-numeric: tabular-nums;
   line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
 }
 
-/* Notice ribbon */
-.kd-notice-ribbon {
-  background-color: var(--kd-plum);
-  color: #ffffff;
-  font-size: 0.82rem;
-  padding: 0.5rem 1.25rem;
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  flex-wrap: wrap;
-  gap: 0.75rem;
-}
-.kd-notice-tel {
-  color: #ffffff;
-  text-decoration: none;
-  font-weight: 600;
-}
-.kd-notice-tel:hover {
-  text-decoration: underline;
+body.concept-kd-hair :focus-visible {
+  outline: 3px solid var(--kd-wine);
+  outline-offset: 3px;
+  box-shadow: none;
 }
 
-/* Header */
-.kd-salon-header {
+body.concept-kd-hair .kd-header :focus-visible,
+body.concept-kd-hair .kd-hero :focus-visible,
+body.concept-kd-hair .kd-section--noir :focus-visible,
+body.concept-kd-hair .kd-footer :focus-visible {
+  outline-color: #f4d6df;
+}
+
+.kd-wrap {
+  width: min(var(--kd-max), calc(100% - var(--kd-gutter) * 2));
+  margin-inline: auto;
+}
+
+/* Header: defeats concept-shell.css flex-shrink trap via display: block */
+.kd-header {
   display: block;
-  background-color: var(--kd-surface);
-  border-bottom: 1px solid var(--kd-border);
   position: sticky;
   top: 0;
-  z-index: 20;
+  z-index: 40;
+  height: var(--kd-header-h);
+  background-color: transparent;
+  border-bottom: 1px solid transparent;
+  transition:
+    background-color 200ms var(--kd-ease),
+    border-color 200ms var(--kd-ease);
 }
+
+.kd-header.is-scrolled {
+  background-color: rgba(29, 18, 23, 0.94);
+  border-bottom-color: var(--kd-rule-dark);
+  backdrop-filter: blur(12px);
+}
+
 .kd-header-inner {
-  max-width: 1140px;
-  margin: 0 auto;
-  padding: 1rem 1.5rem;
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: 1.5rem;
+  height: 100%;
 }
+
 .kd-brand {
-  text-decoration: none;
-  display: flex;
-  flex-direction: column;
-}
-.kd-brand-name {
   font-family: var(--kd-display);
-  font-size: 1.65rem;
+  font-size: 1.5rem;
   font-weight: 600;
-  color: var(--kd-plum);
-  line-height: 1.15;
-}
-.kd-brand-sub {
-  font-size: 0.75rem;
-  color: var(--kd-ink-muted);
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  font-weight: 600;
-}
-.kd-salon-nav {
-  display: flex;
-  gap: 1.5rem;
-}
-.kd-salon-nav a {
+  letter-spacing: -0.02em;
+  line-height: 1;
+  color: var(--kd-on-dark);
   text-decoration: none;
-  color: var(--kd-ink-muted);
-  font-size: 0.9rem;
+  white-space: nowrap;
+}
+
+.kd-nav {
+  display: flex;
+  align-items: center;
+  gap: clamp(18px, 2.4vw, 32px);
+}
+
+.kd-nav a {
+  position: relative;
+  padding-bottom: 4px;
+  font-size: var(--kd-text-sm);
   font-weight: 500;
-  transition: color 0.15s ease;
-}
-.kd-salon-nav a:hover {
-  color: var(--kd-plum);
-}
-.kd-header-call {
+  color: rgba(251, 247, 245, 0.88);
   text-decoration: none;
-  background-color: var(--kd-plum);
+  white-space: nowrap;
+  transition: color 180ms var(--kd-ease);
+}
+
+.kd-nav a::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 100%;
+  bottom: 0;
+  height: 1.5px;
+  background: var(--kd-on-dark);
+  transition: right 180ms var(--kd-ease);
+}
+
+.kd-nav a:hover {
   color: #ffffff;
-  padding: 0.55rem 1.15rem;
-  border-radius: 99px;
-  font-size: 0.88rem;
-  font-weight: 600;
-  transition: background-color 0.15s ease;
-}
-.kd-header-call:hover {
-  background-color: var(--kd-plum-dark);
 }
 
-/* Main Studio Page */
-.kd-studio-page {
-  max-width: 1140px;
-  margin: 0 auto;
-  padding: 2.5rem 1.5rem 5rem;
+.kd-nav a:hover::after {
+  right: 0;
 }
 
-/* Kicker & Common Typography */
-.kd-kicker {
-  font-size: 0.8rem;
-  text-transform: uppercase;
-  letter-spacing: 0.12em;
-  font-weight: 700;
-  color: var(--kd-plum);
-  margin-bottom: 0.5rem;
-}
-.kd-section-heading {
-  font-family: var(--kd-display);
-  font-size: 2.2rem;
+.kd-header-phone {
+  font-size: var(--kd-text-sm);
   font-weight: 600;
-  color: var(--kd-ink);
-  line-height: 1.2;
-  margin-bottom: 0.75rem;
+  color: var(--kd-on-dark);
+  text-decoration: none;
+  white-space: nowrap;
+  padding: 0.5rem 1rem;
+  border: 1px solid rgba(251, 247, 245, 0.34);
+  border-radius: 999px;
+  transition:
+    background-color 180ms var(--kd-ease),
+    border-color 180ms var(--kd-ease);
 }
 
-/* One-on-one Salon Hero */
-.kd-chair-hero {
-  display: grid;
-  grid-template-columns: 1.1fr 1fr;
-  gap: 3rem;
-  align-items: center;
-  padding-bottom: 3.5rem;
-  border-bottom: 1px solid var(--kd-border);
+.kd-header-phone:hover {
+  background-color: var(--kd-wine);
+  border-color: var(--kd-wine);
 }
-.kd-hero-heading {
-  font-family: var(--kd-display);
-  font-size: clamp(2.4rem, 3.8vw, 3.2rem);
-  font-weight: 600;
-  line-height: 1.15;
-  color: var(--kd-ink);
-  margin: 0.5rem 0 1.25rem;
-}
-.kd-hero-lede {
-  font-size: 1.12rem;
-  color: var(--kd-ink-muted);
-  line-height: 1.65;
-  margin-bottom: 2rem;
-}
-.kd-hero-actions {
+
+/* 1. Full-Bleed Atelier Hero */
+.kd-hero {
+  position: relative;
+  margin-top: calc(var(--kd-header-h) * -1);
+  padding-top: var(--kd-header-h);
+  min-height: clamp(640px, 88dvh, 900px);
   display: flex;
-  gap: 1rem;
-  flex-wrap: wrap;
-}
-.kd-btn-rose {
-  display: inline-block;
-  background-color: var(--kd-plum);
-  color: #ffffff;
-  padding: 0.75rem 1.4rem;
-  border-radius: 99px;
-  font-weight: 600;
-  font-size: 0.95rem;
-  text-decoration: none;
-  transition: background-color 0.15s ease;
-}
-.kd-btn-rose:hover {
-  background-color: var(--kd-plum-dark);
-}
-.kd-btn-soft {
-  display: inline-block;
-  background-color: var(--kd-surface-subtle);
-  color: var(--kd-ink);
-  border: 1px solid var(--kd-border);
-  padding: 0.75rem 1.4rem;
-  border-radius: 99px;
-  font-weight: 600;
-  font-size: 0.95rem;
-  text-decoration: none;
-}
-.kd-hero-frame {
-  margin: 0;
-  border-radius: 8px;
+  align-items: flex-end;
+  background-color: var(--kd-noir);
+  color: var(--kd-on-dark);
   overflow: hidden;
-  box-shadow: 0 4px 20px rgba(45, 28, 35, 0.08);
 }
-.kd-hero-frame img {
-  display: block;
+
+.kd-hero-picture {
+  position: absolute;
+  inset: 0;
   width: 100%;
-  height: auto;
-}
-.kd-frame-caption {
-  font-size: 0.78rem;
-  color: var(--kd-ink-muted);
-  padding: 0.5rem 0.75rem;
-  background: var(--kd-surface-subtle);
-  border-top: 1px solid var(--kd-border);
+  height: 100%;
+  z-index: 0;
 }
 
-/* Services Grid */
-.kd-services-section {
-  padding: 4rem 0;
-  border-bottom: 1px solid var(--kd-border);
+.kd-hero-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 62% center;
 }
-.kd-services-header {
-  max-width: 680px;
-  margin-bottom: 2.5rem;
+
+.kd-hero-scrim {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  background:
+    linear-gradient(
+      180deg,
+      rgba(29, 18, 23, 0.58) 0%,
+      rgba(29, 18, 23, 0.14) 24%,
+      rgba(29, 18, 23, 0.18) 56%,
+      rgba(29, 18, 23, 0.78) 100%
+    ),
+    linear-gradient(
+      96deg,
+      rgba(29, 18, 23, 0.88) 0%,
+      rgba(29, 18, 23, 0.7) 40%,
+      rgba(29, 18, 23, 0.16) 72%,
+      rgba(29, 18, 23, 0.08) 100%
+    );
 }
-.kd-services-lead {
-  font-size: 1.05rem;
-  color: var(--kd-ink-muted);
+
+.kd-hero-inner {
+  position: relative;
+  z-index: 2;
+  padding-block: clamp(56px, 8vh, 96px) clamp(56px, 9vh, 96px);
 }
-.kd-services-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
-  gap: 1.5rem;
+
+.kd-hero-copy {
+  max-width: min(640px, 100%);
 }
-.kd-service-card {
-  background-color: var(--kd-surface);
-  border: 1px solid var(--kd-border);
-  border-radius: 6px;
-  padding: 1.75rem;
-  transition: border-color 0.2s ease;
-}
-.kd-service-card:hover {
-  border-color: var(--kd-rose-light);
-}
-.kd-service-badge {
-  display: inline-block;
-  font-size: 0.75rem;
-  text-transform: uppercase;
-  letter-spacing: 0.08em;
-  font-weight: 700;
-  color: var(--kd-plum);
-  background-color: var(--kd-surface-subtle);
-  padding: 0.2rem 0.55rem;
-  border-radius: 4px;
-  margin-bottom: 0.75rem;
-}
-.kd-service-title {
+
+.kd-hero h1.kd-hero-title {
+  margin: 0 0 1.25rem;
   font-family: var(--kd-display);
-  font-size: 1.35rem;
+  font-size: clamp(3rem, 5.8vw, 5.25rem);
   font-weight: 600;
-  color: var(--kd-ink);
-  margin-bottom: 0.65rem;
-}
-.kd-service-desc {
-  font-size: 0.92rem;
-  color: var(--kd-ink-muted);
-  line-height: 1.55;
+  line-height: 0.98;
+  letter-spacing: -0.025em;
+  color: var(--kd-on-dark);
+  text-wrap: balance;
 }
 
-/* Consultation & ChairCard */
-.kd-consultation-section {
-  padding: 4rem 0;
-  display: grid;
-  grid-template-columns: 1.2fr 0.9fr;
-  gap: 3rem;
-  align-items: center;
-  border-bottom: 1px solid var(--kd-border);
+.kd-hero-lede {
+  margin: 0 0 2rem;
+  max-width: 48ch;
+  font-size: var(--kd-text-body);
+  line-height: 1.6;
+  color: var(--kd-on-dark-muted);
 }
-.kd-consultation-lead {
-  font-size: 1.05rem;
-  color: var(--kd-ink-muted);
-  margin-bottom: 1.75rem;
-}
-.kd-perks-list {
-  display: flex;
-  flex-direction: column;
-  gap: 1.25rem;
-  margin-bottom: 2rem;
-}
-.kd-perk-item {
-  display: flex;
-  gap: 1.25rem;
-  align-items: flex-start;
-}
-.kd-perk-num {
+
+.kd-btn-primary {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  width: 2.2rem;
-  height: 2.2rem;
-  border-radius: 50%;
-  background-color: var(--kd-surface-subtle);
-  color: var(--kd-plum);
-  font-size: 0.85rem;
-  font-weight: 700;
-  flex-shrink: 0;
+  min-height: 50px;
+  padding: 0.85rem 1.75rem;
+  background-color: var(--kd-wine);
+  color: #ffffff;
+  border: 1px solid var(--kd-wine);
+  border-radius: 999px;
+  font-size: var(--kd-text-body);
+  font-weight: 600;
+  line-height: 1;
+  text-decoration: none;
+  transition:
+    background-color 180ms var(--kd-ease),
+    border-color 180ms var(--kd-ease),
+    transform 180ms var(--kd-ease);
 }
-.kd-perk-item strong {
-  display: block;
-  font-size: 0.98rem;
+
+.kd-btn-primary:hover {
+  background-color: var(--kd-wine-deep);
+  border-color: var(--kd-wine-deep);
+}
+
+.kd-btn-primary:active {
+  transform: translateY(1px);
+}
+
+/* Shared Section Rhythm & Typography */
+.kd-section {
+  padding-block: clamp(64px, 9vw, 116px);
+}
+
+.kd-section--stone {
+  background-color: var(--kd-stone);
   color: var(--kd-ink);
 }
-.kd-perk-item p {
-  font-size: 0.88rem;
-  color: var(--kd-ink-muted);
-  margin: 0.15rem 0 0;
+
+.kd-section--plaster {
+  background-color: var(--kd-plaster);
+  color: var(--kd-ink);
 }
-.kd-card-figure {
+
+.kd-section--noir {
+  background-color: var(--kd-noir);
+  color: var(--kd-on-dark);
+}
+
+.kd-section-head {
+  max-width: 60ch;
+  margin-bottom: clamp(32px, 4.5vw, 52px);
+}
+
+.kd-heading {
+  margin: 0 0 1rem;
+  font-family: var(--kd-display);
+  font-size: var(--kd-text-heading);
+  font-weight: 600;
+  line-height: 1.08;
+  letter-spacing: -0.025em;
+  color: var(--kd-ink);
+  text-wrap: balance;
+}
+
+.kd-heading--light {
+  color: var(--kd-on-dark);
+}
+
+.kd-subhead {
+  margin: 0 0 0.75rem;
+  font-family: var(--kd-sans);
+  font-size: var(--kd-text-body);
+  font-weight: 600;
+  line-height: 1.35;
+  letter-spacing: -0.01em;
+  color: var(--kd-ink);
+}
+
+.kd-subhead--light {
+  color: var(--kd-on-dark);
+}
+
+.kd-body-copy {
+  margin: 0 0 1.25rem;
+  max-width: 60ch;
+  font-size: var(--kd-text-body);
+  line-height: 1.65;
+  color: var(--kd-muted);
+}
+
+.kd-body-copy:last-child {
+  margin-bottom: 0;
+}
+
+.kd-body-copy--light {
+  color: var(--kd-on-dark-muted);
+}
+
+/* 2. Interactive Salon Craft & Consultation Explorer */
+.kd-tablist {
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  padding: 4px;
+  margin-bottom: clamp(28px, 4vw, 44px);
+  max-width: 100%;
+  background-color: var(--kd-plaster);
+  border: 1px solid var(--kd-rule);
+  border-radius: 10px;
+}
+
+.kd-explorer {
+  display: grid;
+  grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+  gap: clamp(32px, 5vw, 68px);
+  align-items: start;
+}
+
+.kd-tab {
+  min-height: 42px;
+  padding: 0.6rem 1.15rem;
+  border: 0;
+  border-radius: 7px;
+  background-color: transparent;
+  color: var(--kd-muted);
+  font-family: var(--kd-sans);
+  font-size: var(--kd-text-sm);
+  font-weight: 600;
+  line-height: 1.3;
+  text-align: center;
+  white-space: nowrap;
+  cursor: pointer;
+  transition:
+    background-color 180ms var(--kd-ease),
+    color 180ms var(--kd-ease);
+}
+
+.kd-tab:hover {
+  color: var(--kd-ink);
+}
+
+.kd-tab[aria-selected="true"] {
+  background-color: var(--kd-noir);
+  color: var(--kd-on-dark);
+}
+
+.kd-panel {
+  animation: kd-panel-enter 220ms var(--kd-ease) both;
+}
+
+.kd-panel[hidden] {
+  display: none;
+}
+
+@keyframes kd-panel-enter {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.kd-ledger {
+  margin: 1.75rem 0 2rem;
+  border-top: 1px solid var(--kd-rule);
+}
+
+.kd-ledger-row {
+  display: grid;
+  grid-template-columns: minmax(136px, 160px) minmax(0, 1fr);
+  gap: 0.5rem 1.5rem;
+  padding-block: 1.1rem;
+  border-bottom: 1px solid var(--kd-rule);
+}
+
+.kd-ledger-row dt {
+  font-size: var(--kd-text-sm);
+  font-weight: 600;
+  color: var(--kd-ink);
+}
+
+.kd-ledger-row dd {
+  margin: 0;
+  font-size: var(--kd-text-body);
+  line-height: 1.6;
+  color: var(--kd-muted);
+}
+
+.kd-inline-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding-bottom: 0.25rem;
+  border-bottom: 1.5px solid var(--kd-wine);
+  font-size: var(--kd-text-body);
+  font-weight: 600;
+  color: var(--kd-wine);
+  text-decoration: none;
+  transition:
+    color 180ms var(--kd-ease),
+    border-color 180ms var(--kd-ease);
+}
+
+.kd-inline-link:hover {
+  color: var(--kd-wine-deep);
+  border-color: var(--kd-wine-deep);
+}
+
+.kd-media-figure {
   margin: 0;
 }
-.kd-card-svg {
+
+.kd-media-img {
   display: block;
   width: 100%;
-  max-width: 420px;
   height: auto;
-  margin: 0 auto;
+  aspect-ratio: 3 / 2;
+  object-fit: cover;
+  border-radius: 6px;
 }
-.kd-card-caption {
-  font-size: 0.78rem;
-  color: var(--kd-ink-muted);
-  text-align: center;
+
+.kd-caption {
+  margin-top: 0.85rem;
+  max-width: 52ch;
+  font-size: var(--kd-text-sm);
+  line-height: 1.5;
+  color: var(--kd-muted);
+}
+
+/* 3. Asymmetric Quiet Residential Studio Story */
+.kd-studio-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.14fr) minmax(0, 0.86fr);
+  gap: clamp(32px, 5.5vw, 76px);
+  align-items: center;
+}
+
+.kd-facts {
+  margin: 2rem 0 0;
+  border-top: 1px solid var(--kd-rule);
+}
+
+.kd-fact {
+  display: grid;
+  grid-template-columns: minmax(110px, 136px) minmax(0, 1fr);
+  gap: 0.35rem 1.25rem;
+  padding-block: 0.9rem;
+  border-bottom: 1px solid var(--kd-rule);
+}
+
+.kd-fact dt {
+  font-size: var(--kd-text-sm);
+  font-weight: 600;
+  color: var(--kd-muted);
+}
+
+.kd-fact dd {
+  margin: 0;
+  font-size: var(--kd-text-body);
+  font-weight: 500;
+  line-height: 1.5;
+  color: var(--kd-ink);
+}
+
+/* 4. Plum-Noir Consultation & Salon Care Band */
+.kd-pillars {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(24px, 3.5vw, 48px);
+}
+
+.kd-pillar {
+  padding-top: 1.5rem;
+  border-top: 1px solid var(--kd-rule-dark);
+}
+
+/* 5. Direct Appointments & Location */
+.kd-booking-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+  gap: clamp(32px, 5vw, 72px);
+  align-items: start;
+}
+
+.kd-booking-main .kd-btn-primary {
   margin-top: 0.5rem;
 }
 
-/* Studio Showcase */
-.kd-studio-showcase {
-  padding: 4rem 0;
-  border-bottom: 1px solid var(--kd-border);
+.kd-contact-ledger {
+  list-style: none;
+  margin: 2.5rem 0 0;
+  padding: 0;
+  border-top: 1px solid var(--kd-rule);
+}
+
+.kd-contact-row {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 1rem;
+  padding-block: 1.1rem;
+  border-bottom: 1px solid var(--kd-rule);
+  text-decoration: none;
+  color: var(--kd-ink);
+  transition:
+    border-color 180ms var(--kd-ease),
+    color 180ms var(--kd-ease);
+}
+
+.kd-contact-row:hover {
+  border-bottom-color: var(--kd-wine);
+  color: var(--kd-wine);
+}
+
+.kd-contact-label {
+  font-size: var(--kd-text-sm);
+  font-weight: 500;
+  color: var(--kd-muted);
+}
+
+.kd-contact-value {
+  font-size: var(--kd-text-body);
+  font-weight: 600;
+  color: inherit;
+  text-align: right;
+}
+
+.kd-address-panel {
+  padding: clamp(28px, 4vw, 44px);
+  background-color: var(--kd-plaster);
+  border-radius: 6px;
+}
+
+.kd-address {
+  font-style: normal;
+}
+
+.kd-address-name {
+  margin: 0 0 1rem;
+  font-family: var(--kd-display);
+  font-size: var(--kd-text-heading);
+  font-weight: 600;
+  line-height: 1.1;
+  color: var(--kd-ink);
+}
+
+.kd-address-lines {
+  margin: 0 0 1.25rem;
+  font-size: var(--kd-text-body);
+  line-height: 1.65;
+  color: var(--kd-ink);
+}
+
+.kd-address-note {
+  margin: 0 0 1.75rem;
+  padding-top: 1.25rem;
+  border-top: 1px solid var(--kd-rule);
+  font-size: var(--kd-text-sm);
+  color: var(--kd-muted);
+}
+
+.kd-address-direct {
   display: flex;
   flex-direction: column;
-  gap: 3.5rem;
+  gap: 0.45rem;
 }
-.kd-studio-row {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 2.5rem;
-  align-items: center;
-}
-.kd-studio-row--reverse {
-  direction: rtl;
-}
-.kd-studio-row--reverse > * {
-  direction: ltr;
-}
-.kd-studio-photo {
-  margin: 0;
-  border-radius: 8px;
-  overflow: hidden;
-  box-shadow: 0 4px 16px rgba(45, 28, 35, 0.06);
-}
-.kd-studio-photo img {
-  display: block;
-  width: 100%;
-  height: auto;
-}
-.kd-studio-text {
-  font-size: 1rem;
-  color: var(--kd-ink-muted);
-  line-height: 1.6;
-  margin-bottom: 1.5rem;
-}
-.kd-text-link {
-  display: inline-block;
+
+.kd-address-direct a {
+  font-size: var(--kd-text-body);
   font-weight: 600;
-  color: var(--kd-plum);
+  color: var(--kd-wine);
   text-decoration: none;
-  font-size: 0.95rem;
+  transition: color 180ms var(--kd-ease);
 }
-.kd-text-link:hover {
+
+.kd-address-direct a:hover {
+  color: var(--kd-wine-deep);
   text-decoration: underline;
 }
 
-/* Booking Card */
-.kd-booking-section {
-  padding-top: 4rem;
-}
-.kd-booking-card {
-  background-color: var(--kd-surface);
-  border: 1px solid var(--kd-border);
-  border-radius: 8px;
-  padding: 3rem;
-  display: grid;
-  grid-template-columns: 1.4fr 1fr;
-  gap: 3rem;
-  align-items: center;
-}
-.kd-booking-title {
-  font-family: var(--kd-display);
-  font-size: 2rem;
-  font-weight: 600;
-  color: var(--kd-ink);
-  margin-bottom: 0.5rem;
-}
-.kd-booking-lead {
-  font-size: 1rem;
-  color: var(--kd-ink-muted);
-  margin-bottom: 1.75rem;
-}
-.kd-contact-buttons {
-  display: flex;
-  flex-direction: column;
-  gap: 0.75rem;
-}
-.kd-contact-button {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  padding: 0.85rem 1.25rem;
-  background-color: var(--kd-surface-subtle);
-  border: 1px solid var(--kd-border);
-  border-radius: 6px;
-  text-decoration: none;
-  color: var(--kd-ink);
-  transition: all 0.15s ease;
-}
-.kd-contact-button:hover {
-  border-color: var(--kd-rose-light);
-  background-color: #fdf5f6;
-}
-.kd-contact-button--call {
-  background-color: #fcf1f3;
-  border-color: var(--kd-rose-light);
-  font-weight: 600;
-}
-.kd-button-tag {
-  font-size: 0.82rem;
-  color: var(--kd-ink-muted);
-}
-.kd-button-val {
-  font-weight: 600;
-  color: var(--kd-plum);
-}
-.kd-salon-address {
-  font-style: normal;
-  background-color: var(--kd-surface-subtle);
-  border: 1px solid var(--kd-border);
-  border-radius: 6px;
-  padding: 2rem;
-  display: flex;
-  flex-direction: column;
-  gap: 0.25rem;
-}
-.kd-addr-name {
-  font-family: var(--kd-display);
-  font-weight: 600;
-  font-size: 1.25rem;
-  color: var(--kd-plum);
-  margin-bottom: 0.5rem;
-}
-.kd-addr-line {
-  font-size: 0.92rem;
-  color: var(--kd-ink-muted);
-}
-.kd-addr-phone {
-  margin-top: 1rem;
-}
-.kd-addr-phone a {
-  font-weight: 700;
-  color: var(--kd-plum);
-  text-decoration: none;
-  font-size: 1.05rem;
+/* Footer */
+.kd-footer {
+  background-color: var(--kd-noir);
+  color: var(--kd-on-dark);
+  padding-block: 2.5rem;
+  border-top: 1px solid var(--kd-rule-dark);
 }
 
-@media (max-width: 860px) {
-  .kd-chair-hero,
-  .kd-consultation-section,
-  .kd-studio-row,
-  .kd-booking-card {
+.kd-footer-inner {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 1.25rem 2rem;
+}
+
+.kd-footer-brand {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 0.5rem 1.25rem;
+}
+
+.kd-footer-name {
+  font-family: var(--kd-display);
+  font-size: var(--kd-text-body);
+  font-weight: 600;
+  color: var(--kd-on-dark);
+}
+
+.kd-footer-addr {
+  font-size: var(--kd-text-sm);
+  color: var(--kd-on-dark-muted);
+}
+
+.kd-footer-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem 1.5rem;
+}
+
+.kd-footer-links a {
+  font-size: var(--kd-text-sm);
+  font-weight: 500;
+  color: var(--kd-on-dark-muted);
+  text-decoration: none;
+  transition: color 180ms var(--kd-ease);
+}
+
+.kd-footer-links a:hover {
+  color: #ffffff;
+}
+
+/* Responsive Breakpoints */
+@media (max-width: 960px) {
+  .kd-explorer,
+  .kd-studio-grid,
+  .kd-booking-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .kd-pillars {
     grid-template-columns: 1fr;
     gap: 2rem;
   }
-  .kd-studio-row--reverse {
-    direction: ltr;
+}
+
+@media (max-width: 760px) {
+  body.concept-kd-hair {
+    --kd-header-h: 64px;
   }
-  .kd-salon-nav {
+
+  .kd-tablist {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    width: 100%;
+  }
+
+  .kd-tab {
+    white-space: normal;
+  }
+
+  .kd-nav {
     display: none;
+  }
+
+  .kd-hero {
+    min-height: clamp(580px, 82dvh, 760px);
+  }
+
+  .kd-hero-img {
+    object-position: 74% center;
+  }
+
+  .kd-hero-scrim {
+    background:
+      linear-gradient(
+        180deg,
+        rgba(29, 18, 23, 0.58) 0%,
+        rgba(29, 18, 23, 0.16) 28%,
+        rgba(29, 18, 23, 0.68) 62%,
+        rgba(29, 18, 23, 0.92) 100%
+      );
+  }
+
+  .kd-ledger-row,
+  .kd-fact {
+    grid-template-columns: 1fr;
+    gap: 0.25rem;
+  }
+
+  .kd-contact-row {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.2rem;
+  }
+
+  .kd-contact-value {
+    text-align: left;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .kd-header,
+  .kd-nav a,
+  .kd-nav a::after,
+  .kd-header-phone,
+  .kd-btn-primary,
+  .kd-tab,
+  .kd-inline-link,
+  .kd-contact-row,
+  .kd-address-direct a,
+  .kd-footer-links a {
+    transition: none;
+  }
+
+  .kd-panel {
+    animation: none;
   }
 }

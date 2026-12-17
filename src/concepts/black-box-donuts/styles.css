@@ -1,524 +1,855 @@
-/* Black Box Donuts — Bold contemporary bakery styling.
-   Syne + Inter. Rich matte black, warm cream, bakery gold, and berry rose. */
+/* Black Box Donuts: bold luxury dark bakery studio.
+   Syne + Inter. Matte obsidian, deep graphite, icing white, raspberry-coral glaze. */
 
 body.concept-black-box-donuts {
-  --bb-black: #111315;
-  --bb-surface: #1a1d20;
-  --bb-paper: #f8f6f2;
-  --bb-card-bg: #ffffff;
-  --bb-ink: #1c1e21;
-  --bb-ink-muted: #5e656d;
-  --bb-gold: #d4a757;
-  --bb-gold-hover: #bc8e3e;
-  --bb-rose: #e88b9c;
-  --bb-rule: #e5e0d8;
+  --bb-bg: #0b0b0e;
+  --bb-surface: #16161b;
+  --bb-surface-elevated: #1e1e26;
+  --bb-ink: #f9f9fb;
+  --bb-muted: #a5a7b2;
+  --bb-accent: #ff3b5c;
+  --bb-accent-hover: #ff5774;
+  --bb-accent-ink: #0b0b0e;
+  --bb-line: rgba(249, 249, 251, 0.12);
+  --bb-line-strong: rgba(249, 249, 251, 0.24);
+
   --bb-display: "Syne", system-ui, sans-serif;
   --bb-sans: "Inter", system-ui, sans-serif;
-  --concept-accent: var(--bb-black);
-  --concept-focus: var(--bb-gold);
+
+  /* Strict 3-size body scale below hero (+ exempt display scale) */
+  --bb-text-display: clamp(2.85rem, 5.7vw, 5.15rem);
+  --bb-text-heading: clamp(1.85rem, 3.2vw, 2.75rem);
+  --bb-text-body: 1.0625rem;
+  --bb-text-sm: 0.875rem;
+
+  --bb-max: 1240px;
+  --bb-gutter: clamp(20px, 4.5vw, 56px);
+  --bb-header-h: 76px;
+  --bb-ease: cubic-bezier(0.22, 1, 0.36, 1);
+
+  /* Shell & polish tokens */
+  --concept-accent: var(--bb-accent);
+  --concept-focus: var(--bb-accent);
+  --concept-nav-line: 2px;
+  --cp-panel: #121217;
+  --cp-surface: var(--bb-surface);
+  --cp-ink: var(--bb-ink);
+  --cp-muted: var(--bb-muted);
+  --cp-border: var(--bb-line-strong);
+  --cp-panel-border: var(--bb-line);
+  --cp-border-hover: rgba(249, 249, 251, 0.42);
+  --cp-hover: rgba(249, 249, 251, 0.07);
+  --cp-accent: var(--bb-accent);
+  --cp-accent-ink: var(--bb-accent-ink);
+  --cp-font: var(--bb-sans);
+  --cp-display: var(--bb-display);
+  --cp-radius: 6px;
 
   margin: 0;
-  background-color: var(--bb-paper);
+  background-color: var(--bb-bg);
   color: var(--bb-ink);
   font-family: var(--bb-sans);
+  font-size: var(--bb-text-body);
+  line-height: 1.6;
   -webkit-font-smoothing: antialiased;
+  overflow-x: clip;
 }
 
-.bb-strip {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 12px;
-  flex-wrap: wrap;
-  padding: 10px clamp(16px, 4vw, 56px);
-  background: var(--bb-black);
-  color: #ffffff;
-  font-size: 13px;
-  letter-spacing: 0.02em;
-  border-bottom: 2px solid var(--bb-gold);
+body.concept-black-box-donuts :focus-visible {
+  outline: 2px solid var(--bb-accent);
+  outline-offset: 3px;
+  box-shadow: none;
 }
 
-.bb-strip a {
-  color: #ffffff;
-  font-weight: 600;
-  text-decoration: underline;
-  text-underline-offset: 3px;
+/* Shared 1240px optical rail */
+.bb-wrap {
+  width: min(var(--bb-max), calc(100% - var(--bb-gutter) * 2));
+  margin-inline: auto;
 }
+
+/* ==========================================================================
+   Borderless Single-Line Header
+   Defeats concept-shell.css header flex-shrink trap with display: block
+   ========================================================================== */
 
 .bb-header {
+  display: block;
+  position: sticky;
+  top: 0;
+  z-index: 40;
+  height: var(--bb-header-h);
+  background-color: transparent;
+  border-bottom: 1px solid transparent;
+  transition:
+    background-color 200ms var(--bb-ease),
+    border-color 200ms var(--bb-ease),
+    backdrop-filter 200ms var(--bb-ease);
+}
+
+.bb-header.is-scrolled {
+  background-color: rgba(11, 11, 14, 0.9);
+  border-bottom-color: var(--bb-line);
+  backdrop-filter: blur(12px);
+}
+
+.bb-header-inner {
+  height: 100%;
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 22px;
-  flex-wrap: wrap;
-  padding: 18px clamp(16px, 4vw, 56px);
-  background: #ffffff;
-  border-bottom: 1px solid var(--bb-rule);
+  gap: 24px;
 }
 
 .bb-brand {
-  display: flex;
+  display: inline-flex;
   align-items: center;
-  gap: 14px;
   text-decoration: none;
-  color: inherit;
-}
-
-.bb-brand-mark {
-  flex: none;
+  color: var(--bb-ink);
+  flex-shrink: 0;
 }
 
 .bb-brand-name {
-  display: block;
   font-family: var(--bb-display);
-  font-size: clamp(20px, 2.2vw, 26px);
+  font-size: 1.25rem;
   font-weight: 800;
-  letter-spacing: -0.01em;
-  color: var(--bb-black);
+  letter-spacing: -0.03em;
   line-height: 1;
-}
-
-.bb-brand-sub {
-  display: block;
-  margin-top: 4px;
-  font-size: 12px;
-  font-weight: 600;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
-  color: var(--bb-ink-muted);
+  color: var(--bb-ink);
+  white-space: nowrap;
 }
 
 .bb-nav {
   display: flex;
-  gap: clamp(14px, 2vw, 24px);
-  flex-wrap: wrap;
+  align-items: center;
+  gap: clamp(20px, 2.6vw, 36px);
 }
 
 .bb-nav a {
-  font-size: 14.5px;
-  font-weight: 600;
-  color: var(--bb-ink);
+  font-family: var(--bb-sans);
+  font-size: var(--bb-text-sm);
+  font-weight: 500;
+  color: rgba(249, 249, 251, 0.86);
   text-decoration: none;
-  padding: 4px 0;
-  border-bottom: 2px solid transparent;
-  transition: border-color 0.15s;
+  white-space: nowrap;
+  padding: 6px 0;
+  transition: color 160ms var(--bb-ease);
 }
 
 .bb-nav a:hover,
 .bb-nav a:focus-visible {
-  border-bottom-color: var(--bb-black);
-}
-
-.bb-shop-btn {
-  display: inline-flex;
-  align-items: center;
-  padding: 10px 20px;
-  background: var(--bb-black);
-  color: #ffffff;
-  font-family: var(--bb-display);
-  font-size: 14px;
-  font-weight: 700;
-  letter-spacing: 0.04em;
-  text-transform: uppercase;
-  text-decoration: none;
-  border-radius: 4px;
-  transition: background 0.15s;
-}
-
-.bb-shop-btn:hover {
-  background: #2a2e33;
-}
-
-.bb-main {
-  padding-bottom: 80px;
-}
-
-/* Hero Section */
-.bb-hero {
-  display: grid;
-  grid-template-columns: minmax(0, 1.25fr) minmax(300px, 0.9fr);
-  gap: clamp(32px, 5vw, 64px);
-  padding: clamp(40px, 6vw, 80px) clamp(16px, 4vw, 56px);
-  background: #ffffff;
-  border-bottom: 1px solid var(--bb-rule);
-  align-items: center;
-}
-
-.bb-tag {
-  display: inline-block;
-  margin-bottom: 12px;
-  font-size: 12px;
-  font-weight: 700;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
-  color: var(--bb-gold);
-}
-
-.bb-hero-content h1 {
-  margin: 0 0 14px;
-  font-family: var(--bb-display);
-  font-size: clamp(40px, 6.5vw, 68px);
-  font-weight: 800;
-  letter-spacing: -0.02em;
-  line-height: 1;
-  color: var(--bb-black);
-}
-
-.bb-hero-subtitle {
-  margin: 0 0 16px;
-  font-size: clamp(18px, 2.2vw, 22px);
-  font-weight: 600;
-  line-height: 1.4;
   color: var(--bb-ink);
 }
 
-.bb-hero-lede {
-  margin: 0 0 28px;
-  max-width: 38rem;
-  font-size: 17px;
-  line-height: 1.65;
-  color: var(--bb-ink-muted);
+.bb-nav a:hover::after,
+.bb-nav a:focus-visible::after {
+  right: 0;
 }
 
-.bb-hero-actions {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 14px;
+.bb-header-link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 9px 18px;
+  border: 1px solid var(--bb-line-strong);
+  border-radius: 4px;
+  font-family: var(--bb-sans);
+  font-size: var(--bb-text-sm);
+  font-weight: 600;
+  color: var(--bb-ink);
+  text-decoration: none;
+  white-space: nowrap;
+  flex-shrink: 0;
+  background-color: rgba(11, 11, 14, 0.36);
+  transition:
+    background-color 180ms var(--bb-ease),
+    border-color 180ms var(--bb-ease),
+    color 180ms var(--bb-ease);
 }
+
+.bb-header-link:hover,
+.bb-header-link:focus-visible {
+  background-color: var(--bb-ink);
+  border-color: var(--bb-ink);
+  color: var(--bb-bg);
+}
+
+/* ==========================================================================
+   Shared Action Button (Primary CTA)
+   #ff3b5c with #0b0b0e ink = 5.58:1 WCAG AA contrast
+   ========================================================================== */
 
 .bb-btn {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  padding: 13px 24px;
-  font-family: var(--bb-display);
-  font-size: 15px;
-  font-weight: 700;
-  letter-spacing: 0.03em;
-  text-transform: uppercase;
-  text-decoration: none;
+  min-height: 52px;
+  padding: 13px 28px;
   border-radius: 4px;
-  transition: all 0.15s;
+  border: 1px solid transparent;
+  font-family: var(--bb-sans);
+  font-size: var(--bb-text-body);
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  text-decoration: none;
+  cursor: pointer;
+  transition:
+    background-color 180ms var(--bb-ease),
+    border-color 180ms var(--bb-ease),
+    color 180ms var(--bb-ease),
+    transform 180ms var(--bb-ease);
 }
 
 .bb-btn--primary {
-  background: var(--bb-black);
-  color: #ffffff;
-  border: 1px solid var(--bb-black);
+  background-color: var(--bb-accent);
+  border-color: var(--bb-accent);
+  color: var(--bb-accent-ink);
 }
 
-.bb-btn--primary:hover {
-  background: #2a2e33;
+.bb-btn--primary:hover,
+.bb-btn--primary:focus-visible {
+  background-color: var(--bb-accent-hover);
+  border-color: var(--bb-accent-hover);
+  color: var(--bb-accent-ink);
+  transform: translateY(-1px);
 }
 
-.bb-btn--secondary {
-  background: var(--bb-paper);
+.bb-btn--primary:active {
+  transform: translateY(0);
+}
+
+/* ==========================================================================
+   Band 1: Full-Bleed Dark Studio Takeover Hero
+   Bleeds edge-to-edge to y = 0 behind borderless header
+   ========================================================================== */
+
+.bb-hero {
+  position: relative;
+  margin-top: calc(var(--bb-header-h) * -1);
+  min-height: clamp(640px, 88dvh, 900px);
+  display: flex;
+  align-items: flex-end;
+  padding-top: calc(var(--bb-header-h) + clamp(48px, 7vh, 96px));
+  padding-bottom: clamp(56px, 9vh, 108px);
+  background-color: var(--bb-bg);
+  overflow: hidden;
+}
+
+.bb-hero-media {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+}
+
+.bb-hero-pic {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.bb-hero-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 64% 48%;
+  display: block;
+}
+
+/* Directional obsidian clearing on the left + gentle header/floor melt,
+   keeping the glossy open black box on the right crisp and unobstructed */
+.bb-hero-scrim {
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(
+      90deg,
+      rgba(11, 11, 14, 0.94) 0%,
+      rgba(11, 11, 14, 0.84) 34%,
+      rgba(11, 11, 14, 0.36) 56%,
+      rgba(11, 11, 14, 0.06) 80%
+    ),
+    linear-gradient(
+      180deg,
+      rgba(11, 11, 14, 0.62) 0%,
+      rgba(11, 11, 14, 0) 24%,
+      rgba(11, 11, 14, 0) 76%,
+      #0b0b0e 100%
+    );
+}
+
+.bb-hero-inner {
+  position: relative;
+  z-index: 1;
+}
+
+.bb-hero h1 {
+  margin: 0 0 22px;
+  max-width: 11.5ch;
+  font-family: var(--bb-display);
+  font-size: clamp(2.6rem, 4.9vw, 4.55rem);
+  font-weight: 800;
+  line-height: 1.02;
+  letter-spacing: -0.035em;
   color: var(--bb-ink);
-  border: 1px solid var(--bb-rule);
 }
 
-.bb-btn--secondary:hover {
-  border-color: var(--bb-black);
+.bb-hero h1 mark {
+  display: inline;
+  white-space: nowrap;
+  color: var(--bb-ink);
+  background: linear-gradient(
+    180deg,
+    transparent 74%,
+    var(--bb-accent) 74%,
+    var(--bb-accent) 91%,
+    transparent 91%
+  );
+  padding: 0 0.05em;
+  box-decoration-break: clone;
+  -webkit-box-decoration-break: clone;
 }
 
-.bb-hero-visual {
-  text-align: center;
+.bb-hero-copy {
+  margin: 0 0 32px;
+  max-width: 44ch;
+  font-size: var(--bb-text-body);
+  line-height: 1.62;
+  color: var(--bb-muted);
 }
 
-/* Boxes Section */
-.bb-boxes-section {
-  padding: clamp(40px, 6vw, 76px) clamp(16px, 4vw, 56px);
-  border-bottom: 1px solid var(--bb-rule);
+.bb-hero-action {
+  display: flex;
+  align-items: center;
+}
+
+/* ==========================================================================
+   Shared Below-the-Fold Typography Hierarchy (3 sizes strictly)
+   ========================================================================== */
+
+.bb-main h2 {
+  margin: 0 0 16px;
+  font-family: var(--bb-display);
+  font-size: var(--bb-text-heading);
+  font-weight: 700;
+  line-height: 1.1;
+  letter-spacing: -0.03em;
+  color: var(--bb-ink);
+}
+
+.bb-main h3 {
+  margin: 0 0 10px;
+  font-family: var(--bb-display);
+  font-size: var(--bb-text-body);
+  font-weight: 700;
+  line-height: 1.3;
+  letter-spacing: -0.015em;
+  color: var(--bb-ink);
+}
+
+.bb-main p {
+  margin: 0;
+  max-width: 60ch;
+  font-size: var(--bb-text-body);
+  line-height: 1.65;
+  color: var(--bb-muted);
+}
+
+/* ==========================================================================
+   Band 2: Interactive Box Selector (Connected Segmented Tabs)
+   ========================================================================== */
+
+.bb-selector {
+  padding-block: clamp(68px, 9vw, 120px);
+  background-color: var(--bb-surface);
+  border-top: 1px solid var(--bb-line);
+  border-bottom: 1px solid var(--bb-line);
 }
 
 .bb-section-head {
-  max-width: 42rem;
-  margin-bottom: 36px;
+  margin-bottom: clamp(28px, 4vw, 44px);
 }
 
-.bb-kicker {
-  display: inline-block;
-  margin-bottom: 8px;
-  font-size: 12px;
-  font-weight: 700;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
-  color: var(--bb-gold);
+.bb-section-intro {
+  max-width: 52ch;
 }
 
-.bb-kicker--light {
-  color: var(--bb-gold);
-}
-
-.bb-section-head h2,
-.bb-craft-intro h2,
-.bb-reviews-container h2,
-.bb-bakery-info h2 {
-  margin: 0 0 12px;
-  font-family: var(--bb-display);
-  font-size: clamp(28px, 4vw, 42px);
-  font-weight: 800;
-  line-height: 1.15;
-  color: var(--bb-black);
-}
-
-.bb-section-desc {
-  margin: 0;
-  font-size: 17px;
-  line-height: 1.6;
-  color: var(--bb-ink-muted);
-}
-
-.bb-boxes-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
-  gap: 24px;
-}
-
-.bb-box-card {
-  background: #ffffff;
-  border: 1px solid var(--bb-rule);
-  padding: 28px;
+.bb-tablist {
+  display: inline-grid;
+  grid-auto-flow: column;
+  grid-auto-columns: minmax(0, auto);
+  gap: 4px;
+  padding: 5px;
+  margin-bottom: clamp(28px, 4vw, 44px);
+  background-color: var(--bb-bg);
+  border: 1px solid var(--bb-line);
   border-radius: 6px;
-  transition: transform 0.15s, box-shadow 0.15s;
+  max-width: 100%;
 }
 
-.bb-box-card:hover {
-  transform: translateY(-3px);
-  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.06);
-}
-
-.bb-card-kicker {
-  display: inline-block;
-  font-size: 12px;
-  font-weight: 700;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  color: var(--bb-gold);
-  margin-bottom: 8px;
-}
-
-.bb-box-card h3 {
-  margin: 0 0 10px;
-  font-family: var(--bb-display);
-  font-size: 22px;
-  font-weight: 700;
-  color: var(--bb-black);
-}
-
-.bb-box-card p {
-  margin: 0;
-  font-size: 15px;
-  line-height: 1.6;
-  color: var(--bb-ink-muted);
-}
-
-/* Craft Section */
-.bb-craft-section {
-  padding: clamp(48px, 7vw, 84px) clamp(16px, 4vw, 56px);
-  background: var(--bb-black);
-  color: #ffffff;
-}
-
-.bb-craft-wrapper {
-  max-width: 72rem;
-  margin: 0 auto;
-}
-
-.bb-craft-intro {
-  max-width: 42rem;
-  margin-bottom: 40px;
-}
-
-.bb-craft-intro h2 {
-  color: #ffffff;
-}
-
-.bb-craft-intro p {
-  margin: 0;
-  font-size: 17px;
-  line-height: 1.65;
-  color: rgba(255, 255, 255, 0.75);
-}
-
-.bb-craft-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-  gap: 28px;
-}
-
-.bb-craft-card {
-  background: var(--bb-surface);
-  border: 1px solid rgba(255, 255, 255, 0.1);
-  padding: 30px;
-  border-radius: 6px;
-}
-
-.bb-craft-number {
-  display: block;
-  font-family: var(--bb-display);
-  font-size: 20px;
-  font-weight: 800;
-  color: var(--bb-gold);
-  margin-bottom: 12px;
-}
-
-.bb-craft-card h3 {
-  margin: 0 0 12px;
-  font-family: var(--bb-display);
-  font-size: 20px;
-  font-weight: 700;
-  color: #ffffff;
-}
-
-.bb-craft-card p {
-  margin: 0;
-  font-size: 15px;
-  line-height: 1.6;
-  color: rgba(255, 255, 255, 0.75);
-}
-
-/* Reviews Section */
-.bb-reviews-section {
-  padding: clamp(48px, 6vw, 76px) clamp(16px, 4vw, 56px);
-  border-bottom: 1px solid var(--bb-rule);
-  text-align: center;
-}
-
-.bb-reviews-container {
-  max-width: 48rem;
-  margin: 0 auto;
-}
-
-.bb-rating-pill {
-  display: inline-block;
-  padding: 6px 16px;
-  background: var(--bb-black);
-  color: var(--bb-gold);
-  font-family: var(--bb-display);
-  font-weight: 700;
-  font-size: 14px;
-  border-radius: 999px;
-  letter-spacing: 0.05em;
-  margin-bottom: 16px;
-}
-
-.bb-reviews-lede {
-  font-size: 17px;
-  line-height: 1.6;
-  color: var(--bb-ink-muted);
-  margin: 0 0 28px;
-}
-
-.bb-review-quote {
-  background: #ffffff;
-  border: 1px solid var(--bb-rule);
-  padding: 28px 32px;
-  border-radius: 6px;
-  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.04);
-}
-
-.bb-review-quote p {
-  margin: 0 0 12px;
-  font-size: 18px;
-  font-style: italic;
-  line-height: 1.55;
-  color: var(--bb-ink);
-}
-
-.bb-review-quote span {
-  font-size: 13.5px;
+.bb-tab {
+  appearance: none;
+  border: 0;
+  border-radius: 4px;
+  padding: 11px 20px;
+  background-color: transparent;
+  color: var(--bb-muted);
+  font-family: var(--bb-sans);
+  font-size: var(--bb-text-sm);
   font-weight: 600;
-  color: var(--bb-gold);
-  text-transform: uppercase;
-  letter-spacing: 0.06em;
+  line-height: 1.3;
+  white-space: nowrap;
+  cursor: pointer;
+  transition:
+    background-color 180ms var(--bb-ease),
+    color 180ms var(--bb-ease);
 }
 
-/* Bakery Location Section */
-.bb-bakery-section {
-  padding: clamp(40px, 6vw, 76px) clamp(16px, 4vw, 56px);
+.bb-tab:hover {
+  color: var(--bb-ink);
+  background-color: rgba(249, 249, 251, 0.06);
 }
 
-.bb-bakery-card {
+.bb-tab[aria-selected="true"] {
+  background-color: var(--bb-ink);
+  color: var(--bb-bg);
+}
+
+.bb-selector-stage {
   display: grid;
-  grid-template-columns: minmax(0, 1.3fr) minmax(280px, 0.8fr);
-  gap: clamp(28px, 4vw, 56px);
-  background: #ffffff;
-  border: 1px solid var(--bb-rule);
-  padding: clamp(28px, 4vw, 48px);
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+  gap: clamp(28px, 5vw, 68px);
+  align-items: center;
+}
+
+.bb-selector-media {
   border-radius: 6px;
+  overflow: hidden;
+  border: 1px solid var(--bb-line);
+  background-color: var(--bb-bg);
 }
 
-.bb-bakery-info p {
-  font-size: 16.5px;
-  line-height: 1.6;
-  color: var(--bb-ink-muted);
-  margin-bottom: 24px;
+.bb-stage-pic {
+  display: block;
+  width: 100%;
 }
 
-.bb-bakery-buttons {
+.bb-stage-img {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 3 / 2;
+  object-fit: cover;
+  display: block;
+}
+
+.bb-panels {
+  min-width: 0;
+}
+
+.bb-panel[hidden] {
+  display: none;
+}
+
+.bb-panel {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  animation: bb-panel-in 200ms var(--bb-ease) both;
+}
+
+@keyframes bb-panel-in {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.bb-panel-meta {
   display: flex;
   flex-wrap: wrap;
-  gap: 12px;
+  align-items: baseline;
+  gap: 6px 16px;
+  margin-bottom: 14px;
+  font-variant-numeric: tabular-nums;
 }
 
-.bb-address-block {
+.bb-panel-highlight {
+  font-family: var(--bb-sans);
+  font-size: var(--bb-text-body);
+  font-weight: 700;
+  color: var(--bb-accent);
+  font-variant-numeric: tabular-nums;
+}
+
+.bb-panel-subdetail {
+  font-size: var(--bb-text-sm);
+  font-weight: 500;
+  color: var(--bb-muted);
+}
+
+.bb-panel h3 {
+  margin-bottom: 14px;
+}
+
+.bb-panel-body {
+  margin-bottom: 20px;
+  font-variant-numeric: tabular-nums;
+}
+
+.bb-panel-note {
+  width: 100%;
+  padding-top: 18px;
+  margin-bottom: 28px;
+  border-top: 1px solid var(--bb-line);
+  font-size: var(--bb-text-sm);
+  line-height: 1.55;
+  color: var(--bb-muted);
+  font-variant-numeric: tabular-nums;
+}
+
+.bb-panel-action {
+  display: flex;
+  align-items: center;
+}
+
+/* ==========================================================================
+   Band 3: Artisanal Glaze & Daily Bake Editorial Spread
+   ========================================================================== */
+
+.bb-bake {
+  padding-block: clamp(72px, 9.5vw, 128px);
+  background-color: var(--bb-bg);
+}
+
+.bb-bake-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+  gap: clamp(32px, 5vw, 72px);
+  align-items: center;
+}
+
+.bb-bake-intro {
+  margin-bottom: clamp(28px, 4vw, 40px);
+}
+
+.bb-bake-list {
+  display: flex;
+  flex-direction: column;
+}
+
+.bb-bake-item {
+  padding-block: 22px;
+  border-top: 1px solid var(--bb-line);
+}
+
+.bb-bake-item:last-child {
+  padding-bottom: 0;
+}
+
+.bb-bake-item p {
+  font-variant-numeric: tabular-nums;
+}
+
+.bb-bake-media {
+  border-radius: 6px;
+  overflow: hidden;
+  border: 1px solid var(--bb-line);
+  background-color: var(--bb-surface);
+}
+
+.bb-bake-pic {
+  display: block;
+  width: 100%;
+}
+
+.bb-bake-img {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 3 / 2;
+  object-fit: cover;
+  display: block;
+}
+
+/* ==========================================================================
+   Band 4: Monumental Tabular-Nums Social Proof
+   ========================================================================== */
+
+.bb-proof {
+  padding-block: clamp(68px, 9vw, 116px);
+  background-color: var(--bb-surface);
+  border-top: 1px solid var(--bb-line);
+  border-bottom: 1px solid var(--bb-line);
+}
+
+.bb-proof-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 0.72fr) minmax(0, 1.28fr);
+  gap: clamp(28px, 5vw, 72px);
+  align-items: center;
+}
+
+.bb-rating-display {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 10px;
+  font-family: var(--bb-display);
+  font-variant-numeric: tabular-nums;
+  line-height: 0.95;
+  letter-spacing: -0.04em;
+}
+
+.bb-rating-num {
+  font-size: var(--bb-text-display);
+  font-weight: 800;
+  color: var(--bb-ink);
+  font-variant-numeric: tabular-nums;
+}
+
+.bb-rating-denom {
+  font-size: var(--bb-text-heading);
+  font-weight: 700;
+  color: var(--bb-accent);
+  font-variant-numeric: tabular-nums;
+}
+
+.bb-proof-copy h2 {
+  font-variant-numeric: tabular-nums;
+}
+
+.bb-proof-copy p {
+  margin-bottom: 24px;
+  font-variant-numeric: tabular-nums;
+}
+
+.bb-text-link {
+  display: inline-flex;
+  align-items: center;
+  padding-bottom: 4px;
+  border-bottom: 2px solid var(--bb-accent);
+  font-size: var(--bb-text-sm);
+  font-weight: 600;
+  color: var(--bb-ink);
+  text-decoration: none;
+  transition:
+    color 160ms var(--bb-ease),
+    border-color 160ms var(--bb-ease);
+}
+
+.bb-text-link:hover,
+.bb-text-link:focus-visible {
+  color: var(--bb-accent);
+  border-bottom-color: var(--bb-ink);
+}
+
+/* ==========================================================================
+   Band 5: Unit 18 Bakery Closing Band
+   ========================================================================== */
+
+.bb-bakery {
+  padding-block: clamp(72px, 9.5vw, 124px);
+  background-color: var(--bb-bg);
+}
+
+.bb-bakery-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+  gap: clamp(32px, 5vw, 72px);
+  align-items: start;
+}
+
+.bb-bakery-copy p {
+  margin-bottom: 30px;
+}
+
+.bb-bakery-action {
+  display: flex;
+  align-items: center;
+}
+
+.bb-address {
   font-style: normal;
   display: flex;
   flex-direction: column;
   gap: 6px;
-  padding: 28px;
-  background: var(--bb-black);
-  color: #ffffff;
-  border-radius: 4px;
-  justify-content: center;
+  padding-left: clamp(24px, 4vw, 48px);
+  border-left: 1px solid var(--bb-line);
+  font-variant-numeric: tabular-nums;
 }
 
-.bb-address-block strong {
+.bb-address strong {
   font-family: var(--bb-display);
-  font-size: 22px;
-  font-weight: 800;
-  letter-spacing: -0.01em;
-  color: #ffffff;
+  font-size: var(--bb-text-body);
+  font-weight: 700;
+  color: var(--bb-ink);
   margin-bottom: 4px;
 }
 
-.bb-address-block span {
-  font-size: 14.5px;
-  color: rgba(255, 255, 255, 0.8);
+.bb-address span {
+  font-size: var(--bb-text-body);
+  line-height: 1.55;
+  color: var(--bb-muted);
 }
 
-.bb-mail-link {
-  margin-top: 12px;
-  font-size: 14px;
-  color: var(--bb-gold);
+.bb-address-links {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 8px;
+  margin-top: 16px;
+  padding-top: 16px;
+  border-top: 1px solid var(--bb-line);
+}
+
+.bb-address-link {
+  font-size: var(--bb-text-sm);
+  font-weight: 600;
+  color: var(--bb-ink);
   text-decoration: underline;
-  text-underline-offset: 3px;
+  text-underline-offset: 4px;
+  overflow-wrap: anywhere;
+  transition: color 160ms var(--bb-ease);
 }
 
-.bb-site-link {
-  font-size: 14px;
-  color: #ffffff;
-  text-decoration: underline;
-  text-underline-offset: 3px;
+.bb-address-link--accent {
+  color: var(--bb-accent);
 }
 
-@media (max-width: 860px) {
-  .bb-hero,
-  .bb-bakery-card {
+.bb-address-link:hover,
+.bb-address-link:focus-visible {
+  color: var(--bb-ink);
+}
+
+/* ==========================================================================
+   Business Footer (Pure Guest Voice)
+   ========================================================================== */
+
+.bb-footer {
+  padding-block: 32px;
+  background-color: var(--bb-bg);
+  border-top: 1px solid var(--bb-line);
+}
+
+.bb-footer-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 16px 32px;
+}
+
+.bb-footer-brand {
+  margin: 0;
+  font-size: var(--bb-text-sm);
+  color: var(--bb-muted);
+}
+
+.bb-footer-nav {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 20px;
+}
+
+.bb-footer-nav a {
+  font-size: var(--bb-text-sm);
+  font-weight: 500;
+  color: var(--bb-muted);
+  text-decoration: none;
+  transition: color 160ms var(--bb-ease);
+}
+
+.bb-footer-nav a:hover,
+.bb-footer-nav a:focus-visible {
+  color: var(--bb-ink);
+}
+
+/* ==========================================================================
+   Responsive Layout
+   ========================================================================== */
+
+@media (max-width: 960px) {
+  .bb-nav {
+    display: none;
+  }
+
+  .bb-selector-stage,
+  .bb-bake-grid,
+  .bb-proof-grid,
+  .bb-bakery-grid {
     grid-template-columns: minmax(0, 1fr);
   }
-  .bb-bakery-card {
-    padding: 20px;
+
+  .bb-bake-media {
+    order: -1;
   }
-  .bb-bakery-info,
-  .bb-address-block {
-    min-width: 0;
+
+  .bb-address {
+    padding-left: 0;
+    padding-top: 28px;
+    border-left: 0;
+    border-top: 1px solid var(--bb-line);
   }
-  .bb-bakery-buttons a,
-  .bb-mail-link {
-    max-width: 100%;
-    overflow-wrap: anywhere;
+}
+
+@media (max-width: 760px) {
+  .bb-hero {
+    min-height: clamp(560px, 84dvh, 740px);
+    padding-bottom: clamp(44px, 7vh, 64px);
+  }
+
+  .bb-hero-img {
+    object-position: 74% 34%;
+  }
+
+  .bb-hero-scrim {
+    background:
+      linear-gradient(
+        180deg,
+        rgba(11, 11, 14, 0.72) 0%,
+        rgba(11, 11, 14, 0.16) 32%,
+        rgba(11, 11, 14, 0.82) 64%,
+        #0b0b0e 100%
+      );
+  }
+
+  .bb-tablist {
+    display: grid;
+    grid-auto-flow: row;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    width: 100%;
+  }
+
+  .bb-tab {
     white-space: normal;
+    text-align: center;
+    padding: 11px 10px;
+  }
+}
+
+/* ==========================================================================
+   Reduced Motion Support
+   ========================================================================== */
+
+@media (prefers-reduced-motion: reduce) {
+  .bb-header,
+  .bb-nav a,
+  .bb-header-link,
+  .bb-btn,
+  .bb-tab,
+  .bb-text-link,
+  .bb-address-link,
+  .bb-footer-nav a {
+    transition: none;
+  }
+
+  .bb-panel {
+    animation: none;
+  }
+
+  .bb-btn--primary:hover,
+  .bb-btn--primary:focus-visible {
+    transform: none;
   }
 }

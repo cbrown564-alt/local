@@ -1,479 +1,790 @@
-/* McCready's Footwear — cordovan leather, warm chestnut, brass, parchment.
-   Fraunces + Albert Sans.
-   Traditional shoe fitting parlour at 85 Main Street since 1936. */
+/* McCready's Footwear: heritage cordovan leather and oak shoemaker's monograph.
+   85 Main Street, Newcastle, Co. Down. Independent since 1936.
+   Typography: Newsreader + IBM Plex Sans (strict 3-size body discipline). */
 
 body.concept-mccreadys-footwear {
-  --mcf-bg: #faf6f0;
-  --mcf-surface: #ffffff;
-  --mcf-surface-warm: #f4ece1;
-  --mcf-ink: #261612;
-  --mcf-ink-muted: #69524b;
-  --mcf-cordovan: #421d17;
-  --mcf-cordovan-dark: #2c120e;
-  --mcf-chestnut: #7a402a;
-  --mcf-brass: #b88a44;
-  --mcf-brass-light: #e4be78;
-  --mcf-border: #e2d4c4;
-  --mcf-display: "Fraunces", Georgia, serif;
-  --mcf-sans: "Albert Sans", system-ui, -apple-system, sans-serif;
+  --mcf-espresso: #19110e;
+  --mcf-cordovan: #4a2018;
+  --mcf-cordovan-deep: #34150f;
+  --mcf-saddle: #9f5c2c;
+  --mcf-linen: #f7f4ee;
+  --mcf-parchment: #ede7dc;
+  --mcf-ink: #1c1411;
+  --mcf-umber: #5c4940;
+  --mcf-linen-muted: #d7cdc2;
+  --mcf-rule: rgba(28, 20, 17, 0.16);
+  --mcf-rule-strong: rgba(28, 20, 17, 0.28);
+  --mcf-rule-light: rgba(247, 244, 238, 0.2);
+
+  --mcf-display: "Newsreader", Georgia, "Times New Roman", serif;
+  --mcf-sans: "IBM Plex Sans", system-ui, -apple-system, sans-serif;
+
+  --mcf-text-heading: clamp(2rem, 3.2vw, 2.8rem);
+  --mcf-text-body: 1.0625rem;
+  --mcf-text-sm: 0.9375rem;
+
+  --mcf-max: 1200px;
+  --mcf-gutter: clamp(20px, 4.5vw, 56px);
+  --mcf-header-h: 76px;
+  --mcf-ease: cubic-bezier(0.22, 1, 0.36, 1);
+
   --concept-accent: var(--mcf-cordovan);
-  --concept-focus: var(--mcf-chestnut);
-  background-color: var(--mcf-bg);
+  --concept-focus: var(--mcf-saddle);
+
+  margin: 0;
+  background-color: var(--mcf-linen);
   color: var(--mcf-ink);
   font-family: var(--mcf-sans);
-  line-height: 1.6;
+  font-size: var(--mcf-text-body);
+  font-variant-numeric: tabular-nums;
+  line-height: 1.62;
+  -webkit-font-smoothing: antialiased;
 }
 
-/* Topbar */
-.mcf-topbar {
-  background-color: var(--mcf-cordovan);
-  color: #f7ede1;
-  font-size: 0.82rem;
-  padding: 0.5rem 1.25rem;
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  flex-wrap: wrap;
-  gap: 0.75rem;
-}
-.mcf-topbar-tel {
-  color: #ffffff;
-  text-decoration: none;
-  font-weight: 600;
-}
-.mcf-topbar-tel:hover {
-  text-decoration: underline;
+body.concept-mccreadys-footwear :focus-visible {
+  outline: 2px solid var(--mcf-saddle);
+  outline-offset: 3px;
+  box-shadow: none;
 }
 
-/* Store Header */
-.mcf-store-header {
-  background-color: var(--mcf-surface);
-  border-bottom: 1px solid var(--mcf-border);
+body.concept-mccreadys-footwear .mcf-header :focus-visible,
+body.concept-mccreadys-footwear .mcf-hero :focus-visible,
+body.concept-mccreadys-footwear .mcf-ritual :focus-visible,
+body.concept-mccreadys-footwear .mcf-footer :focus-visible {
+  outline: 2px solid var(--mcf-linen);
+  outline-offset: 3px;
+  box-shadow: none;
+}
+
+.mcf-wrap {
+  width: min(var(--mcf-max), calc(100% - var(--mcf-gutter) * 2));
+  margin-inline: auto;
+}
+
+.mcf-tabular {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Header: borderless over hero at y = 0, mahogany separation on scroll */
+.mcf-header {
+  display: block;
   position: sticky;
   top: 0;
-  z-index: 20;
+  z-index: 40;
+  height: var(--mcf-header-h);
+  margin-bottom: calc(-1 * var(--mcf-header-h));
+  background-color: transparent;
+  border-bottom: 1px solid transparent;
+  color: var(--mcf-linen);
+  transition:
+    background-color 200ms var(--mcf-ease),
+    border-color 200ms var(--mcf-ease);
 }
-.mcf-header-frame {
-  max-width: 1140px;
-  margin: 0 auto;
-  padding: 1rem 1.5rem;
+
+.mcf-header.is-scrolled {
+  background-color: rgba(25, 17, 14, 0.95);
+  border-bottom-color: var(--mcf-rule-light);
+  backdrop-filter: blur(10px);
+}
+
+.mcf-header-inner {
+  height: 100%;
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: 1.5rem;
 }
-.mcf-brand-link {
-  text-decoration: none;
-  display: flex;
-  flex-direction: column;
-}
-.mcf-brand-name {
+
+.mcf-brand {
   font-family: var(--mcf-display);
-  font-size: 1.55rem;
+  font-size: 1.45rem;
   font-weight: 600;
-  color: var(--mcf-cordovan);
-  line-height: 1.15;
+  letter-spacing: -0.02em;
+  line-height: 1.1;
+  color: var(--mcf-linen);
+  text-decoration: none;
+  white-space: nowrap;
+  flex-shrink: 0;
 }
-.mcf-brand-sub {
-  font-size: 0.75rem;
-  color: var(--mcf-ink-muted);
-  text-transform: uppercase;
-  letter-spacing: 0.08em;
-  font-weight: 600;
-}
-.mcf-store-nav {
+
+.mcf-nav {
   display: flex;
-  gap: 1.5rem;
-}
-.mcf-store-nav a {
-  text-decoration: none;
-  color: var(--mcf-ink-muted);
-  font-size: 0.9rem;
-  font-weight: 600;
-  transition: color 0.15s ease;
-}
-.mcf-store-nav a:hover {
-  color: var(--mcf-cordovan);
-}
-.mcf-header-btn {
-  text-decoration: none;
-  background-color: var(--mcf-cordovan);
-  color: #ffffff;
-  padding: 0.55rem 1.15rem;
-  border-radius: 4px;
-  font-size: 0.88rem;
-  font-weight: 600;
-  transition: background-color 0.15s ease;
-}
-.mcf-header-btn:hover {
-  background-color: var(--mcf-cordovan-dark);
-}
-
-/* Main Flow */
-.mcf-content-flow {
-  max-width: 1140px;
-  margin: 0 auto;
-  padding: 2.5rem 1.5rem 5rem;
-}
-
-/* Typography & Kickers */
-.mcf-kicker-wood {
-  font-size: 0.8rem;
-  text-transform: uppercase;
-  letter-spacing: 0.12em;
-  font-weight: 700;
-  color: var(--mcf-chestnut);
-  margin-bottom: 0.5rem;
-}
-.mcf-section-title {
-  font-family: var(--mcf-display);
-  font-size: 2.2rem;
-  font-weight: 600;
-  color: var(--mcf-ink);
-  line-height: 1.2;
-  margin-bottom: 0.75rem;
-}
-
-/* Fitting Bench Hero */
-.mcf-bench-hero {
-  display: grid;
-  grid-template-columns: 1.1fr 1fr;
-  gap: 3rem;
   align-items: center;
-  padding-bottom: 3.5rem;
-  border-bottom: 1px solid var(--mcf-border);
+  gap: clamp(1.25rem, 2.6vw, 2.25rem);
 }
-.mcf-hero-heading {
-  font-family: var(--mcf-display);
-  font-size: clamp(2.3rem, 3.8vw, 3.2rem);
+
+.mcf-nav a {
+  font-size: var(--mcf-text-sm);
+  font-weight: 500;
+  color: var(--mcf-linen);
+  text-decoration: none;
+  white-space: nowrap;
+  padding-bottom: 4px;
+  transition: color 180ms var(--mcf-ease);
+}
+
+.mcf-nav a::after {
+  background-color: var(--mcf-linen);
+  height: 1px;
+  transition: right 180ms var(--mcf-ease);
+}
+
+.mcf-nav a:hover::after,
+.mcf-nav a:focus-visible::after {
+  right: 0;
+}
+
+.mcf-header-tel {
+  font-size: var(--mcf-text-sm);
   font-weight: 600;
-  line-height: 1.15;
-  color: var(--mcf-ink);
-  margin: 0.5rem 0 1.25rem;
+  font-variant-numeric: tabular-nums;
+  color: var(--mcf-linen);
+  text-decoration: none;
+  white-space: nowrap;
+  flex-shrink: 0;
+  padding-bottom: 2px;
+  border-bottom: 1px solid rgba(247, 244, 238, 0.45);
+  transition: border-color 180ms var(--mcf-ease), color 180ms var(--mcf-ease);
 }
-.mcf-hero-intro {
-  font-size: 1.12rem;
-  color: var(--mcf-ink-muted);
-  line-height: 1.65;
-  margin-bottom: 2rem;
+
+.mcf-header-tel:hover {
+  border-bottom-color: var(--mcf-linen);
 }
-.mcf-hero-buttons {
+
+/* 1. Opening Viewport: Full-bleed photographic takeover */
+.mcf-hero {
+  position: relative;
+  min-height: clamp(640px, 88dvh, 900px);
   display: flex;
-  gap: 1rem;
-  flex-wrap: wrap;
-}
-.mcf-btn-cordovan {
-  display: inline-block;
-  background-color: var(--mcf-cordovan);
-  color: #ffffff;
-  padding: 0.75rem 1.4rem;
-  border-radius: 4px;
-  font-weight: 600;
-  font-size: 0.95rem;
-  text-decoration: none;
-  transition: background-color 0.15s ease;
-}
-.mcf-btn-cordovan:hover {
-  background-color: var(--mcf-cordovan-dark);
-}
-.mcf-btn-outline {
-  display: inline-block;
-  background-color: var(--mcf-surface-warm);
-  color: var(--mcf-ink);
-  border: 1px solid var(--mcf-border);
-  padding: 0.75rem 1.4rem;
-  border-radius: 4px;
-  font-weight: 600;
-  font-size: 0.95rem;
-  text-decoration: none;
-}
-.mcf-hero-window {
-  margin: 0;
-  border-radius: 6px;
+  align-items: flex-end;
+  background-color: var(--mcf-espresso);
+  color: var(--mcf-linen);
   overflow: hidden;
-  box-shadow: 0 4px 18px rgba(38, 22, 18, 0.08);
 }
-.mcf-hero-window img {
+
+.mcf-hero-media {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+}
+
+.mcf-hero-media picture {
+  position: absolute;
+  inset: 0;
   display: block;
   width: 100%;
-  height: auto;
-}
-.mcf-img-caption {
-  font-size: 0.78rem;
-  color: var(--mcf-ink-muted);
-  padding: 0.5rem 0.75rem;
-  background: var(--mcf-surface-warm);
-  border-top: 1px solid var(--mcf-border);
+  height: 100%;
 }
 
-/* Ranges Grid */
-.mcf-ranges-section {
-  padding: 4rem 0;
-  border-bottom: 1px solid var(--mcf-border);
-}
-.mcf-section-mast {
-  max-width: 680px;
-  margin-bottom: 2.5rem;
-}
-.mcf-mast-lead {
-  font-size: 1.05rem;
-  color: var(--mcf-ink-muted);
-}
-.mcf-ranges-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
-  gap: 1.5rem;
-}
-.mcf-range-box {
-  background-color: var(--mcf-surface);
-  border: 1px solid var(--mcf-border);
-  border-radius: 6px;
-  padding: 1.75rem;
-  transition: border-color 0.2s ease;
-}
-.mcf-range-box:hover {
-  border-color: var(--mcf-chestnut);
-}
-.mcf-range-tag {
-  display: inline-block;
-  font-size: 0.75rem;
-  text-transform: uppercase;
-  letter-spacing: 0.08em;
-  font-weight: 700;
-  color: var(--mcf-chestnut);
-  margin-bottom: 0.5rem;
-}
-.mcf-range-title {
-  font-family: var(--mcf-display);
-  font-size: 1.3rem;
-  font-weight: 600;
-  color: var(--mcf-ink);
-  margin-bottom: 0.65rem;
-}
-.mcf-range-body {
-  font-size: 0.92rem;
-  color: var(--mcf-ink-muted);
-  line-height: 1.55;
+.mcf-hero-img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 62% 42%;
 }
 
-/* Fitting Ritual & ShoeTicket */
-.mcf-fitting-ritual {
-  padding: 4rem 0;
-  display: grid;
-  grid-template-columns: 1.2fr 0.9fr;
-  gap: 3rem;
-  align-items: center;
-  border-bottom: 1px solid var(--mcf-border);
+.mcf-hero-scrim {
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(
+      180deg,
+      rgba(25, 17, 14, 0.72) 0%,
+      rgba(25, 17, 14, 0.16) 24%,
+      rgba(25, 17, 14, 0) 46%
+    ),
+    linear-gradient(
+      16deg,
+      rgba(25, 17, 14, 0.94) 0%,
+      rgba(25, 17, 14, 0.78) 34%,
+      rgba(25, 17, 14, 0.24) 64%,
+      rgba(25, 17, 14, 0.04) 88%
+    );
 }
-.mcf-ritual-lead {
-  font-size: 1.05rem;
-  color: var(--mcf-ink-muted);
-  margin-bottom: 1.75rem;
-}
-.mcf-ritual-steps {
-  list-style: none;
-  padding: 0;
-  margin: 0 0 2rem;
+
+.mcf-hero-content {
+  position: relative;
+  z-index: 1;
+  padding-top: calc(var(--mcf-header-h) + 4rem);
+  padding-bottom: clamp(3rem, 7.5vh, 5.5rem);
   display: flex;
   flex-direction: column;
-  gap: 1.25rem;
-}
-.mcf-ritual-steps li {
-  display: flex;
-  gap: 1.25rem;
   align-items: flex-start;
+  gap: 1.35rem;
 }
-.mcf-step-num {
+
+.mcf-hero h1 {
+  font-family: var(--mcf-display);
+  font-size: clamp(2.75rem, 6vw, 5.1rem);
+  font-weight: 600;
+  line-height: 0.98;
+  letter-spacing: -0.03em;
+  color: var(--mcf-linen);
+  max-width: 14.5ch;
+  margin: 0;
+  text-wrap: balance;
+}
+
+.mcf-hero-copy {
+  font-size: var(--mcf-text-body);
+  line-height: 1.58;
+  color: var(--mcf-linen);
+  max-width: 44ch;
+  margin: 0;
+}
+
+.mcf-hero-action {
+  margin-top: 0.4rem;
+}
+
+/* Primary Buttons */
+.mcf-btn-linen,
+.mcf-btn-cordovan {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  width: 2.2rem;
-  height: 2.2rem;
-  border-radius: 50%;
-  background-color: var(--mcf-surface-warm);
-  color: var(--mcf-cordovan);
-  font-size: 0.88rem;
-  font-weight: 700;
-  flex-shrink: 0;
-}
-.mcf-ritual-steps strong {
-  display: block;
-  font-size: 1rem;
-  color: var(--mcf-ink);
-}
-.mcf-ritual-steps p {
-  font-size: 0.88rem;
-  color: var(--mcf-ink-muted);
-  margin: 0.15rem 0 0;
-}
-.mcf-ticket-frame {
-  margin: 0;
-}
-.mcf-ticket-svg {
-  display: block;
-  width: 100%;
-  max-width: 420px;
-  height: auto;
-  margin: 0 auto;
-}
-.mcf-ticket-cap {
-  font-size: 0.78rem;
-  color: var(--mcf-ink-muted);
-  text-align: center;
-  margin-top: 0.5rem;
-}
-
-/* Photography Gallery */
-.mcf-gallery-section {
-  padding: 4rem 0;
-  border-bottom: 1px solid var(--mcf-border);
-  display: flex;
-  flex-direction: column;
-  gap: 3.5rem;
-}
-.mcf-gallery-pair {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 2.5rem;
-  align-items: center;
-}
-.mcf-gallery-pair--reverse {
-  direction: rtl;
-}
-.mcf-gallery-pair--reverse > * {
-  direction: ltr;
-}
-.mcf-gallery-item {
-  margin: 0;
-  border-radius: 6px;
-  overflow: hidden;
-  box-shadow: 0 4px 16px rgba(38, 22, 18, 0.06);
-}
-.mcf-gallery-item img {
-  display: block;
-  width: 100%;
-  height: auto;
-}
-.mcf-gallery-text {
-  font-size: 1rem;
-  color: var(--mcf-ink-muted);
-  line-height: 1.6;
-  margin-bottom: 1.5rem;
-}
-.mcf-text-btn {
-  display: inline-block;
+  min-height: 50px;
+  padding: 0.78rem 1.65rem;
+  font-family: var(--mcf-sans);
+  font-size: var(--mcf-text-body);
   font-weight: 600;
-  color: var(--mcf-cordovan);
+  line-height: 1.2;
   text-decoration: none;
-  font-size: 0.95rem;
-}
-.mcf-text-btn:hover {
-  text-decoration: underline;
+  border-radius: 2px;
+  transition:
+    background-color 180ms var(--mcf-ease),
+    border-color 180ms var(--mcf-ease),
+    color 180ms var(--mcf-ease),
+    transform 160ms var(--mcf-ease);
 }
 
-/* Counter & Door Card */
-.mcf-counter-section {
-  padding-top: 4rem;
+.mcf-btn-linen {
+  background-color: var(--mcf-linen);
+  color: var(--mcf-espresso);
+  border: 1px solid var(--mcf-linen);
 }
-.mcf-counter-card {
-  background-color: var(--mcf-surface);
-  border: 1px solid var(--mcf-border);
-  border-radius: 8px;
-  padding: 3rem;
-  display: grid;
-  grid-template-columns: 1.4fr 1fr;
-  gap: 3rem;
-  align-items: center;
+
+.mcf-btn-linen:hover {
+  background-color: var(--mcf-saddle);
+  border-color: var(--mcf-saddle);
+  color: var(--mcf-linen);
 }
-.mcf-counter-title {
+
+.mcf-btn-cordovan {
+  background-color: var(--mcf-cordovan);
+  color: var(--mcf-linen);
+  border: 1px solid var(--mcf-cordovan);
+}
+
+.mcf-btn-cordovan:hover {
+  background-color: var(--mcf-cordovan-deep);
+  border-color: var(--mcf-cordovan-deep);
+}
+
+.mcf-btn-linen:active,
+.mcf-btn-cordovan:active {
+  transform: translateY(1px);
+}
+
+/* Shared Section Rhythm & Typography */
+.mcf-section {
+  padding-block: clamp(4.25rem, 8.5vw, 7.25rem);
+  scroll-margin-top: calc(var(--mcf-header-h) + 20px);
+}
+
+.mcf-section h2 {
   font-family: var(--mcf-display);
-  font-size: 2rem;
+  font-size: var(--mcf-text-heading);
   font-weight: 600;
+  line-height: 1.08;
+  letter-spacing: -0.025em;
   color: var(--mcf-ink);
-  margin-bottom: 0.5rem;
+  margin: 0 0 1rem;
+  max-width: 22ch;
 }
-.mcf-counter-lead {
-  font-size: 1rem;
-  color: var(--mcf-ink-muted);
-  margin-bottom: 1.75rem;
+
+.mcf-body {
+  font-size: var(--mcf-text-body);
+  line-height: 1.62;
+  color: var(--mcf-umber);
+  max-width: 60ch;
+  margin: 0;
 }
-.mcf-counter-buttons {
-  display: flex;
-  flex-direction: column;
-  gap: 0.75rem;
+
+.mcf-body + .mcf-body {
+  margin-top: 1.1rem;
 }
-.mcf-counter-btn {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  padding: 0.85rem 1.25rem;
-  background-color: var(--mcf-surface-warm);
-  border: 1px solid var(--mcf-border);
-  border-radius: 6px;
-  text-decoration: none;
-  color: var(--mcf-ink);
-  transition: all 0.15s ease;
+
+.mcf-subhead {
+  font-family: var(--mcf-display);
+  font-size: var(--mcf-text-body);
+  font-weight: 700;
+  line-height: 1.35;
+  letter-spacing: -0.01em;
+  color: var(--mcf-cordovan);
+  margin: 0 0 0.75rem;
 }
-.mcf-counter-btn:hover {
-  border-color: var(--mcf-chestnut);
-  background-color: #f7f0e7;
+
+.mcf-subhead--light {
+  color: var(--mcf-linen);
 }
-.mcf-counter-btn--tel {
-  background-color: #f6eee4;
-  border-color: #e0ccb8;
-  font-weight: 600;
+
+.mcf-inline-action {
+  margin-top: 1.75rem;
 }
-.mcf-btn-label {
-  font-size: 0.85rem;
-  color: var(--mcf-ink-muted);
-}
-.mcf-btn-val {
+
+.mcf-text-link {
+  display: inline-block;
+  font-size: var(--mcf-text-body);
   font-weight: 600;
   color: var(--mcf-cordovan);
+  text-decoration: none;
+  padding-bottom: 3px;
+  border-bottom: 2px solid var(--mcf-saddle);
+  transition: color 180ms var(--mcf-ease), border-color 180ms var(--mcf-ease);
 }
-.mcf-shop-address {
+
+.mcf-text-link:hover {
+  color: var(--mcf-ink);
+  border-bottom-color: var(--mcf-ink);
+}
+
+.mcf-text-link--light {
+  color: var(--mcf-linen);
+  border-bottom-color: var(--mcf-saddle);
+}
+
+.mcf-text-link--light:hover {
+  color: var(--mcf-linen);
+  border-bottom-color: var(--mcf-linen);
+}
+
+/* Photographic Plates */
+.mcf-plate {
+  margin: 0;
+}
+
+.mcf-plate picture {
+  display: block;
+  width: 100%;
+}
+
+.mcf-plate-img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 3 / 2;
+  object-fit: cover;
+  border-radius: 2px;
+}
+
+.mcf-caption {
+  font-size: var(--mcf-text-sm);
+  line-height: 1.5;
+  color: var(--mcf-umber);
+  margin-top: 0.85rem;
+  max-width: 58ch;
+}
+
+/* 2. Interactive Footwear & Fitting Selector */
+.mcf-departments {
+  background-color: var(--mcf-linen);
+  border-bottom: 1px solid var(--mcf-rule);
+}
+
+.mcf-section-head {
+  margin-bottom: clamp(2rem, 4vw, 3rem);
+}
+
+.mcf-selector-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.08fr) minmax(0, 0.92fr);
+  gap: clamp(2rem, 5vw, 4.5rem);
+  align-items: start;
+}
+
+.mcf-tablist {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  border: 1px solid var(--mcf-rule-strong);
+  background-color: var(--mcf-parchment);
+  border-radius: 2px;
+  overflow: hidden;
+  margin-bottom: 2rem;
+}
+
+.mcf-tab {
+  appearance: none;
+  border: 0;
+  border-right: 1px solid var(--mcf-rule);
+  border-bottom: 1px solid var(--mcf-rule);
+  background-color: transparent;
+  color: var(--mcf-ink);
+  font-family: var(--mcf-sans);
+  font-size: var(--mcf-text-sm);
+  font-weight: 500;
+  line-height: 1.3;
+  text-align: left;
+  padding: 0.95rem 1.15rem;
+  min-height: 52px;
+  cursor: pointer;
+  transition:
+    background-color 180ms var(--mcf-ease),
+    color 180ms var(--mcf-ease);
+}
+
+.mcf-tab:nth-child(2n) {
+  border-right: 0;
+}
+
+.mcf-tab:nth-last-child(-n + 2) {
+  border-bottom: 0;
+}
+
+.mcf-tab:hover {
+  background-color: rgba(74, 32, 24, 0.08);
+}
+
+.mcf-tab[aria-selected="true"] {
+  background-color: var(--mcf-cordovan);
+  color: var(--mcf-linen);
+  font-weight: 600;
+}
+
+.mcf-tab:focus-visible {
+  outline: 2px solid var(--mcf-saddle);
+  outline-offset: -3px;
+}
+
+.mcf-panel {
+  animation: mcf-panel-in 200ms var(--mcf-ease) both;
+}
+
+.mcf-panel[hidden] {
+  display: none;
+}
+
+@keyframes mcf-panel-in {
+  from {
+    opacity: 0;
+    transform: translateY(4px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.mcf-detail-list {
+  list-style: none;
+  padding: 0;
+  margin: 1.6rem 0 0;
+  border-top: 1px solid var(--mcf-rule);
+}
+
+.mcf-detail-list li {
+  font-size: var(--mcf-text-body);
+  line-height: 1.55;
+  color: var(--mcf-ink);
+  padding: 0.9rem 0;
+  border-bottom: 1px solid var(--mcf-rule);
+  max-width: 60ch;
+}
+
+/* 3. Asymmetric Leathercraft & Resoling Editorial Chapter */
+.mcf-leathercraft {
+  background-color: var(--mcf-parchment);
+}
+
+.mcf-editorial-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.06fr) minmax(0, 0.94fr);
+  gap: clamp(2.25rem, 5.5vw, 4.75rem);
+  align-items: center;
+}
+
+.mcf-editorial-copy {
+  max-width: 60ch;
+}
+
+/* 4. Seated Three-Stage Fitting Ritual (Espresso Monograph) */
+.mcf-ritual {
+  background-color: var(--mcf-espresso);
+  color: var(--mcf-linen);
+}
+
+.mcf-ritual h2 {
+  color: var(--mcf-linen);
+}
+
+.mcf-ritual .mcf-body {
+  color: var(--mcf-linen-muted);
+}
+
+.mcf-ritual-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 0.86fr) minmax(0, 1.14fr);
+  gap: clamp(2.25rem, 5.5vw, 5rem);
+  align-items: start;
+}
+
+.mcf-ritual-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  border-top: 1px solid var(--mcf-rule-light);
+}
+
+.mcf-ritual-row {
+  display: grid;
+  grid-template-columns: 96px minmax(0, 1fr);
+  gap: 1.25rem;
+  align-items: baseline;
+  padding: 1.75rem 0;
+  border-bottom: 1px solid var(--mcf-rule-light);
+}
+
+.mcf-ritual-stage {
+  font-family: var(--mcf-display);
+  font-size: var(--mcf-text-sm);
+  font-weight: 600;
+  color: var(--mcf-linen-muted);
+}
+
+.mcf-ritual-detail .mcf-subhead {
+  margin-bottom: 0.45rem;
+}
+
+/* 5. Main Street Counter & Directions Band */
+.mcf-visit {
+  background-color: var(--mcf-linen);
+}
+
+.mcf-visit-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.18fr) minmax(0, 0.82fr);
+  gap: clamp(2.25rem, 5.5vw, 4.75rem);
+  align-items: start;
+}
+
+.mcf-visit-action {
+  margin-top: 1.75rem;
+}
+
+.mcf-contact-rows {
+  margin: 2.25rem 0 0;
+  border-top: 1px solid var(--mcf-rule);
+}
+
+.mcf-contact-row {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 1rem;
+  flex-wrap: wrap;
+  padding: 1.05rem 0;
+  border-bottom: 1px solid var(--mcf-rule);
+}
+
+.mcf-contact-row dt {
+  font-size: var(--mcf-text-sm);
+  font-weight: 500;
+  color: var(--mcf-umber);
+}
+
+.mcf-contact-row dd {
+  margin: 0;
+}
+
+.mcf-contact-link {
+  font-size: var(--mcf-text-body);
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  color: var(--mcf-cordovan);
+  text-decoration: none;
+  border-bottom: 1px solid transparent;
+  transition: border-color 180ms var(--mcf-ease), color 180ms var(--mcf-ease);
+}
+
+.mcf-contact-link:hover {
+  color: var(--mcf-ink);
+  border-bottom-color: var(--mcf-saddle);
+}
+
+.mcf-address-sheet {
   font-style: normal;
-  background-color: var(--mcf-surface-warm);
-  border: 1px solid var(--mcf-border);
-  border-radius: 6px;
-  padding: 2rem;
+  background-color: var(--mcf-parchment);
+  border-top: 3px solid var(--mcf-cordovan);
+  padding: clamp(1.75rem, 3.5vw, 2.5rem);
   display: flex;
   flex-direction: column;
   gap: 0.25rem;
 }
-.mcf-addr-firm {
+
+.mcf-address-firm {
   font-family: var(--mcf-display);
-  font-weight: 600;
-  font-size: 1.25rem;
-  color: var(--mcf-cordovan);
-  margin-bottom: 0.5rem;
-}
-.mcf-addr-line {
-  font-size: 0.92rem;
-  color: var(--mcf-ink-muted);
-}
-.mcf-addr-tel {
-  margin-top: 1rem;
-}
-.mcf-addr-tel a {
+  font-size: var(--mcf-text-body);
   font-weight: 700;
   color: var(--mcf-cordovan);
-  text-decoration: none;
-  font-size: 1.05rem;
+  margin-bottom: 0.4rem;
 }
 
-@media (max-width: 860px) {
-  .mcf-bench-hero,
-  .mcf-fitting-ritual,
-  .mcf-gallery-pair,
-  .mcf-counter-card {
+.mcf-address-line {
+  font-size: var(--mcf-text-body);
+  color: var(--mcf-ink);
+  line-height: 1.5;
+}
+
+.mcf-address-rule {
+  display: block;
+  height: 1px;
+  background-color: var(--mcf-rule);
+  margin: 1.25rem 0;
+}
+
+.mcf-address-note {
+  font-size: var(--mcf-text-sm);
+  color: var(--mcf-umber);
+  line-height: 1.5;
+  margin-bottom: 0.9rem;
+}
+
+.mcf-address-tel {
+  align-self: flex-start;
+  font-size: var(--mcf-text-body);
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  color: var(--mcf-cordovan);
+  text-decoration: none;
+  border-bottom: 2px solid var(--mcf-saddle);
+  padding-bottom: 2px;
+  transition: color 180ms var(--mcf-ease), border-color 180ms var(--mcf-ease);
+}
+
+.mcf-address-tel:hover {
+  color: var(--mcf-ink);
+  border-bottom-color: var(--mcf-ink);
+}
+
+/* Footer */
+.mcf-footer {
+  background-color: var(--mcf-espresso);
+  color: var(--mcf-linen);
+  border-top: 1px solid var(--mcf-rule-light);
+  padding-block: 2.5rem;
+}
+
+.mcf-footer-inner {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 1.5rem 2.5rem;
+  flex-wrap: wrap;
+}
+
+.mcf-footer-brand {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+}
+
+.mcf-footer-name {
+  font-family: var(--mcf-display);
+  font-size: var(--mcf-text-body);
+  font-weight: 600;
+  color: var(--mcf-linen);
+}
+
+.mcf-footer-meta {
+  font-size: var(--mcf-text-sm);
+  color: var(--mcf-linen-muted);
+}
+
+.mcf-footer-links {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.75rem 1.75rem;
+}
+
+.mcf-footer-links a {
+  font-size: var(--mcf-text-sm);
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+  color: var(--mcf-linen);
+  text-decoration: none;
+  border-bottom: 1px solid transparent;
+  transition: border-color 180ms var(--mcf-ease);
+}
+
+.mcf-footer-links a:hover {
+  border-bottom-color: var(--mcf-linen);
+}
+
+/* Responsive Breakpoints */
+@media (max-width: 920px) {
+  .mcf-selector-grid,
+  .mcf-editorial-grid,
+  .mcf-ritual-grid,
+  .mcf-visit-grid {
     grid-template-columns: 1fr;
-    gap: 2rem;
   }
-  .mcf-gallery-pair--reverse {
-    direction: ltr;
-  }
-  .mcf-store-nav {
+}
+
+@media (max-width: 960px) {
+  .mcf-nav {
     display: none;
+  }
+}
+
+@media (max-width: 640px) {
+  body.concept-mccreadys-footwear {
+    --mcf-header-h: 68px;
+  }
+
+  .mcf-hero {
+    min-height: clamp(580px, 84dvh, 720px);
+  }
+
+  .mcf-hero-img {
+    object-position: 68% 40%;
+  }
+
+  .mcf-hero-scrim {
+    background:
+      linear-gradient(
+        180deg,
+        rgba(25, 17, 14, 0.78) 0%,
+        rgba(25, 17, 14, 0.22) 26%,
+        rgba(25, 17, 14, 0.14) 48%,
+        rgba(25, 17, 14, 0.88) 78%,
+        rgba(25, 17, 14, 0.96) 100%
+      );
+  }
+
+  .mcf-ritual-row {
+    grid-template-columns: 1fr;
+    gap: 0.45rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .mcf-header,
+  .mcf-nav a,
+  .mcf-nav a::after,
+  .mcf-header-tel,
+  .mcf-btn-linen,
+  .mcf-btn-cordovan,
+  .mcf-text-link,
+  .mcf-tab,
+  .mcf-contact-link,
+  .mcf-address-tel,
+  .mcf-footer-links a {
+    transition: none;
+  }
+
+  .mcf-panel {
+    animation: none;
   }
 }

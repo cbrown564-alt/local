@@ -2,262 +2,462 @@
 import "../../site/styles/global.css";
 import "./styles.css";
 import ConceptLayout from "../_shell/ConceptLayout.astro";
-import JokeTag from "./JokeTag.astro";
+import ResponsiveImage from "../../site/components/ResponsiveImage.astro";
 
-/* The Joke & Toy Shop — seaside promenade fun at Newcastle beach.
-   43 Central Promenade, Newcastle, BT33 0DJ.
-   Phone: 028 4372 4147 · Online: https://www.thejokeandtoyshop.com/
-   Walk-ins welcome, seafront novelty, jokes, fancy dress and seaside toys.
-   No form elements. */
+/* The Joke & Toy Shop, 43 Central Promenade, Newcastle, Co. Down, BT33 0DJ.
+   Family-owned promenade shop selling fun since 1996.
+   Walk in or ring/email/WhatsApp for stock checks. No checkout forms. */
 const phone = "028 4372 4147";
 const phoneHref = "tel:+442843724147";
 const email = "thejokeandtoyshop@gmail.com";
 const mailto = `mailto:${email}`;
 const whatsapp = "07864 831007";
 const whatsappHref = "https://wa.me/447864831007";
-const handoff = "https://www.thejokeandtoyshop.com/";
-const maps = "https://www.google.com/maps/search/?api=1&query=43+Central+Promenade+Newcastle+BT33+0DJ";
-const fontHref =
-  "https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:ital,wght@0,400;0,600;0,700;0,800;1,400;1,700&display=swap";
+const website = "https://www.thejokeandtoyshop.com/";
+const maps =
+  "https://www.google.com/maps/search/?api=1&query=43+Central+Promenade+Newcastle+BT33+0DJ";
 
-const shopAisles = [
+const fontHref =
+  "https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;700;800&family=DM+Sans:wght@400;500;600;700&display=swap";
+
+const aisles = [
   {
-    kicker: "Jokes and gags",
+    id: "jokes",
+    label: "Jokes & pranks",
     title: "Jokes, gags, pranks and fun snaps",
-    body: "The jokes, gags, pranks and fun snaps the shop is known for, along with smoke flares when you need them.",
+    summary:
+      "Classic tricks, novelty gags and pocket-sized pranks stocked on the shelves at 43 Central Promenade, along with smoke flares when you need them.",
+    highlights: [
+      "Jokes, gags and classic pranks",
+      "Fun snaps and funny gifts for young and old",
+      "Smoke flares stocked when you need them",
+    ],
+    prompt:
+      "Hi, I am checking stock for jokes, gags, pranks or fun snaps at 43 Central Promenade.",
+    emailSubject: "Stock check: Jokes, gags and pranks",
   },
   {
-    kicker: "Fancy dress",
-    title: "Outfits for babies, children, men and women",
-    body: "Incredible fancy dress outfits, plus latex and masquerade masks and fancy dress accessories.",
+    id: "fancy-dress",
+    label: "Fancy dress",
+    title: "Fancy dress outfits, masks and accessories",
+    summary:
+      "Outfits for babies, children, men and women, alongside latex masks, masquerade masks and fancy dress accessories right on the main promenade.",
+    highlights: [
+      "Fancy dress outfits for babies and children",
+      "Fancy dress outfits for men and women",
+      "Latex masks, masquerade masks and accessories",
+    ],
+    prompt:
+      "Hi, I am checking stock for fancy dress outfits, masks or accessories at 43 Central Promenade.",
+    emailSubject: "Stock check: Fancy dress outfits and masks",
   },
   {
-    kicker: "Toys",
-    title: "Toys from the promenade shop",
-    body: "Toys from the family-run shop on the main promenade — selling fun since 1996.",
+    id: "toys",
+    label: "Promenade toys",
+    title: "Pocket-money toys and seaside surprises",
+    summary:
+      "Toys from the family-owned shop on Newcastle's main promenade, selling fun to locals and holidaymakers since 1996.",
+    highlights: [
+      "Pocket-money toys for a day by the sea",
+      "Seaside surprises and novelties for every age",
+      "Family-run shop on Central Promenade since 1996",
+    ],
+    prompt:
+      "Hi, I am checking stock for toys at 43 Central Promenade.",
+    emailSubject: "Stock check: Promenade toys",
   },
   {
-    kicker: "Make up and lenses",
+    id: "makeup",
+    label: "Make up & lenses",
     title: "Professional make up and contact lenses",
-    body: "Professional make up and contact lenses, alongside the jokes and the outfits.",
+    summary:
+      "Professional make up and contact lenses stocked right alongside the fancy dress rails, masks and jokes.",
+    highlights: [
+      "Professional make up for costumes and parties",
+      "Contact lenses stocked in the shop",
+      "Paired with masks and finishing accessories",
+    ],
+    prompt:
+      "Hi, I am checking stock for professional make up or contact lenses at 43 Central Promenade.",
+    emailSubject: "Stock check: Professional make up and contact lenses",
+  },
+];
+
+const costumeHighlights = [
+  {
+    title: "Babies and children",
+    detail:
+      "Fancy dress outfits for babies and children, ready to pair with masks and playful accessories.",
+  },
+  {
+    title: "Men and women",
+    detail:
+      "Adult fancy dress outfits alongside latex masks, masquerade masks and costume accessories.",
+  },
+  {
+    title: "Make up and contact lenses",
+    detail:
+      "Professional make up and contact lenses stocked under the same roof as the fancy dress rails.",
+  },
+];
+
+const departmentIndex = [
+  {
+    title: "Jokes, gags and fun snaps",
+    detail:
+      "The jokes, gags, pranks and fun snaps the shop is known for, plus smoke flares when needed.",
+  },
+  {
+    title: "Fancy dress outfits",
+    detail:
+      "Outfits for babies, children, men and women, with latex and masquerade masks and accessories.",
+  },
+  {
+    title: "Promenade toys",
+    detail:
+      "Pocket-money toys and seaside surprises from the family-owned shop on Central Promenade.",
+  },
+  {
+    title: "Make up and contact lenses",
+    detail:
+      "Professional make up and contact lenses stocked alongside the jokes and costumes.",
   },
 ];
 ---
 
 <ConceptLayout
-  title={"The Joke & Toy Shop — 43 Central Promenade, Newcastle"}
+  title="The Joke & Toy Shop, 43 Central Promenade, Newcastle"
   slug="joke-and-toy-shop"
   bodyClass="concept-page concept-joke-and-toy-shop"
   lang="en-GB"
   businessName="The Joke & Toy Shop"
   town="Newcastle"
   fontHref={fontHref}
-  bannerNote="AI-generated illustrations imagine the shop interior and promenade setting; they are not photographs of the business."
+  bannerNote="Illustrative shop scenes created for this preview; not photographs of 43 Central Promenade."
 >
-  <!-- Seaside promenade banner -->
-  <div class="jts-bunting-strip">
-    <span class="jts-bunting-loc">43 Central Promenade, Newcastle · BT33 0DJ</span>
-    <span class="jts-bunting-tel"><a href={phoneHref}>{phone}</a> · <a href={mailto}>{email}</a></span>
-  </div>
-
-  <!-- Storefront Header -->
-  <header class="jts-front-header">
-    <div class="jts-header-wrap">
-      <a class="jts-brand-link" href="/concepts/joke-and-toy-shop/">
-        <span class="jts-brand-title">The Joke &amp; Toy Shop</span>
-        <span class="jts-brand-sub">43 Central Promenade · Newcastle</span>
+  <header class="jts-header" data-jts-header>
+    <div class="jts-wrap jts-header-inner">
+      <a class="jts-brand" href="/concepts/joke-and-toy-shop/">
+        The Joke &amp; Toy Shop
       </a>
-      <nav class="jts-front-nav" aria-label="Store navigation">
-        <a href="#shelves">On the Shelves</a>
-        <a href="#souvenir">Joke Tag</a>
-        <a href="#costumes">Fancy Dress</a>
-        <a href="#promenade">Find the Shop</a>
+      <nav class="jts-nav" aria-label="Shop sections">
+        <a href="#aisles">Inside the shop</a>
+        <a href="#costumes">Fancy dress</a>
+        <a href="#promenade">Find us</a>
       </nav>
-      <a class="jts-ring-pill" href={phoneHref}>Ring the shop</a>
+      <a class="jts-header-call" href={phoneHref}>{phone}</a>
     </div>
   </header>
 
-  <main class="jts-playhouse">
-    <!-- Seaside Storefront Hero -->
-    <section class="jts-seaside-hero" aria-labelledby="jts-shop-title">
-      <div class="jts-hero-welcome">
-        <p class="jts-kicker-fun">Seaside Gags &amp; Toys · Central Promenade</p>
-        <h1 id="jts-shop-title" class="jts-hero-heading">Laughter, jokes, and pocket-money toys by the sea.</h1>
-        <p class="jts-hero-lead">
-          A family-owned shop on the main promenade, selling fun since 1996 — jokes, gags, pranks, fancy dress outfits, toys, masks, professional make up and contact lenses. Walk straight in, or ring or email if you need a stock check.
-        </p>
-        <div class="jts-hero-actions">
-          <a class="jts-btn-sunny" href="#promenade">Walk In · 43 Central Promenade</a>
-          <a class="jts-btn-hollow" href={phoneHref}>Call: {phone}</a>
-        </div>
-      </div>
-      <figure class="jts-hero-photo">
-        <img
+  <main>
+    <!-- Full-bleed promenade shop hero -->
+    <section class="jts-hero" aria-labelledby="jts-hero-title">
+      <div class="jts-hero-media">
+        <ResponsiveImage
           src="/media/concepts/joke-and-toy-shop/joke-and-toy-shop-hero-promenade.jpg"
-          alt="The Joke and Toy Shop exterior along Central Promenade Newcastle"
-          width="1200"
-          height="675"
+          alt="Sunlit interior of The Joke and Toy Shop with timber shelves of toys, masquerade masks and striped bunting beside the Central Promenade window"
+          width={1600}
+          height={900}
           loading="eager"
+          sizes="100vw"
+          pictureClass="jts-hero-picture"
+          class="jts-hero-img"
         />
-        <figcaption class="jts-photo-caption">43 Central Promenade · Right by the beach</figcaption>
-      </figure>
-    </section>
-
-    <!-- Shelves Grid -->
-    <section class="jts-shelves-section" id="shelves" aria-labelledby="jts-shelves-heading">
-      <div class="jts-shelves-head">
-        <p class="jts-kicker-fun">Packed to the Rafters</p>
-        <h2 id="jts-shelves-heading" class="jts-section-title">What’s inside the shop.</h2>
-        <p class="jts-shelves-lead">
-          Generations of holidaymakers and locals have ducked in off the promenade for pocket-money jokes,
-          costumes, and beach day surprises.
-        </p>
       </div>
+      <div class="jts-hero-scrim" aria-hidden="true"></div>
 
-      <div class="jts-shelves-grid">
-        {shopAisles.map((aisle) => (
-          <article class="jts-shelf-crate">
-            <span class="jts-crate-tag">{aisle.kicker}</span>
-            <h3 class="jts-crate-title">{aisle.title}</h3>
-            <p class="jts-crate-desc">{aisle.body}</p>
-          </article>
-        ))}
-      </div>
-    </section>
-
-    <!-- Tag & Artefact Section -->
-    <section class="jts-tag-feature" id="souvenir" aria-labelledby="jts-souvenir-heading">
-      <div class="jts-tag-pitch">
-        <p class="jts-kicker-fun">Promenade Souvenir</p>
-        <h2 id="jts-souvenir-heading" class="jts-section-title">The novelty ticket at 43.</h2>
-        <p class="jts-tag-lead">
-          Selling fun since 1996, from the family-run shop on the main promenade.
-        </p>
-        <div class="jts-tag-bullets">
-          <div class="jts-bullet-point">
-            <span class="jts-bullet-icon">🎭</span>
-            <div>
-              <strong>Novelties for every age</strong>
-              <p>Tricks, pranks, jokes, and funny gifts for young and old.</p>
-            </div>
-          </div>
-          <div class="jts-bullet-point">
-            <span class="jts-bullet-icon">☀️</span>
-            <div>
-              <strong>Toys and fancy dress</strong>
-              <p>Toys, fancy dress for all ages, masks, make up and contact lenses.</p>
-            </div>
-          </div>
-          <div class="jts-bullet-point">
-            <span class="jts-bullet-icon">🎪</span>
-            <div>
-              <strong>Fancy dress for all ages</strong>
-              <p>Outfits for babies, children, men and women, plus masks and accessories.</p>
-            </div>
-          </div>
-        </div>
-        <div class="jts-tag-action">
-          <a class="jts-btn-sunny" href={handoff} rel="noopener noreferrer">
-            thejokeandtoyshop.com &rarr;
-          </a>
-        </div>
-      </div>
-      <div class="jts-tag-card">
-        <JokeTag headingId="jts-souvenir-heading" />
-      </div>
-    </section>
-
-    <!-- Costumes & Masks Visual Focus -->
-    <section class="jts-costumes-showcase" id="costumes" aria-labelledby="jts-costumes-title">
-      <div class="jts-showcase-split">
-        <figure class="jts-showcase-fig">
-          <img
-            src="/media/concepts/joke-and-toy-shop/joke-and-toy-shop-jokes-masks.jpg"
-            alt="Shelves filled with prank jokes, disguise glasses and party masks"
-            width="1200"
-            height="800"
-            loading="lazy"
-          />
-          <figcaption class="jts-photo-caption">Pranks, trick boxes, and classic party masks</figcaption>
-        </figure>
-        <div class="jts-showcase-copy">
-          <p class="jts-kicker-fun">Disguise &amp; Fun</p>
-          <h2 id="jts-costumes-title" class="jts-section-title">Tricks, masks, and laughter.</h2>
-          <p class="jts-showcase-text">
-            Jokes, gags, pranks, fun snaps, smoke flares, toys, and latex and masquerade masks —
-            ring or email if you want a stock check before you come in.
+      <div class="jts-wrap jts-hero-inner">
+        <div class="jts-hero-copy">
+          <h1 id="jts-hero-title">
+            Jokes, costumes &amp;<br /><mark>seaside toys</mark><br />since 1996
+          </h1>
+          <p class="jts-hero-lead">
+            Family-owned on Newcastle's Central Promenade with gags, pranks,
+            fancy dress outfits, pocket-money toys, masks and professional make up.
           </p>
-          <a class="jts-shop-link" href={phoneHref}>Ring for costume stock: {phone}</a>
-        </div>
-      </div>
-
-      <div class="jts-showcase-split jts-showcase-split--reverse">
-        <figure class="jts-showcase-fig">
-          <img
-            src="/media/concepts/joke-and-toy-shop/joke-and-toy-shop-fancy-dress.jpg"
-            alt="Colourful rails of fancy dress costumes and hats"
-            width="1200"
-            height="800"
-            loading="lazy"
-          />
-          <figcaption class="jts-photo-caption">Fancy dress rails · Costumes for children and adults</figcaption>
-        </figure>
-        <div class="jts-showcase-copy">
-          <p class="jts-kicker-fun">Party Rails</p>
-          <h3 class="jts-section-title">Fancy dress on the promenade.</h3>
-          <p class="jts-showcase-text">
-            Fancy dress outfits for babies, children, men and women, plus accessories, professional make up and contact lenses.
-            If you need to check stock, ring, email or WhatsApp the shop.
-          </p>
-          <a class="jts-shop-link" href={handoff} rel="noopener noreferrer">
-            thejokeandtoyshop.com &rarr;
+          <a class="jts-btn-primary" href="#promenade">
+            Find us at 43 Central Promenade
           </a>
         </div>
       </div>
     </section>
 
-    <!-- Visit & Door Section -->
-    <section class="jts-visit-promenade" id="promenade" aria-labelledby="jts-visit-title">
-      <div class="jts-promenade-card">
-        <div class="jts-promenade-info">
-          <p class="jts-kicker-fun">Visit the Shop</p>
-          <h2 id="jts-visit-title" class="jts-section-title">Walk straight in off the front.</h2>
-          <p class="jts-promenade-lead">
-            43 Central Promenade, Newcastle, BT33 0DJ. Phone, email or WhatsApp if you need help finding us or a stock check.
+    <!-- Band 1: Interactive Aisle & Stock-Check Finder -->
+    <section class="jts-section jts-aisles" id="aisles" aria-labelledby="jts-aisles-title">
+      <div class="jts-wrap">
+        <div class="jts-section-head">
+          <h2 id="jts-aisles-title">Browse the four aisles</h2>
+          <p class="jts-body-copy">
+            Choose a department to see what is on the shelves and prepare a
+            quick stock check before you walk in.
           </p>
-          <div class="jts-visit-buttons">
-            <a class="jts-visit-pill jts-visit-pill--call" href={phoneHref}>
-              <span class="jts-pill-tag">Phone</span>
-              <span class="jts-pill-val">Ring {phone}</span>
-            </a>
-            <a class="jts-visit-pill" href={handoff} rel="noopener noreferrer">
-              <span class="jts-pill-tag">Website</span>
-              <span class="jts-pill-val">thejokeandtoyshop.com &rarr;</span>
-            </a>
-            <a class="jts-visit-pill" href={mailto}>
-              <span class="jts-pill-tag">Email</span>
-              <span class="jts-pill-val">{email}</span>
-            </a>
-            <a class="jts-visit-pill" href={whatsappHref} rel="noopener noreferrer">
-              <span class="jts-pill-tag">WhatsApp</span>
-              <span class="jts-pill-val">{whatsapp}</span>
-            </a>
-            <a class="jts-visit-pill" href={maps} rel="noopener noreferrer">
-              <span class="jts-pill-tag">Directions</span>
-              <span class="jts-pill-val">Open Google Maps &rarr;</span>
-            </a>
+        </div>
+
+        <div class="jts-tabs-shell">
+          <div class="jts-tabs" role="tablist" aria-label="Shop departments">
+            {aisles.map((aisle, index) => (
+              <button
+                type="button"
+                role="tab"
+                class="jts-tab"
+                id={`jts-tab-${aisle.id}`}
+                aria-controls={`jts-panel-${aisle.id}`}
+                aria-selected={index === 0 ? "true" : "false"}
+                tabindex={index === 0 ? 0 : -1}
+                data-jts-tab={aisle.id}
+              >
+                {aisle.label}
+              </button>
+            ))}
           </div>
         </div>
 
-        <address class="jts-store-address">
-          <span class="jts-addr-name">The Joke &amp; Toy Shop</span>
-          <span class="jts-addr-street">43 Central Promenade</span>
-          <span class="jts-addr-town">Newcastle, Co. Down</span>
-          <span class="jts-addr-postcode">BT33 0DJ</span>
-          <span class="jts-addr-phone"><a href={phoneHref}>{phone}</a></span>
-          <span class="jts-addr-phone"><a href={mailto}>{email}</a></span>
-        </address>
+        <div class="jts-aisle-stage">
+          <figure class="jts-poster-frame jts-poster-frame--cobalt">
+            <ResponsiveImage
+              src="/media/concepts/joke-and-toy-shop/joke-and-toy-shop-jokes-masks.jpg"
+              alt="Timber shop shelves lined with feathered masquerade masks, novelty disguise glasses, chattering teeth and wind-up tin toys"
+              width={1400}
+              height={933}
+              loading="lazy"
+              sizes="(max-width: 900px) 100vw, 54vw"
+              pictureClass="jts-frame-picture"
+              class="jts-frame-img"
+            />
+            <figcaption class="jts-caption">
+              Novelty pranks, feathered masks and wind-up toys on the promenade shelves.
+            </figcaption>
+          </figure>
+
+          <div class="jts-aisle-panels">
+            {aisles.map((aisle, index) => {
+              const waUrl = `${whatsappHref}?text=${encodeURIComponent(aisle.prompt)}`;
+              const mailUrl = `${mailto}?subject=${encodeURIComponent(aisle.emailSubject)}&body=${encodeURIComponent(aisle.prompt)}`;
+              return (
+                <div
+                  role="tabpanel"
+                  class="jts-panel"
+                  id={`jts-panel-${aisle.id}`}
+                  aria-labelledby={`jts-tab-${aisle.id}`}
+                  hidden={index !== 0}
+                  data-jts-panel={aisle.id}
+                >
+                  <h3 class="jts-subhead">{aisle.title}</h3>
+                  <p class="jts-body-copy">{aisle.summary}</p>
+                  <ul class="jts-list">
+                    {aisle.highlights.map((item) => (
+                      <li>{item}</li>
+                    ))}
+                  </ul>
+
+                  <div class="jts-stock-box">
+                    <p class="jts-stock-label">Ready-to-send stock check</p>
+                    <p class="jts-stock-preview">"{aisle.prompt}"</p>
+                    <div class="jts-stock-actions">
+                      <a
+                        class="jts-btn-primary"
+                        href={waUrl}
+                        rel="noopener noreferrer"
+                      >
+                        Message on WhatsApp
+                      </a>
+                      <a class="jts-inline-link" href={mailUrl}>
+                        Send by email
+                      </a>
+                      <a class="jts-inline-link" href={phoneHref}>
+                        Ring {phone}
+                      </a>
+                    </div>
+                  </div>
+                </div>
+              );
+            })}
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Band 2: Bold Cobalt-Ground Fancy Dress & Carnival Showcase -->
+    <section class="jts-section jts-cobalt-band" id="costumes" aria-labelledby="jts-costumes-title">
+      <div class="jts-wrap">
+        <div class="jts-costumes-grid">
+          <div class="jts-costumes-copy">
+            <h2 id="jts-costumes-title">Fancy dress rails for every age</h2>
+            <p class="jts-body-copy jts-body-copy--light">
+              Step off the promenade into rails of fancy dress outfits for
+              babies, children, men and women. Finish any outfit with latex and
+              masquerade masks, accessories, professional make up and contact lenses.
+            </p>
+
+            <div class="jts-rail-list">
+              {costumeHighlights.map((item) => (
+                <div class="jts-rail-row">
+                  <h3 class="jts-subhead jts-subhead--light">{item.title}</h3>
+                  <p class="jts-body-copy jts-body-copy--light">{item.detail}</p>
+                </div>
+              ))}
+            </div>
+
+            <a class="jts-btn-primary" href={phoneHref}>
+              Ring {phone} for costume stock
+            </a>
+          </div>
+
+          <figure class="jts-poster-frame jts-poster-frame--vermilion">
+            <ResponsiveImage
+              src="/media/concepts/joke-and-toy-shop/joke-and-toy-shop-fancy-dress.jpg"
+              alt="Wooden rails filled with velvet capes, colourful fancy dress costumes, top hats and feathered masquerade masks"
+              width={1400}
+              height={933}
+              loading="lazy"
+              sizes="(max-width: 900px) 100vw, 52vw"
+              pictureClass="jts-frame-picture"
+              class="jts-frame-img"
+            />
+            <figcaption class="jts-caption jts-caption--light">
+              Costumes, capes, hats and masquerade masks stocked for every age.
+            </figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <!-- Band 3: Since 1996 Promenade Department Index -->
+    <section class="jts-section jts-heritage" id="heritage" aria-labelledby="jts-heritage-title">
+      <div class="jts-wrap">
+        <div class="jts-heritage-head">
+          <h2 id="jts-heritage-title">Selling fun on Central Promenade since 1996</h2>
+          <p class="jts-body-copy">
+            Family-owned on Newcastle's main seafront for three decades. Drop in
+            while you are along the beach or browse the shop website ahead of your visit.
+          </p>
+        </div>
+
+        <div class="jts-index-grid">
+          {departmentIndex.map((dept) => (
+            <div class="jts-index-item">
+              <h3 class="jts-subhead">{dept.title}</h3>
+              <p class="jts-body-copy">{dept.detail}</p>
+            </div>
+          ))}
+        </div>
+
+        <div class="jts-heritage-action">
+          <a class="jts-btn-teal" href={website} rel="noopener noreferrer">
+            Visit thejokeandtoyshop.com
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Band 4: Walk Straight In Contact & Directions -->
+    <section class="jts-section jts-visit" id="promenade" aria-labelledby="jts-visit-title">
+      <div class="jts-wrap">
+        <div class="jts-visit-grid">
+          <div class="jts-visit-main">
+            <h2 id="jts-visit-title">Walk straight in off Central Promenade</h2>
+            <p class="jts-body-copy">
+              Pop through the door at 43 Central Promenade in Newcastle, or ring,
+              email or WhatsApp if you want us to check stock before you set off.
+            </p>
+
+            <div class="jts-contact-list">
+              <a class="jts-contact-row" href={phoneHref}>
+                <span class="jts-contact-label">Phone</span>
+                <span class="jts-contact-value">{phone}</span>
+              </a>
+              <a class="jts-contact-row" href={whatsappHref} rel="noopener noreferrer">
+                <span class="jts-contact-label">WhatsApp</span>
+                <span class="jts-contact-value">{whatsapp}</span>
+              </a>
+              <a class="jts-contact-row" href={mailto}>
+                <span class="jts-contact-label">Email</span>
+                <span class="jts-contact-value">{email}</span>
+              </a>
+              <a class="jts-contact-row" href={website} rel="noopener noreferrer">
+                <span class="jts-contact-label">Website</span>
+                <span class="jts-contact-value">thejokeandtoyshop.com</span>
+              </a>
+            </div>
+          </div>
+
+          <aside class="jts-address-panel" aria-label="Shop address and directions">
+            <address class="jts-address">
+              <strong class="jts-address-name">The Joke &amp; Toy Shop</strong>
+              <span>43 Central Promenade</span>
+              <span>Newcastle, Co. Down</span>
+              <span>BT33 0DJ</span>
+            </address>
+            <p class="jts-address-note">
+              Right on Newcastle's main promenade by the seafront.
+            </p>
+            <a class="jts-btn-primary" href={maps} rel="noopener noreferrer">
+              Open in Google Maps
+            </a>
+          </aside>
+        </div>
       </div>
     </section>
   </main>
+
+  <footer class="jts-footer">
+    <div class="jts-wrap jts-footer-inner">
+      <p class="jts-footer-brand">
+        <strong>The Joke &amp; Toy Shop</strong>, 43 Central Promenade, Newcastle, Co. Down, BT33 0DJ
+      </p>
+      <div class="jts-footer-links">
+        <a href={phoneHref}>{phone}</a>
+        <a href={mailto}>{email}</a>
+        <a href={website} rel="noopener noreferrer">thejokeandtoyshop.com</a>
+      </div>
+    </div>
+  </footer>
 </ConceptLayout>
+
+<script>
+  const header = document.querySelector<HTMLElement>("[data-jts-header]");
+  if (header) {
+    const syncHeader = () => {
+      header.classList.toggle("is-scrolled", window.scrollY > 36);
+    };
+    syncHeader();
+    window.addEventListener("scroll", syncHeader, { passive: true });
+  }
+
+  const tabs = Array.from(
+    document.querySelectorAll<HTMLButtonElement>("[data-jts-tab]")
+  );
+  const panels = Array.from(
+    document.querySelectorAll<HTMLElement>("[data-jts-panel]")
+  );
+
+  const activateTab = (nextTab: HTMLButtonElement, moveFocus = false) => {
+    const targetId = nextTab.dataset.jtsTab;
+    tabs.forEach((tab) => {
+      const selected = tab === nextTab;
+      tab.setAttribute("aria-selected", selected ? "true" : "false");
+      tab.tabIndex = selected ? 0 : -1;
+    });
+    panels.forEach((panel) => {
+      panel.hidden = panel.dataset.jtsPanel !== targetId;
+    });
+    if (moveFocus) {
+      nextTab.focus();
+    }
+  };
+
+  tabs.forEach((tab, index) => {
+    tab.addEventListener("click", () => activateTab(tab, false));
+    tab.addEventListener("keydown", (event) => {
+      let nextIndex: number | null = null;
+      if (event.key === "ArrowRight") nextIndex = (index + 1) % tabs.length;
+      if (event.key === "ArrowLeft") nextIndex = (index - 1 + tabs.length) % tabs.length;
+      if (event.key === "Home") nextIndex = 0;
+      if (event.key === "End") nextIndex = tabs.length - 1;
+      if (nextIndex !== null) {
+        event.preventDefault();
+        activateTab(tabs[nextIndex], true);
+      }
+    });
+  });
+</script>
