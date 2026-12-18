@@ -450,4 +450,15 @@ export const conceptOgCards: Record<string, string> = {
   "feel-great-pilates": "/media/og/feel-great-pilates.jpg",
   "kellys-warrenpoint": "/media/og/kellys-warrenpoint.jpg",
   "tony-patterson-sportsgrounds": "/media/og/tony-patterson-sportsgrounds.jpg",
+  // NMDDC Wave 37 (10)
+  "b-wilson-and-sons": "/media/og/b-wilson-and-sons.jpg",
+  "tollyrose-country-house": "/media/og/tollyrose-country-house.jpg",
+  "docs-fish-newcastle": "/media/og/docs-fish-newcastle.jpg",
+  "st-patricks-golf-club": "/media/og/st-patricks-golf-club.jpg",
+  "fort-evergreen": "/media/og/fort-evergreen.jpg",
+  "down-cathedral": "/media/og/down-cathedral.jpg",
+  "mcshane-and-co": "/media/og/mcshane-and-co.jpg",
+  "serene-skincare-killyleagh": "/media/og/serene-skincare-killyleagh.jpg",
+  "precious-rocs-jewellers": "/media/og/precious-rocs-jewellers.jpg",
+  "jj-heating-plumbing": "/media/og/jj-heating-plumbing.jpg",
 };

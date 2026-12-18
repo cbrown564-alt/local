@@ -1,0 +1,444 @@
+---
+import ConceptLayout from "../_shell/ConceptLayout.astro";
+import LocalAreaMap from "../_shell/LocalAreaMap.astro";
+import {
+  breakfastOptions,
+  business,
+  houseHighlights,
+  rooms,
+  trhImages,
+  trhMapMarkers,
+} from "./content";
+import "./styles.css";
+---
+
+<ConceptLayout
+  title="Tollyrose Country House | Bed & Breakfast and Loft Apartment · Newcastle"
+  slug="tollyrose-country-house"
+  bodyClass="concept-page trh-page"
+  businessName={business.name}
+  town={business.town}
+  fontHref="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,400;1,500;1,600&family=Manrope:wght@400;500;600;700&display=swap"
+  bannerNote="AI-generated visualisations of a sunlit Tollymore country house morning garden and Mourne-view super king guest suite. Verified first-party details: Tollyrose Country House, family-run 6-room B&B and self-catering Loft Apartment founded in 2009 by host Helen; 15 Hilltown Road, Newcastle, Co. Down, BT33 0PX; landline 028 4372 6077, mobile/WhatsApp 07912 175338, email info@tollyrose.com, website tollyrose.com; doorstep of Tollymore Forest Park, 5 mins from Trassey Valley, Mourne Mountains, Castlewellan Forest Park, Newcastle & Royal County Down Golf Course; published tariffs (2 adults sharing per night): Room 1 accessible £137.50, Room 2 £137.50, Room 3 £137.50, Room 4 deluxe £147.50, Room 5 family (sleeps 4) £137.50, Room 6 standard £133.00, Self-Catering Loft Apartment price on enquiry; full disabled lift, private parking, bike storage, garden patio, lounge; breakfast 7:00am-9:00am (Full Tollyrose Fry, continental, vegetarian/vegan/gluten-free ordered evening prior); check-in 16:00-18:00, check-out 11:00am."
+>
+  <header class="trh-header">
+    <div class="trh-wrap trh-header-inner">
+      <a href="#top" class="trh-brand">
+        <strong>{business.name}</strong>
+        <span>Tollymore Forest Park · Newcastle · Est. {business.founded}</span>
+      </a>
+      <nav class="trh-nav" aria-label="Primary">
+        <a href="#rooms">Rooms &amp; Tariffs</a>
+        <a href="#house">The House</a>
+        <a href="#book">Stay Calculator</a>
+        <a href="#visit">Find Us</a>
+      </nav>
+      <div class="trh-header-actions">
+        <a class="trh-header-tel" href={business.phoneHref}>{business.phone}</a>
+        <a class="trh-header-cta" href="#book">Plan a stay</a>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+      <section class="trh-hero" aria-label="Tollyrose Country House Newcastle">
+        <figure class="trh-hero-media">
+          <picture>
+            <source
+              type="image/webp"
+              srcset={`${trhImages.hero.webp640} 640w, ${trhImages.hero.webp1265} 1265w`}
+              sizes="100vw"
+            />
+            <img
+              src={trhImages.hero.jpg}
+              width="1600"
+              height="900"
+              alt={trhImages.hero.alt}
+              loading="eager"
+              fetchpriority="high"
+            />
+          </picture>
+        </figure>
+
+        <div class="trh-wrap trh-hero-content">
+          <h1>
+            Quiet mornings at the edge of <em>Tollymore Forest.</em>
+          </h1>
+          <p class="trh-hero-lead">
+            A family-run six-room country house and loft apartment on the doorstep of Tollymore
+            Forest Park, welcoming walkers, golfers and families since {business.founded}.
+          </p>
+          <a class="trh-btn-primary" href="#book">Plan your stay</a>
+        </div>
+
+        <div class="trh-hero-caption">
+          <span>{trhImages.hero.caption}</span>
+          <span>{business.shortAddress}</span>
+        </div>
+      </section>
+
+      <section class="trh-band trh-band-parchment" id="rooms">
+        <div class="trh-wrap">
+          <div class="trh-section-head">
+            <h2>Six en-suite bedrooms and a forest-facing loft apartment.</h2>
+            <p>
+              Published nightly tariffs are based on two adults sharing and include home-cooked
+              breakfast each morning. Every bedroom has an en-suite power shower, tea and coffee
+              facilities, hairdryer, flat-screen TV and Wi-Fi.
+            </p>
+          </div>
+
+          <ul class="trh-room-grid">
+            {rooms.map((room) => (
+              <li
+                class:list={[
+                  "trh-room-card",
+                  room.nightlyRate === null && "trh-room-card-loft",
+                ]}
+              >
+                <div>
+                  <div class="trh-room-top">
+                    <h3>{room.name}</h3>
+                    <strong class="trh-room-rate">{room.rateLabel}</strong>
+                  </div>
+                  <p class="trh-room-meta">
+                    {room.configuration} · {room.aspect}
+                  </p>
+                  <p class="trh-room-detail">{room.detail}</p>
+                </div>
+                <div class="trh-room-foot">
+                  <span>{room.basis}</span>
+                  <button
+                    type="button"
+                    class="trh-btn-inline"
+                    data-trh-pick={room.id}
+                  >
+                    Select in calculator
+                  </button>
+                </div>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </section>
+
+      <section class="trh-band trh-band-cream" id="house">
+        <div class="trh-wrap">
+          <div class="trh-house-grid">
+            <div class="trh-house-copy">
+              <h2>Hosted by Helen since 2009, designed for unhurried Mourne breaks.</h2>
+              <p>
+                Set five minutes from Trassey Valley, the Mourne Mountains, Castlewellan Forest
+                Park, Newcastle seafront and Royal County Down Golf Course, Tollyrose pairs
+                peaceful countryside rooms with practical comforts for walkers, cyclists and
+                accessible stays.
+              </p>
+
+              <dl class="trh-highlights-dl">
+                {houseHighlights.map((item) => (
+                  <div>
+                    <dt>{item.term}</dt>
+                    <dd>{item.detail}</dd>
+                  </div>
+                ))}
+              </dl>
+            </div>
+
+            <figure class="trh-detail-figure">
+              <picture>
+                <source
+                  type="image/webp"
+                  srcset={`${trhImages.detail.webp640} 640w, ${trhImages.detail.webp1265} 1265w`}
+                  sizes="(max-width: 960px) 94vw, 46vw"
+                />
+                <img
+                  src={trhImages.detail.jpg}
+                  width="1600"
+                  height="1200"
+                  alt={trhImages.detail.alt}
+                  loading="lazy"
+                />
+              </picture>
+              <figcaption>{trhImages.detail.caption}</figcaption>
+            </figure>
+          </div>
+        </div>
+      </section>
+
+      <section class="trh-band trh-band-pine" id="book">
+        <div class="trh-wrap">
+          <div class="trh-section-head">
+            <h2>Stay &amp; Room Tariff Calculator.</h2>
+            <p>
+              Choose your preferred room or the self-catering Loft Apartment, select the number of
+              nights and note your breakfast preference to prepare a direct enquiry for Helen.
+            </p>
+          </div>
+
+          <div class="trh-tool" data-trh-tool>
+            <div class="trh-controls">
+              <fieldset class="trh-fieldset">
+                <legend class="trh-legend">Choose your room or apartment</legend>
+                <div class="trh-radio-grid">
+                  {rooms.map((room, idx) => (
+                    <label
+                      class:list={[
+                        "trh-radio",
+                        room.nightlyRate === null && "trh-radio-wide",
+                      ]}
+                    >
+                      <input
+                        type="radio"
+                        name="trh-room"
+                        value={room.id}
+                        checked={idx === 0}
+                      />
+                      <span class="trh-radio-card">
+                        <span class="trh-radio-head">
+                          <strong>{room.name}</strong>
+                          <span class="trh-radio-rate">{room.rateLabel}</span>
+                        </span>
+                        <small>{room.configuration}</small>
+                      </span>
+                    </label>
+                  ))}
+                </div>
+              </fieldset>
+
+              <div class="trh-row-2">
+                <div>
+                  <label class="trh-label" for="trh-nights">Number of nights</label>
+                  <input
+                    id="trh-nights"
+                    class="trh-input"
+                    type="number"
+                    min="1"
+                    max="14"
+                    value="2"
+                  />
+                </div>
+                <div>
+                  <label class="trh-label" for="trh-breakfast">Breakfast preference</label>
+                  <select id="trh-breakfast" class="trh-input">
+                    {breakfastOptions.map((item) => (
+                      <option value={item}>{item}</option>
+                    ))}
+                  </select>
+                </div>
+              </div>
+
+              <div>
+                <label class="trh-label" for="trh-notes">
+                  Arrival dates, twin bed setup, bike storage or accessibility notes
+                </label>
+                <input
+                  id="trh-notes"
+                  class="trh-input"
+                  type="text"
+                  placeholder="e.g. Friday arrival at 17:00, twin configuration and two bikes to store"
+                />
+              </div>
+            </div>
+
+            <div class="trh-summary">
+              <div class="trh-total-head">
+                <p class="trh-total" data-trh-total>£275.00</p>
+                <p class="trh-total-sub" data-trh-sub>
+                  2 nights · Room 1 at £137.50 per night
+                </p>
+              </div>
+              <output class="trh-output" aria-live="polite"></output>
+              <p class="trh-summary-note">
+                Check-in {business.checkIn} · Check-out {business.checkOut} · Breakfast served{" "}
+                {business.breakfastHours} (ordered the evening prior).
+              </p>
+              <button type="button" class="trh-btn-primary" data-trh-submit>
+                Send stay enquiry to {business.email}
+              </button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="trh-band trh-band-parchment" id="visit">
+        <div class="trh-wrap">
+          <div class="trh-section-head">
+            <h2>On the Hilltown Road, right beside Tollymore Forest Park.</h2>
+            <p>
+              Five minutes inland from Newcastle and Royal County Down Golf Course, with direct
+              access to Trassey Valley, the Mourne Mountains and Castlewellan Forest Park.
+            </p>
+          </div>
+
+          <div class="trh-visit-grid">
+            <LocalAreaMap
+              id="trh-map"
+              businessName={business.name}
+              address={business.address}
+              lon={business.lon}
+              lat={business.lat}
+              spanKm={12}
+              markers={trhMapMarkers}
+              kicker="Newcastle · Tollymore Forest Edge"
+              caption="15 Hilltown Road, Newcastle, Co. Down, BT33 0PX · Private parking and bike storage on site."
+              tone="light"
+            />
+
+            <dl class="trh-dl">
+              <div>
+                <dt>Address</dt>
+                <dd>{business.address}</dd>
+              </div>
+              <div>
+                <dt>Telephone &amp; WhatsApp</dt>
+                <dd>
+                  Landline: <a href={business.phoneHref}>{business.phone}</a>
+                  <br />
+                  Mobile &amp; WhatsApp: <a href={business.mobileHref}>{business.mobile}</a>
+                </dd>
+              </div>
+              <div>
+                <dt>Email &amp; Website</dt>
+                <dd>
+                  <a href={business.emailHref}>{business.email}</a> ·{" "}
+                  <a href={business.website} rel="noopener noreferrer">{business.websiteLabel}</a>
+                </dd>
+              </div>
+              <div>
+                <dt>Check-in, Departure &amp; Breakfast</dt>
+                <dd>
+                  Check-in {business.checkIn} · Check-out {business.checkOut} · Home-cooked
+                  breakfast {business.breakfastHours}.
+                </dd>
+              </div>
+              <div>
+                <dt>House Facilities</dt>
+                <dd>
+                  Full disabled lift, bathroom and bedroom facilities, private parking, bike
+                  storage, guest lounge and garden patio.
+                </dd>
+              </div>
+            </dl>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="trh-footer">
+      <div class="trh-wrap trh-footer-inner">
+        <div>
+          <h3>{business.name}</h3>
+          <p>{business.address} · Family-run by {business.host} since {business.founded}</p>
+        </div>
+        <div class="trh-footer-links">
+          <a href={business.phoneHref}>{business.phone}</a>
+          <a href={business.mobileHref}>{business.mobile}</a>
+          <a href={business.emailHref}>{business.email}</a>
+          <a href={business.website} rel="noopener noreferrer">{business.websiteLabel}</a>
+        </div>
+      </div>
+    </footer>
+
+  <script>
+    import { business, rooms } from "./content";
+
+    const box = document.querySelector<HTMLElement>("[data-trh-tool]")!;
+    const out = box.querySelector<HTMLElement>("output")!;
+    const totalEl = box.querySelector<HTMLElement>("[data-trh-total]")!;
+    const subEl = box.querySelector<HTMLElement>("[data-trh-sub]")!;
+    const nightsEl = box.querySelector<HTMLInputElement>("#trh-nights")!;
+    const breakfastEl = box.querySelector<HTMLSelectElement>("#trh-breakfast")!;
+    const notesEl = box.querySelector<HTMLInputElement>("#trh-notes")!;
+    const submitBtn = box.querySelector<HTMLButtonElement>("[data-trh-submit]")!;
+
+    const getRoom = () => {
+      const val = box.querySelector<HTMLInputElement>('input[name="trh-room"]:checked')?.value;
+      return rooms.find((item) => item.id === val) ?? rooms[0];
+    };
+
+    const buildBrief = () => {
+      const room = getRoom();
+      const nights = Math.max(1, Math.min(14, Math.round(Number(nightsEl.value) || 1)));
+      const nightLabel = `${nights} night${nights === 1 ? "" : "s"}`;
+      const breakfast = breakfastEl.value;
+      const notes = notesEl.value.trim();
+
+      let tariffLine = "";
+      if (room.nightlyRate === null) {
+        totalEl.textContent = "Quote on enquiry";
+        subEl.textContent = `${nightLabel} · Self-Catering Loft Apartment facing Tollymore Forest Park`;
+        tariffLine = `Tariff: Price on enquiry for ${nightLabel} (B&B rooms from £133.00 per night)`;
+        submitBtn.textContent = `Request Loft quote from ${business.email}`;
+      } else {
+        const total = nights * room.nightlyRate;
+        const formattedTotal = `£${total.toFixed(2)}`;
+        totalEl.textContent = formattedTotal;
+        subEl.textContent = `${nightLabel} · ${room.name} at £${room.nightlyRate.toFixed(2)} per night (2 adults sharing)`;
+        tariffLine = `Estimated tariff: ${nightLabel} at £${room.nightlyRate.toFixed(2)} = ${formattedTotal} (2 adults sharing)`;
+        submitBtn.textContent = `Send stay enquiry to ${business.email}`;
+      }
+
+      const lines = [
+        `Accommodation: ${room.name} (${room.configuration})`,
+        tariffLine,
+        room.nightlyRate === null
+          ? "Board: Self-catering apartment"
+          : `Breakfast preference (${business.breakfastHours}): ${breakfast}`,
+        `Arrival & departure: Check-in ${business.checkIn}, check-out ${business.checkOut}`,
+        notes ? `Guest notes: ${notes}` : "",
+        `Location: ${business.address} · Tel ${business.phone} / ${business.mobile}`,
+      ].filter(Boolean);
+
+      return {
+        subject:
+          room.nightlyRate === null
+            ? `Tollyrose Self-Catering Loft Enquiry (${nightLabel})`
+            : `Tollyrose Stay Enquiry: ${room.name} (${nightLabel}, £${(nights * room.nightlyRate).toFixed(2)})`,
+        body: lines.join("\n"),
+      };
+    };
+
+    const sync = () => {
+      const brief = buildBrief();
+      out.textContent = brief.body;
+      return brief;
+    };
+
+    box.addEventListener("change", sync);
+    box.addEventListener("input", sync);
+
+    document.querySelectorAll<HTMLButtonElement>("[data-trh-pick]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const roomId = btn.getAttribute("data-trh-pick");
+        if (roomId) {
+          const radio = box.querySelector<HTMLInputElement>(
+            `input[name="trh-room"][value="${roomId}"]`,
+          );
+          if (radio) radio.checked = true;
+        }
+        sync();
+        document.getElementById("book")?.scrollIntoView({ behavior: "smooth" });
+      });
+    });
+
+    submitBtn.addEventListener("click", () => {
+      const brief = sync();
+      const ev = new CustomEvent("mm:enquiry", {
+        cancelable: true,
+        detail: {
+          to: business.email,
+          phone: business.phone,
+          phoneHref: business.phoneHref,
+          subject: brief.subject,
+          body: brief.body,
+          label: "Email Tollyrose Country House",
+        },
+      });
+      if (window.dispatchEvent(ev)) {
+        out.textContent = `${brief.body}\n\nEmail ${business.email} or call ${business.phone}.`;
+      }
+    });
+
+    sync();
+  </script>
+</ConceptLayout>
