@@ -472,4 +472,15 @@ export const conceptOgCards: Record<string, string> = {
   "dentamed-newry": "/media/og/dentamed-newry.jpg",
   "thomas-kelly-ballynahinch": "/media/og/thomas-kelly-ballynahinch.jpg",
   "ballykeel-joinery": "/media/og/ballykeel-joinery.jpg",
+  // NMDDC Wave 39 (10)
+  "ts-foods": "/media/og/ts-foods.jpg",
+  "golf-links-house": "/media/og/golf-links-house.jpg",
+  "nine-squared-coffee": "/media/og/nine-squared-coffee.jpg",
+  "global-adventure-play": "/media/og/global-adventure-play.jpg",
+  "t1-fitness": "/media/og/t1-fitness.jpg",
+  "gh-music-school": "/media/og/gh-music-school.jpg",
+  "bhp-accountants": "/media/og/bhp-accountants.jpg",
+  "camlough-dental": "/media/og/camlough-dental.jpg",
+  "bridge-end-bikes": "/media/og/bridge-end-bikes.jpg",
+  "jess-tyres-auto": "/media/og/jess-tyres-auto.jpg",
 };

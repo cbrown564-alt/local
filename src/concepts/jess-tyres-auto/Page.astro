@@ -1,0 +1,544 @@
+---
+import ConceptLayout from "../_shell/ConceptLayout.astro";
+import LocalAreaMap from "../_shell/LocalAreaMap.astro";
+import {
+  areasServed,
+  bookingTimings,
+  brandOptions,
+  business,
+  jobOptions,
+  jtaImages,
+  jtaMapMarkers,
+  stockedBrands,
+  tyreCategories,
+  vehicleOptions,
+  workshopServices,
+} from "./content";
+import "./styles.css";
+---
+
+<ConceptLayout
+  title="Jess Tyres & Auto | Tyres, Wheel Alignment & Servicing · Ballynahinch"
+  slug="jess-tyres-auto"
+  bodyClass="concept-page jta-page"
+  businessName={business.name}
+  town={business.town}
+  fontHref="https://fonts.googleapis.com/css2?family=Syne:wght@700;800&family=DM+Sans:wght@400;500;700&display=swap"
+  bannerNote="AI-generated visualisations of a Ballynahinch tyre and alignment service bay and an alloy wheel torque wrench fitting. Verified first-party details: Jess Tyres & Auto, 221 Belfast Road, Ballynahinch, Co. Down, BT24 8UP; tel 028 9756 1301, email info@Jesslimited.com, website jesstyres.co.uk; Mon–Fri 08:30–17:30, Sat 09:00–12:00, Sun Closed; 4.9 Google rating from 147 reviews with technicians Phil & Chris; All prices fully fitted and Book now, pay when fitted with same-day fitting available by phone; Car, 4x4, Van, All-Season, Performance, Run Flat, Winter & Specialist tyres stocking Bridgestone Potenza RE050A, Continental ContiEcoContact 5 / ContiCrossContact LX Sport / CrossContact ATR, Goodyear Eagle F1 Asymmetric 6, Hankook Ventus V12 Evo2 (K120), Envoy Aterna / Motiva UHP and Aptany RA301 / RP203; 2 Wheel Alignment £40.00 plus 4 Wheel Alignment, Wheel Balancing, Tyre Repair, Brakes, Full Service, MOT Preparation, Vehicle Diagnostic Check, Engine Management Light Check, TPMS Check & Replacement, Locking Wheel Nut Removal Service, Battery & All-Fluid Check, Vehicle Health Check and Winter Check serving Ballynahinch and 12 surrounding County Down towns."
+>
+  <header class="jta-header">
+    <div class="jta-wrap jta-header-inner">
+      <a href="#top" class="jta-brand">
+        <strong>{business.name}</strong>
+        <span>221 Belfast Road · Ballynahinch</span>
+      </a>
+      <nav class="jta-nav" aria-label="Primary">
+        <a href="#tyres">Tyres &amp; Brands</a>
+        <a href="#workshop">Alignment &amp; Servicing</a>
+        <a href="#estimator">Bay Estimator</a>
+        <a href="#visit">Belfast Road Depot</a>
+      </nav>
+      <div class="jta-header-actions">
+        <a class="jta-header-tel" href={business.phoneHref}>{business.phone}</a>
+        <a class="jta-header-cta" href="#estimator">Book bay slot</a>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="jta-hero" aria-label="Jess Tyres and Auto Ballynahinch">
+      <div class="jta-wrap">
+        <div class="jta-hero-top">
+          <div class="jta-hero-headline">
+            <p class="jta-kicker">
+              221 Belfast Road, Ballynahinch · {business.rating}★ Google ({business.reviewCount} Reviews)
+            </p>
+            <h1>
+              Fully fitted tyres,
+              <br />
+              <mark>pay when fitted.</mark>
+            </h1>
+          </div>
+          <div class="jta-hero-aside">
+            <p class="jta-hero-lead">
+              Independent Ballynahinch tyre depot and repair garage on Belfast Road. All tyre
+              prices are fully fitted — book now, pay when fitted, with same-day fitting available
+              by phone and published £40.00 two-wheel alignment.
+            </p>
+            <div class="jta-hero-actions">
+              <a class="jta-btn-primary" href="#estimator">Estimate tyres or bay work</a>
+              <a class="jta-btn-ghost" href={business.phoneHref}>Call {business.phone}</a>
+            </div>
+          </div>
+        </div>
+
+        <figure class="jta-hero-plate">
+          <picture>
+            <source
+              type="image/webp"
+              srcset={`${jtaImages.hero.webp640} 640w, ${jtaImages.hero.webp1265} 1265w`}
+              sizes="(max-width: 1240px) 94vw, 1240px"
+            />
+            <img
+              src={jtaImages.hero.jpg}
+              width="1600"
+              height="900"
+              alt={jtaImages.hero.alt}
+              loading="eager"
+              fetchpriority="high"
+            />
+          </picture>
+          <figcaption>
+            <span>{jtaImages.hero.caption}</span>
+            <span>{business.shortAddress}</span>
+          </figcaption>
+        </figure>
+
+        <dl class="jta-telemetry" aria-label="Depot service highlights">
+          <div>
+            <dt>Fitting Promise</dt>
+            <dd>All prices fully fitted · Book now, pay when fitted</dd>
+          </div>
+          <div>
+            <dt>2 Wheel Alignment</dt>
+            <dd>Published £40.00 front-axle tracking &amp; geometry check</dd>
+          </div>
+          <div>
+            <dt>Same-Day Fitting</dt>
+            <dd>Call 028 9756 1301 for same-day stock &amp; bay availability</dd>
+          </div>
+          <div>
+            <dt>Depot Hours</dt>
+            <dd>Mon–Fri 08:30–17:30 · Sat 09:00–12:00 (Sun Closed)</dd>
+          </div>
+        </dl>
+      </div>
+    </section>
+
+    <section class="jta-band jta-band-concrete" id="tyres">
+      <div class="jta-wrap">
+        <div class="jta-section-head">
+          <div>
+            <p class="jta-eyebrow">Tyre Stock &amp; Fitment Categories</p>
+            <h2>Car, 4x4, van and performance tyres fitted on Belfast Road.</h2>
+          </div>
+          <p>
+            From Continental and Goodyear flagship patterns to Hankook, Bridgestone, Envoy and
+            Aptany options, every quote includes valve, balance, fitting and disposal — paid only
+            once fitted.
+          </p>
+        </div>
+
+        <ol class="jta-cat-grid">
+          {tyreCategories.map((cat) => (
+            <li class="jta-cat-card">
+              <span class="jta-cat-code">{cat.code}</span>
+              <h3>{cat.name}</h3>
+              <p>{cat.note}</p>
+            </li>
+          ))}
+        </ol>
+
+        <div class="jta-brand-ledger">
+          <div class="jta-ledger-head">
+            <div>
+              <p class="jta-eyebrow">Popular Stocked Patterns</p>
+              <h3>Brand &amp; Tread Ledger</h3>
+            </div>
+            <p>Select any stocked brand below to pre-fill your Ballynahinch tyre enquiry.</p>
+          </div>
+
+          <div class="jta-brand-rows">
+            {stockedBrands.map((item) => (
+              <article class="jta-brand-row">
+                <div class="jta-brand-id">
+                  <h4>{item.brand}</h4>
+                  <span class="jta-tier-pill">{item.tier}</span>
+                </div>
+                <div class="jta-brand-spec">
+                  <p class="jta-patterns">{item.patterns}</p>
+                  <p class="jta-fitment">{item.fitment}</p>
+                </div>
+                <button
+                  type="button"
+                  class="jta-row-btn"
+                  data-jta-pick-brand={item.optionValue}
+                >
+                  Quote {item.brand}
+                </button>
+              </article>
+            ))}
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="jta-band jta-band-white" id="workshop">
+      <div class="jta-wrap">
+        <div class="jta-section-head">
+          <div>
+            <p class="jta-eyebrow">Ballynahinch Mechanical &amp; Alignment Bays</p>
+            <h2>Wheel alignment, brakes, MOT prep and diagnostics under one roof.</h2>
+          </div>
+          <p>
+            Whether your car needs a £40.00 two-wheel alignment, an MOT preparation check, an
+            engine management scan or locking wheel nut removal, Phil and Chris keep every job clear
+            and unhurried.
+          </p>
+        </div>
+
+        <div class="jta-workshop-split">
+          <div class="jta-service-grid">
+            {workshopServices.map((svc) => (
+              <article class={`jta-service-card ${svc.price ? "is-featured" : ""}`}>
+                <div class="jta-service-top">
+                  <h3>{svc.name}</h3>
+                  {svc.price && <span class="jta-price-tag">{svc.price}</span>}
+                </div>
+                <p>{svc.summary}</p>
+                <button
+                  type="button"
+                  class="jta-link-btn"
+                  data-jta-pick-job={svc.jobOption}
+                >
+                  Estimate this job
+                </button>
+              </article>
+            ))}
+          </div>
+
+          <aside class="jta-workshop-aside">
+            <figure class="jta-detail-plate">
+              <picture>
+                <source
+                  type="image/webp"
+                  srcset={`${jtaImages.detail.webp640} 640w, ${jtaImages.detail.webp1265} 1265w`}
+                  sizes="(max-width: 980px) 94vw, 38vw"
+                />
+                <img
+                  src={jtaImages.detail.jpg}
+                  width="1600"
+                  height="1200"
+                  alt={jtaImages.detail.alt}
+                  loading="lazy"
+                />
+              </picture>
+              <figcaption>{jtaImages.detail.caption}</figcaption>
+            </figure>
+
+            <div class="jta-rating-card">
+              <div class="jta-rating-top">
+                <span class="jta-rating-score">{business.rating}</span>
+                <div>
+                  <p class="jta-stars" aria-label="4.9 out of 5 stars">★★★★★</p>
+                  <p class="jta-rating-meta">
+                    {business.reviewCount} Google reviews · Ballynahinch
+                  </p>
+                </div>
+              </div>
+              <h3>Straight advice from Phil, Chris &amp; the Belfast Road team</h3>
+              <p>
+                Local motorists return to Jess Tyres &amp; Auto for honest tread and brake checks,
+                zero upfront payment before tyres are mounted, and fast bay turnaround when a flat
+                or warning light disrupts the week.
+              </p>
+              <ul class="jta-trust-points">
+                <li>Calibrated torque check on every wheel fitted</li>
+                <li>Published £40.00 2 Wheel Alignment rate</li>
+                <li>Same-day tyre fitting available by telephone</li>
+              </ul>
+            </div>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <section class="jta-band jta-band-asphalt" id="estimator">
+      <div class="jta-wrap">
+        <div class="jta-section-head">
+          <div>
+            <p class="jta-eyebrow">Book Now · Pay When Fitted</p>
+            <h2>Tyre Fitting &amp; Ballynahinch Bay Estimator.</h2>
+          </div>
+          <p>
+            Pick your vehicle class, required bay work and preferred tyre brand to prepare an
+            enquiry for our Belfast Road desk. Need fitting today? Call 028 9756 1301 directly.
+          </p>
+        </div>
+
+        <div class="jta-estimator" data-jta-tool>
+          <div class="jta-controls">
+            <div class="jta-select-grid">
+              <div>
+                <label class="jta-label" for="jta-vehicle">Vehicle type</label>
+                <select id="jta-vehicle" class="jta-input">
+                  {vehicleOptions.map((item) => (
+                    <option value={item}>{item}</option>
+                  ))}
+                </select>
+              </div>
+              <div>
+                <label class="jta-label" for="jta-job">Tyre or workshop job</label>
+                <select id="jta-job" class="jta-input">
+                  {jobOptions.map((item) => (
+                    <option value={item}>{item}</option>
+                  ))}
+                </select>
+              </div>
+            </div>
+
+            <div>
+              <label class="jta-label" for="jta-brand">Preferred tyre brand</label>
+              <select id="jta-brand" class="jta-input">
+                {brandOptions.map((item) => (
+                  <option value={item}>{item}</option>
+                ))}
+              </select>
+            </div>
+
+            <fieldset class="jta-fieldset">
+              <legend class="jta-legend">Preferred bay timing</legend>
+              <div class="jta-radio-grid">
+                {bookingTimings.map((slot, idx) => (
+                  <label class="jta-radio">
+                    <input
+                      type="radio"
+                      name="jta-timing"
+                      value={slot.id}
+                      checked={idx === 0}
+                    />
+                    <span class="jta-radio-card">
+                      <strong>{slot.label}</strong>
+                      <small>{slot.hint}</small>
+                    </span>
+                  </label>
+                ))}
+              </div>
+            </fieldset>
+
+            <div>
+              <label class="jta-label" for="jta-notes">
+                Tyre size (e.g. 225/45 R17), registration or dashboard warning notes
+              </label>
+              <input
+                id="jta-notes"
+                class="jta-input"
+                type="text"
+                placeholder="e.g. Front pair 205/55 R16 plus alignment check, steering pulling slightly left"
+              />
+            </div>
+          </div>
+
+          <div class="jta-summary">
+            <div class="jta-summary-banner">
+              <span>All prices fully fitted</span>
+              <strong>Book now, pay when fitted</strong>
+            </div>
+            <div class="jta-summary-head">
+              <p class="jta-summary-title" data-jta-heading>2 Wheel Alignment (£40.00)</p>
+              <p class="jta-summary-price" data-jta-price>Published bay price: £40.00</p>
+            </div>
+            <output class="jta-output" aria-live="polite"></output>
+            <p class="jta-summary-note">
+              For urgent punctures or same-day tyre fitting, call {business.phone} during depot
+              hours (Mon–Fri 08:30–17:30, Sat 09:00–12:00).
+            </p>
+            <button type="button" class="jta-btn-primary jta-submit-btn" data-jta-submit>
+              Send bay request to {business.email}
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="jta-band jta-band-concrete" id="visit">
+      <div class="jta-wrap">
+        <div class="jta-section-head">
+          <div>
+            <p class="jta-eyebrow">Ballynahinch · BT24 8UP</p>
+            <h2>Find Jess Tyres &amp; Auto on the Belfast Road.</h2>
+          </div>
+          <p>
+            Conveniently positioned at 221 Belfast Road for drivers travelling from Ballynahinch,
+            Saintfield, Crossgar, Lisburn, Downpatrick and Newcastle.
+          </p>
+        </div>
+
+        <div class="jta-visit-grid">
+          <LocalAreaMap
+            id="jta-map"
+            businessName={business.name}
+            address={business.address}
+            lon={business.lon}
+            lat={business.lat}
+            spanKm={26}
+            markers={jtaMapMarkers}
+            kicker="Ballynahinch · 221 Belfast Road"
+            caption="221 Belfast Road, Ballynahinch, Co. Down, BT24 8UP · Independent tyre depot & auto repair bays."
+            tone="light"
+          />
+
+          <div class="jta-visit-panel">
+            <dl class="jta-dl">
+              <div>
+                <dt>Depot Address</dt>
+                <dd>{business.address}</dd>
+              </div>
+              <div>
+                <dt>Telephone (Same-Day Fitting)</dt>
+                <dd>
+                  <a href={business.phoneHref}>{business.phone}</a>
+                </dd>
+              </div>
+              <div>
+                <dt>Email &amp; Website</dt>
+                <dd>
+                  <a href={business.emailHref}>{business.email}</a> ·{" "}
+                  <a href={business.website} rel="noopener noreferrer">{business.websiteLabel}</a>
+                </dd>
+              </div>
+              <div>
+                <dt>Opening Hours</dt>
+                <dd>
+                  <ul class="jta-hours-list">
+                    {business.hours.map((row) => (
+                      <li>
+                        <span>{row.days}</span>
+                        <strong>{row.times}</strong>
+                      </li>
+                    ))}
+                  </ul>
+                </dd>
+              </div>
+            </dl>
+          </div>
+        </div>
+
+        <div class="jta-areas-strip">
+          <h3>Serving motorists across Ballynahinch &amp; County Down</h3>
+          <ul class="jta-areas-list">
+            {areasServed.map((town) => (
+              <li>{town}</li>
+            ))}
+          </ul>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="jta-footer">
+    <div class="jta-wrap jta-footer-inner">
+      <div>
+        <h3>{business.name}</h3>
+        <p>
+          {business.address} · Independent tyre fitting depot &amp; vehicle repair garage · All
+          prices fully fitted.
+        </p>
+      </div>
+      <div class="jta-footer-links">
+        <a href={business.phoneHref}>{business.phone}</a>
+        <a href={business.emailHref}>{business.email}</a>
+        <a href={business.website} rel="noopener noreferrer">{business.websiteLabel}</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    import { bookingTimings, business } from "./content";
+
+    const box = document.querySelector<HTMLElement>("[data-jta-tool]")!;
+    const out = box.querySelector<HTMLElement>("output")!;
+    const headingEl = box.querySelector<HTMLElement>("[data-jta-heading]")!;
+    const priceEl = box.querySelector<HTMLElement>("[data-jta-price]")!;
+    const vehicleEl = box.querySelector<HTMLSelectElement>("#jta-vehicle")!;
+    const jobEl = box.querySelector<HTMLSelectElement>("#jta-job")!;
+    const brandEl = box.querySelector<HTMLSelectElement>("#jta-brand")!;
+    const notesEl = box.querySelector<HTMLInputElement>("#jta-notes")!;
+    const submitBtn = box.querySelector<HTMLButtonElement>("[data-jta-submit]")!;
+
+    const getTiming = () =>
+      box.querySelector<HTMLInputElement>('input[name="jta-timing"]:checked')?.value ??
+      bookingTimings[0].id;
+
+    const buildBrief = () => {
+      const vehicle = vehicleEl.value;
+      const job = jobEl.value;
+      const brand = brandEl.value;
+      const timing = getTiming();
+      const notes = notesEl.value.trim();
+      const isTwoWheelAlign = job.includes("£40.00");
+
+      headingEl.textContent = job;
+      priceEl.textContent = isTwoWheelAlign
+        ? "Published bay price: £40.00 · Book now, pay when fitted"
+        : "Fully fitted quote confirmed before work · Book now, pay when fitted";
+
+      const lines = [
+        `Vehicle: ${vehicle}`,
+        `Requested work: ${job}`,
+        isTwoWheelAlign ? `Published price: £40.00 (2 Wheel Alignment)` : "",
+        `Tyre brand preference: ${brand}`,
+        `Timing: ${timing}`,
+        notes ? `Tyre size / vehicle notes: ${notes}` : "",
+        `Depot: ${business.address} · Tel ${business.phone}`,
+      ].filter(Boolean);
+
+      return {
+        subject: `Jess Tyres & Auto Bay Enquiry: ${job} (${vehicle})`,
+        body: lines.join("\n"),
+      };
+    };
+
+    const sync = () => {
+      const brief = buildBrief();
+      out.textContent = brief.body;
+      return brief;
+    };
+
+    box.addEventListener("change", sync);
+    box.addEventListener("input", sync);
+
+    document.querySelectorAll<HTMLButtonElement>("[data-jta-pick-brand]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const brandVal = btn.getAttribute("data-jta-pick-brand");
+        if (brandVal) {
+          jobEl.value = "Same-Day Tyre Fitting";
+          brandEl.value = brandVal;
+        }
+        sync();
+        document.getElementById("estimator")?.scrollIntoView({ behavior: "smooth" });
+      });
+    });
+
+    document.querySelectorAll<HTMLButtonElement>("[data-jta-pick-job]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const jobVal = btn.getAttribute("data-jta-pick-job");
+        if (jobVal) {
+          jobEl.value = jobVal;
+        }
+        sync();
+        document.getElementById("estimator")?.scrollIntoView({ behavior: "smooth" });
+      });
+    });
+
+    submitBtn.addEventListener("click", () => {
+      const brief = sync();
+      const ev = new CustomEvent("mm:enquiry", {
+        cancelable: true,
+        detail: {
+          to: business.email,
+          phone: business.phone,
+          phoneHref: business.phoneHref,
+          subject: brief.subject,
+          body: brief.body,
+          label: "Email Jess Tyres & Auto",
+        },
+      });
+      if (window.dispatchEvent(ev)) {
+        out.textContent = `${brief.body}\n\nEmail ${business.email} or call ${business.phone}.`;
+      }
+    });
+
+    sync();
+  </script>
+</ConceptLayout>
