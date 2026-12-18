@@ -1,0 +1,451 @@
+---
+import ConceptLayout from "../_shell/ConceptLayout.astro";
+import LocalAreaMap from "../_shell/LocalAreaMap.astro";
+import {
+  arrivalWindows,
+  business,
+  cabins,
+  guestNotes,
+  settingHighlights,
+  tlcImages,
+  tlcMapMarkers,
+} from "./content";
+import "./styles.css";
+---
+
+<ConceptLayout
+  title="Tollymore Luxury Cabins | Handcrafted Mourne Log Cabins · Kilcoo"
+  slug="tollymore-luxury-cabins"
+  bodyClass="concept-page tlc-page"
+  businessName={business.name}
+  town={business.town}
+  fontHref="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,400;1,500;1,600&family=Manrope:wght@400;500;600;700&display=swap"
+  bannerNote="AI-generated visualisations of a handcrafted Mourne foothills log cabin at dusk and a timber cabin roll-top bath overlooking the Mourne Mountains. Verified first-party details: Tollymore Luxury Cabins (hosted by Kay), 73 Tullyree Road, Kilcoo, Newry, Co. Down, BT34 5LD; tel +44 (0) 7576 915930, email info@tollymoreluxurycabins.com, website tollymoreluxurycabins.com; handcrafted self-catering log cabins in the foothills of the Mourne Mountains overlooking Tollymore Forest Park, Slieve Donard and the Irish Sea; two cabins: Robin's Nest Family Cabin (sleeps up to 4: 1 double + 2 singles, large glass doors to private patio with sunrise sea & forest views, secure private garden) and Rabbit Retreat Couples Cabin (exclusively for two, high above Tollymore Forest Park, private hot tub, freestanding roll-top bath in separate bathroom, kitchenette with essentials, dining table & chairs, two leather recliner chairs, heating & hot water at all times); guest feedback from Alana Foster, Katie Kattto and Nora Llach."
+>
+  <header class="tlc-header">
+    <div class="tlc-wrap tlc-header-inner">
+      <a href="#top" class="tlc-brand">
+        <strong>{business.name}</strong>
+        <span>Kilcoo · Foothills of the Mourne Mountains</span>
+      </a>
+      <nav class="tlc-nav" aria-label="Primary">
+        <a href="#cabins">The Cabins</a>
+        <a href="#setting">Setting &amp; Craft</a>
+        <a href="#planner">Stay Planner</a>
+        <a href="#visit">Find Us</a>
+      </nav>
+      <div class="tlc-header-actions">
+        <a class="tlc-header-tel" href={business.phoneHref}>{business.phone}</a>
+        <a class="tlc-header-cta" href="#planner">Plan a stay</a>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="tlc-hero" aria-label="Tollymore Luxury Cabins Kilcoo">
+      <figure class="tlc-hero-media">
+        <picture>
+          <source
+            type="image/webp"
+            srcset={`${tlcImages.hero.webp640} 640w, ${tlcImages.hero.webp1265} 1265w`}
+            sizes="100vw"
+          />
+          <img
+            src={tlcImages.hero.jpg}
+            width="1600"
+            height="900"
+            alt={tlcImages.hero.alt}
+            loading="eager"
+            fetchpriority="high"
+          />
+        </picture>
+      </figure>
+
+      <div class="tlc-wrap tlc-hero-horizon">
+        <div class="tlc-hero-title-col">
+          <p class="tlc-hero-kicker">Tullyree Road, Kilcoo · Hosted by {business.host}</p>
+          <h1>
+            Handcrafted log cabins above <em>Tollymore Forest.</em>
+          </h1>
+        </div>
+        <div class="tlc-hero-meta-col">
+          <p class="tlc-hero-lead">
+            Tucked into the foothills of the Mourne Mountains overlooking Tollymore Forest Park,
+            Slieve Donard and the Irish Sea. Two private self-catering timber retreats built for
+            slow mornings and dusk views.
+          </p>
+          <div class="tlc-hero-actions">
+            <a class="tlc-btn-primary" href="#planner">Plan your cabin stay</a>
+            <a class="tlc-btn-ghost" href="#cabins">Compare both cabins</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="tlc-hero-caption">
+        <span>{tlcImages.hero.caption}</span>
+        <span>{business.shortAddress}</span>
+      </div>
+    </section>
+
+    <section class="tlc-band tlc-band-parchment" id="cabins">
+      <div class="tlc-wrap">
+        <div class="tlc-section-head">
+          <h2>Two handcrafted timber retreats, each with its own horizon.</h2>
+          <p>
+            Whether you are planning a sunrise family escape or a quiet break exclusively for two,
+            both self-catering cabins sit peacefully in the Mourne foothills above Tollymore.
+          </p>
+        </div>
+
+        <div class="tlc-cabin-grid">
+          {cabins.map((cabin) => (
+            <article class="tlc-cabin-card">
+              <div>
+                <p class="tlc-cabin-aspect">{cabin.aspect}</p>
+                <h3>{cabin.name}</h3>
+                <p class="tlc-cabin-occupancy">{cabin.occupancy}</p>
+                <p class="tlc-cabin-summary">{cabin.summary}</p>
+                <ul class="tlc-feature-list">
+                  {cabin.features.map((feat) => (
+                    <li>{feat}</li>
+                  ))}
+                </ul>
+              </div>
+              <div class="tlc-cabin-foot">
+                <span>Self-catering · Direct enquiry with {business.host}</span>
+                <button
+                  type="button"
+                  class="tlc-btn-inline"
+                  data-tlc-pick={cabin.id}
+                >
+                  Select in stay planner
+                </button>
+              </div>
+            </article>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <section class="tlc-band tlc-band-linen" id="setting">
+      <div class="tlc-wrap">
+        <div class="tlc-story-grid">
+          <figure class="tlc-detail-figure">
+            <picture>
+              <source
+                type="image/webp"
+                srcset={`${tlcImages.detail.webp640} 640w, ${tlcImages.detail.webp1265} 1265w`}
+                sizes="(max-width: 960px) 94vw, 46vw"
+              />
+              <img
+                src={tlcImages.detail.jpg}
+                width="1600"
+                height="1200"
+                alt={tlcImages.detail.alt}
+                loading="lazy"
+              />
+            </picture>
+            <figcaption>{tlcImages.detail.caption}</figcaption>
+          </figure>
+
+          <div class="tlc-story-copy">
+            <h2>Warm timber, mountain views and an unhurried welcome from {business.host}.</h2>
+            <p>
+              Step back from the road into solid handcrafted timber walls, soft evening light over
+              Slieve Donard and the quiet stillness of Tollymore Forest Park below.
+            </p>
+
+            <dl class="tlc-highlights-dl">
+              {settingHighlights.map((item) => (
+                <div>
+                  <dt>{item.term}</dt>
+                  <dd>{item.detail}</dd>
+                </div>
+              ))}
+            </dl>
+          </div>
+        </div>
+
+        <div class="tlc-guest-block">
+          <h3 class="tlc-guest-heading">What guests remember</h3>
+          <ul class="tlc-guest-grid">
+            {guestNotes.map((note) => (
+              <li class="tlc-guest-card">
+                <p>{note.summary}</p>
+                <footer>{note.author}</footer>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="tlc-band tlc-band-pine" id="planner">
+      <div class="tlc-wrap">
+        <div class="tlc-section-head">
+          <h2>Mourne Log Cabin Stay Planner.</h2>
+          <p>
+            Choose Robin&rsquo;s Nest or Rabbit Retreat, set your party size, length of stay and
+            preferred arrival window to send an availability enquiry directly to {business.host}.
+          </p>
+        </div>
+
+        <div class="tlc-tool" data-tlc-tool>
+          <div class="tlc-controls">
+            <fieldset class="tlc-fieldset">
+              <legend class="tlc-legend">Choose your handcrafted cabin</legend>
+              <div class="tlc-radio-grid">
+                {cabins.map((cabin, idx) => (
+                  <label class="tlc-radio">
+                    <input
+                      type="radio"
+                      name="tlc-cabin"
+                      value={cabin.id}
+                      checked={idx === 0}
+                    />
+                    <span class="tlc-radio-card">
+                      <strong>{cabin.name}</strong>
+                      <small>{cabin.occupancy}</small>
+                    </span>
+                  </label>
+                ))}
+              </div>
+            </fieldset>
+
+            <div class="tlc-row-3">
+              <div>
+                <label class="tlc-label" for="tlc-guests">Guests</label>
+                <select id="tlc-guests" class="tlc-input">
+                  <option value="1">1 guest</option>
+                  <option value="2" selected>2 guests</option>
+                  <option value="3">3 guests</option>
+                  <option value="4">4 guests</option>
+                </select>
+              </div>
+              <div>
+                <label class="tlc-label" for="tlc-nights">Nights</label>
+                <input
+                  id="tlc-nights"
+                  class="tlc-input"
+                  type="number"
+                  min="1"
+                  max="14"
+                  value="2"
+                />
+              </div>
+              <div>
+                <label class="tlc-label" for="tlc-window">Arrival window</label>
+                <select id="tlc-window" class="tlc-input">
+                  {arrivalWindows.map((win) => (
+                    <option value={win}>{win}</option>
+                  ))}
+                </select>
+              </div>
+            </div>
+
+            <div>
+              <label class="tlc-label" for="tlc-notes">
+                Preferred dates, occasion or questions for {business.host}
+              </label>
+              <input
+                id="tlc-notes"
+                class="tlc-input"
+                type="text"
+                placeholder="e.g. Friday check-in next month, celebrating an anniversary or planning Mourne walks"
+              />
+            </div>
+          </div>
+
+          <div class="tlc-summary">
+            <div class="tlc-summary-head">
+              <p class="tlc-summary-title" data-tlc-heading>Robin's Nest Family Cabin</p>
+              <p class="tlc-summary-meta" data-tlc-meta>
+                2 nights · 2 guests · Weekend break (Fri–Sun)
+              </p>
+            </div>
+            <output class="tlc-output" aria-live="polite"></output>
+            <p class="tlc-summary-note">
+              Availability and seasonal rates are confirmed directly by {business.host} via email or
+              telephone on {business.phone}.
+            </p>
+            <button type="button" class="tlc-btn-primary" data-tlc-submit>
+              Send availability enquiry to {business.email}
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="tlc-band tlc-band-parchment" id="visit">
+      <div class="tlc-wrap">
+        <div class="tlc-section-head">
+          <h2>Set in Kilcoo on Tullyree Road, overlooking Tollymore Forest Park.</h2>
+          <p>
+            Positioned on the quiet northern slopes of the Mourne foothills with swift access to
+            Tollymore Forest Park trails, Slieve Donard, Castlewellan and Newcastle coast.
+          </p>
+        </div>
+
+        <div class="tlc-visit-grid">
+          <LocalAreaMap
+            id="tlc-map"
+            businessName={business.name}
+            address={business.address}
+            lon={business.lon}
+            lat={business.lat}
+            spanKm={12}
+            markers={tlcMapMarkers}
+            kicker="Kilcoo · Mourne Mountain Foothills"
+            caption="73 Tullyree Road, Kilcoo, Newry, Co. Down, BT34 5LD · Overlooking Tollymore Forest Park, Slieve Donard & the Irish Sea."
+            tone="light"
+          />
+
+          <dl class="tlc-dl">
+            <div>
+              <dt>Cabin Address</dt>
+              <dd>{business.address}</dd>
+            </div>
+            <div>
+              <dt>Host</dt>
+              <dd>{business.host} · Direct self-catering enquiries &amp; arrival guidance</dd>
+            </div>
+            <div>
+              <dt>Telephone</dt>
+              <dd>
+                <a href={business.phoneHref}>{business.phone}</a>
+              </dd>
+            </div>
+            <div>
+              <dt>Email &amp; Website</dt>
+              <dd>
+                <a href={business.emailHref}>{business.email}</a> ·{" "}
+                <a href={business.website} rel="noopener noreferrer">{business.websiteLabel}</a>
+              </dd>
+            </div>
+            <div>
+              <dt>Surrounding Landscape</dt>
+              <dd>
+                Foothills of the Mourne Mountains overlooking Tollymore Forest Park, Slieve Donard
+                and the Irish Sea.
+              </dd>
+            </div>
+          </dl>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="tlc-footer">
+    <div class="tlc-wrap tlc-footer-inner">
+      <div>
+        <h3>{business.name}</h3>
+        <p>{business.address} · Hosted by {business.host}</p>
+      </div>
+      <div class="tlc-footer-links">
+        <a href={business.phoneHref}>{business.phone}</a>
+        <a href={business.emailHref}>{business.email}</a>
+        <a href={business.website} rel="noopener noreferrer">{business.websiteLabel}</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    import { business, cabins } from "./content";
+
+    const box = document.querySelector<HTMLElement>("[data-tlc-tool]")!;
+    const out = box.querySelector<HTMLElement>("output")!;
+    const headingEl = box.querySelector<HTMLElement>("[data-tlc-heading]")!;
+    const metaEl = box.querySelector<HTMLElement>("[data-tlc-meta]")!;
+    const guestsEl = box.querySelector<HTMLSelectElement>("#tlc-guests")!;
+    const nightsEl = box.querySelector<HTMLInputElement>("#tlc-nights")!;
+    const windowEl = box.querySelector<HTMLSelectElement>("#tlc-window")!;
+    const notesEl = box.querySelector<HTMLInputElement>("#tlc-notes")!;
+    const submitBtn = box.querySelector<HTMLButtonElement>("[data-tlc-submit]")!;
+
+    const getCabin = () => {
+      const val = box.querySelector<HTMLInputElement>('input[name="tlc-cabin"]:checked')?.value;
+      return cabins.find((item) => item.id === val) ?? cabins[0];
+    };
+
+    const enforceCapacity = () => {
+      const cabin = getCabin();
+      Array.from(guestsEl.options).forEach((opt) => {
+        const count = Number(opt.value);
+        opt.disabled = count > cabin.maxGuests;
+      });
+      if (Number(guestsEl.value) > cabin.maxGuests) {
+        guestsEl.value = String(cabin.maxGuests);
+      }
+      return cabin;
+    };
+
+    const buildBrief = () => {
+      const cabin = enforceCapacity();
+      const guests = Math.max(1, Math.min(cabin.maxGuests, Number(guestsEl.value) || 2));
+      const guestLabel = `${guests} guest${guests === 1 ? "" : "s"}`;
+      const nights = Math.max(1, Math.min(14, Math.round(Number(nightsEl.value) || 2)));
+      const nightLabel = `${nights} night${nights === 1 ? "" : "s"}`;
+      const arrivalWindow = windowEl.value;
+      const notes = notesEl.value.trim();
+
+      headingEl.textContent = cabin.name;
+      metaEl.textContent = `${nightLabel} · ${guestLabel} · ${arrivalWindow}`;
+
+      const lines = [
+        `Cabin: ${cabin.name} (${cabin.occupancy})`,
+        `Stay length: ${nightLabel} for ${guestLabel}`,
+        `Preferred arrival window: ${arrivalWindow}`,
+        notes ? `Guest notes: ${notes}` : "",
+        `Location: ${business.address} (Kilcoo) · Host: ${business.host} · Tel ${business.phone}`,
+      ].filter(Boolean);
+
+      return {
+        subject: `Tollymore Luxury Cabins Enquiry: ${cabin.name} (${nightLabel}, ${guestLabel})`,
+        body: lines.join("\n"),
+      };
+    };
+
+    const sync = () => {
+      const brief = buildBrief();
+      out.textContent = brief.body;
+      return brief;
+    };
+
+    box.addEventListener("change", sync);
+    box.addEventListener("input", sync);
+
+    document.querySelectorAll<HTMLButtonElement>("[data-tlc-pick]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const cabinId = btn.getAttribute("data-tlc-pick");
+        if (cabinId) {
+          const radio = box.querySelector<HTMLInputElement>(
+            `input[name="tlc-cabin"][value="${cabinId}"]`,
+          );
+          if (radio) radio.checked = true;
+        }
+        sync();
+        document.getElementById("planner")?.scrollIntoView({ behavior: "smooth" });
+      });
+    });
+
+    submitBtn.addEventListener("click", () => {
+      const brief = sync();
+      const ev = new CustomEvent("mm:enquiry", {
+        cancelable: true,
+        detail: {
+          to: business.email,
+          phone: business.phone,
+          phoneHref: business.phoneHref,
+          subject: brief.subject,
+          body: brief.body,
+          label: "Email Tollymore Luxury Cabins",
+        },
+      });
+      if (window.dispatchEvent(ev)) {
+        out.textContent = `${brief.body}\n\nEmail ${business.email} or call ${business.phone}.`;
+      }
+    });
+
+    sync();
+  </script>
+</ConceptLayout>

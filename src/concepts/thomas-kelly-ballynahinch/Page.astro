@@ -1,0 +1,510 @@
+---
+import ConceptLayout from "../_shell/ConceptLayout.astro";
+import LocalAreaMap from "../_shell/LocalAreaMap.astro";
+import {
+  business,
+  departments,
+  heritagePillars,
+  plannerBrandOptions,
+  projectSettings,
+  tkbImages,
+  tkbMapMarkers,
+  wallpaperHouses,
+} from "./content";
+import "./styles.css";
+---
+
+<ConceptLayout
+  title="Thomas Kelly & Co. Ltd. | Wallpaper, Paint, DIY Tool Hire & Calor Gas · Ballynahinch"
+  slug="thomas-kelly-ballynahinch"
+  bodyClass="concept-page tkb-page"
+  businessName={business.name}
+  town={business.town}
+  fontHref="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;700;800&family=Work+Sans:wght@400;500;600;700&display=swap"
+  bannerNote="AI-generated visualisations of a Ballynahinch paint and wallpaper merchant counter and open pattern books with colour swatches. Verified first-party details: Thomas Kelly & Co. Ltd. (known locally as Thomas Kellys), independent family-run wallpaper and paint merchant established in 1941; 6-8 Dromore Street, Ballynahinch, Co. Down, BT24 8AG (dedicated customer parking to the side); tel 028 9756 2380, email shop@thomaskellys.co.uk, website thomaskellys.co.uk; four departments — Wallpaper Pattern Books ordered in room-lot quantities (Gallerie, Doshi, Dixons, Thorne International, Sanderson), Paint & Room Schemes (interior walls, woodwork, colour matching, exterior wood care), DIY Tool Hire (heavy-duty steam wallpaper strippers for vinyl & woodchip), and authorised Calor Gas cylinder supply."
+>
+  <header class="tkb-header">
+    <div class="tkb-wrap tkb-header-inner">
+      <a href="#top" class="tkb-brand">
+        <strong>{business.name}</strong>
+        <span>{business.localName} · Ballynahinch · Est. {business.established}</span>
+      </a>
+      <nav class="tkb-nav" aria-label="Primary">
+        <a href="#departments">Departments</a>
+        <a href="#library">Pattern Library</a>
+        <a href="#planner">Counter Planner</a>
+        <a href="#visit">Visit Us</a>
+      </nav>
+      <div class="tkb-header-actions">
+        <a class="tkb-header-tel" href={business.phoneHref}>{business.phone}</a>
+        <a class="tkb-header-cta" href="#planner">Plan a counter visit</a>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="tkb-hero" aria-label="Thomas Kelly and Co. Ltd. Ballynahinch">
+      <div class="tkb-wrap">
+        <div class="tkb-almanac-top">
+          <div class="tkb-hero-copy">
+            <p class="tkb-kicker">
+              6–8 Dromore Street · Ballynahinch · Est. {business.established}
+            </p>
+            <h1>
+              Wallpaper, paint &amp; counter advice,
+              <br />
+              <mark>since 1941.</mark>
+            </h1>
+          </div>
+
+          <div class="tkb-hero-aside">
+            <p class="tkb-hero-lead">
+              Known locally as {business.localName}, our independent family-run merchant on Dromore
+              Street pairs a deep library of wallpaper pattern books with practical paint advice,
+              DIY tool hire and authorised Calor Gas supply — with dedicated customer parking to the
+              side.
+            </p>
+            <div class="tkb-hero-actions">
+              <a class="tkb-btn-primary" href="#planner">Prepare a counter enquiry</a>
+              <a class="tkb-btn-outline" href={business.phoneHref}>Call {business.phone}</a>
+            </div>
+          </div>
+        </div>
+
+        <ul class="tkb-swatch-strip" aria-label="Four departments on Dromore Street">
+          {departments.map((dept) => (
+            <li>
+              <span
+                class="tkb-swatch-chip"
+                style={`background-color: ${dept.swatchHex};`}
+                aria-hidden="true"
+              ></span>
+              <div>
+                <strong>{dept.title}</strong>
+                <span>{dept.code}</span>
+              </div>
+            </li>
+          ))}
+        </ul>
+
+        <figure class="tkb-hero-plate">
+          <picture>
+            <source
+              type="image/webp"
+              srcset={`${tkbImages.hero.webp640} 640w, ${tkbImages.hero.webp1265} 1265w`}
+              sizes="(max-width: 1240px) 94vw, 1240px"
+            />
+            <img
+              src={tkbImages.hero.jpg}
+              width="1600"
+              height="900"
+              alt={tkbImages.hero.alt}
+              loading="eager"
+              fetchpriority="high"
+            />
+          </picture>
+          <figcaption>
+            <span>{tkbImages.hero.caption}</span>
+            <span>{business.shortAddress} · Side customer parking</span>
+          </figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section class="tkb-band tkb-band-chalk" id="departments">
+      <div class="tkb-wrap">
+        <div class="tkb-section-head">
+          <div>
+            <p class="tkb-section-kicker">Trade &amp; Home Directory</p>
+            <h2>Four practical departments under one roof in Ballynahinch.</h2>
+          </div>
+          <p>
+            Whether you are choosing patterned wallcoverings for a whole house, matching woodwork
+            and exterior finishes, stripping vinyl paper, or exchanging a Calor Gas cylinder, every
+            department is staffed for direct counter advice.
+          </p>
+        </div>
+
+        <ul class="tkb-dept-grid">
+          {departments.map((dept) => (
+            <li class="tkb-dept-card">
+              <div
+                class="tkb-dept-swatch"
+                style={`background-color: ${dept.swatchHex};`}
+              >
+                <span>{dept.code}</span>
+                <span>{dept.swatchLabel}</span>
+              </div>
+              <div class="tkb-dept-body">
+                <h3>{dept.title}</h3>
+                <p class="tkb-dept-summary">{dept.summary}</p>
+                <ul class="tkb-dept-list">
+                  {dept.highlights.map((item) => (
+                    <li>{item}</li>
+                  ))}
+                </ul>
+              </div>
+              <div class="tkb-dept-foot">
+                <button
+                  type="button"
+                  class="tkb-btn-inline"
+                  data-tkb-pick={dept.id}
+                >
+                  Select in counter planner
+                </button>
+              </div>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </section>
+
+    <section class="tkb-band tkb-band-prussian" id="library">
+      <div class="tkb-wrap">
+        <div class="tkb-library-grid">
+          <div class="tkb-library-copy">
+            <p class="tkb-section-kicker tkb-kicker-light">
+              Heritage &amp; Pattern Library · Est. {business.established}
+            </p>
+            <h2>From a small shop across the street to our spacious Dromore Street home.</h2>
+            <p class="tkb-library-intro">
+              Established in {business.established}, {business.name} began in modest premises across
+              the road before expanding into 6–8 Dromore Street. Today our bright counter gives
+              homeowners and decorators space to lay out wallpaper books and colour charts properly
+              before ordering in room-lot quantities.
+            </p>
+
+            <div class="tkb-houses-panel">
+              <h3>Stocked Wallpaper Pattern Book Houses</h3>
+              <ul class="tkb-houses-list">
+                {wallpaperHouses.map((house) => (
+                  <li>
+                    <strong>{house.name}</strong>
+                    <span>{house.note}</span>
+                  </li>
+                ))}
+              </ul>
+            </div>
+
+            <dl class="tkb-pillars-dl">
+              {heritagePillars.map((pillar) => (
+                <div>
+                  <dt>{pillar.term}</dt>
+                  <dd>{pillar.detail}</dd>
+                </div>
+              ))}
+            </dl>
+          </div>
+
+          <figure class="tkb-detail-figure">
+            <picture>
+              <source
+                type="image/webp"
+                srcset={`${tkbImages.detail.webp640} 640w, ${tkbImages.detail.webp1265} 1265w`}
+                sizes="(max-width: 960px) 94vw, 46vw"
+              />
+              <img
+                src={tkbImages.detail.jpg}
+                width="1600"
+                height="1200"
+                alt={tkbImages.detail.alt}
+                loading="lazy"
+              />
+            </picture>
+            <figcaption>{tkbImages.detail.caption}</figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <section class="tkb-band tkb-band-linen" id="planner">
+      <div class="tkb-wrap">
+        <div class="tkb-section-head">
+          <div>
+            <p class="tkb-section-kicker">Counter Enquiry Slip</p>
+            <h2>Decorating, Hire &amp; Calor Gas Counter Planner.</h2>
+          </div>
+          <p>
+            Pick the department you need, select a wallpaper house or project focus, and add your
+            room or cylinder notes so our Dromore Street counter can prepare advice, room-lot checks
+            or tool availability.
+          </p>
+        </div>
+
+        <div class="tkb-tool" data-tkb-tool>
+          <div class="tkb-controls">
+            <fieldset class="tkb-fieldset">
+              <legend class="tkb-legend">1. Choose a department</legend>
+              <div class="tkb-radio-grid">
+                {departments.map((dept, idx) => (
+                  <label class="tkb-radio">
+                    <input
+                      type="radio"
+                      name="tkb-dept"
+                      value={dept.id}
+                      checked={idx === 0}
+                    />
+                    <span class="tkb-radio-card">
+                      <span class="tkb-radio-top">
+                        <span
+                          class="tkb-radio-dot"
+                          style={`background-color: ${dept.swatchHex};`}
+                          aria-hidden="true"
+                        ></span>
+                        <strong>{dept.id}</strong>
+                      </span>
+                      <small>{dept.title}</small>
+                    </span>
+                  </label>
+                ))}
+              </div>
+            </fieldset>
+
+            <div class="tkb-row-2">
+              <div>
+                <label class="tkb-label" for="tkb-brand">
+                  2. Wallpaper house or project focus
+                </label>
+                <select id="tkb-brand" class="tkb-input">
+                  {plannerBrandOptions.map((option) => (
+                    <option value={option}>{option}</option>
+                  ))}
+                </select>
+              </div>
+
+              <fieldset class="tkb-fieldset">
+                <legend class="tkb-legend">3. Project setting</legend>
+                <div class="tkb-setting-row">
+                  {projectSettings.map((setting, idx) => (
+                    <label class="tkb-chip-radio">
+                      <input
+                        type="radio"
+                        name="tkb-setting"
+                        value={setting}
+                        checked={idx === 0}
+                      />
+                      <span class="tkb-chip-card">{setting}</span>
+                    </label>
+                  ))}
+                </div>
+              </fieldset>
+            </div>
+
+            <div>
+              <label class="tkb-label" for="tkb-notes">
+                4. Room dimensions, pattern reference, hire dates or cylinder details
+              </label>
+              <input
+                id="tkb-notes"
+                class="tkb-input"
+                type="text"
+                placeholder="e.g. Hallway room-lot order from Sanderson, woodchip steam stripper hire, or outdoor Calor Gas cylinder"
+              />
+            </div>
+          </div>
+
+          <div class="tkb-summary">
+            <div class="tkb-summary-bar">
+              <span>Counter Slip · Ballynahinch</span>
+              <span>Est. {business.established}</span>
+            </div>
+            <div class="tkb-summary-body">
+              <div class="tkb-summary-head">
+                <p class="tkb-summary-title" data-tkb-heading>
+                  Wallpaper Pattern Book · Home Decorating
+                </p>
+                <p class="tkb-summary-meta" data-tkb-meta>
+                  Sanderson pattern book
+                </p>
+              </div>
+              <output class="tkb-output" aria-live="polite"></output>
+              <p class="tkb-summary-note">
+                {business.parking}. Call <a href={business.phoneHref}>{business.phone}</a> for
+                immediate stock or hire checks.
+              </p>
+              <button type="button" class="tkb-btn-ochre" data-tkb-submit>
+                Send counter enquiry to {business.email}
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="tkb-band tkb-band-chalk" id="visit">
+      <div class="tkb-wrap">
+        <div class="tkb-section-head">
+          <div>
+            <p class="tkb-section-kicker">Find Us in Ballynahinch</p>
+            <h2>Call in to 6–8 Dromore Street with side customer parking.</h2>
+          </div>
+          <p>
+            Bring room measurements, fabric samples or paint chips to the counter. Dedicated parking
+            right beside the premises makes collecting wallpaper orders, paint, hire equipment and
+            Calor Gas cylinders simple.
+          </p>
+        </div>
+
+        <div class="tkb-visit-grid">
+          <LocalAreaMap
+            id="tkb-map"
+            businessName={business.name}
+            address={business.address}
+            lon={business.lon}
+            lat={business.lat}
+            spanKm={16}
+            markers={tkbMapMarkers}
+            kicker="Ballynahinch · Dromore Street Counter"
+            caption="6-8 Dromore Street, Ballynahinch, Co. Down, BT24 8AG · Dedicated customer parking to the side."
+            tone="light"
+          />
+
+          <dl class="tkb-dl">
+            <div>
+              <dt>Shop Address</dt>
+              <dd>{business.address}</dd>
+            </div>
+            <div>
+              <dt>Parking</dt>
+              <dd>{business.parking}.</dd>
+            </div>
+            <div>
+              <dt>Telephone</dt>
+              <dd>
+                <a href={business.phoneHref}>{business.phone}</a>
+              </dd>
+            </div>
+            <div>
+              <dt>Email &amp; Website</dt>
+              <dd>
+                <a href={business.emailHref}>{business.email}</a> ·{" "}
+                <a href={business.website} rel="noopener noreferrer">{business.websiteLabel}</a>
+              </dd>
+            </div>
+            <div>
+              <dt>Four Counter Departments</dt>
+              <dd>
+                Wallpaper Pattern Books (Gallerie, Doshi, Dixons, Thorne International, Sanderson),
+                Paint &amp; Wood Care, DIY Tool Hire (heavy-duty steam wallpaper strippers) and
+                authorised Calor Gas cylinders.
+              </dd>
+            </div>
+          </dl>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="tkb-footer">
+    <div class="tkb-wrap tkb-footer-inner">
+      <div>
+        <h3>{business.name} ({business.localName})</h3>
+        <p>{business.address} · Independent family-run merchant since {business.established}</p>
+      </div>
+      <div class="tkb-footer-links">
+        <a href={business.phoneHref}>{business.phone}</a>
+        <a href={business.emailHref}>{business.email}</a>
+        <a href={business.website} rel="noopener noreferrer">{business.websiteLabel}</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    import { business, departments } from "./content";
+
+    const box = document.querySelector<HTMLElement>("[data-tkb-tool]")!;
+    const out = box.querySelector<HTMLElement>("output")!;
+    const headingEl = box.querySelector<HTMLElement>("[data-tkb-heading]")!;
+    const metaEl = box.querySelector<HTMLElement>("[data-tkb-meta]")!;
+    const brandEl = box.querySelector<HTMLSelectElement>("#tkb-brand")!;
+    const notesEl = box.querySelector<HTMLInputElement>("#tkb-notes")!;
+    const submitBtn = box.querySelector<HTMLButtonElement>("[data-tkb-submit]")!;
+
+    const getDept = () =>
+      box.querySelector<HTMLInputElement>('input[name="tkb-dept"]:checked')?.value ??
+      departments[0].id;
+
+    const getSetting = () =>
+      box.querySelector<HTMLInputElement>('input[name="tkb-setting"]:checked')?.value ??
+      "Home Decorating";
+
+    const buildBrief = () => {
+      const dept = getDept();
+      const setting = getSetting();
+      const brand = brandEl.value;
+      const notes = notesEl.value.trim();
+
+      headingEl.textContent = `${dept} · ${setting}`;
+      metaEl.textContent = brand;
+
+      const lines = [
+        `Department: ${dept}`,
+        `Collection / project focus: ${brand}`,
+        `Setting: ${setting}`,
+        notes ? `Customer notes: ${notes}` : "",
+        `Counter: ${business.name}, ${business.address} (side customer parking)`,
+        `Telephone: ${business.phone}`,
+      ].filter(Boolean);
+
+      return {
+        subject: `Thomas Kelly & Co. Ltd. Counter Enquiry: ${dept} (${brand})`,
+        body: lines.join("\n"),
+      };
+    };
+
+    const sync = () => {
+      const brief = buildBrief();
+      out.textContent = brief.body;
+      return brief;
+    };
+
+    box.querySelectorAll<HTMLInputElement>('input[name="tkb-dept"]').forEach((radio) => {
+      radio.addEventListener("change", () => {
+        const matched = departments.find((d) => d.id === radio.value);
+        if (matched) {
+          brandEl.value = matched.defaultBrand;
+        }
+        sync();
+      });
+    });
+
+    box.addEventListener("change", sync);
+    box.addEventListener("input", sync);
+
+    document.querySelectorAll<HTMLButtonElement>("[data-tkb-pick]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const pickedId = btn.getAttribute("data-tkb-pick");
+        const matched = departments.find((d) => d.id === pickedId);
+        if (matched) {
+          const radio = box.querySelector<HTMLInputElement>(
+            `input[name="tkb-dept"][value="${matched.id}"]`,
+          );
+          if (radio) radio.checked = true;
+          brandEl.value = matched.defaultBrand;
+        }
+        sync();
+        document.getElementById("planner")?.scrollIntoView({ behavior: "smooth" });
+      });
+    });
+
+    submitBtn.addEventListener("click", () => {
+      const brief = sync();
+      const ev = new CustomEvent("mm:enquiry", {
+        cancelable: true,
+        detail: {
+          to: business.email,
+          phone: business.phone,
+          phoneHref: business.phoneHref,
+          subject: brief.subject,
+          body: brief.body,
+          label: "Email Thomas Kelly & Co. Ltd.",
+        },
+      });
+      if (window.dispatchEvent(ev)) {
+        out.textContent = `${brief.body}\n\nEmail ${business.email} or call ${business.phone}.`;
+      }
+    });
+
+    sync();
+  </script>
+</ConceptLayout>

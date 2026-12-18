@@ -1,0 +1,509 @@
+---
+import ConceptLayout from "../_shell/ConceptLayout.astro";
+import LocalAreaMap from "../_shell/LocalAreaMap.astro";
+import {
+  business,
+  directors,
+  dpkImages,
+  dpkMapMarkers,
+  officeChoices,
+  serviceLines,
+  specialistSectors,
+} from "./content";
+import "./styles.css";
+---
+
+<ConceptLayout
+  title="Daly Park Chartered Accountants | Audit, Taxation & Advisory · Newry & Lurgan"
+  slug="daly-park-accountants"
+  bodyClass="concept-page dpk-page"
+  businessName={business.name}
+  town={business.town}
+  fontHref="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400;1,6..72,500&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap"
+  bannerNote="AI-generated visualisations of Georgian advisory chambers and a chartered tax walnut desk. Verified first-party details: Daly Park Chartered Accountants (Daly Park & Company Ltd), established in Newry & Lurgan in 1980 by Gerard Daly and Sam Park, incorporated 2009; Newry Office: 6 Trevor Hill, Newry, Co. Down, BT34 1DN, tel +44 (0) 28 3026 7715; Lurgan Office: 25a Market Street, Lurgan, BT66 6AR, tel +44 (0) 28 3832 4924; primary email darragh@dalypark.com (Managing Director Darragh Cotter BA FCA), website dalypark.com; registered for UK statutory audit work by Chartered Accountants Ireland (auditregister.org.uk ref 3013059) and approved accountancy training practice; five directors (Darragh Cotter, Ruairi Maginn, Jonathan Abbott, Maria Evans, Ciara Rooney); six service lines and seven specialist sectors."
+>
+  <header class="dpk-header">
+    <div class="dpk-wrap dpk-header-inner">
+      <a href="#top" class="dpk-brand">
+        <strong>{business.name}</strong>
+        <span>Newry &amp; Lurgan · Chartered Accountants · Est. {business.established}</span>
+      </a>
+      <nav class="dpk-nav" aria-label="Primary">
+        <a href="#services">Services</a>
+        <a href="#leadership">Directors &amp; Sectors</a>
+        <a href="#consult">Consultation</a>
+        <a href="#visit">Offices</a>
+      </nav>
+      <div class="dpk-header-actions">
+        <a class="dpk-header-tel" href={business.newryOffice.phoneHref}>
+          {business.newryOffice.phone}
+        </a>
+        <a class="dpk-header-cta" href="#consult">Arrange consultation</a>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="dpk-hero" aria-label="Daly Park Chartered Accountants">
+      <div class="dpk-wrap">
+        <div class="dpk-masthead">
+          <div class="dpk-masthead-title">
+            <p class="dpk-folio">
+              {business.regulator} · Statutory Audit Ref. {business.auditRegisterRef}
+            </p>
+            <h1>
+              Chartered counsel across <em>Newry, Lurgan &amp; the border.</em>
+            </h1>
+          </div>
+
+          <div class="dpk-masthead-aside">
+            <p class="dpk-hero-lead">
+              Established in {business.established} by {business.founders}, {business.legalName}{" "}
+              delivers UK statutory audit, UK &amp; ROI cross-border taxation, wealth planning,
+              forensic accounting and strategic consultancy from offices in Newry and Lurgan.
+            </p>
+            <div class="dpk-hero-actions">
+              <a class="dpk-btn-primary" href="#consult">Route an advisory enquiry</a>
+              <a class="dpk-btn-outline" href={business.newryOffice.phoneHref}>
+                Newry {business.newryOffice.phone}
+              </a>
+            </div>
+            <dl class="dpk-office-strip">
+              <div>
+                <dt>Newry Chambers</dt>
+                <dd>{business.newryOffice.shortLabel} · BT34 1DN</dd>
+              </div>
+              <div>
+                <dt>Lurgan Office</dt>
+                <dd>{business.lurganOffice.shortLabel} · BT66 6AR</dd>
+              </div>
+            </dl>
+          </div>
+        </div>
+
+        <figure class="dpk-hero-plate">
+          <picture>
+            <source
+              type="image/webp"
+              srcset={`${dpkImages.hero.webp640} 640w, ${dpkImages.hero.webp1265} 1265w`}
+              sizes="(max-width: 1240px) 94vw, 1220px"
+            />
+            <img
+              src={dpkImages.hero.jpg}
+              width="1600"
+              height="900"
+              alt={dpkImages.hero.alt}
+              loading="eager"
+              fetchpriority="high"
+            />
+          </picture>
+          <figcaption>
+            <span>{dpkImages.hero.caption}</span>
+            <span>{business.newryOffice.shortLabel} · Est. {business.established}</span>
+          </figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section class="dpk-band dpk-band-linen" id="services">
+      <div class="dpk-wrap">
+        <div class="dpk-section-head">
+          <div>
+            <p class="dpk-kicker">Practice Areas</p>
+            <h2>Six chartered disciplines under senior director oversight.</h2>
+          </div>
+          <p>
+            From statutory audits and UK &amp; Republic of Ireland tax registrations to litigation
+            support and cloud bookkeeping, every engagement is led directly by a qualified director.
+          </p>
+        </div>
+
+        <ol class="dpk-ledger-grid">
+          {serviceLines.map((service) => (
+            <li class="dpk-ledger-card">
+              <div>
+                <div class="dpk-ledger-top">
+                  <span class="dpk-ledger-num">{service.index}</span>
+                  <h3>{service.title}</h3>
+                </div>
+                <p class="dpk-ledger-summary">{service.summary}</p>
+                <ul class="dpk-ledger-list">
+                  {service.items.map((point) => (
+                    <li>{point}</li>
+                  ))}
+                </ul>
+              </div>
+              <div class="dpk-ledger-foot">
+                <button
+                  type="button"
+                  class="dpk-btn-inline"
+                  data-dpk-pick={service.id}
+                >
+                  Route {service.title.split("&")[0].trim().toLowerCase()} enquiry
+                </button>
+              </div>
+            </li>
+          ))}
+        </ol>
+      </div>
+    </section>
+
+    <section class="dpk-band dpk-band-parchment" id="leadership">
+      <div class="dpk-wrap">
+        <div class="dpk-heritage-grid">
+          <div class="dpk-heritage-media">
+            <figure class="dpk-detail-figure">
+              <picture>
+                <source
+                  type="image/webp"
+                  srcset={`${dpkImages.detail.webp640} 640w, ${dpkImages.detail.webp1265} 1265w`}
+                  sizes="(max-width: 960px) 94vw, 45vw"
+                />
+                <img
+                  src={dpkImages.detail.jpg}
+                  width="1600"
+                  height="1200"
+                  alt={dpkImages.detail.alt}
+                  loading="lazy"
+                />
+              </picture>
+              <figcaption>{dpkImages.detail.caption}</figcaption>
+            </figure>
+
+            <div class="dpk-regulation-box">
+              <p class="dpk-kicker">Regulation &amp; Heritage</p>
+              <h3>Over four decades of regulated practice.</h3>
+              <p>
+                Founded in {business.established} in Newry and Lurgan by {business.founders} and
+                incorporated as {business.legalName} in {business.incorporated}. Registered to carry
+                out statutory audit work in the UK by {business.regulator} (Register of Statutory
+                Auditors reference <strong>{business.auditRegisterRef}</strong>) and approved as an
+                accountancy training practice.
+              </p>
+            </div>
+          </div>
+
+          <div class="dpk-directors-panel">
+            <p class="dpk-kicker">Practice Leadership</p>
+            <h2>Five directors across Newry, Lurgan &amp; Taxation.</h2>
+            <p class="dpk-panel-intro">
+              Clients work directly with our five Chartered Accountant directors, combining local
+              continuity with specialist audit, taxation and commercial experience.
+            </p>
+
+            <ul class="dpk-director-list">
+              {directors.map((director) => (
+                <li class="dpk-director-row">
+                  <div>
+                    <strong>{director.name}</strong>
+                    <span class="dpk-director-cred">{director.credentials}</span>
+                  </div>
+                  <div class="dpk-director-meta">
+                    <span>{director.role}</span>
+                    <small>{director.location}</small>
+                  </div>
+                </li>
+              ))}
+            </ul>
+          </div>
+        </div>
+
+        <div class="dpk-sectors-block">
+          <div class="dpk-sectors-head">
+            <p class="dpk-kicker">Specialist Sectors</p>
+            <h3>Dedicated advisory experience across seven core sectors.</h3>
+          </div>
+          <ul class="dpk-sector-list">
+            {specialistSectors.map((sector) => (
+              <li>
+                <button type="button" class="dpk-sector-pill" data-dpk-sector-pick={sector}>
+                  {sector}
+                </button>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="dpk-band dpk-band-green" id="consult">
+      <div class="dpk-wrap">
+        <div class="dpk-section-head">
+          <div>
+            <p class="dpk-kicker dpk-kicker-brass">Direct Partner Routing</p>
+            <h2>Advisory &amp; Cross-Border Consultation Router.</h2>
+          </div>
+          <p>
+            Select your preferred office, advisory discipline and industry sector to prepare a
+            concise briefing routed directly to Managing Director {business.contactDirector}.
+          </p>
+        </div>
+
+        <div class="dpk-tool" data-dpk-tool>
+          <div class="dpk-controls">
+            <div class="dpk-row-2">
+              <div>
+                <label class="dpk-label" for="dpk-office">Preferred office</label>
+                <select id="dpk-office" class="dpk-input">
+                  {officeChoices.map((office) => (
+                    <option value={office.id}>{office.label}</option>
+                  ))}
+                </select>
+              </div>
+              <div>
+                <label class="dpk-label" for="dpk-sector">Client sector</label>
+                <select id="dpk-sector" class="dpk-input">
+                  {specialistSectors.map((sector) => (
+                    <option value={sector}>{sector}</option>
+                  ))}
+                  <option value="Other Commercial / Private Client">
+                    Other Commercial / Private Client
+                  </option>
+                </select>
+              </div>
+            </div>
+
+            <fieldset class="dpk-fieldset">
+              <legend class="dpk-legend">Advisory service line</legend>
+              <div class="dpk-radio-grid">
+                {serviceLines.map((service, idx) => (
+                  <label class="dpk-radio">
+                    <input
+                      type="radio"
+                      name="dpk-service"
+                      value={service.id}
+                      checked={idx === 0}
+                    />
+                    <span class="dpk-radio-card">
+                      <span class="dpk-radio-num">{service.index}</span>
+                      <strong>{service.title}</strong>
+                      <small>{service.items[0]}</small>
+                    </span>
+                  </label>
+                ))}
+              </div>
+            </fieldset>
+
+            <div>
+              <label class="dpk-label" for="dpk-notes">
+                Brief matter summary, reporting deadline or UK / ROI jurisdiction notes
+              </label>
+              <input
+                id="dpk-notes"
+                class="dpk-input"
+                type="text"
+                placeholder="e.g. Statutory audit tender, UK & ROI cross-border registration, or charity FRS review"
+              />
+            </div>
+          </div>
+
+          <div class="dpk-summary">
+            <div class="dpk-summary-head">
+              <p class="dpk-summary-kicker" data-dpk-office-badge>Newry Office · 6 Trevor Hill</p>
+              <p class="dpk-summary-title" data-dpk-heading>Audit, Accounting &amp; Advisory</p>
+              <p class="dpk-summary-meta" data-dpk-meta>
+                Architects, Quantity Surveyors &amp; Construction
+              </p>
+            </div>
+            <output class="dpk-output" aria-live="polite"></output>
+            <p class="dpk-summary-note">
+              Routed to {business.contactDirector} ({business.email}). Regulated by{" "}
+              {business.regulator} · Audit Ref. {business.auditRegisterRef}.
+            </p>
+            <button type="button" class="dpk-btn-brass" data-dpk-submit>
+              Send consultation brief to {business.email}
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="dpk-band dpk-band-parchment" id="visit">
+      <div class="dpk-wrap">
+        <div class="dpk-section-head">
+          <div>
+            <p class="dpk-kicker">Two Offices</p>
+            <h2>6 Trevor Hill in Newry and 25a Market Street in Lurgan.</h2>
+          </div>
+          <p>
+            Positioned along the A1 Belfast–Dublin economic corridor to advise clients trading in
+            Northern Ireland, Great Britain and the Republic of Ireland.
+          </p>
+        </div>
+
+        <div class="dpk-visit-grid">
+          <LocalAreaMap
+            id="dpk-map"
+            businessName={business.name}
+            address={business.newryOffice.address}
+            lon={business.lon}
+            lat={business.lat}
+            spanKm={16}
+            markers={dpkMapMarkers}
+            kicker="Newry · Trevor Hill Chambers"
+            caption="6 Trevor Hill, Newry, Co. Down, BT34 1DN · Second office at 25a Market Street, Lurgan, BT66 6AR."
+            tone="light"
+          />
+
+          <dl class="dpk-dl">
+            <div>
+              <dt>Newry Office</dt>
+              <dd>
+                {business.newryOffice.address}
+                <br />
+                Tel: <a href={business.newryOffice.phoneHref}>{business.newryOffice.phone}</a>
+              </dd>
+            </div>
+            <div>
+              <dt>Lurgan Office</dt>
+              <dd>
+                {business.lurganOffice.address}
+                <br />
+                Tel: <a href={business.lurganOffice.phoneHref}>{business.lurganOffice.phone}</a>
+              </dd>
+            </div>
+            <div>
+              <dt>Direct Email &amp; Website</dt>
+              <dd>
+                <a href={business.emailHref}>{business.email}</a> ({business.contactDirector})
+                <br />
+                <a href={business.website} rel="noopener noreferrer">{business.websiteLabel}</a>
+              </dd>
+            </div>
+            <div>
+              <dt>Statutory Audit &amp; Training Status</dt>
+              <dd>
+                Registered for UK statutory audit work by {business.regulator} (Ref.{" "}
+                <a href={business.auditRegisterUrl} rel="noopener noreferrer">
+                  {business.auditRegisterRef}
+                </a>
+                ). Approved accountancy training practice.
+              </dd>
+            </div>
+          </dl>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="dpk-footer">
+    <div class="dpk-wrap dpk-footer-inner">
+      <div>
+        <h3>{business.name}</h3>
+        <p>
+          {business.legalName} · Est. {business.established} · Incorporated {business.incorporated}{" "}
+          · {business.regulator} Audit Ref. {business.auditRegisterRef}
+        </p>
+      </div>
+      <div class="dpk-footer-links">
+        <a href={business.newryOffice.phoneHref}>Newry {business.newryOffice.phone}</a>
+        <a href={business.lurganOffice.phoneHref}>Lurgan {business.lurganOffice.phone}</a>
+        <a href={business.emailHref}>{business.email}</a>
+        <a href={business.website} rel="noopener noreferrer">{business.websiteLabel}</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    import { business, officeChoices, serviceLines } from "./content";
+
+    const box = document.querySelector<HTMLElement>("[data-dpk-tool]")!;
+    const out = box.querySelector<HTMLElement>("output")!;
+    const officeBadgeEl = box.querySelector<HTMLElement>("[data-dpk-office-badge]")!;
+    const headingEl = box.querySelector<HTMLElement>("[data-dpk-heading]")!;
+    const metaEl = box.querySelector<HTMLElement>("[data-dpk-meta]")!;
+    const officeEl = box.querySelector<HTMLSelectElement>("#dpk-office")!;
+    const sectorEl = box.querySelector<HTMLSelectElement>("#dpk-sector")!;
+    const notesEl = box.querySelector<HTMLInputElement>("#dpk-notes")!;
+    const submitBtn = box.querySelector<HTMLButtonElement>("[data-dpk-submit]")!;
+
+    const getService = () => {
+      const val = box.querySelector<HTMLInputElement>('input[name="dpk-service"]:checked')?.value;
+      return serviceLines.find((item) => item.id === val) ?? serviceLines[0];
+    };
+
+    const getOffice = () =>
+      officeChoices.find((item) => item.id === officeEl.value) ?? officeChoices[0];
+
+    const buildBrief = () => {
+      const office = getOffice();
+      const service = getService();
+      const sector = sectorEl.value;
+      const notes = notesEl.value.trim();
+
+      officeBadgeEl.textContent = `${office.id} Office · ${office.address.split(",")[0]}`;
+      headingEl.textContent = service.title;
+      metaEl.textContent = `${sector} · ${office.id}`;
+
+      const lines = [
+        `Preferred office: ${office.label} (${office.address})`,
+        `Office telephone: ${office.phone}`,
+        `Advisory service line: ${service.title}`,
+        `Client sector: ${sector}`,
+        notes ? `Matter summary / jurisdiction notes: ${notes}` : "",
+        `Direct routing: ${business.contactDirector} (${business.email})`,
+        `Regulatory standing: ${business.regulator} · UK Statutory Audit Ref. ${business.auditRegisterRef}`,
+      ].filter(Boolean);
+
+      return {
+        office,
+        subject: `Daly Park Advisory Consultation (${office.id}): ${service.title}`,
+        body: lines.join("\n"),
+      };
+    };
+
+    const sync = () => {
+      const brief = buildBrief();
+      out.textContent = brief.body;
+      return brief;
+    };
+
+    box.addEventListener("change", sync);
+    box.addEventListener("input", sync);
+
+    document.querySelectorAll<HTMLButtonElement>("[data-dpk-pick]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const pickedId = btn.getAttribute("data-dpk-pick");
+        const matched = serviceLines.find((s) => s.id === pickedId);
+        if (matched) {
+          const radio = box.querySelector<HTMLInputElement>(
+            `input[name="dpk-service"][value="${matched.id}"]`,
+          );
+          if (radio) radio.checked = true;
+          officeEl.value = matched.leadOffice;
+        }
+        sync();
+        document.getElementById("consult")?.scrollIntoView({ behavior: "smooth" });
+      });
+    });
+
+    document.querySelectorAll<HTMLButtonElement>("[data-dpk-sector-pick]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const pickedSector = btn.getAttribute("data-dpk-sector-pick");
+        if (pickedSector) sectorEl.value = pickedSector;
+        sync();
+        document.getElementById("consult")?.scrollIntoView({ behavior: "smooth" });
+      });
+    });
+
+    submitBtn.addEventListener("click", () => {
+      const brief = sync();
+      const ev = new CustomEvent("mm:enquiry", {
+        cancelable: true,
+        detail: {
+          to: business.email,
+          phone: brief.office.phone,
+          phoneHref: brief.office.phoneHref,
+          subject: brief.subject,
+          body: brief.body,
+          label: `Email ${business.name}`,
+        },
+      });
+      if (window.dispatchEvent(ev)) {
+        out.textContent = `${brief.body}\n\nEmail ${business.email} or call ${brief.office.phone}.`;
+      }
+    });
+
+    sync();
+  </script>
+</ConceptLayout>

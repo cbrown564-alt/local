@@ -461,4 +461,15 @@ export const conceptOgCards: Record<string, string> = {
   "serene-skincare-killyleagh": "/media/og/serene-skincare-killyleagh.jpg",
   "precious-rocs-jewellers": "/media/og/precious-rocs-jewellers.jpg",
   "jj-heating-plumbing": "/media/og/jj-heating-plumbing.jpg",
+  // NMDDC Wave 38 (10)
+  "natural-stone-industries": "/media/og/natural-stone-industries.jpg",
+  "tollymore-luxury-cabins": "/media/og/tollymore-luxury-cabins.jpg",
+  "posh-pig-warrenpoint": "/media/og/posh-pig-warrenpoint.jpg",
+  "team-torres-newry": "/media/og/team-torres-newry.jpg",
+  "elara-reformer-pilates": "/media/og/elara-reformer-pilates.jpg",
+  "kevin-collins-gallery": "/media/og/kevin-collins-gallery.jpg",
+  "daly-park-accountants": "/media/og/daly-park-accountants.jpg",
+  "dentamed-newry": "/media/og/dentamed-newry.jpg",
+  "thomas-kelly-ballynahinch": "/media/og/thomas-kelly-ballynahinch.jpg",
+  "ballykeel-joinery": "/media/og/ballykeel-joinery.jpg",
 };

@@ -1,0 +1,428 @@
+---
+import ConceptLayout from "../_shell/ConceptLayout.astro";
+import LocalAreaMap from "../_shell/LocalAreaMap.astro";
+import {
+  business,
+  craftPillars,
+  galleryWorks,
+  kcgImages,
+  kcgMapMarkers,
+} from "./content";
+import "./styles.css";
+---
+
+<ConceptLayout
+  title="Kevin Collins Art Studio & Gallery | Irish Landscape Paintings & Prints · Warrenpoint"
+  slug="kevin-collins-gallery"
+  bodyClass="concept-page kcg-page"
+  businessName={business.name}
+  town={business.town}
+  fontHref="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;1,9..144,400;1,9..144,500&family=Work+Sans:wght@400;500;600;700&display=swap"
+  bannerNote="AI-generated visualisations of a Warrenpoint landscape gallery wall and an acrylic painter's bench. Verified first-party details: Kevin Collins Art Studio & Gallery (Kevin Collins, Irish landscape painter); Unit 1a, St Davids Building, 2 Church Street, Warrenpoint, Co. Down, BT34 3HN; tel 07809 146859 (phone-first, no email published on live site), website kevincollinspaints.co.uk; gallery hours Wed–Fri 11:00am–6:00pm, Sat 12:00pm–4:00pm, Sun–Tue Closed; verified catalogue works & prices: 'Collins Bar' Limited Edition Giclée Print on Hahnemühle Photo Rag 308gsm (Edition of 25, from £75.00; 25×25cm mounted flat on white mount, 50×50cm or 65×65cm unframed rolled in postal tube); 'Looking Down English Street Downpatrick' Limited Edition Giclée Print on Hahnemühle Photo Rag 308gsm (from £75.00); 'Carlingford At Night' Limited Edition Giclée Print on Hahnemühle Photo Rag 308gsm (from £75.00); 'Fearons Bar, Rostrevor' Limited Edition Giclée Print (£125.00); Church Square, Rathfriland Original Acrylic Painting on Canvas (40×50cm artwork, 56×66cm framed with white inner slip & black outer frame, £895.00); Belfast Castle At Night Original Acrylic Painting on Canvas (90×90cm artwork, 110×110cm framed with black slip inner & chunky slate-effect outer frame, £2,150.00)."
+>
+  <header class="kcg-header">
+    <div class="kcg-wrap kcg-header-inner">
+      <a href="#top" class="kcg-brand">
+        <strong>{business.name}</strong>
+        <span>2 Church Street · Warrenpoint</span>
+      </a>
+      <nav class="kcg-nav" aria-label="Primary">
+        <a href="#works">Works &amp; Editions</a>
+        <a href="#craft">Archival Craft</a>
+        <a href="#viewing">Reserve a Viewing</a>
+        <a href="#visit">Visit Gallery</a>
+      </nav>
+      <div class="kcg-header-actions">
+        <a class="kcg-header-tel" href={business.phoneHref}>{business.phone}</a>
+        <a class="kcg-header-cta" href="#viewing">Arrange a viewing</a>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="kcg-hero" aria-label="Kevin Collins Art Studio and Gallery Warrenpoint">
+      <div class="kcg-wrap">
+        <div class="kcg-hero-monograph">
+          <p class="kcg-plaque-kicker">St Davids Building · 2 Church Street · Warrenpoint</p>
+          <h1>
+            Irish landscapes painted in <em>Warrenpoint.</em>
+          </h1>
+          <p class="kcg-hero-lead">
+            Original acrylic paintings on canvas and signed limited-edition Hahnemühle giclée
+            prints by Irish landscape painter {business.artist}, hung for in-person viewing beside
+            Carlingford Lough from Wednesday to Saturday.
+          </p>
+          <div class="kcg-hero-actions">
+            <a class="kcg-btn-primary" href="#works">Browse works &amp; editions</a>
+            <a class="kcg-btn-ghost" href={business.phoneHref}>Call {business.phone}</a>
+          </div>
+        </div>
+
+        <figure class="kcg-plinth">
+          <div class="kcg-plinth-inner">
+            <picture>
+              <source
+                type="image/webp"
+                srcset={`${kcgImages.hero.webp640} 640w, ${kcgImages.hero.webp1265} 1265w`}
+                sizes="(max-width: 1120px) 92vw, 1020px"
+              />
+              <img
+                src={kcgImages.hero.jpg}
+                width="1600"
+                height="900"
+                alt={kcgImages.hero.alt}
+                loading="eager"
+                fetchpriority="high"
+              />
+            </picture>
+          </div>
+          <figcaption>
+            <span>{kcgImages.hero.caption}</span>
+            <span>Wed–Fri 11:00am–6:00pm · Sat 12:00pm–4:00pm</span>
+          </figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section class="kcg-band kcg-band-white" id="works">
+      <div class="kcg-wrap">
+        <div class="kcg-section-head">
+          <h2>Works &amp; Editions Catalogue.</h2>
+          <p>
+            Explore original framed acrylic canvases and limited-edition archival prints depicting
+            County Down towns, Carlingford Lough and Belfast at dusk. Select any work to prepare a
+            viewing or reservation note.
+          </p>
+        </div>
+
+        <div class="kcg-filter-bar" role="group" aria-label="Filter catalogue by medium">
+          <button type="button" class="kcg-filter-btn" data-kcg-filter="all" aria-pressed="true">
+            All Works ({galleryWorks.length})
+          </button>
+          <button
+            type="button"
+            class="kcg-filter-btn"
+            data-kcg-filter="original"
+            aria-pressed="false"
+          >
+            Original Acrylics ({galleryWorks.filter((w) => w.category === "original").length})
+          </button>
+          <button type="button" class="kcg-filter-btn" data-kcg-filter="print" aria-pressed="false">
+            Limited Edition Prints ({galleryWorks.filter((w) => w.category === "print").length})
+          </button>
+        </div>
+
+        <ul class="kcg-works-grid" data-kcg-works>
+          {galleryWorks.map((work) => (
+            <li class="kcg-work-card" data-category={work.category}>
+              <div>
+                <div class="kcg-work-top">
+                  <span class="kcg-work-cat">{work.categoryLabel}</span>
+                  <strong class="kcg-work-price">{work.priceLabel}</strong>
+                </div>
+                <h3>{work.title}</h3>
+                <p class="kcg-work-medium">{work.medium}</p>
+                <p class="kcg-work-spec">{work.spec}</p>
+                <p class="kcg-work-summary">{work.summary}</p>
+              </div>
+              <div class="kcg-work-foot">
+                <span class="kcg-work-num">{work.catalogueNumber}</span>
+                <button type="button" class="kcg-work-pick" data-kcg-pick={work.id}>
+                  Select for viewing note
+                </button>
+              </div>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </section>
+
+    <section class="kcg-band kcg-band-plaster" id="craft">
+      <div class="kcg-wrap">
+        <div class="kcg-craft-grid">
+          <div class="kcg-craft-copy">
+            <h2>Acrylic brushwork, bespoke framing and 308gsm cotton rag editions.</h2>
+            <p>
+              Every original canvas is painted and paired with a considered slip and outer frame
+              before hanging on Church Street, while limited-edition prints are struck on
+              Hahnemühle Photo Rag 308gsm so fine nocturnal blues and streetlamp ochres hold their
+              depth for decades.
+            </p>
+
+            <dl class="kcg-craft-dl">
+              {craftPillars.map((item) => (
+                <div>
+                  <dt>{item.term}</dt>
+                  <dd>{item.detail}</dd>
+                </div>
+              ))}
+            </dl>
+          </div>
+
+          <figure class="kcg-detail-figure">
+            <picture>
+              <source
+                type="image/webp"
+                srcset={`${kcgImages.detail.webp640} 640w, ${kcgImages.detail.webp1265} 1265w`}
+                sizes="(max-width: 960px) 94vw, 45vw"
+              />
+              <img
+                src={kcgImages.detail.jpg}
+                width="1600"
+                height="1200"
+                alt={kcgImages.detail.alt}
+                loading="lazy"
+              />
+            </picture>
+            <figcaption>{kcgImages.detail.caption}</figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <section class="kcg-band kcg-band-twilight" id="viewing">
+      <div class="kcg-wrap">
+        <div class="kcg-section-head">
+          <h2>Collector Viewing &amp; Reservation Note.</h2>
+          <p>
+            Choose an original canvas or limited-edition giclée print, confirm your preferred
+            edition format or viewing arrangement, and call {business.phone} directly with your
+            prepared gallery note.
+          </p>
+        </div>
+
+        <div class="kcg-tool" data-kcg-tool>
+          <div class="kcg-controls">
+            <div>
+              <label class="kcg-label" for="kcg-work">Select painting or limited edition print</label>
+              <select id="kcg-work" class="kcg-input">
+                {galleryWorks.map((work) => (
+                  <option value={work.id}>
+                    {work.title} — {work.categoryLabel} ({work.priceLabel})
+                  </option>
+                ))}
+              </select>
+            </div>
+
+            <div>
+              <label class="kcg-label" for="kcg-format">Edition size, framing or viewing preference</label>
+              <select id="kcg-format" class="kcg-input">
+                {galleryWorks[0].formatOptions.map((opt) => (
+                  <option value={opt}>{opt}</option>
+                ))}
+              </select>
+            </div>
+
+            <div>
+              <label class="kcg-label" for="kcg-notes">
+                Preferred visiting day (Wed–Sat), collection or delivery notes
+              </label>
+              <input
+                id="kcg-notes"
+                class="kcg-input"
+                type="text"
+                placeholder="e.g. Calling in Friday afternoon to view the framed canvas at 2 Church Street"
+              />
+            </div>
+          </div>
+
+          <div class="kcg-summary">
+            <div class="kcg-summary-head">
+              <p class="kcg-summary-price" data-kcg-price>{galleryWorks[0].priceLabel}</p>
+              <p class="kcg-summary-meta" data-kcg-meta>{galleryWorks[0].spec}</p>
+            </div>
+            <output class="kcg-output" aria-live="polite"></output>
+            <p class="kcg-summary-note">
+              Gallery hours: {business.hoursMidweek}; {business.hoursSaturday}; {business.hoursClosed}.
+            </p>
+            <button type="button" class="kcg-btn-ochre" data-kcg-submit>
+              Call {business.phone} with viewing note
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="kcg-band kcg-band-plaster" id="visit">
+      <div class="kcg-wrap">
+        <div class="kcg-section-head">
+          <h2>Visit Unit 1a, St Davids Building in Warrenpoint.</h2>
+          <p>
+            Two minutes from Warrenpoint seafront on Church Street, open Wednesday to Saturday for
+            unhurried viewing of original canvases and numbered prints.
+          </p>
+        </div>
+
+        <div class="kcg-visit-grid">
+          <LocalAreaMap
+            id="kcg-map"
+            businessName={business.name}
+            address={business.address}
+            lon={business.lon}
+            lat={business.lat}
+            spanKm={12}
+            markers={kcgMapMarkers}
+            kicker="Warrenpoint · Carlingford Lough"
+            caption="Unit 1a, St Davids Building, 2 Church Street, Warrenpoint, Co. Down, BT34 3HN."
+            tone="light"
+          />
+
+          <dl class="kcg-dl">
+            <div>
+              <dt>Gallery Address</dt>
+              <dd>{business.address}</dd>
+            </div>
+            <div>
+              <dt>Gallery Opening Hours</dt>
+              <dd>
+                {business.hoursMidweek}
+                <br />
+                {business.hoursSaturday}
+                <br />
+                {business.hoursClosed}
+              </dd>
+            </div>
+            <div>
+              <dt>Telephone Enquiries</dt>
+              <dd>
+                <a href={business.phoneHref}>{business.phone}</a>
+              </dd>
+            </div>
+            <div>
+              <dt>Online Catalogue</dt>
+              <dd>
+                <a href={business.website} rel="noopener noreferrer">{business.websiteLabel}</a>
+              </dd>
+            </div>
+          </dl>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="kcg-footer">
+    <div class="kcg-wrap kcg-footer-inner">
+      <div>
+        <h3>{business.name}</h3>
+        <p>{business.address}</p>
+      </div>
+      <div class="kcg-footer-links">
+        <a href={business.phoneHref}>{business.phone}</a>
+        <a href={business.website} rel="noopener noreferrer">{business.websiteLabel}</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    import { business, galleryWorks } from "./content";
+
+    const filterBtns = document.querySelectorAll<HTMLButtonElement>("[data-kcg-filter]");
+    const workCards = document.querySelectorAll<HTMLLIElement>("[data-kcg-works] > li");
+
+    filterBtns.forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const chosen = btn.getAttribute("data-kcg-filter") ?? "all";
+        filterBtns.forEach((other) => {
+          other.setAttribute("aria-pressed", String(other === btn));
+        });
+        workCards.forEach((card) => {
+          const cat = card.getAttribute("data-category");
+          card.hidden = chosen !== "all" && cat !== chosen;
+        });
+      });
+    });
+
+    const box = document.querySelector<HTMLElement>("[data-kcg-tool]")!;
+    const out = box.querySelector<HTMLElement>("output")!;
+    const priceEl = box.querySelector<HTMLElement>("[data-kcg-price]")!;
+    const metaEl = box.querySelector<HTMLElement>("[data-kcg-meta]")!;
+    const workEl = box.querySelector<HTMLSelectElement>("#kcg-work")!;
+    const formatEl = box.querySelector<HTMLSelectElement>("#kcg-format")!;
+    const notesEl = box.querySelector<HTMLInputElement>("#kcg-notes")!;
+    const submitBtn = box.querySelector<HTMLButtonElement>("[data-kcg-submit]")!;
+
+    const getWork = () =>
+      galleryWorks.find((item) => item.id === workEl.value) ?? galleryWorks[0];
+
+    const populateFormats = () => {
+      const work = getWork();
+      const current = formatEl.value;
+      formatEl.innerHTML = "";
+      work.formatOptions.forEach((opt) => {
+        const option = document.createElement("option");
+        option.value = opt;
+        option.textContent = opt;
+        formatEl.appendChild(option);
+      });
+      if (work.formatOptions.includes(current)) {
+        formatEl.value = current;
+      }
+    };
+
+    const buildNote = () => {
+      const work = getWork();
+      const format = formatEl.value || work.formatOptions[0];
+      const notes = notesEl.value.trim();
+
+      priceEl.textContent = work.priceLabel;
+      metaEl.textContent = work.spec;
+
+      const lines = [
+        `Work: ${work.title} (${work.categoryLabel})`,
+        `Published guide: ${work.priceLabel} · ${work.spec}`,
+        `Format / viewing: ${format}`,
+        notes ? `Collector notes: ${notes}` : "",
+        `Gallery: Unit 1a, St Davids Building, 2 Church Street, Warrenpoint · Tel ${business.phone}`,
+      ].filter(Boolean);
+
+      return {
+        subject: `Viewing & Reservation Enquiry: ${work.title} (${work.priceLabel})`,
+        body: lines.join("\n"),
+      };
+    };
+
+    const sync = () => {
+      const note = buildNote();
+      out.textContent = note.body;
+      return note;
+    };
+
+    workEl.addEventListener("change", () => {
+      populateFormats();
+      sync();
+    });
+    formatEl.addEventListener("change", sync);
+    notesEl.addEventListener("input", sync);
+
+    document.querySelectorAll<HTMLButtonElement>("[data-kcg-pick]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const workId = btn.getAttribute("data-kcg-pick");
+        if (workId) {
+          workEl.value = workId;
+          populateFormats();
+        }
+        sync();
+        document.getElementById("viewing")?.scrollIntoView({ behavior: "smooth" });
+      });
+    });
+
+    submitBtn.addEventListener("click", () => {
+      const note = sync();
+      const ev = new CustomEvent("mm:enquiry", {
+        cancelable: true,
+        detail: {
+          to: "",
+          url: business.phoneHref,
+          subject: note.subject,
+          body: note.body,
+        },
+      });
+      if (window.dispatchEvent(ev)) {
+        out.textContent = `${note.body}\n\nCall ${business.phone} during gallery hours (Wed–Fri 11am–6pm, Sat 12pm–4pm).`;
+      }
+    });
+
+    populateFormats();
+    sync();
+  </script>
+</ConceptLayout>

@@ -1,0 +1,519 @@
+---
+import ConceptLayout from "../_shell/ConceptLayout.astro";
+import LocalAreaMap from "../_shell/LocalAreaMap.astro";
+import {
+  business,
+  diningExperiences,
+  kitchenHighlights,
+  menuTabs,
+  ppbImages,
+  ppbMapMarkers,
+  sittingOptions,
+} from "./content";
+import "./styles.css";
+---
+
+<ConceptLayout
+  title="The Posh Pig Bar & Bistro | Coastal Gastropub & Cocktail Bar · Warrenpoint"
+  slug="posh-pig-warrenpoint"
+  bodyClass="concept-page ppb-page"
+  businessName={business.name}
+  town={business.town}
+  fontHref="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,400;1,500;1,600&family=DM+Sans:wght@400;500;600;700&display=swap"
+  bannerNote="AI-generated visualisations of a candlelit Warrenpoint coastal bistro dining room and pan-fried sea bass with craft cocktails. Verified first-party details: The Posh Pig Bar & Bistro, 3 Marine Parade, Warrenpoint, Newry, Co. Down, BT34 3NB; tel 028 9013 1700, email info@poshpigbistro.com, website poshpigbistro.com; hours Mon-Sat 11:00am-9:00pm, Sun 12:00pm-9:00pm; coastal gastropub along Carlingford Lough serving small plates, posh platters, hearty classics and seasonal seafood with locally sourced ingredients; festive 3-course Christmas Party Night menu (£40pp, deposits required, optional Beef Fillet +£10 supplement) and full verified cocktails, martinis, mojitos, Prosecco and wine list."
+>
+  <header class="ppb-header">
+    <div class="ppb-wrap ppb-header-inner">
+      <a href="#top" class="ppb-brand">
+        <strong>{business.name}</strong>
+        <span>3 Marine Parade · Warrenpoint · Carlingford Lough</span>
+      </a>
+      <nav class="ppb-nav" aria-label="Primary">
+        <a href="#menu">Menus &amp; Bar</a>
+        <a href="#kitchen">The Kitchen</a>
+        <a href="#reserve">Table Planner</a>
+        <a href="#visit">Find Us</a>
+      </nav>
+      <div class="ppb-header-actions">
+        <a class="ppb-header-tel" href={business.phoneHref}>{business.phone}</a>
+        <a class="ppb-header-cta" href="#reserve">Plan a table</a>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="ppb-hero" aria-label="The Posh Pig Bar & Bistro Warrenpoint">
+      <div class="ppb-wrap">
+        <div class="ppb-hero-deck">
+          <div class="ppb-hero-title-col">
+            <p class="ppb-kicker">Marine Parade · Carlingford Lough</p>
+            <h1>
+              Candlelit supper &amp; <em>coastal pours</em> along Marine Parade.
+            </h1>
+          </div>
+          <div class="ppb-hero-side">
+            <p class="ppb-hero-lead">
+              A coastal gastropub and cocktail bar overlooking Carlingford Lough in Warrenpoint,
+              serving small plates, posh platters, hearty classics and seasonal seafood made with
+              locally sourced ingredients seven days a week.
+            </p>
+            <div class="ppb-hero-actions">
+              <a class="ppb-btn-primary" href="#reserve">Plan your table</a>
+              <a class="ppb-btn-ghost" href="#menu">Browse menus &amp; cocktails</a>
+            </div>
+            <p class="ppb-hero-hours">
+              Mon–Sat 11:00am–9:00pm · Sun 12:00pm–9:00pm · {business.phone}
+            </p>
+          </div>
+        </div>
+
+        <figure class="ppb-hero-frame">
+          <picture>
+            <source
+              type="image/webp"
+              srcset={`${ppbImages.hero.webp640} 640w, ${ppbImages.hero.webp1265} 1265w`}
+              sizes="(max-width: 1240px) 94vw, 1240px"
+            />
+            <img
+              src={ppbImages.hero.jpg}
+              width="1600"
+              height="900"
+              alt={ppbImages.hero.alt}
+              loading="eager"
+              fetchpriority="high"
+            />
+          </picture>
+          <figcaption>
+            <span>{ppbImages.hero.caption}</span>
+            <span>{business.shortAddress}</span>
+          </figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section class="ppb-band ppb-band-cream" id="menu">
+      <div class="ppb-wrap">
+        <div class="ppb-section-head">
+          <div>
+            <p class="ppb-eyebrow">Menus &amp; Cellar List</p>
+            <h2>Festive dining plates &amp; bar pours, mixed to order.</h2>
+          </div>
+          <p>
+            Explore our three-course Christmas Party Night menu at £40 per person alongside house
+            cocktails, classic serves, martinis, fresh mojitos, Prosecco and coastal white wines.
+          </p>
+        </div>
+
+        <div class="ppb-menu-browser" data-ppb-menu>
+          <fieldset class="ppb-tab-fieldset">
+            <legend class="ppb-sr-only">Choose a menu section</legend>
+            <div class="ppb-tab-rail">
+              {menuTabs.map((tab, idx) => (
+                <label class="ppb-tab">
+                  <input
+                    type="radio"
+                    name="ppb-menu-tab"
+                    value={tab.id}
+                    checked={idx === 0}
+                  />
+                  <span class="ppb-tab-pill">{tab.label}</span>
+                </label>
+              ))}
+            </div>
+          </fieldset>
+
+          {menuTabs.map((tab, idx) => (
+            <div
+              class="ppb-menu-panel"
+              data-ppb-panel={tab.id}
+              hidden={idx !== 0}
+            >
+              <div class="ppb-menu-panel-head">
+                <p>{tab.intro}</p>
+                {tab.id === "festive" ? (
+                  <button
+                    type="button"
+                    class="ppb-btn-inline"
+                    data-ppb-pick="Group Party Menu (£40pp)"
+                  >
+                    Estimate a Party Table (£40pp)
+                  </button>
+                ) : (
+                  <button
+                    type="button"
+                    class="ppb-btn-inline"
+                    data-ppb-pick="Cocktails & Small Plates"
+                  >
+                    Book for Cocktails &amp; Small Plates
+                  </button>
+                )}
+              </div>
+
+              <div
+                class:list={[
+                  "ppb-menu-columns",
+                  tab.groups.length === 2 && "ppb-menu-columns-2",
+                ]}
+              >
+                {tab.groups.map((group) => (
+                  <article class="ppb-menu-card">
+                    <h3>{group.title}</h3>
+                    <ul class="ppb-menu-list">
+                      {group.items.map((item) => (
+                        <li>
+                          <div class="ppb-dish-top">
+                            <strong>{item.name}</strong>
+                            {item.tag && <span class="ppb-dish-tag">{item.tag}</span>}
+                          </div>
+                          <span>{item.detail}</span>
+                        </li>
+                      ))}
+                    </ul>
+                  </article>
+                ))}
+              </div>
+            </div>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <section class="ppb-band ppb-band-parchment" id="kitchen">
+      <div class="ppb-wrap">
+        <div class="ppb-kitchen-grid">
+          <div class="ppb-kitchen-copy">
+            <p class="ppb-eyebrow">The Kitchen &amp; Bar</p>
+            <h2>Small plates, posh platters &amp; seasonal seafood on the promenade.</h2>
+            <p>
+              Whether you call in from Marine Parade for a daytime lunch, settle into an evening
+              supper of pan-fried sea bass with champ and creamed leek, or gather the table for
+              house cocktails and sharing platters, the kitchen works around locally sourced
+              ingredients and unhurried hospitality.
+            </p>
+
+            <dl class="ppb-highlights-dl">
+              {kitchenHighlights.map((item) => (
+                <div>
+                  <dt>{item.term}</dt>
+                  <dd>{item.detail}</dd>
+                </div>
+              ))}
+            </dl>
+          </div>
+
+          <figure class="ppb-detail-figure">
+            <picture>
+              <source
+                type="image/webp"
+                srcset={`${ppbImages.detail.webp640} 640w, ${ppbImages.detail.webp1265} 1265w`}
+                sizes="(max-width: 960px) 94vw, 46vw"
+              />
+              <img
+                src={ppbImages.detail.jpg}
+                width="1600"
+                height="1200"
+                alt={ppbImages.detail.alt}
+                loading="lazy"
+              />
+            </picture>
+            <figcaption>{ppbImages.detail.caption}</figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <section class="ppb-band ppb-band-plum" id="reserve">
+      <div class="ppb-wrap">
+        <div class="ppb-section-head">
+          <div>
+            <p class="ppb-eyebrow ppb-eyebrow-brass">Reservations &amp; Party Nights</p>
+            <h2>Table &amp; Group Dining Planner.</h2>
+          </div>
+          <p>
+            Choose Main Bistro dining, Cocktails &amp; Small Plates, or our £40 per person Group
+            Party Menu, set your party size and preferred sitting, and send your enquiry straight
+            to our Warrenpoint team.
+          </p>
+        </div>
+
+        <div class="ppb-tool" data-ppb-tool>
+          <div class="ppb-controls">
+            <fieldset class="ppb-fieldset">
+              <legend class="ppb-legend">Dining experience</legend>
+              <div class="ppb-radio-stack">
+                {diningExperiences.map((exp, idx) => (
+                  <label class="ppb-radio">
+                    <input
+                      type="radio"
+                      name="ppb-experience"
+                      value={exp.id}
+                      checked={idx === 0}
+                    />
+                    <span class="ppb-radio-card">
+                      <strong>{exp.title}</strong>
+                      <small>{exp.subtitle}</small>
+                    </span>
+                  </label>
+                ))}
+              </div>
+            </fieldset>
+
+            <div class="ppb-row-2">
+              <div>
+                <label class="ppb-label" for="ppb-guests">Number of guests</label>
+                <input
+                  id="ppb-guests"
+                  class="ppb-input"
+                  type="number"
+                  min="1"
+                  max="40"
+                  value="4"
+                />
+              </div>
+              <div>
+                <label class="ppb-label" for="ppb-sitting">Preferred sitting</label>
+                <select id="ppb-sitting" class="ppb-input">
+                  {sittingOptions.map((slot) => (
+                    <option value={slot}>{slot}</option>
+                  ))}
+                </select>
+              </div>
+            </div>
+
+            <div>
+              <label class="ppb-label" for="ppb-notes">
+                Preferred date, time, dietary notes or Beef Fillet (+£10) requests
+              </label>
+              <input
+                id="ppb-notes"
+                class="ppb-input"
+                type="text"
+                placeholder="e.g. Saturday at 7:00pm, 2 Beef Fillet supplements and 1 vegetarian guest"
+              />
+            </div>
+          </div>
+
+          <div class="ppb-summary">
+            <div class="ppb-summary-head">
+              <p class="ppb-summary-total" data-ppb-total>Table for 4 guests</p>
+              <p class="ppb-summary-sub" data-ppb-sub>
+                Main Bistro · Warrenpoint · Monday–Saturday (11:00am–9:00pm)
+              </p>
+            </div>
+            <output class="ppb-output" aria-live="polite"></output>
+            <p class="ppb-summary-note">
+              Open Mon–Sat 11:00am–9:00pm &amp; Sun 12:00pm–9:00pm. Deposits are required for
+              Christmas Party Night bookings (£40pp).
+            </p>
+            <button type="button" class="ppb-btn-primary" data-ppb-submit>
+              Send table enquiry to {business.email}
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="ppb-band ppb-band-cream" id="visit">
+      <div class="ppb-wrap">
+        <div class="ppb-section-head">
+          <div>
+            <p class="ppb-eyebrow">Marine Parade · Warrenpoint</p>
+            <h2>Right on the waterfront overlooking Carlingford Lough.</h2>
+          </div>
+          <p>
+            Find us at 3 Marine Parade in Warrenpoint, minutes from Rostrevor and a short drive
+            along the lough road from Newry.
+          </p>
+        </div>
+
+        <div class="ppb-visit-grid">
+          <LocalAreaMap
+            id="ppb-map"
+            businessName={business.name}
+            address={business.address}
+            lon={business.lon}
+            lat={business.lat}
+            spanKm={13}
+            markers={ppbMapMarkers}
+            kicker="Warrenpoint · Carlingford Lough"
+            caption="3 Marine Parade, Warrenpoint, Newry, Co. Down, BT34 3NB · Open seven days."
+            tone="light"
+          />
+
+          <dl class="ppb-dl">
+            <div>
+              <dt>Address</dt>
+              <dd>{business.address}</dd>
+            </div>
+            <div>
+              <dt>Opening Hours</dt>
+              <dd>
+                {business.hoursMonSat}
+                <br />
+                {business.hoursSun}
+              </dd>
+            </div>
+            <div>
+              <dt>Telephone</dt>
+              <dd>
+                <a href={business.phoneHref}>{business.phone}</a>
+              </dd>
+            </div>
+            <div>
+              <dt>Email &amp; Website</dt>
+              <dd>
+                <a href={business.emailHref}>{business.email}</a> ·{" "}
+                <a href={business.website} rel="noopener noreferrer">{business.websiteLabel}</a>
+              </dd>
+            </div>
+            <div>
+              <dt>Group Party Nights</dt>
+              <dd>
+                Three-course festive party menu at £40 per person (optional Beef Fillet +£10
+                supplement). Deposits required on group reservations.
+              </dd>
+            </div>
+          </dl>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="ppb-footer">
+    <div class="ppb-wrap ppb-footer-inner">
+      <div>
+        <h3>{business.name}</h3>
+        <p>{business.address} · Mon–Sat 11:00am–9:00pm · Sun 12:00pm–9:00pm</p>
+      </div>
+      <div class="ppb-footer-links">
+        <a href={business.phoneHref}>{business.phone}</a>
+        <a href={business.emailHref}>{business.email}</a>
+        <a href={business.website} rel="noopener noreferrer">{business.websiteLabel}</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    import { business, diningExperiences } from "./content";
+
+    // Editorial Menu Tabs
+    const menuRoot = document.querySelector<HTMLElement>("[data-ppb-menu]");
+    if (menuRoot) {
+      const panels = menuRoot.querySelectorAll<HTMLElement>("[data-ppb-panel]");
+      const syncMenuTabs = () => {
+        const active =
+          menuRoot.querySelector<HTMLInputElement>('input[name="ppb-menu-tab"]:checked')?.value ??
+          "festive";
+        panels.forEach((panel) => {
+          panel.hidden = panel.getAttribute("data-ppb-panel") !== active;
+        });
+      };
+      menuRoot.addEventListener("change", syncMenuTabs);
+      syncMenuTabs();
+    }
+
+    // Table & Group Dining Planner
+    const box = document.querySelector<HTMLElement>("[data-ppb-tool]")!;
+    const out = box.querySelector<HTMLElement>("output")!;
+    const totalEl = box.querySelector<HTMLElement>("[data-ppb-total]")!;
+    const subEl = box.querySelector<HTMLElement>("[data-ppb-sub]")!;
+    const guestsEl = box.querySelector<HTMLInputElement>("#ppb-guests")!;
+    const sittingEl = box.querySelector<HTMLSelectElement>("#ppb-sitting")!;
+    const notesEl = box.querySelector<HTMLInputElement>("#ppb-notes")!;
+    const submitBtn = box.querySelector<HTMLButtonElement>("[data-ppb-submit]")!;
+
+    const getExperience = () => {
+      const picked = box.querySelector<HTMLInputElement>(
+        'input[name="ppb-experience"]:checked',
+      )?.value;
+      return diningExperiences.find((item) => item.id === picked) ?? diningExperiences[0];
+    };
+
+    const buildEnquiry = () => {
+      const experience = getExperience();
+      const guests = Math.max(1, Math.min(40, Math.round(Number(guestsEl.value) || 2)));
+      const guestLabel = `${guests} guest${guests === 1 ? "" : "s"}`;
+      const sitting = sittingEl.value;
+      const notes = notesEl.value.trim();
+
+      let estimateLine = "";
+      if (experience.pricePerPerson !== null) {
+        const total = guests * experience.pricePerPerson;
+        const formatted = `£${total}`;
+        totalEl.textContent = `${formatted} (${guestLabel})`;
+        subEl.textContent = `${experience.title} · £${experience.pricePerPerson} per person · Deposit required`;
+        estimateLine = `Party Menu estimate: ${guestLabel} × £${experience.pricePerPerson} = ${formatted} (deposits required; optional Beef Fillet +£10 supplement)`;
+        submitBtn.textContent = `Request party booking (${formatted}) via ${business.email}`;
+      } else {
+        totalEl.textContent = `Table for ${guestLabel}`;
+        subEl.textContent = `${experience.title} · ${business.town} · ${sitting}`;
+        estimateLine = `Booking type: ${experience.title} for ${guestLabel}`;
+        submitBtn.textContent = `Send table enquiry to ${business.email}`;
+      }
+
+      const lines = [
+        `Venue: ${business.name}, ${business.shortAddress}`,
+        `Experience: ${experience.title}`,
+        `Party size: ${guestLabel}`,
+        estimateLine,
+        `Preferred sitting: ${sitting}`,
+        notes ? `Guest notes: ${notes}` : "",
+        `Address: ${business.address} · Tel ${business.phone}`,
+      ].filter(Boolean);
+
+      return {
+        subject:
+          experience.pricePerPerson !== null
+            ? `The Posh Pig Warrenpoint Party Enquiry: ${guestLabel} (£${guests * experience.pricePerPerson})`
+            : `The Posh Pig Warrenpoint Table Enquiry: ${experience.title} (${guestLabel})`,
+        body: lines.join("\n"),
+      };
+    };
+
+    const sync = () => {
+      const enquiry = buildEnquiry();
+      out.textContent = enquiry.body;
+      return enquiry;
+    };
+
+    box.addEventListener("change", sync);
+    box.addEventListener("input", sync);
+
+    document.querySelectorAll<HTMLButtonElement>("[data-ppb-pick]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const expId = btn.getAttribute("data-ppb-pick");
+        if (expId) {
+          const radio = box.querySelector<HTMLInputElement>(
+            `input[name="ppb-experience"][value="${expId}"]`,
+          );
+          if (radio) radio.checked = true;
+          if (expId === "Group Party Menu (£40pp)" && Number(guestsEl.value) < 6) {
+            guestsEl.value = "8";
+          }
+        }
+        sync();
+        document.getElementById("reserve")?.scrollIntoView({ behavior: "smooth" });
+      });
+    });
+
+    submitBtn.addEventListener("click", () => {
+      const enquiry = sync();
+      const ev = new CustomEvent("mm:enquiry", {
+        cancelable: true,
+        detail: {
+          to: business.email,
+          phone: business.phone,
+          phoneHref: business.phoneHref,
+          subject: enquiry.subject,
+          body: enquiry.body,
+          label: "Email The Posh Pig Bar & Bistro",
+        },
+      });
+      if (window.dispatchEvent(ev)) {
+        out.textContent = `${enquiry.body}\n\nEmail ${business.email} or call ${business.phone}.`;
+      }
+    });
+
+    sync();
+  </script>
+</ConceptLayout>

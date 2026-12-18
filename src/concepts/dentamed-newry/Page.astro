@@ -1,0 +1,501 @@
+---
+import ConceptLayout from "../_shell/ConceptLayout.astro";
+import LocalAreaMap from "../_shell/LocalAreaMap.astro";
+import {
+  appointmentWindows,
+  business,
+  careBases,
+  clinicalServices,
+  dmdImages,
+  dmdMapMarkers,
+  firstVisitSteps,
+  openingHours,
+  triagePathways,
+} from "./content";
+import "./styles.css";
+---
+
+<ConceptLayout
+  title="DentaMed Dental Care | NHS, Private & Emergency Dentist · Newry"
+  slug="dentamed-newry"
+  bodyClass="concept-page dmd-page"
+  businessName={business.name}
+  town={business.town}
+  fontHref="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@600;700;800&family=DM+Sans:wght@400;500;600;700&display=swap"
+  bannerNote="AI-generated visualisations of a daylight modern dental suite and calm practice reception. Verified first-party details: DentaMed Dental Care; 6 Monaghan Street, Newry, Co. Down, BT35 6BH; tel 028 3089 8104, email info@newrydentamed.co.uk, website newrydentamed.co.uk; Principal Dentist Miss Zivile Kviklyte (D. Stom, Kaunas Medicine University 2002; MSc Restorative & Aesthetic Dentistry, Manchester University 2016; GDC No. 84196; hospital experience in oral surgery, restorative dentistry & orthodontics; NHS and Private care); hours Mon-Tue 9:00am-5:30pm, Wed 9:00am-6:00pm, Thu 9:00am-5:30pm, Fri 9:00am-6:00pm, Alternate Saturdays 9:00am-1:00pm, Sun Closed; 8 services including 24-hour emergency dentist, preventative, kids treatments, white fillings, cosmetic crowns, bridges & dentures, White Wash Laboratories & Opalescence teeth whitening, mouth guards; 15-30 min first visit with visual oral cancer screen, clear cost breakdown and flexible payment terms including NHS (except orthodontics & sedation)."
+>
+  <header class="dmd-header">
+    <div class="dmd-wrap dmd-header-inner">
+      <a href="#top" class="dmd-brand">
+        <strong>{business.name}</strong>
+        <span>6 Monaghan Street · Newry · NHS &amp; Private</span>
+      </a>
+      <nav class="dmd-nav" aria-label="Primary">
+        <a href="#treatments">Treatments</a>
+        <a href="#visit-guide">Your First Visit</a>
+        <a href="#triage">Book &amp; Triage</a>
+        <a href="#visit">Hours &amp; Map</a>
+      </nav>
+      <div class="dmd-header-actions">
+        <a class="dmd-header-tel" href={business.phoneHref}>{business.phone}</a>
+        <a class="dmd-header-cta" href="#triage">Request appointment</a>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="dmd-hero" aria-label="DentaMed Dental Care Newry">
+      <div class="dmd-wrap dmd-hero-grid">
+        <div class="dmd-hero-copy">
+          <div class="dmd-urgent-pill">
+            <span class="dmd-urgent-dot" aria-hidden="true"></span>
+            <span>
+              <strong>24-hour emergency dentist</strong> — call early for same-day relief
+            </span>
+          </div>
+
+          <h1>
+            Calm, modern dental care
+            <br />
+            <mark>in central Newry.</mark>
+          </h1>
+
+          <p class="dmd-hero-lead">
+            NHS and private dentistry in Newry led by {business.principal.name} (MSc Restorative
+            &amp; Aesthetic Dentistry). Clear treatment plans, transparent costs before follow-up,
+            and urgent relief within 24 hours.
+          </p>
+
+          <div class="dmd-hero-actions">
+            <a class="dmd-btn-primary" href="#triage">Plan an appointment</a>
+            <a class="dmd-btn-coral" href={business.phoneHref}>
+              Emergency call {business.phone}
+            </a>
+          </div>
+
+          <dl class="dmd-hero-facts">
+            <div>
+              <dt>Care Options</dt>
+              <dd>NHS &amp; Private · Flexible payment terms</dd>
+            </div>
+            <div>
+              <dt>Late &amp; Weekend Hours</dt>
+              <dd>Wed &amp; Fri to 6:00pm · Alternate Sat 9:00am–1:00pm</dd>
+            </div>
+            <div>
+              <dt>Principal Registration</dt>
+              <dd>GDC No. {business.principal.gdcNumber}</dd>
+            </div>
+          </dl>
+        </div>
+
+        <figure class="dmd-hero-figure">
+          <picture>
+            <source
+              type="image/webp"
+              srcset={`${dmdImages.hero.webp640} 640w, ${dmdImages.hero.webp1265} 1265w`}
+              sizes="(max-width: 960px) 94vw, 48vw"
+            />
+            <img
+              src={dmdImages.hero.jpg}
+              width="1600"
+              height="900"
+              alt={dmdImages.hero.alt}
+              loading="eager"
+              fetchpriority="high"
+            />
+          </picture>
+          <figcaption>
+            <span>{dmdImages.hero.caption}</span>
+            <span>{business.shortAddress}</span>
+          </figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section class="dmd-band dmd-band-mist" id="treatments">
+      <div class="dmd-wrap">
+        <div class="dmd-section-head">
+          <div>
+            <p class="dmd-kicker">Clinical Services</p>
+            <h2>Eight core treatments across NHS and private care.</h2>
+          </div>
+          <p>
+            Flexible payment terms are available alongside NHS dental treatments (excluding
+            orthodontics and sedation), with full written fee clarity before treatment begins.
+          </p>
+        </div>
+
+        <ul class="dmd-service-grid">
+          {clinicalServices.map((service) => (
+            <li
+              class:list={[
+                "dmd-service-card",
+                service.urgent && "dmd-service-card-urgent",
+              ]}
+            >
+              <div>
+                <div class="dmd-service-top">
+                  <span class="dmd-service-num">{service.index}</span>
+                  <span class="dmd-service-basis">{service.basis}</span>
+                </div>
+                <h3>{service.title}</h3>
+                <p>{service.summary}</p>
+              </div>
+              <div class="dmd-service-foot">
+                <button
+                  type="button"
+                  class="dmd-btn-inline"
+                  data-dmd-pick={service.pathway}
+                >
+                  Select in planner
+                </button>
+              </div>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </section>
+
+    <section class="dmd-band dmd-band-porcelain" id="visit-guide">
+      <div class="dmd-wrap dmd-guide-grid">
+        <div class="dmd-guide-copy">
+          <p class="dmd-kicker">Principal Dentist &amp; First Visit</p>
+          <h2>{business.principal.name}</h2>
+          <p class="dmd-principal-cred">
+            {business.principal.qualifications} · GDC No. {business.principal.gdcNumber}
+          </p>
+          <p class="dmd-guide-intro">{business.principal.background}</p>
+
+          <div class="dmd-walkthrough">
+            <h3>What happens at your 15–30 minute first visit</h3>
+            <ol class="dmd-steps-list">
+              {firstVisitSteps.map((item) => (
+                <li>
+                  <span class="dmd-step-tag">{item.step}</span>
+                  <div>
+                    <strong>{item.title}</strong>
+                    <p>{item.detail}</p>
+                  </div>
+                </li>
+              ))}
+            </ol>
+          </div>
+        </div>
+
+        <div class="dmd-guide-aside">
+          <figure class="dmd-detail-figure">
+            <picture>
+              <source
+                type="image/webp"
+                srcset={`${dmdImages.detail.webp640} 640w, ${dmdImages.detail.webp1265} 1265w`}
+                sizes="(max-width: 960px) 94vw, 44vw"
+              />
+              <img
+                src={dmdImages.detail.jpg}
+                width="1600"
+                height="1200"
+                alt={dmdImages.detail.alt}
+                loading="lazy"
+              />
+            </picture>
+            <figcaption>{dmdImages.detail.caption}</figcaption>
+          </figure>
+
+          <div class="dmd-hours-card">
+            <h3>Practice Opening Hours</h3>
+            <dl class="dmd-hours-list">
+              {openingHours.map((row) => (
+                <div>
+                  <dt>{row.day}</dt>
+                  <dd>{row.hours}</dd>
+                </div>
+              ))}
+            </dl>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="dmd-band dmd-band-teal" id="triage">
+      <div class="dmd-wrap">
+        <div class="dmd-section-head">
+          <div>
+            <p class="dmd-kicker dmd-kicker-light">Appointment &amp; Emergency Triage</p>
+            <h2>Appointment &amp; Emergency Triage Planner.</h2>
+          </div>
+          <p>
+            Select your care pathway, NHS or private preference and ideal appointment window so our
+            Monaghan Street reception team can arrange the right slot promptly.
+          </p>
+        </div>
+
+        <div class="dmd-tool" data-dmd-tool>
+          <div class="dmd-controls">
+            <fieldset class="dmd-fieldset">
+              <legend class="dmd-legend">Care pathway</legend>
+              <div class="dmd-radio-grid">
+                {triagePathways.map((item, idx) => (
+                  <label class="dmd-radio">
+                    <input
+                      type="radio"
+                      name="dmd-pathway"
+                      value={item.id}
+                      checked={idx === 0}
+                    />
+                    <span class="dmd-radio-card">
+                      <strong>{item.label}</strong>
+                      <small>{item.note}</small>
+                    </span>
+                  </label>
+                ))}
+              </div>
+            </fieldset>
+
+            <fieldset class="dmd-fieldset">
+              <legend class="dmd-legend">Care preference</legend>
+              <div class="dmd-radio-row-3">
+                {careBases.map((basis, idx) => (
+                  <label class="dmd-radio">
+                    <input
+                      type="radio"
+                      name="dmd-basis"
+                      value={basis}
+                      checked={idx === 0}
+                    />
+                    <span class="dmd-radio-card dmd-radio-compact">
+                      <strong>{basis}</strong>
+                    </span>
+                  </label>
+                ))}
+              </div>
+            </fieldset>
+
+            <div class="dmd-row-2">
+              <div>
+                <label class="dmd-label" for="dmd-window">Preferred appointment window</label>
+                <select id="dmd-window" class="dmd-input">
+                  {appointmentWindows.map((win) => (
+                    <option value={win}>{win}</option>
+                  ))}
+                </select>
+              </div>
+              <div>
+                <label class="dmd-label" for="dmd-notes">
+                  Symptoms, treatment interest or patient age notes
+                </label>
+                <input
+                  id="dmd-notes"
+                  class="dmd-input"
+                  type="text"
+                  placeholder="e.g. Chipped molar, first check-up for toddler, or Opalescence whitening"
+                />
+              </div>
+            </div>
+          </div>
+
+          <div class="dmd-summary">
+            <div class="dmd-summary-head">
+              <p class="dmd-summary-badge" data-dmd-badge>Emergency · Priority within 24 hours</p>
+              <p class="dmd-summary-title" data-dmd-heading>Emergency</p>
+              <p class="dmd-summary-meta" data-dmd-meta>NHS Care · 6 Monaghan Street, Newry</p>
+            </div>
+            <p class="dmd-guidance" data-dmd-guidance></p>
+            <output class="dmd-output" aria-live="polite"></output>
+            <div class="dmd-summary-actions">
+              <button type="button" class="dmd-btn-coral" data-dmd-submit>
+                Send appointment request to {business.email}
+              </button>
+              <a class="dmd-summary-call" href={business.phoneHref}>
+                Or call reception now on {business.phone}
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="dmd-band dmd-band-mist" id="visit">
+      <div class="dmd-wrap">
+        <div class="dmd-section-head">
+          <div>
+            <p class="dmd-kicker">Find the Practice</p>
+            <h2>6 Monaghan Street in central Newry.</h2>
+          </div>
+          <p>
+            Conveniently placed off Newry city centre with late Wednesday and Friday appointments
+            until 6:00pm plus alternate Saturday morning clinics.
+          </p>
+        </div>
+
+        <div class="dmd-visit-grid">
+          <LocalAreaMap
+            id="dmd-map"
+            businessName={business.name}
+            address={business.address}
+            lon={business.lon}
+            lat={business.lat}
+            spanKm={12}
+            markers={dmdMapMarkers}
+            kicker="Newry · Monaghan Street Clinic"
+            caption="6 Monaghan Street, Newry, Co. Down, BT35 6BH · NHS, Private & 24-hour Emergency Care."
+            tone="light"
+          />
+
+          <dl class="dmd-dl">
+            <div>
+              <dt>Practice Address</dt>
+              <dd>{business.address}</dd>
+            </div>
+            <div>
+              <dt>Telephone (Emergencies &amp; Reception)</dt>
+              <dd>
+                <a href={business.phoneHref}>{business.phone}</a>
+                <br />
+                Early-morning calls prioritised for same-day emergency relief.
+              </dd>
+            </div>
+            <div>
+              <dt>Email &amp; Website</dt>
+              <dd>
+                <a href={business.emailHref}>{business.email}</a> ·{" "}
+                <a href={business.website} rel="noopener noreferrer">{business.websiteLabel}</a>
+              </dd>
+            </div>
+            <div>
+              <dt>Opening Hours</dt>
+              <dd>
+                Mon, Tue, Thu: 9:00am–5:30pm
+                <br />
+                Wed &amp; Fri: 9:00am–6:00pm
+                <br />
+                Alternate Saturdays: 9:00am–1:00pm · Sunday: Closed
+              </dd>
+            </div>
+            <div>
+              <dt>Principal Dentist &amp; Payment Options</dt>
+              <dd>
+                {business.principal.name} (GDC No. {business.principal.gdcNumber}). Flexible payment
+                terms including NHS treatments (except orthodontics &amp; sedation).
+              </dd>
+            </div>
+          </dl>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="dmd-footer">
+    <div class="dmd-wrap dmd-footer-inner">
+      <div>
+        <h3>{business.name}</h3>
+        <p>
+          {business.address} · Principal Dentist {business.principal.name} (GDC No.{" "}
+          {business.principal.gdcNumber})
+        </p>
+      </div>
+      <div class="dmd-footer-links">
+        <a href={business.phoneHref}>{business.phone}</a>
+        <a href={business.emailHref}>{business.email}</a>
+        <a href={business.website} rel="noopener noreferrer">{business.websiteLabel}</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    import { business, triagePathways } from "./content";
+
+    const box = document.querySelector<HTMLElement>("[data-dmd-tool]")!;
+    const out = box.querySelector<HTMLElement>("output")!;
+    const badgeEl = box.querySelector<HTMLElement>("[data-dmd-badge]")!;
+    const headingEl = box.querySelector<HTMLElement>("[data-dmd-heading]")!;
+    const metaEl = box.querySelector<HTMLElement>("[data-dmd-meta]")!;
+    const guidanceEl = box.querySelector<HTMLElement>("[data-dmd-guidance]")!;
+    const windowEl = box.querySelector<HTMLSelectElement>("#dmd-window")!;
+    const notesEl = box.querySelector<HTMLInputElement>("#dmd-notes")!;
+    const submitBtn = box.querySelector<HTMLButtonElement>("[data-dmd-submit]")!;
+
+    const getPathway = () => {
+      const val = box.querySelector<HTMLInputElement>('input[name="dmd-pathway"]:checked')?.value;
+      return triagePathways.find((item) => item.id === val) ?? triagePathways[0];
+    };
+
+    const getBasis = () =>
+      box.querySelector<HTMLInputElement>('input[name="dmd-basis"]:checked')?.value ?? "NHS Care";
+
+    const buildBrief = () => {
+      const pathway = getPathway();
+      const basis = getBasis();
+      const preferredWindow = windowEl.value;
+      const notes = notesEl.value.trim();
+
+      badgeEl.textContent =
+        pathway.id === "Emergency"
+          ? "Emergency · Priority within 24 hours"
+          : `${basis} · ${business.shortAddress}`;
+      headingEl.textContent = pathway.label;
+      metaEl.textContent = `${basis} · ${preferredWindow}`;
+      guidanceEl.textContent = pathway.guidance;
+
+      const lines = [
+        `Care pathway: ${pathway.label}`,
+        `Care preference: ${basis}`,
+        `Preferred window: ${preferredWindow}`,
+        notes ? `Patient notes: ${notes}` : "",
+        `Practice: ${business.name}, ${business.address}`,
+        `Reception & emergency phone: ${business.phone}`,
+      ].filter(Boolean);
+
+      return {
+        subject: `DentaMed Dental Care Request: ${pathway.label} (${basis})`,
+        body: lines.join("\n"),
+      };
+    };
+
+    const sync = () => {
+      const brief = buildBrief();
+      out.textContent = brief.body;
+      return brief;
+    };
+
+    box.addEventListener("change", sync);
+    box.addEventListener("input", sync);
+
+    document.querySelectorAll<HTMLButtonElement>("[data-dmd-pick]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const picked = btn.getAttribute("data-dmd-pick");
+        if (picked) {
+          const radio = box.querySelector<HTMLInputElement>(
+            `input[name="dmd-pathway"][value="${picked}"]`,
+          );
+          if (radio) radio.checked = true;
+          if (picked === "Emergency") {
+            windowEl.selectedIndex = 0;
+          }
+        }
+        sync();
+        document.getElementById("triage")?.scrollIntoView({ behavior: "smooth" });
+      });
+    });
+
+    submitBtn.addEventListener("click", () => {
+      const brief = sync();
+      const ev = new CustomEvent("mm:enquiry", {
+        cancelable: true,
+        detail: {
+          to: business.email,
+          phone: business.phone,
+          phoneHref: business.phoneHref,
+          subject: brief.subject,
+          body: brief.body,
+          label: `Email ${business.name}`,
+        },
+      });
+      if (window.dispatchEvent(ev)) {
+        out.textContent = `${brief.body}\n\nEmail ${business.email} or call ${business.phone}.`;
+      }
+    });
+
+    sync();
+  </script>
+</ConceptLayout>

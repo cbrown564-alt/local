@@ -1,0 +1,547 @@
+---
+import ConceptLayout from "../_shell/ConceptLayout.astro";
+import LocalAreaMap from "../_shell/LocalAreaMap.astro";
+import {
+  ageGroups,
+  beginnerFaq,
+  business,
+  coachingRoster,
+  disciplineStrip,
+  timetableDays,
+  timetableFilters,
+  trialProgrammes,
+  ttnImages,
+  ttnMapMarkers,
+  weeklyClasses,
+} from "./content";
+import "./styles.css";
+---
+
+<ConceptLayout
+  title="Team Torres Newry | BJJ, MMA, Muay Thai & K1 Kickboxing HQ · Newry"
+  slug="team-torres-newry"
+  bodyClass="concept-page ttn-page"
+  businessName={business.name}
+  town={business.town}
+  fontHref="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=Barlow:wght@400;500;600;700&display=swap"
+  bannerNote="AI-generated visualisations of a Newry martial arts mat hall and BJJ gi with Muay Thai gloves on a gym bench. Verified first-party details: Team Torres Newry, Flagship HQ of Team Torres Martial Arts (sister clubs in Dundalk, Lisburn, Derry & Limavady); 25 Win Business Park, Newry, Co. Down, BT35 6PH; tel +44 7748 300176, email TeamTorresHq@outlook.com, website teamtorresnewry.com; Brazilian Jiu-Jitsu (Gi & No-Gi), Mixed Martial Arts (MMA), Muay Thai Boxing & K1 Kickboxing; Free Trial Class offered; beginner-friendly (no gi required for first class — loose t-shirt & shorts/trousers without zips/pockets); verified 7-day class timetable and coaching roster (Seb Torres, Sean Smyth, Declan McAleenan, Cormac O'Hanlon, Eddie Salisbury, Colm Hughes, Andrew McGahon, Dylan Nooney, Ruairi Lavery, Yannick Magee)."
+>
+  <header class="ttn-header">
+    <div class="ttn-wrap ttn-header-inner">
+      <a href="#top" class="ttn-brand">
+        <strong>{business.name}</strong>
+        <span>Flagship HQ · 25 Win Business Park · Newry</span>
+      </a>
+      <nav class="ttn-nav" aria-label="Primary">
+        <a href="#timetable">Timetable</a>
+        <a href="#coaches">Coaches &amp; First Class</a>
+        <a href="#trial">Free Trial</a>
+        <a href="#visit">Find HQ</a>
+      </nav>
+      <div class="ttn-header-actions">
+        <a class="ttn-header-tel" href={business.phoneHref}>{business.phone}</a>
+        <a class="ttn-header-cta" href="#trial">Free Trial Class</a>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="ttn-hero" aria-label="Team Torres Newry Martial Arts HQ">
+      <div class="ttn-wrap">
+        <div class="ttn-poster-grid">
+          <div class="ttn-poster-head">
+            <p class="ttn-kicker">
+              {business.organisation} · {business.role} · {business.town}
+            </p>
+            <h1>
+              BJJ, MMA &amp; Muay Thai
+              <br />
+              <mark>built on the mats.</mark>
+            </h1>
+          </div>
+          <div class="ttn-poster-meta">
+            <p class="ttn-hero-lead">
+              Train at the flagship headquarters of {business.organisation} at 25 Win Business
+              Park, Newry. Seven days of coached Brazilian Jiu-Jitsu (Gi &amp; No-Gi), MMA, Muay
+              Thai Boxing and K1 Kickboxing for beginners, kids, teens, women and competitors.
+            </p>
+            <div class="ttn-hero-actions">
+              <a class="ttn-btn-primary" href="#trial">Book a free trial class</a>
+              <a class="ttn-btn-ghost" href="#timetable">View 7-day timetable</a>
+            </div>
+          </div>
+        </div>
+
+        <ul class="ttn-discipline-strip" aria-label="Martial arts disciplines">
+          {disciplineStrip.map((item) => (
+            <li>
+              <span class="ttn-code">{item.code}</span>
+              <strong>{item.name}</strong>
+              <span>{item.detail}</span>
+            </li>
+          ))}
+        </ul>
+
+        <figure class="ttn-hero-plate">
+          <picture>
+            <source
+              type="image/webp"
+              srcset={`${ttnImages.hero.webp640} 640w, ${ttnImages.hero.webp1265} 1265w`}
+              sizes="(max-width: 1240px) 94vw, 1240px"
+            />
+            <img
+              src={ttnImages.hero.jpg}
+              width="1600"
+              height="900"
+              alt={ttnImages.hero.alt}
+              loading="eager"
+              fetchpriority="high"
+            />
+          </picture>
+          <figcaption>
+            <span>{ttnImages.hero.caption}</span>
+            <span>{business.shortAddress}</span>
+          </figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section class="ttn-band ttn-band-chalk" id="timetable">
+      <div class="ttn-wrap">
+        <div class="ttn-section-head">
+          <div>
+            <p class="ttn-eyebrow">Monday to Sunday Schedule</p>
+            <h2>7-Day Weekly Class Timetable.</h2>
+          </div>
+          <p>
+            Filter sessions by discipline or age group, then click any class on the board to load
+            it straight into your free trial booking below.
+          </p>
+        </div>
+
+        <div class="ttn-timetable-shell" data-ttn-timetable>
+          <div class="ttn-filter-bar">
+            <fieldset class="ttn-filter-fieldset">
+              <legend class="ttn-sr-only">Filter timetable by discipline</legend>
+              <div class="ttn-filter-rail">
+                {timetableFilters.map((filter, idx) => (
+                  <label class="ttn-filter">
+                    <input
+                      type="radio"
+                      name="ttn-filter"
+                      value={filter.id}
+                      checked={idx === 0}
+                    />
+                    <span class="ttn-filter-pill">{filter.label}</span>
+                  </label>
+                ))}
+              </div>
+            </fieldset>
+            <p class="ttn-filter-count" data-ttn-count aria-live="polite">
+              Showing {weeklyClasses.length} classes across 7 days
+            </p>
+          </div>
+
+          <div class="ttn-week-grid">
+            {timetableDays.map((day) => {
+              const dayItems = weeklyClasses.filter((c) => c.day === day);
+              return (
+                <article class="ttn-day-col" data-ttn-day={day}>
+                  <header class="ttn-day-head">
+                    <h3>{day}</h3>
+                    <span data-ttn-day-count>{dayItems.length}</span>
+                  </header>
+                  <ul class="ttn-class-list">
+                    {dayItems.map((cls) => (
+                      <li
+                        class="ttn-class-item"
+                        data-ttn-tags={cls.tags.join(" ")}
+                      >
+                        <button
+                          type="button"
+                          class="ttn-class-btn"
+                          data-ttn-pick-class={cls.id}
+                        >
+                          <span class="ttn-class-time">{cls.time}</span>
+                          <strong class="ttn-class-title">{cls.title}</strong>
+                          <span class="ttn-class-coach">{cls.coach}</span>
+                          <span class="ttn-class-action">Select for trial &rarr;</span>
+                        </button>
+                      </li>
+                    ))}
+                  </ul>
+                  <p class="ttn-day-empty" data-ttn-day-empty hidden>
+                    No classes in this filter
+                  </p>
+                </article>
+              );
+            })}
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="ttn-band ttn-band-white" id="coaches">
+      <div class="ttn-wrap">
+        <div class="ttn-coaches-grid">
+          <div class="ttn-beginner-col">
+            <p class="ttn-eyebrow">First Class &amp; HQ Standards</p>
+            <h2>Walk in as a complete beginner. No gi needed on day one.</h2>
+            <p class="ttn-intro-copy">
+              Every beginner class at Win Business Park breaks down fundamentals step by step.
+              Bring a loose t-shirt and shorts or training trousers with no zips or pockets — our
+              coaches handle the rest.
+            </p>
+
+            <figure class="ttn-detail-figure">
+              <picture>
+                <source
+                  type="image/webp"
+                  srcset={`${ttnImages.detail.webp640} 640w, ${ttnImages.detail.webp1265} 1265w`}
+                  sizes="(max-width: 960px) 94vw, 44vw"
+                />
+                <img
+                  src={ttnImages.detail.jpg}
+                  width="1600"
+                  height="1200"
+                  alt={ttnImages.detail.alt}
+                  loading="lazy"
+                />
+              </picture>
+              <figcaption>{ttnImages.detail.caption}</figcaption>
+            </figure>
+
+            <dl class="ttn-faq-dl">
+              {beginnerFaq.map((item) => (
+                <div>
+                  <dt>{item.term}</dt>
+                  <dd>{item.detail}</dd>
+                </div>
+              ))}
+            </dl>
+          </div>
+
+          <div class="ttn-roster-col">
+            <div class="ttn-roster-head">
+              <p class="ttn-eyebrow">Newry Coaching Roster</p>
+              <h3>Ten coaches across grappling &amp; striking.</h3>
+            </div>
+            <ul class="ttn-roster-grid">
+              {coachingRoster.map((coach, idx) => (
+                <li>
+                  <span class="ttn-roster-num">
+                    {String(idx + 1).padStart(2, "0")}
+                  </span>
+                  <div>
+                    <strong>{coach.name}</strong>
+                    <p>{coach.classes}</p>
+                  </div>
+                </li>
+              ))}
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="ttn-band ttn-band-obsidian" id="trial">
+      <div class="ttn-wrap">
+        <div class="ttn-section-head">
+          <div>
+            <p class="ttn-eyebrow ttn-eyebrow-crimson">Complimentary First Session</p>
+            <h2>Free Trial Class Matcher.</h2>
+          </div>
+          <p>
+            Choose your programme, age group and preferred weekly class at 25 Win Business Park,
+            Newry, and send your free trial request directly to {business.email}.
+          </p>
+        </div>
+
+        <div class="ttn-tool" data-ttn-tool>
+          <div class="ttn-controls">
+            <fieldset class="ttn-fieldset">
+              <legend class="ttn-legend">Choose your discipline</legend>
+              <div class="ttn-radio-grid">
+                {trialProgrammes.map((prog, idx) => (
+                  <label class="ttn-radio">
+                    <input
+                      type="radio"
+                      name="ttn-programme"
+                      value={prog.id}
+                      checked={idx === 0}
+                    />
+                    <span class="ttn-radio-card">
+                      <strong>{prog.title}</strong>
+                      <small>{prog.note}</small>
+                    </span>
+                  </label>
+                ))}
+              </div>
+            </fieldset>
+
+            <div class="ttn-row-2">
+              <div>
+                <label class="ttn-label" for="ttn-age">Age group &amp; experience</label>
+                <select id="ttn-age" class="ttn-input">
+                  {ageGroups.map((group) => (
+                    <option value={group}>{group}</option>
+                  ))}
+                </select>
+              </div>
+              <div>
+                <label class="ttn-label" for="ttn-session">Preferred weekly class</label>
+                <select id="ttn-session" class="ttn-input">
+                  <option value="First suitable beginner session">
+                    First suitable beginner session
+                  </option>
+                  {weeklyClasses.map((cls) => (
+                    <option value={`${cls.day} ${cls.time} — ${cls.title} (${cls.coach})`}>
+                      {cls.day} {cls.time} — {cls.title} ({cls.coach})
+                    </option>
+                  ))}
+                </select>
+              </div>
+            </div>
+
+            <div>
+              <label class="ttn-label" for="ttn-notes">
+                Your name, goals or prior training notes
+              </label>
+              <input
+                id="ttn-notes"
+                class="ttn-input"
+                type="text"
+                placeholder="e.g. Complete beginner looking to try Tuesday 18:00 BJJ Beginners"
+              />
+            </div>
+          </div>
+
+          <div class="ttn-summary">
+            <div class="ttn-summary-head">
+              <p class="ttn-summary-title" data-ttn-heading>
+                Free Trial · Brazilian Jiu-Jitsu (Gi &amp; No-Gi)
+              </p>
+              <p class="ttn-summary-meta" data-ttn-meta>
+                Adult Beginner · 25 Win Business Park, Newry
+              </p>
+            </div>
+            <output class="ttn-output" aria-live="polite"></output>
+            <p class="ttn-summary-note">
+              What to bring: loose t-shirt and shorts or trousers without zips or pockets. No gi
+              needed for your first class.
+            </p>
+            <button type="button" class="ttn-btn-primary" data-ttn-submit>
+              Request free trial via {business.email}
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="ttn-band ttn-band-chalk" id="visit">
+      <div class="ttn-wrap">
+        <div class="ttn-section-head">
+          <div>
+            <p class="ttn-eyebrow">25 Win Business Park · Newry</p>
+            <h2>Find Team Torres HQ in Newry.</h2>
+          </div>
+          <p>
+            Located at 25 Win Business Park off the Canal Quay / Belfast Road side of Newry, with
+            sister clubs across {business.sisterClubs}.
+          </p>
+        </div>
+
+        <div class="ttn-visit-grid">
+          <LocalAreaMap
+            id="ttn-map"
+            businessName={business.name}
+            address={business.address}
+            lon={business.lon}
+            lat={business.lat}
+            spanKm={14}
+            markers={ttnMapMarkers}
+            kicker="Newry · Win Business Park HQ"
+            caption="25 Win Business Park, Newry, Co. Down, BT35 6PH · Flagship HQ of Team Torres Martial Arts."
+            tone="light"
+          />
+
+          <dl class="ttn-dl">
+            <div>
+              <dt>HQ Address</dt>
+              <dd>{business.address}</dd>
+            </div>
+            <div>
+              <dt>Telephone</dt>
+              <dd>
+                <a href={business.phoneHref}>{business.phone}</a>
+              </dd>
+            </div>
+            <div>
+              <dt>Email &amp; Website</dt>
+              <dd>
+                <a href={business.emailHref}>{business.email}</a> ·{" "}
+                <a href={business.website} rel="noopener noreferrer">{business.websiteLabel}</a>
+              </dd>
+            </div>
+            <div>
+              <dt>Disciplines</dt>
+              <dd>
+                Brazilian Jiu-Jitsu (Gi &amp; No-Gi), Mixed Martial Arts (MMA), Muay Thai Boxing
+                &amp; K1 Kickboxing.
+              </dd>
+            </div>
+            <div>
+              <dt>Sister Clubs</dt>
+              <dd>{business.sisterClubs}</dd>
+            </div>
+          </dl>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="ttn-footer">
+    <div class="ttn-wrap ttn-footer-inner">
+      <div>
+        <h3>{business.name}</h3>
+        <p>
+          {business.address} · {business.role} ({business.sisterClubs})
+        </p>
+      </div>
+      <div class="ttn-footer-links">
+        <a href={business.phoneHref}>{business.phone}</a>
+        <a href={business.emailHref}>{business.email}</a>
+        <a href={business.website} rel="noopener noreferrer">{business.websiteLabel}</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    import { business, trialProgrammes, weeklyClasses } from "./content";
+
+    // Interactive 7-Day Timetable Filter
+    const timetableRoot = document.querySelector<HTMLElement>("[data-ttn-timetable]");
+    const countEl = document.querySelector<HTMLElement>("[data-ttn-count]");
+
+    if (timetableRoot) {
+      const dayCols = timetableRoot.querySelectorAll<HTMLElement>("[data-ttn-day]");
+      const applyFilter = () => {
+        const active =
+          timetableRoot.querySelector<HTMLInputElement>('input[name="ttn-filter"]:checked')?.value ??
+          "all";
+        let totalVisible = 0;
+        let activeDays = 0;
+
+        dayCols.forEach((col) => {
+          const items = col.querySelectorAll<HTMLElement>(".ttn-class-item");
+          let visibleInDay = 0;
+          items.forEach((item) => {
+            const tags = (item.getAttribute("data-ttn-tags") ?? "").split(/\s+/);
+            const show = active === "all" || tags.includes(active);
+            item.hidden = !show;
+            if (show) visibleInDay++;
+          });
+          totalVisible += visibleInDay;
+          if (visibleInDay > 0) activeDays++;
+          const badge = col.querySelector<HTMLElement>("[data-ttn-day-count]");
+          if (badge) badge.textContent = String(visibleInDay);
+          const empty = col.querySelector<HTMLElement>("[data-ttn-day-empty]");
+          if (empty) empty.hidden = visibleInDay > 0;
+        });
+
+        if (countEl) {
+          countEl.textContent = `Showing ${totalVisible} class${totalVisible === 1 ? "" : "es"} across ${activeDays} day${activeDays === 1 ? "" : "s"}`;
+        }
+      };
+
+      timetableRoot.addEventListener("change", applyFilter);
+      applyFilter();
+    }
+
+    // Free Trial Class Matcher
+    const box = document.querySelector<HTMLElement>("[data-ttn-tool]")!;
+    const out = box.querySelector<HTMLElement>("output")!;
+    const headingEl = box.querySelector<HTMLElement>("[data-ttn-heading]")!;
+    const metaEl = box.querySelector<HTMLElement>("[data-ttn-meta]")!;
+    const ageEl = box.querySelector<HTMLSelectElement>("#ttn-age")!;
+    const sessionEl = box.querySelector<HTMLSelectElement>("#ttn-session")!;
+    const notesEl = box.querySelector<HTMLInputElement>("#ttn-notes")!;
+    const submitBtn = box.querySelector<HTMLButtonElement>("[data-ttn-submit]")!;
+
+    const getProgramme = () =>
+      box.querySelector<HTMLInputElement>('input[name="ttn-programme"]:checked')?.value ??
+      trialProgrammes[0].id;
+
+    const buildBrief = () => {
+      const programme = getProgramme();
+      const age = ageEl.value;
+      const session = sessionEl.value;
+      const notes = notesEl.value.trim();
+
+      headingEl.textContent = `Free Trial · ${programme}`;
+      metaEl.textContent = `${age} · ${business.shortAddress}`;
+
+      const lines = [
+        `Club: ${business.name} (${business.role})`,
+        `Programme: ${programme}`,
+        `Group / experience: ${age}`,
+        `Preferred session: ${session}`,
+        `First class gear: No gi needed — loose t-shirt & shorts/trousers without zips or pockets`,
+        notes ? `Member notes: ${notes}` : "",
+        `Location: ${business.address} · Tel ${business.phone}`,
+      ].filter(Boolean);
+
+      return {
+        subject: `Team Torres Newry Free Trial: ${programme} (${age})`,
+        body: lines.join("\n"),
+      };
+    };
+
+    const sync = () => {
+      const brief = buildBrief();
+      out.textContent = brief.body;
+      return brief;
+    };
+
+    box.addEventListener("change", sync);
+    box.addEventListener("input", sync);
+
+    document.querySelectorAll<HTMLButtonElement>("[data-ttn-pick-class]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const classId = btn.getAttribute("data-ttn-pick-class");
+        const matched = weeklyClasses.find((c) => c.id === classId);
+        if (matched) {
+          const radio = box.querySelector<HTMLInputElement>(
+            `input[name="ttn-programme"][value="${matched.programme}"]`,
+          );
+          if (radio) radio.checked = true;
+          ageEl.value = matched.defaultAge;
+          const optionLabel = `${matched.day} ${matched.time} — ${matched.title} (${matched.coach})`;
+          sessionEl.value = optionLabel;
+        }
+        sync();
+        document.getElementById("trial")?.scrollIntoView({ behavior: "smooth" });
+      });
+    });
+
+    submitBtn.addEventListener("click", () => {
+      const brief = sync();
+      const ev = new CustomEvent("mm:enquiry", {
+        cancelable: true,
+        detail: {
+          to: business.email,
+          phone: business.phone,
+          phoneHref: business.phoneHref,
+          subject: brief.subject,
+          body: brief.body,
+          label: "Email Team Torres Newry",
+        },
+      });
+      if (window.dispatchEvent(ev)) {
+        out.textContent = `${brief.body}\n\nEmail ${business.email} or call ${business.phone}.`;
+      }
+    });
+
+    sync();
+  </script>
+</ConceptLayout>

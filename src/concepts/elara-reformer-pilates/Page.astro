@@ -1,0 +1,478 @@
+---
+import ConceptLayout from "../_shell/ConceptLayout.astro";
+import LocalAreaMap from "../_shell/LocalAreaMap.astro";
+import {
+  apparelItems,
+  business,
+  classFormats,
+  elrImages,
+  elrMapMarkers,
+  pricingPlans,
+  teamPillars,
+} from "./content";
+import "./styles.css";
+
+const memberships = pricingPlans.filter((p) => p.group === "membership");
+const passes = pricingPlans.filter((p) => p.group === "pass");
+---
+
+<ConceptLayout
+  title="Elara Pilates Studio | Reformer & Mat Pilates · Newcastle, Co. Down"
+  slug="elara-reformer-pilates"
+  bodyClass="concept-page elr-page"
+  businessName={business.name}
+  town={business.town}
+  fontHref="https://fonts.googleapis.com/css2?family=Outfit:wght@500;600;700;800&family=Inter:wght@400;500;600;700&display=swap"
+  bannerNote="AI-generated visualisations of a daylight Newcastle reformer Pilates floor and carriage spring detail. Verified first-party details: Elara Pilates Studio founded by qualified Mat & Reformer Pilates instructor Caroline McKenna, with rehabilitation & recovery sessions supported by Caoimhe (qualified Physiotherapist & Pilates instructor); Unit 19, 63A Castlewellan Road, Newcastle, Co. Down, BT33 0JX; email admin@elarapilates.com, website elarapilates.com (email-first, no phone number published); hours Mon–Fri 6:00am–9:00pm, Sat 8:00am–4:00pm, Sun 9:00am–2:00pm; Thursday 6:00pm Social 5KM Run Club meeting at Wings, Downs Road Car Park, Newcastle; classes: Foundations/Beginner Reformer (17+), Stretch & Flow (17+), Intermediate/Advanced Reformer (17+), Teens Reformer (6-week blocks, girls & boys), Pre & Post-Natal Mums & Babies (6-week blocks, babies welcome in car seat/bouncer), Men-Only Reformer (17+), Mat & Reformer, Private Bridal/Birthday/Studio Hire, Joint Family Membership; 12-Month Memberships (£10.00 joining fee): Silver 8/mo £114.00 (£14.25/class), Gold 10/mo £130.00 (£13.00/class), Platinum 12/mo £144.00 (£12.00/class); Class Passes: 1 £17.00, 4 £60.00, 5 £75.00, 8 £120.00, 10 £150.00, 12 £170.00, 18 £250.00, 20 £280.00; Official Un/Altered stockist & Elara apparel: Grip Socks £13.00 (required), Running T-Shirt £20.00, Anthem/Oversized/Running Sweatshirt £45.00, Running Hoodie £50.00; free onsite parking, all reformers/mats/props provided."
+>
+  <header class="elr-header">
+    <div class="elr-wrap elr-header-inner">
+      <a href="#top" class="elr-brand">
+        <strong>{business.name}</strong>
+        <span>Castlewellan Road · Newcastle</span>
+      </a>
+      <nav class="elr-nav" aria-label="Primary">
+        <a href="#classes">Classes &amp; Run Club</a>
+        <a href="#practice">Our Team &amp; Apparel</a>
+        <a href="#memberships">Memberships &amp; Passes</a>
+        <a href="#visit">Visit Us</a>
+      </nav>
+      <div class="elr-header-actions">
+        <a class="elr-header-tel" href={business.emailHref}>{business.email}</a>
+        <a class="elr-header-cta" href="#memberships">Plan your pass</a>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="elr-hero" aria-label="Elara Pilates Studio Newcastle">
+      <div class="elr-wrap elr-hero-grid">
+        <div class="elr-hero-copy">
+          <p class="elr-kicker">{business.shortAddress}</p>
+          <h1>
+            Reformer Pilates in Newcastle,
+            <br />
+            <mark>built for every body.</mark>
+          </h1>
+          <p class="elr-hero-lead">
+            A calm, light-filled reformer and mat space led by founder {business.founder} alongside
+            physiotherapist {business.physio}. Open seven days a week with free onsite parking,
+            every carriage and prop prepared before you step onto the floor.
+          </p>
+          <div class="elr-hero-actions">
+            <a class="elr-btn-primary" href="#memberships">Calculate membership or pass</a>
+            <a class="elr-btn-ghost" href={business.emailHref}>Email {business.email}</a>
+          </div>
+
+          <dl class="elr-facts-strip">
+            <div>
+              <dt>Weekday Hours</dt>
+              <dd>Mon–Fri, 6:00am–9:00pm</dd>
+            </div>
+            <div>
+              <dt>Weekend Hours</dt>
+              <dd>Sat 8am–4pm · Sun 9am–2pm</dd>
+            </div>
+            <div>
+              <dt>Arriving Ready</dt>
+              <dd>Free parking · Grip socks £13.00</dd>
+            </div>
+          </dl>
+        </div>
+
+        <figure class="elr-hero-plate">
+          <picture>
+            <source
+              type="image/webp"
+              srcset={`${elrImages.hero.webp640} 640w, ${elrImages.hero.webp1265} 1265w`}
+              sizes="(max-width: 980px) 94vw, 48vw"
+            />
+            <img
+              src={elrImages.hero.jpg}
+              width="1600"
+              height="900"
+              alt={elrImages.hero.alt}
+              loading="eager"
+              fetchpriority="high"
+            />
+          </picture>
+          <figcaption>
+            <span>{elrImages.hero.caption}</span>
+            <span>BT33 0JX · Newcastle</span>
+          </figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section class="elr-band elr-band-sage" id="classes">
+      <div class="elr-wrap">
+        <div class="elr-section-head">
+          <h2>Structured reformer classes for first-timers, families and athletes.</h2>
+          <p>
+            From 6:00am weekday starts to six-week teen and post-natal blocks, every session is
+            coached with clear cues, calibrated spring options and unhurried progression.
+          </p>
+        </div>
+
+        <ul class="elr-class-grid">
+          {classFormats.map((item) => (
+            <li class="elr-class-card">
+              <span class="elr-class-tag">{item.eligibility}</span>
+              <h3>{item.title}</h3>
+              <p>{item.summary}</p>
+            </li>
+          ))}
+        </ul>
+
+        <div class="elr-runclub">
+          <div>
+            <p class="elr-runclub-kicker">Weekly Community Run · Open to All Paces</p>
+            <h3>Thursday 6:00pm Social 5KM Run Club</h3>
+            <p>
+              Step off the reformer and join our weekly Newcastle 5KM social run. No qualifying pace
+              and no pressure — walk, jog or run along the coast with familiar faces from the
+              floor.
+            </p>
+          </div>
+          <div class="elr-runclub-meta">
+            <div>
+              <strong>Meeting Time</strong>
+              <span>{business.runClubTime}</span>
+            </div>
+            <div>
+              <strong>Meeting Point</strong>
+              <span>{business.runClubMeet}</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="elr-band elr-band-alabaster" id="practice">
+      <div class="elr-wrap">
+        <div class="elr-studio-grid">
+          <figure class="elr-detail-figure">
+            <picture>
+              <source
+                type="image/webp"
+                srcset={`${elrImages.detail.webp640} 640w, ${elrImages.detail.webp1265} 1265w`}
+                sizes="(max-width: 980px) 94vw, 44vw"
+              />
+              <img
+                src={elrImages.detail.jpg}
+                width="1600"
+                height="1200"
+                alt={elrImages.detail.alt}
+                loading="lazy"
+              />
+            </picture>
+            <figcaption>{elrImages.detail.caption}</figcaption>
+          </figure>
+
+          <div class="elr-studio-copy">
+            <h2>Precision coaching paired with physiotherapy-informed recovery.</h2>
+            <p>
+              Whether you are building core strength for the first time, returning after pregnancy,
+              or rebuilding confidence after injury, our team matches spring tension and movement
+              tempo to how your body moves today. All reformers, mats and props are provided.
+            </p>
+
+            <dl class="elr-pillars-dl">
+              {teamPillars.map((pillar) => (
+                <div>
+                  <dt>{pillar.term}</dt>
+                  <dd>{pillar.detail}</dd>
+                </div>
+              ))}
+            </dl>
+
+            <div class="elr-apparel-box">
+              <h3>In-House Apparel &amp; Un/Altered Collection</h3>
+              <ul class="elr-apparel-list">
+                {apparelItems.map((item) => (
+                  <li>
+                    <div>
+                      <strong>{item.name}</strong>
+                      <small>{item.note}</small>
+                    </div>
+                    <span class="elr-apparel-price">{item.price}</span>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="elr-band elr-band-eucalyptus" id="memberships">
+      <div class="elr-wrap">
+        <div class="elr-section-head">
+          <h2>Membership &amp; Class Pass Calculator.</h2>
+          <p>
+            Compare our 12-month Silver, Gold and Platinum memberships (£10.00 joining fee) against
+            flexible class passes from 1 to 20 sessions, add Pilates grip socks if needed, and email
+            your plan directly to {business.email}.
+          </p>
+        </div>
+
+        <div class="elr-tier-strip">
+          {memberships.map((tier) => (
+            <div class="elr-tier-card">
+              <div>
+                <div class="elr-tier-top">
+                  <h3>{tier.shortName.replace(" 12-Month Membership", "")}</h3>
+                  <span class="elr-tier-rate">£{tier.price.toFixed(2)}/mo</span>
+                </div>
+                <p>
+                  {tier.classes} classes/month · £{tier.perClass.toFixed(2)} per class · £10.00
+                  joining fee
+                </p>
+              </div>
+              <button type="button" class="elr-tier-pick" data-elr-pick={tier.id}>
+                Select {tier.shortName.split(" ")[0]}
+              </button>
+            </div>
+          ))}
+        </div>
+
+        <div class="elr-tool" data-elr-tool>
+          <div class="elr-controls">
+            <div>
+              <label class="elr-label" for="elr-plan">Choose a membership or class pass</label>
+              <select id="elr-plan" class="elr-input">
+                <optgroup label="12-Month Memberships (£10.00 joining fee)">
+                  {memberships.map((plan) => (
+                    <option value={plan.id}>{plan.label}</option>
+                  ))}
+                </optgroup>
+                <optgroup label="Flexible Class Passes (no joining fee)">
+                  {passes.map((plan) => (
+                    <option value={plan.id}>{plan.label}</option>
+                  ))}
+                </optgroup>
+              </select>
+            </div>
+
+            <label class="elr-check" for="elr-socks">
+              <input id="elr-socks" type="checkbox" />
+              <span class="elr-check-box" aria-hidden="true"></span>
+              <span class="elr-check-copy">
+                <strong>Add Pilates Grip Socks (+£13.00)</strong>
+                <small>
+                  Grip socks are required for all reformer and mat sessions and can be collected on
+                  arrival at Unit 19.
+                </small>
+              </span>
+            </label>
+
+            <div>
+              <label class="elr-label" for="elr-notes">
+                Class goals, block enquiry or physio recovery notes
+              </label>
+              <input
+                id="elr-notes"
+                class="elr-input"
+                type="text"
+                placeholder="e.g. Beginner reformer mornings, Mums & Babies 6-week block, or joint family enquiry"
+              />
+            </div>
+          </div>
+
+          <div class="elr-summary">
+            <div class="elr-summary-head">
+              <p class="elr-total" data-elr-total>£114.00</p>
+              <p class="elr-total-sub" data-elr-sub>
+                Silver 12-Month Membership · £14.25/class + £10.00 joining fee
+              </p>
+            </div>
+            <output class="elr-output" aria-live="polite"></output>
+            <p class="elr-summary-note">
+              Free onsite parking at Unit 19, 63A Castlewellan Road, Newcastle. All reformers, mats
+              and props provided.
+            </p>
+            <button type="button" class="elr-btn-terracotta" data-elr-submit>
+              Email plan enquiry to {business.email}
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="elr-band elr-band-alabaster" id="visit">
+      <div class="elr-wrap">
+        <div class="elr-section-head">
+          <h2>Find us on Castlewellan Road in Newcastle.</h2>
+          <p>
+            Easy access from Newcastle town centre, Castlewellan and Tollymore with free onsite
+            parking right outside Unit 19.
+          </p>
+        </div>
+
+        <div class="elr-visit-grid">
+          <LocalAreaMap
+            id="elr-map"
+            businessName={business.name}
+            address={business.address}
+            lon={business.lon}
+            lat={business.lat}
+            spanKm={10}
+            markers={elrMapMarkers}
+            kicker="Newcastle · Castlewellan Road"
+            caption="Unit 19, 63A Castlewellan Road, Newcastle, Co. Down, BT33 0JX · Free onsite parking."
+            tone="light"
+          />
+
+          <dl class="elr-dl">
+            <div>
+              <dt>Address</dt>
+              <dd>{business.address}</dd>
+            </div>
+            <div>
+              <dt>Opening Hours</dt>
+              <dd>
+                {business.hoursWeekday}
+                <br />
+                {business.hoursSaturday}
+                <br />
+                {business.hoursSunday}
+              </dd>
+            </div>
+            <div>
+              <dt>Thursday 5KM Run Club</dt>
+              <dd>
+                {business.runClubTime} · Meets at {business.runClubMeet} (open to all paces).
+              </dd>
+            </div>
+            <div>
+              <dt>Email &amp; Website</dt>
+              <dd>
+                <a href={business.emailHref}>{business.email}</a> ·{" "}
+                <a href={business.website} rel="noopener noreferrer">{business.websiteLabel}</a>
+              </dd>
+            </div>
+            <div>
+              <dt>Parking &amp; Equipment</dt>
+              <dd>
+                {business.parking}. {business.equipment}; Pilates grip socks (£13.00) required for
+                all classes.
+              </dd>
+            </div>
+          </dl>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="elr-footer">
+    <div class="elr-wrap elr-footer-inner">
+      <div>
+        <h3>{business.name}</h3>
+        <p>{business.address} · Founded by {business.founder}</p>
+      </div>
+      <div class="elr-footer-links">
+        <a href={business.emailHref}>{business.email}</a>
+        <a href={business.website} rel="noopener noreferrer">{business.websiteLabel}</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    import { business, pricingPlans } from "./content";
+
+    const box = document.querySelector<HTMLElement>("[data-elr-tool]")!;
+    const out = box.querySelector<HTMLElement>("output")!;
+    const totalEl = box.querySelector<HTMLElement>("[data-elr-total]")!;
+    const subEl = box.querySelector<HTMLElement>("[data-elr-sub]")!;
+    const planEl = box.querySelector<HTMLSelectElement>("#elr-plan")!;
+    const socksEl = box.querySelector<HTMLInputElement>("#elr-socks")!;
+    const notesEl = box.querySelector<HTMLInputElement>("#elr-notes")!;
+    const submitBtn = box.querySelector<HTMLButtonElement>("[data-elr-submit]")!;
+
+    const formatGBP = (amount: number) => `£${amount.toFixed(2)}`;
+
+    const buildEnquiry = () => {
+      const plan = pricingPlans.find((item) => item.id === planEl.value) ?? pricingPlans[0];
+      const includeSocks = socksEl.checked;
+      const socksCost = includeSocks ? business.gripSocksPrice : 0;
+      const notes = notesEl.value.trim();
+
+      let headlinePrice = "";
+      let subLine = "";
+      let costSummaryLine = "";
+
+      if (plan.group === "membership") {
+        const firstPayment = plan.price + plan.joiningFee + socksCost;
+        headlinePrice = `${formatGBP(plan.price)}/mo`;
+        subLine = includeSocks
+          ? `${plan.classes} classes/mo (${formatGBP(plan.perClass)}/class) · First payment ${formatGBP(firstPayment)} incl. £10.00 joining fee & £13.00 grip socks`
+          : `${plan.classes} classes/mo (${formatGBP(plan.perClass)}/class) · £10.00 joining fee (first payment ${formatGBP(firstPayment)})`;
+        costSummaryLine = includeSocks
+          ? `Pricing: ${formatGBP(plan.price)}/month (${formatGBP(plan.perClass)}/class) + £10.00 joining fee + £13.00 Pilates grip socks = ${formatGBP(firstPayment)} initial total`
+          : `Pricing: ${formatGBP(plan.price)}/month (${formatGBP(plan.perClass)}/class) + £10.00 one-off joining fee (${formatGBP(firstPayment)} initial total)`;
+      } else {
+        const passTotal = plan.price + socksCost;
+        headlinePrice = formatGBP(passTotal);
+        subLine = includeSocks
+          ? `${plan.shortName} (${formatGBP(plan.price)}) + Pilates Grip Socks (£13.00)`
+          : `${plan.shortName} · ${plan.classes} ${plan.classes === 1 ? "class" : "classes"} (${formatGBP(plan.perClass)}/class)`;
+        costSummaryLine = includeSocks
+          ? `Pricing: ${plan.shortName} ${formatGBP(plan.price)} + £13.00 Pilates grip socks = ${formatGBP(passTotal)}`
+          : `Pricing: ${plan.shortName} — ${formatGBP(plan.price)} (${formatGBP(plan.perClass)}/class)`;
+      }
+
+      totalEl.textContent = headlinePrice;
+      subEl.textContent = subLine;
+
+      const lines = [
+        `Selected option: ${plan.shortName} (${plan.classes} ${plan.classes === 1 ? "class" : "classes"})`,
+        costSummaryLine,
+        `Grip socks: ${includeSocks ? "Add Pilates Grip Socks (£13.00)" : "Already own grip socks / will confirm on arrival"}`,
+        notes ? `Member notes: ${notes}` : "",
+        `Location: ${business.address} · Newcastle`,
+      ].filter(Boolean);
+
+      return {
+        subject: `Elara Pilates Enquiry: ${plan.shortName} (${headlinePrice})`,
+        body: lines.join("\n"),
+      };
+    };
+
+    const sync = () => {
+      const enquiry = buildEnquiry();
+      out.textContent = enquiry.body;
+      return enquiry;
+    };
+
+    box.addEventListener("change", sync);
+    box.addEventListener("input", sync);
+
+    document.querySelectorAll<HTMLButtonElement>("[data-elr-pick]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const planId = btn.getAttribute("data-elr-pick");
+        if (planId) {
+          planEl.value = planId;
+        }
+        sync();
+        planEl.focus();
+      });
+    });
+
+    submitBtn.addEventListener("click", () => {
+      const enquiry = sync();
+      const ev = new CustomEvent("mm:enquiry", {
+        cancelable: true,
+        detail: {
+          to: business.email,
+          subject: enquiry.subject,
+          body: enquiry.body,
+        },
+      });
+      if (window.dispatchEvent(ev)) {
+        out.textContent = `${enquiry.body}\n\nEmail ${business.email} to confirm your classes.`;
+      }
+    });
+
+    sync();
+  </script>
+</ConceptLayout>
