@@ -1,0 +1,418 @@
+---
+import ConceptLayout from "../_shell/ConceptLayout.astro";
+import LocalAreaMap from "../_shell/LocalAreaMap.astro";
+import {
+  business,
+  menuCategories,
+  mfImages,
+  mfMapMarkers,
+  openingHours,
+} from "./content";
+import "./styles.css";
+---
+
+<ConceptLayout
+  title="Molloys Fish & Chips | 61 St. Patrick's Avenue, Downpatrick"
+  slug="molloys-fish-and-chips"
+  bodyClass="concept-page mf-page"
+  businessName={business.name}
+  town={business.town}
+  fontHref="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Work+Sans:wght@400;500;600&display=swap"
+  bannerNote="AI-generated visualisations of battered Atlantic cod with hand-cut chips and a stainless traditional frying range. Verified first-party details: Molloys Fish & Chips, 61 St. Patrick's Avenue, Downpatrick, Co. Down, BT30 6DN; tel 028 4461 5555, email Molloysfishandchips@gmail.com, website molloysfishandchips.com; multi-award-winning traditional fish and chip shop and member of the National Federation of Fish Friers (NFFF); sit-in, take-away and Order Me app ordering (iOS and Google Play); verified published menu including Cod, Haddock, Fish Supper, Scampi, hand-made Chips, Chicken Fillet Burger £4.10, Chicken Goujons £4.50, Chicken Nuggets £3.20, Popcorn Chicken £3.20, Chicken Kebab on Pita £5.50 / on Chips £6.50, Baguettes/Wraps/Paninis £4.00–£4.90, 2oz/4oz/6oz & 4oz Veggie Burgers, Milkshakes £2.30–£2.80; open Wed–Sun 4:00pm–8:30pm, closed Mon–Tue."
+>
+  <header class="mf-header">
+    <div class="mf-wrap mf-header-inner">
+      <nav class="mf-nav-left" aria-label="Primary">
+        <a href="#menu">Menu</a>
+        <a href="#craft">NFFF Craft</a>
+        <a href="#hours">Hours</a>
+      </nav>
+
+      <a href="#top" class="mf-crest">
+        <span class="mf-crest-seal" aria-hidden="true">M</span>
+        <span class="mf-crest-text">
+          <strong>Molloys</strong>
+          <span>Downpatrick · NFFF Member</span>
+        </span>
+      </a>
+
+      <a href="#order" class="mf-header-right">Order &amp; Hours →</a>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="mf-hero" aria-label="Molloys Fish and Chips Downpatrick">
+      <div class="mf-wrap mf-hero-grid">
+        <div>
+          <h1>
+            Golden-battered fish,
+            <br />
+            <mark>hand-cut chips.</mark>
+          </h1>
+          <p class="mf-hero-lead">
+            Multi-award-winning fish and chips on St. Patrick's Avenue in Downpatrick. Locally
+            sourced fish cooked in our light master-recipe batter, served sit-in, take-away or via
+            the Order Me app.
+          </p>
+          <a href="#order" class="mf-btn-offset">Plan your supper order</a>
+        </div>
+
+        <div class="mf-collage">
+          <figure class="mf-collage-main">
+            <picture>
+              <source
+                type="image/webp"
+                srcset={`${mfImages.hero.webp640} 640w, ${mfImages.hero.webp1265} 1265w`}
+                sizes="(max-width: 980px) 94vw, 48vw"
+              />
+              <img
+                src={mfImages.hero.jpg}
+                width="1600"
+                height="900"
+                alt={mfImages.hero.alt}
+                loading="eager"
+                fetchpriority="high"
+              />
+            </picture>
+            <figcaption>{mfImages.hero.caption}</figcaption>
+          </figure>
+        </div>
+      </div>
+
+      <svg class="mf-scallop" viewBox="0 0 1200 28" preserveAspectRatio="none" aria-hidden="true">
+        <path
+          d="M0,28 L0,14 Q30,0 60,14 T120,14 T180,14 T240,14 T300,14 T360,14 T420,14 T480,14 T540,14 T600,14 T660,14 T720,14 T780,14 T840,14 T900,14 T960,14 T1020,14 T1080,14 T1140,14 T1200,14 L1200,28 Z"
+          fill="currentColor"
+        ></path>
+      </svg>
+    </section>
+
+    <section class="mf-strip" aria-label="Shop hours and ordering details">
+      <div class="mf-wrap">
+        <dl class="mf-strip-grid">
+          <div class="mf-strip-item">
+            <dt>Opening Hours</dt>
+            <dd>Wed to Sun, 4:00pm to 8:30pm</dd>
+          </div>
+          <div class="mf-strip-item">
+            <dt>Sit-In &amp; Take-Away</dt>
+            <dd>61 St. Patrick's Avenue, Downpatrick</dd>
+          </div>
+          <div class="mf-strip-item">
+            <dt>Online Ordering</dt>
+            <dd>Order Me app on Apple iOS &amp; Google Play</dd>
+          </div>
+          <div class="mf-strip-item">
+            <dt>Shop Counter</dt>
+            <dd><a href={business.phoneHref}>{business.phone}</a></dd>
+          </div>
+        </dl>
+      </div>
+    </section>
+
+    <section class="mf-menu" id="menu">
+      <div class="mf-wrap">
+        <div class="mf-menu-head">
+          <h2>The Downpatrick fryer board</h2>
+        </div>
+
+        <div class="mf-tabs" role="tablist" aria-label="Menu sections">
+          {
+            menuCategories.map((cat, i) => (
+              <button
+                type="button"
+                role="tab"
+                class="mf-tab"
+                id={`mf-tab-${cat.id}`}
+                aria-selected={i === 0 ? "true" : "false"}
+                aria-controls={`mf-panel-${cat.id}`}
+                data-mf-tab={cat.id}
+              >
+                {cat.label}
+              </button>
+            ))
+          }
+        </div>
+
+        {
+          menuCategories.map((cat, i) => (
+            <div
+              role="tabpanel"
+              class="mf-panel"
+              id={`mf-panel-${cat.id}`}
+              aria-labelledby={`mf-tab-${cat.id}`}
+              hidden={i !== 0}
+              data-mf-panel={cat.id}
+            >
+              <p class="mf-panel-summary">{cat.summary}</p>
+              <div class="mf-menu-rows">
+                {cat.items.map((item) => (
+                  <div class="mf-menu-row">
+                    <div>
+                      <h3>{item.name}</h3>
+                      {item.note && <p>{item.note}</p>}
+                    </div>
+                    <div class="mf-menu-right">
+                      {item.price && <span class="mf-price">{item.price}</span>}
+                      <button
+                        type="button"
+                        class="mf-add-btn"
+                        data-mf-add={item.price ? `${item.name} (${item.price})` : item.name}
+                      >
+                        + Add
+                      </button>
+                    </div>
+                  </div>
+                ))}
+              </div>
+            </div>
+          ))
+        }
+      </div>
+    </section>
+
+    <section class="mf-craft" id="craft">
+      <div class="mf-wrap mf-craft-grid">
+        <figure>
+          <picture>
+            <source
+              type="image/webp"
+              srcset={`${mfImages.counter.webp640} 640w, ${mfImages.counter.webp1265} 1265w`}
+              sizes="(max-width: 980px) 94vw, 48vw"
+            />
+            <img
+              src={mfImages.counter.jpg}
+              width="1600"
+              height="1200"
+              alt={mfImages.counter.alt}
+              loading="lazy"
+            />
+          </picture>
+          <figcaption>{mfImages.counter.caption}</figcaption>
+        </figure>
+
+        <div class="mf-craft-copy">
+          <h2>Keeping traditional NFFF fish frying alive in Lecale.</h2>
+          <p>
+            As a member of the National Federation of Fish Friers (NFFF), Molloys focuses on
+            locally sourced fish, hand-made chips and a light golden master batter mixed fresh for
+            every evening service.
+          </p>
+          <p>
+            Whether you are sitting in after a walk around Downpatrick or collecting a family
+            supper through the Order Me app, every portion is cooked fresh to order from 4:00pm
+            Wednesday through Sunday.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <section class="mf-order" id="order">
+      <div class="mf-wrap">
+        <h2>Family &amp; group supper planner</h2>
+        <div class="mf-order-grid" data-mf-tool>
+          <div class="mf-order-controls">
+            <fieldset class="mf-fieldset">
+              <legend>Service type</legend>
+              <div class="mf-radio-row">
+                <label>
+                  <input type="radio" name="mf-mode" value="Take-away collection" checked />
+                  <span>Take-away collection</span>
+                </label>
+                <label>
+                  <input type="radio" name="mf-mode" value="Sit-in table" />
+                  <span>Sit-in table</span>
+                </label>
+                <label>
+                  <input type="radio" name="mf-mode" value="Large group / club supper" />
+                  <span>Large group / club order</span>
+                </label>
+              </div>
+            </fieldset>
+
+            <div class="mf-field">
+              <label for="mf-day">Preferred evening (Wed to Sun, 4:00pm to 8:30pm)</label>
+              <select id="mf-day" name="day">
+                <option value="Wednesday (4:00pm to 8:30pm)">Wednesday (4:00pm to 8:30pm)</option>
+                <option value="Thursday (4:00pm to 8:30pm)">Thursday (4:00pm to 8:30pm)</option>
+                <option value="Friday (4:00pm to 8:30pm)">Friday (4:00pm to 8:30pm)</option>
+                <option value="Saturday (4:00pm to 8:30pm)">Saturday (4:00pm to 8:30pm)</option>
+                <option value="Sunday (4:00pm to 8:30pm)">Sunday (4:00pm to 8:30pm)</option>
+              </select>
+            </div>
+
+            <div class="mf-field">
+              <label for="mf-notes">Supper items, sauces or dietary notes</label>
+              <input
+                id="mf-notes"
+                name="notes"
+                type="text"
+                placeholder="Click + Add on the menu board above or type your order notes"
+              />
+            </div>
+          </div>
+
+          <div class="mf-order-summary">
+            <div>
+              <h3 data-mf-heading>Take-away collection</h3>
+              <output aria-live="polite"></output>
+            </div>
+            <div>
+              <button type="button" class="mf-btn-offset" data-mf-submit>
+                Prepare enquiry for Molloys
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="mf-find" id="hours">
+      <div class="mf-wrap mf-find-grid">
+        <div>
+          <h2>61 St. Patrick's Avenue</h2>
+          <p>{business.address}</p>
+
+          <dl class="mf-hours">
+            {
+              openingHours.map((h) => (
+                <div>
+                  <dt>{h.day}</dt>
+                  <dd>{h.hours}</dd>
+                </div>
+              ))
+            }
+          </dl>
+
+          <p>
+            Counter phone: <a href={business.phoneHref}>{business.phone}</a>
+            <br />
+            Email: <a href={business.emailHref}>{business.email}</a>
+          </p>
+        </div>
+
+        <LocalAreaMap
+          id="mf-map"
+          businessName={business.name}
+          address={business.address}
+          lon={business.lon}
+          lat={business.lat}
+          spanKm={14}
+          markers={mfMapMarkers}
+          tone="light"
+          kicker="Downpatrick · Lecale"
+          caption="On St. Patrick's Avenue in Downpatrick town centre, minutes from Down Cathedral and the Quoile."
+        />
+      </div>
+    </section>
+  </main>
+
+  <footer class="mf-footer">
+    <div class="mf-wrap">
+      <div class="mf-footer-top">
+        <div>
+          <strong>{business.name}</strong> · NFFF Member
+          <div>{business.address}</div>
+        </div>
+        <div>
+          <a href={business.phoneHref}>{business.phone}</a> ·{" "}
+          <a href={business.emailHref}>{business.email}</a>
+        </div>
+      </div>
+      <p class="mf-footer-mark" aria-hidden="true">Molloys</p>
+    </div>
+  </footer>
+
+  <div class="mm-mobile-dock" aria-label="Quick actions">
+    <a href={business.phoneHref}>Call {business.phone}</a>
+    <a href="#order" class="is-primary">Plan Order</a>
+  </div>
+
+  <script>
+    import { business } from "./content";
+
+    const tabs = document.querySelectorAll<HTMLButtonElement>("[data-mf-tab]");
+    const panels = document.querySelectorAll<HTMLElement>("[data-mf-panel]");
+    tabs.forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const target = btn.getAttribute("data-mf-tab");
+        tabs.forEach((b) => b.setAttribute("aria-selected", String(b === btn)));
+        panels.forEach((p) => {
+          p.hidden = p.getAttribute("data-mf-panel") !== target;
+        });
+      });
+    });
+
+    const box = document.querySelector<HTMLElement>("[data-mf-tool]")!;
+    const out = box.querySelector<HTMLElement>("output")!;
+    const headingEl = box.querySelector<HTMLElement>("[data-mf-heading]")!;
+    const dayEl = box.querySelector<HTMLSelectElement>("#mf-day")!;
+    const notesEl = box.querySelector<HTMLInputElement>("#mf-notes")!;
+    const submitBtn = box.querySelector<HTMLButtonElement>("[data-mf-submit]")!;
+    const pickedItems: string[] = [];
+
+    const getMode = () =>
+      box.querySelector<HTMLInputElement>('input[name="mf-mode"]:checked')?.value ??
+      "Take-away collection";
+
+    const buildBrief = () => {
+      const mode = getMode();
+      const day = dayEl.value;
+      const notes = notesEl.value.trim();
+      headingEl.textContent = mode;
+
+      const lines = [
+        `Service: ${mode}`,
+        `Evening: ${day}`,
+        pickedItems.length ? `Selected items: ${pickedItems.join(", ")}` : "",
+        notes ? `Order notes: ${notes}` : "",
+        `Shop: ${business.address} · Tel ${business.phone}`,
+      ].filter(Boolean);
+
+      return {
+        subject: `Molloys Fish & Chips ${mode}: ${day}`,
+        body: lines.join("\n"),
+      };
+    };
+
+    const sync = () => {
+      const brief = buildBrief();
+      out.textContent = brief.body;
+      return brief;
+    };
+
+    document.querySelectorAll<HTMLButtonElement>("[data-mf-add]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const item = btn.getAttribute("data-mf-add");
+        if (item) {
+          pickedItems.push(item);
+          btn.textContent = "Added";
+          sync();
+        }
+      });
+    });
+
+    box.addEventListener("change", sync);
+    box.addEventListener("input", sync);
+
+    submitBtn.addEventListener("click", () => {
+      const brief = sync();
+      const ev = new CustomEvent("mm:enquiry", {
+        cancelable: true,
+        detail: {
+          to: business.email,
+          phone: business.phone,
+          phoneHref: business.phoneHref,
+          subject: brief.subject,
+          body: brief.body,
+          label: "Email Molloys Fish & Chips",
+        },
+      });
+      if (window.dispatchEvent(ev)) {
+        out.textContent = `${brief.body}\n\nCall ${business.phone} or email ${business.email}.`;
+      }
+    });
+
+    sync();
+  </script>
+</ConceptLayout>

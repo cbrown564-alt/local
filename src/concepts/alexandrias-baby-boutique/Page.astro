@@ -1,0 +1,328 @@
+---
+import ConceptLayout from "../_shell/ConceptLayout.astro";
+import LocalAreaMap from "../_shell/LocalAreaMap.astro";
+import {
+  abImages,
+  abMapMarkers,
+  business,
+  collections,
+  designers,
+  openingHours,
+} from "./content";
+import "./styles.css";
+---
+
+<ConceptLayout
+  title="Alexandria's Baby Boutique | Spanish Babywear & Occasionwear · Bessbrook"
+  slug="alexandrias-baby-boutique"
+  bodyClass="concept-page ab-page"
+  businessName={business.name}
+  town={business.town}
+  fontHref="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;1,400&family=Manrope:wght@400;500;600&display=swap"
+  bannerNote="AI-generated visualisations of a Spanish christening gown and communion dress atelier and a folded merino babywear flatlay. Verified first-party details: Alexandria's Baby Boutique, founded in 2019 at 44 Brooklawns, Bessbrook, Newry, BT35 7NR; tel 07715 586199, email info@alexandriasbabyboutique.com, website alexandriasbabyboutique.com; specialist Spanish babywear and children's occasionwear (newborn to 14 years) covering Christening & Baptism, First Holy Communion, Confirmation, Wedding & Flowergirl, baby bags, blankets, prams & dolls; stocked labels Atelier de Candela, Beau KiD, Blade & Rose, Caramelo, Daga, Newness, Toby Tiger, Dadati, and The Princess & The Frock; autism-friendly, caring service for families across Newry, Armagh, Banbridge and Northern Ireland; open Tue–Sat 10:00am–5:00pm, closed Sun–Mon."
+>
+  <header class="ab-header">
+    <div class="ab-wrap ab-header-inner">
+      <nav class="ab-nav-left" aria-label="Primary">
+        <a href="#collections">Collections</a>
+        <a href="#designers">Labels</a>
+        <a href="#visit">Hours</a>
+      </nav>
+
+      <a href="#top" class="ab-crest">
+        <span class="ab-monogram" aria-hidden="true">A</span>
+        <span class="ab-crest-copy">
+          <strong>Alexandria's</strong>
+          <span>Bessbrook · Est. 2019</span>
+        </span>
+      </a>
+
+      <a href="#fitting" class="ab-header-action">Book fitting →</a>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="ab-hero" aria-label="Alexandria's Baby Boutique Bessbrook">
+      <div class="ab-wrap ab-monograph">
+        <figure class="ab-hero-figure">
+          <picture>
+            <source
+              type="image/webp"
+              srcset={`${abImages.hero.webp640} 640w, ${abImages.hero.webp1265} 1265w`}
+              sizes="(max-width: 900px) 94vw, 780px"
+            />
+            <img
+              src={abImages.hero.jpg}
+              width="1600"
+              height="900"
+              alt={abImages.hero.alt}
+              loading="eager"
+              fetchpriority="high"
+            />
+          </picture>
+          <figcaption>{abImages.hero.caption}</figcaption>
+        </figure>
+
+        <h1>Heirloom babywear and <em>special occasion</em> dressing.</h1>
+        <p class="ab-hero-lead">
+          Serving families across Newry, Armagh, Banbridge and Northern Ireland since 2019 with
+          Spanish baby clothes, christening, communion and flowergirl collections in a calm,
+          autism-friendly boutique.
+        </p>
+        <a href="#fitting" class="ab-btn-rose">Arrange a quiet boutique fitting</a>
+      </div>
+    </section>
+
+    <section class="ab-collections" id="collections">
+      <div class="ab-wrap">
+        <h2>Four occasion and everyday collections</h2>
+        <ol class="ab-ledger">
+          {
+            collections.map((c) => (
+              <li>
+                <span class="ab-ledger-num">{c.code}</span>
+                <h3>{c.name}</h3>
+                <span class="ab-ledger-age">{c.ages}</span>
+                <p>{c.detail}</p>
+              </li>
+            ))
+          }
+        </ol>
+      </div>
+    </section>
+
+    <section class="ab-designers" id="designers">
+      <div class="ab-wrap ab-designers-grid">
+        <figure>
+          <picture>
+            <source
+              type="image/webp"
+              srcset={`${abImages.flatlay.webp640} 640w, ${abImages.flatlay.webp1265} 1265w`}
+              sizes="(max-width: 1020px) 94vw, 48vw"
+            />
+            <img
+              src={abImages.flatlay.jpg}
+              width="1600"
+              height="1200"
+              alt={abImages.flatlay.alt}
+              loading="lazy"
+            />
+          </picture>
+          <figcaption>{abImages.flatlay.caption}</figcaption>
+        </figure>
+
+        <div>
+          <h2>Nine curated European and UK children's labels</h2>
+          <p>
+            Every visit is unhurried and sensory-considerate, welcoming neurodivergent children and
+            busy families alike from Tuesday to Saturday.
+          </p>
+
+          <ul class="ab-brand-roster">
+            {designers.map((d) => <li>{d}</li>)}
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="ab-fitting" id="fitting">
+      <div class="ab-wrap">
+        <h2>Occasionwear &amp; sizing appointment planner</h2>
+        <div class="ab-fit-grid" data-ab-tool>
+          <div class="ab-fit-controls">
+            <div class="ab-field-row">
+              <div class="ab-field">
+                <label for="ab-occasion">Occasion or wardrobe</label>
+                <select id="ab-occasion" name="occasion">
+                  {collections.map((c) => <option value={c.name}>{c.name}</option>)}
+                </select>
+              </div>
+              <div class="ab-field">
+                <label for="ab-age">Child's age range</label>
+                <select id="ab-age" name="age">
+                  <option value="Newborn (0 to 12 months)">Newborn (0 to 12 months)</option>
+                  <option value="Toddler (1 to 3 years)">Toddler (1 to 3 years)</option>
+                  <option value="Children (3 to 12 years)">Children (3 to 12 years)</option>
+                  <option value="Older children (8 to 14 years)">Older children (8 to 14 years)</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="ab-field">
+              <label for="ab-brand">Preferred label (optional)</label>
+              <select id="ab-brand" name="brand">
+                <option value="Open to boutique recommendations">Open to boutique recommendations</option>
+                {designers.map((d) => <option value={d}>{d}</option>)}
+              </select>
+            </div>
+
+            <fieldset class="ab-fieldset">
+              <legend>Boutique setting</legend>
+              <div class="ab-radio-row">
+                <label>
+                  <input type="radio" name="ab-setting" value="Standard Tuesday–Saturday browse or fitting" checked />
+                  <span>Standard fitting</span>
+                </label>
+                <label>
+                  <input type="radio" name="ab-setting" value="Quiet autism-friendly private appointment" />
+                  <span>Quiet autism-friendly slot</span>
+                </label>
+              </div>
+            </fieldset>
+
+            <div class="ab-field">
+              <label for="ab-notes">Event date, colour palette or sizing notes</label>
+              <input
+                id="ab-notes"
+                name="notes"
+                type="text"
+                placeholder="e.g. Spring First Holy Communion dress fitting, size 8–9 years"
+              />
+            </div>
+          </div>
+
+          <div class="ab-fit-summary">
+            <div>
+              <h3 data-ab-heading>Christening &amp; Baptism</h3>
+              <output aria-live="polite"></output>
+            </div>
+            <div>
+              <button type="button" class="ab-btn-rose" data-ab-submit>
+                Send fitting enquiry to Alexandria's
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="ab-visit" id="visit">
+      <div class="ab-wrap ab-visit-grid">
+        <div>
+          <h2>44 Brooklawns, Bessbrook</h2>
+          <p>{business.address}</p>
+
+          <dl class="ab-hours">
+            {
+              openingHours.map((h) => (
+                <div>
+                  <dt>{h.day}</dt>
+                  <dd>{h.hours}</dd>
+                </div>
+              ))
+            }
+          </dl>
+
+          <p>
+            Telephone: <a href={business.phoneHref}>{business.phone}</a>
+            <br />
+            Email: <a href={business.emailHref}>{business.email}</a>
+          </p>
+        </div>
+
+        <LocalAreaMap
+          id="ab-map"
+          businessName={business.name}
+          address={business.address}
+          lon={business.lon}
+          lat={business.lat}
+          spanKm={16}
+          markers={abMapMarkers}
+          tone="light"
+          kicker="Bessbrook · Newry"
+          caption="Minutes from Newry and Camlough, welcoming families from across Armagh, Banbridge and County Down."
+        />
+      </div>
+    </section>
+  </main>
+
+  <footer class="ab-footer">
+    <div class="ab-wrap">
+      <div class="ab-footer-top">
+        <div>
+          <strong>{business.name}</strong> · Est. 2019
+          <div>{business.address}</div>
+        </div>
+        <div>
+          <a href={business.phoneHref}>{business.phone}</a> ·{" "}
+          <a href={business.emailHref}>{business.email}</a>
+        </div>
+      </div>
+      <p class="ab-footer-mark" aria-hidden="true">Alexandria's</p>
+    </div>
+  </footer>
+
+  <div class="mm-mobile-dock" aria-label="Quick actions">
+    <a href={business.phoneHref}>Call {business.phone}</a>
+    <a href="#fitting" class="is-primary">Book Fitting</a>
+  </div>
+
+  <script>
+    import { business } from "./content";
+
+    const box = document.querySelector<HTMLElement>("[data-ab-tool]")!;
+    const out = box.querySelector<HTMLElement>("output")!;
+    const headingEl = box.querySelector<HTMLElement>("[data-ab-heading]")!;
+    const occEl = box.querySelector<HTMLSelectElement>("#ab-occasion")!;
+    const ageEl = box.querySelector<HTMLSelectElement>("#ab-age")!;
+    const brandEl = box.querySelector<HTMLSelectElement>("#ab-brand")!;
+    const notesEl = box.querySelector<HTMLInputElement>("#ab-notes")!;
+    const submitBtn = box.querySelector<HTMLButtonElement>("[data-ab-submit]")!;
+
+    const getSetting = () =>
+      box.querySelector<HTMLInputElement>('input[name="ab-setting"]:checked')?.value ??
+      "Standard Tuesday–Saturday browse or fitting";
+
+    const buildBrief = () => {
+      const occ = occEl.value;
+      const age = ageEl.value;
+      const brand = brandEl.value;
+      const setting = getSetting();
+      const notes = notesEl.value.trim();
+      headingEl.textContent = occ;
+
+      const lines = [
+        `Collection: ${occ}`,
+        `Age range: ${age}`,
+        `Label preference: ${brand}`,
+        `Appointment style: ${setting}`,
+        notes ? `Event & sizing notes: ${notes}` : "",
+        `Boutique: ${business.address} · Tel ${business.phone}`,
+      ].filter(Boolean);
+
+      return {
+        subject: `Alexandria's Baby Boutique fitting: ${occ} (${age})`,
+        body: lines.join("\n"),
+      };
+    };
+
+    const sync = () => {
+      const brief = buildBrief();
+      out.textContent = brief.body;
+      return brief;
+    };
+
+    box.addEventListener("change", sync);
+    box.addEventListener("input", sync);
+
+    submitBtn.addEventListener("click", () => {
+      const brief = sync();
+      const ev = new CustomEvent("mm:enquiry", {
+        cancelable: true,
+        detail: {
+          to: business.email,
+          phone: business.phone,
+          phoneHref: business.phoneHref,
+          subject: brief.subject,
+          body: brief.body,
+          label: "Email Alexandria's Baby Boutique",
+        },
+      });
+      if (window.dispatchEvent(ev)) {
+        out.textContent = `${brief.body}\n\nEmail ${business.email} or call ${business.phone}.`;
+      }
+    });
+
+    sync();
+  </script>
+</ConceptLayout>

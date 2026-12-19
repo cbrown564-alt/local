@@ -1,0 +1,317 @@
+---
+import ConceptLayout from "../_shell/ConceptLayout.astro";
+import LocalAreaMap from "../_shell/LocalAreaMap.astro";
+import {
+  business,
+  daySchedule,
+  doors,
+  pcImages,
+  pcMapMarkers,
+} from "./content";
+import "./styles.css";
+---
+
+<ConceptLayout
+  title="Predator Combat Games | Airsoft & Outdoor Adventure · Ballynahinch"
+  slug="predator-combat-games"
+  bodyClass="concept-page pc-page"
+  businessName={business.name}
+  town={business.town}
+  fontHref="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700&family=Inter:wght@400;500;600&display=swap"
+  bannerNote="AI-generated visualisations of a County Down spruce woodland game site near Ballynahinch and outdoor climbing and archery equipment. Verified first-party details: Predator Combat Games & Activate Outdoor Adventure, woodland site in Ballynahinch, Co. Down, BT24 8NF (thirty minutes from Belfast); tel 028 9756 5651, email info@predator-combat.com, website predator-combat.com; Ireland's oldest airsoft field (over 20 years); verified published pricing: Airsoft Walk-On £25 (full day, own kit; gates 09:00, brief 10:15, games 10:30–16:30), Airsoft Full-Day Rental £45 (electric 1:1 replica rifle, full face protection, 3,000 BBs, ages 12+, optional boot hire £15), Nerf Wars £15 per player (ages 7+, 10+ players, 90 minutes with blasters, darts, eye protection and marshal), plus Activate Outdoor Adventure (rock climbing, abseiling, archery, canoeing, kayaking, hill walking, team building and the Phoenix Program)."
+>
+  <header class="pc-header">
+    <div class="pc-wrap pc-header-inner">
+      <a href="#top" class="pc-brand">Predator Combat</a>
+      <nav class="pc-pill-nav" aria-label="Primary">
+        <a href="#doors">Prices</a>
+        <a href="#field">Game Day</a>
+        <a href="#location">BT24 8NF</a>
+        <a href="#calculator" class="is-active">Book a session</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="pc-hero" aria-label="Predator Combat Ballynahinch">
+      <div class="pc-hero-split">
+        <div class="pc-hero-left">
+          <h1>
+            Ireland's oldest airsoft field.
+            <span>One woodland site.</span>
+          </h1>
+          <p class="pc-hero-lead">
+            Over twenty years of woodland airsoft, Nerf Wars parties and Activate Outdoor Adventure
+            off the road from Ballynahinch, thirty minutes from Belfast.
+          </p>
+          <a href="#calculator" class="pc-btn-ochre">Calculate squad or party booking</a>
+        </div>
+
+        <figure class="pc-hero-right">
+          <picture>
+            <source
+              type="image/webp"
+              srcset={`${pcImages.hero.webp640} 640w, ${pcImages.hero.webp1265} 1265w`}
+              sizes="(max-width: 1020px) 100vw, 52vw"
+            />
+            <img
+              src={pcImages.hero.jpg}
+              width="1600"
+              height="900"
+              alt={pcImages.hero.alt}
+              loading="eager"
+              fetchpriority="high"
+            />
+          </picture>
+          <figcaption>{pcImages.hero.caption}</figcaption>
+        </figure>
+      </div>
+
+      <div class="pc-index-strip" id="doors">
+        {
+          doors.map((d) => (
+            <article class="pc-index-cell">
+              <div class="pc-index-top">
+                <span class="pc-index-code">{d.code}</span>
+                <span class="pc-index-price">{d.priceLabel}</span>
+              </div>
+              <h2>{d.title}</h2>
+              <p>{d.summary}</p>
+            </article>
+          ))
+        }
+      </div>
+    </section>
+
+    <section class="pc-field" id="field">
+      <div class="pc-wrap pc-field-grid">
+        <div>
+          <h2>How a full woodland game day runs</h2>
+          <p>
+            Bring your own kit for a £25 walk-on or step straight onto the field with our £45
+            full-day rental package including an electric 1:1 replica rifle, full face protection
+            and 3,000 BBs.
+          </p>
+
+          <ol class="pc-schedule">
+            {
+              daySchedule.map((row) => (
+                <li>
+                  <strong>{row.time}</strong>
+                  <span>{row.detail}</span>
+                </li>
+              ))
+            }
+          </ol>
+        </div>
+
+        <div>
+          <figure class="pc-kit-figure">
+            <picture>
+              <source
+                type="image/webp"
+                srcset={`${pcImages.kit.webp640} 640w, ${pcImages.kit.webp1265} 1265w`}
+                sizes="(max-width: 1020px) 100vw, 48vw"
+              />
+              <img
+                src={pcImages.kit.jpg}
+                width="1600"
+                height="1200"
+                alt={pcImages.kit.alt}
+                loading="lazy"
+              />
+            </picture>
+            <figcaption>{pcImages.kit.caption}</figcaption>
+          </figure>
+
+          <div class="pc-activate-copy">
+            <h3>Activate Outdoor Adventure &amp; the Phoenix Program</h3>
+            <p>
+              Alongside airsoft and Nerf Wars, the same County Down base runs rock climbing,
+              abseiling, archery, canoeing, kayaking, hill walking, corporate team building days
+              and the Phoenix Program.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="pc-calc" id="calculator">
+      <div class="pc-wrap">
+        <h2>Squad, party and adventure booking calculator</h2>
+        <div class="pc-calc-grid" data-pc-tool>
+          <div class="pc-calc-controls">
+            <div class="pc-input-group">
+              <label for="pc-track">Session type</label>
+              <select id="pc-track" name="track">
+                {
+                  doors.map((d) => (
+                    <option value={d.id}>
+                      {d.title} ({d.priceLabel})
+                    </option>
+                  ))
+                }
+              </select>
+            </div>
+
+            <div class="pc-input-row">
+              <div class="pc-input-group">
+                <label for="pc-players">Number of players</label>
+                <input id="pc-players" name="players" type="number" min="1" max="60" value="4" />
+              </div>
+              <div class="pc-input-group">
+                <label for="pc-boots">Boot hire pairs (£15 each, optional)</label>
+                <input id="pc-boots" name="boots" type="number" min="0" max="60" value="0" />
+              </div>
+            </div>
+
+            <div class="pc-input-group">
+              <label for="pc-notes">Preferred date, age group or adventure choices</label>
+              <input
+                id="pc-notes"
+                name="notes"
+                type="text"
+                placeholder="e.g. Saturday game day, four rental players, or archery & kayaking half day"
+              />
+            </div>
+          </div>
+
+          <div class="pc-calc-summary">
+            <div>
+              <p class="pc-total-readout" data-pc-total>£100</p>
+              <output aria-live="polite"></output>
+            </div>
+            <div>
+              <button type="button" class="pc-btn-ochre" data-pc-submit>
+                Draft booking enquiry
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="pc-visit" id="location">
+      <div class="pc-wrap pc-visit-grid">
+        <div>
+          <h2>Woodland site off Ballynahinch</h2>
+          <p>
+            Thirty minutes from Belfast with direct woodland basecamp parking at postcode{" "}
+            <strong>BT24 8NF</strong>.
+          </p>
+          <p>
+            Telephone: <a href={business.phoneHref}>{business.phone}</a>
+            <br />
+            Email: <a href={business.emailHref}>{business.email}</a>
+          </p>
+        </div>
+
+        <LocalAreaMap
+          id="pc-map"
+          businessName={business.name}
+          address={business.address}
+          lon={business.lon}
+          lat={business.lat}
+          spanKm={16}
+          markers={pcMapMarkers}
+          tone="dark"
+          kicker="Ballynahinch · BT24 8NF"
+          caption="Off the road between Ballynahinch and Newcastle, thirty minutes south of Belfast."
+        />
+      </div>
+    </section>
+  </main>
+
+  <footer class="pc-footer">
+    <div class="pc-wrap">
+      <div class="pc-footer-bar">
+        <div>
+          <strong>{business.name}</strong> &amp; Activate Outdoor Adventure
+          <div>{business.address}</div>
+        </div>
+        <div>
+          <a href={business.phoneHref}>{business.phone}</a> ·{" "}
+          <a href={business.emailHref}>{business.email}</a>
+        </div>
+      </div>
+      <p class="pc-footer-wordmark" aria-hidden="true">Predator Combat</p>
+    </div>
+  </footer>
+
+  <div class="mm-mobile-dock" aria-label="Quick actions">
+    <a href={business.phoneHref}>Call {business.phone}</a>
+    <a href="#calculator" class="is-primary">Book Session</a>
+  </div>
+
+  <script>
+    import { business, doors } from "./content";
+
+    const box = document.querySelector<HTMLElement>("[data-pc-tool]")!;
+    const out = box.querySelector<HTMLElement>("output")!;
+    const totalEl = box.querySelector<HTMLElement>("[data-pc-total]")!;
+    const trackEl = box.querySelector<HTMLSelectElement>("#pc-track")!;
+    const playersEl = box.querySelector<HTMLInputElement>("#pc-players")!;
+    const bootsEl = box.querySelector<HTMLInputElement>("#pc-boots")!;
+    const notesEl = box.querySelector<HTMLInputElement>("#pc-notes")!;
+    const submitBtn = box.querySelector<HTMLButtonElement>("[data-pc-submit]")!;
+
+    const buildBrief = () => {
+      const door = doors.find((d) => d.id === trackEl.value) ?? doors[0];
+      const rawPlayers = Math.max(1, Number(playersEl.value) || 1);
+      const players = door.id === "nerf" ? Math.max(10, rawPlayers) : rawPlayers;
+      const boots = door.id === "walkon" || door.id === "rental" ? Math.max(0, Number(bootsEl.value) || 0) : 0;
+      const notes = notesEl.value.trim();
+
+      let totalLine = "Bespoke group quote (half or full day)";
+      if (door.unitPrice > 0) {
+        const gbp = players * door.unitPrice + boots * 15;
+        totalEl.textContent = `£${gbp}`;
+        totalLine = `Published total: £${gbp} (${players} × £${door.unitPrice}${boots ? ` + ${boots} boot hire × £15` : ""})`;
+      } else {
+        totalEl.textContent = "Group Quote";
+      }
+
+      const lines = [
+        `Session: ${door.title}`,
+        `Players: ${players}${door.id === "nerf" ? " (minimum 10 for Nerf Wars)" : ""}`,
+        totalLine,
+        notes ? `Date & notes: ${notes}` : "",
+        `Site: ${business.address} · Tel ${business.phone}`,
+      ].filter(Boolean);
+
+      return {
+        subject: `Predator Combat booking enquiry: ${door.title} (${players} players)`,
+        body: lines.join("\n"),
+      };
+    };
+
+    const sync = () => {
+      const brief = buildBrief();
+      out.textContent = brief.body;
+      return brief;
+    };
+
+    box.addEventListener("change", sync);
+    box.addEventListener("input", sync);
+
+    submitBtn.addEventListener("click", () => {
+      const brief = sync();
+      const ev = new CustomEvent("mm:enquiry", {
+        cancelable: true,
+        detail: {
+          to: business.email,
+          phone: business.phone,
+          phoneHref: business.phoneHref,
+          subject: brief.subject,
+          body: brief.body,
+          label: "Email Predator Combat",
+        },
+      });
+      if (window.dispatchEvent(ev)) {
+        out.textContent = `${brief.body}\n\nEmail ${business.email} or call ${business.phone}.`;
+      }
+    });
+
+    sync();
+  </script>
+</ConceptLayout>

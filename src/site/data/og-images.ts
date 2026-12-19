@@ -483,4 +483,15 @@ export const conceptOgCards: Record<string, string> = {
   "camlough-dental": "/media/og/camlough-dental.jpg",
   "bridge-end-bikes": "/media/og/bridge-end-bikes.jpg",
   "jess-tyres-auto": "/media/og/jess-tyres-auto.jpg",
+  // NMDDC Wave 40 (10)
+  "mourne-hydraulics": "/media/og/mourne-hydraulics.jpg",
+  "oakleigh-house": "/media/og/oakleigh-house.jpg",
+  "molloys-fish-and-chips": "/media/og/molloys-fish-and-chips.jpg",
+  "predator-combat-games": "/media/og/predator-combat-games.jpg",
+  "ark-community-gardens": "/media/og/ark-community-gardens.jpg",
+  "gullion-loss-assessors": "/media/og/gullion-loss-assessors.jpg",
+  "fifteen-dental-downpatrick": "/media/og/fifteen-dental-downpatrick.jpg",
+  "alexandrias-baby-boutique": "/media/og/alexandrias-baby-boutique.jpg",
+  "newage-electrical": "/media/og/newage-electrical.jpg",
+  "vallymore-joinery": "/media/og/vallymore-joinery.jpg",
 };
