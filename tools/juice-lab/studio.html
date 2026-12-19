@@ -1,0 +1,398 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Juice 1 Lab · Wave 37 Prototype Studio</title>
+  <style>
+    :root {
+      --bg: #111315;
+      --panel: #191c20;
+      --panel2: #21252b;
+      --border: #2e343d;
+      --ink: #f1f3f5;
+      --muted: #9aa3ae;
+      --accent: #e5ff4a;
+      --accent-ink: #111315;
+      --ok: #4ade80;
+      --warn: #fbbf24;
+      --bad: #f87171;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--ink);
+      font: 14px/1.45 -apple-system, BlinkMacSystemFont, "Inter", system-ui, sans-serif;
+    }
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 30;
+      background: rgba(17, 19, 21, 0.94);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+      padding: 14px 22px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+    .brand { display: flex; align-items: baseline; gap: 12px; }
+    .brand h1 { font-size: 18px; margin: 0; letter-spacing: -0.02em; }
+    .brand span { color: var(--muted); font-size: 12px; }
+    .controls { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+    button, select {
+      font: inherit;
+      font-size: 13px;
+      color: var(--ink);
+      background: var(--panel2);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 6px 12px;
+      cursor: pointer;
+    }
+    button.active {
+      background: var(--accent);
+      color: var(--accent-ink);
+      border-color: var(--accent);
+      font-weight: 600;
+    }
+    .stats-bar {
+      display: flex;
+      gap: 20px;
+      padding: 10px 22px;
+      background: var(--panel);
+      border-bottom: 1px solid var(--border);
+      font-size: 12px;
+      color: var(--muted);
+      flex-wrap: wrap;
+    }
+    .stats-bar strong { color: var(--ink); }
+    main { padding: 20px 22px 60px; }
+    .biz-pills {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+      margin-bottom: 18px;
+    }
+    .biz-pill {
+      padding: 6px 11px;
+      font-size: 12px;
+      border-radius: 999px;
+    }
+    .compare-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(460px, 1fr));
+      gap: 18px;
+    }
+    .wall-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(360px, 1fr));
+      gap: 16px;
+    }
+    .card {
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+    }
+    .card-head {
+      padding: 12px 14px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .card-head h2 { margin: 0; font-size: 15px; }
+    .card-head .sub { font-size: 11px; color: var(--muted); margin-top: 2px; }
+    .card-head a.open-btn {
+      font-size: 12px;
+      padding: 5px 10px;
+      border-radius: 5px;
+      background: var(--panel2);
+      border: 1px solid var(--border);
+      color: var(--ink);
+      text-decoration: none;
+      white-space: nowrap;
+    }
+    .card-head a.open-btn:hover { background: var(--accent); color: var(--accent-ink); border-color: var(--accent); }
+    .preview-box {
+      position: relative;
+      background: #0a0b0d;
+      width: 100%;
+      overflow: hidden;
+      border-bottom: 1px solid var(--border);
+    }
+    .preview-box.desktop-img { aspect-ratio: 16 / 10; }
+    .preview-box.mobile-img { aspect-ratio: 390 / 600; max-width: 300px; margin: 12px auto; border: 1px solid var(--border); border-radius: 14px; }
+    .preview-box img { width: 100%; height: 100%; object-fit: cover; object-position: top center; display: block; }
+    .preview-box iframe { width: 1440px; height: 900px; border: 0; transform-origin: 0 0; display: block; background: #fff; }
+    .preview-box.mobile-frame { height: 640px; display: flex; justify-content: center; padding: 12px; }
+    .preview-box.mobile-frame iframe { width: 390px; height: 616px; transform: none; border-radius: 12px; }
+    .meta-grid {
+      padding: 12px 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      font-size: 12px;
+    }
+    .badges { display: flex; flex-wrap: wrap; gap: 6px; }
+    .badge {
+      padding: 2px 7px;
+      border-radius: 4px;
+      background: var(--panel2);
+      border: 1px solid var(--border);
+      color: var(--ink);
+      font-size: 11px;
+    }
+    .badge.ok { border-color: rgba(74,222,128,.35); color: var(--ok); }
+    .badge.warn { border-color: rgba(251,191,36,.35); color: var(--warn); }
+    .badge.bad { border-color: rgba(248,113,113,.4); color: var(--bad); }
+    .swatches { display: flex; align-items: center; gap: 5px; flex-wrap: wrap; }
+    .swatch {
+      width: 16px; height: 16px; border-radius: 3px; border: 1px solid rgba(255,255,255,.25);
+      display: inline-block;
+    }
+    details {
+      margin-top: 4px;
+      background: var(--panel2);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 6px 10px;
+    }
+    details summary { cursor: pointer; font-size: 11px; color: var(--muted); }
+    details pre {
+      white-space: pre-wrap;
+      font: 11px/1.45 ui-monospace, SFMono-Regular, Menlo, monospace;
+      color: #d5dce4;
+      max-height: 220px;
+      overflow: auto;
+      margin: 8px 0 0;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 12px;
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      overflow: hidden;
+    }
+    th, td { padding: 8px 10px; text-align: left; border-bottom: 1px solid var(--border); }
+    th { background: var(--panel2); color: var(--muted); font-weight: 600; font-size: 11px; text-transform: uppercase; letter-spacing: .04em; }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="brand">
+      <h1>Juice 1 Lab · Wave 37 Prototype Studio</h1>
+      <span id="subtitle">Loading...</span>
+    </div>
+    <div class="controls">
+      <button id="modeCompare" class="active">Compare Iterations</button>
+      <button id="modeWallV1">Wall · All v1 Baselines</button>
+      <button id="modeWallBest">Wall · Latest Iterations</button>
+      <button id="modeTable">Forensic Table</button>
+      <span style="color:var(--border)">|</span>
+      <button id="vpDesktop" class="active">Desktop 1440</button>
+      <button id="vpMobile">Mobile 390</button>
+      <button id="renderImg" class="active">Captures</button>
+      <button id="renderLive">Live iframes</button>
+    </div>
+  </header>
+  <div class="stats-bar" id="statsBar"></div>
+  <main id="app"></main>
+
+  <script>
+    let DATA = null;
+    let state = { mode: "compare", slug: null, viewport: "desktop", render: "img" };
+
+    function esc(s) {
+      return String(s ?? "").replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+    }
+
+    function computeHalluCount(a) {
+      const h = a?.hallucinations || {};
+      return (h.inventedPrices?.length || 0) + (h.inventedPhones?.length || 0) + (h.inventedEmails?.length || 0) + (h.hasLorem ? 1 : 0);
+    }
+
+    function renderRunCard(biz, run, showBizName = false) {
+      const a = run.audit || {};
+      const m = run.meta || {};
+      const hallu = computeHalluCount(a);
+      const ovf = (a.overflowDesktopPx || 0) + (a.overflowMobilePx || 0);
+      const jsErr = (a.pageErrors?.length || 0) + (a.interactionErrors?.length || 0);
+      const swatches = (a.paletteHex || []).slice(0, 7).map((hex) => `<span class="swatch" style="background:${hex}" title="${hex}"></span>`).join("");
+
+      let previewHtml = "";
+      if (state.render === "img") {
+        const src = state.viewport === "mobile" ? (run.mobileFold || run.desktopFold) : run.desktopFold;
+        const cls = state.viewport === "mobile" ? "preview-box mobile-img" : "preview-box desktop-img";
+        previewHtml = `<div class="${cls}"><a href="${run.url}" target="_blank"><img src="${src || ""}" loading="lazy" alt="${esc(biz.name)} ${esc(run.variant)}" /></a></div>`;
+      } else {
+        if (state.viewport === "mobile") {
+          previewHtml = `<div class="preview-box mobile-frame"><iframe src="${run.url}" loading="lazy"></iframe></div>`;
+        } else {
+          previewHtml = `<div class="preview-box desktop-img live-scale" data-src="${run.url}"><iframe src="${run.url}" loading="lazy"></iframe></div>`;
+        }
+      }
+
+      const halluDetails = [];
+      if (a.hallucinations?.inventedPrices?.length) halluDetails.push("Prices: " + a.hallucinations.inventedPrices.join(", "));
+      if (a.hallucinations?.inventedPhones?.length) halluDetails.push("Phones: " + a.hallucinations.inventedPhones.join(", "));
+      if (a.hallucinations?.inventedEmails?.length) halluDetails.push("Emails: " + a.hallucinations.inventedEmails.join(", "));
+
+      return `
+        <article class="card">
+          <div class="card-head">
+            <div>
+              <h2>${showBizName ? esc(biz.name) + " · " : ""}${esc(run.variant)}</h2>
+              <div class="sub">${esc(run.axis)} · ${esc(biz.town)} · ${esc(biz.trade)}</div>
+            </div>
+            <div style="display:flex;gap:6px">
+              ${run.desktopFull ? `<a class="open-btn" href="${run.desktopFull}" target="_blank">Full PNG</a>` : ""}
+              <a class="open-btn" href="${run.url}" target="_blank">Open Live ↗</a>
+            </div>
+          </div>
+          ${previewHtml}
+          <div class="meta-grid">
+            <div class="badges">
+              <span class="badge">${esc(a.themeTone || "?")} · ${esc(a.bodyBgHex || "")}</span>
+              <span class="badge">Fonts: ${esc((a.googleFonts || []).join(", ") || "system")}</span>
+              <span class="badge">${a.sectionCount ?? "?"} sections · ${a.totalImages ?? 0} imgs${a.brokenImageCount ? ` (${a.brokenImageCount} broken)` : ""}</span>
+              <span class="badge">${a.interactiveControlCount ?? 0} controls · ${Math.round((a.inlineScriptBytes||0)/1024*10)/10}KB JS</span>
+              <span class="badge ${ovf === 0 ? "ok" : "warn"}">Overflow: ${a.overflowDesktopPx ?? 0}/${a.overflowMobilePx ?? 0}px</span>
+              <span class="badge ${jsErr === 0 ? "ok" : "bad"}">JS Err: ${jsErr}</span>
+              <span class="badge ${hallu === 0 ? "ok" : "bad"}">Contact/Price Hallu: ${hallu}</span>
+              <span class="badge">$${(m.costUsd ?? 0).toFixed(2)} · ${Math.round((m.completionTokens||0)/1000)}k tok</span>
+            </div>
+            <div class="swatches">
+              <span style="color:var(--muted);font-size:11px;margin-right:4px">Palette:</span>
+              ${swatches}
+              ${halluDetails.length ? `<span style="color:var(--bad);font-size:11px;margin-left:8px">⚠ ${esc(halluDetails.join(" | "))}</span>` : ""}
+            </div>
+            <div style="color:var(--muted);font-size:11px"><strong>H1:</strong> ${esc(a.h1Text || "(none)")}</div>
+            <details>
+              <summary>Prompt &amp; Reference Inputs (${(m.referenceImages || []).length} refs)</summary>
+              <pre>${esc(m.prompt || "")}</pre>
+            </details>
+          </div>
+        </article>
+      `;
+    }
+
+    function scaleLiveFrames() {
+      document.querySelectorAll(".live-scale").forEach((box) => {
+        const w = box.clientWidth;
+        const scale = w / 1440;
+        const iframe = box.querySelector("iframe");
+        if (iframe) iframe.style.transform = `scale(${scale})`;
+      });
+    }
+
+    function render() {
+      if (!DATA) return;
+      const allRuns = DATA.businesses.flatMap((b) => b.runs);
+      const totalCost = allRuns.reduce((s, r) => s + (r.meta.costUsd || 0), 0);
+      const totalImgs = allRuns.reduce((s, r) => s + (r.meta.tryjuiceImageCount || 0), 0);
+      document.getElementById("subtitle").textContent = `${DATA.businesses.length} Wave 37 businesses · ${allRuns.length} Juice 1 prototypes`;
+      document.getElementById("statsBar").innerHTML = `
+        <span><strong>${allRuns.length}</strong> prototypes rendered</span>
+        <span><strong>${totalImgs}</strong> TryJuice AI images generated</span>
+        <span>Total OpenRouter spend: <strong>$${totalCost.toFixed(2)}</strong></span>
+        <span>Avg cost/run: <strong>$${(totalCost / Math.max(1, allRuns.length)).toFixed(2)}</strong></span>
+      `;
+
+      const app = document.getElementById("app");
+      if (state.mode === "compare") {
+        if (!state.slug) state.slug = DATA.businesses[0].slug;
+        const biz = DATA.businesses.find((b) => b.slug === state.slug) || DATA.businesses[0];
+        const pills = DATA.businesses.map((b) => `
+          <button class="biz-pill ${b.slug === biz.slug ? "active" : ""}" data-slug="${b.slug}">
+            ${esc(b.name)} (${b.runs.length})
+          </button>
+        `).join("");
+        app.innerHTML = `
+          <div class="biz-pills">${pills}</div>
+          <div class="compare-grid">
+            ${biz.runs.map((r) => renderRunCard(biz, r, false)).join("")}
+          </div>
+        `;
+        app.querySelectorAll(".biz-pill").forEach((btn) => {
+          btn.onclick = () => { state.slug = btn.dataset.slug; render(); };
+        });
+      } else if (state.mode === "wallV1" || state.mode === "wallBest") {
+        const cards = DATA.businesses.map((b) => {
+          const run = state.mode === "wallV1"
+            ? b.runs.find((r) => r.variant === "v1-baseline") || b.runs[0]
+            : b.runs.find((r) => r.variant.startsWith("v2-")) || b.runs[b.runs.length - 1];
+          return run ? renderRunCard(b, run, true) : "";
+        }).join("");
+        app.innerHTML = `<div class="wall-grid">${cards}</div>`;
+      } else if (state.mode === "table") {
+        const rows = DATA.businesses.flatMap((b) => b.runs.map((r) => {
+          const a = r.audit || {};
+          const m = r.meta || {};
+          const hallu = computeHalluCount(a);
+          return `
+            <tr>
+              <td><strong>${esc(b.name)}</strong><br><span style="color:var(--muted)">${esc(b.trade)} · ${esc(b.town)}</span></td>
+              <td><a href="${r.url}" target="_blank" style="color:var(--accent)">${esc(r.variant)}</a><br><span style="color:var(--muted)">${esc(r.axis)}</span></td>
+              <td>${esc(a.themeTone)} ${esc(a.bodyBgHex)}</td>
+              <td>${esc((a.googleFonts || []).join(", "))}</td>
+              <td>${a.sectionCount ?? "-"} / ${a.totalImages ?? 0}</td>
+              <td>${a.interactiveControlCount ?? 0}</td>
+              <td>${a.overflowDesktopPx ?? 0}/${a.overflowMobilePx ?? 0}px</td>
+              <td style="color:${hallu === 0 ? "var(--ok)" : "var(--bad)"}">${hallu}</td>
+              <td>$${(m.costUsd ?? 0).toFixed(2)}</td>
+              <td>${m.latencyMs ? Math.round(m.latencyMs/1000) + "s" : "-"}</td>
+            </tr>
+          `;
+        })).join("");
+        app.innerHTML = `
+          <table>
+            <thead>
+              <tr><th>Business</th><th>Variant / Axis</th><th>Tone / BG</th><th>Google Fonts</th><th>Sec / Imgs</th><th>Controls</th><th>Overflow</th><th>Hallu</th><th>Cost</th><th>Time</th></tr>
+            </thead>
+            <tbody>${rows}</tbody>
+          </table>
+        `;
+      }
+
+      requestAnimationFrame(scaleLiveFrames);
+    }
+
+    function bind(id, fn) {
+      document.getElementById(id).onclick = () => { fn(); syncButtons(); render(); };
+    }
+    function syncButtons() {
+      ["modeCompare", "modeWallV1", "modeWallBest", "modeTable"].forEach((id) => document.getElementById(id).classList.remove("active"));
+      if (state.mode === "compare") document.getElementById("modeCompare").classList.add("active");
+      if (state.mode === "wallV1") document.getElementById("modeWallV1").classList.add("active");
+      if (state.mode === "wallBest") document.getElementById("modeWallBest").classList.add("active");
+      if (state.mode === "table") document.getElementById("modeTable").classList.add("active");
+      document.getElementById("vpDesktop").classList.toggle("active", state.viewport === "desktop");
+      document.getElementById("vpMobile").classList.toggle("active", state.viewport === "mobile");
+      document.getElementById("renderImg").classList.toggle("active", state.render === "img");
+      document.getElementById("renderLive").classList.toggle("active", state.render === "live");
+    }
+
+    bind("modeCompare", () => state.mode = "compare");
+    bind("modeWallV1", () => state.mode = "wallV1");
+    bind("modeWallBest", () => state.mode = "wallBest");
+    bind("modeTable", () => state.mode = "table");
+    bind("vpDesktop", () => state.viewport = "desktop");
+    bind("vpMobile", () => state.viewport = "mobile");
+    bind("renderImg", () => state.render = "img");
+    bind("renderLive", () => state.render = "live");
+    window.addEventListener("resize", scaleLiveFrames);
+
+    fetch("/api/summary").then((r) => r.json()).then((d) => { DATA = d; render(); });
+  </script>
+</body>
+</html>

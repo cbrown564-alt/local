@@ -30,11 +30,16 @@ Each concept `<slug>` ships with:
 
 ## 3. Craft, Composition & Typography Diversity
 
-Pair this skill with `gemini-frontend-design` and `docs/concept-craft-standards.md`:
+Pair this skill with `gemini-frontend-design`, `docs/concept-craft-standards.md`, and `docs/design-archetype-library.md`:
 
-- **Vary compositions across the wave:** do not repeat the same hero architecture on adjacent concepts. Mix full-bleed horizons, asymmetric plates, editorial monographs, Swiss grids, dark supper-club/atelier layouts, and multi-plane 2.5D parallax heroes where earned.
-- **Avoid serif-italic monotony:** balance bold sans-serif display faces (`Archivo`, `Bricolage Grotesque`, `Outfit`, `Plus Jakarta Sans`, `Space Grotesk`, `Manrope`) with brand-native `<mark>` emphasis alongside serif display faces (`Fraunces`, `Playfair Display`, `Instrument Serif`, `Cormorant Garamond`, `Newsreader`, `Lora`) reserved for heritage, estate, legal, and craft subjects.
-- **Give each trade a genuine interactive tool** (estimator, planner, filterable catalogue, booking/enquiry router, or `LocalAreaMap`), never decorative fake widgets.
+- **Break the house uniform across every wave:**
+  - **Rotate ≥ 4 distinct header anatomies per 10-site wave** (2-corner minimalist edge, floating pill cluster, centered crest split, technical monospace rail, retail department/search bar; cap the classic 3-slot `Brand | Nav | Phone+CTA` bar to ≤ 3 per wave).
+  - **Vary hero architectures** across the 8 documented patterns (botanical 3-column specimen frame, exposed 34/66 architectural spine, 2-corner poster + 4-column practical ledger, inline-photo display headline, chromatic scalloped/collage poster, film-still into bold chromatic essay band, floodlit horizon + hairline index, centered monograph).
+  - **Use `1px` hairlines & tonal surface inversions over drop-shadowed cards**, and vary below-the-fold pacing (hairline numbered ledgers, exposed specimen grids, overlapping split-photo seam cards, oversized `tabular-nums` stats, sticky filter rails, monumental wordmark footers) instead of repeating `Hero → 3 Cards → About → Form`.
+- **Live-site reimagining rubric:** Before designing, inspect the live site and choose **Quiet Remaster** (strong brand), **Architectural Elevation** (dated heritage/trade site), or **Pure Brand Invention** (no website). Preserve real colours/monograms/accreditations, strip legacy cart/search/WP clutter, elevate practical facts into hero structure, and never copy legacy contrast traps.
+- **Avoid BOTH serif-italic AND `<mark>`-box monotony:** Cap solid `<mark>` highlight blocks to **≤ 3 concepts per 10-site wave**. Balance bold sans display faces, light/regular (`300`/`400`) architectural display type at `3.5×–7×` scale, two-tone splits, and serif + true-italic `<em>` reserved for heritage, estate, legal, and craft subjects.
+- **Give each trade a genuine interactive tool styled as a native architectural surface** (hairline ledger, dark spec matrix, sticky filter rail, planner, estimator, or `LocalAreaMap`), never a generic bolted-on form box or decorative fake widget.
+- **No `opacity: 0` scroll-reveal traps:** Never hide headings, cards, or dynamically rendered JS items at `opacity: 0` waiting for `IntersectionObserver` — every content block must start and stay visible at `opacity: 1`.
 - **Structural invariants (enforced by `pnpm test:craft`):**
   1. Override `concept-shell.css`'s `header { display: flex }` with `display: block` (or explicit inner wrapper width) on `<header>` elements wrapping a single `.xx-wrap` / `.xx-header-inner` container. Use `display: flex; justify-content: space-between;` (not `grid-template-columns: 1fr auto 1fr`, which doubles the wider side column and clips CTAs at `1024px`) and hide duplicate header phone links below `1140px`.
   2. Never put `width: 100%` on a secondary class paired with a `*-wrap` rail class.

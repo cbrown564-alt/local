@@ -1,0 +1,171 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Mourne Made × Juice 1 · 15-Business Design Library</title>
+  <style>
+    :root {
+      --bg: #0f1114;
+      --panel: #171a1f;
+      --panel2: #20242b;
+      --border: #2c323b;
+      --ink: #f1f3f5;
+      --muted: #9aa3ae;
+      --accent: #e5ff4a;
+      --accent-ink: #111315;
+      --ok: #4ade80;
+    }
+    * { box-sizing: border-box; }
+    body { margin: 0; background: var(--bg); color: var(--ink); font: 14px/1.45 -apple-system, BlinkMacSystemFont, "Inter", system-ui, sans-serif; }
+    header {
+      position: sticky; top: 0; z-index: 30;
+      background: rgba(15,17,20,.94); backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+      padding: 14px 22px; display: flex; align-items: center; justify-content: space-between; gap: 14px; flex-wrap: wrap;
+    }
+    h1 { font-size: 18px; margin: 0; letter-spacing: -0.02em; }
+    .sub { font-size: 12px; color: var(--muted); }
+    .controls { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+    a.nav-link, button {
+      font: inherit; font-size: 12px; color: var(--ink); background: var(--panel2);
+      border: 1px solid var(--border); border-radius: 6px; padding: 6px 11px; cursor: pointer; text-decoration: none;
+    }
+    button.active { background: var(--accent); color: var(--accent-ink); border-color: var(--accent); font-weight: 600; }
+    main { padding: 20px 22px 60px; display: flex; flex-direction: column; gap: 22px; }
+    .biz-card {
+      background: var(--panel); border: 1px solid var(--border); border-radius: 12px; overflow: hidden;
+    }
+    .biz-head {
+      padding: 14px 18px; border-bottom: 1px solid var(--border);
+      display: flex; justify-content: space-between; align-items: flex-start; gap: 16px; flex-wrap: wrap;
+    }
+    .biz-head h2 { margin: 0 0 3px; font-size: 17px; }
+    .biz-head .meta { font-size: 12px; color: var(--muted); }
+    .biz-head .problem { font-size: 12px; color: #cfd6de; margin-top: 6px; max-width: 78ch; }
+    .trio {
+      display: grid; gap: 14px; padding: 16px 18px;
+      grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
+    }
+    .pane { background: var(--panel2); border: 1px solid var(--border); border-radius: 8px; overflow: hidden; display: flex; flex-direction: column; }
+    .pane-head {
+      padding: 8px 12px; border-bottom: 1px solid var(--border);
+      display: flex; justify-content: space-between; align-items: center; font-size: 12px; font-weight: 600;
+    }
+    .pane-head a { color: var(--accent); text-decoration: none; font-weight: 500; font-size: 11px; }
+    .shot { aspect-ratio: 16 / 10; background: #090a0c; overflow: hidden; }
+    .shot img { width: 100%; height: 100%; object-fit: cover; object-position: top center; display: block; }
+    .shot.mobile { aspect-ratio: 390 / 640; max-width: 260px; margin: 10px auto; border-radius: 10px; border: 1px solid var(--border); }
+    .anatomy { padding: 10px 12px; display: flex; flex-wrap: wrap; gap: 6px; font-size: 11px; }
+    .tag { background: var(--panel); border: 1px solid var(--border); border-radius: 4px; padding: 2px 7px; color: #d5dce4; }
+    .tag.ok { border-color: rgba(74,222,128,.35); color: var(--ok); }
+    .swatch { width: 13px; height: 13px; border-radius: 3px; border: 1px solid rgba(255,255,255,.25); display: inline-block; vertical-align: middle; margin-right: 3px; }
+  </style>
+</head>
+<body>
+  <header>
+    <div>
+      <h1>Mourne Made × Juice 1 · 15-Business Design Library</h1>
+      <div class="sub" id="summaryLine">Loading 15 existing Mourne Made concepts vs Juice 1 alternatives...</div>
+    </div>
+    <div class="controls">
+      <button id="filterAll" class="active">All 15</button>
+      <button id="filterRemaster">Live-Site Remasters (6)</button>
+      <button id="filterClean">Clean-Slate Reimaginings (9)</button>
+      <span style="color:var(--border)">|</span>
+      <button id="vpDesk" class="active">Desktop</button>
+      <button id="vpMob">Mobile Juice 1</button>
+      <a class="nav-link" href="/">← Wave 37 Lab (24 runs)</a>
+    </div>
+  </header>
+  <main id="app"></main>
+  <script>
+    let DATA = null;
+    let state = { filter: "all", vp: "desk" };
+    const esc = (s) => String(s ?? "").replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+
+    function render() {
+      if (!DATA) return;
+      const list = DATA.businesses.filter((b) => state.filter === "all" || b.mode === state.filter);
+      const done = DATA.businesses.filter((b) => b.juice).length;
+      const cost = DATA.businesses.reduce((s, b) => s + (b.juice?.meta?.costUsd || 0), 0);
+      document.getElementById("summaryLine").textContent =
+        `${done} / ${DATA.businesses.length} Juice 1 alternatives rendered · Total spend $${cost.toFixed(2)} · Compare Live Site vs Existing Mourne Made vs Juice 1`;
+
+      document.getElementById("app").innerHTML = list.map((b) => {
+        const a = b.juice?.audit || {};
+        const m = b.juice?.meta || {};
+        const swatches = (a.paletteHex || []).slice(0, 6).map((h) => `<span class="swatch" style="background:${h}" title="${h}"></span>`).join("");
+        const juiceShot = state.vp === "mob" ? b.juice?.mobileFold : b.juice?.desktopFold;
+        return `
+          <section class="biz-card">
+            <div class="biz-head">
+              <div>
+                <h2>${esc(b.name)} <span style="font-weight:400;color:var(--muted);font-size:13px">· ${esc(b.town)} · ${esc(b.trade)}</span></h2>
+                <div class="meta">Mode: <strong>${esc(b.mode)}</strong> · Existing brand: ${esc(b.brandingProfile)}</div>
+                <div class="problem">${esc(b.customerProblem)}</div>
+              </div>
+              <div style="display:flex;gap:8px">
+                ${b.juice?.desktopFull ? `<a class="nav-link" href="${b.juice.desktopFull}" target="_blank">Juice Full PNG/JPG</a>` : ""}
+                ${b.juice ? `<a class="nav-link" href="${b.juice.url}" target="_blank">Open Juice Live ↗</a>` : ""}
+              </div>
+            </div>
+            <div class="trio">
+              ${b.liveRefUrl ? `
+                <div class="pane">
+                  <div class="pane-head"><span>1. Current Live Website</span><a href="${esc(b.website)}" target="_blank">${esc(b.website)} ↗</a></div>
+                  <div class="shot"><img src="${b.liveRefUrl}" loading="lazy" alt="${esc(b.name)} live site" /></div>
+                </div>
+              ` : ""}
+              <div class="pane">
+                <div class="pane-head"><span>${b.liveRefUrl ? "2." : "1."} Existing Mourne Made Concept</span><span style="color:var(--muted);font-weight:400">${esc(b.slug)}</span></div>
+                <div class="shot">${b.existingOgUrl ? `<img src="${b.existingOgUrl}" loading="lazy" alt="${esc(b.name)} Mourne Made OG" />` : ""}</div>
+              </div>
+              <div class="pane">
+                <div class="pane-head">
+                  <span>${b.liveRefUrl ? "3." : "2."} Juice 1 Alternative</span>
+                  ${b.juice ? `<a href="${b.juice.url}" target="_blank">Open Live ↗</a>` : `<span style="color:var(--muted)">Pending</span>`}
+                </div>
+                ${b.juice ? `
+                  <div class="shot ${state.vp === "mob" ? "mobile" : ""}"><a href="${b.juice.url}" target="_blank"><img src="${juiceShot || ""}" loading="lazy" alt="${esc(b.name)} Juice 1" /></a></div>
+                  <div class="anatomy">
+                    <span class="tag">${esc(a.themeTone)} ${esc(a.bodyBgHex)}</span>
+                    <span class="tag">H1 ${a.h1SizePx || "?"}px (${a.displayBodyRatio || "?"}×)</span>
+                    <span class="tag">Fonts: ${esc((a.googleFonts || []).join(", ") || "system")}</span>
+                    <span class="tag">Hdr: ${a.headerHeight}px · ${a.headerLinkCount} links</span>
+                    <span class="tag">${a.sectionCount} sec · ${a.totalImages} imgs</span>
+                    <span class="tag">Hairlines:${a.hairlineBorderCount} Shadows:${a.shadowCount} Rad:${a.medianRadiusPx}px</span>
+                    <span class="tag ${a.zeroOpacityBlocks === 0 ? "ok" : ""}">ZeroOp:${a.zeroOpacityBlocks}</span>
+                    <span class="tag">$${(m.costUsd || 0).toFixed(2)}</span>
+                    <span class="tag">${swatches}</span>
+                  </div>
+                ` : `<div class="anatomy"><span class="tag">Generating...</span></div>`}
+              </div>
+            </div>
+          </section>
+        `;
+      }).join("");
+    }
+
+    function bind(id, fn) {
+      document.getElementById(id).onclick = () => {
+        fn();
+        ["filterAll","filterRemaster","filterClean"].forEach((x) => document.getElementById(x).classList.remove("active"));
+        if (state.filter === "all") document.getElementById("filterAll").classList.add("active");
+        if (state.filter === "live-remaster") document.getElementById("filterRemaster").classList.add("active");
+        if (state.filter === "clean-slate") document.getElementById("filterClean").classList.add("active");
+        document.getElementById("vpDesk").classList.toggle("active", state.vp === "desk");
+        document.getElementById("vpMob").classList.toggle("active", state.vp === "mob");
+        render();
+      };
+    }
+    bind("filterAll", () => state.filter = "all");
+    bind("filterRemaster", () => state.filter = "live-remaster");
+    bind("filterClean", () => state.filter = "clean-slate");
+    bind("vpDesk", () => state.vp = "desk");
+    bind("vpMob", () => state.vp = "mob");
+
+    fetch("/api/library").then((r) => r.json()).then((d) => { DATA = d; render(); });
+  </script>
+</body>
+</html>

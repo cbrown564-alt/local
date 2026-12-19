@@ -33,50 +33,42 @@ layout architecture:
 7. **Imagery** — honest, subject-specific scenes with clear visible disclosure
    for generated visualisations and `loading="eager"` on the hero plate.
 
-## 2. Composition diversity across any wave
+## 2. Composition, header & below-the-fold diversity across any wave
 
-Do not repeat the same hero layout across adjacent concepts in a wave. Match
-the composition to the business's shape:
+Do not repeat the same header anatomy, hero layout, or below-the-fold cadence across adjacent concepts in a wave. See the full recipe book in [`docs/design-archetype-library.md`](design-archetype-library.md) (distilled from 39 cross-trade visual studies).
 
-- **Full-bleed horizon / architectural elevation** (e.g. `mourne-windows`,
-  `slieve-croob-camping`, `meelmore-lodge`, `the-cuan`)
-- **Edge-to-edge 50/50 split-bleed** (e.g. `mcveigh-property`,
-  `the-yellow-heifer`)
-- **Exposed `1px` Swiss grid / workshop spec sheet** (e.g. `ross-cycles`,
-  `mourne-mountains-brewery`)
-- **Centred editorial monograph / broadsheet** (e.g. `murlands-solicitors`,
-  `tory-bush-cottages`, `burford-lodge`, `denvirs-downpatrick`,
-  `mulberry-tree-seaforde`)
-- **Daylight almanac / asymmetric top-header plate** (e.g.
-  `mount-panther-farm`, `woodhill-kitchens`)
-- **Frosted overlay sanctuary card** (e.g. `crossgar-dental`)
-- **Image-left editorial or dark supper club** (e.g. `carrive-grove-garden`,
-  `raymies-warrenpoint`, `guru-indian-newry`)
+### Header anatomy rotation (use ≥ 4 distinct anatomies per 10-site wave)
+Stop defaulting every site to the 3-slot `Brand + Town | 4–5 Nav Links | Phone + Solid CTA` bar (limit that classic layout to **≤ 3 concepts per 10-site wave**). Rotate across:
+- **2-Corner Minimalist Edge** (`Wordmark` left | single `Contact` / `Book` action right, letting photography own `y = 0`)
+- **Floating Bordered Pill Cluster** (`Wordmark` left + compact `1px`-bordered pill capsule containing 4 links)
+- **Centered Crest / Wordmark Split** (quiet links left, centered serif wordmark or circular monogram, hairline action right)
+- **Technical Monospace Utility Rail** (flush-left wordmark + right-aligned `11px–12px` tracked uppercase/monospace nav over a `1px` bottom hairline)
+- **Retail Department / Search Bar** (delivery ribbon + monogram + department jump/search bar + showroom CTA)
+- **Classic 3-Slot Studio Bar** (reserved selectively for phone-first clinics, solicitors, and urgent trades)
+
+### Hero composition repertoire
+Match the opening screen to the business's real shape rather than defaulting to `50/50 split` or `full-bleed + <mark>`:
+- **Botanical / editorial 3-column specimen frame** (margin metadata left/right around a crisp centered plate)
+- **Exposed 34/66 continuous architectural spine** (`1px` vertical rail running continuously down the page; text left, edge-to-edge macro photo right)
+- **2-corner poster + immediate 4-column practical ledger** (hours/terrace/phone strip directly beneath hero photo)
+- **Inline-photo display headline** (small craft plate embedded inline between words of an oversized headline)
+- **Chromatic scalloped-edge or collage poster** (saturated cobalt/emerald/ochre hero ground, tilted framed action shots, hard-offset CTA)
+- **Film-still horizon into bold chromatic essay band** (quiet full-bleed photograph dropping onto butter-yellow or cool stone prose)
+- **Floodlit horizon or split-horizon into hairline numbered index** (deep brand ground + glowing plate + `01..04` ledger strip)
+- **Centred monograph / broadsheet** (gallery paper or dark atmospheric ground + two-tone display serif)
+
+### Surface craft & below-the-fold rhythm
+- **Prefer `1px` hairlines and tonal surface inversions over drop-shadowed cards.** Use sharp `border-radius: 0` on engineering, architectural, and specification grids; reserve rounded surfaces selectively for warm clinics and family venues.
+- **Vary below-the-fold bands** instead of repeating `Hero → 3 Cards → About → Form → Footer`: mix hairline numbered division ledgers, exposed specimen grids, overlapping split-photo seam cards, oversized `tabular-nums` stat cells, sticky left-rail filter lists, and surface-inversion footers with monumental wordmarks.
+- **Style interactive tools as native architectural surfaces** (hairline ledgers, dark spec matrices, inline pill strips) so they feel integral to the site rather than bolted-on forms.
+- **Live-site reimagining discipline:** Before designing, inspect the business's live site and choose **Quiet Remaster** (preserve strong colour DNA/emblems), **Architectural Elevation** (rescue 1–2 genuine heritage anchors, discard legacy layout), or **Pure Brand Invention** (for zero-website businesses). Always strip legacy platform clutter (empty `0` carts, WordPress search bars, login links) and repair legacy text-over-photo contrast failures.
 
 ## 3. Typography & headline emphasis variety
 
-Avoid defaulting to serif display faces with italic `<em>` emphasis on every
-site. Reserve serif + italic emphasis for heritage, legal, estate, and classic
-broadsheet businesses (`murlands-solicitors`, `denvirs-downpatrick`,
-`millbrook-lodge`, `mulberry-tree-seaforde`, `eamon-mcauley-interiors`).
-
-For modern trades, workshops, clinics, holiday parks, family venues, craft
-breweries, and contemporary eateries, prefer **bold sans-serif display type**
-(`Bricolage Grotesque`, `Plus Jakarta Sans`, `Space Grotesk`, `Outfit`,
-`Manrope`, `Syne`, `Barlow Condensed`) paired with a **brand-native highlighted
-`<mark>` phrase**:
-
-- **Low-half editorial marker sweep** (`linear-gradient(180deg, transparent 56%, ...)` — great on white/cream grounds)
-- **Solid high-contrast ink block** (bold workshops, outdoor/camping, playful bistros)
-- **Translucent glass or bottom-ruled band** (over full-bleed dark photography)
-- **Framed or left-accented callout** (industrial taprooms, trailhead basecamps)
-- **Soft surface tint / pill** (clinics, modern joinery showrooms)
-
-**Wrapping rule for `<mark>`:** Keep solid, bordered, or translucent `<mark>`
-phrases on **one clean unbroken line** (using a deliberate `<br />` before the
-`<mark>` when needed, or a low-half gradient sweep) so vertical highlight boxes
-never collide or create jagged step overlaps across wrapped lines. Always set
-`box-decoration-break: clone; -webkit-box-decoration-break: clone;`.
+Avoid BOTH serif-italic monotony AND `<mark>`-box monotony:
+- **Cap solid `<mark>` highlight blocks to ≤ 3 concepts per 10-site wave.** On the remaining 7+ concepts, let **display scale (`3.5×–7×` body size), light/regular display weights (`300` or `400` with tight `-0.025em` to `-0.04em` tracking), two-tone colour/opacity splits, clean italic `<em>` on heritage serifs, or inline-photo headlines** carry visual impact without needing a coloured highlight rectangle.
+- Reserve serif + true italic `<em>` emphasis for heritage, legal, estate, hospitality, and classic broadsheet businesses (`murlands-solicitors`, `denvirs-downpatrick`, `millbrook-lodge`, `mulberry-tree-seaforde`).
+- When a modern trade, clinic, venue, or park DOES earn a `<mark>` phrase, vary its treatment (low-half editorial marker sweep, solid ink block, translucent glass band, framed callout, or soft surface tint) and keep solid/bordered `<mark>` phrases on **one clean unbroken line** (`box-decoration-break: clone; -webkit-box-decoration-break: clone;`).
 
 ## 4. Selective interactive richness
 

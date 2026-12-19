@@ -1,5 +1,40 @@
 # Concept image provenance
 
+## 15-Business Existing-Concept Juice 1 Design-Distillation Library, local prototypes, 19 December 2026
+
+OpenRouter model `juice/juice-1` (`juice/juice-1-20261215`) generated 15 local
+alternative prototypes for existing Mourne Made concepts across all nine
+portfolio trades under `tools/juice-lab/library/<slug>/juice/`
+(`killowen-distillery`, `bradfor-rostrevor`, `whytes-of-crossgar`,
+`gary-patterson-architects`, `oh-yeah-music-centre`, `ashwood-vets-saintfield`,
+`papervale-trees`, `mourne-cycles`, `maginns-bar`, `the-oliver-restaurant`,
+`hlb-mcgrady`, `dunmore-off-road`, `kent-amusements`, `escape-glamping`, and
+`tony-patterson-sportsgrounds`). Six runs used live-site screenshots in
+`tools/juice-lab/library-refs/` as multimodal references. All 141 returned
+illustrative AI images from `https://images.tryjuice.ai/assets/gen_*/` were
+downloaded locally into each run's `assets/` directory with source URLs
+recorded in `meta.json`. Every prototype includes visible footer AI-imagery
+disclosure and remains strictly outside `public/` and outside the Astro build
+as a local design-distillation library informing
+`docs/design-archetype-library.md`.
+
+## Wave 37 Juice 1 design-capability experiment, local prototypes, 18 December 2026
+
+OpenRouter model `juice/juice-1` (`juice/juice-1-20261215`) generated 24 local
+standalone HTML prototypes across 10 unbuilt NMDDC businesses under
+`tools/juice-lab/runs/<slug>/<variant>/` (`shelbourne-bakery`,
+`drop-hopper-coffee`, `millers-close-cottages`, `mourne-scan-clinic`,
+`26-extreme`, `mastercraft-joinery`, `cunninghams-foodhall`,
+`rural-health-partnership`, `gullion-bakery`, and `connor-maguire-art`). Across
+all 24 runs, the model returned 188 illustrative AI images hosted on
+`https://images.tryjuice.ai/assets/gen_*/`, which were downloaded locally into
+each run's `assets/` folder with source URLs recorded in `meta.json`. All 24
+prototypes and their imagery are strictly provisional local design experiments
+outside `public/` and outside the Astro production build; Phase 2 and Phase 3
+runs include visible footer AI-imagery disclosure. Do not publish any generated
+image onto a live business concept without explicit provenance review and
+replacement with approved imagery where documentary photography is required.
+
 ## Flow studies — 13 December 2026
 
 On 14 December the homepage began linking to two independent, noindex film concepts. The Scopers and NearyNógs JPEG previews in `src/films/` are screenshots of those pages. Both pages disclose generated imagery and film. The other studies remain private.
