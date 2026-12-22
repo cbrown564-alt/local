@@ -9,8 +9,9 @@ portfolio trades under `tools/juice-lab/library/<slug>/juice/`
 `gary-patterson-architects`, `oh-yeah-music-centre`, `ashwood-vets-saintfield`,
 `papervale-trees`, `mourne-cycles`, `maginns-bar`, `the-oliver-restaurant`,
 `hlb-mcgrady`, `dunmore-off-road`, `kent-amusements`, `escape-glamping`, and
-`tony-patterson-sportsgrounds`). Six runs used live-site screenshots in
-`tools/juice-lab/library-refs/` as multimodal references. All 141 returned
+`tony-patterson-sportsgrounds`). Six runs used live-site screenshots as
+multimodal references; those screenshots are not in the repository. All 141
+returned
 illustrative AI images from `https://images.tryjuice.ai/assets/gen_*/` were
 downloaded locally into each run's `assets/` directory with source URLs
 recorded in `meta.json`. Every prototype includes visible footer AI-imagery
