@@ -201,6 +201,13 @@ try {
         const dockTel = await page.$eval('.mm-mobile-dock a[href^="tel:"]', (a) => a.getAttribute("href"));
         assert.equal(dockTel, item.phone, `${route} mobile dock tel`);
       }
+      const dockCount = await page.$$eval(".mm-mobile-dock", (d) => d.length);
+      assert.equal(dockCount, 1, `${route} expected one mobile dock, got ${dockCount}`);
+      if (width < 600) {
+        await page.evaluate(() => window.scrollTo({ top: 1600, behavior: "instant" }));
+        await page.waitForSelector(".mm-mobile-dock.is-visible", { timeout: 4000 });
+        await page.evaluate(() => window.scrollTo({ top: 0, behavior: "instant" }));
+      }
 
       if (item.checks.length > 0) {
         await page.evaluate((checks) => {
