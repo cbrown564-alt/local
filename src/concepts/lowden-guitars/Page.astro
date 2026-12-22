@@ -1,0 +1,282 @@
+---
+import ConceptLayout from "../_shell/ConceptLayout.astro";
+import LocalAreaMap from "../_shell/LocalAreaMap.astro";
+import { business, lwBacks, lwImages, lwMarkers, lwSeries, lwShapes, lwTops, lwYears } from "./content";
+import "./styles.css";
+
+const body =
+  "M0 0C34-3 62 9 66 42C69 66 50 80 50 98C50 121 88 130 88 171C88 208 46 220 0 220C-46 220-88 208-88 171C-88 130-50 121-50 98C-50 80-69 66-66 42C-62 9-34-3 0 0z";
+---
+
+<ConceptLayout
+  title="Lowden Guitars | Handmade in Downpatrick since 1974"
+  slug="lowden-guitars"
+  bodyClass="concept-page lw-page"
+  businessName={business.name}
+  town={business.town}
+  fontHref="https://fonts.googleapis.com/css2?family=Commissioner:wght@400;500;600&family=Marcellus&display=swap"
+  bannerNote="AI-generated visualisations of soundboard braces and a tonewood rack, not photographs of the Lowden workshops or of a Lowden guitar. Verified first-party details from lowdenguitars.com: phone, email, series and from prices, body shapes, soundboards, history dates, tours, shipping and warranty. The checked pages give no street address, so the map marks Downpatrick only."
+>
+  <header class="lw-header">
+    <div class="lw-wrap lw-header-inner">
+      <a href="#top" class="lw-brand">Lowden</a>
+      <nav aria-label="Primary">
+        <a href="#enquire">Find a guitar</a>
+        <a href="#woods">Woods</a>
+        <a href="#tours">Workshop tours</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="lw-hero" aria-label="Lowden Guitars, Downpatrick">
+      <figure>
+        <picture>
+          <source
+            type="image/webp"
+            srcset={`${lwImages.hero.webp640} 640w, ${lwImages.hero.webp1265} 1265w`}
+            sizes="100vw"
+          />
+          <img src={lwImages.hero.jpg} width="1600" height="900" alt={lwImages.hero.alt} loading="eager" fetchpriority="high" />
+        </picture>
+        <figcaption>{lwImages.hero.caption}</figcaption>
+      </figure>
+      <div class="lw-wrap lw-hero-copy">
+        <h1>Built and voiced by hand since 1974</h1>
+        <p>
+          George Lowden and his sons work in Downpatrick with Japanese hand tools. The number of
+          guitars each year is small, because this kind of work takes the time it takes.
+        </p>
+        <a class="lw-button" href="#enquire">Find your guitar</a>
+      </div>
+    </section>
+
+    <section class="lw-find" id="enquire">
+      <div class="lw-wrap lw-find-grid" data-lw-tool>
+        <div class="lw-stage">
+          <svg viewBox="-150 -196 300 450" role="img" aria-label="Outline of the chosen body shape in the chosen top wood, with the O outline behind it">
+            <path d={body} fill="none" stroke="currentColor" stroke-dasharray="3 5" opacity=".6" />
+            <g data-lw-guitar>
+              <path data-lw-top d={body} fill="#dfbf86" stroke="#1c1512" stroke-width="1.5" />
+              <g fill="none" stroke="#1c1512" stroke-width="1.4">
+                <circle cx="0" cy="84" r="26" />
+                <circle cx="0" cy="84" r="23" />
+              </g>
+              <circle cx="0" cy="84" r="19" fill="#1c1512" />
+              <path d="M-9-120L-7.500 66H7.500L9-120z" fill="#2a1f19" transform="scale(-1 1)" />
+              <path d="M-9-120L-13-176Q0-184 13-176L9-120z" fill="#4a3022" />
+              <g stroke="#dfbf86" stroke-width=".8" opacity=".7">
+                {[-104, -88, -73, -59, -46, -34, -22, -11, 0, 10, 20, 29].map((y) => <path d={`M-8 ${y}H8`} />)}
+              </g>
+              <path d="M-34 156Q0 148 34 156L31 166Q0 160-31 166z" fill="#2a1f19" />
+              <g stroke="#1c1512" stroke-width=".5" opacity=".8">
+                {[-5, -3, -1, 1, 3, 5].map((x) => <path d={`M${x} -118L${x * 1.6} 157`} />)}
+              </g>
+            </g>
+          </svg>
+          <p data-lw-shape-note>{lwShapes[0].note}</p>
+        </div>
+        <form class="lw-controls" onsubmit="return false">
+          <h2>Start with the shape</h2>
+          <fieldset>
+            <legend>Body</legend>
+            <div class="lw-shapes">
+              {
+                lwShapes.map((s, i) => (
+                  <label>
+                    <input type="radio" name="lw-shape" value={s.id} checked={i === 0} />
+                    <span>{s.name}</span>
+                  </label>
+                ))
+              }
+            </div>
+          </fieldset>
+          <fieldset>
+            <legend>Soundboard you're drawn to</legend>
+            <div class="lw-tops">
+              {
+                lwTops.map((t, i) => (
+                  <label style={`--tone:${t.tone}`}>
+                    <input type="radio" name="lw-top" value={t.name} data-tone={t.tone} checked={i === 0} />
+                    <span>{t.name}</span>
+                  </label>
+                ))
+              }
+            </div>
+          </fieldset>
+          <fieldset>
+            <legend>Series</legend>
+            <div class="lw-series">
+              {
+                lwSeries.map((s, i) => (
+                  <label>
+                    <input type="radio" name="lw-series" value={s.name} data-from={s.from} checked={i === 0} />
+                    <span>
+                      <strong>{s.name}</strong>
+                      <em>from {s.from}</em>
+                      <small>{s.note}</small>
+                    </span>
+                  </label>
+                ))
+              }
+            </div>
+          </fieldset>
+          <label class="lw-field" for="lw-notes">
+            How you play, and what you play now
+            <input id="lw-notes" type="text" placeholder="Fingerstyle, mostly DADGAD" />
+          </label>
+          <label class="lw-check" for="lw-tour">
+            <input id="lw-tour" type="checkbox" />
+            I'd like to come and see the workshops
+          </label>
+          <output aria-live="polite"></output>
+          <button type="button" class="lw-button" data-lw-submit>Ask us about this one</button>
+          <p class="lw-small">Not every wood is offered in every series. We'll tell you what is on the racks.</p>
+        </form>
+      </div>
+    </section>
+
+    <section class="lw-woods" id="woods">
+      <figure>
+        <picture>
+          <source
+            type="image/webp"
+            srcset={`${lwImages.detail.webp640} 640w, ${lwImages.detail.webp1265} 1265w`}
+            sizes="(max-width: 900px) 100vw, 52vw"
+          />
+          <img src={lwImages.detail.jpg} width="1600" height="1200" alt={lwImages.detail.alt} loading="lazy" />
+        </picture>
+        <figcaption>{lwImages.detail.caption}</figcaption>
+      </figure>
+      <div class="lw-woods-copy">
+        <h2>Backs and sides in the 35 Series</h2>
+        <ul>
+          {
+            lwBacks.map((w) => (
+              <li>
+                <i style={`background:${w.tone}`} aria-hidden="true" />
+                {w.name}
+              </li>
+            ))
+          }
+        </ul>
+        <p>
+          Prefer nylon strings? The Jazz Series starts with the S-25J at £5,220. The GL Electric
+          starts at £3,680.
+        </p>
+      </div>
+    </section>
+
+    <section class="lw-years">
+      <div class="lw-wrap">
+        <h2>From fishing line to here</h2>
+        <ol>
+          {
+            lwYears.map((y) => (
+              <li>
+                <strong>{y.year}</strong>
+                <p>{y.text}</p>
+              </li>
+            ))
+          }
+        </ol>
+      </div>
+    </section>
+
+    <section class="lw-tours" id="tours">
+      <div class="lw-wrap lw-tours-grid">
+        <div>
+          <h2>Come and watch one being made</h2>
+          <p>
+            Tours are free. Email first to arrange a time, then stay on afterwards and play what's
+            in the showroom. We're about half an hour's drive from Belfast.
+          </p>
+          <p class="lw-contact">
+            <a href={business.phoneHref}>{business.phone}</a>
+            <a href={business.emailHref}>{business.email}</a>
+          </p>
+          <dl>
+            <div>
+              <dt>Delivery</dt>
+              <dd>Free worldwide, in a hard case. Or collect it from us yourself.</dd>
+            </div>
+            <div>
+              <dt>Warranty</dt>
+              <dd>Limited lifetime cover for the first owner.</dd>
+            </div>
+            <div>
+              <dt>Repairs</dt>
+              <dd>Servicing, refrets, neck resets and new tops.</dd>
+            </div>
+          </dl>
+        </div>
+        <LocalAreaMap
+          id="lw-map"
+          businessName={business.name}
+          address={business.address}
+          lon={business.lon}
+          lat={business.lat}
+          spanKm={32}
+          markers={lwMarkers}
+          tone="dark"
+          kicker="County Down"
+          caption="We'll send directions to the workshops with your tour time."
+        />
+      </div>
+    </section>
+  </main>
+
+  <footer class="lw-footer">
+    <div class="lw-wrap">
+      <p>{business.name}, {business.address}</p>
+    </div>
+  </footer>
+
+  <script>
+    import { business, lwShapes } from "./content";
+    const tool = document.querySelector<HTMLElement>("[data-lw-tool]")!;
+    const picked = (name: string) => tool.querySelector<HTMLInputElement>(`input[name="${name}"]:checked`)!;
+    const notes = tool.querySelector<HTMLInputElement>("#lw-notes")!;
+    const tour = tool.querySelector<HTMLInputElement>("#lw-tour")!;
+    const out = tool.querySelector<HTMLOutputElement>("output")!;
+    const build = () => {
+      const shape = lwShapes.find((s) => s.id === picked("lw-shape").value)!;
+      const top = picked("lw-top");
+      const series = picked("lw-series");
+      tool.querySelector("[data-lw-guitar]")!.setAttribute(
+        "transform",
+        `translate(0 ${220 * (1 - shape.scale)}) scale(${shape.scale})`,
+      );
+      tool.querySelector("[data-lw-top]")!.setAttribute("fill", top.dataset.tone!);
+      tool.querySelector("[data-lw-shape-note]")!.textContent = shape.note;
+      const lines = [
+        `Shape: ${shape.name}`,
+        `Soundboard: ${top.value}`,
+        `Series: ${series.value}, from ${series.dataset.from}`,
+        tour.checked ? "Please arrange a workshop tour" : "",
+        notes.value.trim() ? `Playing: ${notes.value.trim()}` : "",
+      ].filter(Boolean);
+      return { subject: `Guitar enquiry: ${shape.name}, ${top.value}`, body: lines.join("\n") };
+    };
+    const sync = () => {
+      out.textContent = build().body;
+    };
+    tool.addEventListener("input", sync);
+    tool.addEventListener("change", sync);
+    document.querySelector("[data-lw-submit]")!.addEventListener("click", () => {
+      const { subject, body } = build();
+      const ev = new CustomEvent("mm:enquiry", {
+        cancelable: true,
+        detail: {
+          to: business.email,
+          phone: business.phone,
+          phoneHref: business.phoneHref,
+          subject,
+          body,
+        },
+      });
+      if (window.dispatchEvent(ev)) out.textContent = `${body}\n\nCall ${business.phone}`;
+    });
+    sync();
+  </script>
+</ConceptLayout>

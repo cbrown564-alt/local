@@ -1,0 +1,218 @@
+---
+import ConceptLayout from "../_shell/ConceptLayout.astro";
+import LocalAreaMap from "../_shell/LocalAreaMap.astro";
+import { business, kwImages, kwMarkers, kwServices, kwVisits } from "./content";
+import "./styles.css";
+
+const days = ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"];
+---
+
+<ConceptLayout
+  title="Kieran Watson Acupuncture | Lower Catherine Street, Newry"
+  slug="kieran-watson-acupuncture"
+  bodyClass="concept-page kw-page"
+  businessName={business.name}
+  town={business.town}
+  fontHref="https://fonts.googleapis.com/css2?family=Hedvig+Letters+Sans&family=Hedvig+Letters+Serif:opsz@12..24&display=swap"
+  bannerNote="AI-generated visualisations of a treatment room and a needle tray, not photographs of the clinic. Verified first-party details from kieranwatsonacupuncture.com: phone, address, services, prices, first appointment length and needle practice. The page makes no claims about results. The email printed on the live site misspells its own domain, so the page is phone-first."
+>
+  <header class="kw-header">
+    <div class="kw-wrap kw-header-inner">
+      <a href="#top" class="kw-brand">Kieran Watson<span>Acupuncture</span></a>
+      <a class="kw-phone" href={business.phoneHref}>{business.phone}</a>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="kw-hero" aria-label="Kieran Watson Acupuncture, Newry">
+      <figure>
+        <picture>
+          <source
+            type="image/webp"
+            srcset={`${kwImages.hero.webp640} 640w, ${kwImages.hero.webp1265} 1265w`}
+            sizes="100vw"
+          />
+          <img src={kwImages.hero.jpg} width="1600" height="900" alt={kwImages.hero.alt} loading="eager" fetchpriority="high" />
+        </picture>
+        <figcaption>{kwImages.hero.caption}</figcaption>
+      </figure>
+      <div class="kw-wrap kw-hero-grid">
+        <h1>An hour and a half, the first time</h1>
+        <div>
+          <p>
+            We need that long to talk properly before any needles come out. After that you'll have a
+            treatment the same day.
+          </p>
+          <a class="kw-button" href="#book">Get ready to ring</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="kw-first">
+      <div class="kw-wrap">
+        <h2>What happens</h2>
+        <div class="kw-bar" role="img" aria-label="A 90 minute first appointment. The needles stay in for 30 to 45 minutes of it.">
+          <div class="kw-talk">Your health history</div>
+          <div class="kw-needle">Needles in, 30 to 45 minutes</div>
+        </div>
+        <div class="kw-ticks" aria-hidden="true">
+          <span>Sit down</span>
+          <span>About 90 minutes</span>
+        </div>
+        <div class="kw-first-text">
+          <p>The needles are very fine. Most people find it relatively painless.</p>
+          <p>Every needle is sterile and used once, then thrown away.</p>
+          <p>I've worked in Chinese medicine for over 15 years.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="kw-book" id="book">
+      <div class="kw-wrap kw-book-grid" data-kw-tool>
+        <div>
+          <h2>Before you ring</h2>
+          <p>Fill this in and you'll have everything in front of you when I pick up.</p>
+          <fieldset class="kw-visits">
+            <legend>Which appointment?</legend>
+            {
+              kwVisits.map((v, i) => (
+                <label>
+                  <input type="radio" name="kw-visit" value={v.id} checked={i === 0} />
+                  <span>
+                    <strong>{v.name}</strong>
+                    <b>{v.price}</b>
+                    <small>{v.note}</small>
+                  </span>
+                </label>
+              ))
+            }
+          </fieldset>
+          <fieldset class="kw-days">
+            <legend>Days that would suit you</legend>
+            {
+              days.map((d) => (
+                <label>
+                  <input type="checkbox" name="kw-day" value={d} />
+                  <span>{d}</span>
+                </label>
+              ))
+            }
+          </fieldset>
+          <label class="kw-field" for="kw-about">
+            What it's about
+            <select id="kw-about">
+              {kwServices.map((s) => <option>{s.name}</option>)}
+              <option>I'd rather say on the phone</option>
+            </select>
+          </label>
+          <label class="kw-field" for="kw-notes">
+            Medication, pregnancy or treatment I should know about
+            <input id="kw-notes" type="text" />
+          </label>
+        </div>
+        <div class="kw-card">
+          <p>Your notes</p>
+          <output aria-live="polite"></output>
+          <button type="button" class="kw-button" data-kw-submit>Keep these notes</button>
+          <a href={business.phoneHref}>Ring {business.phone}</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="kw-services">
+      <div class="kw-wrap kw-services-grid">
+        <h2>What people come for</h2>
+        <dl>
+          {
+            kwServices.map((s) => (
+              <div>
+                <dt>{s.name}</dt>
+                <dd>{s.note}</dd>
+              </div>
+            ))
+          }
+        </dl>
+      </div>
+    </section>
+
+    <section class="kw-tray">
+      <figure>
+        <picture>
+          <source
+            type="image/webp"
+            srcset={`${kwImages.detail.webp640} 640w, ${kwImages.detail.webp1265} 1265w`}
+            sizes="100vw"
+          />
+          <img src={kwImages.detail.jpg} width="1600" height="1200" alt={kwImages.detail.alt} loading="lazy" />
+        </picture>
+        <figcaption>{kwImages.detail.caption}</figcaption>
+      </figure>
+    </section>
+
+    <section class="kw-find" id="find">
+      <div class="kw-wrap kw-find-grid">
+        <div>
+          <h2>Caulfield House</h2>
+          <address>{business.address}</address>
+          <a href={business.phoneHref}>{business.phone}</a>
+        </div>
+        <LocalAreaMap
+          id="kw-map"
+          businessName={business.shortName}
+          address={business.address}
+          lon={business.lon}
+          lat={business.lat}
+          spanKm={24}
+          markers={kwMarkers}
+          tone="light"
+          kicker="Newry"
+          caption="In the middle of the city, on Lower Catherine Street."
+        />
+      </div>
+    </section>
+  </main>
+
+  <footer class="kw-footer">
+    <div class="kw-wrap">
+      <p>{business.name}, {business.address}</p>
+    </div>
+  </footer>
+
+  <script>
+    import { business, kwVisits } from "./content";
+    const tool = document.querySelector<HTMLElement>("[data-kw-tool]")!;
+    const out = tool.querySelector<HTMLOutputElement>("output")!;
+    const val = (id: string) => tool.querySelector<HTMLInputElement | HTMLSelectElement>(`#${id}`)!.value.trim();
+    const build = () => {
+      const visit = kwVisits.find((v) => v.id === tool.querySelector<HTMLInputElement>('input[name="kw-visit"]:checked')!.value)!;
+      const picked = [...tool.querySelectorAll<HTMLInputElement>('input[name="kw-day"]:checked')].map((d) => d.value);
+      const lines = [
+        `${visit.name}, ${visit.price}`,
+        visit.id === "first" ? `Allow: ${visit.length.toLowerCase()}` : "",
+        `About: ${val("kw-about")}`,
+        picked.length ? `Days: ${picked.join(", ")}` : "",
+        val("kw-notes") ? `To mention: ${val("kw-notes")}` : "",
+      ].filter(Boolean);
+      return { subject: "Appointment", body: lines.join("\n") };
+    };
+    const sync = () => {
+      out.textContent = build().body;
+    };
+    tool.addEventListener("input", sync);
+    tool.addEventListener("change", sync);
+    document.querySelector("[data-kw-submit]")!.addEventListener("click", () => {
+      const { subject, body } = build();
+      const ev = new CustomEvent("mm:enquiry", {
+        cancelable: true,
+        detail: {
+          phone: business.phone,
+          phoneHref: business.phoneHref,
+          subject,
+          body,
+        },
+      });
+      if (window.dispatchEvent(ev)) out.textContent = `${body}\n\nCall ${business.phone}`;
+    });
+    sync();
+  </script>
+</ConceptLayout>

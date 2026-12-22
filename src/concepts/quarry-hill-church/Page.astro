@@ -1,0 +1,251 @@
+---
+import ConceptLayout from "../_shell/ConceptLayout.astro";
+import LocalAreaMap from "../_shell/LocalAreaMap.astro";
+import { business, qhHouse, qhImages, qhMarkers, qhMonths, qhRules } from "./content";
+import "./styles.css";
+
+const panes = Array.from({ length: 198 }, (_, i) => (i * 37 + 11) % 198 < 40);
+---
+
+<ConceptLayout
+  title="Quarry Hill Church | Sleep ten in an 1846 church, Strangford"
+  slug="quarry-hill-church"
+  bodyClass="concept-page qh-page"
+  businessName={business.name}
+  town={business.town}
+  fontHref="https://fonts.googleapis.com/css2?family=Libre+Caslon+Display&family=Libre+Franklin:wght@400;500;600&display=swap"
+  bannerNote="AI-generated visualisations of a blue classical church and a church interior, not photographs of Quarry Hill Church. Verified first-party details from quarryhillchurch.com: phone, email, address, rooms, from price and discounts, minimum stays, times, cancellation terms, building history, the award and The Red Door rates."
+>
+  <header class="qh-header">
+    <div class="qh-wrap qh-header-inner">
+      <nav aria-label="The house">
+        <a href="#house">The house</a>
+        <a href="#rules">Good to know</a>
+      </nav>
+      <a href="#top" class="qh-brand">
+        <svg viewBox="0 0 88 40" aria-hidden="true">
+          <path d="M4 18L44 2l40 16zM8 22h72M12 22v14M24 22v14M36 22v14M52 22v14M64 22v14M76 22v14M4 38h80" fill="none" stroke="currentColor" stroke-width="1.6" />
+        </svg>
+        Quarry Hill Church
+      </a>
+      <nav aria-label="Stay with us">
+        <a href="#red-door">The Red Door</a>
+        <a href="#book">Dates and cost</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="qh-hero" aria-label="Quarry Hill Church, Strangford">
+      <figure>
+        <picture>
+          <source
+            type="image/webp"
+            srcset={`${qhImages.hero.webp640} 640w, ${qhImages.hero.webp1265} 1265w`}
+            sizes="100vw"
+          />
+          <img src={qhImages.hero.jpg} width="1600" height="900" alt={qhImages.hero.alt} loading="eager" fetchpriority="high" />
+        </picture>
+        <figcaption>{qhImages.hero.caption}</figcaption>
+      </figure>
+      <div class="qh-hero-copy">
+        <h1>A whole church for ten of you</h1>
+        <p>Above Strangford. From £650 a night, organ included.</p>
+      </div>
+    </section>
+
+    <section class="qh-panes">
+      <div class="qh-wrap qh-panes-grid">
+        <div>
+          <h2>We put the glass back</h2>
+          <p>
+            Built in 1845 and opened in 1846, the church had been on the Buildings at Risk register
+            since 2003. We started repairs in January 2017 and moved on to the inside in summer
+            2018. It took until the following spring.
+          </p>
+          <p>
+            There are just under 200 panes in the windows. We replaced about 40 of them. Melanie is
+            the architect. Marty and Melanie Hamill are who you'll be talking to.
+          </p>
+          <p class="qh-award">Best Rescue of an Historic Building, Heritage Angel Awards</p>
+        </div>
+        <figure class="qh-glass">
+          <div aria-hidden="true">{panes.map((n) => <i class={n ? "is-new" : ""} />)}</div>
+          <figcaption>The bright ones are new.</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section class="qh-house" id="house">
+      <figure>
+        <picture>
+          <source
+            type="image/webp"
+            srcset={`${qhImages.detail.webp640} 640w, ${qhImages.detail.webp1265} 1265w`}
+            sizes="100vw"
+          />
+          <img src={qhImages.detail.jpg} width="1600" height="1200" alt={qhImages.detail.alt} loading="lazy" />
+        </picture>
+        <figcaption>{qhImages.detail.caption}</figcaption>
+      </figure>
+      <div class="qh-wrap">
+        <dl>
+          {
+            qhHouse.map((r) => (
+              <div>
+                <dt>{r.title}</dt>
+                <dd>{r.text}</dd>
+              </div>
+            ))
+          }
+        </dl>
+        <p class="qh-stars">Five stars from Tourism NI</p>
+      </div>
+    </section>
+
+    <section class="qh-book" id="book">
+      <div class="qh-wrap qh-book-grid" data-qh-tool>
+        <div>
+          <h2>How long will you stay?</h2>
+          <div class="qh-controls">
+            <label for="qh-nights">
+              Nights
+              <input id="qh-nights" type="range" min="1" max="14" value="3" />
+            </label>
+            <div class="qh-strip" aria-hidden="true" data-qh-strip>
+              {Array.from({ length: 14 }, (_, i) => <i>{i + 1}</i>)}
+            </div>
+            <div class="qh-pair">
+              <label for="qh-month">
+                Month
+                <select id="qh-month">
+                  {qhMonths.map((m) => <option selected={m === "October"}>{m}</option>)}
+                </select>
+              </label>
+              <label for="qh-guests">
+                Guests
+                <input id="qh-guests" type="number" min="1" max="10" value="10" inputmode="numeric" />
+              </label>
+            </div>
+            <label for="qh-notes">
+              Dates you have in mind
+              <input id="qh-notes" type="text" placeholder="Any weekend but the 10th" />
+            </label>
+          </div>
+        </div>
+        <div class="qh-bill">
+          <p class="qh-total"><span data-qh-total>From £1,950</span></p>
+          <output aria-live="polite"></output>
+          <button type="button" class="qh-button" data-qh-submit>Ask for these dates</button>
+          <p class="qh-small">10% comes off from four nights and 20% from seven. June to September and public holidays need three nights. Otherwise it's two.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="qh-rules" id="rules">
+      <div class="qh-wrap qh-rules-grid">
+        <h2>Good to know before you book</h2>
+        <dl>
+          {
+            qhRules.map((r) => (
+              <div>
+                <dt>{r.q}</dt>
+                <dd>{r.a}</dd>
+              </div>
+            ))
+          }
+        </dl>
+      </div>
+    </section>
+
+    <section class="qh-red" id="red-door">
+      <div class="qh-wrap qh-red-grid">
+        <h2>Fewer of you? Knock on the red door.</h2>
+        <p>
+          The Red Door is our other house. It has three bedrooms and sleeps seven, at £140 to £185 a
+          night or £900 to £1,150 for a week.
+        </p>
+      </div>
+    </section>
+
+    <section class="qh-find">
+      <div class="qh-wrap qh-find-grid">
+        <div>
+          <h2>On the Downpatrick Road</h2>
+          <address>{business.address}</address>
+          <a href={business.phoneHref}>{business.phone}</a>
+          <a href={business.emailHref}>{business.email}</a>
+        </div>
+        <LocalAreaMap
+          id="qh-map"
+          businessName={business.name}
+          address={business.address}
+          lon={business.lon}
+          lat={business.lat}
+          spanKm={14}
+          showFerry={true}
+          markers={qhMarkers}
+          tone="light"
+          kicker="Strangford Lough"
+          caption="Castle Ward is the next place along the shore."
+        />
+      </div>
+    </section>
+  </main>
+
+  <footer class="qh-footer">
+    <div class="qh-wrap">
+      <p>{business.name}, {business.address}</p>
+    </div>
+  </footer>
+
+  <script>
+    import { business } from "./content";
+    const tool = document.querySelector<HTMLElement>("[data-qh-tool]")!;
+    const val = (id: string) => (document.getElementById(id) as HTMLInputElement | HTMLSelectElement).value.trim();
+    const out = tool.querySelector<HTMLOutputElement>("output")!;
+    const cells = [...tool.querySelectorAll<HTMLElement>("[data-qh-strip] i")];
+    const money = (n: number) => `£${n.toLocaleString("en-GB")}`;
+    const summer = ["June", "July", "August", "September"];
+    const build = () => {
+      const nights = Number(val("qh-nights"));
+      const month = val("qh-month");
+      const guests = Math.min(10, Math.max(1, Number(val("qh-guests")) || 1));
+      const min = summer.includes(month) ? 3 : 2;
+      const off = nights >= 7 ? 0.2 : nights >= 4 ? 0.1 : 0;
+      const total = nights * 650 * (1 - off);
+      cells.forEach((c, i) => {
+        c.className = i < nights ? (off === 0.2 ? "is-20" : off ? "is-10" : "is-on") : "";
+      });
+      const short = nights < min;
+      tool.querySelector("[data-qh-total]")!.textContent = short ? `${min} nights at least` : `From ${money(total)}`;
+      const lines = [
+        `${nights} ${nights === 1 ? "night" : "nights"} in ${month}, ${guests} ${guests === 1 ? "guest" : "guests"}`,
+        short ? `The shortest stay in ${month} is ${min} nights` : `From ${money(total)}${off ? `, with ${off * 100}% off` : ""}`,
+        short ? "" : `About ${money(Math.round(total / nights / guests))} each a night`,
+        val("qh-notes") ? `Dates: ${val("qh-notes")}` : "",
+      ].filter(Boolean);
+      return { subject: `Stay at Quarry Hill Church, ${month}`, body: lines.join("\n") };
+    };
+    const sync = () => {
+      out.textContent = build().body;
+    };
+    tool.addEventListener("input", sync);
+    tool.addEventListener("change", sync);
+    document.querySelector("[data-qh-submit]")!.addEventListener("click", () => {
+      const { subject, body } = build();
+      const ev = new CustomEvent("mm:enquiry", {
+        cancelable: true,
+        detail: {
+          to: business.email,
+          phone: business.phone,
+          phoneHref: business.phoneHref,
+          subject,
+          body,
+        },
+      });
+      if (window.dispatchEvent(ev)) out.textContent = `${body}\n\nCall ${business.phone}`;
+    });
+    sync();
+  </script>
+</ConceptLayout>

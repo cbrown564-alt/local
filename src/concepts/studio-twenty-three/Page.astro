@@ -1,0 +1,337 @@
+---
+import ConceptLayout from "../_shell/ConceptLayout.astro";
+import LocalAreaMap from "../_shell/LocalAreaMap.astro";
+import { business, stEvents, stFaq, stImages, stMarkers, stPaints, stParties } from "./content";
+import "./styles.css";
+
+const directions = "https://www.google.com/maps/search/?api=1&query=26+Upper+Water+Street+Newry+BT34+1DJ";
+---
+
+<ConceptLayout
+  title="Studio Twenty Three | Art workshops and paint parties, Newry"
+  slug="studio-twenty-three"
+  bodyClass="concept-page st-page"
+  businessName={business.name}
+  town={business.town}
+  fontHref="https://fonts.googleapis.com/css2?family=Rethink+Sans:wght@400;500;700&family=Unbounded:wght@500;800&display=swap"
+  bannerNote="AI-generated visualisations of an acrylic pour and a table set for painting, not photographs of Studio Twenty Three or work made there. Verified first-party details from artstudio23.co.uk: email, address, listed events and prices, group minimums, bring-your-own policy, travel and safeguarding training. The checked pages publish no phone number, so none is shown."
+>
+  <header class="st-header">
+    <a href="#top" class="st-brand">Studio 23</a>
+    <nav aria-label="Primary">
+      <a href="#on">What's on</a>
+      <a href="#pour">Have a pour</a>
+      <a href="#book">Book a group</a>
+      <a href="#ask">Questions</a>
+    </nav>
+  </header>
+
+  <main id="top">
+    <section class="st-hero" aria-label="Studio Twenty Three, Newry">
+      <figure>
+        <picture>
+          <source
+            type="image/webp"
+            srcset={`${stImages.hero.webp640} 640w, ${stImages.hero.webp1265} 1265w`}
+            sizes="(max-width: 900px) 100vw, 60vw"
+          />
+          <img src={stImages.hero.jpg} width="1600" height="900" alt={stImages.hero.alt} loading="eager" fetchpriority="high" />
+        </picture>
+        <figcaption>{stImages.hero.caption}</figcaption>
+      </figure>
+      <div class="st-hero-copy">
+        <h1><span>Let go.</span> <span>Paint</span> <span>something.</span></h1>
+        <p>
+          Workshops, paint and sip nights and parties on Upper Water Street. It doesn't matter if you
+          haven't held a brush since school.
+        </p>
+        <a class="st-button" href="#on">See what's on</a>
+      </div>
+    </section>
+
+    <section class="st-on" id="on">
+      <div class="st-wrap">
+        <h2>Coming up</h2>
+        <ul>
+          {
+            stEvents.map((e) => (
+              <li>
+                <h3>{e.name}</h3>
+                <span>{e.who}</span>
+                <b>{e.price}</b>
+              </li>
+            ))
+          }
+        </ul>
+        <p>Email us for dates and times. <a href={business.emailHref}>{business.email}</a></p>
+      </div>
+    </section>
+
+    <section class="st-pour" id="pour">
+      <div class="st-wrap st-pour-grid" data-st-pour>
+        <div>
+          <h2>Have a pour</h2>
+          <p>Pick a colour, then press on the canvas. Keep going until it looks wrong, then do one more.</p>
+          <fieldset>
+            <legend>Colour</legend>
+            {
+              stPaints.map((p, i) => (
+                <label style={`--tone:${p.tone}`}>
+                  <input type="radio" name="st-paint" value={p.tone} checked={i === 0} />
+                  <span>{p.name}</span>
+                </label>
+              ))
+            }
+          </fieldset>
+          <div class="st-pour-buttons">
+            <button type="button" class="st-button" data-st-drop>Pour a cup</button>
+            <button type="button" class="st-button is-line" data-st-clear>Clean canvas</button>
+          </div>
+        </div>
+        <canvas width="720" height="720" aria-hidden="true"></canvas>
+      </div>
+    </section>
+
+    <section class="st-book" id="book">
+      <div class="st-wrap" data-st-tool>
+        <h2>Bring your own crowd</h2>
+        <div class="st-book-grid">
+          <div class="st-controls">
+            <fieldset>
+              <legend>What kind of thing?</legend>
+              {
+                stParties.map((p, i) => (
+                  <label>
+                    <input type="radio" name="st-kind" value={p} checked={i === 0} />
+                    <span>{p}</span>
+                  </label>
+                ))
+              }
+            </fieldset>
+            <fieldset>
+              <legend>Who's painting?</legend>
+              {
+                ["Adults", "Children"].map((p, i) => (
+                  <label>
+                    <input type="radio" name="st-who" value={p} checked={i === 0} />
+                    <span>{p}</span>
+                  </label>
+                ))
+              }
+            </fieldset>
+            <fieldset>
+              <legend>Where?</legend>
+              {
+                ["At the studio", "You come to us"].map((p, i) => (
+                  <label>
+                    <input type="radio" name="st-where" value={p} checked={i === 0} />
+                    <span>{p}</span>
+                  </label>
+                ))
+              }
+            </fieldset>
+            <div class="st-fields">
+              <label for="st-count">
+                How many
+                <input id="st-count" type="number" min="1" max="100" value="10" inputmode="numeric" />
+              </label>
+              <label for="st-notes">
+                When, and anything else
+                <input id="st-notes" type="text" />
+              </label>
+            </div>
+          </div>
+          <div class="st-out">
+            <div class="st-stools" data-st-stools aria-hidden="true"></div>
+            <output aria-live="polite"></output>
+            <button type="button" class="st-button" data-st-submit>Ask about a date</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="st-table">
+      <figure>
+        <picture>
+          <source
+            type="image/webp"
+            srcset={`${stImages.detail.webp640} 640w, ${stImages.detail.webp1265} 1265w`}
+            sizes="100vw"
+          />
+          <img src={stImages.detail.jpg} width="1600" height="1200" alt={stImages.detail.alt} loading="lazy" />
+        </picture>
+        <figcaption>{stImages.detail.caption}</figcaption>
+      </figure>
+    </section>
+
+    <section class="st-ask" id="ask">
+      <div class="st-wrap st-ask-grid">
+        <div>
+          <h2>You'll want to know</h2>
+          <p>Frankie Bannon opened the studio in 2019 so that art would feel like it was for everybody.</p>
+        </div>
+        <dl>
+          {
+            stFaq.map((f) => (
+              <div>
+                <dt>{f.q}</dt>
+                <dd>{f.a}</dd>
+              </div>
+            ))
+          }
+        </dl>
+      </div>
+    </section>
+
+    <section class="st-find">
+      <div class="st-wrap st-find-grid">
+        <div>
+          <h2>Upper Water Street</h2>
+          <address>{business.address}</address>
+          <a href={directions}>Directions</a>
+          <a href={business.emailHref}>{business.email}</a>
+          <p>We also run workshops at your venue, anywhere in Ireland. There's a travel fee, so ask.</p>
+        </div>
+        <LocalAreaMap
+          id="st-map"
+          businessName={business.shortName}
+          address={business.address}
+          lon={business.lon}
+          lat={business.lat}
+          spanKm={28}
+          markers={stMarkers}
+          tone="dark"
+          kicker="Newry"
+          caption="In the city, with some nights further out."
+        />
+      </div>
+    </section>
+  </main>
+
+  <footer class="st-footer">
+    <div class="st-wrap">
+      <p>{business.name}, {business.address}</p>
+    </div>
+  </footer>
+
+  <script>
+    import { business } from "./content";
+
+    const pour = document.querySelector<HTMLElement>("[data-st-pour]")!;
+    const canvas = pour.querySelector("canvas")!;
+    const ctx = canvas.getContext("2d")!;
+    const still = window.matchMedia("(prefers-reduced-motion: reduce)");
+    type Cup = { x: number; y: number; r: number; tone: string; wob: number[]; born: number };
+    let cups: Cup[] = [];
+    let frame = 0;
+    let n = 0;
+    const cup = (x: number, y: number, tone: string, r = 90 + ((n * 53) % 90)) => {
+      n++;
+      const wob = Array.from({ length: 14 }, (_, i) => 0.78 + (((i * 37 + n * 61) % 100) / 100) * 0.42);
+      return { x, y, r, tone, wob, born: performance.now() };
+    };
+    const blob = (c: Cup, r: number) => {
+      const pts = c.wob.map((w, i) => {
+        const a = (i / c.wob.length) * Math.PI * 2;
+        return [c.x + Math.cos(a) * r * w, c.y + Math.sin(a) * r * w * 0.86] as const;
+      });
+      ctx.beginPath();
+      pts.forEach((p, i) => {
+        const q = pts[(i + 1) % pts.length]!;
+        const mx = (p[0] + q[0]) / 2;
+        const my = (p[1] + q[1]) / 2;
+        if (i === 0) ctx.moveTo((pts.at(-1)![0] + p[0]) / 2, (pts.at(-1)![1] + p[1]) / 2);
+        ctx.quadraticCurveTo(p[0], p[1], mx, my);
+      });
+      ctx.closePath();
+      ctx.fill();
+    };
+    const paint = (now: number) => {
+      ctx.fillStyle = "#ffffff";
+      ctx.fillRect(0, 0, 720, 720);
+      let moving = false;
+      for (const [i, c] of cups.entries()) {
+        const t = still.matches ? 1 : Math.min(1, (now - c.born) / 1400);
+        if (t < 1) moving = true;
+        const r = c.r * (1 - (1 - t) ** 3);
+        const under = cups[i - 1]?.tone ?? "#ffffff";
+        ctx.fillStyle = c.tone;
+        blob(c, r);
+        ctx.fillStyle = under;
+        blob(c, r * 0.68);
+        ctx.fillStyle = c.tone;
+        blob(c, r * 0.5);
+        ctx.fillStyle = under === "#ffffff" ? "#ffd31f" : "#ffffff";
+        blob(c, r * 0.16);
+      }
+      frame = moving ? requestAnimationFrame(paint) : 0;
+    };
+    const go = () => {
+      if (!frame) frame = requestAnimationFrame(paint);
+    };
+    const tone = () => pour.querySelector<HTMLInputElement>('input[name="st-paint"]:checked')!.value;
+    canvas.addEventListener("pointerdown", (e) => {
+      const b = canvas.getBoundingClientRect();
+      cups.push(cup(((e.clientX - b.left) / b.width) * 720, ((e.clientY - b.top) / b.height) * 720, tone()));
+      go();
+    });
+    pour.querySelector("[data-st-drop]")!.addEventListener("click", () => {
+      cups.push(cup(110 + ((n * 211) % 500), 110 + ((n * 137) % 500), tone()));
+      go();
+    });
+    pour.querySelector("[data-st-clear]")!.addEventListener("click", () => {
+      cups = [];
+      go();
+    });
+    const start: [number, number, string, number][] = [
+      [200, 180, "#ff2f86", 250], [530, 230, "#14b8ba", 240], [300, 500, "#ff7b1c", 270], [590, 580, "#ff2f86", 210],
+      [410, 340, "#ffd31f", 150], [120, 640, "#14b8ba", 150],
+    ];
+    cups = start.map(([x, y, c, r]) => ({ ...cup(x, y, c, r), born: -5000 }));
+    go();
+
+    const tool = document.querySelector<HTMLElement>("[data-st-tool]")!;
+    const out = tool.querySelector<HTMLOutputElement>("output")!;
+    const stools = tool.querySelector<HTMLElement>("[data-st-stools]")!;
+    const picked = (name: string) => tool.querySelector<HTMLInputElement>(`input[name="${name}"]:checked`)!.value;
+    const build = () => {
+      const who = picked("st-who");
+      const min = who === "Adults" ? 8 : 6;
+      const count = Math.min(100, Math.max(1, Math.floor(Number(tool.querySelector<HTMLInputElement>("#st-count")!.value)) || 1));
+      const notes = tool.querySelector<HTMLInputElement>("#st-notes")!.value.trim();
+      const shown = Math.min(40, Math.max(count, min));
+      stools.replaceChildren(
+        ...Array.from({ length: shown }, (_, i) => {
+          const s = document.createElement("i");
+          if (i >= count) s.className = "is-empty";
+          return s;
+        }),
+      );
+      const lines = [
+        `${picked("st-kind")}, ${count} ${who === "Adults" ? (count === 1 ? "adult" : "adults") : count === 1 ? "child" : "children"}`,
+        picked("st-where") === "At the studio" ? "At the studio" : "At our own venue, travel fee to be agreed",
+        count < min ? `You need at least ${min} for a private ${who === "Adults" ? "workshop" : "children's event"}` : "",
+        notes ? `Notes: ${notes}` : "",
+      ].filter(Boolean);
+      return { subject: `Group booking: ${picked("st-kind")}`, body: lines.join("\n") };
+    };
+    const sync = () => {
+      out.textContent = build().body;
+    };
+    tool.addEventListener("input", sync);
+    tool.addEventListener("change", sync);
+    document.querySelector("[data-st-submit]")!.addEventListener("click", () => {
+      const { subject, body } = build();
+      const ev = new CustomEvent("mm:enquiry", {
+        cancelable: true,
+        detail: {
+          to: business.email,
+          subject,
+          body,
+        },
+      });
+      if (window.dispatchEvent(ev)) out.textContent = `${body}\n\nEmail ${business.email}`;
+    });
+    sync();
+  </script>
+</ConceptLayout>

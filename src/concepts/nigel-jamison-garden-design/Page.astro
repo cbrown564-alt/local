@@ -1,0 +1,251 @@
+---
+import ConceptLayout from "../_shell/ConceptLayout.astro";
+import LocalAreaMap from "../_shell/LocalAreaMap.astro";
+import { business, njGardens, njImages, njMarkers, njQuestions, njSteps } from "./content";
+import "./styles.css";
+---
+
+<ConceptLayout
+  title="Nigel Jamison Garden Design | Crossgar, County Down"
+  slug="nigel-jamison-garden-design"
+  bodyClass="concept-page nj-page"
+  businessName={business.name}
+  town={business.town}
+  fontHref="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&family=Young+Serif&display=swap"
+  bannerNote="AI-generated visualisations of a cottage garden and a planting plan, not photographs of a Nigel Jamison garden or drawing. Verified first-party details from nigeljamisongardendesign.co.uk: phone, email, address, background, the show garden award, six-step process, garden locations and the site questionnaire. No fees are published."
+>
+  <header class="nj-header">
+    <a href="#top" class="nj-brand">Nigel Jamison</a>
+    <nav aria-label="Primary">
+      <a href="#enquire">Four questions</a>
+      <a href="#gardens">Gardens</a>
+      <a href="#how">How it goes</a>
+    </nav>
+    <a class="nj-phone" href={business.phoneHref}>{business.phone}</a>
+  </header>
+
+  <main id="top">
+    <section class="nj-hero" aria-label="Nigel Jamison, garden designer, Crossgar">
+      <div class="nj-wrap">
+        <h1>
+          How do you want to feel
+          <img class="nj-inline" src={njImages.hero.webp640} width="640" height="360" alt="" loading="eager" />
+          when you step outside?
+        </h1>
+      </div>
+      <figure>
+        <picture>
+          <source
+            type="image/webp"
+            srcset={`${njImages.hero.webp640} 640w, ${njImages.hero.webp1265} 1265w`}
+            sizes="100vw"
+          />
+          <img src={njImages.hero.jpg} width="1600" height="900" alt={njImages.hero.alt} loading="eager" fetchpriority="high" />
+        </picture>
+        <figcaption>{njImages.hero.caption}</figcaption>
+      </figure>
+      <div class="nj-wrap nj-hero-foot">
+        <p>That's the first thing I'll ask you. The plants come later.</p>
+        <a class="nj-button" href="#enquire">Answer four questions</a>
+      </div>
+    </section>
+
+    <section class="nj-ask" id="enquire">
+      <div class="nj-wrap nj-ask-grid" data-nj-tool>
+        <div class="nj-questions">
+          {
+            njQuestions.map((q) => (
+              <fieldset>
+                <legend>{q.q}</legend>
+                <div>
+                  {q.a.map((a, i) => (
+                    <label>
+                      <input type="radio" name={`nj-${q.id}`} value={a} checked={i === 0} />
+                      <span>{a}</span>
+                    </label>
+                  ))}
+                </div>
+              </fieldset>
+            ))
+          }
+          <label class="nj-field" for="nj-notes">
+            Where it is, and what's there now
+            <input id="nj-notes" type="text" placeholder="North-facing, a slope and one good apple tree" />
+          </label>
+        </div>
+        <div class="nj-plan">
+          <svg viewBox="0 0 440 440" role="img" aria-label="A sketch plan that changes with your answers">
+            <rect x="10" y="10" width="420" height="420" fill="#f7f8f4" />
+            <g data-nj-plan></g>
+            <rect x="10" y="10" width="420" height="420" fill="none" stroke="#4b1f3d" stroke-width="2" />
+            <path d="M400 60V28M392 38l8-10 8 10" fill="none" stroke="#4b1f3d" stroke-width="2" />
+          </svg>
+          <output aria-live="polite"></output>
+          <button type="button" class="nj-button" data-nj-submit>Send me your answers</button>
+          <p>The sketch is only a mood. A real plan starts with a visit.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="nj-gardens" id="gardens">
+      <div class="nj-wrap">
+        <h2>Gardens so far</h2>
+        <dl>
+          {
+            njGardens.map((g) => (
+              <div>
+                <dt>{g.place}</dt>
+                <dd>{g.text}</dd>
+              </div>
+            ))
+          }
+        </dl>
+      </div>
+    </section>
+
+    <section class="nj-how" id="how">
+      <div class="nj-wrap nj-how-grid">
+        <figure>
+          <picture>
+            <source
+              type="image/webp"
+              srcset={`${njImages.detail.webp640} 640w, ${njImages.detail.webp1265} 1265w`}
+              sizes="(max-width: 900px) 100vw, 46vw"
+            />
+            <img src={njImages.detail.jpg} width="1600" height="1200" alt={njImages.detail.alt} loading="lazy" />
+          </picture>
+          <figcaption>{njImages.detail.caption}</figcaption>
+        </figure>
+        <div>
+          <h2>From a walk round to a finished garden</h2>
+          <ol>
+            {
+              njSteps.map((s) => (
+                <li>
+                  <h3>{s.name}</h3>
+                  <p>{s.text}</p>
+                </li>
+              ))
+            }
+          </ol>
+        </div>
+      </div>
+    </section>
+
+    <section class="nj-about">
+      <div class="nj-wrap nj-about-grid">
+        <h2>My father was a nursery man. My son builds the gardens.</h2>
+        <div>
+          <p>
+            In between I had a long career as a graphic designer, with a few awards along the way. I
+            qualified in garden design in 2015.
+          </p>
+          <p>
+            As a student I won an award for a Kilsaran show garden. Diarmuid Gavin was judging, and
+            he called it a “Wonderful Garden”.
+          </p>
+          <p>My son's firm, Lawn and Border, builds what I draw.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="nj-find">
+      <div class="nj-wrap nj-find-grid">
+        <div>
+          <h2>Ask me out to see it</h2>
+          <address>{business.address}</address>
+          <a href={business.phoneHref}>{business.phone}</a>
+          <a href={business.emailHref}>{business.email}</a>
+        </div>
+        <LocalAreaMap
+          id="nj-map"
+          businessName={business.shortName}
+          address={business.address}
+          lon={business.lon}
+          lat={business.lat}
+          spanKm={42}
+          markers={njMarkers}
+          tone="light"
+          kicker="County Down"
+          caption="Some of the places I've made gardens."
+        />
+      </div>
+    </section>
+  </main>
+
+  <footer class="nj-footer">
+    <div class="nj-wrap">
+      <p>{business.name}, {business.address}</p>
+    </div>
+  </footer>
+
+  <script>
+    import { business, njPalettes, njQuestions } from "./content";
+    const tool = document.querySelector<HTMLElement>("[data-nj-tool]")!;
+    const plan = tool.querySelector<SVGGElement>("[data-nj-plan]")!;
+    const out = tool.querySelector<HTMLOutputElement>("output")!;
+    const notes = tool.querySelector<HTMLInputElement>("#nj-notes")!;
+    const ans = (id: string) => tool.querySelector<HTMLInputElement>(`input[name="nj-${id}"]:checked`)!.value;
+    const rand = (seed: number) => () => {
+      seed = (seed * 16807) % 2147483647;
+      return seed / 2147483647;
+    };
+    const middle: Record<string, string> = {
+      "Entertain and have fun":
+        '<rect x="140" y="150" width="170" height="130" fill="#d9d2c6"/><path d="M182 150V280M225 150V280M268 150V280M140 193H310M140 237H310" stroke="#b7ad9d"/><circle cx="225" cy="215" r="28" fill="#f7f8f4" stroke="#4b1f3d"/>' +
+        [0, 60, 120, 180, 240, 300].map((d) => `<circle cx="${225 + 42 * Math.cos((d * Math.PI) / 180)}" cy="${215 + 42 * Math.sin((d * Math.PI) / 180)}" r="8" fill="#4b1f3d"/>`).join(""),
+      "Enjoy plants and wildlife":
+        '<path d="M150 215C140 160 210 140 250 160C300 170 320 220 290 255C260 292 165 280 150 215z" fill="#a9c6cf" stroke="#5b8794" stroke-width="2"/><path d="M178 214c16-14 40-16 58-6M206 238c18 6 40 2 52-10" fill="none" stroke="#5b8794"/>',
+      "Relax and unwind":
+        '<circle cx="222" cy="215" r="72" fill="#d6e0c4"/><circle cx="222" cy="215" r="72" fill="none" stroke="#7d9a5b"/><path d="M190 196h64v14h-64zM190 220h64" fill="#4b1f3d" stroke="#4b1f3d" stroke-width="3"/>',
+    };
+    const draw = () => {
+      const palette = njPalettes[ans("look")]!;
+      const count = { "Once a month": 40, "Once a week": 64, "Twice a week": 96 }[ans("work")] ?? 40;
+      const r = rand(ans("look").length * 131 + count);
+      const sharp = ans("look") === "Contemporary";
+      let s = '<path d="M205 430C200 360 240 330 222 285" fill="none" stroke="#d9d2c6" stroke-width="34"/>' + middle[ans("do")];
+      for (let i = 0; i < count; i++) {
+        const side = i % 4;
+        const along = 26 + r() * 388;
+        const deep = 26 + r() * (ans("feel") === "Peaceful" ? 62 : 84);
+        const x = side === 0 ? along : side === 1 ? 440 - deep : side === 2 ? along : deep;
+        const y = side === 0 ? deep : side === 1 ? along : side === 2 ? 440 - deep : along;
+        if (side === 2 && Math.abs(x - 207) < 38) continue;
+        const size = 7 + r() * (ans("feel") === "Excited" ? 22 : 16);
+        const fill = palette[Math.floor(r() * palette.length)];
+        s += sharp && i % 3 === 0
+          ? `<rect x="${(x - size).toFixed(1)}" y="${(y - size).toFixed(1)}" width="${(size * 2).toFixed(1)}" height="${(size * 2).toFixed(1)}" fill="${fill}" fill-opacity=".82"/>`
+          : `<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${size.toFixed(1)}" fill="${fill}" fill-opacity=".8" stroke="#4b1f3d" stroke-opacity=".35"/><circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="1.4" fill="#4b1f3d"/>`;
+      }
+      plan.innerHTML = s;
+    };
+    const build = () => {
+      const lines = [
+        ...njQuestions.map((q) => `${q.q} ${ans(q.id)}`),
+        notes.value.trim() ? `The site: ${notes.value.trim()}` : "",
+      ].filter(Boolean);
+      return { subject: "A garden to look at", body: lines.join("\n") };
+    };
+    const sync = () => {
+      draw();
+      out.textContent = njQuestions.map((q) => ans(q.id)).join(". ") + ".";
+    };
+    tool.addEventListener("change", sync);
+    document.querySelector("[data-nj-submit]")!.addEventListener("click", () => {
+      const { subject, body } = build();
+      const ev = new CustomEvent("mm:enquiry", {
+        cancelable: true,
+        detail: {
+          to: business.email,
+          phone: business.phone,
+          phoneHref: business.phoneHref,
+          subject,
+          body,
+        },
+      });
+      if (window.dispatchEvent(ev)) out.textContent = `${body}\n\nCall ${business.phone}`;
+    });
+    sync();
+  </script>
+</ConceptLayout>

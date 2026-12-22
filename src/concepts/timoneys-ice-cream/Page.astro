@@ -1,0 +1,275 @@
+---
+import ConceptLayout from "../_shell/ConceptLayout.astro";
+import LocalAreaMap from "../_shell/LocalAreaMap.astro";
+import { business, tiCombos, tiImages, tiMarkers, tiSauces, tiToppings } from "./content";
+import "./styles.css";
+---
+
+<ConceptLayout
+  title="Timoneys Ice Cream | Home-made vanilla in Newry and Warrenpoint"
+  slug="timoneys-ice-cream"
+  bodyClass="concept-page ti-page"
+  businessName={business.name}
+  town={business.town}
+  fontHref="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;700&family=Shrikhand&display=swap"
+  bannerNote="AI-generated visualisations of an ice cream cone and sweet jars, not photographs of Timoneys products or shops. Verified first-party details from timoneysicecream.co.uk: phone, both addresses, opening hours, family history, toppings, sauces, popular pairings, milkshakes and weddings. That site dates from 2014 and publishes no prices or email, so hours should be confirmed by phone."
+>
+  <header class="ti-header">
+    <div class="ti-wrap ti-header-inner">
+      <a href="#top" class="ti-brand">Timoneys</a>
+      <nav aria-label="Primary">
+        <a href="#enquire">Toppings</a>
+        <a href="#shakes">Shakes and sweets</a>
+        <a href="#shops">The two shops</a>
+      </nav>
+      <a class="ti-phone" href={business.phoneHref}>{business.phone}</a>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="ti-hero" aria-label="Timoneys Ice Cream, Newry and Warrenpoint">
+      <figure>
+        <picture>
+          <source
+            type="image/webp"
+            srcset={`${tiImages.hero.webp640} 640w, ${tiImages.hero.webp1265} 1265w`}
+            sizes="100vw"
+          />
+          <img src={tiImages.hero.jpg} width="1600" height="900" alt={tiImages.hero.alt} loading="eager" fetchpriority="high" />
+        </picture>
+        <figcaption>{tiImages.hero.caption}</figcaption>
+      </figure>
+      <div class="ti-wrap ti-hero-copy">
+        <h1>Vanilla. That's the ice cream.</h1>
+        <p>We make it fresh every day. What you put on it is up to you.</p>
+      </div>
+      <div class="ti-ledger">
+        <dl class="ti-wrap">
+          <div>
+            <dt>Newry</dt>
+            <dd>6 Canal Street, 12pm to 9pm</dd>
+          </div>
+          <div>
+            <dt>Warrenpoint</dt>
+            <dd>15 Church Street, 11am to 10pm</dd>
+          </div>
+          <div>
+            <dt>Ours since</dt>
+            <dd>1976, though Timoneys is over 80 years old</dd>
+          </div>
+          <div>
+            <dt>Ring</dt>
+            <dd><a href={business.phoneHref}>{business.phone}</a></dd>
+          </div>
+        </dl>
+      </div>
+    </section>
+
+    <section class="ti-build" id="enquire">
+      <div class="ti-wrap ti-build-grid" data-ti-tool>
+        <div class="ti-cone">
+          <svg viewBox="0 0 300 470" role="img" aria-label="A vanilla cone with your topping and sauce">
+            <path d="M88 262L150 458L212 262z" fill="#d99a4a" />
+            <path d="M104 262L166 408M130 262L180 364M158 262L196 312M196 262L134 408M170 262L120 364M142 262L104 312" stroke="#a8692a" stroke-width="3" fill="none" />
+            <g fill="#fff6dd" stroke="#e6cf9c" stroke-width="2">
+              <path d="M72 246C62 214 112 200 150 200S238 214 228 246C222 276 78 276 72 246z" />
+              <path d="M84 204C76 172 118 160 150 160S224 172 216 204C208 230 92 230 84 204z" />
+              <path d="M100 162C94 134 126 122 150 122S206 134 200 162C194 186 106 186 100 162z" />
+              <path d="M118 124C112 100 140 76 164 40C166 72 192 100 184 124C178 144 124 144 118 124z" />
+            </g>
+            <path data-ti-sauce d="M126 104C140 84 152 66 164 40C166 72 188 92 185 112C183 128 172 118 171 136C170 156 158 154 157 132C156 118 146 120 146 142C146 176 130 176 131 146C131 124 118 122 126 104zM190 132C206 144 208 162 198 176C194 190 184 184 186 168C187 152 180 138 190 132zM104 158C96 170 98 184 106 196C112 208 122 200 118 186C114 172 116 158 104 158z" />
+            <g data-ti-bits></g>
+          </svg>
+          <p data-ti-name></p>
+        </div>
+        <div class="ti-controls">
+          <h2>What are you putting on it?</h2>
+          <div class="ti-combos">
+            <p>People often ask for</p>
+            {
+              tiCombos.map(([t, s]) => (
+                <button type="button" data-ti-combo data-t={t} data-s={s}>{t} and {s.toLowerCase()}</button>
+              ))
+            }
+          </div>
+          <fieldset>
+            <legend>Topping</legend>
+            {
+              tiToppings.map((t, i) => (
+                <label>
+                  <input type="radio" name="ti-topping" value={t.name} checked={i === 0} />
+                  <span>{t.name}</span>
+                </label>
+              ))
+            }
+          </fieldset>
+          <fieldset>
+            <legend>Sauce</legend>
+            {
+              tiSauces.map((s, i) => (
+                <label>
+                  <input type="radio" name="ti-sauce" value={s.name} checked={i === 0} />
+                  <span>{s.name}</span>
+                </label>
+              ))
+            }
+          </fieldset>
+          <div class="ti-party">
+            <h3>Having a wedding or a party?</h3>
+            <p>We do those as well. Fill these in and ring the shop.</p>
+            <div>
+              <label for="ti-guests">
+                How many people
+                <input id="ti-guests" type="number" min="1" max="1000" inputmode="numeric" />
+              </label>
+              <label for="ti-when">
+                When and where
+                <input id="ti-when" type="text" placeholder="A Saturday in May, near Rostrevor" />
+              </label>
+            </div>
+            <output aria-live="polite"></output>
+            <button type="button" class="ti-button" data-ti-submit>Note it down</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="ti-shakes" id="shakes">
+      <figure>
+        <picture>
+          <source
+            type="image/webp"
+            srcset={`${tiImages.detail.webp640} 640w, ${tiImages.detail.webp1265} 1265w`}
+            sizes="(max-width: 900px) 100vw, 55vw"
+          />
+          <img src={tiImages.detail.jpg} width="1600" height="1200" alt={tiImages.detail.alt} loading="lazy" />
+        </picture>
+        <figcaption>{tiImages.detail.caption}</figcaption>
+      </figure>
+      <div>
+        <h2>Milkshakes, worth the wait</h2>
+        <p>
+          They're made with our own vanilla. Strawberry, mint or banana.
+          Newry shop only.
+        </p>
+        <h2>Sweets by the quarter</h2>
+        <p>
+          Jar after jar of old-school sweets, and we still weigh them out in quarters.
+        </p>
+      </div>
+    </section>
+
+    <section class="ti-shops" id="shops">
+      <div class="ti-wrap">
+        <div class="ti-two">
+          <div>
+            <h2>Newry</h2>
+            <address>6 Canal Street, BT35 6JB</address>
+            <p>12pm to 9pm</p>
+            <a href={business.phoneHref}>{business.phone}</a>
+          </div>
+          <div>
+            <h2>Warrenpoint</h2>
+            <address>15 Church Street, BT34 3HN</address>
+            <p>11am to 10pm. Go in through Friar Tucks, we're just inside the doors.</p>
+          </div>
+        </div>
+        <LocalAreaMap
+          id="ti-map"
+          businessName="Timoneys, Newry"
+          address={business.address}
+          lon={business.lon}
+          lat={business.lat}
+          spanKm={20}
+          markers={tiMarkers}
+          tone="light"
+          kicker="Newry and Warrenpoint"
+          caption="Hours can shift in winter, so ring before a special trip."
+        />
+      </div>
+    </section>
+
+    <section class="ti-family">
+      <div class="ti-wrap">
+        <h2>The Fitzpatricks bought the shop in 1976. The daughters and the son work in it now.</h2>
+      </div>
+    </section>
+  </main>
+
+  <footer class="ti-footer">
+    <div class="ti-wrap">
+      <p>{business.name}, {business.address}</p>
+    </div>
+  </footer>
+
+  <script>
+    import { business, tiSauces, tiToppings } from "./content";
+    const tool = document.querySelector<HTMLElement>("[data-ti-tool]")!;
+    const out = tool.querySelector<HTMLOutputElement>("output")!;
+    const radio = (n: string) => tool.querySelector<HTMLInputElement>(`input[name="${n}"]:checked`)!.value;
+    const val = (id: string) => tool.querySelector<HTMLInputElement>(`#${id}`)!.value.trim();
+    const spots: [number, number][] = [
+      [160, 66], [146, 92], [172, 92], [134, 114], [158, 110], [178, 122], [116, 146], [142, 140], [168, 146], [190, 150],
+      [106, 172], [130, 168], [154, 172], [180, 170], [94, 200], [118, 196], [144, 200], [172, 196], [200, 200], [84, 236],
+      [110, 226], [138, 234], [166, 226], [194, 236], [214, 226], [124, 252], [152, 254], [182, 252],
+    ];
+    const mix = ["#e8384f", "#f0b429", "#4aa8e0", "#5cb98a", "#c2366b"];
+    const draw = () => {
+      const t = tiToppings.find((x) => x.name === radio("ti-topping"))!;
+      const s = tiSauces.find((x) => x.name === radio("ti-sauce"))!;
+      const sauce = tool.querySelector("[data-ti-sauce]")!;
+      sauce.setAttribute("fill", s.tone);
+      tool.querySelector("[data-ti-bits]")!.innerHTML = spots
+        .map(([x, y], i) => {
+          const c = t.tone === "mix" ? mix[i % mix.length] : t.tone;
+          const r = (i * 47) % 180;
+          if (t.shape === "chunk") return `<rect x="${x - 7}" y="${y - 6}" width="${11 + (i % 3) * 3}" height="${10 + (i % 2) * 4}" rx="2.5" fill="${c}" stroke="#3a1c14" stroke-opacity=".25" transform="rotate(${r} ${x} ${y})"/>`;
+          if (t.shape === "strand") return `<rect x="${x - 7}" y="${y - 2}" width="13" height="4" rx="2" fill="${c}" stroke="#3a1c14" stroke-opacity=".3" transform="rotate(${r} ${x} ${y})"/>`;
+          if (t.shape === "dot") return `<circle cx="${x}" cy="${y}" r="5" fill="${c}" stroke="#3a1c14" stroke-opacity=".25"/>`;
+          return "";
+        })
+        .join("");
+      const top = t.shape === "none" ? "" : t.name;
+      const sc = s.tone === "none" ? "" : `${s.name.toLowerCase()} sauce`;
+      const name = top && sc ? `${top} and ${sc}` : top || (sc ? sc[0]!.toUpperCase() + sc.slice(1) : "Just vanilla");
+      tool.querySelector("[data-ti-name]")!.textContent = name;
+      return name;
+    };
+    const build = () => {
+      const lines = [
+        draw(),
+        val("ti-guests") ? `For ${val("ti-guests")} people` : "",
+        val("ti-when") ? `When and where: ${val("ti-when")}` : "",
+      ].filter(Boolean);
+      return { subject: "Ice cream", body: lines.join("\n") };
+    };
+    const sync = () => {
+      out.textContent = build().body;
+    };
+    tool.querySelectorAll<HTMLButtonElement>("[data-ti-combo]").forEach((b) =>
+      b.addEventListener("click", () => {
+        const set = (n: string, v: string) =>
+          tool.querySelectorAll<HTMLInputElement>(`input[name="${n}"]`).forEach((i) => (i.checked = i.value === v));
+        set("ti-topping", b.dataset.t!);
+        set("ti-sauce", b.dataset.s!);
+        sync();
+      }),
+    );
+    tool.addEventListener("input", sync);
+    tool.addEventListener("change", sync);
+    document.querySelector("[data-ti-submit]")!.addEventListener("click", () => {
+      const { subject, body } = build();
+      const ev = new CustomEvent("mm:enquiry", {
+        cancelable: true,
+        detail: {
+          phone: business.phone,
+          phoneHref: business.phoneHref,
+          subject,
+          body,
+        },
+      });
+      if (window.dispatchEvent(ev)) out.textContent = `${body}\n\nCall ${business.phone}`;
+    });
+    sync();
+  </script>
+</ConceptLayout>

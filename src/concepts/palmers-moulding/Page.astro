@@ -1,0 +1,274 @@
+---
+import ConceptLayout from "../_shell/ConceptLayout.astro";
+import LocalAreaMap from "../_shell/LocalAreaMap.astro";
+import { business, pmAlso, pmImages, pmJobs, pmMarkers, pmProfiles } from "./content";
+import "./styles.css";
+---
+
+<ConceptLayout
+  title="Palmers Moulding | Coving and cornice in Newry"
+  slug="palmers-moulding"
+  bodyClass="concept-page pm-page"
+  businessName={business.name}
+  town={business.town}
+  fontHref="https://fonts.googleapis.com/css2?family=Assistant:wght@400;500;600&family=Tenor+Sans&display=swap"
+  bannerNote="AI-generated visualisations of a cornice and a plaster workshop, not photographs of work by Palmers Moulding. Verified first-party details from palmersmoulding.co.uk: phone, email, services, areas, samples, visits and free quotes. The site gives both 20 and 25 years in business, so the page says over 20. No prices are published."
+>
+  <header class="pm-header">
+    <div class="pm-wrap pm-header-inner">
+      <a href="#top" class="pm-brand">Palmers Moulding</a>
+      <nav aria-label="Primary">
+        <a href="#enquire">Profiles</a>
+        <a href="#work">What we do</a>
+        <a href="#quote">How a quote works</a>
+      </nav>
+      <a class="pm-phone" href={business.phoneHref}>{business.phone}</a>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="pm-hero" aria-label="Palmers Moulding, Newry">
+      <div class="pm-hero-copy">
+        <h1>You shouldn't be able to find the join</h1>
+        <p>
+          Coving, cornices and plaster repairs in Newry, Armagh and Belfast. We match new work to
+          old, and we've been at it for over 20 years.
+        </p>
+        <a class="pm-button" href="#enquire">Choose a profile</a>
+      </div>
+      <figure>
+        <picture>
+          <source
+            type="image/webp"
+            srcset={`${pmImages.hero.webp640} 640w, ${pmImages.hero.webp1265} 1265w`}
+            sizes="(max-width: 900px) 100vw, 66vw"
+          />
+          <img src={pmImages.hero.jpg} width="1600" height="900" alt={pmImages.hero.alt} loading="eager" fetchpriority="high" />
+        </picture>
+        <figcaption>{pmImages.hero.caption}</figcaption>
+      </figure>
+    </section>
+
+    <section class="pm-tool" id="enquire">
+      <div class="pm-wrap" data-pm-tool>
+        <h2>Cut through the corner of your room</h2>
+        <div class="pm-tool-grid">
+          <svg class="pm-section" viewBox="0 0 560 400" role="img" aria-label="Section through the wall and ceiling with the chosen coving profile">
+            <defs>
+              <pattern id="pm-hatch" width="9" height="9" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+                <path d="M0 0V9" stroke="#ffffff" stroke-opacity=".4" stroke-width="1.2" />
+              </pattern>
+            </defs>
+            <path d="M0 0H560V40H60V400H0z" fill="url(#pm-hatch)" />
+            <path d="M560 40H60V400" fill="none" stroke="#ffffff" stroke-width="2" />
+            <path data-pm-path fill="#f6f6f3" stroke="#ffffff" stroke-width="1.5" />
+            <g stroke="#cfe0d6" stroke-width="1.2" fill="none">
+              <path data-pm-dimx />
+              <path data-pm-dimy />
+            </g>
+            <g fill="#ffffff" font-size="17">
+              <text data-pm-tx text-anchor="middle"></text>
+              <text data-pm-ty></text>
+              <text x="470" y="27">Ceiling</text>
+              <text x="-384" y="38" transform="rotate(-90)">Wall</text>
+            </g>
+          </svg>
+          <div class="pm-controls">
+            <fieldset>
+              <legend>Profile</legend>
+              <div class="pm-chips">
+                {
+                  pmProfiles.map((p, i) => (
+                    <label>
+                      <input type="radio" name="pm-profile" value={p.id} checked={i === 1} />
+                      <span>{p.name}</span>
+                    </label>
+                  ))
+                }
+              </div>
+              <p data-pm-note>{pmProfiles[1].note}</p>
+            </fieldset>
+            <label for="pm-size">
+              How far it comes out: <b data-pm-size>150 mm</b>
+              <input id="pm-size" type="range" min="80" max="260" step="10" value="150" />
+            </label>
+            <div class="pm-pair">
+              <label for="pm-length">
+                Room length, m
+                <input id="pm-length" type="number" min="1" max="30" step="0.1" value="5" inputmode="decimal" />
+              </label>
+              <label for="pm-width">
+                Room width, m
+                <input id="pm-width" type="number" min="1" max="30" step="0.1" value="4" inputmode="decimal" />
+              </label>
+            </div>
+            <fieldset>
+              <legend>The job</legend>
+              <div class="pm-chips">
+                {
+                  pmJobs.map((p, i) => (
+                    <label>
+                      <input type="radio" name="pm-job" value={p.name} checked={i === 0} />
+                      <span>{p.name}</span>
+                    </label>
+                  ))
+                }
+              </div>
+            </fieldset>
+            <label for="pm-notes">
+              Where the house is, and how old
+              <input id="pm-notes" type="text" />
+            </label>
+            <output aria-live="polite"></output>
+            <button type="button" class="pm-button" data-pm-submit>Ask for a free quote</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="pm-work" id="work">
+      <div class="pm-wrap pm-work-grid">
+        <div class="pm-three">
+          {
+            pmJobs.map((j) => (
+              <div>
+                <h2>{j.name}</h2>
+                <p>{j.note}</p>
+              </div>
+            ))
+          }
+        </div>
+        <ul>
+          {
+            pmAlso.map((a) => (
+              <li>
+                <strong>{a.name}</strong>
+                <span>{a.note}</span>
+              </li>
+            ))
+          }
+        </ul>
+      </div>
+    </section>
+
+    <section class="pm-quote" id="quote">
+      <figure>
+        <picture>
+          <source
+            type="image/webp"
+            srcset={`${pmImages.detail.webp640} 640w, ${pmImages.detail.webp1265} 1265w`}
+            sizes="(max-width: 900px) 100vw, 58vw"
+          />
+          <img src={pmImages.detail.jpg} width="1600" height="1200" alt={pmImages.detail.alt} loading="lazy" />
+        </picture>
+        <figcaption>{pmImages.detail.caption}</figcaption>
+      </figure>
+      <div>
+        <h2>We'll leave the samples with you</h2>
+        <p>
+          Trevor comes out to look at the room and brings lengths of coving. Hold them up, live with
+          them for a bit, and choose. The quote is free and you have it before any work starts.
+        </p>
+        <p>
+          In an old house we'll take the profile from what survives, so the new run follows it round.
+        </p>
+        <a href={business.phoneHref}>{business.phone}</a>
+        <a href={business.emailHref}>{business.email}</a>
+      </div>
+    </section>
+
+    <section class="pm-find">
+      <div class="pm-wrap pm-find-grid">
+        <h2>Newry, Armagh, Belfast and between</h2>
+        <LocalAreaMap
+          id="pm-map"
+          businessName={business.name}
+          address={business.address}
+          lon={business.lon}
+          lat={business.lat}
+          spanKm={50}
+          markers={pmMarkers}
+          tone="light"
+          kicker="Where we work"
+          caption="Based in Newry. Ring if you're further out."
+        />
+      </div>
+    </section>
+  </main>
+
+  <footer class="pm-footer">
+    <div class="pm-wrap">
+      <p>{business.name}, {business.address}</p>
+    </div>
+  </footer>
+
+  <script>
+    import { business, pmProfiles } from "./content";
+    const tool = document.querySelector<HTMLElement>("[data-pm-tool]")!;
+    const picked = (n: string) => tool.querySelector<HTMLInputElement>(`input[name="${n}"]:checked`)!.value;
+    const val = (id: string) => tool.querySelector<HTMLInputElement>(`#${id}`)!.value.trim();
+    const out = tool.querySelector<HTMLOutputElement>("output")!;
+    const q = (s: string) => tool.querySelector<SVGElement>(s)!;
+    // Profiles as unit shapes: x runs out along the ceiling, y runs down the wall.
+    const shapes: Record<string, { drop: number; pts: (p: (x: number, y: number) => string) => string }> = {
+      cove: { drop: 1, pts: (p) => `L${p(1, 0.08)}C${p(0.55, 0.1)} ${p(0.1, 0.55)} ${p(0.08, 1)}` },
+      ogee: { drop: 1.05, pts: (p) => `L${p(1, 0.1)}L${p(0.92, 0.1)}C${p(0.92, 0.5)} ${p(0.52, 0.34)} ${p(0.46, 0.56)}C${p(0.42, 0.78)} ${p(0.14, 0.62)} ${p(0.14, 0.9)}L${p(0.08, 0.9)}L${p(0.08, 1)}` },
+      step: { drop: 0.95, pts: (p) => `L${p(1, 0.14)}L${p(0.78, 0.14)}L${p(0.78, 0.34)}L${p(0.54, 0.34)}L${p(0.54, 0.58)}L${p(0.3, 0.58)}L${p(0.3, 0.8)}L${p(0.12, 0.8)}L${p(0.12, 1)}` },
+      swan: { drop: 0.72, pts: (p) => `L${p(1, 0.1)}C${p(0.7, 0.1)} ${p(0.66, 0.34)} ${p(0.44, 0.38)}C${p(0.2, 0.42)} ${p(0.1, 0.6)} ${p(0.1, 1)}` },
+    };
+    const draw = (id: string, size: number) => {
+      const s = shapes[id]!;
+      const w = size * 1.35;
+      const h = w * s.drop;
+      const p = (x: number, y: number) => `${(60 + x * w).toFixed(1)} ${(40 + y * h).toFixed(1)}`;
+      q("[data-pm-path]").setAttribute("d", `M${p(0, 0)}L${p(1, 0)}${s.pts(p)}L${p(0, 1)}z`);
+      const y = 40 + h + 28;
+      q("[data-pm-dimx]").setAttribute("d", `M60 ${y}H${60 + w}M60 ${y - 6}v12M${60 + w} ${y - 6}v12`);
+      const x = 60 + w + 26;
+      q("[data-pm-dimy]").setAttribute("d", `M${x} 40V${40 + h}M${x - 6} 40h12M${x - 6} ${40 + h}h12`);
+      const tx = q("[data-pm-tx]");
+      tx.setAttribute("x", String(60 + w / 2));
+      tx.setAttribute("y", String(y + 24));
+      tx.textContent = `${size} mm`;
+      const ty = q("[data-pm-ty]");
+      ty.setAttribute("x", String(x + 14));
+      ty.setAttribute("y", String(40 + h / 2 + 6));
+      ty.textContent = `${Math.round(size * s.drop)} mm`;
+    };
+    const build = () => {
+      const profile = pmProfiles.find((p) => p.id === picked("pm-profile"))!;
+      const size = Number(val("pm-size"));
+      const run = 2 * ((Number(val("pm-length")) || 0) + (Number(val("pm-width")) || 0));
+      draw(profile.id, size);
+      tool.querySelector("[data-pm-note]")!.textContent = profile.note;
+      tool.querySelector("[data-pm-size]")!.textContent = `${size} mm`;
+      const lines = [
+        `Job: ${picked("pm-job")}`,
+        `Profile: ${profile.name}, about ${size} mm out`,
+        `Run: ${Number(run.toFixed(1))} m around the room`,
+        val("pm-notes") ? `House: ${val("pm-notes")}` : "",
+      ].filter(Boolean);
+      return { subject: "Coving quote", body: lines.join("\n") };
+    };
+    const sync = () => {
+      out.textContent = build().body;
+    };
+    tool.addEventListener("input", sync);
+    tool.addEventListener("change", sync);
+    document.querySelector("[data-pm-submit]")!.addEventListener("click", () => {
+      const { subject, body } = build();
+      const ev = new CustomEvent("mm:enquiry", {
+        cancelable: true,
+        detail: {
+          to: business.email,
+          phone: business.phone,
+          phoneHref: business.phoneHref,
+          subject,
+          body,
+        },
+      });
+      if (window.dispatchEvent(ev)) out.textContent = `${body}\n\nCall ${business.phone}`;
+    });
+    sync();
+  </script>
+</ConceptLayout>

@@ -1,0 +1,259 @@
+---
+import ConceptLayout from "../_shell/ConceptLayout.astro";
+import LocalAreaMap from "../_shell/LocalAreaMap.astro";
+import { business, cyDecades, cyImages, cyMarkers, cyRanges, cySweets } from "./content";
+import "./styles.css";
+
+const kinds = ["All", "Fruit", "Mint", "Warming"];
+---
+
+<ConceptLayout
+  title="Crilly's Sweets | Boiled sweets for the trade, Newry"
+  slug="crillys-sweets"
+  bodyClass="concept-page cy-page"
+  businessName={business.name}
+  town={business.town}
+  fontHref="https://fonts.googleapis.com/css2?family=Lilita+One&family=Mulish:wght@400;600;800&display=swap"
+  bannerNote="AI-generated visualisations of sorted boiled sweets and a sugar table, not photographs of Crilly's products or factory. Verified first-party details from crilco.com: phone, email, address, the twenty bulk sweets, ranges, contract packing and company history. No prices, pack sizes or minimum orders are published, so none are shown."
+>
+  <header class="cy-header">
+    <div class="cy-wrap cy-header-inner">
+      <a href="#top" class="cy-brand">Crilly's</a>
+      <label class="cy-search" for="cy-search">
+        <span>Find a sweet</span>
+        <input id="cy-search" type="search" placeholder="Try clove, mint or lime" />
+      </label>
+      <a class="cy-phone" href={business.phoneHref}>{business.phone}</a>
+    </div>
+    <nav aria-label="Primary">
+      <div class="cy-wrap">
+        <a href="#enquire">Bulk boiled sweets</a>
+        <a href="#ranges">Our ranges</a>
+        <a href="#packing">Contract packing</a>
+        <a href="#find">Find us</a>
+      </div>
+    </nav>
+  </header>
+
+  <main id="top">
+    <section class="cy-hero" aria-label="Crilly's Sweets, Newry">
+      <div class="cy-hero-copy">
+        <h1>
+          <span>Sherbet lemons.</span>
+          <span>Bulls eyes.</span>
+          <span>Clove rock.</span>
+        </h1>
+        <p>Made by the Crilly family in Newry and sold to shops since 1974.</p>
+        <a class="cy-button" href="#enquire">Start an order sheet</a>
+      </div>
+      <figure>
+        <div class="cy-lolly">
+          <picture>
+            <source
+              type="image/webp"
+              srcset={`${cyImages.hero.webp640} 640w, ${cyImages.hero.webp1265} 1265w`}
+              sizes="(max-width: 900px) 100vw, 60vw"
+            />
+            <img src={cyImages.hero.jpg} width="1600" height="900" alt={cyImages.hero.alt} loading="eager" fetchpriority="high" />
+          </picture>
+        </div>
+        <figcaption>{cyImages.hero.caption}</figcaption>
+      </figure>
+    </section>
+
+    <section class="cy-sheet" id="enquire">
+      <div class="cy-wrap" data-cy-tool>
+        <div class="cy-sheet-head">
+          <h2>Twenty jars. Which do you want?</h2>
+          <fieldset>
+            <legend>Show</legend>
+            {
+              kinds.map((k, i) => (
+                <label>
+                  <input type="radio" name="cy-kind" value={k} checked={i === 0} />
+                  <span>{k}</span>
+                </label>
+              ))
+            }
+          </fieldset>
+        </div>
+        <ul class="cy-jars">
+          {
+            cySweets.map((s, i) => (
+              <li data-cy-row data-name={`${s.name} ${s.note}`.toLowerCase()} data-kind={s.kind}>
+                <i class={`cy-sweet is-${s.look}`} style={`--a:${s.a};--b:${s.b}`} aria-hidden="true" />
+                <label for={`cy-q-${i}`}>
+                  <strong>{s.name}</strong>
+                  <span>{s.note}</span>
+                </label>
+                <input id={`cy-q-${i}`} data-sweet={s.name} type="number" min="0" max="999" value={i === 0 ? 2 : i === 3 ? 1 : 0} inputmode="numeric" aria-label={`How many of ${s.name}`} />
+              </li>
+            ))
+          }
+        </ul>
+        <p class="cy-none" data-cy-none hidden>Nothing by that name in the bulk jars. Ring us and ask.</p>
+        <div class="cy-order">
+          <div>
+            <label for="cy-shop">
+              Your shop
+              <input id="cy-shop" type="text" autocomplete="organization" />
+            </label>
+            <label for="cy-notes">
+              Jars, bags or loose, and where it's going
+              <input id="cy-notes" type="text" />
+            </label>
+          </div>
+          <div>
+            <h3>Order sheet</h3>
+            <output aria-live="polite"></output>
+            <button type="button" class="cy-button" data-cy-submit>Ask for trade prices</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="cy-ranges" id="ranges">
+      <div class="cy-wrap">
+        <h2>On the shelf</h2>
+        <ul>
+          {
+            cyRanges.map((r) => (
+              <li>
+                <h3>{r.name}</h3>
+                <p>{r.note}</p>
+              </li>
+            ))
+          }
+        </ul>
+      </div>
+    </section>
+
+    <section class="cy-packing" id="packing">
+      <figure>
+        <picture>
+          <source
+            type="image/webp"
+            srcset={`${cyImages.detail.webp640} 640w, ${cyImages.detail.webp1265} 1265w`}
+            sizes="(max-width: 900px) 100vw, 50vw"
+          />
+          <img src={cyImages.detail.jpg} width="1600" height="1200" alt={cyImages.detail.alt} loading="lazy" />
+        </picture>
+        <figcaption>{cyImages.detail.caption}</figcaption>
+      </figure>
+      <div>
+        <h2>We pack for other people too</h2>
+        <p>
+          Bring us your brand and we'll fill the bags. We've been contract packing alongside our own
+          sweets since the turn of the millennium.
+        </p>
+        <a href={business.emailHref}>{business.email}</a>
+      </div>
+    </section>
+
+    <section class="cy-time">
+      <div class="cy-wrap">
+        <h2>Fifty years of sugar</h2>
+        <ol>
+          {
+            cyDecades.map((d) => (
+              <li>
+                <strong>{d.when}</strong>
+                <span>{d.what}</span>
+              </li>
+            ))
+          }
+        </ol>
+      </div>
+    </section>
+
+    <section class="cy-find" id="find">
+      <div class="cy-wrap cy-find-grid">
+        <div>
+          <h2>Flagstaff Road, Newry</h2>
+          <address>{business.address}</address>
+          <p>
+            <a href={business.phoneHref}>{business.phone}</a>
+            <span>From the Republic, 048 3026 4877</span>
+            <a href={business.emailHref}>{business.email}</a>
+          </p>
+        </div>
+        <LocalAreaMap
+          id="cy-map"
+          businessName={business.shortName}
+          address={business.address}
+          lon={business.lon}
+          lat={business.lat}
+          spanKm={26}
+          markers={cyMarkers}
+          tone="light"
+          kicker="Newry"
+          caption="On the south side of the city, near the border."
+        />
+      </div>
+    </section>
+  </main>
+
+  <footer class="cy-footer">
+    <div class="cy-wrap">
+      <p>{business.name}, {business.address}</p>
+    </div>
+  </footer>
+
+  <script>
+    import { business } from "./content";
+    const tool = document.querySelector<HTMLElement>("[data-cy-tool]")!;
+    const search = document.querySelector<HTMLInputElement>("#cy-search")!;
+    const rows = [...tool.querySelectorAll<HTMLElement>("[data-cy-row]")];
+    const out = tool.querySelector<HTMLOutputElement>("output")!;
+    const val = (id: string) => (document.getElementById(id) as HTMLInputElement).value.trim();
+    const build = () => {
+      const picked = rows
+        .map((r) => r.querySelector<HTMLInputElement>("input")!)
+        .map((i) => ({ name: i.dataset.sweet!, n: Math.max(0, Math.floor(Number(i.value) || 0)) }))
+        .filter((x) => x.n > 0);
+      rows.forEach((r) => r.classList.toggle("is-in", Number(r.querySelector("input")!.value) > 0));
+      const lines = [
+        ...picked.map((x) => `${x.n} × ${x.name}`),
+        val("cy-shop") ? `Shop: ${val("cy-shop")}` : "",
+        val("cy-notes") ? `Notes: ${val("cy-notes")}` : "",
+      ].filter(Boolean);
+      return { subject: "Trade order enquiry", body: lines.length ? lines.join("\n") : "Nothing on the sheet yet" };
+    };
+    const filter = () => {
+      const q = search.value.trim().toLowerCase();
+      const kind = tool.querySelector<HTMLInputElement>('input[name="cy-kind"]:checked')!.value;
+      let shown = 0;
+      rows.forEach((r) => {
+        const ok = (kind === "All" || r.dataset.kind === kind) && r.dataset.name!.includes(q);
+        r.hidden = !ok;
+        if (ok) shown++;
+      });
+      tool.querySelector<HTMLElement>("[data-cy-none]")!.hidden = shown > 0;
+    };
+    const sync = () => {
+      out.textContent = build().body;
+      filter();
+    };
+    search.addEventListener("input", filter);
+    search.addEventListener("keydown", (e) => {
+      if (e.key === "Enter") document.getElementById("enquire")!.scrollIntoView();
+    });
+    tool.addEventListener("input", sync);
+    tool.addEventListener("change", sync);
+    document.querySelector("[data-cy-submit]")!.addEventListener("click", () => {
+      const { subject, body } = build();
+      const ev = new CustomEvent("mm:enquiry", {
+        cancelable: true,
+        detail: {
+          to: business.email,
+          phone: business.phone,
+          phoneHref: business.phoneHref,
+          subject,
+          body,
+        },
+      });
+      if (window.dispatchEvent(ev)) out.textContent = `${body}\n\nCall ${business.phone}`;
+    });
+    sync();
+  </script>
+</ConceptLayout>

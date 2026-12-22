@@ -1,0 +1,272 @@
+---
+import ConceptLayout from "../_shell/ConceptLayout.astro";
+import LocalAreaMap from "../_shell/LocalAreaMap.astro";
+import { business, sdFabrics, sdImages, sdMarkers, sdMattresses, sdSizes } from "./content";
+import "./styles.css";
+---
+
+<ConceptLayout
+  title="Sweet Dreamzzz Ireland | Beds made to order, Cullyhanna"
+  slug="sweet-dreamzzz"
+  bodyClass="concept-page sd-page"
+  businessName={business.name}
+  town={business.town}
+  fontHref="https://fonts.googleapis.com/css2?family=Red+Hat+Text:wght@400;500;700&family=Yeseva+One&display=swap"
+  bannerNote="AI-generated visualisations of a velvet bed and fabric swatches, not photographs of Sweet Dreamzzz products. Verified first-party details from sweetdreamzzz.ie: phone, email, address, bed, headboard, mattress and blanket box prices, fabric choice, delivery bands and showroom hours. The site's About page gives longer hours than its contact page, so the shorter hours are shown."
+>
+  <header class="sd-header">
+    <div class="sd-wrap sd-header-inner">
+      <a href="#top" class="sd-brand">Sweet Dreamzzz</a>
+      <nav aria-label="Primary">
+        <a href="#enquire">Make a bed</a>
+        <a href="#mattresses">Mattresses</a>
+        <a href="#more">Chairs and pictures</a>
+        <a href="#showroom">Showroom</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="sd-hero" aria-label="Sweet Dreamzzz, Cullyhanna">
+      <h1><span>You choose the velvet.</span> <span>We'll do the buttons.</span></h1>
+      <figure>
+        <picture>
+          <source
+            type="image/webp"
+            srcset={`${sdImages.hero.webp640} 640w, ${sdImages.hero.webp1265} 1265w`}
+            sizes="100vw"
+          />
+          <img src={sdImages.hero.jpg} width="1600" height="900" alt={sdImages.hero.alt} loading="eager" fetchpriority="high" />
+        </picture>
+        <figcaption>{sdImages.hero.caption}</figcaption>
+      </figure>
+      <div class="sd-wrap sd-hero-foot">
+        <p>
+          The Chesterfield set has a headboard 56 inches tall and a footboard to match, in any fabric
+          or colour. It starts at £809.
+        </p>
+        <a class="sd-button" href="#enquire">Make yours</a>
+      </div>
+    </section>
+
+    <section class="sd-make" id="enquire">
+      <div class="sd-wrap" data-sd-tool>
+        <div class="sd-room">
+          <svg viewBox="0 0 640 330" role="img" aria-label="Front view of the bed in the chosen fabric and size">
+            <defs>
+              <pattern id="sd-buttons" width="30" height="30" patternUnits="userSpaceOnUse">
+                <path d="M15 0L30 15L15 30L0 15z" fill="none" stroke="#000000" stroke-opacity=".28" stroke-width="1.6" />
+                <circle cx="15" cy="0" r="2.4" fill="#000000" fill-opacity=".42" />
+                <circle cx="15" cy="30" r="2.4" fill="#000000" fill-opacity=".42" />
+                <circle cx="0" cy="15" r="2.4" fill="#000000" fill-opacity=".42" />
+                <circle cx="30" cy="15" r="2.4" fill="#000000" fill-opacity=".42" />
+              </pattern>
+            </defs>
+            <path d="M0 312H640" stroke="#2b1a2c" stroke-width="2" />
+            <g data-sd-bed></g>
+          </svg>
+          <p><span data-sd-total>£809</span></p>
+        </div>
+        <div class="sd-controls">
+          <h2>Make a bed</h2>
+          <fieldset class="sd-fabrics">
+            <legend>Fabric</legend>
+            {
+              sdFabrics.map((f, i) => (
+                <label style={`--tone:${f.tone}`}>
+                  <input type="radio" name="sd-fabric" value={f.name} data-tone={f.tone} checked={i === 0} />
+                  <span>{f.name}</span>
+                </label>
+              ))
+            }
+          </fieldset>
+          <fieldset class="sd-sizes">
+            <legend>Size</legend>
+            {
+              sdSizes.map((s, i) => (
+                <label>
+                  <input type="radio" name="sd-size" value={s.name} checked={i === 1} />
+                  <span>{s.name}<b>£{s.price.toLocaleString("en-GB")}</b></span>
+                </label>
+              ))
+            }
+          </fieldset>
+          <div class="sd-row">
+            <label for="sd-mattress">
+              Mattress
+              <select id="sd-mattress">
+                {sdMattresses.map((m) => <option value={m.name}>{m.name}{m.price ? `, from £${m.price}` : ""}</option>)}
+              </select>
+            </label>
+            <label for="sd-delivery">
+              How far from Cullyhanna?
+              <select id="sd-delivery">
+                <option value="0">Within 15 km, free</option>
+                <option value="50">Within 100 km, £50</option>
+                <option value="ask">Further than that</option>
+              </select>
+            </label>
+          </div>
+          <label class="sd-check" for="sd-box">
+            <input id="sd-box" type="checkbox" />
+            A blanket box to go at the end, £249
+          </label>
+          <label class="sd-field" for="sd-notes">
+            Colour, wall height, stairs we should know about
+            <input id="sd-notes" type="text" />
+          </label>
+          <output aria-live="polite"></output>
+          <button type="button" class="sd-button" data-sd-submit>Send this to Sean</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="sd-mattresses" id="mattresses">
+      <div class="sd-wrap sd-mattress-grid">
+        <div>
+          <h2>And something to lie on</h2>
+          <p>These are the starting prices. The size you need changes them.</p>
+          <p>Need to sit up? The Talbot electric bed bends in five places, comes with its mattress and starts at £1,309 for a single.</p>
+        </div>
+        <ul>
+          {
+            sdMattresses.slice(1).map((m) => (
+              <li>
+                <span>{m.name}</span>
+                <b>from £{m.price}</b>
+              </li>
+            ))
+          }
+        </ul>
+      </div>
+    </section>
+
+    <section class="sd-more" id="more">
+      <figure>
+        <picture>
+          <source
+            type="image/webp"
+            srcset={`${sdImages.detail.webp640} 640w, ${sdImages.detail.webp1265} 1265w`}
+            sizes="(max-width: 900px) 100vw, 50vw"
+          />
+          <img src={sdImages.detail.jpg} width="1600" height="1200" alt={sdImages.detail.alt} loading="lazy" />
+        </picture>
+        <figcaption>{sdImages.detail.caption}</figcaption>
+      </figure>
+      <div>
+        <h2>Chairs, headboards and a wall of pictures</h2>
+        <p>Queen Anne chairs are handcrafted in Ireland, with footstools if you want one.</p>
+        <p>Chesterfield headboards on their own start at £209.</p>
+        <p>There are over 150 pictures on display, so leave a bit of time.</p>
+      </div>
+    </section>
+
+    <section class="sd-showroom" id="showroom">
+      <div class="sd-wrap sd-showroom-grid">
+        <div>
+          <h2>The showroom</h2>
+          <dl>
+            <div>
+              <dt>Monday to Saturday</dt>
+              <dd>9am to 7pm</dd>
+            </div>
+            <div>
+              <dt>Sundays and holidays</dt>
+              <dd>Closed</dd>
+            </div>
+          </dl>
+          <address>{business.address}</address>
+          <a href={business.phoneHref}>{business.phone}</a>
+          <a href={business.emailHref}>{business.email}</a>
+        </div>
+        <LocalAreaMap
+          id="sd-map"
+          businessName={business.shortName}
+          address={business.address}
+          lon={business.lon}
+          lat={business.lat}
+          spanKm={26}
+          radiusKm={15}
+          radiusLabel="Free delivery, 15 km"
+          markers={sdMarkers}
+          tone="light"
+          kicker="South Armagh"
+          caption="Anywhere in the ring gets free delivery."
+        />
+      </div>
+    </section>
+  </main>
+
+  <footer class="sd-footer">
+    <div class="sd-wrap">
+      <p>{business.name}, {business.address}</p>
+    </div>
+  </footer>
+
+  <script>
+    import { business, sdMattresses, sdSizes } from "./content";
+    const tool = document.querySelector<HTMLElement>("[data-sd-tool]")!;
+    const out = tool.querySelector<HTMLOutputElement>("output")!;
+    const bed = tool.querySelector<SVGGElement>("[data-sd-bed]")!;
+    const picked = (n: string) => tool.querySelector<HTMLInputElement>(`input[name="${n}"]:checked`)!;
+    const val = (id: string) => tool.querySelector<HTMLInputElement | HTMLSelectElement>(`#${id}`)!.value.trim();
+    const box = tool.querySelector<HTMLInputElement>("#sd-box")!;
+    const pounds = (n: number) => `£${n.toLocaleString("en-GB")}`;
+    const draw = (w: number, tone: string) => {
+      const x = 320 - w / 2;
+      const roll = (rx: number, ry: number, rw: number, rh: number, r: number) =>
+        `<rect x="${rx}" y="${ry}" width="${rw}" height="${rh}" rx="${r}" fill="${tone}"/><rect x="${rx}" y="${ry}" width="${rw}" height="${rh}" rx="${r}" fill="url(#sd-buttons)"/>`;
+      const fx = x - 14;
+      const fw = w + 28;
+      bed.innerHTML =
+        roll(x, 40, w, 210, 12) +
+        `<rect x="${x - 10}" y="28" width="${w + 20}" height="26" rx="13" fill="${tone}"/><rect x="${x - 10}" y="28" width="${w + 20}" height="26" rx="13" fill="#000" fill-opacity=".14"/>` +
+        `<rect x="${x + 16}" y="122" width="${w / 2 - 24}" height="54" rx="16" fill="#fff"/><rect x="${x + w / 2 + 8}" y="122" width="${w / 2 - 24}" height="54" rx="16" fill="#fff"/>` +
+        `<path d="M${x + 4} 172Q${x + w / 2} 156 ${x + w - 4} 172V230H${x + 4}z" fill="#f7f1ee"/><path d="M${x + 4} 186Q${x + w / 2} 170 ${x + w - 4} 186" fill="none" stroke="#dccfca" stroke-width="2"/>` +
+        roll(fx, 214, fw, 84, 8) +
+        `<rect x="${fx - 6}" y="204" width="${fw + 12}" height="24" rx="12" fill="${tone}"/><rect x="${fx - 6}" y="204" width="${fw + 12}" height="24" rx="12" fill="#000" fill-opacity=".16"/>` +
+        `<path d="M${fx + 14} 298h16l-3 14h-10zM${fx + fw - 30} 298h16l-3 14h-10z" fill="#2b1a2c"/>` +
+        (box.checked ? `<rect x="${320 - 62}" y="262" width="124" height="50" rx="5" fill="${tone}" stroke="#2b1a2c" stroke-opacity=".55" stroke-width="2"/><path d="M${320 - 62} 276h124" stroke="#2b1a2c" stroke-opacity=".55" stroke-width="2"/>` : "");
+    };
+    const build = () => {
+      const size = sdSizes.find((s) => s.name === picked("sd-size").value)!;
+      const fabric = picked("sd-fabric");
+      const mattress = sdMattresses.find((m) => m.name === val("sd-mattress"))!;
+      const delivery = val("sd-delivery");
+      draw(size.width, fabric.dataset.tone!);
+      const total = size.price + mattress.price + (box.checked ? 249 : 0) + (delivery === "ask" ? 0 : Number(delivery));
+      const lead = mattress.price ? "From " : "";
+      tool.querySelector("[data-sd-total]")!.textContent = `${lead}${pounds(total)}`;
+      const lines = [
+        `Chesterfield set, ${size.name}, ${pounds(size.price)}`,
+        `Fabric: ${fabric.value.toLowerCase()}`,
+        mattress.price ? `Mattress: ${mattress.name}, from ${pounds(mattress.price)}` : "",
+        box.checked ? "Blanket box, £249" : "",
+        delivery === "0" ? "Delivery: free, within 15 km" : delivery === "50" ? "Delivery: £50, within 100 km" : "Delivery: please quote, over 100 km",
+        `${lead}${pounds(total)} in all${delivery === "ask" ? ", before delivery" : ""}`,
+        val("sd-notes") ? `Notes: ${val("sd-notes")}` : "",
+      ].filter(Boolean);
+      return { subject: `Chesterfield bed, ${size.name}`, body: lines.join("\n") };
+    };
+    const sync = () => {
+      out.textContent = build().body;
+    };
+    tool.addEventListener("input", sync);
+    tool.addEventListener("change", sync);
+    document.querySelector("[data-sd-submit]")!.addEventListener("click", () => {
+      const { subject, body } = build();
+      const ev = new CustomEvent("mm:enquiry", {
+        cancelable: true,
+        detail: {
+          to: business.email,
+          phone: business.phone,
+          phoneHref: business.phoneHref,
+          subject,
+          body,
+        },
+      });
+      if (window.dispatchEvent(ev)) out.textContent = `${body}\n\nCall ${business.phone}`;
+    });
+    sync();
+  </script>
+</ConceptLayout>
