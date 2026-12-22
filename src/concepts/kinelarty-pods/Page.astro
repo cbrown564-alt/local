@@ -1,0 +1,276 @@
+---
+import ConceptLayout from "../_shell/ConceptLayout.astro";
+import LocalAreaMap from "../_shell/LocalAreaMap.astro";
+import { business, kpExtras, kpImages, kpInside, kpMarkers, kpPods, kpTerms } from "./content";
+import "./styles.css";
+---
+
+<ConceptLayout
+  title="Kinelarty Pods | Glamping near Crossgar, County Down"
+  slug="kinelarty-pods"
+  bodyClass="concept-page kp-page"
+  businessName={business.name}
+  town={business.town}
+  fontHref="https://fonts.googleapis.com/css2?family=Karla:wght@400;500;700&family=Newsreader:opsz,wght@6..72,300;6..72,400&display=swap"
+  bannerNote="AI-generated visualisations of a pod at dusk and a pod interior, not photographs of the site. Verified first-party details from kinelartypods.com: address, phone, email, pod types, sleeping arrangements, extras and prices, deposit and minimum-stay terms. The site publishes no nightly rate, so none is shown."
+>
+  <header class="kp-header">
+    <div class="kp-wrap kp-header-inner">
+      <a href="#top" class="kp-brand">Kinelarty Pods</a>
+      <nav class="kp-nav" aria-label="Primary">
+        <a href="#inside">The pods</a>
+        <a href="#extras">Extras</a>
+        <a href="#find">Getting here</a>
+        <a href={business.phoneHref}>{business.phone}</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="kp-hero" aria-label="Kinelarty Pods near Crossgar">
+      <figure class="kp-still">
+        <picture>
+          <source
+            type="image/webp"
+            srcset={`${kpImages.hero.webp640} 640w, ${kpImages.hero.webp1265} 1265w`}
+            sizes="100vw"
+          />
+          <img src={kpImages.hero.jpg} width="1600" height="900" alt={kpImages.hero.alt} loading="eager" fetchpriority="high" />
+        </picture>
+      </figure>
+      <div class="kp-band">
+        <div class="kp-wrap kp-band-grid">
+          <h1>Four pods in the drumlins, and a fire if you want one.</h1>
+          <div>
+            <p>
+              Heated timber pods for up to four on Drumnaconagher Road, half an hour from Belfast.
+              Three of them have their own hot tub under cover.
+            </p>
+            <a class="kp-button" href="#extras">Plan your stay</a>
+          </div>
+        </div>
+        <p class="kp-wrap kp-caption">{kpImages.hero.caption}</p>
+      </div>
+    </section>
+
+    <section class="kp-inside" id="inside">
+      <div class="kp-wrap kp-inside-grid">
+        <figure>
+          <picture>
+            <source
+              type="image/webp"
+              srcset={`${kpImages.detail.webp640} 640w, ${kpImages.detail.webp1265} 1265w`}
+              sizes="(max-width: 900px) 100vw, 56vw"
+            />
+            <img src={kpImages.detail.jpg} width="1600" height="1200" alt={kpImages.detail.alt} loading="lazy" />
+          </picture>
+          <figcaption>{kpImages.detail.caption}</figcaption>
+        </figure>
+        <div>
+          <h2>Small, warm, and yours</h2>
+          <p>
+            Each pod sleeps two adults and two children. Close the door and you have everything
+            you need until morning.
+          </p>
+          <ul>
+            {kpInside.map((i) => <li>{i}</li>)}
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="kp-plan" id="extras">
+      <div class="kp-wrap" data-kp-tool>
+        <h2>Pick your pod, then what's waiting in it</h2>
+        <div class="kp-plan-grid">
+          <div>
+            <fieldset class="kp-pods">
+              <legend>Your pod</legend>
+              {
+                kpPods.map((p, i) => (
+                  <label>
+                    <input type="radio" name="kp-pod" value={p.name} checked={i === 0} />
+                    <span>
+                      <svg viewBox="0 0 120 56" aria-hidden="true">
+                        <path d="M8 50V30C8 14 20 6 34 6s26 8 26 24v20z" />
+                        <path d="M24 50V32a10 10 0 0 1 20 0v18" />
+                        {p.id === "tub" && (
+                          <g>
+                            <path d="M72 50V20h42v30M68 20h50" />
+                            <path d="M80 50V38h26v12M86 32c-3-3 3-5 0-8M94 32c-3-3 3-5 0-8" />
+                          </g>
+                        )}
+                      </svg>
+                      <strong>{p.name}</strong>
+                      <em>{p.count}</em>
+                      <small>{p.note}</small>
+                    </span>
+                  </label>
+                ))
+              }
+            </fieldset>
+
+            <div class="kp-row">
+              <label for="kp-nights">Nights</label>
+              <select id="kp-nights">
+                {[1, 2, 3, 4, 5, 6, 7].map((n) => <option value={n} selected={n === 2}>{n}</option>)}
+              </select>
+              <label for="kp-month">Month</label>
+              <select id="kp-month">
+                {
+                  "January February March April May June July August September October November December"
+                    .split(" ")
+                    .map((m) => <option>{m}</option>)
+                }
+              </select>
+            </div>
+
+            <fieldset class="kp-extras">
+              <legend>Extras</legend>
+              {
+                kpExtras.map((e) => (
+                  <label>
+                    <input
+                      type="checkbox"
+                      name="kp-extra"
+                      value={e.name}
+                      data-price={e.price}
+                      data-per={e.per}
+                      id={`kp-${e.id}`}
+                    />
+                    <span>
+                      {e.name}
+                      <small>{e.note}</small>
+                    </span>
+                    <b>
+                      £{e.price}
+                      {e.per === "night" && <small>a night</small>}
+                    </b>
+                  </label>
+                ))
+              }
+            </fieldset>
+
+            <label class="kp-note" for="kp-notes">
+              <span>Your dates, and who's coming</span>
+              <input id="kp-notes" type="text" placeholder="Fri 12 to Sun 14, two adults, two kids" />
+            </label>
+          </div>
+
+          <div class="kp-summary">
+            <p class="kp-total">Extras <strong data-kp-total>£0</strong></p>
+            <output aria-live="polite"></output>
+            <button type="button" class="kp-button" data-kp-submit>Ask about these dates</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="kp-terms">
+      <div class="kp-wrap">
+        <h2>Before you pack</h2>
+        <dl>
+          {
+            kpTerms.map((t) => (
+              <div>
+                <dt>{t.term}</dt>
+                <dd>{t.detail}</dd>
+              </div>
+            ))
+          }
+        </dl>
+      </div>
+    </section>
+
+    <section class="kp-find" id="find">
+      <div class="kp-wrap kp-find-grid">
+        <div>
+          <h2>Between Ballynahinch and Crossgar</h2>
+          <address>{business.address}</address>
+          <p>About 30 minutes from Belfast and two hours from Dublin.</p>
+          <p>
+            <a href={business.phoneHref}>{business.phone}</a>
+            <br />
+            <a href={business.emailHref}>{business.email}</a>
+          </p>
+        </div>
+        <LocalAreaMap
+          id="kp-map"
+          businessName={business.name}
+          address={business.address}
+          lon={business.lon}
+          lat={business.lat}
+          spanKm={24}
+          markers={kpMarkers}
+          tone="light"
+          kicker="Drumnaconagher Road"
+          caption="Drumlin country, with Newcastle and the Mournes to the south."
+        />
+      </div>
+    </section>
+  </main>
+
+  <footer class="kp-footer">
+    <div class="kp-wrap">
+      <p>{business.name}</p>
+      <p>{business.address}</p>
+    </div>
+  </footer>
+
+  <div class="mm-mobile-dock" aria-label="Quick actions">
+    <a href={business.phoneHref}>Call {business.phone}</a>
+    <a href="#extras" class="is-primary">Plan your stay</a>
+  </div>
+
+  <script>
+    import { business } from "./content";
+    const tool = document.querySelector<HTMLElement>("[data-kp-tool]")!;
+    const val = (id: string) =>
+      (document.getElementById(id) as HTMLInputElement | HTMLSelectElement | null)?.value.trim() ?? "";
+    const picked = (name: string) =>
+      tool.querySelector<HTMLInputElement>(`input[name="${name}"]:checked`)?.value ?? "";
+    const ticked = (name: string) =>
+      Array.from(tool.querySelectorAll<HTMLInputElement>(`input[name="${name}"]:checked`));
+    const totalEl = tool.querySelector<HTMLElement>("[data-kp-total]")!;
+    const build = () => {
+      const nights = Number(val("kp-nights"));
+      const month = val("kp-month");
+      const extras = ticked("kp-extra").map((e) => {
+        const price = Number(e.dataset.price) * (e.dataset.per === "night" ? nights : 1);
+        return { name: e.value, price };
+      });
+      const total = extras.reduce((sum, e) => sum + e.price, 0);
+      totalEl.textContent = `£${total}`;
+      const short = nights < 2 && (month === "July" || month === "August");
+      const lines = [
+        `${picked("kp-pod")}, ${nights} ${nights === 1 ? "night" : "nights"} in ${month}`,
+        ...extras.map((e) => `${e.name}: £${e.price}`),
+        extras.length ? `Extras total: £${total}` : "No extras yet",
+        val("kp-notes") ? `Dates and guests: ${val("kp-notes")}` : "",
+        short ? "Two nights is the minimum in July and August." : "",
+      ].filter(Boolean);
+      return { subject: `Pod stay in ${month}`, body: lines.join("\n") };
+    };
+    const out = tool.querySelector<HTMLOutputElement>("output")!;
+    const sync = () => {
+      out.textContent = build().body;
+    };
+    tool.addEventListener("input", sync);
+    tool.addEventListener("change", sync);
+    document.querySelector("[data-kp-submit]")!.addEventListener("click", () => {
+      const { subject, body } = build();
+      const ev = new CustomEvent("mm:enquiry", {
+        cancelable: true,
+        detail: {
+          to: business.email,
+          phone: business.phone,
+          phoneHref: business.phoneHref,
+          subject,
+          body,
+        },
+      });
+      if (window.dispatchEvent(ev)) out.textContent = `${body}\n\nCall ${business.phone}`;
+    });
+    sync();
+  </script>
+</ConceptLayout>

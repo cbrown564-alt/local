@@ -1,0 +1,259 @@
+---
+import ConceptLayout from "../_shell/ConceptLayout.astro";
+import LocalAreaMap from "../_shell/LocalAreaMap.astro";
+import { apCare, apImages, apMarkers, apSteps, business } from "./content";
+import "./styles.css";
+---
+
+<ConceptLayout
+  title="The Animal Physio NI | Physiotherapy and hydrotherapy for pets, Castlewellan"
+  slug="the-animal-physio-ni"
+  bodyClass="concept-page ap-page"
+  businessName={business.name}
+  town={business.town}
+  fontHref="https://fonts.googleapis.com/css2?family=Albert+Sans:wght@400;500;700;800&display=swap"
+  bannerNote="AI-generated visualisations of a collie in an underwater treadmill and a dog on a mat, not photographs of the clinic or its patients. Verified first-party details from theanimalphysio-ni.com: address, phone, email, therapies, vet consent, session lengths and the report. No outcome or cure claims are made."
+>
+  <header class="ap-header">
+    <div class="ap-wrap ap-header-inner">
+      <a href="#top" class="ap-brand">
+        <svg viewBox="0 0 40 40" aria-hidden="true">
+          <path d="M4 24c5 0 5-4 10.5-4S20 24 25.5 24 31 20 36 20v14H4z" fill="var(--ap-mint)" />
+          <circle cx="12" cy="13" r="3.2" /><circle cx="20" cy="9" r="3.2" /><circle cx="28" cy="13" r="3.2" />
+          <path d="M20 15c5 0 8 5 8 8 0 4-5 3-8 3s-8 1-8-3c0-3 3-8 8-8z" />
+        </svg>
+        The Animal Physio
+      </a>
+      <nav class="ap-nav" aria-label="Primary">
+        <a href="#care">What we do</a>
+        <a href="#visit">Your first visit</a>
+        <a href="#ready">Get ready</a>
+      </nav>
+      <a class="ap-phone" href={business.phoneHref}>{business.phone}</a>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="ap-hero" aria-label="The Animal Physio NI, Castlewellan">
+      <figure>
+        <picture>
+          <source
+            type="image/webp"
+            srcset={`${apImages.hero.webp640} 640w, ${apImages.hero.webp1265} 1265w`}
+            sizes="100vw"
+          />
+          <img src={apImages.hero.jpg} width="1600" height="900" alt={apImages.hero.alt} loading="eager" fetchpriority="high" />
+        </picture>
+        <svg class="ap-water" viewBox="0 0 1440 120" preserveAspectRatio="none" aria-hidden="true">
+          <path d="M0 52c120-34 240-34 360 0s240 34 360 0 240-34 360 0 240 34 360 0v68H0z" fill="var(--ap-mint)" fill-opacity=".55" />
+          <path d="M0 78c120-26 240-26 360 0s240 26 360 0 240-26 360 0 240 26 360 0v42H0z" fill="var(--ap-mint)" />
+        </svg>
+      </figure>
+      <div class="ap-hero-band">
+        <div class="ap-wrap ap-hero-copy">
+          <h1>We get in the water with them.</h1>
+          <div>
+            <p>
+              Physiotherapy and hydrotherapy for dogs, cats and other small animals, on Burrenreagh
+              Road outside Castlewellan.
+            </p>
+            <a class="ap-button" href="#ready">Get ready for a first visit</a>
+          </div>
+        </div>
+        <p class="ap-wrap ap-caption">{apImages.hero.caption}</p>
+      </div>
+    </section>
+
+    <section class="ap-care" id="care">
+      <div class="ap-wrap">
+        <h2>What a session can include</h2>
+        <p class="ap-lead">
+          Pets come to us after surgery, with arthritis, or with muscle, joint and nerve problems.
+          Teresa picks from these once she has seen them move.
+        </p>
+        <div class="ap-care-grid">
+          {
+            apCare.map((c) => (
+              <article>
+                <h3>{c.group}</h3>
+                <ul>
+                  {c.items.map((i) => <li>{i}</li>)}
+                </ul>
+              </article>
+            ))
+          }
+        </div>
+      </div>
+    </section>
+
+    <section class="ap-visit" id="visit">
+      <div class="ap-wrap ap-visit-grid">
+        <figure>
+          <picture>
+            <source
+              type="image/webp"
+              srcset={`${apImages.detail.webp640} 640w, ${apImages.detail.webp1265} 1265w`}
+              sizes="(max-width: 900px) 100vw, 42vw"
+            />
+            <img src={apImages.detail.jpg} width="1600" height="1200" alt={apImages.detail.alt} loading="lazy" />
+          </picture>
+          <figcaption>{apImages.detail.caption}</figcaption>
+        </figure>
+        <div>
+          <h2>Time to have a sniff around first</h2>
+          <ol>
+            {
+              apSteps.map((s) => (
+                <li>
+                  <p class="ap-when">{s.when}</p>
+                  <h3>{s.title}</h3>
+                  <p>{s.text}</p>
+                </li>
+              ))
+            }
+          </ol>
+        </div>
+      </div>
+    </section>
+
+    <section class="ap-ready" id="ready">
+      <div class="ap-wrap ap-ready-grid" data-ap-tool>
+        <div>
+          <h2>Get ready for your first visit</h2>
+          <div class="ap-pair">
+            <label for="ap-name">
+              <span>Your pet's name</span>
+              <input id="ap-name" type="text" />
+            </label>
+            <label for="ap-kind">
+              <span>They're a</span>
+              <select id="ap-kind">
+                <option>Dog</option>
+                <option>Cat</option>
+                <option>Smaller animal</option>
+              </select>
+            </label>
+          </div>
+          <fieldset>
+            <legend>Tick what's done</legend>
+            {
+              [
+                ["vet", "Our vet has agreed, or will sign the consent form"],
+                ["forms", "Both forms are filled in"],
+                ["meds", "I have a list of their medication"],
+                ["insured", "They're insured, and I have the policy number"],
+              ].map(([id, l]) => (
+                <label>
+                  <input type="checkbox" name="ap-done" id={`ap-${id}`} value={l} />
+                  <span>{l}</span>
+                </label>
+              ))
+            }
+          </fieldset>
+          <label for="ap-notes" class="ap-note">
+            <span>What have you noticed?</span>
+            <input id="ap-notes" type="text" placeholder="Slow on the stairs since the operation" />
+          </label>
+        </div>
+        <div class="ap-summary">
+          <p class="ap-meter" aria-hidden="true"><i data-ap-meter></i></p>
+          <h3 data-ap-status>Start with your vet</h3>
+          <output aria-live="polite"></output>
+          <button type="button" class="ap-button" data-ap-submit>Write to Teresa</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="ap-find" id="find">
+      <div class="ap-wrap ap-find-grid">
+        <div>
+          <h2>Teresa McAdam</h2>
+          <p>
+            Qualified animal physiotherapist and hydrotherapist, working alongside your own
+            vet.
+          </p>
+          <address>{business.address}</address>
+          <a href={business.phoneHref}>{business.phone}</a>
+          <a href={business.emailHref}>{business.email}</a>
+        </div>
+        <LocalAreaMap
+          id="ap-map"
+          businessName="The Animal Physio"
+          address={business.address}
+          lon={business.lon}
+          lat={business.lat}
+          spanKm={22}
+          markers={apMarkers}
+          tone="light"
+          kicker="Castlewellan"
+          caption="South of Castlewellan, on the Mourne side."
+        />
+      </div>
+    </section>
+  </main>
+
+  <footer class="ap-footer">
+    <div class="ap-wrap">
+      <p>{business.name}, {business.address}</p>
+    </div>
+  </footer>
+
+  <div class="mm-mobile-dock" aria-label="Quick actions">
+    <a href={business.phoneHref}>Call {business.phone}</a>
+    <a href="#ready" class="is-primary">First visit</a>
+  </div>
+
+  <script>
+    import { business } from "./content";
+    const tool = document.querySelector<HTMLElement>("[data-ap-tool]")!;
+    const val = (id: string) =>
+      (document.getElementById(id) as HTMLInputElement | HTMLSelectElement | null)?.value.trim() ?? "";
+    const ticked = (name: string) =>
+      Array.from(tool.querySelectorAll<HTMLInputElement>(`input[name="${name}"]:checked`));
+    const boxes = tool.querySelectorAll<HTMLInputElement>('input[name="ap-done"]');
+    const meter = tool.querySelector<HTMLElement>("[data-ap-meter]")!;
+    const status = tool.querySelector<HTMLElement>("[data-ap-status]")!;
+    const build = () => {
+      const done = ticked("ap-done");
+      const left = Array.from(boxes).filter((b) => !b.checked);
+      const vet = tool.querySelector<HTMLInputElement>("#ap-vet")!.checked;
+      const name = val("ap-name") || "My pet";
+      const kind = val("ap-kind").toLowerCase();
+      meter.style.width = `${8 + (done.length / boxes.length) * 92}%`;
+      status.textContent = !vet
+        ? "Start with your vet"
+        : left.length
+          ? "Nearly ready"
+          : "Ready to book";
+      const lines = [
+        `${name}, ${kind}`,
+        ...done.map((d) => `Done: ${d.value}`),
+        !vet ? "Vet consent: still to get" : "",
+        val("ap-notes") ? `What I've noticed: ${val("ap-notes")}` : "",
+        "First visit: allow 1 hour to 1 hour 15 minutes",
+      ].filter(Boolean);
+      return { subject: `First visit for ${name}`, body: lines.join("\n") };
+    };
+    const out = tool.querySelector<HTMLOutputElement>("output")!;
+    const sync = () => {
+      out.textContent = build().body;
+    };
+    tool.addEventListener("input", sync);
+    tool.addEventListener("change", sync);
+    document.querySelector("[data-ap-submit]")!.addEventListener("click", () => {
+      const { subject, body } = build();
+      const ev = new CustomEvent("mm:enquiry", {
+        cancelable: true,
+        detail: {
+          to: business.email,
+          phone: business.phone,
+          phoneHref: business.phoneHref,
+          subject,
+          body,
+        },
+      });
+      if (window.dispatchEvent(ev)) out.textContent = `${body}\n\nCall ${business.phone}`;
+    });
+    sync();
+  </script>
+</ConceptLayout>

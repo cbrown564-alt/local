@@ -1,0 +1,264 @@
+---
+import ConceptLayout from "../_shell/ConceptLayout.astro";
+import LocalAreaMap from "../_shell/LocalAreaMap.astro";
+import { business, rwAdds, rwDay, rwImages, rwMarkers, rwPlaces } from "./content";
+import "./styles.css";
+---
+
+<ConceptLayout
+  title="Runaway Irish Weddings | Small weddings at The Rocks, County Down"
+  slug="runaway-irish-weddings"
+  bodyClass="concept-page rw-page"
+  businessName={business.name}
+  town={business.town}
+  fontHref="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600&family=Instrument+Serif:ital@0;1&display=swap"
+  bannerNote="AI-generated visualisations of a pondside ceremony and a bouquet, not photographs of The Rocks. Verified first-party details from runawayirishweddings.com: address, phone, email, celebrant details, guest limits by season, published prices and add-ons, booking fee and the outline of the day."
+>
+  <header class="rw-header">
+    <div class="rw-wrap rw-header-inner">
+      <a href="#top" class="rw-pill rw-brand">Runaway Irish Weddings</a>
+      <nav class="rw-pill rw-nav" aria-label="Primary">
+        <a href="#two-ways">Two ways</a>
+        <a href="#day">The day</a>
+        <a href="#garden">The garden</a>
+      </nav>
+      <a class="rw-pill rw-cta" href="#plan">Plan yours</a>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="rw-hero" aria-label="Small weddings at The Rocks, County Down">
+      <div class="rw-wrap">
+        <h1>Marry quietly, <em>in a garden,</em> with the people who matter.</h1>
+        <div class="rw-frame">
+          <div class="rw-side">
+            <h2>Just you</h2>
+            <p>Two people, up to four guests, one garden.</p>
+            <strong>from £1,500</strong>
+          </div>
+          <figure>
+            <picture>
+              <source
+                type="image/webp"
+                srcset={`${rwImages.hero.webp640} 640w, ${rwImages.hero.webp1265} 1265w`}
+                sizes="(max-width: 900px) 100vw, 60vw"
+              />
+              <img src={rwImages.hero.jpg} width="1600" height="900" alt={rwImages.hero.alt} loading="eager" fetchpriority="high" />
+            </picture>
+            <figcaption>{rwImages.hero.caption}</figcaption>
+          </figure>
+          <div class="rw-side">
+            <h2>A small wedding</h2>
+            <p>Up to 24 guests in winter, 30 from May to September.</p>
+            <strong>from £3,900</strong>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="rw-ways" id="two-ways">
+      <div class="rw-wrap rw-ways-grid">
+        <div>
+          <h2>Ann will marry you, <em>legally,</em> and then make sure you eat.</h2>
+        </div>
+        <div>
+          <p>
+            Ann Pinkerton has been a humanist celebrant since 2019 and has led almost 200
+            ceremonies. Accredited by Humanists Together and authorised by the General Register
+            Office, so the ceremony here is the legal one. Ann will help you with the paperwork.
+          </p>
+          <p>
+            A small wedding covers the ceremony, the decoration, the meal and a place for you to
+            stay. Bring your own drink. The garden is yours until 11pm.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <section class="rw-day" id="day">
+      <div class="rw-wrap">
+        <h2>How the day usually runs</h2>
+        <ol>
+          {
+            rwDay.map((d) => (
+              <li style={`--at:${((d.hour - 12) / 11) * 100}%`}>
+                <span class="rw-time">{d.time}</span>
+                <h3>{d.title}</h3>
+                <p>{d.text}</p>
+              </li>
+            ))
+          }
+        </ol>
+      </div>
+    </section>
+
+    <section class="rw-garden" id="garden">
+      <div class="rw-wrap rw-garden-grid">
+        <div>
+          <h2>Two acres, <em>and rooms for rain</em></h2>
+          <ul>
+            {
+              rwPlaces.map((p) => (
+                <li>
+                  <h3>{p.name}</h3>
+                  <p>{p.note}</p>
+                </li>
+              ))
+            }
+          </ul>
+        </div>
+        <figure>
+          <picture>
+            <source
+              type="image/webp"
+              srcset={`${rwImages.detail.webp640} 640w, ${rwImages.detail.webp1265} 1265w`}
+              sizes="(max-width: 900px) 100vw, 46vw"
+            />
+            <img src={rwImages.detail.jpg} width="1600" height="1200" alt={rwImages.detail.alt} loading="lazy" />
+          </picture>
+          <figcaption>{rwImages.detail.caption}</figcaption>
+          <p>
+            Flowers are part of every wedding here. They come from The Floral Heart, our own
+            floristry, and some of them from our own beds. Our cottage sleeps up to six more of
+            your guests.
+          </p>
+        </figure>
+      </div>
+    </section>
+
+    <section class="rw-plan" id="plan">
+      <div class="rw-wrap rw-plan-grid" data-rw-tool>
+        <div>
+          <h2>Who's coming, <em>and when?</em></h2>
+          <label class="rw-range" for="rw-guests">
+            <span>Guests <b data-rw-count>12</b></span>
+            <input id="rw-guests" type="range" min="0" max="30" value="12" />
+          </label>
+          <label class="rw-field" for="rw-month">
+            <span>Month</span>
+            <select id="rw-month">
+              {
+                "January February March April May June July August September October November December"
+                  .split(" ")
+                  .map((m) => <option selected={m === "June"}>{m}</option>)
+              }
+            </select>
+          </label>
+          <fieldset>
+            <legend>Anything to add?</legend>
+            {
+              rwAdds.map((a) => (
+                <label>
+                  <input type="checkbox" name="rw-add" id={`rw-${a.id}`} value={a.name} data-price={a.price} />
+                  <span>{a.name}</span>
+                  <b>£{a.price}</b>
+                </label>
+              ))
+            }
+          </fieldset>
+          <label class="rw-field" for="rw-notes">
+            <span>Tell Ann a little about you both</span>
+            <input id="rw-notes" type="text" />
+          </label>
+        </div>
+        <div class="rw-card">
+          <p class="rw-card-kind" data-rw-kind></p>
+          <p class="rw-card-price" data-rw-price></p>
+          <output aria-live="polite"></output>
+          <button type="button" class="rw-button" data-rw-submit>Write to Ann</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="rw-find" id="find">
+      <div class="rw-wrap rw-find-grid">
+        <div>
+          <h2>The Rocks</h2>
+          <address>10 The Craig Lane, Crossgar, BT30 9FE</address>
+          <p>
+            <a href={business.phoneHref}>{business.phone}</a>
+            <br />
+            <a href={business.emailHref}>{business.email}</a>
+          </p>
+        </div>
+        <LocalAreaMap
+          id="rw-map"
+          businessName="The Rocks"
+          address={business.address}
+          lon={business.lon}
+          lat={business.lat}
+          spanKm={15}
+          markers={rwMarkers}
+          tone="light"
+          kicker="Near Crossgar"
+          caption="Between Crossgar and Strangford Lough."
+        />
+      </div>
+    </section>
+  </main>
+
+  <footer class="rw-footer">
+    <div class="rw-wrap">
+      <p>{business.name}</p>
+      <p>{business.address}</p>
+    </div>
+  </footer>
+
+  <div class="mm-mobile-dock" aria-label="Quick actions">
+    <a href={business.phoneHref}>Call {business.phone}</a>
+    <a href="#plan" class="is-primary">Plan yours</a>
+  </div>
+
+  <script>
+    import { business } from "./content";
+    const tool = document.querySelector<HTMLElement>("[data-rw-tool]")!;
+    const val = (id: string) =>
+      (document.getElementById(id) as HTMLInputElement | HTMLSelectElement | null)?.value.trim() ?? "";
+    const ticked = (name: string) =>
+      Array.from(tool.querySelectorAll<HTMLInputElement>(`input[name="${name}"]:checked`));
+    const slot = (name: string) => tool.querySelector<HTMLElement>(`[data-rw-${name}]`)!;
+    const pounds = (n: number) => `£${n.toLocaleString("en-GB")}`;
+    const summer = ["May", "June", "July", "August", "September"];
+    const build = () => {
+      const guests = Number(val("rw-guests"));
+      const month = val("rw-month");
+      const elopement = guests <= 4;
+      const cap = summer.includes(month) ? 30 : 24;
+      const adds = ticked("rw-add");
+      const total = adds.reduce((n, a) => n + Number(a.dataset.price), elopement ? 1500 : 3900);
+      slot("count").textContent = String(guests);
+      slot("kind").textContent = elopement ? "An elopement" : "A small wedding";
+      slot("price").textContent = `from ${pounds(total)}`;
+      const lines = [
+        `${elopement ? "Elopement" : "Small wedding"} in ${month}, ${guests} ${guests === 1 ? "guest" : "guests"}`,
+        guests > cap ? `We can take ${cap} guests in ${month}. Thirty is possible from May to September.` : "",
+        ...adds.map((a) => `${a.value}: £${a.dataset.price}`),
+        `Guide price: from ${pounds(total)}`,
+        `Booking fee: ${elopement ? "£500" : "£1,000"}, balance one month before`,
+        val("rw-notes") ? `About us: ${val("rw-notes")}` : "",
+      ].filter(Boolean);
+      return { subject: `${elopement ? "Elopement" : "Small wedding"} in ${month}`, body: lines.join("\n") };
+    };
+    const out = tool.querySelector<HTMLOutputElement>("output")!;
+    const sync = () => {
+      out.textContent = build().body;
+    };
+    tool.addEventListener("input", sync);
+    tool.addEventListener("change", sync);
+    document.querySelector("[data-rw-submit]")!.addEventListener("click", () => {
+      const { subject, body } = build();
+      const ev = new CustomEvent("mm:enquiry", {
+        cancelable: true,
+        detail: {
+          to: business.email,
+          phone: business.phone,
+          phoneHref: business.phoneHref,
+          subject,
+          body,
+        },
+      });
+      if (window.dispatchEvent(ev)) out.textContent = `${body}\n\nCall ${business.phone}`;
+    });
+    sync();
+  </script>
+</ConceptLayout>

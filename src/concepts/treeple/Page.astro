@@ -1,0 +1,273 @@
+---
+import ConceptLayout from "../_shell/ConceptLayout.astro";
+import LocalAreaMap from "../_shell/LocalAreaMap.astro";
+import { business, tpImages, tpMarkers, tpWork } from "./content";
+import "./styles.css";
+
+const metres = [15, 12, 9, 6, 3, 0];
+const hedge = Array.from({ length: 9 }, (_, i) => ({
+  x: 30 + i * 62,
+  lean: [0, 6, -4, 3, -6, 5, 0, -3, 4][i],
+}));
+---
+
+<ConceptLayout
+  title="Treeple | Tree surgery and hedge reductions, County Down"
+  slug="treeple"
+  bodyClass="concept-page tp-page"
+  businessName={business.name}
+  town={business.town}
+  fontHref="https://fonts.googleapis.com/css2?family=Hind:wght@400;500;600&family=Saira+Condensed:wght@500;700&display=swap"
+  bannerNote="AI-generated visualisations of a hedge part way through a reduction and climbing kit on logs, not photographs of a Treeple job. Verified first-party details from treeple.co.uk: phone, email, address, October 2012 start, the two arborists, insurance, services, the limit of half height on conifer reductions, and the published Annacloy job of about 40 leylandii."
+>
+  <header class="tp-header">
+    <div class="tp-wrap tp-header-inner">
+      <a href="#top" class="tp-brand">Treeple</a>
+      <nav class="tp-nav" aria-label="Primary">
+        <a href="#hedge">Hedges</a>
+        <a href="#work">All work</a>
+        <a href="#who">Tristan and Ben</a>
+      </nav>
+      <a class="tp-phone" href={business.phoneHref}>{business.phone}</a>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="tp-hero" aria-label="Treeple, tree surgeons in County Down">
+      <div class="tp-hero-grid">
+        <div class="tp-hero-copy">
+          <h1>Get your light back.</h1>
+          <p>
+            We're two tree surgeons in County Down. We bring tall hedges down to size, take out the
+            trees that have to go, and leave the place tidy.
+          </p>
+          <a class="tp-button" href="#hedge">Measure your hedge</a>
+        </div>
+        <div class="tp-rule" aria-hidden="true">
+          {metres.map((m) => <span>{m} m</span>)}
+        </div>
+        <figure>
+          <picture>
+            <source
+              type="image/webp"
+              srcset={`${tpImages.hero.webp640} 640w, ${tpImages.hero.webp1265} 1265w`}
+              sizes="(max-width: 900px) 100vw, 62vw"
+            />
+            <img src={tpImages.hero.jpg} width="1600" height="900" alt={tpImages.hero.alt} loading="eager" fetchpriority="high" />
+          </picture>
+          <figcaption>{tpImages.hero.caption}</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section class="tp-hedge" id="hedge">
+      <div class="tp-wrap" data-tp-tool>
+        <h2>How high is it now, and how much can go?</h2>
+        <div class="tp-hedge-grid">
+          <div class="tp-stage">
+            <svg viewBox="0 0 600 340" role="img" aria-label="A row of conifers with the part to be cut shown as an outline, and a person for scale">
+              <defs>
+                <clipPath id="tp-keep"><rect data-tp-keep x="0" y="160" width="600" height="160" /></clipPath>
+              </defs>
+              <g data-tp-trees fill="none" stroke="currentColor" stroke-opacity=".55" stroke-dasharray="3 5">
+                {hedge.map((t) => <path d={`M${t.x} 320C${t.x - 6} 200 ${t.x + 10} 80 ${t.x + 31 + t.lean} 20C${t.x + 52} 80 ${t.x + 68} 200 ${t.x + 62} 320z`} />)}
+              </g>
+              <g clip-path="url(#tp-keep)">
+                <g data-tp-trees fill="var(--tp-leaf)">
+                  {hedge.map((t) => <path d={`M${t.x} 320C${t.x - 6} 200 ${t.x + 10} 80 ${t.x + 31 + t.lean} 20C${t.x + 52} 80 ${t.x + 68} 200 ${t.x + 62} 320z`} />)}
+                </g>
+              </g>
+              <path d="M0 320h600" stroke="currentColor" stroke-width="2" />
+              <path data-tp-line d="M0 160h600" stroke="var(--tp-yellow)" stroke-width="3" />
+              <g data-tp-person fill="var(--tp-yellow)">
+                <circle cx="12" cy="295" r="4" />
+                <path d="M7 301h10l-2 19H9z" />
+              </g>
+            </svg>
+            <dl>
+              <div>
+                <dt>Now</dt>
+                <dd data-tp-now>15 m</dd>
+              </div>
+              <div>
+                <dt>Off</dt>
+                <dd data-tp-off>7.5 m</dd>
+              </div>
+              <div>
+                <dt>After</dt>
+                <dd data-tp-after>7.5 m</dd>
+              </div>
+            </dl>
+          </div>
+          <div class="tp-controls">
+            <label for="tp-height">
+              <span>Height now</span>
+              <input id="tp-height" type="range" min="3" max="18" step="0.5" value="15" />
+            </label>
+            <label for="tp-cut">
+              <span>How much comes off</span>
+              <input id="tp-cut" type="range" min="10" max="50" step="5" value="50" />
+            </label>
+            <p>Half is the most we'd take off a conifer hedge.</p>
+            <label for="tp-count">
+              <span>Roughly how many trees</span>
+              <input id="tp-count" type="number" min="1" max="500" value="40" inputmode="numeric" />
+            </label>
+            <label for="tp-notes">
+              <span>Where it is, and how we'd get in</span>
+              <input id="tp-notes" type="text" placeholder="Side gate, power line over the back" />
+            </label>
+            <output aria-live="polite"></output>
+            <button type="button" class="tp-button" data-tp-submit>Ask for a free quote</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="tp-job">
+      <div class="tp-wrap tp-job-grid">
+        <h2>Forty leylandii in Annacloy</h2>
+        <p>
+          They had reached about 15 metres and taken over the garden. We halved them, trimmed the
+          faces and took away everything we cut. It was done in just under two days.
+        </p>
+      </div>
+    </section>
+
+    <section class="tp-work" id="work">
+      <div class="tp-wrap">
+        <h2>Everything else we do</h2>
+        <ul>
+          {
+            tpWork.map((w) => (
+              <li>
+                <h3>{w.name}</h3>
+                <p>{w.note}</p>
+              </li>
+            ))
+          }
+        </ul>
+      </div>
+    </section>
+
+    <section class="tp-who" id="who">
+      <div class="tp-wrap tp-who-grid">
+        <figure>
+          <picture>
+            <source
+              type="image/webp"
+              srcset={`${tpImages.detail.webp640} 640w, ${tpImages.detail.webp1265} 1265w`}
+              sizes="(max-width: 900px) 100vw, 50vw"
+            />
+            <img src={tpImages.detail.jpg} width="1600" height="1200" alt={tpImages.detail.alt} loading="lazy" />
+          </picture>
+          <figcaption>{tpImages.detail.caption}</figcaption>
+        </figure>
+        <div>
+          <h2>Tristan and Ben</h2>
+          <p>
+            Tristan Stocking and Ben Bayley met working for one of the biggest tree surgery firms
+            in Northern Ireland, and found they'd run one the same way. They started Treeple in
+            October 2012.
+          </p>
+          <p>
+            It is still a small company, fully insured. When they're not up trees, they're out
+            kayaking or walking, and Ben is probably making something out of wood.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <section class="tp-find" id="find">
+      <div class="tp-wrap tp-find-grid">
+        <div>
+          <h2>Out and about in Down</h2>
+          <p>Based outside Downpatrick, with hedges and trees behind us in all of these places.</p>
+          <address>{business.address}</address>
+          <a href={business.phoneHref}>{business.phone}</a>
+          <a href={business.emailHref}>{business.email}</a>
+        </div>
+        <LocalAreaMap
+          id="tp-map"
+          businessName={business.shortName}
+          address={business.address}
+          lon={business.lon}
+          lat={business.lat}
+          spanKm={36}
+          markers={tpMarkers}
+          tone="light"
+          kicker="County Down"
+          caption="Places where customers have written to say thanks."
+        />
+      </div>
+    </section>
+  </main>
+
+  <footer class="tp-footer">
+    <div class="tp-wrap">
+      <p>{business.name}, {business.address}</p>
+    </div>
+  </footer>
+
+  <div class="mm-mobile-dock" aria-label="Quick actions">
+    <a href={business.phoneHref}>Call {business.phone}</a>
+    <a href="#hedge" class="is-primary">Free quote</a>
+  </div>
+
+  <script>
+    import { business } from "./content";
+    const tool = document.querySelector<HTMLElement>("[data-tp-tool]")!;
+    const val = (id: string) =>
+      (document.getElementById(id) as HTMLInputElement | HTMLSelectElement | null)?.value.trim() ?? "";
+    const m = (n: number) => `${Number(n.toFixed(1))} m`;
+    const set = (sel: string, text: string) => {
+      tool.querySelector<HTMLElement>(sel)!.textContent = text;
+    };
+    const build = () => {
+      const now = Number(val("tp-height"));
+      const cut = Number(val("tp-cut")) / 100;
+      const off = now * cut;
+      const after = now - off;
+      const scale = now / 18;
+      const top = 320 - 300 * scale * (1 - cut);
+      tool.querySelectorAll("[data-tp-trees]").forEach((g) =>
+        g.setAttribute("transform", `translate(0 ${320 - 320 * scale}) scale(1 ${scale})`),
+      );
+      const keep = tool.querySelector("[data-tp-keep]")!;
+      keep.setAttribute("y", String(top));
+      keep.setAttribute("height", String(320 - top));
+      tool.querySelector("[data-tp-line]")!.setAttribute("d", `M0 ${top}h600`);
+      set("[data-tp-now]", m(now));
+      set("[data-tp-off]", m(off));
+      set("[data-tp-after]", m(after));
+      const count = Math.max(1, Number(val("tp-count")) || 1);
+      const lines = [
+        `Hedge: ${count} ${count === 1 ? "tree" : "trees"}, about ${m(now)} tall`,
+        `Take off ${m(off)}, leaving ${m(after)}`,
+        val("tp-notes") ? `Site: ${val("tp-notes")}` : "",
+      ].filter(Boolean);
+      return { subject: "Hedge reduction quote", body: lines.join("\n") };
+    };
+    const out = tool.querySelector<HTMLOutputElement>("output")!;
+    const sync = () => {
+      out.textContent = build().body;
+    };
+    tool.addEventListener("input", sync);
+    tool.addEventListener("change", sync);
+    document.querySelector("[data-tp-submit]")!.addEventListener("click", () => {
+      const { subject, body } = build();
+      const ev = new CustomEvent("mm:enquiry", {
+        cancelable: true,
+        detail: {
+          to: business.email,
+          phone: business.phone,
+          phoneHref: business.phoneHref,
+          subject,
+          body,
+        },
+      });
+      if (window.dispatchEvent(ev)) out.textContent = `${body}\n\nCall ${business.phone}`;
+    });
+    sync();
+  </script>
+</ConceptLayout>

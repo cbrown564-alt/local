@@ -1,0 +1,303 @@
+---
+import ConceptLayout from "../_shell/ConceptLayout.astro";
+import LocalAreaMap from "../_shell/LocalAreaMap.astro";
+import { business, csFamilies, csImages, csMarkers, csProjects, csStages } from "./content";
+import "./styles.css";
+---
+
+<ConceptLayout
+  title="Cunningham Stone | Architectural stone, Saintfield"
+  slug="cunningham-stone"
+  bodyClass="concept-page cs-page"
+  businessName={business.name}
+  town={business.town}
+  fontHref="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Hanken+Grotesk:wght@300;400;500&display=swap"
+  bannerNote="AI-generated visualisations of a part-carved sandstone block and a marble stair; neither shows a real Cunningham Stone job. Verified first-party details from cunninghamstone.com: address, phone, email, three decades in stone, design office, 4/5/6-axis CNC factory, three banker masons, and the named projects with their stones."
+>
+  <header class="cs-header">
+    <div class="cs-wrap cs-header-inner">
+      <a href="#top" class="cs-brand">Cunningham Stone</a>
+      <span class="cs-rail-place">Station Road, Saintfield</span>
+      <nav class="cs-nav" aria-label="Primary">
+        <a href="#workshop">Workshop</a>
+        <a href="#projects">Projects</a>
+        <a href="#enquire">Enquire</a>
+      </nav>
+      <a class="cs-rail-phone" href={business.phoneHref}>{business.phone}</a>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="cs-hero" aria-label="Cunningham Stone, Saintfield">
+      <div class="cs-wrap cs-hero-grid">
+        <div class="cs-hero-copy">
+          <h1>Stone, drawn, cut and carved in Saintfield.</h1>
+          <p>
+            We design, supply and fit architectural stone for new houses, public buildings and the
+            repair of old ones. We have been at it for over three decades.
+          </p>
+          <a class="cs-link" href="#projects">See the projects and their stone</a>
+        </div>
+        <figure class="cs-hero-fig">
+          <picture>
+            <source
+              type="image/webp"
+              srcset={`${csImages.hero.webp640} 640w, ${csImages.hero.webp1265} 1265w`}
+              sizes="(max-width: 900px) 100vw, 66vw"
+            />
+            <img src={csImages.hero.jpg} width="1600" height="900" alt={csImages.hero.alt} loading="eager" fetchpriority="high" />
+          </picture>
+          <figcaption>{csImages.hero.caption}</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section class="cs-stages" id="workshop">
+      <div class="cs-wrap">
+        <h2>One workshop, from drawing to wall</h2>
+        <ol class="cs-stage-row">
+          {
+            csStages.map((s) => (
+              <li>
+                <svg viewBox="0 0 220 130" aria-hidden="true">
+                  {s.id === "draw" && (
+                    <g fill="none" stroke="currentColor" stroke-width="1">
+                      <path d="M40 34h140v66H40z" stroke-dasharray="4 4" />
+                      <path d="M40 116h140M40 111v10M180 111v10M24 34v66M19 34h10M19 100h10" />
+                    </g>
+                  )}
+                  {s.id === "cut" && (
+                    <g stroke="currentColor" stroke-width="1">
+                      <path d="M40 34h140v66H40z" fill="var(--cs-buff)" />
+                      <path d="M75 34v66M110 34v66M145 34v66" />
+                    </g>
+                  )}
+                  {s.id === "carve" && (
+                    <g stroke="currentColor" stroke-width="1">
+                      <path
+                        d="M40 100V60h12v-8h14v-9h16v-9h98v66z"
+                        fill="var(--cs-buff)"
+                        stroke-linejoin="round"
+                      />
+                      <path
+                        d="M118 90c0-22 10-36 28-42-4 20-10 34-28 42zm0 0c-2-18-12-28-26-32 2 16 10 28 26 32z"
+                        fill="none"
+                      />
+                    </g>
+                  )}
+                  {s.id === "fix" && (
+                    <g stroke="currentColor" stroke-width="1" fill="none">
+                      <path d="M18 34h184M18 56h184M18 78h184M18 100h184M60 34v22M150 34v22M36 56v22M190 56v22M60 78v22M150 78v22" />
+                      <path d="M82 100V60h12v-8h12v-8h40v56z" fill="var(--cs-buff)" />
+                    </g>
+                  )}
+                </svg>
+                <h3>{s.name}</h3>
+                <p>{s.text}</p>
+              </li>
+            ))
+          }
+        </ol>
+      </div>
+    </section>
+
+    <section class="cs-projects" id="projects">
+      <div class="cs-wrap">
+        <div class="cs-projects-head">
+          <h2>Projects, by the stone they used</h2>
+          <div class="cs-filters" role="group" aria-label="Filter projects by stone">
+            {
+              csFamilies.map((f, i) => (
+                <button type="button" data-cs-filter={f} aria-pressed={i === 0 ? "true" : "false"}>
+                  {f}
+                </button>
+              ))
+            }
+          </div>
+        </div>
+        <ul class="cs-ledger">
+          {
+            csProjects.map((p) => (
+              <li data-cs-family={p.family}>
+                <div>
+                  <h3>{p.name}</h3>
+                  <p>{p.type}</p>
+                </div>
+                <p class="cs-ledger-stone">{p.stone}</p>
+                <p>{p.work}</p>
+                <button type="button" data-cs-similar={p.name} data-cs-stone={p.family}>
+                  Ask about similar work
+                </button>
+              </li>
+            ))
+          }
+        </ul>
+      </div>
+    </section>
+
+    <section class="cs-marble">
+      <div class="cs-wrap cs-marble-grid">
+        <figure>
+          <picture>
+            <source
+              type="image/webp"
+              srcset={`${csImages.detail.webp640} 640w, ${csImages.detail.webp1265} 1265w`}
+              sizes="(max-width: 900px) 100vw, 58vw"
+            />
+            <img src={csImages.detail.jpg} width="1600" height="1200" alt={csImages.detail.alt} loading="lazy" />
+          </picture>
+          <figcaption>{csImages.detail.caption}</figcaption>
+        </figure>
+        <div>
+          <h2>A stair with nothing under it</h2>
+          <p>
+            At Carlow House we made the whole stone package for one private home: a cantilevered
+            marble stair, a fireplace, and a floor laid so the veins in neighbouring slabs mirror
+            each other.
+          </p>
+          <p>
+            Bookmatching starts at the block. The slabs have to be sawn, numbered and laid in the
+            order they came apart.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <section class="cs-enquire" id="enquire">
+      <div class="cs-wrap cs-enquire-grid" data-cs-tool>
+        <div>
+          <h2>Tell us what the stone has to do</h2>
+          <fieldset class="cs-choice">
+            <legend>The job</legend>
+            {
+              ["New house", "Restoration or repair", "Commercial building", "Interior stone"].map(
+                (j, i) => (
+                  <label>
+                    <input type="radio" name="cs-job" value={j} checked={i === 0} />
+                    <span>{j}</span>
+                  </label>
+                ),
+              )
+            }
+          </fieldset>
+          <fieldset class="cs-choice">
+            <legend>The stone</legend>
+            {
+              ["Not decided", "Sandstone", "Limestone", "Marble", "Cast stone"].map((j, i) => (
+                <label>
+                  <input type="radio" name="cs-stone" value={j} checked={i === 0} />
+                  <span>{j}</span>
+                </label>
+              ))
+            }
+          </fieldset>
+          <label class="cs-field" for="cs-notes">
+            <span>Where it is, and what you have so far</span>
+            <input id="cs-notes" type="text" placeholder="Drawings, a photo, a broken sill…" />
+          </label>
+        </div>
+        <div class="cs-summary">
+          <h3>Your note to the design office</h3>
+          <output aria-live="polite"></output>
+          <button type="button" class="cs-button" data-cs-submit>Prepare this enquiry</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="cs-find" id="find">
+      <div class="cs-wrap cs-find-grid">
+        <div>
+          <h2>The factory is just outside Saintfield</h2>
+          <address>{business.address}</address>
+          <p><a href={business.phoneHref}>{business.phone}</a></p>
+          <p><a href={business.emailHref}>{business.email}</a></p>
+        </div>
+        <LocalAreaMap
+          id="cs-map"
+          businessName={business.shortName}
+          address={business.address}
+          lon={business.lon}
+          lat={business.lat}
+          spanKm={15}
+          markers={csMarkers}
+          tone="light"
+          kicker="Saintfield"
+          caption="Station Road, on the edge of Saintfield village."
+        />
+      </div>
+    </section>
+  </main>
+
+  <footer class="cs-footer">
+    <div class="cs-wrap cs-footer-inner">
+      <span>{business.name}</span>
+      <span>{business.address}</span>
+    </div>
+  </footer>
+
+  <div class="mm-mobile-dock" aria-label="Quick actions">
+    <a href={business.phoneHref}>Call {business.phone}</a>
+    <a href="#enquire" class="is-primary">Enquire</a>
+  </div>
+
+  <script>
+    import { business } from "./content";
+    const tool = document.querySelector<HTMLElement>("[data-cs-tool]")!;
+    const val = (id: string) =>
+      (document.getElementById(id) as HTMLInputElement | HTMLSelectElement | null)?.value.trim() ?? "";
+    const picked = (name: string) =>
+      tool.querySelector<HTMLInputElement>(`input[name="${name}"]:checked`)?.value ?? "";
+    let similar = "";
+    const build = () => {
+      const lines = [
+        `Job: ${picked("cs-job")}`,
+        `Stone: ${picked("cs-stone")}`,
+        similar ? `Similar to: ${similar}` : "",
+        val("cs-notes") ? `Details: ${val("cs-notes")}` : "",
+      ].filter(Boolean);
+      return { subject: `Stone enquiry: ${picked("cs-job")}`, body: lines.join("\n") };
+    };
+    const out = tool.querySelector<HTMLOutputElement>("output")!;
+    const sync = () => {
+      out.textContent = build().body;
+    };
+    tool.addEventListener("input", sync);
+    tool.addEventListener("change", sync);
+    document.querySelector("[data-cs-submit]")!.addEventListener("click", () => {
+      const { subject, body } = build();
+      const ev = new CustomEvent("mm:enquiry", {
+        cancelable: true,
+        detail: {
+          to: business.email,
+          phone: business.phone,
+          phoneHref: business.phoneHref,
+          subject,
+          body,
+        },
+      });
+      if (window.dispatchEvent(ev)) out.textContent = `${body}\n\nCall ${business.phone}`;
+    });
+    sync();
+
+    const filters = document.querySelectorAll<HTMLButtonElement>("[data-cs-filter]");
+    filters.forEach((btn) =>
+      btn.addEventListener("click", () => {
+        filters.forEach((b) => b.setAttribute("aria-pressed", String(b === btn)));
+        document.querySelectorAll<HTMLElement>("[data-cs-family]").forEach((row) => {
+          row.hidden = btn.dataset.csFilter !== "All" && row.dataset.csFamily !== btn.dataset.csFilter;
+        });
+      }),
+    );
+    document.querySelectorAll<HTMLButtonElement>("[data-cs-similar]").forEach((btn) =>
+      btn.addEventListener("click", () => {
+        similar = btn.dataset.csSimilar ?? "";
+        const stone = tool.querySelector<HTMLInputElement>(
+          `input[name="cs-stone"][value="${btn.dataset.csStone}"]`,
+        );
+        if (stone) stone.checked = true;
+        sync();
+        document.getElementById("enquire")?.scrollIntoView();
+      }),
+    );
+  </script>
+</ConceptLayout>

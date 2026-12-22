@@ -1,0 +1,283 @@
+---
+import ConceptLayout from "../_shell/ConceptLayout.astro";
+import LocalAreaMap from "../_shell/LocalAreaMap.astro";
+import { business, hfDepartments, hfHours, hfImages, hfMarkers, hfToys } from "./content";
+import "./styles.css";
+
+const money = (n: number) => (Number.isInteger(n) ? `£${n}` : `£${n.toFixed(2)}`);
+const deptName = (id: string) => hfDepartments.find((d) => d.id === id)?.name ?? "";
+---
+
+<ConceptLayout
+  title="Hearty Farm Toys | Ride-on tractors and go-karts, Newtownhamilton"
+  slug="hearty-farm-toys"
+  bodyClass="concept-page hf-page"
+  businessName={business.name}
+  town={business.town}
+  fontHref="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;700;900&display=swap"
+  bannerNote="AI-generated visualisations of a generic pedal tractor and small farm toys, not photographs of stock. Verified first-party details from heartyfarmtoys.co.uk: address, phone, email, weekday hours, departments, product names and prices as listed in December 2026. The site gives two different Saturday closing times, so visitors are asked to ring. Items without a published price say so."
+>
+  <header class="hf-header">
+    <div class="hf-header-stack">
+      <div class="hf-wrap hf-header-main">
+        <a href="#top" class="hf-brand">Hearty Farm Toys</a>
+        <form class="hf-search" role="search" data-hf-search>
+          <label for="hf-q" class="hf-sr">Search the shop</label>
+          <input id="hf-q" type="search" placeholder="Go-kart, trailer, John Deere…" autocomplete="off" />
+          <button type="submit">Search</button>
+        </form>
+        <a class="hf-phone" href={business.phoneHref}>07733 319260</a>
+      </div>
+      <nav class="hf-depts" aria-label="Departments">
+        <div class="hf-wrap">
+          {hfDepartments.map((d) => <a href="#shop" data-hf-jump={d.id}>{d.name}</a>)}
+        </div>
+      </nav>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="hf-hero" aria-label="Hearty Farm Toys">
+      <div class="hf-wrap hf-collage">
+        <h1>Big jobs for <mark>small farmers.</mark></h1>
+        <figure class="hf-fig-main">
+          <picture>
+            <source
+              type="image/webp"
+              srcset={`${hfImages.hero.webp640} 640w, ${hfImages.hero.webp1265} 1265w`}
+              sizes="(max-width: 900px) 100vw, 66vw"
+            />
+            <img src={hfImages.hero.jpg} width="1600" height="900" alt={hfImages.hero.alt} loading="eager" fetchpriority="high" />
+          </picture>
+          <figcaption>{hfImages.hero.caption}</figcaption>
+        </figure>
+        <figure class="hf-fig-side">
+          <picture>
+            <source
+              type="image/webp"
+              srcset={`${hfImages.detail.webp640} 640w, ${hfImages.detail.webp1265} 1265w`}
+              sizes="(max-width: 900px) 60vw, 30vw"
+            />
+            <img src={hfImages.detail.jpg} width="1600" height="1200" alt={hfImages.detail.alt} loading="lazy" />
+          </picture>
+          <figcaption>{hfImages.detail.caption}</figcaption>
+        </figure>
+        <div class="hf-hero-copy">
+          <p>
+            Pedal tractors, go-karts, electric jeeps and a floor's worth of small farm toys on the
+            Dorsey Road. We build our own metal trailers and toppers to hook on behind.
+          </p>
+          <a class="hf-button" href="#shop">Look round the shop</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="hf-shop" id="shop">
+      <div class="hf-wrap hf-shop-grid" data-hf-tool>
+        <div>
+          <div class="hf-shop-head">
+            <h2>On the shop floor</h2>
+            <p data-hf-count aria-live="polite">{hfToys.length} toys</p>
+          </div>
+          <div class="hf-filters" role="group" aria-label="Filter by department">
+            <button type="button" data-hf-filter="all" aria-pressed="true">Everything</button>
+            {
+              hfDepartments.map((d) => (
+                <button type="button" data-hf-filter={d.id} aria-pressed="false">{d.name}</button>
+              ))
+            }
+          </div>
+          <ul class="hf-rows">
+            {
+              hfToys.map((t, i) => (
+                <li data-dept={t.dept} data-text={`${t.name} ${deptName(t.dept)}`.toLowerCase()}>
+                  <label for={`hf-toy-${i}`}>
+                    <input
+                      type="checkbox"
+                      id={`hf-toy-${i}`}
+                      name="hf-toy"
+                      value={t.name}
+                      data-price={t.price ?? ""}
+                    />
+                    <span>
+                      <strong>{t.name}</strong>
+                      <small>{deptName(t.dept)}</small>
+                    </span>
+                    <b class={t.price ? "hf-price" : "hf-ask"}>
+                      {t.price ? money(t.price) : "Ask us"}
+                    </b>
+                  </label>
+                </li>
+              ))
+            }
+          </ul>
+          <p class="hf-none" data-hf-none hidden>
+            Nothing here by that name. There's more in the shop than on this page, so give us a
+            ring.
+          </p>
+        </div>
+        <aside class="hf-list" id="list">
+          <h2>Your list</h2>
+          <output aria-live="polite"></output>
+          <label for="hf-notes">
+            <span>Who's it for? Any questions?</span>
+            <input id="hf-notes" type="text" placeholder="Age 6, loves New Holland" />
+          </label>
+          <button type="button" class="hf-button" data-hf-submit>Send us your list</button>
+        </aside>
+      </div>
+    </section>
+
+    <section class="hf-metal" id="metal">
+      <div class="hf-wrap hf-metal-grid">
+        <h2>Proper metal, made to order</h2>
+        <div>
+          <p>
+            Our own HFS range fits Rolly tractors and BERG go-karts: low loaders, bale lifters,
+            link boxes, land levellers, yard scrapers, slurry tankers. They work like the real
+            ones, and you choose the colour.
+          </p>
+          <svg viewBox="0 0 520 150" role="img" aria-label="Line drawing of a go-kart pulling a low loader trailer">
+            <g fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="60" cy="112" r="26" />
+              <circle cx="168" cy="108" r="30" />
+              <path d="M34 78h52l22-12h40l14 12M100 66l-10-26M80 42h22M140 66l12-36h12" />
+              <path d="M198 108h44l26-34h34l26 22h160v14H242" />
+              <circle cx="420" cy="122" r="18" />
+              <circle cx="464" cy="122" r="18" />
+            </g>
+          </svg>
+        </div>
+      </div>
+    </section>
+
+    <section class="hf-visit" id="visit">
+      <div class="hf-wrap hf-visit-grid">
+        <div>
+          <h2>Come and climb on something</h2>
+          <address>{business.address}</address>
+          <dl>
+            {
+              hfHours.map((h) => (
+                <div>
+                  <dt>{h.day}</dt>
+                  <dd>{h.hours}</dd>
+                </div>
+              ))
+            }
+          </dl>
+          <p>
+            <a href={business.phoneHref}>07733 319260</a>
+            <br />
+            <a href={business.emailHref}>{business.email}</a>
+          </p>
+        </div>
+        <LocalAreaMap
+          id="hf-map"
+          businessName={business.name}
+          address={business.address}
+          lon={business.lon}
+          lat={business.lat}
+          spanKm={18}
+          markers={hfMarkers}
+          tone="light"
+          kicker="Dorsey, South Armagh"
+          caption="Between Newtownhamilton and Crossmaglen, west of Slieve Gullion."
+        />
+      </div>
+    </section>
+  </main>
+
+  <footer class="hf-footer">
+    <div class="hf-wrap">
+      <p>{business.name}, {business.address}</p>
+    </div>
+  </footer>
+
+  <div class="mm-mobile-dock" aria-label="Quick actions">
+    <a href={business.phoneHref}>Call the shop</a>
+    <a href="#list" class="is-primary">Your list</a>
+  </div>
+
+  <script>
+    import { business } from "./content";
+    const tool = document.querySelector<HTMLElement>("[data-hf-tool]")!;
+    const val = (id: string) =>
+      (document.getElementById(id) as HTMLInputElement | HTMLSelectElement | null)?.value.trim() ?? "";
+    const ticked = (name: string) =>
+      Array.from(tool.querySelectorAll<HTMLInputElement>(`input[name="${name}"]:checked`));
+    const money = (n: number) => (Number.isInteger(n) ? `£${n}` : `£${n.toFixed(2)}`);
+    const build = () => {
+      const toys = ticked("hf-toy");
+      const priced = toys.filter((t) => t.dataset.price);
+      const total = priced.reduce((n, t) => n + Math.round(Number(t.dataset.price) * 100), 0) / 100;
+      const lines = [
+        ...toys.map((t) => `${t.value}: ${t.dataset.price ? money(Number(t.dataset.price)) : "price please"}`),
+        priced.length ? `Total for priced toys: ${money(total)}` : "",
+        toys.length ? "" : "Nothing on it yet. Tick a toy to add it.",
+        val("hf-notes") ? `Notes: ${val("hf-notes")}` : "",
+      ].filter(Boolean);
+      return { subject: `Toy list: ${toys.length} ${toys.length === 1 ? "item" : "items"}`, body: lines.join("\n") };
+    };
+    const out = tool.querySelector<HTMLOutputElement>("output")!;
+    const sync = () => {
+      out.textContent = build().body;
+    };
+    tool.addEventListener("input", sync);
+    tool.addEventListener("change", sync);
+    document.querySelector("[data-hf-submit]")!.addEventListener("click", () => {
+      const { subject, body } = build();
+      const ev = new CustomEvent("mm:enquiry", {
+        cancelable: true,
+        detail: {
+          to: business.email,
+          phone: business.phone,
+          phoneHref: business.phoneHref,
+          subject,
+          body,
+        },
+      });
+      if (window.dispatchEvent(ev)) out.textContent = `${body}\n\nCall ${business.phone}`;
+    });
+    sync();
+
+    const query = document.querySelector<HTMLInputElement>("#hf-q")!;
+    const filters = document.querySelectorAll<HTMLButtonElement>("[data-hf-filter]");
+    const rows = document.querySelectorAll<HTMLElement>(".hf-rows li");
+    let dept = "all";
+    const refine = () => {
+      const words = query.value.toLowerCase().split(/\s+/).filter(Boolean);
+      let shown = 0;
+      rows.forEach((row) => {
+        const hit =
+          (dept === "all" || row.dataset.dept === dept) &&
+          words.every((w) => row.dataset.text?.includes(w));
+        row.hidden = !hit;
+        if (hit) shown += 1;
+      });
+      document.querySelector("[data-hf-count]")!.textContent = `${shown} ${shown === 1 ? "toy" : "toys"}`;
+      document.querySelector<HTMLElement>("[data-hf-none]")!.hidden = shown > 0;
+      filters.forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.hfFilter === dept)));
+    };
+    query.addEventListener("input", refine);
+    document.querySelector("[data-hf-search]")!.addEventListener("submit", (e) => {
+      e.preventDefault();
+      dept = "all";
+      refine();
+      document.getElementById("shop")?.scrollIntoView();
+    });
+    filters.forEach((b) =>
+      b.addEventListener("click", () => {
+        dept = b.dataset.hfFilter ?? "all";
+        refine();
+      }),
+    );
+    document.querySelectorAll<HTMLElement>("[data-hf-jump]").forEach((a) =>
+      a.addEventListener("click", () => {
+        dept = a.dataset.hfJump ?? "all";
+        query.value = "";
+        refine();
+      }),
+    );
+  </script>
+</ConceptLayout>

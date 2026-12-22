@@ -1,0 +1,237 @@
+---
+import ConceptLayout from "../_shell/ConceptLayout.astro";
+import LocalAreaMap from "../_shell/LocalAreaMap.astro";
+import { business, hyClasses, hyImages, hyMarkers, hyTeam } from "./content";
+import "./styles.css";
+---
+
+<ConceptLayout
+  title="Hot Yoga Newry | Bikram, hot Pilates, reformer and yin"
+  slug="hot-yoga-newry"
+  bodyClass="concept-page hy-page"
+  businessName={business.name}
+  town={business.town}
+  fontHref="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500&display=swap"
+  bannerNote="AI-generated visualisations of a studio set for class and a candlelit corner, not photographs of the studio. Verified first-party details from hotyoganewry.com: address, phone, class types, instructors, the 2015 opening and Hot Core Academy. The live timetable and class prices load in a booking widget and are not shown here. The site publishes no email address, so enquiries go by phone."
+>
+  <header class="hy-header">
+    <div class="hy-wrap hy-header-inner">
+      <a href="#top" class="hy-pill hy-brand" aria-label="Hot Yoga Newry, home">hyn</a>
+      <nav class="hy-pill hy-nav" aria-label="Primary">
+        <a href="#classes">classes</a>
+        <a href="#find-yours">find yours</a>
+        <a href="#people">people</a>
+        <a href="#where">where</a>
+      </nav>
+      <a class="hy-pill hy-call" href={business.phoneHref}>{business.phone}</a>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="hy-hero" aria-label="Hot Yoga Newry">
+      <figure>
+        <picture>
+          <source
+            type="image/webp"
+            srcset={`${hyImages.hero.webp640} 640w, ${hyImages.hero.webp1265} 1265w`}
+            sizes="100vw"
+          />
+          <img src={hyImages.hero.jpg} width="1600" height="900" alt={hyImages.hero.alt} loading="eager" fetchpriority="high" />
+        </picture>
+      </figure>
+      <div class="hy-wrap hy-hero-copy">
+        <h1>you do you.</h1>
+        <p>
+          Hot yoga, Pilates and reformer in a family studio at WIN Business Park. We'll look after
+          the heat.
+        </p>
+      </div>
+    </section>
+
+    <section class="hy-classes" id="classes">
+      <div class="hy-wrap">
+        <p class="hy-caption">{hyImages.hero.caption}</p>
+        <h2>five ways to spend an hour</h2>
+        <div class="hy-ledger">
+          {
+            hyClasses.map((c) => (
+              <article>
+                <h3>{c.name}</h3>
+                <p class="hy-tag">{c.tag}</p>
+                <p>{c.text}</p>
+              </article>
+            ))
+          }
+        </div>
+      </div>
+    </section>
+
+    <section class="hy-finder" id="find-yours">
+      <div class="hy-wrap hy-finder-grid" data-hy-tool>
+        <div>
+          <h2>what do you need today?</h2>
+          <fieldset class="hy-feel">
+            <legend class="hy-sr">what do you need today?</legend>
+            {
+              [
+                ["sweat", "to sweat it out"],
+                ["strong", "to get stronger"],
+                ["slow", "to slow down"],
+              ].map(([v, l], i) => (
+                <label>
+                  <input type="radio" name="hy-feel" value={v} checked={i === 0} />
+                  <span>{l}</span>
+                </label>
+              ))
+            }
+          </fieldset>
+          <label class="hy-check" for="hy-new">
+            <input type="checkbox" id="hy-new" name="hy-new" value="new" />
+            <span>I've never done a hot class</span>
+          </label>
+          <label class="hy-field" for="hy-notes">
+            <span>days that suit, or anything we should know</span>
+            <input id="hy-notes" type="text" />
+          </label>
+        </div>
+        <div class="hy-answer">
+          <p class="hy-pick" data-hy-pick></p>
+          <output aria-live="polite"></output>
+          <button type="button" data-hy-submit>get this ready to ring jenny</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="hy-story" id="studio">
+      <div class="hy-wrap hy-story-grid">
+        <figure>
+          <picture>
+            <source
+              type="image/webp"
+              srcset={`${hyImages.detail.webp640} 640w, ${hyImages.detail.webp1265} 1265w`}
+              sizes="(max-width: 900px) 100vw, 44vw"
+            />
+            <img src={hyImages.detail.jpg} width="1600" height="1200" alt={hyImages.detail.alt} loading="lazy" />
+          </picture>
+          <figcaption>{hyImages.detail.caption}</figcaption>
+        </figure>
+        <div>
+          <h2>greg built it. jenny heated it.</h2>
+          <p>
+            In 2015 the nearest hot yoga was in Belfast or Dublin. Jenny thought Newry should have
+            its own, so her husband Greg built the studio by hand and she opened the doors that
+            June.
+          </p>
+          <p>
+            Their daughter Maeve grew up in the place and now teaches here. If something needs
+            fixing, everyone still calls Greg.
+          </p>
+          <aside>
+            <h3>hot core academy</h3>
+            <p>
+              Jenny trains teachers too. Her hot Pilates and reformer course runs over four
+              weekends in Newry and costs £2,200. Ring her for the next dates.
+            </p>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <section class="hy-people" id="people">
+      <div class="hy-wrap">
+        <h2>who you'll meet</h2>
+        <ul>
+          {
+            hyTeam.map((t) => (
+              <li>
+                <h3>{t.name}</h3>
+                <p>{t.note}</p>
+              </li>
+            ))
+          }
+        </ul>
+      </div>
+    </section>
+
+    <section class="hy-where" id="where">
+      <div class="hy-wrap hy-where-grid">
+        <div>
+          <h2>unit 5, block j</h2>
+          <address>WIN Business Park, Newry, BT35 6PH</address>
+          <p>Ring for this week's timetable and prices.</p>
+          <a href={business.phoneHref}>{business.phone}</a>
+        </div>
+        <LocalAreaMap
+          id="hy-map"
+          businessName={business.name}
+          address={business.address}
+          lon={business.lon}
+          lat={business.lat}
+          spanKm={15}
+          markers={hyMarkers}
+          tone="dark"
+          kicker="Newry"
+          caption="WIN Business Park, just north of the city centre."
+        />
+      </div>
+    </section>
+  </main>
+
+  <footer class="hy-footer">
+    <div class="hy-wrap">
+      <p>{business.name}, {business.address}</p>
+    </div>
+  </footer>
+
+  <div class="mm-mobile-dock" aria-label="Quick actions">
+    <a href={business.phoneHref}>Call {business.phone}</a>
+    <a href="#find-yours" class="is-primary">Find your class</a>
+  </div>
+
+  <script>
+    import { business, hyClasses } from "./content";
+    const tool = document.querySelector<HTMLElement>("[data-hy-tool]")!;
+    const val = (id: string) =>
+      (document.getElementById(id) as HTMLInputElement | HTMLSelectElement | null)?.value.trim() ?? "";
+    const picked = (name: string) =>
+      tool.querySelector<HTMLInputElement>(`input[name="${name}"]:checked`)?.value ?? "";
+    const ticked = (name: string) =>
+      Array.from(tool.querySelectorAll<HTMLInputElement>(`input[name="${name}"]:checked`));
+    const pick = tool.querySelector<HTMLElement>("[data-hy-pick]")!;
+    const build = () => {
+      const feel = picked("hy-feel");
+      const isNew = ticked("hy-new").length > 0;
+      const matches = hyClasses.filter((c) => c.feel === feel);
+      pick.textContent = matches.map((c) => c.name).join(" or ");
+      const lines = [
+        ...matches.map((c) => `${c.name}: with ${c.who.join(", ")}`),
+        isNew ? "First hot class. What should I bring, and when should I arrive?" : "",
+        val("hy-notes") ? `Notes: ${val("hy-notes")}` : "",
+        "When is the next one, and what does it cost?",
+      ].filter(Boolean);
+      return { subject: `Class enquiry: ${matches.map((c) => c.name).join(" or ")}`, body: lines.join("\n") };
+    };
+    const out = tool.querySelector<HTMLOutputElement>("output")!;
+    const sync = () => {
+      out.textContent = build().body;
+    };
+    tool.addEventListener("input", sync);
+    tool.addEventListener("change", sync);
+    document.querySelector("[data-hy-submit]")!.addEventListener("click", () => {
+      const { subject, body } = build();
+      const ev = new CustomEvent("mm:enquiry", {
+        cancelable: true,
+        detail: {
+          to: "",
+          url: business.phoneHref,
+          phone: business.phone,
+          phoneHref: business.phoneHref,
+          subject,
+          body,
+        },
+      });
+      if (window.dispatchEvent(ev)) out.textContent = `${body}\n\nCall ${business.phone}`;
+    });
+    sync();
+  </script>
+</ConceptLayout>

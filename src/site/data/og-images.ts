@@ -494,4 +494,15 @@ export const conceptOgCards: Record<string, string> = {
   "alexandrias-baby-boutique": "/media/og/alexandrias-baby-boutique.jpg",
   "newage-electrical": "/media/og/newage-electrical.jpg",
   "vallymore-joinery": "/media/og/vallymore-joinery.jpg",
+  // NMDDC Wave 41 (10)
+  "cunningham-stone": "/media/og/cunningham-stone.jpg",
+  "kinelarty-pods": "/media/og/kinelarty-pods.jpg",
+  "downeys-newry": "/media/og/downeys-newry.jpg",
+  "runaway-irish-weddings": "/media/og/runaway-irish-weddings.jpg",
+  "hearty-farm-toys": "/media/og/hearty-farm-toys.jpg",
+  "rachel-bevan-architects": "/media/og/rachel-bevan-architects.jpg",
+  "hot-yoga-newry": "/media/og/hot-yoga-newry.jpg",
+  "treeple": "/media/og/treeple.jpg",
+  "the-animal-physio-ni": "/media/og/the-animal-physio-ni.jpg",
+  "susan-magee-millinery": "/media/og/susan-magee-millinery.jpg",
 };

@@ -1,0 +1,283 @@
+---
+import ConceptLayout from "../_shell/ConceptLayout.astro";
+import LocalAreaMap from "../_shell/LocalAreaMap.astro";
+import { business, dnCounter, dnDeli, dnImages, dnMarkers, dnYears } from "./content";
+import "./styles.css";
+---
+
+<ConceptLayout
+  title="Downey's Butcher & Deli | Monaghan Street, Newry"
+  slug="downeys-newry"
+  bodyClass="concept-page dn-page"
+  businessName={business.name}
+  town={business.town}
+  fontHref="https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;600;700&family=Rokkitt:wght@600;700;800&display=swap"
+  bannerNote="AI-generated visualisations of a butcher's block and a deli counter, not photographs of the shop. Verified first-party details from downeysnewry.com: address, phone, email, opening and hot food hours, family history from 1910, farm assurance, the £25 family bundle, gluten-free lines and the 24-hour notice for group lunches. Seasonal Christmas prices are left out."
+>
+  <header class="dn-header">
+    <div class="dn-wrap dn-header-inner">
+      <nav class="dn-nav" aria-label="Primary">
+        <a href="#counter">Counter</a>
+        <a href="#order">Order ahead</a>
+        <a href="#family">Family</a>
+      </nav>
+      <a href="#top" class="dn-crest">
+        <strong>Downey's</strong>
+        <span>Butcher &amp; Deli</span>
+      </a>
+      <a class="dn-phone" href={business.phoneHref}>{business.phone}</a>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="dn-hero" aria-label="Downey's Butcher and Deli, Newry">
+      <div class="dn-hero-top">
+        <div class="dn-wrap dn-hero-grid">
+          <h1>Four generations behind the counter.</h1>
+          <p>
+            Farm-assured beef, lamb, pork and chicken on one side. Hot food and sandwiches on the
+            other. On Monaghan Street since 1936.
+          </p>
+        </div>
+      </div>
+      <figure class="dn-hero-fig">
+        <picture>
+          <source
+            type="image/webp"
+            srcset={`${dnImages.hero.webp640} 640w, ${dnImages.hero.webp1265} 1265w`}
+            sizes="100vw"
+          />
+          <img src={dnImages.hero.jpg} width="1600" height="900" alt={dnImages.hero.alt} loading="eager" fetchpriority="high" />
+        </picture>
+        <figcaption class="dn-wrap">{dnImages.hero.caption}</figcaption>
+      </figure>
+    </section>
+
+    <section class="dn-day" aria-labelledby="dn-day-h">
+      <div class="dn-wrap dn-day-grid">
+        <h2 id="dn-day-h">Monday to Saturday, eight till four</h2>
+        <div class="dn-bar" role="img" aria-label="Shop open 8am to 4pm. Hot food served 8am to 2:30pm.">
+          <div class="dn-bar-shop"><span>Butcher's counter</span></div>
+          <div class="dn-bar-hot"><span>Hot food</span></div>
+          <div class="dn-ticks" aria-hidden="true">
+            <span>8am</span>
+            <span>10</span>
+            <span>12</span>
+            <span>2pm</span>
+            <span>4pm</span>
+          </div>
+        </div>
+        <p data-dn-now>Closed on Sundays.</p>
+      </div>
+    </section>
+
+    <section class="dn-counter" id="counter">
+      <div class="dn-wrap dn-counter-grid">
+        <div>
+          <h2>The butcher's side</h2>
+          <ul class="dn-list">
+            {
+              dnCounter.map((i) => (
+                <li>
+                  <h3>{i.name}</h3>
+                  <p>{i.note}</p>
+                </li>
+              ))
+            }
+          </ul>
+        </div>
+        <div>
+          <h2>The deli side</h2>
+          <ul class="dn-list">
+            {
+              dnDeli.map((i) => (
+                <li>
+                  <h3>{i.name}</h3>
+                  <p>{i.note}</p>
+                </li>
+              ))
+            }
+          </ul>
+        </div>
+      </div>
+      <p class="dn-wrap dn-allergy">
+        We make gluten-free lines, but flour and other allergens are used in the shop. Tell us
+        about an allergy before you order.
+      </p>
+    </section>
+
+    <section class="dn-order" id="order">
+      <div class="dn-wrap dn-order-grid">
+        <figure>
+          <picture>
+            <source
+              type="image/webp"
+              srcset={`${dnImages.detail.webp640} 640w, ${dnImages.detail.webp1265} 1265w`}
+              sizes="(max-width: 900px) 100vw, 46vw"
+            />
+            <img src={dnImages.detail.jpg} width="1600" height="1200" alt={dnImages.detail.alt} loading="lazy" />
+          </picture>
+          <figcaption>{dnImages.detail.caption}</figcaption>
+        </figure>
+        <div data-dn-tool>
+          <h2>Order ahead and skip the wait</h2>
+          <fieldset class="dn-kinds">
+            <legend>What are you after?</legend>
+            {
+              [
+                ["Family bundle", "£25"],
+                ["Meat order", "Collect"],
+                ["Office lunch", "24 hours+"],
+                ["Event catering", "Ask us"],
+              ].map(([k, n], i) => (
+                <label>
+                  <input type="radio" name="dn-kind" value={k} checked={i === 0} />
+                  <span>
+                    <strong>{k}</strong>
+                    <small>{n}</small>
+                  </span>
+                </label>
+              ))
+            }
+          </fieldset>
+          <div class="dn-fields">
+            <label for="dn-count">
+              <span data-dn-count-label>How many bundles</span>
+              <input id="dn-count" type="number" min="1" max="200" value="1" inputmode="numeric" />
+            </label>
+            <label for="dn-day">
+              <span>Collection day</span>
+              <select id="dn-day">
+                {
+                  "Monday Tuesday Wednesday Thursday Friday Saturday"
+                    .split(" ")
+                    .map((d) => <option>{d}</option>)
+                }
+              </select>
+            </label>
+            <label for="dn-notes" class="dn-wide">
+              <span>Cuts, fillings or allergies</span>
+              <input id="dn-notes" type="text" />
+            </label>
+          </div>
+          <div class="dn-ticket">
+            <output aria-live="polite"></output>
+            <button type="button" class="dn-button" data-dn-submit>Prepare this order</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="dn-family" id="family">
+      <div class="dn-wrap">
+        <h2>It started with a van and a round in Louth</h2>
+        <ol>
+          {
+            dnYears.map((y) => (
+              <li>
+                <h3>{y.year}</h3>
+                <p>{y.text}</p>
+              </li>
+            ))
+          }
+        </ol>
+      </div>
+    </section>
+
+    <section class="dn-find" id="find">
+      <div class="dn-wrap dn-find-grid">
+        <LocalAreaMap
+          id="dn-map"
+          businessName={business.shortName}
+          address={business.address}
+          lon={business.lon}
+          lat={business.lat}
+          spanKm={13}
+          markers={dnMarkers}
+          tone="light"
+          kicker="Newry"
+          caption="Monaghan Street, on the west side of the canal."
+        />
+        <div>
+          <h2>10 Monaghan Street</h2>
+          <address>Newry, BT35 6AA</address>
+          <a href={business.phoneHref}>{business.phone}</a>
+          <a href={business.emailHref}>{business.email}</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="dn-footer">
+    <div class="dn-wrap">
+      <p>{business.name}, {business.address}</p>
+    </div>
+  </footer>
+
+  <div class="mm-mobile-dock" aria-label="Quick actions">
+    <a href={business.phoneHref}>Call {business.phone}</a>
+    <a href="#order" class="is-primary">Order ahead</a>
+  </div>
+
+  <script>
+    import { business, dnBundle } from "./content";
+    const tool = document.querySelector<HTMLElement>("[data-dn-tool]")!;
+    const val = (id: string) =>
+      (document.getElementById(id) as HTMLInputElement | HTMLSelectElement | null)?.value.trim() ?? "";
+    const picked = (name: string) =>
+      tool.querySelector<HTMLInputElement>(`input[name="${name}"]:checked`)?.value ?? "";
+    const countLabel = tool.querySelector<HTMLElement>("[data-dn-count-label]")!;
+    const build = () => {
+      const kind = picked("dn-kind");
+      const count = Math.max(1, Number(val("dn-count")) || 1);
+      const bundle = kind === "Family bundle";
+      countLabel.textContent = bundle ? "How many bundles" : "How many people";
+      const lines = [
+        bundle ? `Family bundle x ${count}: £${count * 25}` : `${kind} for ${count}`,
+        bundle ? `Each one: ${dnBundle.join(", ")}` : "",
+        `Collection: ${val("dn-day")}, 8am to 4pm`,
+        val("dn-notes") ? `Notes: ${val("dn-notes")}` : "",
+        kind === "Office lunch" ? "We need more than 24 hours for group lunches." : "",
+      ].filter(Boolean);
+      return { subject: `${kind} for ${val("dn-day")}`, body: lines.join("\n") };
+    };
+    const out = tool.querySelector<HTMLOutputElement>("output")!;
+    const sync = () => {
+      out.textContent = build().body;
+    };
+    tool.addEventListener("input", sync);
+    tool.addEventListener("change", sync);
+    document.querySelector("[data-dn-submit]")!.addEventListener("click", () => {
+      const { subject, body } = build();
+      const ev = new CustomEvent("mm:enquiry", {
+        cancelable: true,
+        detail: {
+          to: business.email,
+          phone: business.phone,
+          phoneHref: business.phoneHref,
+          subject,
+          body,
+        },
+      });
+      if (window.dispatchEvent(ev)) out.textContent = `${body}\n\nCall ${business.phone}`;
+    });
+    sync();
+
+    const now = document.querySelector<HTMLElement>("[data-dn-now]")!;
+    const parts = new Intl.DateTimeFormat("en-GB", {
+      timeZone: "Europe/London",
+      weekday: "long",
+      hour: "2-digit",
+      minute: "2-digit",
+      hourCycle: "h23",
+    }).formatToParts(new Date());
+    const part = (t: string) => parts.find((p) => p.type === t)?.value ?? "";
+    const mins = Number(part("hour")) * 60 + Number(part("minute"));
+    if (part("weekday") !== "Sunday") {
+      if (mins < 480) now.textContent = "Open from 8am today, unless it's a holiday.";
+      else if (mins < 870) now.textContent = "Usually open now, with hot food until 2:30pm.";
+      else if (mins < 960) now.textContent = "Usually open now until 4pm. Hot food is finished for today.";
+      else now.textContent = "Closed for the evening. Closed on Sundays.";
+    }
+  </script>
+</ConceptLayout>
