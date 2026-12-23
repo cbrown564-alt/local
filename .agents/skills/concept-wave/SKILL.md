@@ -48,6 +48,7 @@ Pair this skill with `gemini-frontend-design`, `docs/concept-craft-standards.md`
   5. Keep solid/bordered `<mark>` highlights on a single unbroken line with `box-decoration-break: clone`.
   6. Never hide `<input>` controls with `opacity: 0` without declaring a `:focus-visible` rule on the adjacent styled control.
   7. **Retired single-chassis pattern (Wave 19+):** Do **not** import `src/concepts/_shell/visitor-tools.css` (`body.vt`) on new concepts. Keep Waves 17–18's crisp above-the-fold hero art direction, early replayable Overture enrichment, and per-wave Playwright E2E journey tests (`tools/test/test-wave<N>.mjs`), while restoring Wave 16's bespoke multi-section layouts (`>= 3` `<section>` bands) and high-resolution multi-image budgets.
+  8. Headers must hold from 320 to 1440px with no overlaps, wrapped links or cut-off names (`pnpm test:headers <slug>`). Never write an `mm-mobile-dock` by hand, keep `<header>` a direct child of `<body>`, give the tool section `id="enquire"` (or `book`/`survey`/`visit`), and set `--cp-*` tokens on `body.concept-page.<page>`. Never add a new page to `header-baseline.json`.
 
 ## 4. Media, Provenance & Open Graph Cards
 
@@ -70,7 +71,7 @@ Pair this skill with `gemini-frontend-design`, `docs/concept-craft-standards.md`
 Run all checks and resolve every failure:
 
 ```bash
-pnpm test                              # astro check + build + 8 static verification suites
+pnpm test                              # astro check + build + every verification suite, including test:headers
 pnpm audit:renders <slug1> <slug2> ... # headless Chromium: 0px desktop/mobile overflow, rail symmetry, <mark> overlap, 0 pageerrors
 pnpm audit:renders <slug1> --check-og  # also verifies OG card exists and is > 10 KB
 node tools/test/test-wave<N>.mjs       # Playwright E2E journey test covering every /concepts/ and /for/ route in the wave

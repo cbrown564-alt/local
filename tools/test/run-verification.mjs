@@ -41,6 +41,7 @@ const suites = [
   ["test:request"],
   ["test:guest-voice"],
   ["test:craft"],
+  ["test:headers"],
   ["test:public-boundary"],
   ["test:provenance"],
   ["test:og"],

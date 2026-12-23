@@ -22,6 +22,14 @@
  *      axis in its Google Fonts URL (preventing faux-oblique synthesis).
  *   8. HIDDEN INPUT FOCUS GUARD: Concepts hiding `<input>` with `opacity: 0`
  *      must declare a `:focus-visible` rule in `styles.css`.
+ *   9. MOBILE BAR GUARD: Concepts must not write their own `mm-mobile-dock`;
+ *      only the one built by concept-polish.ts is ever revealed.
+ *  10. SHARED TOKEN GUARD: `--cp-*` tokens must be set on
+ *      `body.concept-page.<page>`, or concept-pickers.css overrides them and
+ *      the mobile bar and dialogs lose the business's colours.
+ *
+ * Rendered header faults (overlaps, wrapping, cut-off names) are covered by
+ * check-concept-headers.mjs.
  *
  * Also prints a non-blocking portfolio typography diversity report (serif vs.
  * sans-serif display faces, `<mark>` vs. `<em>` headline emphasis).
@@ -121,6 +129,88 @@ const LEGACY_SHALLOW_SECTION_SLUGS = new Set([
 
 const LEGACY_MISSING_ITALIC_SLUGS = new Set(["kent-amusements", "scopers"]);
 const LEGACY_HIDDEN_INPUT_FOCUS_SLUGS = new Set(["binghams-menswear", "petals-and-pots"]);
+
+// Set their tokens on `body.<page>` alone before rule 10 existed. Only remove from this list.
+const LEGACY_WEAK_TOKEN_SLUGS = new Set([
+  "aj-elite-bathrooms",
+  "an-tobar-wellness",
+  "art-bar-funkel",
+  "aspire-newcastle",
+  "avoca-hotel",
+  "bay-interiors",
+  "black-box-donuts",
+  "bright-castle-golf-club",
+  "brunels",
+  "bsw-autohouse",
+  "cafe-mon-abri",
+  "cd-architects-newry",
+  "cherryhill-lodge",
+  "clark-hill-farm",
+  "clay-project",
+  "cocos-adventure-playground",
+  "colours-pottery-studio",
+  "crockard-building-design",
+  "donnelly-neary-donnelly",
+  "downpatrick-railway",
+  "dundrum-physio",
+  "elizabeth-frances-bridal",
+  "escape-glamping",
+  "faith-donaldson-opticians",
+  "fastyre-downpatrick",
+  "first-and-last-bar",
+  "harbour-house",
+  "hardys-of-kilkeel",
+  "idanceirish",
+  "kilhorne-bay-seafoods",
+  "kribben-cottages",
+  "life-adventure-castlewellan",
+  "mackins-newry",
+  "maggies-wine-bar",
+  "mayobridge-golf-club",
+  "mcshane-and-co",
+  "mcveigh-property",
+  "mcwhirter-the-jeweller",
+  "millbank-farm-shop",
+  "mount-panther-farm",
+  "mourne-luxury-glamping",
+  "mourne-seafood-dundrum",
+  "mourne-veg",
+  "mourne-veterinary-clinic",
+  "mullan-gallagher-dental",
+  "murlands-solicitors",
+  "murlough-house",
+  "newry-foot-clinic",
+  "nutgrove-house",
+  "pine-tree-hollow-glamping",
+  "quaypoint-locksmiths",
+  "quinns-bar-newcastle",
+  "rex-detail",
+  "robsons-family-karate",
+  "rockvale-equestrian",
+  "rw-massey-saintfield",
+  "saintfield-physiotherapy",
+  "seamus-fitzsimons",
+  "seaview-guesthouse",
+  "seeconnell-saddlery",
+  "serene-skincare-killyleagh",
+  "soak-seaweed-baths",
+  "the-anchor-bar",
+  "the-galley-annalong",
+  "the-mourne-lodge",
+  "the-sands-rostrevor",
+  "the-white-gallery",
+  "the-wild-hare-bar",
+  "thereses-florist",
+  "top-floor-art",
+  "tranquil-waters-spa",
+  "tullyveery-house",
+  "tyrella-house",
+  "white-horse-inn-saintfield",
+  "whytes-of-crossgar",
+  "wild-river-dog-park",
+  "willowtree-retreats",
+  "zen-orthodontics",
+]);
 
 const stripCssComments = (css) => css.replace(/\/\*[\s\S]*?\*\//g, "");
 const stripCodeComments = (src) =>
@@ -486,6 +576,31 @@ for (const slug of slugs) {
       rule: "hidden-input-missing-focus",
       message:
         "Stylesheet hides `<input>` controls with `opacity: 0` without declaring a `:focus-visible` rule for keyboard navigation.",
+    });
+  }
+
+  // 9. Hard-coded mobile bar guard
+  if (/class(?::list)?=["'{][^>]*\bmm-mobile-dock\b/.test(home)) {
+    errors.push({
+      file: relHome,
+      rule: "hard-coded-mobile-dock",
+      message:
+        "Writes its own `mm-mobile-dock`, which never becomes visible. Remove it and give the page's main tool section `id=\"enquire\"` (or `book`, `survey`, `visit`) so concept-polish.ts builds the bar.",
+    });
+  }
+
+  // 10. Shared token specificity guard
+  const hasWeakTokens = cssBlocks.some(
+    (b) =>
+      /--cp-[a-z-]+\s*:/.test(b.body) &&
+      b.selectors.some((s) => /^body\.[\w-]+$/.test(s) && s !== "body.concept-page"),
+  );
+  if (hasWeakTokens && !LEGACY_WEAK_TOKEN_SLUGS.has(slug)) {
+    errors.push({
+      file: relCss,
+      rule: "weak-shared-tokens",
+      message:
+        "Sets `--cp-*` tokens on `body.<page>`, which concept-pickers.css overrides. Use `body.concept-page.<page>` so the mobile bar and dialogs keep the business's colours.",
     });
   }
 }

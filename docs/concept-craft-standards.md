@@ -122,11 +122,30 @@ These recurring CSS/JS/media defects are checked automatically by
      masters `>= 1000px` wide — recommended `1600px` master + `1265w`/`640w`
      WebP derivatives; never `620×620` sliced contact sheets).
 
+7. **Headers and the mobile bar (enforced by `pnpm test:headers` and `pnpm test:craft`):**
+   - From 320 to 1440px, header text and buttons must not overlap or run off
+     the screen, names must not be cut off, and links, buttons and phone numbers
+     must stay on one line. A long business name may stack over two lines.
+   - The usual cause on phones is doubled padding: `concept-polish.css` adds
+     14px to the header and to its inner wrapper. Reset both with
+     `body.<page> .<xx>-header { padding-inline: 0 }`, then use
+     `white-space: nowrap` and `flex-shrink: 0` on the header action.
+   - On tablets, hide the menu links earlier so the menu button takes over.
+   - Never write an `mm-mobile-dock` by hand. Give the main tool section
+     `id="enquire"` (or `book`, `survey`, `visit`) and keep `<header>` a direct
+     child of `<body>`, so `concept-polish.ts` can build the bar.
+   - Set `--cp-*` tokens on `body.concept-page.<page>`. On `body.<page>` alone
+     the shared defaults win and the bar and dialogs lose the brand colours.
+     Dark pages also need `--cp-panel` and `--cp-accent-ink`.
+   - `tools/check/header-baseline.json` lists faults that predate the check.
+     After fixing one, run `pnpm test:headers --prune`. Do not add new pages.
+
 ## 6. Verification workflow before pushing
 
 ```bash
 pnpm test:craft          # Fast static guard (home.astro + Page.astro, retired chassis, media budget, italic axis, focus-visible) + portfolio typography mix
-pnpm test                # Build + 8 suites: request, guest-voice, craft, public-boundary, provenance, og, reviews, prose-counts
+pnpm test:headers <slug> # Rendered header and mobile bar check, 320 to 1440px (all concepts without a slug)
+pnpm test                # Build + every suite, including craft and headers
 pnpm audit:renders       # Headless Chromium check (0px desktop/mobile overflow, rails, <mark> overlap, 0 errors)
 pnpm test:cloudflare     # Workers runtime suite
 ```
