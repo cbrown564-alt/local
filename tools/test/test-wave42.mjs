@@ -186,7 +186,7 @@ try {
             });
           }
         }
-        window.scrollTo(0, 0);
+        window.scrollTo({ top: 0, behavior: "instant" });
         const loaded = imgs.filter((img) => img.complete && img.naturalWidth > 0);
         const sections = document.querySelectorAll("main section").length;
         const overflow = document.documentElement.scrollWidth - window.innerWidth;
@@ -202,7 +202,10 @@ try {
         assert.equal(dockTel, item.phone, `${route} mobile dock tel`);
       }
       if (width < 600) {
-        await page.evaluate(() => window.scrollTo({ top: 1600, behavior: "instant" }));
+        await page.evaluate(() => {
+          const hero = document.querySelector("main > section:first-child");
+          window.scrollTo({ top: hero.getBoundingClientRect().bottom + window.scrollY + 40, behavior: "instant" });
+        });
         await page.waitForSelector(".mm-mobile-dock.is-visible", { timeout: 4000 });
         await page.evaluate(() => window.scrollTo({ top: 0, behavior: "instant" }));
       }
