@@ -1,0 +1,65 @@
+---
+import ConceptLayout from "../_shell/ConceptLayout.astro";
+import { business } from "./content";
+import "@fontsource-variable/manrope";
+import "./styles.css";
+---
+<ConceptLayout title="Moygannon Nurseries | Warrenpoint" slug="moygannon-nurseries" bodyClass="concept-page studio-rails moygannon-nurseries-page" businessName={business.name} town={business.town}
+  bannerNote="AI-generated illustrations only.">
+  <header>
+    <a class="brand" href="#top">{business.name}</a>
+    <a href="#enquire">Plan a border</a>
+    <a href="#about">Nursery</a>
+  </header>
+  <main id="top">
+    <section class="hero">
+      <img src="/media/concepts/moygannon-nurseries/hero.webp" srcset="/media/concepts/moygannon-nurseries/hero-640.webp 640w, /media/concepts/moygannon-nurseries/hero.webp 1254w" sizes="(max-width: 900px) 100vw, 55vw" width="1254" height="611" loading="eager" alt="Purple foxgloves in a summer border" />
+      <div>
+        <small>Garden centre · Warrenpoint</small>
+        <h1>Room to grow</h1>
+        <a class="jump" href="#enquire">Plan a border ↓</a>
+      </div>
+    </section>
+    <aside>Monday to Saturday 8am–6pm · Closed Sundays</aside>
+    <section id="about">
+      <img src="/media/concepts/moygannon-nurseries/detail.webp" srcset="/media/concepts/moygannon-nurseries/detail-640.webp 640w, /media/concepts/moygannon-nurseries/detail.webp 1254w" sizes="(max-width: 900px) 100vw, 55vw" width="1254" height="611" loading="lazy" alt="Seedlings and terracotta pots" />
+      <div>
+        <small>Warrenpoint · County Down</small>
+        <h2>From our family nursery</h2>
+        <p>We’ve grown here since 1992. Come and see the plants, bring a photo of your garden or ask about landscaping and delivery.</p>
+        <a href={business.website}>Explore the nursery ↗</a>
+      </div>
+    </section>
+    <section id="enquire">
+      <h2>Plan a border</h2>
+      <div class="planner">
+        <p>Estimate plants for a rectangular bed on a square grid. Check mature spacing on each plant label.</p>
+        <label>Length (m)<input type="number" min="1" max="500" step="0.1" required value="3"></label>
+        <label>Width (m)<input type="number" min="1" max="500" step="0.1" required value="2"></label>
+        <label>Plant spacing (cm)<input type="number" min="1" max="500" step="0.1" required value="50"></label>
+        <output aria-live="polite"></output>
+        <a class="jump" href={business.href}>Call {business.contact}</a>
+      </div>
+    </section>
+    <div class="contact">
+      <strong>{business.name}</strong>
+      <span>{business.address}, {business.town}</span>
+      <a href={business.href}>{business.contact}</a>
+    </div>
+  </main>
+  <footer>AI-generated illustrations. Actual people, places and products may differ.</footer>
+</ConceptLayout>
+<script>
+  const tool = document.querySelector<HTMLElement>("#enquire")!;
+  const inputs = Array.from(tool.querySelectorAll("input"));
+  function calculate(values: string[]) {
+    const [l,w,s] = values.map(Number); return Math.floor(l*100/s)*Math.floor(w*100/s)+" plants with at least half a spacing left at each edge. Allow extra room for paths."
+  }
+  function update() {
+    tool.querySelector("output")!.value = inputs.every(input => input.validity.valid)
+      ? calculate(inputs.map(input => input.value))
+      : "Check the values above.";
+  }
+  tool.addEventListener("input", update);
+  update();
+</script>

@@ -1,0 +1,64 @@
+---
+import ConceptLayout from "../_shell/ConceptLayout.astro";
+import { business } from "./content";
+import "@fontsource/yeseva-one/latin-400.css";
+import "./styles.css";
+---
+<ConceptLayout title="Krazi Baker | Dromore" slug="krazi-baker" bodyClass="concept-page studio-rails krazi-baker-page" businessName={business.name} town={business.town}
+  bannerNote="AI-generated illustrations only.">
+  <header>
+    <a href="#about">About Mark</a>
+    <a class="brand" href="#top">{business.name}</a>
+    <a href={business.href}>{business.contact}</a>
+  </header>
+  <main id="top">
+    <section class="hero">
+      <img src="/media/concepts/krazi-baker/hero.webp" srcset="/media/concepts/krazi-baker/hero-640.webp 640w, /media/concepts/krazi-baker/hero.webp 1254w" sizes="(max-width: 900px) 100vw, 55vw" width="1254" height="611" loading="eager" alt="Hands kneading floury dough" />
+      <div>
+        <small>Bread classes · County Down</small>
+        <h1>Hands in the dough</h1>
+        <a class="jump" href="#enquire">Scale a dough ↓</a>
+      </div>
+    </section>
+    <aside>Family-run · Dromore · Artisan bread classes</aside>
+    <section id="enquire">
+      <h2>Scale a dough</h2>
+      <div class="planner">
+        <p>Practice mix for a simple yeast dough. Set the flour weight and water percentage by weight. This gives a starting ratio for home baking.</p>
+        <label>Flour (g)<input type="number" min="1" max="10000" step="1" required value="500"></label>
+        <label>Hydration (%)<input type="number" min="1" max="100" step="0.1" required value="65"></label>
+        <output aria-live="polite"></output>
+        <a class="jump" href={business.href}>Call {business.contact}</a>
+      </div>
+    </section>
+    <section id="about">
+      <img src="/media/concepts/krazi-baker/detail.webp" srcset="/media/concepts/krazi-baker/detail-640.webp 640w, /media/concepts/krazi-baker/detail.webp 1254w" sizes="(max-width: 900px) 100vw, 55vw" width="1254" height="611" loading="lazy" alt="A loaf broken open on linen" />
+      <div>
+        <small>Dromore · County Down</small>
+        <h2>Bake with Mark</h2>
+        <p>I’m Mark Douglas, the Krazi Baker. Join me for an artisan bread class. If you’re choosing a class for someone else, give me a ring to talk through the options.</p>
+        <a href={business.website}>Book a baking class ↗</a>
+      </div>
+    </section>
+    <div class="contact">
+      <strong>{business.name}</strong>
+      <span>{business.address}, {business.town}</span>
+      <a href={business.href}>{business.contact}</a>
+    </div>
+  </main>
+  <footer>AI-generated illustrations. Actual people, places and products may differ.</footer>
+</ConceptLayout>
+<script>
+  const tool = document.querySelector<HTMLElement>("#enquire")!;
+  const inputs = Array.from(tool.querySelectorAll("input"));
+  function calculate(values: string[]) {
+    const [flour, hydration] = values.map(Number); return Math.round(flour*hydration/100)+" g water · "+ +(flour*.02).toFixed(1)+" g salt · "+ +(flour*.01).toFixed(1)+" g instant yeast."
+  }
+  function update() {
+    tool.querySelector("output")!.value = inputs.every(input => input.validity.valid)
+      ? calculate(inputs.map(input => input.value))
+      : "Check the values above.";
+  }
+  tool.addEventListener("input", update);
+  update();
+</script>

@@ -1,0 +1,61 @@
+---
+import ConceptLayout from "../_shell/ConceptLayout.astro";
+import { business } from "./content";
+import "@fontsource-variable/manrope";
+import "./styles.css";
+---
+<ConceptLayout title="Bridge Books | Dromore" slug="bridge-books" bodyClass="concept-page studio-rails bridge-books-page" businessName={business.name} town={business.town}
+  bannerNote="AI-generated illustrations only.">
+  <header>
+    <a class="brand" href="#top">{business.name}</a>
+    <a href={business.href}>{business.contact}</a>
+  </header>
+  <main id="top">
+    <section class="hero">
+      <img src="/media/concepts/bridge-books/hero.webp" srcset="/media/concepts/bridge-books/hero-640.webp 640w, /media/concepts/bridge-books/hero.webp 1254w" sizes="(max-width: 900px) 100vw, 55vw" width="1254" height="611" loading="eager" alt="An open book on a colourful stack" />
+      <div>
+        <small>Independent bookseller · Dromore</small>
+        <h1>One more chapter.</h1>
+        <a class="jump" href="#enquire">Browse the shelves ↓</a>
+      </div>
+    </section>
+    <section id="enquire">
+      <h2>In the mood for…</h2>
+      <div class="planner">
+        <div class="choices">
+          {business.options.map(({label}, index) => <button type="button" aria-pressed={index === 0 ? "true" : "false"}>{label}</button>)}
+        </div>
+        <div aria-live="polite">
+          {business.options.map(({copy,action,url}, index) => <div data-result hidden={index !== 0}>
+            <p>{copy}</p>
+            <a class="jump" href={url}>{action} ↗</a>
+          </div>)}
+        </div>
+      </div>
+    </section>
+    <section id="about">
+      <img src="/media/concepts/bridge-books/detail.webp" srcset="/media/concepts/bridge-books/detail-640.webp 640w, /media/concepts/bridge-books/detail.webp 1254w" sizes="(max-width: 900px) 100vw, 55vw" width="1254" height="611" loading="lazy" alt="Shelves in a bookshop" />
+      <div>
+        <small>Dromore · County Down</small>
+        <h2>Hello, I’m Lesley.</h2>
+        <p>I’ve been selling books in Dromore since 1995. Come in with the name of the last book you loved and we’ll find something for the pile beside your bed.</p>
+        <a href={business.website}>Visit the bookshop ↗</a>
+      </div>
+    </section>
+    <aside>Tuesday–Saturday 10am–5pm · Closed Sunday and Monday</aside>
+    <div class="contact">
+      <strong>{business.name}</strong>
+      <span>{business.address}, {business.town}</span>
+      <a href={business.href}>{business.contact}</a>
+    </div>
+  </main>
+  <footer>AI-generated illustrations. Actual people, places and products may differ.</footer>
+</ConceptLayout>
+<script>
+  const buttons = document.querySelectorAll<HTMLButtonElement>(".choices button");
+  const panels = document.querySelectorAll<HTMLElement>("[data-result]");
+  buttons.forEach((button, index) => button.addEventListener("click", () => {
+    buttons.forEach((item, n) => item.setAttribute("aria-pressed", String(index === n)));
+    panels.forEach((panel, n) => panel.hidden = index !== n);
+  }));
+</script>

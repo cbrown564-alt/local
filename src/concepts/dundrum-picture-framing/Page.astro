@@ -1,0 +1,75 @@
+---
+import ConceptLayout from "../_shell/ConceptLayout.astro";
+import { business } from "./content";
+import "./styles.css";
+---
+<ConceptLayout title="Dundrum Picture Framing | Dundrum" slug="dundrum-picture-framing" bodyClass="concept-page studio-rails dundrum-picture-framing-page" businessName={business.name} town={business.town}
+  bannerNote="AI-generated illustrations only.">
+  <header>
+    <a class="brand" href="#top">{business.name}</a>
+    <a href={business.href}>{business.contact}</a>
+  </header>
+  <main id="top">
+    <section class="hero">
+      <img src="/media/concepts/dundrum-picture-framing/hero.webp" srcset="/media/concepts/dundrum-picture-framing/hero-640.webp 640w, /media/concepts/dundrum-picture-framing/hero.webp 1254w" sizes="(max-width: 900px) 100vw, 55vw" width="1254" height="611" loading="eager" alt="A coastal print in pale oak" />
+      <div>
+        <small>Custom framing on Main Street</small>
+        <h1>Frame the view.</h1>
+        <a class="jump" href="#enquire">Size your mount ↓</a>
+      </div>
+    </section>
+    <aside>Mon–Fri 10–5 · Sat 10–1.30</aside>
+    <section id="about">
+      <img src="/media/concepts/dundrum-picture-framing/detail.webp" srcset="/media/concepts/dundrum-picture-framing/detail-640.webp 640w, /media/concepts/dundrum-picture-framing/detail.webp 1254w" sizes="(max-width: 900px) 100vw, 55vw" width="1254" height="611" loading="lazy" alt="Wooden frame corners on a workbench" />
+      <div>
+        <small>Dundrum · County Down</small>
+        <h2>From paper to wall</h2>
+        <p>Bring in a print for mounting, a canvas for stretching or a shirt you want to keep on display. For a damaged picture, call first to discuss restoration.</p>
+        <a href={business.website}>Framing services ↗</a>
+      </div>
+    </section>
+    <section id="enquire">
+      <div>
+        <h2>Size your mount</h2>
+        <svg width="100%" height="260" viewBox="0 0 40 50" aria-hidden="true">
+          <rect width="100%" height="100%" fill="white" />
+          <rect data-opening x="5" y="5" width="30" height="40" fill="var(--ink)" />
+        </svg>
+      </div>
+      <div class="planner">
+        <p>Allow an even border around the visible opening. Measurements in cm, excluding the frame.</p>
+        <label>Opening width<input type="number" min="1" max="500" step="0.1" required value="30"></label>
+        <label>Opening height<input type="number" min="1" max="500" step="0.1" required value="40"></label>
+        <label>Border on each side<input type="number" min="0" max="500" step="0.1" required value="5"></label>
+        <output aria-live="polite"></output>
+        <a class="jump" href={business.href}>Call {business.contact}</a>
+      </div>
+    </section>
+    <div class="contact">
+      <strong>{business.name}</strong>
+      <span>{business.address}, {business.town}</span>
+      <a href={business.href}>{business.contact}</a>
+    </div>
+  </main>
+  <footer>AI-generated illustrations. Actual people, places and products may differ.</footer>
+</ConceptLayout>
+<script>
+  const tool = document.querySelector<HTMLElement>("#enquire")!;
+  const inputs = Array.from(tool.querySelectorAll("input"));
+  function calculate(values: string[]) {
+    const [w,h,b] = values.map(Number);
+    tool.querySelector("svg")!.setAttribute("viewBox", [0,0,w+2*b,h+2*b].join(" "));
+    const opening = tool.querySelector("[data-opening]")!;
+    for (const [key,value] of Object.entries({ x:b, y:b, width:w, height:h })) {
+      opening.setAttribute(key, String(value));
+    }
+    return "Mount size "+ +(w+2*b).toFixed(1)+" × "+ +(h+2*b).toFixed(1)+" cm. Confirm the overlap with us before cutting."
+  }
+  function update() {
+    tool.querySelector("output")!.value = inputs.every(input => input.validity.valid)
+      ? calculate(inputs.map(input => input.value))
+      : "Check the values above.";
+  }
+  tool.addEventListener("input", update);
+  update();
+</script>

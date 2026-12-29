@@ -1,0 +1,62 @@
+---
+import ConceptLayout from "../_shell/ConceptLayout.astro";
+import { business } from "./content";
+import "./styles.css";
+---
+<ConceptLayout title="Weir Farms | Rathfriland" slug="weir-farms" bodyClass="concept-page studio-rails weir-farms-page" businessName={business.name} town={business.town}
+  bannerNote="AI-generated illustrations only.">
+  <header>
+    <a href="#about">Our herd</a>
+    <a class="brand" href="#top">{business.name}</a>
+    <a href={business.href}>{business.contact}</a>
+  </header>
+  <main id="top">
+    <section class="hero">
+      <img src="/media/concepts/weir-farms/hero.webp" srcset="/media/concepts/weir-farms/hero-640.webp 640w, /media/concepts/weir-farms/hero.webp 1254w" sizes="(max-width: 900px) 100vw, 100vw" width="1254" height="611" loading="eager" alt="Bottle of milk overlooking fields" />
+      <div>
+        <small>Rathfriland · County Down</small>
+        <h1>Milk from the farm</h1>
+        <a class="jump" href="#enquire">Check your visit ↓</a>
+      </div>
+    </section>
+    <section id="about">
+      <img src="/media/concepts/weir-farms/detail.webp" srcset="/media/concepts/weir-farms/detail-640.webp 640w, /media/concepts/weir-farms/detail.webp 1254w" sizes="(max-width: 900px) 100vw, 55vw" width="1254" height="611" loading="lazy" alt="A red and white cow at pasture" />
+      <div>
+        <small>Rathfriland · County Down</small>
+        <h2>Meet the herd</h2>
+        <p>Our red and white crossbred cows give us the milk we sell here on Hilltown Road. Our family has farmed for sixteen generations. Today you can come straight to us for dairy from the herd.</p>
+        <a href={business.website}>More about our farm ↗</a>
+      </div>
+    </section>
+    <aside>Milk vending · Every day from 6am to 10pm</aside>
+    <section id="enquire">
+      <h2>Check your visit</h2>
+      <div class="planner">
+        <p>Choose a local arrival time for the milk vending machines.</p>
+        <label>Arrival time in Rathfriland<input type="time" required value="17:00"></label>
+        <output aria-live="polite"></output>
+        <a class="jump" href={business.href}>Call {business.contact}</a>
+      </div>
+    </section>
+    <div class="contact">
+      <strong>{business.name}</strong>
+      <span>{business.address}, {business.town}</span>
+      <a href={business.href}>{business.contact}</a>
+    </div>
+  </main>
+  <footer>AI-generated illustrations. Actual people, places and products may differ.</footer>
+</ConceptLayout>
+<script>
+  const tool = document.querySelector<HTMLElement>("#enquire")!;
+  const inputs = Array.from(tool.querySelectorAll("input"));
+  function calculate(values: string[]) {
+    const t = values[0]; return t >= "06:00" && t < "22:00" ? "Within vending hours. The machines close at 10pm." : "Outside vending hours. Visit from 6am to 10pm daily."
+  }
+  function update() {
+    tool.querySelector("output")!.value = inputs.every(input => input.validity.valid)
+      ? calculate(inputs.map(input => input.value))
+      : "Check the values above.";
+  }
+  tool.addEventListener("input", update);
+  update();
+</script>

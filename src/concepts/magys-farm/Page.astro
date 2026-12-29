@@ -1,0 +1,61 @@
+---
+import ConceptLayout from "../_shell/ConceptLayout.astro";
+import { business } from "./content";
+import "@fontsource-variable/antonio";
+import "./styles.css";
+---
+<ConceptLayout title="Magy’s Farm | Dromara" slug="magys-farm" bodyClass="concept-page studio-rails magys-farm-page" businessName={business.name} town={business.town}
+  bannerNote="AI-generated illustrations only.">
+  <header>
+    <a class="brand" href="#top">{business.name}</a>
+    <a href="#enquire">Plan a night</a>
+  </header>
+  <main id="top">
+    <section class="hero">
+      <img src="/media/concepts/magys-farm/hero.webp" srcset="/media/concepts/magys-farm/hero-640.webp 640w, /media/concepts/magys-farm/hero.webp 1254w" sizes="(max-width: 900px) 100vw, 55vw" width="1254" height="611" loading="eager" alt="A saxophone caught in amber light" />
+      <div>
+        <small>Live in the Dromara Hills</small>
+        <h1>Jazz in a barn.</h1>
+        <a class="jump" href="#enquire">Plan a night ↓</a>
+      </div>
+    </section>
+    <section id="about">
+      <img src="/media/concepts/magys-farm/detail.webp" srcset="/media/concepts/magys-farm/detail-640.webp 640w, /media/concepts/magys-farm/detail.webp 1254w" sizes="(max-width: 900px) 100vw, 55vw" width="1254" height="611" loading="lazy" alt="Piano keys in a dim room" />
+      <div>
+        <small>Dromara · County Down</small>
+        <h2>Forty seats. One room.</h2>
+        <p>We’re Linley Hamilton and Maggie Doyle. Since 2019 we’ve welcomed musicians and listeners into the barn at our home in the Dromara Hills.</p>
+        <a href={business.website}>About the farm ↗</a>
+      </div>
+    </section>
+    <aside>Independent jazz · County Down · Est. 2019</aside>
+    <section id="enquire">
+      <h2>The listening room</h2>
+      <div class="planner">
+        <div class="choices">
+          {business.options.map(({label}, index) => <button type="button" aria-pressed={index === 0 ? "true" : "false"}>{label}</button>)}
+        </div>
+        <div aria-live="polite">
+          {business.options.map(({copy,action,url}, index) => <div data-result hidden={index !== 0}>
+            <p>{copy}</p>
+            <a class="jump" href={url}>{action} ↗</a>
+          </div>)}
+        </div>
+      </div>
+    </section>
+    <div class="contact">
+      <strong>{business.name}</strong>
+      <span>{business.address}, {business.town}</span>
+      <a href={business.href}>{business.contact}</a>
+    </div>
+  </main>
+  <footer>AI-generated illustrations. Actual people, places and products may differ.</footer>
+</ConceptLayout>
+<script>
+  const buttons = document.querySelectorAll<HTMLButtonElement>(".choices button");
+  const panels = document.querySelectorAll<HTMLElement>("[data-result]");
+  buttons.forEach((button, index) => button.addEventListener("click", () => {
+    buttons.forEach((item, n) => item.setAttribute("aria-pressed", String(index === n)));
+    panels.forEach((panel, n) => panel.hidden = index !== n);
+  }));
+</script>

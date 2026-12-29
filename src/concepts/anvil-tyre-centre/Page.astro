@@ -1,0 +1,63 @@
+---
+import ConceptLayout from "../_shell/ConceptLayout.astro";
+import { business } from "./content";
+import "@fontsource-variable/antonio";
+import "./styles.css";
+---
+<ConceptLayout title="Anvil Tyre Centre | Dromore" slug="anvil-tyre-centre" bodyClass="concept-page studio-rails anvil-tyre-centre-page" businessName={business.name} town={business.town}
+  bannerNote="AI-generated illustrations only.">
+  <header>
+    <a class="brand" href="#top">{business.name}</a>
+    <a href="#about">Workshop</a>
+    <a href={business.href}>{business.contact}</a>
+  </header>
+  <main id="top">
+    <section class="hero">
+      <img src="/media/concepts/anvil-tyre-centre/hero.webp" srcset="/media/concepts/anvil-tyre-centre/hero-640.webp 640w, /media/concepts/anvil-tyre-centre/hero.webp 1254w" sizes="(max-width: 900px) 100vw, 100vw" width="1254" height="611" loading="eager" alt="Close view of a tyre tread" />
+      <div>
+        <small>Cars · Trucks · Agriculture</small>
+        <h1>Tyres fitted in Dromore</h1>
+        <a class="jump" href="#enquire">Read your tyre size ↓</a>
+      </div>
+    </section>
+    <section id="enquire">
+      <h2>Read your tyre size</h2>
+      <div class="planner">
+        <p>Look for a code like 205/55 R16 on your car tyre.</p>
+        <label>Size on the sidewall<input required value="205/55 R16" maxlength="20"></label>
+        <output aria-live="polite"></output>
+        <a class="jump" href={business.href}>Call {business.contact}</a>
+      </div>
+    </section>
+    <section id="about">
+      <img src="/media/concepts/anvil-tyre-centre/detail.webp" srcset="/media/concepts/anvil-tyre-centre/detail-640.webp 640w, /media/concepts/anvil-tyre-centre/detail.webp 1254w" sizes="(max-width: 900px) 100vw, 55vw" width="1254" height="611" loading="lazy" alt="Mechanic working on a wheel" />
+      <div>
+        <small>Dromore · County Down</small>
+        <h2>More than a tyre change</h2>
+        <p>Ask us about puncture repairs, tyre pressure sensors and laser wheel alignment. We also check brakes, suspension and batteries.</p>
+        <a href={business.website}>All services ↗</a>
+      </div>
+    </section>
+    <aside>Mon–Fri 8.30–5  /  Sat 8.30–12</aside>
+    <div class="contact">
+      <strong>{business.name}</strong>
+      <span>{business.address}, {business.town}</span>
+      <a href={business.href}>{business.contact}</a>
+    </div>
+  </main>
+  <footer>AI-generated illustrations. Actual people, places and products may differ.</footer>
+</ConceptLayout>
+<script>
+  const tool = document.querySelector<HTMLElement>("#enquire")!;
+  const inputs = Array.from(tool.querySelectorAll("input"));
+  function calculate(values: string[]) {
+    const parts = values[0].trim().match(/^(\d{3})\s*\/\s*(\d{2})\s*R\s*(\d{2})$/i); return parts ? parts[1]+" mm wide · "+parts[2]+"% profile · "+parts[3]+" inch rim. Have the load and speed ratings ready when you call for a price." : "Enter the width, profile and rim in the format 205/55 R16."
+  }
+  function update() {
+    tool.querySelector("output")!.value = inputs.every(input => input.validity.valid)
+      ? calculate(inputs.map(input => input.value))
+      : "Check the values above.";
+  }
+  tool.addEventListener("input", update);
+  update();
+</script>

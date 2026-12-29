@@ -1,0 +1,62 @@
+---
+import ConceptLayout from "../_shell/ConceptLayout.astro";
+import { business } from "./content";
+import "@fontsource/yeseva-one/latin-400.css";
+import "./styles.css";
+---
+<ConceptLayout title="Grahams Bakery | Dromore" slug="grahams-bakery" bodyClass="concept-page studio-rails grahams-bakery-page" businessName={business.name} town={business.town}
+  bannerNote="AI-generated illustrations only.">
+  <header>
+    <a class="brand" href="#top">{business.name}</a>
+    <a href="#about">Our range</a>
+    <a href="#enquire">Pick a biscuit</a>
+  </header>
+  <main id="top">
+    <section class="hero">
+      <img src="/media/concepts/grahams-bakery/hero.webp" srcset="/media/concepts/grahams-bakery/hero-640.webp 640w, /media/concepts/grahams-bakery/hero.webp 1254w" sizes="(max-width: 900px) 100vw, 55vw" width="1254" height="611" loading="eager" alt="Shortbread biscuits and golden crumbs" />
+      <div>
+        <small>Irish biscuits · Dromore</small>
+        <h1>Put the kettle on.</h1>
+        <a class="jump" href="#enquire">Pick a biscuit ↓</a>
+      </div>
+    </section>
+    <aside>Irish shortbread   ✦   Chocolate ginger   ✦   Irish oat</aside>
+    <section id="enquire">
+      <h2>What’s your taste?</h2>
+      <div class="planner">
+        <div class="choices">
+          {business.options.map(({label}, index) => <button type="button" aria-pressed={index === 0 ? "true" : "false"}>{label}</button>)}
+        </div>
+        <div aria-live="polite">
+          {business.options.map(({copy,action,url}, index) => <div data-result hidden={index !== 0}>
+            <p>{copy}</p>
+            <a class="jump" href={url}>{action} ↗</a>
+          </div>)}
+        </div>
+      </div>
+    </section>
+    <section id="about">
+      <img src="/media/concepts/grahams-bakery/detail.webp" srcset="/media/concepts/grahams-bakery/detail-640.webp 640w, /media/concepts/grahams-bakery/detail.webp 1254w" sizes="(max-width: 900px) 100vw, 55vw" width="1254" height="611" loading="lazy" alt="Chocolate ginger biscuits and tea" />
+      <div>
+        <small>Dromore · County Down</small>
+        <h2>A tin worth sharing</h2>
+        <p>Try the buttery crumb of Irish shortbread or the bite of chocolate ginger. For a little fruit with your oats, look for our oats and cranberry biscuits.</p>
+        <a href={business.website}>Explore our range ↗</a>
+      </div>
+    </section>
+    <div class="contact">
+      <strong>{business.name}</strong>
+      <span>{business.address}, {business.town}</span>
+      <a href={business.href}>{business.contact}</a>
+    </div>
+  </main>
+  <footer>AI-generated illustrations. Actual people, places and products may differ.</footer>
+</ConceptLayout>
+<script>
+  const buttons = document.querySelectorAll<HTMLButtonElement>(".choices button");
+  const panels = document.querySelectorAll<HTMLElement>("[data-result]");
+  buttons.forEach((button, index) => button.addEventListener("click", () => {
+    buttons.forEach((item, n) => item.setAttribute("aria-pressed", String(index === n)));
+    panels.forEach((panel, n) => panel.hidden = index !== n);
+  }));
+</script>

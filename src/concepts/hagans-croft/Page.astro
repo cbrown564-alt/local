@@ -1,0 +1,61 @@
+---
+import ConceptLayout from "../_shell/ConceptLayout.astro";
+import { business } from "./content";
+import "./styles.css";
+---
+<ConceptLayout title="Hagans Croft Equestrian | Ballynahinch" slug="hagans-croft" bodyClass="concept-page studio-rails hagans-croft-page" businessName={business.name} town={business.town}
+  bannerNote="AI-generated illustrations only.">
+  <header>
+    <a href="#about">Our farm</a>
+    <a class="brand" href="#top">{business.name}</a>
+    <a href="#enquire">Find your event</a>
+  </header>
+  <main id="top">
+    <section class="hero">
+      <img src="/media/concepts/hagans-croft/hero.webp" srcset="/media/concepts/hagans-croft/hero-640.webp 640w, /media/concepts/hagans-croft/hero.webp 1254w" sizes="(max-width: 900px) 100vw, 100vw" width="1254" height="611" loading="eager" alt="Bay horse in evening light" />
+      <div>
+        <small>County Down · Equestrian events</small>
+        <h1>Ride at Hagans Croft</h1>
+        <a class="jump" href="#enquire">Find your event ↓</a>
+      </div>
+    </section>
+    <section id="enquire">
+      <h2>Competition desk</h2>
+      <div class="planner">
+        <div class="choices">
+          {business.options.map(({label}, index) => <button type="button" aria-pressed={index === 0 ? "true" : "false"}>{label}</button>)}
+        </div>
+        <div aria-live="polite">
+          {business.options.map(({copy,action,url}, index) => <div data-result hidden={index !== 0}>
+            <p>{copy}</p>
+            <a class="jump" href={url}>{action} ↗</a>
+          </div>)}
+        </div>
+      </div>
+    </section>
+    <aside>Arena hire   /   Livery   /   Competitions</aside>
+    <section id="about">
+      <img src="/media/concepts/hagans-croft/detail.webp" srcset="/media/concepts/hagans-croft/detail-640.webp 640w, /media/concepts/hagans-croft/detail.webp 1254w" sizes="(max-width: 900px) 100vw, 55vw" width="1254" height="611" loading="lazy" alt="Rails in an outdoor arena" />
+      <div>
+        <small>Ballynahinch · County Down</small>
+        <h2>Beyond show day</h2>
+        <p>Our 47-acre family farm is home to more than competitions. Ask about arena hire for your next schooling session or talk to us about livery.</p>
+        <a href={business.website}>Facilities and hire ↗</a>
+      </div>
+    </section>
+    <div class="contact">
+      <strong>{business.name}</strong>
+      <span>{business.address}, {business.town}</span>
+      <a href={business.href}>{business.contact}</a>
+    </div>
+  </main>
+  <footer>AI-generated illustrations. Actual people, places and products may differ.</footer>
+</ConceptLayout>
+<script>
+  const buttons = document.querySelectorAll<HTMLButtonElement>(".choices button");
+  const panels = document.querySelectorAll<HTMLElement>("[data-result]");
+  buttons.forEach((button, index) => button.addEventListener("click", () => {
+    buttons.forEach((item, n) => item.setAttribute("aria-pressed", String(index === n)));
+    panels.forEach((panel, n) => panel.hidden = index !== n);
+  }));
+</script>
