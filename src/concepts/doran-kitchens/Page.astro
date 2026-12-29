@@ -1,0 +1,104 @@
+---
+import ConceptLayout from "../_shell/ConceptLayout.astro";
+import { business } from "./content";
+import "./styles.css";
+---
+<ConceptLayout title="Doran Kitchens | Kitchens & home · Newry" slug="doran-kitchens" bodyClass="concept-page studio-rails doran-kitchens-page" businessName={business.name} town={business.town}
+   fontHref="https://fonts.googleapis.com/css2?family=Marcellus&display=swap"
+   bannerNote="AI-generated scenes for illustration only. They do not show the actual premises, products or work of Doran Kitchens.">
+  <header>
+    <a class="brand" href="#top"> Doran Kitchens</a>
+    <nav>
+      <a href="#about">Showroom</a>
+      <a href={business.phoneHref}>{business.phone}</a>
+    </nav>
+  </header>
+  <main id="top">
+    <section class="hero">
+      <img src="/media/concepts/doran-kitchens/hero.jpg" srcset="/media/concepts/doran-kitchens/hero-640.webp 640w, /media/concepts/doran-kitchens/hero-1200.webp 1200w, /media/concepts/doran-kitchens/hero.jpg 1254w" sizes="(max-width: 740px) 100vw, 100vw" alt="Sun on an oak kitchen island" width="1254" height="587" loading="eager" />
+      <div>
+        <small>Kitchens & home</small>
+        <h1>Room to gather.</h1>
+        <a class="jump" href="#enquire">Plan a consultation ↘</a>
+      </div>
+    </section>
+    <section id="about">
+      <img src="/media/concepts/doran-kitchens/detail.jpg" srcset="/media/concepts/doran-kitchens/detail-640.webp 640w, /media/concepts/doran-kitchens/detail-1200.webp 1200w, /media/concepts/doran-kitchens/detail.jpg 1254w" sizes="(max-width: 740px) 100vw, 50vw" alt="Brass cup pull on painted timber" width="1254" height="587" loading="lazy" />
+      <div>
+        <small>Newry</small>
+        <h2>Before we meet</h2>
+        <p>Where does everyone end up when the kettle goes on? Start with the way you use your kitchen and bring a rough floor plan to our showroom. Visits are by appointment.</p>
+      </div>
+    </section>
+    <aside>Showroom visits by appointment only</aside>
+    <section id="enquire">
+      <h2>Plan a consultation</h2>
+      <div class="planner">
+        <label>Your priorities<select>
+            <option>More worktop</option>
+            <option>Eating together</option>
+            <option>Better storage</option>
+          </select>
+        </label>
+        <label>Where are you starting?<select>
+            <option>Existing kitchen</option>
+            <option>New build</option>
+          </select>
+        </label>
+        <output aria-live="polite"></output>
+        <button class="draft" type="button" hidden>Prepare my brief</button>
+        <a class="jump" id="destination" href="https://www.dorankitchens.com/contact/">Request an appointment ↗</a>
+      </div>
+    </section>
+    <section class="contact">
+      <strong>Doran Kitchens</strong>
+      <a href={"https://www.google.com/maps/search/?api=1&query="+encodeURIComponent(business.address)}>62 Dromintee Road, Newry ↗</a>
+      <a href={business.phoneHref}>{business.phone}</a>
+      <a href={business.website}>More information ↗</a>
+    </section>
+  </main>
+  <footer>AI-generated illustrations · Scenes and details are illustrative only.</footer>
+</ConceptLayout>
+<script>
+  const planner = document.querySelector<HTMLElement>(".doran-kitchens-page .planner")!;
+  const controls = Array.from(
+    planner.querySelectorAll<HTMLSelectElement>("select"),
+  );
+  const [a, b] = controls;
+  function result() {
+    if (controls.some((c) => !c.validity.valid)) return "Check the measurements or quantities above.";
+    return (
+      [
+        "Mark out the counter space you need beside the hob.",
+        "Count seats and allow room to pull each chair back.",
+        "List the three things you reach for every morning.",
+      ][a.selectedIndex] +
+      (b.selectedIndex ? " Bring your architect’s plans." : " Take photos of each wall.")
+    );
+  }
+  const draft = planner.querySelector<HTMLButtonElement>(".draft")!;
+  draft.hidden = false;
+  draft.addEventListener("click", () => {
+    const selections = controls.map((c) => c.closest("label")?.firstChild?.textContent + ": " + c.value);
+    const ev = new CustomEvent("mm:enquiry", {
+      cancelable: true,
+      detail: {
+        to: "info@dorankitchens.com",
+        subject: "Plan a consultation · Doran Kitchens",
+        body: [
+          "Hello Doran Kitchens,",
+          "",
+          "Could we arrange a showroom appointment to discuss these priorities?",
+          ...selections,
+        ].join("\n"),
+      },
+    });
+    window.dispatchEvent(ev);
+  });
+  function update() {
+    planner.querySelector("output")!.textContent = result();
+    draft.disabled = controls.some((c) => !c.validity.valid);
+  }
+  planner.addEventListener("input", update);
+  update();
+</script>

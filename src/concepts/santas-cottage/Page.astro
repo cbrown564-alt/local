@@ -1,0 +1,70 @@
+---
+import ConceptLayout from "../_shell/ConceptLayout.astro";
+import { business } from "./content";
+import "./styles.css";
+---
+<ConceptLayout title="Santa’s Cottage | County Down • BT34 5XX · Newry" slug="santas-cottage" bodyClass="concept-page studio-rails santas-cottage-page" businessName={business.name} town={business.town}
+   fontHref="https://fonts.googleapis.com/css2?family=Berkshire+Swash&display=swap"
+   bannerNote="AI-generated scenes for illustration only. They do not show the actual premises, products or work of Santa’s Cottage.">
+  <header><span aria-hidden="true">✧ ✧ ✧</span>
+    <a class="brand" href="#top">✧ Santa’s Cottage</a><span aria-hidden="true">✧ ✧ ✧</span>
+  </header>
+  <main id="top">
+    <section class="hero">
+      <img src="/media/concepts/santas-cottage/hero.jpg" srcset="/media/concepts/santas-cottage/hero-640.webp 640w, /media/concepts/santas-cottage/hero-1200.webp 1200w, /media/concepts/santas-cottage/hero.jpg 1254w" sizes="(max-width: 740px) 100vw, 100vw" alt="A snowy cottage lit from within" width="1254" height="587" loading="eager" />
+      <div>
+        <small>County Down • BT34 5XX</small>
+        <h1>A light in the snow.</h1>
+        <a class="jump" href="#enquire">Pack for your visit ↘</a>
+      </div>
+    </section>
+    <section id="about">
+      <img src="/media/concepts/santas-cottage/detail.jpg" srcset="/media/concepts/santas-cottage/detail-640.webp 640w, /media/concepts/santas-cottage/detail-1200.webp 1200w, /media/concepts/santas-cottage/detail.jpg 1254w" sizes="(max-width: 740px) 100vw, 50vw" alt="Letters tied with red ribbon beside the fire" width="1254" height="587" loading="lazy" />
+      <div>
+        <small>Newry</small>
+        <h2>Inside the cottage</h2>
+        <p>Look out for the lights along the way. Inside, you can explore the Great Hall, meet Santa’s helpers and discover his cosy cabin.</p>
+      </div>
+    </section>
+    <aside>Have a booking already? Check the arrival time in your confirmation.</aside>
+    <section id="enquire">
+      <h2>Pack for your visit</h2>
+      <div class="planner">
+        <label>
+          <input type="checkbox" checked/> Warm coats</label>
+        <label>
+          <input type="checkbox" /> Letter for Santa</label>
+        <label>
+          <input type="checkbox" /> Booking details</label>
+        <label>
+          <input type="checkbox" /> Comfortable shoes</label>
+        <output aria-live="polite"></output>
+        <a class="jump" id="destination" href="https://secure.santascottage.co.uk/">Check visit dates ↗</a>
+      </div>
+    </section>
+    <section class="contact">
+      <strong>Santa’s Cottage</strong>
+      <a href={"https://www.google.com/maps/search/?api=1&query="+encodeURIComponent(business.address)}>59 Sandbank Road, Newry ↗</a>
+      <a href={business.phoneHref}>{business.phone}</a>
+      <a href={business.website}>More information ↗</a>
+    </section>
+  </main>
+  <footer>AI-generated illustrations · Scenes and details are illustrative only.</footer>
+</ConceptLayout>
+<script>
+  const planner = document.querySelector<HTMLElement>(".santas-cottage-page .planner")!;
+  const controls = Array.from(
+    planner.querySelectorAll<HTMLInputElement>("input"),
+  );
+
+  function result() {
+    if (controls.some((c) => !c.validity.valid)) return "Check the measurements or quantities above.";
+    const left = controls.filter((c) => !c.checked).length;
+    return left ? left + " things left to pack" : "All packed for the cottage!";
+  }
+  function update() {
+    planner.querySelector("output")!.textContent = result();
+  }
+  planner.addEventListener("input", update);
+  update();
+</script>

@@ -1,0 +1,75 @@
+---
+import ConceptLayout from "../_shell/ConceptLayout.astro";
+import { business } from "./content";
+import "./styles.css";
+---
+<ConceptLayout title="Fairbairn Opticians | Independent opticians · Newry" slug="fairbairn-opticians" bodyClass="concept-page studio-rails fairbairn-opticians-page" businessName={business.name} town={business.town}
+   fontHref="https://fonts.googleapis.com/css2?family=Manrope&display=swap"
+   bannerNote="AI-generated scenes for illustration only. They do not show the actual premises, products or work of Fairbairn Opticians.">
+  <header><span class="tag">Newry</span>
+    <a class="brand" href="#top"> Fairbairn Opticians</a>
+    <a href={business.phoneHref}>{business.phone}</a>
+  </header>
+  <main id="top">
+    <section class="hero">
+      <img src="/media/concepts/fairbairn-opticians/hero.jpg" srcset="/media/concepts/fairbairn-opticians/hero-640.webp 640w, /media/concepts/fairbairn-opticians/hero-1200.webp 1200w, /media/concepts/fairbairn-opticians/hero.jpg 1254w" sizes="(max-width: 740px) 100vw, 100vw" alt="Tortoiseshell glasses in sunlight" width="1254" height="587" loading="eager" />
+      <div>
+        <small>Independent opticians</small>
+        <h1>A closer look.</h1>
+        <a class="jump" href="#enquire">Find a service ↘</a>
+      </div>
+    </section>
+    <aside>For urgent eye concerns, call the practice directly.</aside>
+    <section id="enquire">
+      <h2>Find a service</h2>
+      <div class="planner">
+        <label>What brings you in?<select>
+            <option>A routine check</option>
+            <option>Choosing frames</option>
+            <option>Trying lenses</option>
+            <option>Hearing</option>
+          </select>
+        </label>
+        <output aria-live="polite"></output>
+        <a class="jump" id="destination" href="https://fairbairnopticians.mysight.uk/">Book an appointment ↗</a>
+      </div>
+    </section>
+    <section id="about">
+      <img src="/media/concepts/fairbairn-opticians/detail.jpg" srcset="/media/concepts/fairbairn-opticians/detail-640.webp 640w, /media/concepts/fairbairn-opticians/detail-1200.webp 1200w, /media/concepts/fairbairn-opticians/detail.jpg 1254w" sizes="(max-width: 740px) 100vw, 50vw" alt="Optical trial lenses" width="1254" height="587" loading="lazy" />
+      <div>
+        <small>Newry</small>
+        <h2>Your appointment</h2>
+        <p>Bring your current glasses and a note of the distances you work at. The view from your desk can tell us as much about your day as the view from the driver’s seat.</p>
+      </div>
+    </section>
+    <section class="contact">
+      <strong>Fairbairn Opticians</strong>
+      <a href={"https://www.google.com/maps/search/?api=1&query="+encodeURIComponent(business.address)}>6 Sugar Island, Newry ↗</a>
+      <a href={business.phoneHref}>{business.phone}</a>
+      <a href={business.website}>More information ↗</a>
+    </section>
+  </main>
+  <footer>AI-generated illustrations · Scenes and details are illustrative only.</footer>
+</ConceptLayout>
+<script>
+  const planner = document.querySelector<HTMLElement>(".fairbairn-opticians-page .planner")!;
+  const controls = Array.from(
+    planner.querySelectorAll<HTMLSelectElement>("select"),
+  );
+  const [a] = controls;
+  function result() {
+    if (controls.some((c) => !c.validity.valid)) return "Check the measurements or quantities above.";
+    const choices = [
+      "Ask about an enhanced eye exam and our OCT and Optomap scans.",
+      "Book eyewear styling and bring a pair you like wearing.",
+      "Ask the Newry team about contact lenses and bring your current prescription.",
+      "Ask about our hearing care services when you call.",
+    ];
+    return choices[a.selectedIndex];
+  }
+  function update() {
+    planner.querySelector("output")!.textContent = result();
+  }
+  planner.addEventListener("input", update);
+  update();
+</script>

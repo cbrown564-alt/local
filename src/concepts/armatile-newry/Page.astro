@@ -1,0 +1,101 @@
+---
+import ConceptLayout from "../_shell/ConceptLayout.astro";
+import { business } from "./content";
+import "./styles.css";
+---
+<ConceptLayout title="Armatile | Newry showroom · Newry" slug="armatile-newry" bodyClass="concept-page studio-rails armatile-newry-page" businessName={business.name} town={business.town}
+   fontHref="https://fonts.googleapis.com/css2?family=Space+Grotesk&display=swap"
+   bannerNote="AI-generated scenes for illustration only. They do not show the actual premises, products or work of Armatile.">
+  <header>
+    <a class="brand" href="#top"> Armatile</a><span class="tag">Newry</span>
+    <a href={business.phoneHref}>{business.phone}</a>
+  </header>
+  <main id="top">
+    <section class="hero">
+      <img src="/media/concepts/armatile-newry/hero.jpg" srcset="/media/concepts/armatile-newry/hero-640.webp 640w, /media/concepts/armatile-newry/hero-1200.webp 1200w, /media/concepts/armatile-newry/hero.jpg 1254w" sizes="(max-width: 740px) 100vw, 100vw" alt="Warm glazed bathroom tiles beside a basin" width="1254" height="587" loading="eager" />
+      <div>
+        <small>Newry showroom</small>
+        <h1>Tile by tile.</h1>
+        <a class="jump" href="#enquire">Measure a surface ↘</a>
+      </div>
+    </section>
+    <aside>For one rectangular wall or floor. Allow more for intricate patterns.</aside>
+    <section id="enquire">
+      <h2>Measure a surface</h2>
+      <div class="planner">
+        <label>Length (m)<input type="number" value="3" min="0.01" max="100" step="0.01" required />
+        </label>
+        <label>Width (m)<input type="number" value="2" min="0.01" max="100" step="0.01" required />
+        </label>
+        <label>Extra for cuts<select>
+            <option>10%</option>
+            <option>15%</option>
+            <option>20%</option>
+          </select>
+        </label>
+        <output aria-live="polite"></output>
+        <button class="draft" type="button" hidden>Draft a tile enquiry</button>
+        <a class="jump" id="destination" href="https://www.armatile.com/newry-showroom">Newry showroom hours ↗</a>
+      </div>
+    </section>
+    <section id="about">
+      <img src="/media/concepts/armatile-newry/detail.jpg" srcset="/media/concepts/armatile-newry/detail-640.webp 640w, /media/concepts/armatile-newry/detail-1200.webp 1200w, /media/concepts/armatile-newry/detail.jpg 1254w" sizes="(max-width: 740px) 100vw, 50vw" alt="Patterned Victorian-style tile samples" width="1254" height="587" loading="lazy" />
+      <div>
+        <small>Newry</small>
+        <h2>Bring to the showroom</h2>
+        <p>Bring your dimensions, a photo in daylight and a sample of anything staying in the room. Our Newry team works with homeowners and tradespeople.</p>
+      </div>
+    </section>
+    <section class="contact">
+      <strong>Armatile</strong>
+      <a href={"https://www.google.com/maps/search/?api=1&query="+encodeURIComponent(business.address)}>Ballinacraig Way, Newry ↗</a>
+      <a href={business.phoneHref}>{business.phone}</a>
+      <a href={business.website}>More information ↗</a>
+    </section>
+  </main>
+  <footer>AI-generated illustrations · Scenes and details are illustrative only.</footer>
+</ConceptLayout>
+<script>
+  const planner = document.querySelector<HTMLElement>(".armatile-newry-page .planner")!;
+  const controls = Array.from(
+    planner.querySelectorAll<HTMLInputElement | HTMLSelectElement>("input,select"),
+  );
+  const [a, b, c] = controls;
+  function result() {
+    if (controls.some((c) => !c.validity.valid)) return "Check the measurements or quantities above.";
+    // Multiply integer centimetres so a rounding error cannot add 0.01 m².
+    const cm2 = Math.round(Number(a.value) * 100) * Math.round(Number(b.value) * 100);
+    return (
+      (cm2 / 10000).toFixed(2) +
+      " m² net · " +
+      (Math.ceil((cm2 * (100 + parseInt(c.value))) / 10000) / 100).toFixed(2) +
+      " m² including cuts. Check box coverage and layout with us."
+    );
+  }
+  const draft = planner.querySelector<HTMLButtonElement>(".draft")!;
+  draft.hidden = false;
+  draft.addEventListener("click", () => {
+    const selections = controls.map((c) => c.closest("label")?.firstChild?.textContent + ": " + c.value);
+    const ev = new CustomEvent("mm:enquiry", {
+      cancelable: true,
+      detail: {
+        to: "newry@armatile.com",
+        subject: "Measure a surface · Armatile",
+        body: [
+          "Hello Armatile,",
+          "",
+          "Could you help me work out how many boxes to order?",
+          ...selections,
+          result(),
+        ].join("\n"),
+      },
+    });
+    window.dispatchEvent(ev);
+  });
+  function update() {
+    planner.querySelector("output")!.textContent = result();
+    draft.disabled = controls.some((c) => !c.validity.valid);
+  }
+  planner.addEventListener("input", update);
+  update();
+</script>

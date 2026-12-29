@@ -1,0 +1,77 @@
+---
+import ConceptLayout from "../_shell/ConceptLayout.astro";
+import { business } from "./content";
+import "./styles.css";
+---
+<ConceptLayout title="CamperHire4U | Motorhome hire · Crossmaglen" slug="camperhire4u" bodyClass="concept-page studio-rails camperhire4u-page" businessName={business.name} town={business.town}
+   fontHref="https://fonts.googleapis.com/css2?family=Barlow+Condensed&display=swap"
+   bannerNote="AI-generated scenes for illustration only. They do not show the actual premises, products or work of CamperHire4U.">
+  <header>
+    <a class="brand" href="#top"> CamperHire4U</a>
+    <a class="jump" href="#enquire">Find a motorhome ↘</a>
+  </header>
+  <main id="top">
+    <section class="hero">
+      <img src="/media/concepts/camperhire4u/hero.jpg" srcset="/media/concepts/camperhire4u/hero-640.webp 640w, /media/concepts/camperhire4u/hero-1200.webp 1200w, /media/concepts/camperhire4u/hero.jpg 1254w" sizes="(max-width: 740px) 100vw, 100vw" alt="White motorhome above a coastal bay" width="1254" height="587" loading="eager" />
+      <div>
+        <small>Motorhome hire</small>
+        <h1>Go where the road bends.</h1>
+        <a class="jump" href="#enquire">Find a motorhome ↘</a>
+      </div>
+    </section>
+    <section id="enquire">
+      <h2>Find a motorhome</h2>
+      <div class="planner">
+        <label>People travelling<select>
+            <option>2</option>
+            <option>3</option>
+            <option>4</option>
+            <option>5</option>
+            <option>6</option>
+          </select>
+        </label>
+        <output aria-live="polite"></output>
+        <a class="jump" id="destination" href="https://camperhire4u.com/">Check availability ↗</a>
+      </div>
+    </section>
+    <section id="about">
+      <img src="/media/concepts/camperhire4u/detail.jpg" srcset="/media/concepts/camperhire4u/detail-640.webp 640w, /media/concepts/camperhire4u/detail-1200.webp 1200w, /media/concepts/camperhire4u/detail.jpg 1254w" sizes="(max-width: 740px) 100vw, 50vw" alt="Two mugs looking out to sea" width="1254" height="587" loading="lazy" />
+      <div>
+        <small>Crossmaglen</small>
+        <h2>On the road</h2>
+        <p>Collect and return your motorhome on Concession Road. Check your dates, seat belts and sleeping arrangements before you pick a favourite.</p>
+      </div>
+    </section>
+    <aside>Pick up and return in Crossmaglen</aside>
+    <section class="contact">
+      <strong>CamperHire4U</strong>
+      <a href={"https://www.google.com/maps/search/?api=1&query="+encodeURIComponent(business.address)}>48 Concession Road, Crossmaglen ↗</a>
+      <a href="https://camperhire4u.com/contact-us/">Contact us</a>
+      <a href={business.website}>More information ↗</a>
+    </section>
+  </main>
+  <footer>AI-generated illustrations · Scenes and details are illustrative only.</footer>
+</ConceptLayout>
+<script>
+  const planner = document.querySelector<HTMLElement>(".camperhire4u-page .planner")!;
+  const controls = Array.from(
+    planner.querySelectorAll<HTMLSelectElement>("select"),
+  );
+  const [a] = controls;
+  function result() {
+    if (controls.some((c) => !c.validity.valid)) return "Check the measurements or quantities above.";
+    const choices = [
+      "Senan · 2 berths. A compact choice for two.",
+      "Cormac or Caimin · 4 berths, with a bed to spare.",
+      "Ruadhán, Cormac or Caimin · 4 berths.",
+      "Ask about Laoch, Setanta or Éanna for five travellers.",
+      "Laoch, Setanta and Éanna offer up to 6 berths. Confirm the layout for six.",
+    ];
+    return choices[a.selectedIndex];
+  }
+  function update() {
+    planner.querySelector("output")!.textContent = result();
+  }
+  planner.addEventListener("input", update);
+  update();
+</script>

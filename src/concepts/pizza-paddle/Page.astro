@@ -1,0 +1,76 @@
+---
+import ConceptLayout from "../_shell/ConceptLayout.astro";
+import { business } from "./content";
+import "./styles.css";
+---
+<ConceptLayout title="Pizza Paddle | Greenbank • Newry · Newry" slug="pizza-paddle" bodyClass="concept-page studio-rails pizza-paddle-page" businessName={business.name} town={business.town}
+   fontHref="https://fonts.googleapis.com/css2?family=Archivo+Black&display=swap"
+   bannerNote="AI-generated scenes for illustration only. They do not show the actual premises, products or work of Pizza Paddle.">
+  <header>
+    <a class="brand" href="#top"> Pizza Paddle</a>
+    <a href={business.phoneHref}>{business.phone}</a>
+  </header>
+  <main id="top">
+    <section class="hero">
+      <img src="/media/concepts/pizza-paddle/hero.jpg" srcset="/media/concepts/pizza-paddle/hero-640.webp 640w, /media/concepts/pizza-paddle/hero-1200.webp 1200w, /media/concepts/pizza-paddle/hero.jpg 1254w" sizes="(max-width: 740px) 100vw, 100vw" alt="Pepperoni pizza on red checked paper" width="1254" height="587" loading="eager" />
+      <div>
+        <small>Greenbank • Newry</small>
+        <h1>Grab a slice!</h1>
+        <a class="jump" href="#enquire">Size up your order ↘</a>
+      </div>
+    </section>
+    <aside>Sun–Wed 5–9pm · Thu 4–9.30pm · Fri–Sat 3–9.30pm</aside>
+    <section id="enquire">
+      <h2>Size up your order</h2>
+      <div class="planner">
+        <label>Pizzas<input type="number" value="2" min="1" max="20" step="1" required />
+        </label>
+        <label>Diameter<select>
+            <option>10 inches</option>
+            <option>12 inches</option>
+          </select>
+        </label>
+        <label>People<input type="number" value="3" min="1" max="20" step="1" required />
+        </label>
+        <output aria-live="polite"></output>
+        <a class="jump" id="destination" href="https://pizzapaddle.touchtakeaway.net/menu">Order for collection ↗</a>
+      </div>
+    </section>
+    <section id="about">
+      <img src="/media/concepts/pizza-paddle/detail.jpg" srcset="/media/concepts/pizza-paddle/detail-640.webp 640w, /media/concepts/pizza-paddle/detail-1200.webp 1200w, /media/concepts/pizza-paddle/detail.jpg 1254w" sizes="(max-width: 740px) 100vw, 50vw" alt="Flour scattering over hand-stretched dough" width="1254" height="587" loading="lazy" />
+      <div>
+        <small>Newry</small>
+        <h2>From the oven</h2>
+        <p>Build your own pizza or pick from our 10 and 12 inch menus. Add chips, sides and sauces, then check the collection time on your order.</p>
+      </div>
+    </section>
+    <section class="contact">
+      <strong>Pizza Paddle</strong>
+      <a href={"https://www.google.com/maps/search/?api=1&query="+encodeURIComponent(business.address)}>Greenbank Service Area, Warrenpoint Road, Newry ↗</a>
+      <a href={business.phoneHref}>{business.phone}</a>
+      <a href={business.website}>More information ↗</a>
+    </section>
+  </main>
+  <footer>AI-generated illustrations · Scenes and details are illustrative only.</footer>
+</ConceptLayout>
+<script>
+  const planner = document.querySelector<HTMLElement>(".pizza-paddle-page .planner")!;
+  const controls = Array.from(
+    planner.querySelectorAll<HTMLInputElement | HTMLSelectElement>("input,select"),
+  );
+  const [a, b, c] = controls;
+  function result() {
+    if (controls.some((c) => !c.validity.valid)) return "Check the measurements or quantities above.";
+    const count = Number(a.value),
+      size = parseInt(b.value);
+    return (
+      ((count * size * size) / 100 / Number(c.value)).toFixed(2) +
+      " ten-inch pizzas per person by area. A 12-inch pizza gives you 44% more than a 10-inch."
+    );
+  }
+  function update() {
+    planner.querySelector("output")!.textContent = result();
+  }
+  planner.addEventListener("input", update);
+  update();
+</script>

@@ -505,6 +505,17 @@ export const conceptOgCards: Record<string, string> = {
   "treeple": "/media/og/treeple.jpg",
   "the-animal-physio-ni": "/media/og/the-animal-physio-ni.jpg",
   "susan-magee-millinery": "/media/og/susan-magee-millinery.jpg",
+  // NMDDC Wave 43 (10)
+  "cunninghams-flowers": "/media/og/cunninghams-flowers.jpg",
+  "doran-kitchens": "/media/og/doran-kitchens.jpg",
+  "fairbairn-opticians": "/media/og/fairbairn-opticians.jpg",
+  "santas-cottage": "/media/og/santas-cottage.jpg",
+  "camperhire4u": "/media/og/camperhire4u.jpg",
+  "armatile-newry": "/media/og/armatile-newry.jpg",
+  "hot-yoga-with-ella": "/media/og/hot-yoga-with-ella.jpg",
+  "derek-smyth-photography": "/media/og/derek-smyth-photography.jpg",
+  "pizza-paddle": "/media/og/pizza-paddle.jpg",
+  "bobby-hanna-kitchens": "/media/og/bobby-hanna-kitchens.jpg",
   // NMDDC Wave 42 (10)
   "lowden-guitars": "/media/og/lowden-guitars.jpg",
   "quarry-hill-church": "/media/og/quarry-hill-church.jpg",

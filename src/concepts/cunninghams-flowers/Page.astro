@@ -1,0 +1,100 @@
+---
+import ConceptLayout from "../_shell/ConceptLayout.astro";
+import { business } from "./content";
+import "./styles.css";
+---
+<ConceptLayout title="Cunninghams Fresh Flowers & Garden Centre | Fresh flowers & garden centre · Dundrum" slug="cunninghams-flowers" bodyClass="concept-page studio-rails cunninghams-flowers-page" businessName={business.name} town={business.town}
+   fontHref="https://fonts.googleapis.com/css2?family=Fraunces&display=swap"
+   bannerNote="AI-generated scenes for illustration only. They do not show the actual premises, products or work of Cunninghams.">
+  <header>
+    <a class="brand" href="#top">✿ Cunninghams</a>
+    <a href={business.phoneHref}>{business.phone}</a>
+  </header>
+  <main id="top">
+    <section class="hero">
+      <img src="/media/concepts/cunninghams-flowers/hero.jpg" srcset="/media/concepts/cunninghams-flowers/hero-640.webp 640w, /media/concepts/cunninghams-flowers/hero-1200.webp 1200w, /media/concepts/cunninghams-flowers/hero.jpg 1254w" sizes="(max-width: 740px) 100vw, 100vw" alt="Garden roses and dahlias against pink plaster" width="1254" height="587" loading="eager" />
+      <div>
+        <small>Fresh flowers & garden centre</small>
+        <h1>Say it with flowers.</h1>
+        <a class="jump" href="#enquire">Pick a palette ↘</a>
+      </div>
+    </section>
+    <aside>Ask about collection or delivery when you call.</aside>
+    <section id="enquire">
+      <h2>Pick a palette</h2>
+      <div class="planner">
+        <label>Colours<select>
+            <option>Soft pinks</option>
+            <option>Hot reds</option>
+            <option>Whites & greens</option>
+          </select>
+        </label>
+        <label>Occasion<select>
+            <option>A birthday</option>
+            <option>A thank you</option>
+            <option>Thinking of you</option>
+          </select>
+        </label>
+        <output aria-live="polite"></output>
+        <button class="draft" type="button" hidden>Prepare a call note</button>
+        <a class="jump" id="destination" href="https://www.facebook.com/CunninghamsFlowersDundrum/">Visit us on Facebook ↗</a>
+      </div>
+    </section>
+    <section id="about">
+      <img src="/media/concepts/cunninghams-flowers/detail.jpg" srcset="/media/concepts/cunninghams-flowers/detail-640.webp 640w, /media/concepts/cunninghams-flowers/detail-1200.webp 1200w, /media/concepts/cunninghams-flowers/detail.jpg 1254w" sizes="(max-width: 740px) 100vw, 50vw" alt="Twine and florist’s scissors beside cut stems" width="1254" height="587" loading="lazy" />
+      <div>
+        <small>Dundrum</small>
+        <h2>At the flower shop</h2>
+        <p>Think of their favourite colour, a corner of the house or the flowers they grow. Give us a call and we’ll talk you through what’s fresh.</p>
+      </div>
+    </section>
+    <section class="contact">
+      <strong>{business.name}</strong>
+      <a href={"https://www.google.com/maps/search/?api=1&query="+encodeURIComponent(business.address)}>8 Old Road, Dundrum ↗</a>
+      <a href={business.phoneHref}>{business.phone}</a>
+      <a href={business.website}>More information ↗</a>
+    </section>
+  </main>
+  <footer>AI-generated illustrations · Scenes and details are illustrative only.</footer>
+</ConceptLayout>
+<script>
+  const planner = document.querySelector<HTMLElement>(".cunninghams-flowers-page .planner")!;
+  const controls = Array.from(
+    planner.querySelectorAll<HTMLSelectElement>("select"),
+  );
+  const [a, b] = controls;
+  function result() {
+    if (controls.some((c) => !c.validity.valid)) return "Check the measurements or quantities above.";
+    return (
+      b.value +
+      " · " +
+      a.value +
+      ". Call with your budget and preferred day to check which stems are in season."
+    );
+  }
+  const draft = planner.querySelector<HTMLButtonElement>(".draft")!;
+  draft.hidden = false;
+  draft.addEventListener("click", () => {
+    const selections = controls.map((c) => c.closest("label")?.firstChild?.textContent + ": " + c.value);
+    const ev = new CustomEvent("mm:enquiry", {
+      cancelable: true,
+      detail: {
+        to: "",
+        subject: "Pick a palette · Cunninghams",
+        body: [
+          "Hello Cunninghams,",
+          "",
+          "I’d like to order flowers. Could we discuss what’s available?",
+          ...selections,
+        ].join("\n"),
+      },
+    });
+    window.dispatchEvent(ev);
+  });
+  function update() {
+    planner.querySelector("output")!.textContent = result();
+    draft.disabled = controls.some((c) => !c.validity.valid);
+  }
+  planner.addEventListener("input", update);
+  update();
+</script>
