@@ -1,0 +1,61 @@
+---
+import ConceptLayout from "../_shell/ConceptLayout.astro";
+import { business } from "./content";
+import "./styles.css";
+---
+<ConceptLayout title={business.name + " | " + business.town} slug="heights-and-hollows" bodyClass="concept-page studio-rails heights-and-hollows-page" businessName={business.name} town={business.town}
+  bannerNote="AI-generated illustrations only.">
+  <header>
+    <a class="brand" href="#top">{business.name}</a><a href="#enquire">Count us in</a><a href={business.href}>{business.contact}</a>
+  </header>
+  <main id="top">
+    <section class="hero">
+      <img src="/media/concepts/heights-and-hollows/hero.webp" srcset="/media/concepts/heights-and-hollows/hero-640.webp 640w, /media/concepts/heights-and-hollows/hero.webp 1254w" sizes="(max-width:900px) 100vw, 100vw" width="1254" height="607" loading="eager" alt="Farmhouse among rolling green fields" />
+      <div>
+        <small>Farmhouse stays · County Down</small>
+        <h1>The whole gang.</h1>
+        <a class="jump" href="#enquire">Count us in ↓</a>
+      </div>
+    </section>
+    <section id="enquire">
+      <h2>Who is staying?</h2>
+      <div class="planner">
+      <p>We sleep up to 15 people. Count everyone in your party, including children.</p>
+      <label>Adults<input type="number" required value="6" min="1" max="30" /></label>
+      <label>Children<input type="number" required value="2" min="0" max="30" /></label>
+      <output aria-live="polite"></output>
+      <a class="jump" href={business.href}>{business.contact} ↗</a>
+      </div>
+    </section>
+    <section id="about">
+      <img src="/media/concepts/heights-and-hollows/detail.webp" srcset="/media/concepts/heights-and-hollows/detail-640.webp 640w, /media/concepts/heights-and-hollows/detail.webp 1254w" sizes="(max-width:900px) 100vw, 65vw" width="1254" height="607" loading="lazy" alt="Long farmhouse breakfast table" />
+      <div>
+        <small>Saul · County Down</small>
+        <h2>Five bedrooms, two floors</h2>
+        <p>Three bedrooms downstairs have two king beds and a small double between them. Upstairs, two larger rooms give families space to share. The hot tub costs extra and needs at least a day’s notice.</p>
+        <a href={business.website}>More from {business.name} ↗</a>
+      </div>
+    </section>
+    <div class="contact">
+      <strong>{business.name}</strong>
+      <span>{business.town}</span>
+      
+      <a href={business.href}>{business.contact}</a>
+    </div>
+  </main>
+  <footer>AI-generated illustrations. Actual people, places and products may differ.</footer>
+</ConceptLayout>
+<script>
+  const inputs = Array.from(document.querySelectorAll<HTMLInputElement>(".planner input"));
+  const output = document.querySelector<HTMLOutputElement>(".planner output")!;
+  function calculate() {
+    for (const field of inputs) {
+      if (!field.validity.valid) return "Enter a whole number from " + field.min + " to " + field.max + " for " + field.labels?.[0].textContent + ".";
+    }
+    const [a, b] = inputs.map(field => field.valueAsNumber);
+    const n=a+b;return n>15?"Over capacity by "+(n-15)+". We sleep up to 15.":n+" guests · "+(15-n)+" places spare. Check the bed layout before booking."
+  }
+  function refresh() { output.value = calculate(); }
+  inputs.forEach(field => field.addEventListener("input", refresh));
+  refresh();
+</script>

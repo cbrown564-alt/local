@@ -524,6 +524,17 @@ export const conceptOgCards: Record<string, string> = {
   "weir-farms": "/media/og/weir-farms.jpg",
   "grahams-bakery": "/media/og/grahams-bakery.jpg",
   "bridge-books": "/media/og/bridge-books.jpg",
+  // NMDDC Wave 45 (10)
+  "cloughoge-dental": "/media/og/cloughoge-dental.jpg",
+  "bt35-physio": "/media/og/bt35-physio.jpg",
+  "thompson-tyres": "/media/og/thompson-tyres.jpg",
+  "bella-rosa-cottage": "/media/og/bella-rosa-cottage.jpg",
+  "william-baird": "/media/og/william-baird.jpg",
+  "kali-yoga": "/media/og/kali-yoga.jpg",
+  "derrylecka-bedding": "/media/og/derrylecka-bedding.jpg",
+  "kindale-fly-fishing": "/media/og/kindale-fly-fishing.jpg",
+  "heights-and-hollows": "/media/og/heights-and-hollows.jpg",
+  "hollymount-cottage": "/media/og/hollymount-cottage.jpg",
   "pizza-paddle": "/media/og/pizza-paddle.jpg",
   "bobby-hanna-kitchens": "/media/og/bobby-hanna-kitchens.jpg",
   // NMDDC Wave 42 (10)

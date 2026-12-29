@@ -1,0 +1,60 @@
+---
+import ConceptLayout from "../_shell/ConceptLayout.astro";
+import { business } from "./content";
+import "./styles.css";
+---
+<ConceptLayout title={business.name + " | " + business.town} slug="kali-yoga" bodyClass="concept-page studio-rails kali-yoga-page" businessName={business.name} town={business.town}
+  bannerNote="AI-generated illustrations only.">
+  <header>
+    <a class="brand" href="#top">{business.name}</a><a href="#about">First class</a>
+  </header>
+  <main id="top">
+    <section class="hero">
+      <img src="/media/concepts/kali-yoga/hero.webp" srcset="/media/concepts/kali-yoga/hero-640.webp 640w, /media/concepts/kali-yoga/hero.webp 1254w" sizes="(max-width:900px) 100vw, 65vw" width="1254" height="607" loading="eager" alt="Seated side stretch in the sun" />
+      <div>
+        <small>Newry Massage and Wellness Centre</small>
+        <h1>Sunday, slowly.</h1>
+        <a class="jump" href="#enquire">Plan Sunday ↓</a>
+      </div>
+    </section>
+    <section id="enquire">
+      <h2>When should I leave?</h2>
+      <div class="planner">
+      <p>For a 9.30am class, arrive ten minutes early. Include parking in your travel time.</p>
+      <label>Journey in minutes<input type="number" required value="20" min="0" max="300" /></label>
+      <output aria-live="polite"></output>
+      <a class="jump" href={business.href}>{business.contact} ↗</a>
+      </div>
+    </section>
+    <section id="about">
+      <img src="/media/concepts/kali-yoga/detail.webp" srcset="/media/concepts/kali-yoga/detail-640.webp 640w, /media/concepts/kali-yoga/detail.webp 1254w" sizes="(max-width:900px) 100vw, 65vw" width="1254" height="607" loading="lazy" alt="Rolled mat beside a plant" />
+      <div>
+        <small>Newry · County Down</small>
+        <h2>On the mat at 9.30</h2>
+        <p>Allow time to settle in before Sunday yoga. Check the live calendar for the date you want and email Catherine with any questions about your first class.</p>
+        <a href={business.website}>More from {business.name} ↗</a>
+      </div>
+    </section>
+    <div class="contact">
+      <strong>{business.name}</strong>
+      <span>{business.town}</span>
+      <a href="mailto:catherinewhyte6@gmail.com">Email Catherine</a>
+      <a href={business.href}>{business.contact}</a>
+    </div>
+  </main>
+  <footer>AI-generated illustrations. Actual people, places and products may differ.</footer>
+</ConceptLayout>
+<script>
+  const inputs = Array.from(document.querySelectorAll<HTMLInputElement>(".planner input"));
+  const output = document.querySelector<HTMLOutputElement>(".planner output")!;
+  function calculate() {
+    for (const field of inputs) {
+      if (!field.validity.valid) return "Enter a whole number from " + field.min + " to " + field.max + " for " + field.labels?.[0].textContent + ".";
+    }
+    const [a] = inputs.map(field => field.valueAsNumber);
+    const t=560-a;return "Leave by "+Math.floor(t/60)+":"+String(t%60).padStart(2,"0")+"am for a 9.20am arrival."
+  }
+  function refresh() { output.value = calculate(); }
+  inputs.forEach(field => field.addEventListener("input", refresh));
+  refresh();
+</script>

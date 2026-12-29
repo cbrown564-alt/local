@@ -1,0 +1,60 @@
+---
+import ConceptLayout from "../_shell/ConceptLayout.astro";
+import { business } from "./content";
+import "./styles.css";
+---
+<ConceptLayout title={business.name + " | " + business.town} slug="william-baird" bodyClass="concept-page studio-rails william-baird-page" businessName={business.name} town={business.town}
+  bannerNote="AI-generated illustrations only.">
+  <header>
+    <a class="brand" href="#top">{business.name}</a><a href={business.href}>{business.contact}</a>
+  </header>
+  <main id="top">
+    <section class="hero">
+      <img src="/media/concepts/william-baird/hero.webp" srcset="/media/concepts/william-baird/hero-640.webp 640w, /media/concepts/william-baird/hero.webp 1254w" sizes="(max-width:900px) 100vw, 100vw" width="1254" height="607" loading="eager" alt="Sliced roast beef with potatoes" />
+      <div>
+        <small>Canal Street · Third generation butchers</small>
+        <h1>Sunday starts here.</h1>
+        <a class="jump" href="#enquire">Plan a roast ↓</a>
+      </div>
+    </section>
+    <section id="enquire">
+      <h2>How many for dinner?</h2>
+      <div class="planner">
+      <p>Allow roughly 200–250 g of raw boneless joint per adult portion. Count two smaller portions as one adult.</p>
+      <label>Adult portions<input type="number" required value="4" min="1" max="40" /></label>
+      <output aria-live="polite"></output>
+      <a class="jump" href={business.href}>{business.contact} ↗</a>
+      </div>
+    </section>
+    <section id="about">
+      <img src="/media/concepts/william-baird/detail.webp" srcset="/media/concepts/william-baird/detail-640.webp 640w, /media/concepts/william-baird/detail.webp 1254w" sizes="(max-width:900px) 100vw, 65vw" width="1254" height="607" loading="lazy" alt="Garlic and herbs on the block" />
+      <div>
+        <small>Newry · County Down</small>
+        <h2>From the counter</h2>
+        <p>We source beef, pork, lamb and poultry from the surrounding area. Tell us your oven size and when you hope to eat so we can help you choose a cut.</p>
+        <a href={business.website}>More from {business.name} ↗</a>
+      </div>
+    </section>
+    <div class="contact">
+      <strong>{business.name}</strong>
+      <span>{business.town}</span>
+      
+      <a href={business.href}>{business.contact}</a>
+    </div>
+  </main>
+  <footer>AI-generated illustrations. Actual people, places and products may differ.</footer>
+</ConceptLayout>
+<script>
+  const inputs = Array.from(document.querySelectorAll<HTMLInputElement>(".planner input"));
+  const output = document.querySelector<HTMLOutputElement>(".planner output")!;
+  function calculate() {
+    for (const field of inputs) {
+      if (!field.validity.valid) return "Enter a whole number from " + field.min + " to " + field.max + " for " + field.labels?.[0].textContent + ".";
+    }
+    const [a] = inputs.map(field => field.valueAsNumber);
+    return (a*.2).toFixed(2)+"–"+(a*.25).toFixed(2)+" kg boneless. Ask us about bone-in cuts or extra for leftovers."
+  }
+  function refresh() { output.value = calculate(); }
+  inputs.forEach(field => field.addEventListener("input", refresh));
+  refresh();
+</script>

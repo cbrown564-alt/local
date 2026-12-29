@@ -1,0 +1,60 @@
+---
+import ConceptLayout from "../_shell/ConceptLayout.astro";
+import { business } from "./content";
+import "@fontsource-variable/manrope";
+import "./styles.css";
+---
+<ConceptLayout title={business.name + " | " + business.town} slug="bt35-physio" bodyClass="concept-page studio-rails bt35-physio-page" businessName={business.name} town={business.town}
+  bannerNote="AI-generated illustrations only.">
+  <header>
+    <a class="brand" href="#top">{business.name}</a><a href="#enquire">Find a session</a>
+  </header>
+  <main id="top">
+    <section class="hero">
+      <img src="/media/concepts/bt35-physio/hero.webp" srcset="/media/concepts/bt35-physio/hero-640.webp 640w, /media/concepts/bt35-physio/hero.webp 1254w" sizes="(max-width:900px) 100vw, 65vw" width="1254" height="607" loading="eager" alt="Resistance band stretch" />
+      <div>
+        <small>Physiotherapy and Pilates</small>
+        <h1>Back in motion.</h1>
+        <a class="jump" href="#enquire">Find a session ↓</a>
+      </div>
+    </section>
+    <section id="about">
+      <img src="/media/concepts/bt35-physio/detail.webp" srcset="/media/concepts/bt35-physio/detail-640.webp 640w, /media/concepts/bt35-physio/detail.webp 1254w" sizes="(max-width:900px) 100vw, 65vw" width="1254" height="607" loading="lazy" alt="Pilates exercise using a resistance band" />
+      <div>
+        <small>Newry · County Down</small>
+        <h2>Meet Catherine</h2>
+        <p>Catherine brings more than fifteen years of experience in the USA to her practice in Newry. Appointments run Monday to Friday from 9am to 8pm and Saturday from 8am to noon.</p>
+        <a href={business.website}>More from {business.name} ↗</a>
+      </div>
+    </section>
+    <section id="enquire">
+      <h2>What brings you here?</h2>
+      <div class="planner">
+      <div class="choices">
+        {business.options.map(({label}, n) => <button type="button" aria-pressed={n===0?"true":"false"}>{label}</button>)}
+      </div>
+      <div aria-live="polite">
+        {business.options.map(({text,action,url}, n) => <div data-result hidden={n!==0}>
+          <p>{text}</p>
+          <a class="jump" href={url}>{action} ↗</a>
+        </div>)}
+      </div>
+      </div>
+    </section>
+    <div class="contact">
+      <strong>{business.name}</strong>
+      <span>{business.town}</span>
+      
+      <a href={business.href}>{business.contact}</a>
+    </div>
+  </main>
+  <footer>AI-generated illustrations. Actual people, places and products may differ.</footer>
+</ConceptLayout>
+<script>
+  const buttons = document.querySelectorAll<HTMLButtonElement>(".choices button");
+  const panels = document.querySelectorAll<HTMLElement>("[data-result]");
+  buttons.forEach((button, index) => button.addEventListener("click", () => {
+    buttons.forEach((item, n) => item.setAttribute("aria-pressed", String(index === n)));
+    panels.forEach((panel, n) => panel.hidden = index !== n);
+  }));
+</script>

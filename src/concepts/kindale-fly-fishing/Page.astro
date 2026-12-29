@@ -1,0 +1,59 @@
+---
+import ConceptLayout from "../_shell/ConceptLayout.astro";
+import { business } from "./content";
+import "./styles.css";
+---
+<ConceptLayout title={business.name + " | " + business.town} slug="kindale-fly-fishing" bodyClass="concept-page studio-rails kindale-fly-fishing-page" businessName={business.name} town={business.town}
+  bannerNote="AI-generated illustrations only.">
+  <header>
+    <a href="#about">Our materials</a><a class="brand" href="#top">{business.name}</a><a href="#enquire">At the vice</a>
+  </header>
+  <main id="top">
+    <section class="hero">
+      <img src="/media/concepts/kindale-fly-fishing/hero.webp" srcset="/media/concepts/kindale-fly-fishing/hero-640.webp 640w, /media/concepts/kindale-fly-fishing/hero.webp 1254w" sizes="(max-width:900px) 100vw, 65vw" width="1254" height="607" loading="eager" alt="Trout and hand tied flies" />
+      <div>
+        <small>Fly tying materials · Co. Down</small>
+        <h1>Tie your own.</h1>
+        <a class="jump" href="#enquire">At the vice ↓</a>
+      </div>
+    </section>
+    <section id="enquire">
+      <h2>What are you adding?</h2>
+      <div class="planner">
+      <div class="choices">
+        {business.options.map(({label}, n) => <button type="button" aria-pressed={n===0?"true":"false"}>{label}</button>)}
+      </div>
+      <div aria-live="polite">
+        {business.options.map(({text,action,url}, n) => <div data-result hidden={n!==0}>
+          <p>{text}</p>
+          <a class="jump" href={url}>{action} ↗</a>
+        </div>)}
+      </div>
+      </div>
+    </section>
+    <section id="about">
+      <img src="/media/concepts/kindale-fly-fishing/detail.webp" srcset="/media/concepts/kindale-fly-fishing/detail-640.webp 640w, /media/concepts/kindale-fly-fishing/detail.webp 1254w" sizes="(max-width:900px) 100vw, 65vw" width="1254" height="607" loading="lazy" alt="Vice and tying thread" />
+      <div>
+        <small>Dromore · County Down</small>
+        <h2>Made in Dromore</h2>
+        <p>We make fly tying materials here in County Down. Lay out the hook and thread first, then choose the colour, movement and weight for your pattern.</p>
+        <a href={business.website}>More from {business.name} ↗</a>
+      </div>
+    </section>
+    <div class="contact">
+      <strong>{business.name}</strong>
+      <span>{business.town}</span>
+      
+      <a href={business.href}>{business.contact}</a>
+    </div>
+  </main>
+  <footer>AI-generated illustrations. Actual people, places and products may differ.</footer>
+</ConceptLayout>
+<script>
+  const buttons = document.querySelectorAll<HTMLButtonElement>(".choices button");
+  const panels = document.querySelectorAll<HTMLElement>("[data-result]");
+  buttons.forEach((button, index) => button.addEventListener("click", () => {
+    buttons.forEach((item, n) => item.setAttribute("aria-pressed", String(index === n)));
+    panels.forEach((panel, n) => panel.hidden = index !== n);
+  }));
+</script>
