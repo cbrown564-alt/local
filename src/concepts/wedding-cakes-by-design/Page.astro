@@ -1,0 +1,60 @@
+---
+import ConceptLayout from "../_shell/ConceptLayout.astro";
+import { business } from "./content";
+import "./styles.css";
+---
+<ConceptLayout title={business.name + " | " + business.town} slug="wedding-cakes-by-design" bodyClass="concept-page studio-rails wedding-cakes-by-design-page" businessName={business.name} town={business.town}
+  bannerNote="AI-generated illustrations only.">
+  <header>
+    <a href="#about">Flowers</a><a class="brand" href="#top">{business.name}</a><a href="#enquire">Count portions</a>
+  </header>
+  <main id="top">
+    <section class="hero">
+      <img src="/media/concepts/wedding-cakes-by-design/hero.webp" srcset="/media/concepts/wedding-cakes-by-design/hero-640.webp 640w, /media/concepts/wedding-cakes-by-design/hero.webp 1254w" sizes="(max-width:900px) 100vw, 65vw" width="1254" height="607" loading="eager" alt="Wedding cake with sugar roses" />
+      <div>
+        <small>Sugar flowers by Dawn · Strangford Lough</small>
+        <h1>Petal by petal</h1>
+        <a class="jump" href="#enquire">Count portions ↓</a>
+      </div>
+    </section>
+    <section id="enquire">
+      <h2>How many slices?</h2>
+      <div class="planner">
+      <p>Allow one slice for each guest having cake. Include any extra portions for the next day.</p>
+      <label>Guests having cake<input type="number" required value="80" min="1" max="2000" /></label>
+      <label>Extra slices<input type="number" required value="10" min="0" max="500" /></label>
+      <output aria-live="polite"></output>
+      <a class="jump" href={business.href}>{business.contact} ↗</a>
+      </div>
+    </section>
+    <section id="about">
+      <img src="/media/concepts/wedding-cakes-by-design/detail.webp" srcset="/media/concepts/wedding-cakes-by-design/detail-640.webp 640w, /media/concepts/wedding-cakes-by-design/detail.webp 1254w" sizes="(max-width:900px) 100vw, 65vw" width="1254" height="607" loading="lazy" alt="Petals and modelling tools" />
+      <div>
+        <small>Strangford · County Down</small>
+        <h2>A flower from your bouquet</h2>
+        <p>I make each sugar flower by hand. Send a picture of your bouquet or a fabric swatch and tell me which bloom you’d like to carry through to the cake.</p>
+        <a href={business.website}>More from {business.name} ↗</a>
+      </div>
+    </section>
+    <div class="contact">
+      <strong>{business.name}</strong>
+      <span>{business.town}</span>
+      <a href={business.href}>{business.contact}</a>
+    </div>
+  </main>
+  <footer>AI-generated illustrations. Actual people, places and products may differ.</footer>
+</ConceptLayout>
+<script>
+  const inputs = Array.from(document.querySelectorAll<HTMLInputElement>(".planner input"));
+  const output = document.querySelector<HTMLOutputElement>(".planner output")!;
+  function calculate() {
+    for (const field of inputs) {
+      if (!field.validity.valid) return "Enter a whole number from " + field.min + " to " + field.max + " for " + field.labels?.[0].textContent + ".";
+    }
+    const [a, b] = inputs.map(field => field.valueAsNumber);
+    return (a+b)+" slices in total. Tell Dawn whether these are small coffee portions or dessert slices."
+  }
+  function refresh() { output.value = calculate(); }
+  inputs.forEach(field => field.addEventListener("input", refresh));
+  refresh();
+</script>

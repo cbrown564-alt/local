@@ -1,0 +1,58 @@
+---
+import ConceptLayout from "../_shell/ConceptLayout.astro";
+import { business } from "./content";
+import "./styles.css";
+---
+<ConceptLayout title={business.name + " | " + business.town} slug="la-boda-bridal" bodyClass="concept-page studio-rails la-boda-bridal-page" businessName={business.name} town={business.town}
+  bannerNote="AI-generated illustrations only.">
+  <header>
+    <a class="brand" href="#top">{business.name}</a><a href="#enquire">Plan a visit</a>
+  </header>
+  <main id="top">
+    <section class="hero">
+      <img src="/media/concepts/la-boda-bridal/hero.webp" srcset="/media/concepts/la-boda-bridal/hero-640.webp 640w, /media/concepts/la-boda-bridal/hero.webp 1254w" sizes="(max-width:900px) 100vw, 65vw" width="1254" height="607" loading="eager" alt="Folds in an ivory gown" />
+      <div>
+        <small>Bridal boutique in Banbridge</small>
+        <h1>The first fitting</h1>
+        <a class="jump" href="#enquire">Plan a visit ↓</a>
+      </div>
+    </section>
+    <section id="about">
+      <img src="/media/concepts/la-boda-bridal/detail.webp" srcset="/media/concepts/la-boda-bridal/detail-640.webp 640w, /media/concepts/la-boda-bridal/detail.webp 1254w" sizes="(max-width:900px) 100vw, 65vw" width="1254" height="607" loading="lazy" alt="Bridal dresses on the rail" />
+      <div>
+        <small>Banbridge · County Down</small>
+        <h2>Room to move</h2>
+        <p>Take a seat, lift your arms and turn in the skirt. A train looks different in motion. Give yourself a moment to feel the weight of the fabric before you look in the mirror.</p>
+        <a href={business.website}>More from {business.name} ↗</a>
+      </div>
+    </section>
+    <section id="enquire">
+      <h2>Where are you in the search?</h2>
+      <div class="planner">
+      <div class="choices">
+        {business.options.map(({label}, n) => <button type="button" aria-pressed={n===0?"true":"false"}>{label}</button>)}
+      </div>
+      <div aria-live="polite">
+        {business.options.map(({text,action,url}, n) => <div data-result hidden={n!==0}>
+          <p>{text}</p>
+          <a class="jump" href={url}>{action} ↗</a>
+        </div>)}
+      </div>
+      </div>
+    </section>
+    <div class="contact">
+      <strong>{business.name}</strong>
+      <span>{business.town}</span>
+      <a href={business.href}>{business.contact}</a>
+    </div>
+  </main>
+  <footer>AI-generated illustrations. Actual people, places and products may differ.</footer>
+</ConceptLayout>
+<script>
+  const buttons = document.querySelectorAll<HTMLButtonElement>(".choices button");
+  const panels = document.querySelectorAll<HTMLElement>("[data-result]");
+  buttons.forEach((button, index) => button.addEventListener("click", () => {
+    buttons.forEach((item, n) => item.setAttribute("aria-pressed", String(index === n)));
+    panels.forEach((panel, n) => panel.hidden = index !== n);
+  }));
+</script>

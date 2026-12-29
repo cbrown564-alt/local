@@ -1,0 +1,59 @@
+---
+import ConceptLayout from "../_shell/ConceptLayout.astro";
+import { business } from "./content";
+import "@fontsource-variable/manrope";
+import "./styles.css";
+---
+<ConceptLayout title={business.name + " | " + business.town} slug="dromara-guitar-clinic" bodyClass="concept-page studio-rails dromara-guitar-clinic-page" businessName={business.name} town={business.town}
+  bannerNote="AI-generated illustrations only.">
+  <header>
+    <a class="brand" href="#top">{business.name}</a><nav><a href="#enquire">Check a symptom</a><a href="#about">Strings</a></nav>
+  </header>
+  <main id="top">
+    <section class="hero">
+      <img src="/media/concepts/dromara-guitar-clinic/hero.webp" srcset="/media/concepts/dromara-guitar-clinic/hero-640.webp 640w, /media/concepts/dromara-guitar-clinic/hero.webp 1254w" sizes="(max-width:900px) 100vw, 65vw" width="1254" height="607" loading="eager" alt="Strings above the fretboard" />
+      <div>
+        <small>Set-ups and repairs · Benraw Road</small>
+        <h1>Back in tune</h1>
+        <a class="jump" href="#enquire">Check a symptom ↓</a>
+      </div>
+    </section>
+    <section id="about">
+      <img src="/media/concepts/dromara-guitar-clinic/detail.webp" srcset="/media/concepts/dromara-guitar-clinic/detail-640.webp 640w, /media/concepts/dromara-guitar-clinic/detail.webp 1254w" sizes="(max-width:900px) 100vw, 65vw" width="1254" height="607" loading="lazy" alt="String changing tools" />
+      <div>
+        <small>Ballyward · County Down</small>
+        <h2>Bring your usual strings</h2>
+        <p>A different string gauge or tuning changes the tension on the neck. Tell us what you normally play and how you tune up so we can check the guitar as you use it.</p>
+        <a href={business.website}>More from {business.name} ↗</a>
+      </div>
+    </section>
+    <section id="enquire">
+      <h2>Where does it happen?</h2>
+      <div class="planner">
+      <div class="choices">
+        {business.options.map(({label}, n) => <button type="button" aria-pressed={n===0?"true":"false"}>{label}</button>)}
+      </div>
+      <div aria-live="polite">
+        {business.options.map(({text,action,url}, n) => <div data-result hidden={n!==0}>
+          <p>{text}</p>
+          <a class="jump" href={url}>{action} ↗</a>
+        </div>)}
+      </div>
+      </div>
+    </section>
+    <div class="contact">
+      <strong>{business.name}</strong>
+      <span>{business.town}</span>
+      <a href={business.href}>{business.contact}</a>
+    </div>
+  </main>
+  <footer>AI-generated illustrations. Actual people, places and products may differ.</footer>
+</ConceptLayout>
+<script>
+  const buttons = document.querySelectorAll<HTMLButtonElement>(".choices button");
+  const panels = document.querySelectorAll<HTMLElement>("[data-result]");
+  buttons.forEach((button, index) => button.addEventListener("click", () => {
+    buttons.forEach((item, n) => item.setAttribute("aria-pressed", String(index === n)));
+    panels.forEach((panel, n) => panel.hidden = index !== n);
+  }));
+</script>

@@ -1,0 +1,61 @@
+---
+import ConceptLayout from "../_shell/ConceptLayout.astro";
+import { business } from "./content";
+import "@fontsource-variable/antonio";
+import "./styles.css";
+---
+<ConceptLayout title={business.name + " | " + business.town} slug="fegan-flooring" bodyClass="concept-page studio-rails fegan-flooring-page" businessName={business.name} town={business.town}
+  bannerNote="AI-generated illustrations only.">
+  <header>
+    <a class="brand" href="#top">{business.name}</a><nav><a href="#about">Aggregate</a><a href={business.href}>{business.contact}</a></nav>
+  </header>
+  <main id="top">
+    <section class="hero">
+      <img src="/media/concepts/fegan-flooring/hero.webp" srcset="/media/concepts/fegan-flooring/hero-640.webp 640w, /media/concepts/fegan-flooring/hero.webp 1254w" sizes="(max-width:900px) 100vw, 100vw" width="1254" height="607" loading="eager" alt="Stone chips in terrazzo" />
+      <div>
+        <small>Terrazzo and polished concrete since 1947</small>
+        <h1>Stone by stone</h1>
+        <a class="jump" href="#enquire">Measure a room ↓</a>
+      </div>
+    </section>
+    <section id="enquire">
+      <h2>How much floor?</h2>
+      <div class="planner">
+      <p>Measure a rectangular room wall to wall in whole centimetres. Add separate areas for alcoves.</p>
+      <label>Length (cm)<input type="number" required value="500" min="1" max="50000" /></label>
+      <label>Width (cm)<input type="number" required value="400" min="1" max="50000" /></label>
+      <output aria-live="polite"></output>
+      <a class="jump" href={business.href}>{business.contact} ↗</a>
+      </div>
+    </section>
+    <section id="about">
+      <img src="/media/concepts/fegan-flooring/detail.webp" srcset="/media/concepts/fegan-flooring/detail-640.webp 640w, /media/concepts/fegan-flooring/detail.webp 1254w" sizes="(max-width:900px) 100vw, 65vw" width="1254" height="607" loading="lazy" alt="Polished concrete in sunlight" />
+      <div>
+        <small>Newry · County Down</small>
+        <h2>Choose the aggregate</h2>
+        <p>A few large chips can give a floor a bold pattern. A finer mix reads as a quieter surface from across the room. Look at samples beside your doors and joinery in daylight.</p>
+        <a href={business.website}>More from {business.name} ↗</a>
+      </div>
+    </section>
+    <div class="contact">
+      <strong>{business.name}</strong>
+      <span>{business.town}</span>
+      <a href={business.href}>{business.contact}</a>
+    </div>
+  </main>
+  <footer>AI-generated illustrations. Actual people, places and products may differ.</footer>
+</ConceptLayout>
+<script>
+  const inputs = Array.from(document.querySelectorAll<HTMLInputElement>(".planner input"));
+  const output = document.querySelector<HTMLOutputElement>(".planner output")!;
+  function calculate() {
+    for (const field of inputs) {
+      if (!field.validity.valid) return "Enter a whole number from " + field.min + " to " + field.max + " for " + field.labels?.[0].textContent + ".";
+    }
+    const [a, b] = inputs.map(field => field.valueAsNumber);
+    return (a*b/10000).toFixed(2)+" m² of floor. Confirm the finish and site measurements with us before ordering."
+  }
+  function refresh() { output.value = calculate(); }
+  inputs.forEach(field => field.addEventListener("input", refresh));
+  refresh();
+</script>

@@ -1,0 +1,58 @@
+---
+import ConceptLayout from "../_shell/ConceptLayout.astro";
+import { business } from "./content";
+import "./styles.css";
+---
+<ConceptLayout title={business.name + " | " + business.town} slug="cakesisters" bodyClass="concept-page studio-rails cakesisters-page" businessName={business.name} town={business.town}
+  bannerNote="AI-generated illustrations only.">
+  <header>
+    <a class="brand" href="#top">{business.name}</a>
+  </header>
+  <main id="top">
+    <section class="hero">
+      <img src="/media/concepts/cakesisters/hero.webp" srcset="/media/concepts/cakesisters/hero-640.webp 640w, /media/concepts/cakesisters/hero.webp 1254w" sizes="(max-width:900px) 100vw, 65vw" width="1254" height="607" loading="eager" alt="Golden koeksisters" />
+      <div>
+        <small>South African family recipes</small>
+        <h1>A taste of home</h1>
+        <a class="jump" href="#enquire">Pick a treat ↓</a>
+      </div>
+    </section>
+    <section id="about">
+      <img src="/media/concepts/cakesisters/detail.webp" srcset="/media/concepts/cakesisters/detail-640.webp 640w, /media/concepts/cakesisters/detail.webp 1254w" sizes="(max-width:900px) 100vw, 65vw" width="1254" height="607" loading="lazy" alt="Cinnamon dusted milk tart" />
+      <div>
+        <small>Newry · County Down</small>
+        <h2>From Surine’s kitchen</h2>
+        <p>Our family recipes travelled from South Africa. Start with a syrupy koeksister alongside your coffee, or pass a milk tart round the table and let everyone cut a slice.</p>
+        <a href={business.website}>More from {business.name} ↗</a>
+      </div>
+    </section>
+    <section id="enquire">
+      <h2>What’s for tea?</h2>
+      <div class="planner">
+      <div class="choices">
+        {business.options.map(({label}, n) => <button type="button" aria-pressed={n===0?"true":"false"}>{label}</button>)}
+      </div>
+      <div aria-live="polite">
+        {business.options.map(({text,action,url}, n) => <div data-result hidden={n!==0}>
+          <p>{text}</p>
+          <a class="jump" href={url}>{action} ↗</a>
+        </div>)}
+      </div>
+      </div>
+    </section>
+    <div class="contact">
+      <strong>{business.name}</strong>
+      <span>{business.town}</span>
+      <a href={business.href}>{business.contact}</a>
+    </div>
+  </main>
+  <footer>AI-generated illustrations. Actual people, places and products may differ.</footer>
+</ConceptLayout>
+<script>
+  const buttons = document.querySelectorAll<HTMLButtonElement>(".choices button");
+  const panels = document.querySelectorAll<HTMLElement>("[data-result]");
+  buttons.forEach((button, index) => button.addEventListener("click", () => {
+    buttons.forEach((item, n) => item.setAttribute("aria-pressed", String(index === n)));
+    panels.forEach((panel, n) => panel.hidden = index !== n);
+  }));
+</script>

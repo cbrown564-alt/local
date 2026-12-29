@@ -1,0 +1,58 @@
+---
+import ConceptLayout from "../_shell/ConceptLayout.astro";
+import { business } from "./content";
+import "./styles.css";
+---
+<ConceptLayout title={business.name + " | " + business.town} slug="mount-ida-pottery" bodyClass="concept-page studio-rails mount-ida-pottery-page" businessName={business.name} town={business.town}
+  bannerNote="AI-generated illustrations only.">
+  <header>
+    <a class="brand" href="#top">{business.name}</a><a href={business.href}>{business.contact}</a>
+  </header>
+  <main id="top">
+    <section class="hero">
+      <img src="/media/concepts/mount-ida-pottery/hero.webp" srcset="/media/concepts/mount-ida-pottery/hero-640.webp 640w, /media/concepts/mount-ida-pottery/hero.webp 1254w" sizes="(max-width:900px) 100vw, 100vw" width="1254" height="607" loading="eager" alt="Decorated ceramic vessels" />
+      <div>
+        <small>Trevor Woods · Banbridge</small>
+        <h1>From the earth</h1>
+        <a class="jump" href="#enquire">Choose a class ↓</a>
+      </div>
+    </section>
+    <section id="enquire">
+      <h2>What would you like to make?</h2>
+      <div class="planner">
+      <div class="choices">
+        {business.options.map(({label}, n) => <button type="button" aria-pressed={n===0?"true":"false"}>{label}</button>)}
+      </div>
+      <div aria-live="polite">
+        {business.options.map(({text,action,url}, n) => <div data-result hidden={n!==0}>
+          <p>{text}</p>
+          <a class="jump" href={url}>{action} ↗</a>
+        </div>)}
+      </div>
+      </div>
+    </section>
+    <section id="about">
+      <img src="/media/concepts/mount-ida-pottery/detail.webp" srcset="/media/concepts/mount-ida-pottery/detail-640.webp 640w, /media/concepts/mount-ida-pottery/detail.webp 1254w" sizes="(max-width:900px) 100vw, 65vw" width="1254" height="607" loading="lazy" alt="Clay on the wheel" />
+      <div>
+        <small>Banbridge · County Down</small>
+        <h2>A shelf of small landscapes</h2>
+        <p>At Mount Ida I draw on shapes and textures from the natural world. Come to the gallery to see the pieces together, or visit the pottery school to work with clay yourself.</p>
+        <a href={business.website}>More from {business.name} ↗</a>
+      </div>
+    </section>
+    <div class="contact">
+      <strong>{business.name}</strong>
+      <span>{business.town}</span>
+      <a href={business.href}>{business.contact}</a>
+    </div>
+  </main>
+  <footer>AI-generated illustrations. Actual people, places and products may differ.</footer>
+</ConceptLayout>
+<script>
+  const buttons = document.querySelectorAll<HTMLButtonElement>(".choices button");
+  const panels = document.querySelectorAll<HTMLElement>("[data-result]");
+  buttons.forEach((button, index) => button.addEventListener("click", () => {
+    buttons.forEach((item, n) => item.setAttribute("aria-pressed", String(index === n)));
+    panels.forEach((panel, n) => panel.hidden = index !== n);
+  }));
+</script>
